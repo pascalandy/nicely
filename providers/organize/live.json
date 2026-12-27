@@ -1,0 +1,180 @@
+{
+  "Fixtures": {
+    "rules.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIHRhZ3M6IFtyZWRdLCBmaWx0ZXJzOiBbe2V4dGVuc2lvbjogdHh0fV0sIGFjdGlvbnM6IFt7cmVuYW1lOiBuZXcudHh0fV19LCB7bG9jYXRpb25zOiBbLl0sIHRhZ3M6IFtibHVlXSwgZmlsdGVyczogW3tleHRlbnNpb246IGNzdn1dLCBhY3Rpb25zOiBbe3JlbmFtZTogbmV3LmNzdn1dfV0K",
+    "bad.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIGFjdGlvbnM6IFtkZWxldGVdfV0=",
+    "inbox/a.txt": "YWxwaGE=",
+    "inbox/b.csv": "YmV0YQ=="
+  },
+  "Cases": [
+    {
+      "ID": "organize",
+      "Assertions": [
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "rules.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show",
+          "Args": [
+            "show",
+            "rules.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "sim",
+          "ID": "sim",
+          "Args": [
+            "sim",
+            "rules.yaml",
+            "inbox",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run",
+          "Args": [
+            "run",
+            "rules.yaml",
+            "inbox",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "inbox/a.txt": {
+                "Exists": false
+              },
+              "inbox/new.txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              },
+              "inbox/b.csv": {
+                "Exists": false
+              },
+              "inbox/new.csv": {
+                "Exists": true,
+                "Prefix": "62657461"
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-tags",
+          "Args": [
+            "run",
+            "rules.yaml",
+            "inbox",
+            "--force",
+            "--tags",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "inbox/a.txt": {
+                "Exists": false
+              },
+              "inbox/new.txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "dry-run",
+          "Args": [
+            "run",
+            "rules.yaml",
+            "inbox",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "inbox/new.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "confirmation",
+          "Args": [
+            "run",
+            "rules.yaml",
+            "inbox",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "unsafe",
+          "Args": [
+            "run",
+            "bad.yaml",
+            "inbox",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

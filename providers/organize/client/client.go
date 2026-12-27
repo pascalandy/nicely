@@ -1,0 +1,183 @@
+package client
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"os"
+	"strings"
+
+	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/platform"
+	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/wrap"
+)
+
+type Result struct {
+	Count int
+	Lines []string
+}
+type Request struct {
+	Verb, Config, Directory, Tags string
+	Dry                           bool
+}
+
+func invalid(call provider.Call) *contract.Outcome {
+	o := provider.Fail(call, contract.UsageInvalid, "organize.invalid", "organize.hint", nil)
+	return &o
+}
+
+func failed(call provider.Call) *contract.Outcome {
+	o := provider.Fail(call, contract.Runtime, "organize.runtime", "organize.retry", nil)
+	return &o
+}
+
+func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request) (Result, *contract.Outcome) {
+	p := wrap.Program{Name: "organize", Manifest: manifest, Env: map[string]string{"COLUMNS": "4096", "NO_COLOR": "1"}}
+	if _, problem := wrap.Check(ctx, call, p); problem != nil {
+		return Result{}, problem
+	}
+	if r.Verb == "list" {
+		p.Args = []string{"list"}
+		return invoke(ctx, call, p, r.Verb, 0)
+	}
+	data, n := readConfig(r.Config)
+	if n == 0 {
+		return Result{}, invalid(call)
+	}
+	if r.Verb == "sim" || r.Verb == "run" {
+		info, err := os.Stat(r.Directory)
+		if err != nil || !info.IsDir() {
+			return Result{}, invalid(call)
+		}
+		if r.Tags != "" {
+			for _, tag := range strings.Split(r.Tags, ",") {
+				if !literal.MatchString(tag) || strings.HasPrefix(tag, "-") {
+					return Result{}, invalid(call)
+				}
+			}
+		}
+	}
+	f, err := os.CreateTemp("", "organize-*.yaml")
+	if err != nil {
+		return Result{}, failed(call)
+	}
+	defer func() { _ = os.Remove(f.Name()) }()
+	_, err = f.Write(data)
+	if f.Close() != nil || err != nil {
+		return Result{}, failed(call)
+	}
+	p.Args = []string{"check", f.Name()}
+	result, problem := invoke(ctx, call, p, "check", n)
+	if problem != nil || r.Verb == "check" || r.Dry {
+		return result, problem
+	}
+	if r.Verb == "show" {
+		p.Args = []string{"show", f.Name()}
+		shown, issue := invoke(ctx, call, p, r.Verb, n)
+		if issue == nil && strings.Join(shown.Lines, "\n") != strings.TrimSpace(string(data)) {
+			return Result{}, failed(call)
+		}
+		return shown, issue
+	} else {
+		p.Args = []string{r.Verb, "-F", "jsonl", "-W", platform.FileArg(r.Directory)}
+		if r.Tags != "" {
+			p.Args = append(p.Args, "--tags", r.Tags)
+		}
+		p.Args = append(p.Args, f.Name())
+		if r.Verb == "run" && call.Flags["force"] != "true" {
+			if yes, denied := provider.ConfirmOverwrite(ctx, call, r.Directory); !yes {
+				return Result{}, &denied
+			}
+		}
+	}
+	return invoke(ctx, call, p, r.Verb, n)
+}
+
+func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string, n int) (Result, *contract.Outcome) {
+	e, problem := wrap.Exec(ctx, call, p)
+	if problem != nil {
+		return Result{}, problem
+	}
+	if e.Exit != 0 {
+		// See the invalid.yaml experiment in intake.toml.
+		if verb == "check" && bytes.Contains(e.Stdout, []byte("Error: Config problem")) {
+			return Result{}, invalid(call)
+		}
+		o := e.Failed()
+		return Result{}, &o
+	}
+	result, ok := decode(verb, e.Stdout, n)
+	if !ok {
+		o := e.Malformed()
+		return Result{}, &o
+	}
+	return result, nil
+}
+
+func decode(verb string, data []byte, n int) (Result, bool) {
+	text := strings.TrimSpace(string(data))
+	res := Result{Count: n, Lines: []string{}}
+	switch verb {
+	case "check":
+		return res, strings.HasPrefix(text, "No problems found in ")
+	case "show":
+		for _, line := range strings.Split(text, "\n") {
+			res.Lines = append(res.Lines, strings.TrimRight(line, " "))
+		}
+		return res, strings.HasPrefix(text, "rules:")
+	case "list":
+		lines := strings.Split(text, "\n")
+		if len(lines) < 4 || !strings.HasPrefix(text, "┏") || !strings.Contains(lines[1], "Config") || !strings.HasSuffix(text, "┘") {
+			return res, false
+		}
+		for _, line := range lines[3 : len(lines)-1] {
+			parts := strings.Split(line, "│")
+			if len(parts) != 4 {
+				return res, false
+			}
+			res.Lines = append(res.Lines, strings.TrimSpace(parts[2]))
+		}
+		res.Count = len(res.Lines)
+		return res, true
+	default:
+		return report(text, verb == "sim")
+	}
+}
+
+type event struct {
+	Type, Path, Msg, Level string
+	Simulate               *bool
+	Success                *int `json:"success_count"`
+	Errors                 *int `json:"error_count"`
+	Fail                   bool
+}
+
+func report(text string, sim bool) (Result, bool) {
+	res := Result{Lines: []string{}}
+	lines := strings.Split(text, "\n")
+	for i, line := range lines {
+		var e event
+		if json.Unmarshal([]byte(line), &e) != nil || e.Fail || e.Level == "error" {
+			return res, false
+		}
+		switch {
+		case i == 0:
+			if e.Type != "START" || e.Simulate == nil || *e.Simulate != sim {
+				return res, false
+			}
+		case i == len(lines)-1:
+			if e.Type != "REPORT" || e.Success == nil || *e.Success < 0 || e.Errors == nil || *e.Errors != 0 {
+				return res, false
+			}
+			res.Count = *e.Success
+			return res, true
+		default:
+			if e.Type != "MSG" || e.Msg == "" {
+				return res, false
+			}
+			res.Lines = append(res.Lines, e.Path+": "+e.Msg)
+		}
+	}
+	return res, false
+}

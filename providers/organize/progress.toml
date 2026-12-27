@@ -1,0 +1,111 @@
+format_version = 1
+contract_version = 1
+skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
+selection_sha256 = "2a3259785a7dd7734875b9e27fdba7f972521baf5f4bb00b6c529b51fcc5c04f"
+
+[[jobs]]
+id = "check"
+source = "organize check"
+flags = []
+class = "command"
+wave = 1
+command = "organize check"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "sim"
+source = "organize sim"
+flags = []
+class = "command"
+wave = 1
+command = "organize sim"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "run"
+source = "organize run"
+flags = []
+class = "command"
+wave = 1
+command = "organize run"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "show"
+source = "organize show"
+flags = []
+class = "command"
+wave = 1
+command = "organize show"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "list"
+source = "organize list"
+flags = []
+class = "command"
+wave = 1
+command = "organize list"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "edit"
+source = "organize edit"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "reveal"
+source = "organize show"
+flags = ["--reveal"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "docs"
+source = "organize docs"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "new"
+source = "organize new"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "debug"
+source = "organize debug"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "organize"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "organize"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "unsafe"
+source = "organize rule actions"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Leave out rules that run code or delete files"

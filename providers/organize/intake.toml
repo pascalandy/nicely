@@ -1,0 +1,26 @@
+[[facts]]
+kind = "sourced"
+statement = "organize checks, displays and lists YAML configs. sim and run accept a working directory, JSONL and comma-separated tags. Only tags are exposed as a tuning flag. Format and working directory are fixed by the client and directory argument. Skip-tags and stdin are omitted."
+source = "sources/help.txt"
+revision = "3.4.0"
+read = "organize --help"
+
+[[experiments]]
+command = "organize sim -F jsonl -W demo rules.yaml"
+result = "START, MSG with path and msg, REPORT with success_count 1 and error_count 0. Require a complete report even on exit zero."
+
+[[experiments]]
+command = "organize run -F jsonl -W demo -T red rules.yaml"
+result = "a.txt became new.txt. Only positive allowlisted rules can reach organize. Shell, Python, trash and delete are excluded."
+
+[[experiments]]
+command = "organize check invalid.yaml"
+result = "An empty actions list gives Error: Config problem on stdout. Refuse invalid rules before any changes. Unmatched failures are runtime errors."
+
+[[experiments]]
+command = "organize list"
+result = "A table with Config and Path columns. Count its data rows and reject a missing footer."
+
+[[experiments]]
+command = "organize show rules.yaml"
+result = "Long lines can be clipped. Render a normalized YAML snapshot with a wide terminal and check that its contents survive."

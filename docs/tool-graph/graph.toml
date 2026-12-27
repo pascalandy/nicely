@@ -2039,7 +2039,8 @@ kind = "cli"
 executable = "organize"
 collections = ["file"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "organize"
 access = "open"
 
 [tool.organize-tool.install.macos]

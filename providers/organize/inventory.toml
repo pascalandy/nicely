@@ -1,0 +1,218 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "organize-tool"
+public_name = "organize"
+executable = "organize"
+version = "3.4.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "3.4.0"
+location = "sources/help.txt"
+sha256 = "fb60e13257252e1d4bd71421075df6da793316fc66880f9b093349b4c88ff80d"
+items = ["check", "sim", "run", "show", "list", "edit", "reveal", "docs", "new", "debug", "help", "version", "unsafe", "run-tags"]
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "check"
+source_id = "help"
+kind = "operation"
+source = "organize check"
+flags = []
+target = "result"
+job = "check"
+
+[[jobs]]
+id = "sim"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "sim"
+source_id = "help"
+kind = "operation"
+source = "organize sim"
+flags = []
+target = "result"
+job = "sim"
+
+[[jobs]]
+id = "run"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "run"
+source_id = "help"
+kind = "operation"
+source = "organize run"
+flags = []
+target = "result"
+job = "run"
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "show"
+source_id = "help"
+kind = "operation"
+source = "organize show"
+flags = []
+target = "result"
+job = "show"
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+source = "organize list"
+flags = []
+target = "result"
+job = "list"
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "edit"
+source_id = "help"
+kind = "operation"
+source = "organize edit"
+flags = []
+target = "exclusion"
+job = "edit"
+
+[[jobs]]
+id = "reveal"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "reveal"
+source_id = "help"
+kind = "operation"
+source = "organize show"
+flags = ["--reveal"]
+target = "exclusion"
+job = "reveal"
+
+[[jobs]]
+id = "docs"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "docs"
+source_id = "help"
+kind = "operation"
+source = "organize docs"
+flags = []
+target = "exclusion"
+job = "docs"
+
+[[jobs]]
+id = "new"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "new"
+source_id = "help"
+kind = "operation"
+source = "organize new"
+flags = []
+target = "exclusion"
+job = "new"
+
+[[jobs]]
+id = "debug"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "debug"
+source_id = "help"
+kind = "operation"
+source = "organize debug"
+flags = []
+target = "exclusion"
+job = "debug"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "organize"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "organize"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[jobs]]
+id = "unsafe"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Leave out rules that run code or delete files"
+
+[[coverage]]
+id = "unsafe"
+source_id = "help"
+kind = "operation"
+source = "organize rule actions"
+flags = []
+target = "exclusion"
+job = "unsafe"
+
+[[coverage]]
+id = "run-tags"
+source_id = "help"
+kind = "flag"
+source = "organize run"
+flags = ["--tags"]
+target = "parameter"
+job = "run"
+name = "tags"
+assertion = "run-tags"

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "bdc2aa20a2ce1e6ba5295ad052336d5ae02c1ab4dc942759925fb93b7ec85c8b"
+request = "check, sim, run, show and list. Leave out rules that run code or delete files"
+
+[[waves]]
+id = 1
+chosen = "check, sim, run, show and list. Leave out rules that run code or delete files"
+selected = ["check", "sim", "run", "show", "list"]

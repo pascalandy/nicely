@@ -1,0 +1,68 @@
+["organize.summary"]
+description = "Organize summary message"
+other = "Organize local files with YAML rules"
+
+["organize.check"]
+description = "Organize check message"
+other = "Validate a local rule file"
+
+["organize.show"]
+description = "Organize show message"
+other = "Show the validated rules"
+
+["organize.list"]
+description = "Organize list message"
+other = "List known configuration files"
+
+["organize.sim"]
+description = "Organize sim message"
+other = "Preview file changes without applying them"
+
+["organize.run"]
+description = "Organize run message"
+other = "Apply file changes after confirmation"
+
+["organize.config"]
+description = "Organize config message"
+other = "Local YAML rule file"
+
+["organize.directory"]
+description = "Organize directory message"
+other = "Working directory for relative locations"
+
+["organize.tags"]
+description = "Organize tags message"
+other = "Comma-separated rule tags to apply"
+
+["organize.force"]
+description = "Organize force message"
+other = "Apply the rules without asking for confirmation"
+
+["organize.invalid"]
+description = "Organize invalid message"
+other = "The configuration, folder or tag selection is invalid or unsupported."
+
+["organize.hint"]
+description = "Organize hint message"
+other = "Use local paths and simple rename, move or copy rules. Check the supported YAML in ncly skill view organize."
+
+["organize.runtime"]
+description = "Organize runtime message"
+other = "Organize could not finish the operation."
+
+["organize.retry"]
+description = "Organize retry message"
+other = "Inspect the working directory and rules before retrying."
+
+["organize.done"]
+description = "Organize done message"
+one = "{{.Count}} result\n{{.Details}}"
+other = "{{.Count}} results\n{{.Details}}"
+
+["organize.preview"]
+description = "Organize preview message"
+other = "Would apply the rules in {{.Directory}}"
+
+["organize.pending"]
+description = "What remains to be checked when applying the rules"
+other = "Check matches, name conflicts and write permissions when applying the rules."

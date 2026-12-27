@@ -1,0 +1,121 @@
+format_version = 1
+contract_version = 1
+domain = "organize"
+
+[programs.organize]
+version = "3.4.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "organize-tool"], uv = ["uv", "tool", "install", "organize-tool"] }
+
+[[commands]]
+path = "organize"
+summary = "organize.summary"
+examples = ["ncly organize list", "ncly organize sim rules.yaml inbox"]
+
+[[commands]]
+path = "organize check"
+summary = "organize.check"
+examples = ["ncly organize check rules.yaml"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["organize"] }
+args = [
+  { name = "config", required = true, summary = "organize.config" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "lines"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+lines = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "organize show"
+summary = "organize.show"
+examples = ["ncly organize show rules.yaml"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["organize"] }
+args = [
+  { name = "config", required = true, summary = "organize.config" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "lines"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+lines = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "organize list"
+summary = "organize.list"
+examples = ["ncly organize list"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["organize"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "lines"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+lines = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "organize sim"
+summary = "organize.sim"
+examples = ["ncly organize sim rules.yaml inbox"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["organize"] }
+args = [
+  { name = "config", required = true, summary = "organize.config" },
+  { name = "directory", required = true, summary = "organize.directory" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "lines"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+lines = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "organize run"
+summary = "organize.run"
+examples = ["ncly organize run rules.yaml inbox --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["organize"] }
+args = [
+  { name = "config", required = true, summary = "organize.config" },
+  { name = "directory", required = true, summary = "organize.directory" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "tags", value = "tags", summary = "organize.tags" },
+  { name = "force", shorthand = "f", summary = "organize.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "lines"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+lines = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "directory", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+directory = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

@@ -1,0 +1,38 @@
+organize - The file management automation tool.
+
+Usage:
+  organize run    [options] [<config> | --stdin]
+  organize sim    [options] [<config> | --stdin]
+  organize new    [<config>]
+  organize edit   [<config>]
+  organize check  [<config> | --stdin]
+  organize debug  [<config> | --stdin]
+  organize show   [--path|--reveal] [<config>]
+  organize list
+  organize docs
+  organize --version
+  organize --help
+
+Commands:
+  run        Organize your files.
+  sim        Simulate organizing your files.
+  new        Creates a default config.
+  edit       Edit the config file with $EDITOR
+  check      Check config file validity
+  debug      Shows the raw config parsing steps.
+  show       Print the config to stdout.
+               Use --reveal to reveal the file in your file manager
+               Use --path to show the path to the file
+  list       Lists config files found in the default locations.
+  docs       Open the documentation.
+
+Options:
+  <config>                        A config name or path to a config file.
+                                  Some commands also support piping in a config file
+                                  via the `--stdin` flag.
+  -W --working-dir <dir>          The working directory
+  -F --format (default|errorsonly|JSONL)
+                                  The output format [Default: default]
+  -T --tags <tags>                Tags to run (eg. "initial,release")
+  -S --skip-tags <tags>           Tags to skip
+  -h --help                       Show this help page.
