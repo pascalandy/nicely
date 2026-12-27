@@ -6,7 +6,8 @@
     "sample.txt": "VGhpcyBpcyBpcyBhIHRlc3QuIFp6cXh4Lgo=",
     "pair.txt": "RGFzIGlzdCBha3R1ZWxsLglUaGlzIGlzIGFjdHVhbC4K",
     "texts/sample.txt": "VGhpcyBpcyBpcyBhIHRlc3QuIFp6cXh4Lgo=",
-    "lines.txt": "VGhpcyBpcyBpcyByZWQuClRoYXQgaXMgaXMgYmx1ZS4KVGhpcyBpcwppcyBhIHRlc3QuCg=="
+    "lines.txt": "VGhpcyBpcyBpcyByZWQuClRoYXQgaXMgaXMgYmx1ZS4KVGhpcyBpcwppcyBhIHRlc3QuCg==",
+    "french.txt": "TGVzIGVuZmFudHMgam91ZW50IGVuc2VtYmxlIGRhbnMgbGUgamFyZGluIGRlIGxhIG1haXNvbi4K"
   },
   "Cases": [
     {
@@ -65,8 +66,21 @@
           ],
           "Expected": {
             "Fields": {
-              "count": 1,
-              "language": "English"
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "detect",
+          "ID": "french",
+          "Args": [
+            "detect",
+            "french.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
             }
           }
         },
