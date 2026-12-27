@@ -11,6 +11,7 @@ This page is part of [First-party providers](../providers.md).
 | `ddrescue` | external | `ddrescue` | none | none | Rescue data from damaged regular files, and map, resume, or fill the copy | Distilled; verified with `just distill verify` |
 | `detox` | external | `detox` | none | none | Clean filenames, preview renames, and inspect cleaning sequences | Distilled; verified with `just distill verify` |
 | `duf` | external | `duf` | none | none | Show the space and inodes of mounted filesystems, and list mounts with their options | Distilled; verified with `just distill verify` |
+| `duplicity` | external | `duplicity`, `gpg` | none | none | Back up local folders, verify data, restore versions and retain selected chains in a copy | Distilled; verify with `just distill verify` |
 | `dust` | external | `dust` | none | none | Find what takes disk space, the largest files and folders, file types, file counts, and newest times | Distilled; verified with `just distill verify` |
 | `fd` | external | `fd` | none | none | Find local files and folders, list their details, and print their paths through a template | Distilled; verified with `just distill verify` |
 | `file` | external | `bzip2`, `file`, `gzip`, `sha256sum`, `xz` | none | none | Identify files, inspect compressed content, and compute and verify SHA-256 checksums | Distilled; verified with `just distill verify` |

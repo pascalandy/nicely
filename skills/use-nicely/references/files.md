@@ -5,6 +5,7 @@
 | `ddrescue` | Recover data from a damaged file or disk image. Resume a partial copy. |
 | `detox` | Clean filenames, preview renames, and inspect cleaning sequences. |
 | `duf` | Show free disk space, inodes, and mounts. |
+| `duplicity` | Make full or incremental backups on local disk, inspect and verify archives, recover earlier files, or prune a copy. |
 | `dust` | Find what takes disk space, the largest files and folders, file types, file counts, and newest times. |
 | `fd` | Find files by name, type, size, or date. |
 | `file` | Identify file types, encodings, extensions and Apple codes, inspect trusted compressed files, or calculate and verify SHA-256 checksums. |
