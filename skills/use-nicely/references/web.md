@@ -7,4 +7,5 @@
 | `gdal` | Inspect, convert, reproject, clip, or join maps and satellite images. Work with GeoTIFF, GeoJSON, GeoPackage, KML, shapefile, or Zarr files. Create hillshades, slopes, contour lines, viewsheds, or web map tiles from elevation models. Buffer, intersect, repair, filter, or simplify shapes. |
 | `gpsbabel` | Convert GPS tracks, routes, and waypoints between GPX, KML, FIT, TCX, GeoJSON, CSV, and other formats. Merge, filter, simplify, or split tracks. Geotag photos from a track or map the last position in an NMEA log. |
 | `monolith` | Save a local web page (path or `file:///` URL) and its assets as one HTML file. Omit selected asset types or isolate the page from the internet. |
+| `shotscraper` | Capture a local page, CSS match or two viewport sizes. Print PDF or record WebM or MP4 video. MP4 requires ffmpeg. Save HTML, accessibility, requests or HAR resources. Evaluate explicit JavaScript offline. |
 | `singlefile` | Save or print a local HTML page, archive a list of pages or follow local links in Chromium. |

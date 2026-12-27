@@ -13,4 +13,5 @@ This page is part of [First-party providers](../providers.md).
 | `gdal` | external | `gdal` | none | none | Convert, reproject, clip, analyze, and inspect maps, elevation models, and vector data with GDAL | Distilled; verified with `just distill verify` |
 | `gpsbabel` | external | `gpsbabel` | none | none | Convert, merge, filter, and inspect files of GPS data, and geotag photos | Distilled; verified with `just distill verify` |
 | `monolith` | external | `monolith` | none | none | Save a local web page (path or `file:///` URL) and its local files as one HTML file, with or without each kind of asset | Distilled; verified with `just distill verify` |
+| `shotscraper` | external | `ffmpeg`, `shot-scraper` | none | none | Capture local HTML screenshots, PDF, HTML, accessibility, JavaScript results, request logs, HAR resources and WebM or MP4 video | Distilled; verified with `just distill verify` |
 | `singlefile` | external | `single-file`, `node`, `chromium`, `sleep` | none | none | Save or print local HTML, archive a list or follow local links | Distilled; verified with `just distill verify` |
