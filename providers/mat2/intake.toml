@@ -1,0 +1,28 @@
+[[facts]]
+kind = "sourced"
+statement = "mat2 reads local files, shows metadata, lists formats and dependencies, and cleans a copy, in place or lightly. Archive policy is abort, omit or keep. Help and version describe the installation. Verbose only tunes diagnostics."
+source = "sources/help.txt"
+revision = "0.15.0"
+read = "mat2 --help, all options"
+
+[[facts]]
+kind = "sourced"
+statement = "The obsolete --no-sandbox switch warns that sandboxing has been removed."
+source = "sources/sandbox.txt"
+revision = "0.15.0"
+read = "mat2 --no-sandbox -s a.css"
+
+[[facts]]
+kind = "sourced"
+statement = "The show operation can exit zero on a truncated PNG. Check the report grammar and reject diagnostic lines."
+source = "sources/errors.txt"
+revision = "0.15.0"
+read = "mat2 -s bad.png and exit status"
+
+[[facts]]
+kind = "inference"
+statement = "Bound one call to one regular file. Validate PNG pixels, CSS comment removal and flat ZIP members before publishing. Reject other formats until their complete contents can be checked. Use private copies for every write. Keep dependency and format reports distinct from this validated subset."
+
+[[experiments]]
+command = "mat2 -s a.css"
+result = "The report identified the synthetic CSS comment as harmful data."

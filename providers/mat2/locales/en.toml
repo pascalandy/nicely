@@ -1,0 +1,71 @@
+["mat2.summary"]
+description = "Text for mat2 summary"
+other = "Inspect and remove local file metadata"
+
+["mat2.input"]
+description = "Text for mat2 input"
+other = "Local PNG, CSS or flat ZIP file"
+
+["mat2.output"]
+description = "Text for mat2 output"
+other = "Destination with the same extension"
+
+["mat2.force"]
+description = "Text for mat2 force"
+other = "Allow replacement of an existing regular file"
+
+["mat2.policy"]
+description = "Text for mat2 policy"
+other = "Abort on unknown ZIP members, omit them or keep them unchanged"
+
+["mat2.invalid"]
+description = "Text for mat2 invalid"
+other = "Invalid input, archive policy or destination"
+
+["mat2.fix"]
+description = "Text for mat2 fix"
+other = "Use a valid PNG, CSS or flat ZIP and a distinct destination of the same type, or choose inplace"
+
+["mat2.runtime"]
+description = "Text for mat2 runtime"
+other = "The operation failed or returned an unexpected result"
+
+["mat2.retry"]
+description = "Text for mat2 retry"
+other = "Check the file and installed mat2 dependencies"
+
+["mat2.saved"]
+description = "Text for mat2 saved"
+other = "Saved {{.Size}} to {{.Path}}"
+
+["mat2.plan"]
+description = "Text for mat2 plan"
+other = "Would clean {{.Path}}"
+
+["mat2.report"]
+description = "Text for mat2 report"
+other = "{{.Report}}"
+
+["mat2.clean"]
+description = "Text for mat2 clean"
+other = "Remove metadata into a separate file"
+
+["mat2.lightweight"]
+description = "Text for mat2 lightweight"
+other = "Remove some PNG metadata without reencoding pixels"
+
+["mat2.inplace"]
+description = "Text for mat2 inplace"
+other = "Clean and replace one original file"
+
+["mat2.show"]
+description = "Text for mat2 show"
+other = "Read metadata detectable by mat2"
+
+["mat2.formats"]
+description = "Text for mat2 formats"
+other = "List formats known to the installed mat2"
+
+["mat2.dependencies"]
+description = "Text for mat2 dependencies"
+other = "Check installed mat2 dependencies"

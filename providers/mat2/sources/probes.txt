@@ -1,0 +1,9 @@
+mat2 0.15.0
+[+] Metadata for a.css:
+    harmful data: secret
+[+] Supported formats:
+  - application/epub+zip (.epub)
+[-] something went wrong when processing bad.png: error while reading from input stream
+Dependencies for mat2 0.15.0:
+- Cairo: yes
+- Exiftool: yes (optional)

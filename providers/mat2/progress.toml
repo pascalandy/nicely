@@ -1,0 +1,97 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "8814a764de20ce3d8498a7eebd951ec8389e84eedb701796dc973f11bf81f018"
+
+[[jobs]]
+id = "clean"
+source = "mat2"
+flags = []
+class = "command"
+wave = 1
+command = "mat2 clean"
+owner = "codex"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
+
+[[jobs]]
+id = "lightweight"
+source = "mat2"
+flags = ["--lightweight"]
+class = "command"
+wave = 1
+command = "mat2 lightweight"
+owner = "codex"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
+
+[[jobs]]
+id = "inplace"
+source = "mat2"
+flags = ["--inplace"]
+class = "command"
+wave = 1
+command = "mat2 inplace"
+owner = "codex"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
+
+[[jobs]]
+id = "show"
+source = "mat2"
+flags = ["--show"]
+class = "command"
+wave = 1
+command = "mat2 show"
+owner = "codex"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
+
+[[jobs]]
+id = "formats"
+source = "mat2"
+flags = ["--list"]
+class = "command"
+wave = 1
+command = "mat2 formats"
+owner = "codex"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
+
+[[jobs]]
+id = "dependencies"
+source = "mat2"
+flags = ["--check-dependencies"]
+class = "command"
+wave = 1
+command = "mat2 dependencies"
+owner = "codex"
+status = "tested"
+tool_version = "0.15.0"
+evidence = "providers/mat2/live.json"
+
+[[jobs]]
+id = "help"
+source = "mat2"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "mat2"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sandbox"
+source = "mat2"
+flags = ["--no-sandbox"]
+status = "out-of-scope"
+reason = "deprecated"

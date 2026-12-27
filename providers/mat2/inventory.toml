@@ -1,0 +1,164 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "mat2"
+executable = "mat2"
+public_name = "mat2"
+version = "0.15.0"
+
+[[programs]]
+executable = "exiftool"
+version = "13.68"
+
+[[programs]]
+executable = "perl"
+version = "5.44.0*"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.15.0"
+location = "sources/help.txt"
+sha256 = "7369e44a97f226f664979374b7db642be59fc9a6f34ba822b8ebc20e9bf5158f"
+items = ["clean", "lightweight", "inplace", "show", "formats", "dependencies", "help", "version", "sandbox", "unknown-members"]
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lightweight"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "inplace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "formats"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dependencies"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sandbox"
+class = "command"
+depends_on = []
+reason = "deprecated"
+
+[[coverage]]
+id = "clean"
+source_id = "help"
+kind = "operation"
+source = "mat2"
+flags = []
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "lightweight"
+source_id = "help"
+kind = "operation"
+source = "mat2"
+flags = ["--lightweight"]
+target = "result"
+job = "lightweight"
+
+[[coverage]]
+id = "inplace"
+source_id = "help"
+kind = "operation"
+source = "mat2"
+flags = ["--inplace"]
+target = "result"
+job = "inplace"
+
+[[coverage]]
+id = "show"
+source_id = "help"
+kind = "operation"
+source = "mat2"
+flags = ["--show"]
+target = "result"
+job = "show"
+
+[[coverage]]
+id = "formats"
+source_id = "help"
+kind = "operation"
+source = "mat2"
+flags = ["--list"]
+target = "result"
+job = "formats"
+
+[[coverage]]
+id = "dependencies"
+source_id = "help"
+kind = "operation"
+source = "mat2"
+flags = ["--check-dependencies"]
+target = "result"
+job = "dependencies"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "mat2"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "mat2"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "sandbox"
+source_id = "help"
+kind = "operation"
+source = "mat2"
+flags = ["--no-sandbox"]
+target = "exclusion"
+job = "sandbox"
+
+[[coverage]]
+id = "unknown-members"
+source_id = "help"
+kind = "flag"
+source = "mat2"
+flags = ["--unknown-members"]
+target = "parameter"
+job = "clean"
+name = "unknown-members"
+assertion = "unknown-members"

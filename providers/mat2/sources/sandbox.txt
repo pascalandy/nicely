@@ -1,0 +1,4 @@
+/usr/sbin/mat2:192: DeprecationWarning: sandboxing support has been removed
+  warnings.warn("sandboxing support has been removed", DeprecationWarning)
+[+] Metadata for a.css:
+    harmful data: secret
