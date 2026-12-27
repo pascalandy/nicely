@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "c5152b8d49601cb2771eee9bdeaf0e21caa61d02f916dd238e3c693b43d21706"
-request = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+inventory_sha256 = "b319e317a339142657da1d8b308a43fa97010eb5a6f12012691a114f0551045a"
+request = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
+previous_sha256 = "543e5239272df3bc7b42220b3c1c08f927c4311c6bb2618cf6b16fc91ea04c51"
+approval = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[waves]]
 id = 1
-chosen = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+chosen = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 selected = ["db-create", "db-edit", "db-info", "ls", "search", "show", "show-attachments", "show-totp", "add", "edit", "mv", "mkdir", "rm", "rmdir", "attachment-import", "attachment-export", "attachment-rm", "merge", "merge-preview", "export-xml", "export-csv", "export-html", "import", "generate", "diceware", "estimate"]

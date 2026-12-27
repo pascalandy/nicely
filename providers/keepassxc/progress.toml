@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "543e5239272df3bc7b42220b3c1c08f927c4311c6bb2618cf6b16fc91ea04c51"
+selection_sha256 = "2a1030a9e3923dc4dcb894f1a89f9f9c70d86750d9977492ec7f1edfe96273a2"
 
 [[jobs]]
 id = "db-create"
@@ -321,7 +321,7 @@ source = "open"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "close"
@@ -329,7 +329,7 @@ source = "close"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "exit"
@@ -337,7 +337,7 @@ source = "exit"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "quit"
@@ -345,7 +345,7 @@ source = "quit"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "clip"
@@ -353,7 +353,7 @@ source = "clip"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "analyze"
@@ -361,7 +361,7 @@ source = "analyze"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "yubikey"
@@ -369,7 +369,7 @@ source = "keepassxc-cli"
 flags = ["-y"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "help"

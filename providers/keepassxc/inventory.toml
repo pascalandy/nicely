@@ -158,49 +158,49 @@ id = "open"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "close"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "exit"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "quit"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "clip"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "analyze"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "yubikey"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+quote = "keepassxc ; oui, livrer sans la session interactive, le presse-papiers, l'analyse des mots de passe compromis ni la YubiKey, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "help"
