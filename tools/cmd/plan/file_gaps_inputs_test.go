@@ -6,7 +6,6 @@ var missingInputs = map[string]string{
 	"autoeditor":      "desc, info media, levels, preview, subdump, whisper transcribe",
 	"beancount":       "check, context, linked, missing-open, region",
 	"buku":            "list, search, tagged",
-	"bun":             "add, install, remove, update",
 	"chromaprint":     "chunks, fingerprint",
 	"cjxl":            "benchmark",
 	"clamav":          "inspect, scan, scan-list",

@@ -68,11 +68,21 @@ func local(op string) provider.Handler {
 		if problem != nil {
 			return *problem
 		}
-		provider.PrintLine(call, call.Printer.T("bun.transition", fields{"Name": result.Name, "Before": result.Before, "After": result.After}))
-		return contract.Outcome{Data: fields{
-			"name": result.Name, "before": result.Before, "after": result.After,
-			"installed_before": result.Before != "", "installed_after": result.After != "",
-			"version_changed": result.Before != result.After,
-		}}
+		output := call.Args[len(call.Args)-1]
+		data := fields{"output": output}
+		key := "bun.saved"
+		if call.Flags["dry-run"] == "true" {
+			key = "bun.plan"
+			data["dry_run"] = true
+			data["pending_checks"] = provider.PendingWrite(call.Printer, false)
+		} else if op != "install" {
+			data["name"] = result.Name
+			data["before"] = result.Before
+			data["after"] = result.After
+			data["version_changed"] = result.Before != result.After
+			data["installed_after"] = result.After != ""
+		}
+		provider.PrintLine(call, call.Printer.T(key, fields{"Path": provider.Display(output)}))
+		return contract.Outcome{Data: data}
 	}
 }

@@ -5,8 +5,52 @@
     "bun.lock": "eyJsb2NrZmlsZVZlcnNpb24iOjEsIndvcmtzcGFjZXMiOnsiIjp7Im5hbWUiOiJ0aW55IiwiZGVwZW5kZW5jaWVzIjp7ImRlbW8iOiIxLjAuMCJ9fX0sInBhY2thZ2VzIjp7ImRlbW8iOlsiZGVtb0AxLjAuMCIsIiIse30sIiJdfX0K",
     "node_modules/demo/package.json": "eyJuYW1lIjoiZGVtbyIsInZlcnNpb24iOiIxLjAuMCJ9Cg==",
     "taken": "a2VlcA==",
-    "old.json": "eyJuYW1lIjogInFhLWRlcCIsICJ2ZXJzaW9uIjogIjEuMC4wIn0=",
-    "new.json": "eyJuYW1lIjogInFhLWRlcCIsICJ2ZXJzaW9uIjogIjEuMS4wIn0="
+    "install-alpha/keep-alpha-3.0.0.tgz": "H4sICKmOMWsC/2tlZXAtYWxwaGEtMy4wLjAudGd6AO3UQW+CMBwF8J79FE3PCmUyDtvVg4dFkyln02CdHdA2tCwmxu9ugW0HL142Y+L7Xf7klaRJ4dWKohQfMrbDjD6d0eSP8SBL034Gl5Mn2dPvc58nIXkmlJMbaJ0XTdiePKYj06KW7IWyUko7EZXdCzam7Es2ThndLUwjHvEuq4XqA6W38hD+lC5zRaOsdyE+MmucVzqcZ1V1r3nTFnu6mi/zt9lmsVxv3vMFO50I3JHv3sc/3/Q/9rjWfz7NLvvPeYr+34I8WNN4upU70Vaesv4CoEPlX0foBwAAAAAAAAAAAAAAAAAAAMC9OwMPx1jZACgAAA==",
+    "install-alpha/change-1.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0xLjAuMC50Z3oA7dOxasMwFAVQzfkKoTk4z8T10K4dOpQE2mQOD0eN1TqSsOQSCPn3yE7boR26tCGQe5YnLgKBpOu5euONnvjTzF6Ds+KPUVIWxTCT75Pym/JrPeR5Xk5JSBJn0IXIbTpeXKe9srzV6laqqma70Wos1btug3G2D/OMMuqzLZshMHatd+mX9FmoWuNjSPFeeReisekum6bfFl1X1fL5Yb58vF/N5ovV03KmDgcBF+aj95PPd/2PM37rP01/9J+oQP/PQe+8a6Nc6xfumigVN75mear93Qj9AAAAAAAAAAAAAAAAAAAAALh0R1X7dfEAKAAA",
+    "install-alpha/package.json": "eyJuYW1lIjogInNhbWUtcHJvamVjdCIsICJ2ZXJzaW9uIjogIjEuMC4wIiwgInByaXZhdGUiOiB0cnVlLCAic2NyaXB0cyI6IHsicG9zdGluc3RhbGwiOiAidG91Y2ggU0hPVUxEX05PVF9SVU4ifSwgImRlcGVuZGVuY2llcyI6IHsia2VlcC1hbHBoYSI6ICJmaWxlOi4va2VlcC1hbHBoYS0zLjAuMC50Z3oiLCAiY2hhbmdlIjogImZpbGU6Li9jaGFuZ2UtMS4wLjAudGd6In0sICJkZXNjcmlwdGlvbiI6ICJyZXRhaW4gYWxwaGEifQ==",
+    "install-alpha/sentinel.txt": "cmV0YWluIGFscGhh",
+    "install-alpha/src/main.ts": "ZXhwb3J0IGNvbnN0IGxhYmVsID0gImFscGhhIg==",
+    "install-beta/keep-beta-3.0.0.tgz": "H4sICKmOMWsC/2tlZXAtYmV0YS0zLjAuMC50Z3oA7dSxbsIwFAVQz/0Ky3MbnBIytGuHDhVIbZmRCY/WJdhW7FRIiH+vHQoDC0uLInHP8qKrSE+KfeNUtVIfNHD7mX15a9gfk1FZFN2MTqfMy/z43OV5Xt4XjEt2Aa0Pqonr2XXaCqPWJB64WBG5uzkFJW65+KbGa2tSPsxkJlO2VroLtFnQJl6UlPmq0S74GG+Fsz5oEz9nXafXgm2rT/72PJm+PM3Gk/fZ63QsdjsGffLb+8HhUP9jx7n+y+HotP8xQ/8vgTbONoEvaKnaOnCRfgB8X/nHG9QDAAAAAAAAAAAAAAAAAAAAoPd+AIY+nYIAKAAA",
+    "install-beta/change-1.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0xLjAuMC50Z3oA7dM9CwIhHAZw5z6FOMflUd1Qa0NDFPQyh11W1qVyehFE3z3vehlaWiqCnt/ylwdBUB8r0p1Yy4a9zmjrjCZvxoOk1apm8Dx53E4e6yqP46TJCeXkCwrnRR6OJ//pxLTYS9ahLN0IvZasTtlB5k4ZXYZxxCNeZnuhqkDppTyGX1JmLs2V9S7EJ2aN80qHu8yycps3Rbqhk/5oNujNh6PpfDwbsvOZwI+59b5xf9dPnPGq/7zZfu5/yND/b5BHa3JPl3IlisxTtpBe0GvruzXUAwAAAAAAAAAAAAAAAAAAAODnXQCi3MdWACgAAA==",
+    "install-beta/package.json": "eyJuYW1lIjogInNhbWUtcHJvamVjdCIsICJ2ZXJzaW9uIjogIjEuMC4wIiwgInByaXZhdGUiOiB0cnVlLCAic2NyaXB0cyI6IHsicG9zdGluc3RhbGwiOiAidG91Y2ggU0hPVUxEX05PVF9SVU4ifSwgImRlcGVuZGVuY2llcyI6IHsia2VlcC1iZXRhIjogImZpbGU6Li9rZWVwLWJldGEtMy4wLjAudGd6IiwgImNoYW5nZSI6ICJmaWxlOi4vY2hhbmdlLTEuMC4wLnRneiJ9LCAiZGVzY3JpcHRpb24iOiAicmV0YWluIGJldGEifQ==",
+    "install-beta/sentinel.txt": "cmV0YWluIGJldGE=",
+    "install-beta/src/main.ts": "ZXhwb3J0IGNvbnN0IGxhYmVsID0gImJldGEi",
+    "add-alpha/keep-alpha-3.0.0.tgz": "H4sICKmOMWsC/2tlZXAtYWxwaGEtMy4wLjAudGd6AO3UQW+CMBwF8J79FE3PCmUyDtvVg4dFkyln02CdHdA2tCwmxu9ugW0HL142Y+L7Xf7klaRJ4dWKohQfMrbDjD6d0eSP8SBL034Gl5Mn2dPvc58nIXkmlJMbaJ0XTdiePKYj06KW7IWyUko7EZXdCzam7Es2ThndLUwjHvEuq4XqA6W38hD+lC5zRaOsdyE+MmucVzqcZ1V1r3nTFnu6mi/zt9lmsVxv3vMFO50I3JHv3sc/3/Q/9rjWfz7NLvvPeYr+34I8WNN4upU70Vaesv4CoEPlX0foBwAAAAAAAAAAAAAAAAAAAMC9OwMPx1jZACgAAA==",
+    "add-alpha/change-2.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0yLjAuMC50Z3oA7dMxSwMxGAbgzP6KkLlcv7PnDbp2cJAWrJ3LxzX2Uq9JuOSkUPrfzV3VQQcXLQXfZ/nCSyCQ5PVcvfBGj/1pZtvgrPhllJRFMczk66T8pvxcD3melxMSksQZdCFym44X/9NBWd5pdStVVbPdaDWS6lW3wTjbh9cZZdRnOzZDYOxa79Mv6bNQtcbHkOKD8i5EY9NdNk2/LbququXifr58mK5m86fV43KmjkcBF+a99+OPd/2LM37qP02+9Z+oQP/PQe+9a6Nc62fumigVN75mear93RX6AQAAAAAAAAAAAAAAAAAAAHDp3gBsl1zcACgAAA==",
+    "add-alpha/package.json": "eyJuYW1lIjogInNhbWUtcHJvamVjdCIsICJ2ZXJzaW9uIjogIjEuMC4wIiwgInByaXZhdGUiOiB0cnVlLCAic2NyaXB0cyI6IHsicG9zdGluc3RhbGwiOiAidG91Y2ggU0hPVUxEX05PVF9SVU4ifSwgImRlcGVuZGVuY2llcyI6IHsia2VlcC1hbHBoYSI6ICJmaWxlOi4va2VlcC1hbHBoYS0zLjAuMC50Z3oifSwgImRlc2NyaXB0aW9uIjogInJldGFpbiBhbHBoYSJ9",
+    "add-alpha/sentinel.txt": "cmV0YWluIGFscGhh",
+    "add-alpha/src/main.ts": "ZXhwb3J0IGNvbnN0IGxhYmVsID0gImFscGhhIg==",
+    "add-beta/keep-beta-3.0.0.tgz": "H4sICKmOMWsC/2tlZXAtYmV0YS0zLjAuMC50Z3oA7dSxbsIwFAVQz/0Ky3MbnBIytGuHDhVIbZmRCY/WJdhW7FRIiH+vHQoDC0uLInHP8qKrSE+KfeNUtVIfNHD7mX15a9gfk1FZFN2MTqfMy/z43OV5Xt4XjEt2Aa0Pqonr2XXaCqPWJB64WBG5uzkFJW65+KbGa2tSPsxkJlO2VroLtFnQJl6UlPmq0S74GG+Fsz5oEz9nXafXgm2rT/72PJm+PM3Gk/fZ63QsdjsGffLb+8HhUP9jx7n+y+HotP8xQ/8vgTbONoEvaKnaOnCRfgB8X/nHG9QDAAAAAAAAAAAAAAAAAAAAoPd+AIY+nYIAKAAA",
+    "add-beta/change-2.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0yLjAuMC50Z3oA7dNBa8IwHAXwnPcpQs5S01l70KuHHUYLcz1L1sYaV5PQpEMQv/vSuu3Qyy5ThL3f5R8egUCSZ0X5Lmo5tZcZ7Z3R5I/xIE2SYQbjyeN5+rMe8jhOZ5xQTm6gc1604XjyP52YFgfJFpSVO6FrySaUfcjWKaP78DHiEe+zg1BDoHQlj+GX9JkrW2W9C/GJWeO80uEum6bf5k1X7uj6KS+eV5ssf928FBk7nwncma/eT7/f9Rpn/NZ/PpuP+x8y9P8W5NGa1tNKbkXXeMrepBf00vrlA+oBAAAAAAAAAAAAAAAAAAAAcPc+AWS5CZ4AKAAA",
+    "add-beta/package.json": "eyJuYW1lIjogInNhbWUtcHJvamVjdCIsICJ2ZXJzaW9uIjogIjEuMC4wIiwgInByaXZhdGUiOiB0cnVlLCAic2NyaXB0cyI6IHsicG9zdGluc3RhbGwiOiAidG91Y2ggU0hPVUxEX05PVF9SVU4ifSwgImRlcGVuZGVuY2llcyI6IHsia2VlcC1iZXRhIjogImZpbGU6Li9rZWVwLWJldGEtMy4wLjAudGd6In0sICJkZXNjcmlwdGlvbiI6ICJyZXRhaW4gYmV0YSJ9",
+    "add-beta/sentinel.txt": "cmV0YWluIGJldGE=",
+    "add-beta/src/main.ts": "ZXhwb3J0IGNvbnN0IGxhYmVsID0gImJldGEi",
+    "remove-alpha/keep-alpha-3.0.0.tgz": "H4sICKmOMWsC/2tlZXAtYWxwaGEtMy4wLjAudGd6AO3UQW+CMBwF8J79FE3PCmUyDtvVg4dFkyln02CdHdA2tCwmxu9ugW0HL142Y+L7Xf7klaRJ4dWKohQfMrbDjD6d0eSP8SBL034Gl5Mn2dPvc58nIXkmlJMbaJ0XTdiePKYj06KW7IWyUko7EZXdCzam7Es2ThndLUwjHvEuq4XqA6W38hD+lC5zRaOsdyE+MmucVzqcZ1V1r3nTFnu6mi/zt9lmsVxv3vMFO50I3JHv3sc/3/Q/9rjWfz7NLvvPeYr+34I8WNN4upU70Vaesv4CoEPlX0foBwAAAAAAAAAAAAAAAAAAAMC9OwMPx1jZACgAAA==",
+    "remove-alpha/change-1.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0xLjAuMC50Z3oA7dOxasMwFAVQzfkKoTk4z8T10K4dOpQE2mQOD0eN1TqSsOQSCPn3yE7boR26tCGQe5YnLgKBpOu5euONnvjTzF6Ds+KPUVIWxTCT75Pym/JrPeR5Xk5JSBJn0IXIbTpeXKe9srzV6laqqma70Wos1btug3G2D/OMMuqzLZshMHatd+mX9FmoWuNjSPFeeReisekum6bfFl1X1fL5Yb58vF/N5ovV03KmDgcBF+aj95PPd/2PM37rP01/9J+oQP/PQe+8a6Nc6xfumigVN75mear93Qj9AAAAAAAAAAAAAAAAAAAAALh0R1X7dfEAKAAA",
+    "remove-alpha/package.json": "eyJuYW1lIjogInNhbWUtcHJvamVjdCIsICJ2ZXJzaW9uIjogIjEuMC4wIiwgInByaXZhdGUiOiB0cnVlLCAic2NyaXB0cyI6IHsicG9zdGluc3RhbGwiOiAidG91Y2ggU0hPVUxEX05PVF9SVU4ifSwgImRlcGVuZGVuY2llcyI6IHsia2VlcC1hbHBoYSI6ICJmaWxlOi4va2VlcC1hbHBoYS0zLjAuMC50Z3oiLCAiY2hhbmdlIjogImZpbGU6Li9jaGFuZ2UtMS4wLjAudGd6In0sICJkZXNjcmlwdGlvbiI6ICJyZXRhaW4gYWxwaGEifQ==",
+    "remove-alpha/sentinel.txt": "cmV0YWluIGFscGhh",
+    "remove-alpha/src/main.ts": "ZXhwb3J0IGNvbnN0IGxhYmVsID0gImFscGhhIg==",
+    "remove-beta/keep-beta-3.0.0.tgz": "H4sICKmOMWsC/2tlZXAtYmV0YS0zLjAuMC50Z3oA7dSxbsIwFAVQz/0Ky3MbnBIytGuHDhVIbZmRCY/WJdhW7FRIiH+vHQoDC0uLInHP8qKrSE+KfeNUtVIfNHD7mX15a9gfk1FZFN2MTqfMy/z43OV5Xt4XjEt2Aa0Pqonr2XXaCqPWJB64WBG5uzkFJW65+KbGa2tSPsxkJlO2VroLtFnQJl6UlPmq0S74GG+Fsz5oEz9nXafXgm2rT/72PJm+PM3Gk/fZ63QsdjsGffLb+8HhUP9jx7n+y+HotP8xQ/8vgTbONoEvaKnaOnCRfgB8X/nHG9QDAAAAAAAAAAAAAAAAAAAAoPd+AIY+nYIAKAAA",
+    "remove-beta/change-1.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0xLjAuMC50Z3oA7dM9CwIhHAZw5z6FOMflUd1Qa0NDFPQyh11W1qVyehFE3z3vehlaWiqCnt/ylwdBUB8r0p1Yy4a9zmjrjCZvxoOk1apm8Dx53E4e6yqP46TJCeXkCwrnRR6OJ//pxLTYS9ahLN0IvZasTtlB5k4ZXYZxxCNeZnuhqkDppTyGX1JmLs2V9S7EJ2aN80qHu8yycps3Rbqhk/5oNujNh6PpfDwbsvOZwI+59b5xf9dPnPGq/7zZfu5/yND/b5BHa3JPl3IlisxTtpBe0GvruzXUAwAAAAAAAAAAAAAAAAAAAODnXQCi3MdWACgAAA==",
+    "remove-beta/package.json": "eyJuYW1lIjogInNhbWUtcHJvamVjdCIsICJ2ZXJzaW9uIjogIjEuMC4wIiwgInByaXZhdGUiOiB0cnVlLCAic2NyaXB0cyI6IHsicG9zdGluc3RhbGwiOiAidG91Y2ggU0hPVUxEX05PVF9SVU4ifSwgImRlcGVuZGVuY2llcyI6IHsia2VlcC1iZXRhIjogImZpbGU6Li9rZWVwLWJldGEtMy4wLjAudGd6IiwgImNoYW5nZSI6ICJmaWxlOi4vY2hhbmdlLTEuMC4wLnRneiJ9LCAiZGVzY3JpcHRpb24iOiAicmV0YWluIGJldGEifQ==",
+    "remove-beta/sentinel.txt": "cmV0YWluIGJldGE=",
+    "remove-beta/src/main.ts": "ZXhwb3J0IGNvbnN0IGxhYmVsID0gImJldGEi",
+    "update-alpha/keep-alpha-3.0.0.tgz": "H4sICKmOMWsC/2tlZXAtYWxwaGEtMy4wLjAudGd6AO3UQW+CMBwF8J79FE3PCmUyDtvVg4dFkyln02CdHdA2tCwmxu9ugW0HL142Y+L7Xf7klaRJ4dWKohQfMrbDjD6d0eSP8SBL034Gl5Mn2dPvc58nIXkmlJMbaJ0XTdiePKYj06KW7IWyUko7EZXdCzam7Es2ThndLUwjHvEuq4XqA6W38hD+lC5zRaOsdyE+MmucVzqcZ1V1r3nTFnu6mi/zt9lmsVxv3vMFO50I3JHv3sc/3/Q/9rjWfz7NLvvPeYr+34I8WNN4upU70Vaesv4CoEPlX0foBwAAAAAAAAAAAAAAAAAAAMC9OwMPx1jZACgAAA==",
+    "update-alpha/change-1.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0xLjAuMC50Z3oA7dOxasMwFAVQzfkKoTk4z8T10K4dOpQE2mQOD0eN1TqSsOQSCPn3yE7boR26tCGQe5YnLgKBpOu5euONnvjTzF6Ds+KPUVIWxTCT75Pym/JrPeR5Xk5JSBJn0IXIbTpeXKe9srzV6laqqma70Wos1btug3G2D/OMMuqzLZshMHatd+mX9FmoWuNjSPFeeReisekum6bfFl1X1fL5Yb58vF/N5ovV03KmDgcBF+aj95PPd/2PM37rP01/9J+oQP/PQe+8a6Nc6xfumigVN75mear93Qj9AAAAAAAAAAAAAAAAAAAAALh0R1X7dfEAKAAA",
+    "update-alpha/change-2.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0yLjAuMC50Z3oA7dMxSwMxGAbgzP6KkLlcv7PnDbp2cJAWrJ3LxzX2Uq9JuOSkUPrfzV3VQQcXLQXfZ/nCSyCQ5PVcvfBGj/1pZtvgrPhllJRFMczk66T8pvxcD3melxMSksQZdCFym44X/9NBWd5pdStVVbPdaDWS6lW3wTjbh9cZZdRnOzZDYOxa79Mv6bNQtcbHkOKD8i5EY9NdNk2/LbququXifr58mK5m86fV43KmjkcBF+a99+OPd/2LM37qP02+9Z+oQP/PQe+9a6Nc62fumigVN75mear93RX6AQAAAAAAAAAAAAAAAAAAAHDp3gBsl1zcACgAAA==",
+    "update-alpha/package.json": "eyJuYW1lIjogInNhbWUtcHJvamVjdCIsICJ2ZXJzaW9uIjogIjEuMC4wIiwgInByaXZhdGUiOiB0cnVlLCAic2NyaXB0cyI6IHsicG9zdGluc3RhbGwiOiAidG91Y2ggU0hPVUxEX05PVF9SVU4ifSwgImRlcGVuZGVuY2llcyI6IHsia2VlcC1hbHBoYSI6ICJmaWxlOi4va2VlcC1hbHBoYS0zLjAuMC50Z3oiLCAiY2hhbmdlIjogImZpbGU6Li9jaGFuZ2UtMS4wLjAudGd6In0sICJkZXNjcmlwdGlvbiI6ICJyZXRhaW4gYWxwaGEifQ==",
+    "update-alpha/sentinel.txt": "cmV0YWluIGFscGhh",
+    "update-alpha/src/main.ts": "ZXhwb3J0IGNvbnN0IGxhYmVsID0gImFscGhhIg==",
+    "update-beta/keep-beta-3.0.0.tgz": "H4sICKmOMWsC/2tlZXAtYmV0YS0zLjAuMC50Z3oA7dSxbsIwFAVQz/0Ky3MbnBIytGuHDhVIbZmRCY/WJdhW7FRIiH+vHQoDC0uLInHP8qKrSE+KfeNUtVIfNHD7mX15a9gfk1FZFN2MTqfMy/z43OV5Xt4XjEt2Aa0Pqonr2XXaCqPWJB64WBG5uzkFJW65+KbGa2tSPsxkJlO2VroLtFnQJl6UlPmq0S74GG+Fsz5oEz9nXafXgm2rT/72PJm+PM3Gk/fZ63QsdjsGffLb+8HhUP9jx7n+y+HotP8xQ/8vgTbONoEvaKnaOnCRfgB8X/nHG9QDAAAAAAAAAAAAAAAAAAAAoPd+AIY+nYIAKAAA",
+    "update-beta/change-1.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0xLjAuMC50Z3oA7dM9CwIhHAZw5z6FOMflUd1Qa0NDFPQyh11W1qVyehFE3z3vehlaWiqCnt/ylwdBUB8r0p1Yy4a9zmjrjCZvxoOk1apm8Dx53E4e6yqP46TJCeXkCwrnRR6OJ//pxLTYS9ahLN0IvZasTtlB5k4ZXYZxxCNeZnuhqkDppTyGX1JmLs2V9S7EJ2aN80qHu8yycps3Rbqhk/5oNujNh6PpfDwbsvOZwI+59b5xf9dPnPGq/7zZfu5/yND/b5BHa3JPl3IlisxTtpBe0GvruzXUAwAAAAAAAAAAAAAAAAAAAODnXQCi3MdWACgAAA==",
+    "update-beta/change-2.0.0.tgz": "H4sICKmOMWsC/2NoYW5nZS0yLjAuMC50Z3oA7dNBa8IwHAXwnPcpQs5S01l70KuHHUYLcz1L1sYaV5PQpEMQv/vSuu3Qyy5ThL3f5R8egUCSZ0X5Lmo5tZcZ7Z3R5I/xIE2SYQbjyeN5+rMe8jhOZ5xQTm6gc1604XjyP52YFgfJFpSVO6FrySaUfcjWKaP78DHiEe+zg1BDoHQlj+GX9JkrW2W9C/GJWeO80uEum6bf5k1X7uj6KS+eV5ssf928FBk7nwncma/eT7/f9Rpn/NZ/PpuP+x8y9P8W5NGa1tNKbkXXeMrepBf00vrlA+oBAAAAAAAAAAAAAAAAAAAAcPc+AWS5CZ4AKAAA",
+    "update-beta/package.json": "eyJuYW1lIjogInNhbWUtcHJvamVjdCIsICJ2ZXJzaW9uIjogIjEuMC4wIiwgInByaXZhdGUiOiB0cnVlLCAic2NyaXB0cyI6IHsicG9zdGluc3RhbGwiOiAidG91Y2ggU0hPVUxEX05PVF9SVU4ifSwgImRlcGVuZGVuY2llcyI6IHsia2VlcC1iZXRhIjogImZpbGU6Li9rZWVwLWJldGEtMy4wLjAudGd6IiwgImNoYW5nZSI6ICJmaWxlOi4vY2hhbmdlLTEuMC4wLnRneiJ9LCAiZGVzY3JpcHRpb24iOiAicmV0YWluIGJldGEifQ==",
+    "update-beta/sentinel.txt": "cmV0YWluIGJldGE=",
+    "update-beta/src/main.ts": "ZXhwb3J0IGNvbnN0IGxhYmVsID0gImJldGEi",
+    "install-beta/bun.lock": "ewogICJsb2NrZmlsZVZlcnNpb24iOiAyLAogICJjb25maWdWZXJzaW9uIjogMSwKICAid29ya3NwYWNlcyI6IHsKICAgICIiOiB7CiAgICAgICJuYW1lIjogInNhbWUtcHJvamVjdCIsCiAgICAgICJkZXBlbmRlbmNpZXMiOiB7CiAgICAgICAgImNoYW5nZSI6ICJmaWxlOi4vY2hhbmdlLTEuMC4wLnRneiIsCiAgICAgICAgImtlZXAtYmV0YSI6ICJmaWxlOi4va2VlcC1iZXRhLTMuMC4wLnRneiIsCiAgICAgIH0sCiAgICB9LAogIH0sCiAgInBhY2thZ2VzIjogewogICAgImNoYW5nZSI6IFsiY2hhbmdlQC4vY2hhbmdlLTEuMC4wLnRneiIsIHsgImhhc0luc3RhbGxTY3JpcHQiOiB0cnVlIH0sICJzaGE1MTItb0xZYW1lZEtnWE5CcTVvQlNHejh6c0ZoR0kvb2haVTNZZWV2WlhWcldybXRJMVFoWUo5MVc0a2g5b28zdjQ5ZmZQMWI3dVFjMWc5MGhMeVQ0VUJFOWc9PSJdLAoKICAgICJrZWVwLWJldGEiOiBbImtlZXAtYmV0YUAuL2tlZXAtYmV0YS0zLjAuMC50Z3oiLCB7ICJoYXNJbnN0YWxsU2NyaXB0IjogdHJ1ZSB9LCAic2hhNTEyLVkyN3pMZEZ3N2hrcjJTSFl5bmxzVkRLdG1CT1NtcWxvektac0tZVzlFOTcyc2xIRTZBZGhNbHo5dyt1WnpIeW5mb3FtYmEraFR3dHlGMmh1bmQzWUd3PT0iXSwKICB9Cn0K",
+    "add-beta/bun.lock": "ewogICJsb2NrZmlsZVZlcnNpb24iOiAyLAogICJjb25maWdWZXJzaW9uIjogMSwKICAid29ya3NwYWNlcyI6IHsKICAgICIiOiB7CiAgICAgICJuYW1lIjogInNhbWUtcHJvamVjdCIsCiAgICAgICJkZXBlbmRlbmNpZXMiOiB7CiAgICAgICAgImtlZXAtYmV0YSI6ICJmaWxlOi4va2VlcC1iZXRhLTMuMC4wLnRneiIsCiAgICAgIH0sCiAgICB9LAogIH0sCiAgInBhY2thZ2VzIjogewogICAgImtlZXAtYmV0YSI6IFsia2VlcC1iZXRhQC4va2VlcC1iZXRhLTMuMC4wLnRneiIsIHsgImhhc0luc3RhbGxTY3JpcHQiOiB0cnVlIH0sICJzaGE1MTItWTI3ekxkRnc3aGtyMlNIWXlubHNWREt0bUJPU21xbG96S1pzS1lXOUU5NzJzbEhFNkFkaE1sejl3K3Vaekh5bmZvcW1iYStoVHd0eUYyaHVuZDNZR3c9PSJdLAogIH0KfQo=",
+    "remove-beta/bun.lock": "ewogICJsb2NrZmlsZVZlcnNpb24iOiAyLAogICJjb25maWdWZXJzaW9uIjogMSwKICAid29ya3NwYWNlcyI6IHsKICAgICIiOiB7CiAgICAgICJuYW1lIjogInNhbWUtcHJvamVjdCIsCiAgICAgICJkZXBlbmRlbmNpZXMiOiB7CiAgICAgICAgImNoYW5nZSI6ICJmaWxlOi4vY2hhbmdlLTEuMC4wLnRneiIsCiAgICAgICAgImtlZXAtYmV0YSI6ICJmaWxlOi4va2VlcC1iZXRhLTMuMC4wLnRneiIsCiAgICAgIH0sCiAgICB9LAogIH0sCiAgInBhY2thZ2VzIjogewogICAgImNoYW5nZSI6IFsiY2hhbmdlQC4vY2hhbmdlLTEuMC4wLnRneiIsIHsgImhhc0luc3RhbGxTY3JpcHQiOiB0cnVlIH0sICJzaGE1MTItb0xZYW1lZEtnWE5CcTVvQlNHejh6c0ZoR0kvb2haVTNZZWV2WlhWcldybXRJMVFoWUo5MVc0a2g5b28zdjQ5ZmZQMWI3dVFjMWc5MGhMeVQ0VUJFOWc9PSJdLAoKICAgICJrZWVwLWJldGEiOiBbImtlZXAtYmV0YUAuL2tlZXAtYmV0YS0zLjAuMC50Z3oiLCB7ICJoYXNJbnN0YWxsU2NyaXB0IjogdHJ1ZSB9LCAic2hhNTEyLVkyN3pMZEZ3N2hrcjJTSFl5bmxzVkRLdG1CT1NtcWxvektac0tZVzlFOTcyc2xIRTZBZGhNbHo5dyt1WnpIeW5mb3FtYmEraFR3dHlGMmh1bmQzWUd3PT0iXSwKICB9Cn0K",
+    "update-beta/bun.lock": "ewogICJsb2NrZmlsZVZlcnNpb24iOiAyLAogICJjb25maWdWZXJzaW9uIjogMSwKICAid29ya3NwYWNlcyI6IHsKICAgICIiOiB7CiAgICAgICJuYW1lIjogInNhbWUtcHJvamVjdCIsCiAgICAgICJkZXBlbmRlbmNpZXMiOiB7CiAgICAgICAgImNoYW5nZSI6ICJmaWxlOi4vY2hhbmdlLTEuMC4wLnRneiIsCiAgICAgICAgImtlZXAtYmV0YSI6ICJmaWxlOi4va2VlcC1iZXRhLTMuMC4wLnRneiIsCiAgICAgIH0sCiAgICB9LAogIH0sCiAgInBhY2thZ2VzIjogewogICAgImNoYW5nZSI6IFsiY2hhbmdlQC4vY2hhbmdlLTEuMC4wLnRneiIsIHsgImhhc0luc3RhbGxTY3JpcHQiOiB0cnVlIH0sICJzaGE1MTItb0xZYW1lZEtnWE5CcTVvQlNHejh6c0ZoR0kvb2haVTNZZWV2WlhWcldybXRJMVFoWUo5MVc0a2g5b28zdjQ5ZmZQMWI3dVFjMWc5MGhMeVQ0VUJFOWc9PSJdLAoKICAgICJrZWVwLWJldGEiOiBbImtlZXAtYmV0YUAuL2tlZXAtYmV0YS0zLjAuMC50Z3oiLCB7ICJoYXNJbnN0YWxsU2NyaXB0IjogdHJ1ZSB9LCAic2hhNTEyLVkyN3pMZEZ3N2hrcjJTSFl5bmxzVkRLdG1CT1NtcWxvektac0tZVzlFOTcyc2xIRTZBZGhNbHo5dyt1WnpIeW5mb3FtYmEraFR3dHlGMmh1bmQzWUd3PT0iXSwKICB9Cn0K"
   },
   "Cases": [
     {
@@ -220,28 +264,186 @@
         },
         {
           "Job": "install",
-          "ID": "install",
+          "ID": "install-alpha-dry",
           "Args": [
             "install",
-            "old.json",
+            "install-alpha",
+            "install-alpha-out",
+            "--dry-run",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "installed_before": false,
-              "installed_after": true,
-              "version_changed": true
+              "dry_run": true
             },
             "Files": {
-              "package.json": {
+              "install-alpha-out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "install",
+          "ID": "install",
+          "Args": [
+            "install",
+            "install-alpha",
+            "install-alpha-out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "install-alpha/package.json": {
                 "Exists": true,
                 "Same": true
               },
-              "bun.lock": {
+              "install-alpha/sentinel.txt": {
                 "Exists": true,
                 "Same": true
               },
-              "old.json": {
+              "install-alpha-out/package.json": {
+                "Exists": true
+              },
+              "install-alpha-out/sentinel.txt": {
+                "Exists": true,
+                "Prefix": "72657461696e20616c706861"
+              },
+              "install-alpha-out/bun.lock": {
+                "Exists": true
+              },
+              "install-alpha-out/node_modules/keep-alpha/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c742022616c70686120332e302e30223b"
+              },
+              "install-alpha-out/node_modules/change/package.json": {
+                "Exists": true
+              },
+              "install-alpha-out/change-1.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d312e302e302e74677a00edd3b16ac3"
+              },
+              "install-alpha-out/keep-alpha-3.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6b6565702d616c7068612d332e302e302e74677a00ed"
+              },
+              "install-alpha-out/src/main.ts": {
+                "Exists": true,
+                "Prefix": "6578706f727420636f6e7374206c6162656c203d2022616c70686122"
+              },
+              "install-alpha-out/node_modules/keep-alpha/package.json": {
+                "Exists": true
+              },
+              "install-alpha-out/node_modules/keep-alpha/.bun-tag": {
+                "Exists": true
+              },
+              "install-alpha-out/node_modules/change/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c742022616c70686120312e302e30223b"
+              },
+              "install-alpha-out/node_modules/change/.bun-tag": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "install",
+          "ID": "install-alpha-remote",
+          "Args": [
+            "install",
+            "https://example.com/source",
+            "install-alpha-out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "install",
+          "ID": "install-beta-dry",
+          "Args": [
+            "install",
+            "install-beta",
+            "install-beta-out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "install-beta-out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "install",
+          "ID": "install-beta",
+          "Args": [
+            "install",
+            "install-beta",
+            "install-beta-out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "install-beta/package.json": {
+                "Exists": true,
+                "Same": true
+              },
+              "install-beta/sentinel.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "install-beta-out/package.json": {
+                "Exists": true
+              },
+              "install-beta-out/sentinel.txt": {
+                "Exists": true,
+                "Prefix": "72657461696e2062657461"
+              },
+              "install-beta-out/bun.lock": {
+                "Exists": true
+              },
+              "install-beta-out/node_modules/keep-beta/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c7420226265746120332e302e30223b"
+              },
+              "install-beta-out/node_modules/change/package.json": {
+                "Exists": true
+              },
+              "install-beta-out/change-1.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d312e302e302e74677a00edd33d0b02"
+              },
+              "install-beta-out/keep-beta-3.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6b6565702d626574612d332e302e302e74677a00edd4"
+              },
+              "install-beta-out/src/main.ts": {
+                "Exists": true,
+                "Prefix": "6578706f727420636f6e7374206c6162656c203d20226265746122"
+              },
+              "install-beta-out/node_modules/keep-beta/package.json": {
+                "Exists": true
+              },
+              "install-beta-out/node_modules/keep-beta/.bun-tag": {
+                "Exists": true
+              },
+              "install-beta-out/node_modules/change/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c7420226265746120312e302e30223b"
+              },
+              "install-beta-out/node_modules/change/.bun-tag": {
+                "Exists": true
+              },
+              "install-beta/bun.lock": {
                 "Exists": true,
                 "Same": true
               }
@@ -250,10 +452,11 @@
         },
         {
           "Job": "install",
-          "ID": "install-remote",
+          "ID": "install-beta-remote",
           "Args": [
             "install",
-            "https://example.com/a",
+            "https://example.com/source",
+            "install-beta-out",
             "--json"
           ],
           "Expected": {
@@ -262,16 +465,25 @@
           }
         },
         {
-          "Job": "install",
-          "ID": "install-server",
+          "Job": "add",
+          "ID": "add-alpha-dry",
           "Args": [
-            "install",
-            "http://localhost:8080/a",
+            "add",
+            "add-alpha",
+            "change-2.0.0.tgz",
+            "add-alpha-out",
+            "--dry-run",
             "--json"
           ],
           "Expected": {
-            "Exit": 2,
-            "Code": "USAGE_INVALID"
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "add-alpha-out/": {
+                "Exists": false
+              }
+            }
           }
         },
         {
@@ -279,25 +491,174 @@
           "ID": "add",
           "Args": [
             "add",
-            "old.json",
+            "add-alpha",
+            "change-2.0.0.tgz",
+            "add-alpha-out",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "installed_before": false,
               "installed_after": true,
               "version_changed": true
             },
             "Files": {
-              "package.json": {
+              "add-alpha/package.json": {
                 "Exists": true,
                 "Same": true
               },
-              "bun.lock": {
+              "add-alpha/sentinel.txt": {
                 "Exists": true,
                 "Same": true
               },
-              "old.json": {
+              "add-alpha-out/package.json": {
+                "Exists": true
+              },
+              "add-alpha-out/sentinel.txt": {
+                "Exists": true,
+                "Prefix": "72657461696e20616c706861"
+              },
+              "add-alpha-out/bun.lock": {
+                "Exists": true
+              },
+              "add-alpha-out/node_modules/keep-alpha/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c742022616c70686120332e302e30223b"
+              },
+              "add-alpha-out/node_modules/change/package.json": {
+                "Exists": true
+              },
+              "add-alpha-out/change-2.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d322e302e302e74677a00edd3314b03"
+              },
+              "add-alpha-out/keep-alpha-3.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6b6565702d616c7068612d332e302e302e74677a00ed"
+              },
+              "add-alpha-out/src/main.ts": {
+                "Exists": true,
+                "Prefix": "6578706f727420636f6e7374206c6162656c203d2022616c70686122"
+              },
+              "add-alpha-out/node_modules/keep-alpha/package.json": {
+                "Exists": true
+              },
+              "add-alpha-out/node_modules/keep-alpha/.bun-tag": {
+                "Exists": true
+              },
+              "add-alpha-out/node_modules/change/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c742022616c70686120322e302e30223b"
+              },
+              "add-alpha-out/node_modules/change/.bun-tag": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-alpha-remote",
+          "Args": [
+            "add",
+            "https://example.com/source",
+            "change-2.0.0.tgz",
+            "add-alpha-out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-beta-dry",
+          "Args": [
+            "add",
+            "add-beta",
+            "change-2.0.0.tgz",
+            "add-beta-out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "add-beta-out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-beta",
+          "Args": [
+            "add",
+            "add-beta",
+            "change-2.0.0.tgz",
+            "add-beta-out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "installed_after": true,
+              "version_changed": true
+            },
+            "Files": {
+              "add-beta/package.json": {
+                "Exists": true,
+                "Same": true
+              },
+              "add-beta/sentinel.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "add-beta-out/package.json": {
+                "Exists": true
+              },
+              "add-beta-out/sentinel.txt": {
+                "Exists": true,
+                "Prefix": "72657461696e2062657461"
+              },
+              "add-beta-out/bun.lock": {
+                "Exists": true
+              },
+              "add-beta-out/node_modules/keep-beta/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c7420226265746120332e302e30223b"
+              },
+              "add-beta-out/node_modules/change/package.json": {
+                "Exists": true
+              },
+              "add-beta-out/change-2.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d322e302e302e74677a00edd3416bc2"
+              },
+              "add-beta-out/keep-beta-3.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6b6565702d626574612d332e302e302e74677a00edd4"
+              },
+              "add-beta-out/src/main.ts": {
+                "Exists": true,
+                "Prefix": "6578706f727420636f6e7374206c6162656c203d20226265746122"
+              },
+              "add-beta-out/node_modules/change/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c7420226265746120322e302e30223b"
+              },
+              "add-beta-out/node_modules/change/.bun-tag": {
+                "Exists": true
+              },
+              "add-beta-out/node_modules/keep-beta/package.json": {
+                "Exists": true
+              },
+              "add-beta-out/node_modules/keep-beta/.bun-tag": {
+                "Exists": true
+              },
+              "add-beta/bun.lock": {
                 "Exists": true,
                 "Same": true
               }
@@ -306,10 +667,12 @@
         },
         {
           "Job": "add",
-          "ID": "add-remote",
+          "ID": "add-beta-remote",
           "Args": [
             "add",
-            "https://example.com/a",
+            "https://example.com/source",
+            "change-2.0.0.tgz",
+            "add-beta-out",
             "--json"
           ],
           "Expected": {
@@ -318,16 +681,25 @@
           }
         },
         {
-          "Job": "add",
-          "ID": "add-server",
+          "Job": "remove",
+          "ID": "remove-alpha-dry",
           "Args": [
-            "add",
-            "http://localhost:8080/a",
+            "remove",
+            "remove-alpha",
+            "change",
+            "remove-alpha-out",
+            "--dry-run",
             "--json"
           ],
           "Expected": {
-            "Exit": 2,
-            "Code": "USAGE_INVALID"
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "remove-alpha-out/": {
+                "Exists": false
+              }
+            }
           }
         },
         {
@@ -335,25 +707,160 @@
           "ID": "remove",
           "Args": [
             "remove",
-            "old.json",
+            "remove-alpha",
+            "change",
+            "remove-alpha-out",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "installed_before": true,
               "installed_after": false,
               "version_changed": true
             },
             "Files": {
-              "package.json": {
+              "remove-alpha/package.json": {
                 "Exists": true,
                 "Same": true
               },
-              "bun.lock": {
+              "remove-alpha/sentinel.txt": {
                 "Exists": true,
                 "Same": true
               },
-              "old.json": {
+              "remove-alpha-out/package.json": {
+                "Exists": true
+              },
+              "remove-alpha-out/sentinel.txt": {
+                "Exists": true,
+                "Prefix": "72657461696e20616c706861"
+              },
+              "remove-alpha-out/bun.lock": {
+                "Exists": true
+              },
+              "remove-alpha-out/node_modules/keep-alpha/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c742022616c70686120332e302e30223b"
+              },
+              "remove-alpha-out/node_modules/change/package.json": {
+                "Exists": false
+              },
+              "remove-alpha-out/change-1.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d312e302e302e74677a00edd3b16ac3"
+              },
+              "remove-alpha-out/keep-alpha-3.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6b6565702d616c7068612d332e302e302e74677a00ed"
+              },
+              "remove-alpha-out/src/main.ts": {
+                "Exists": true,
+                "Prefix": "6578706f727420636f6e7374206c6162656c203d2022616c70686122"
+              },
+              "remove-alpha-out/node_modules/keep-alpha/package.json": {
+                "Exists": true
+              },
+              "remove-alpha-out/node_modules/keep-alpha/.bun-tag": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-alpha-remote",
+          "Args": [
+            "remove",
+            "https://example.com/source",
+            "change",
+            "remove-alpha-out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-beta-dry",
+          "Args": [
+            "remove",
+            "remove-beta",
+            "change",
+            "remove-beta-out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "remove-beta-out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-beta",
+          "Args": [
+            "remove",
+            "remove-beta",
+            "change",
+            "remove-beta-out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "installed_after": false,
+              "version_changed": true
+            },
+            "Files": {
+              "remove-beta/package.json": {
+                "Exists": true,
+                "Same": true
+              },
+              "remove-beta/sentinel.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "remove-beta-out/package.json": {
+                "Exists": true
+              },
+              "remove-beta-out/sentinel.txt": {
+                "Exists": true,
+                "Prefix": "72657461696e2062657461"
+              },
+              "remove-beta-out/bun.lock": {
+                "Exists": true
+              },
+              "remove-beta-out/node_modules/keep-beta/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c7420226265746120332e302e30223b"
+              },
+              "remove-beta-out/node_modules/change/package.json": {
+                "Exists": false
+              },
+              "remove-beta-out/change-1.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d312e302e302e74677a00edd33d0b02"
+              },
+              "remove-beta-out/keep-beta-3.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6b6565702d626574612d332e302e302e74677a00edd4"
+              },
+              "remove-beta-out/src/main.ts": {
+                "Exists": true,
+                "Prefix": "6578706f727420636f6e7374206c6162656c203d20226265746122"
+              },
+              "remove-beta-out/node_modules/keep-beta/package.json": {
+                "Exists": true
+              },
+              "remove-beta-out/node_modules/keep-beta/.bun-tag": {
+                "Exists": true
+              },
+              "remove-beta/bun.lock": {
                 "Exists": true,
                 "Same": true
               }
@@ -362,10 +869,12 @@
         },
         {
           "Job": "remove",
-          "ID": "remove-remote",
+          "ID": "remove-beta-remote",
           "Args": [
             "remove",
-            "https://example.com/a",
+            "https://example.com/source",
+            "change",
+            "remove-beta-out",
             "--json"
           ],
           "Expected": {
@@ -374,16 +883,26 @@
           }
         },
         {
-          "Job": "remove",
-          "ID": "remove-server",
+          "Job": "update",
+          "ID": "update-alpha-dry",
           "Args": [
-            "remove",
-            "http://localhost:8080/a",
+            "update",
+            "update-alpha",
+            "change",
+            "change-2.0.0.tgz",
+            "update-alpha-out",
+            "--dry-run",
             "--json"
           ],
           "Expected": {
-            "Exit": 2,
-            "Code": "USAGE_INVALID"
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "update-alpha-out/": {
+                "Exists": false
+              }
+            }
           }
         },
         {
@@ -391,43 +910,84 @@
           "ID": "update",
           "Args": [
             "update",
-            "old.json",
-            "new.json",
+            "update-alpha",
+            "change",
+            "change-2.0.0.tgz",
+            "update-alpha-out",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "installed_before": true,
               "installed_after": true,
               "version_changed": true
             },
             "Files": {
-              "package.json": {
+              "update-alpha/package.json": {
                 "Exists": true,
                 "Same": true
               },
-              "bun.lock": {
+              "update-alpha/sentinel.txt": {
                 "Exists": true,
                 "Same": true
               },
-              "old.json": {
-                "Exists": true,
-                "Same": true
+              "update-alpha-out/package.json": {
+                "Exists": true
               },
-              "new.json": {
+              "update-alpha-out/sentinel.txt": {
                 "Exists": true,
-                "Same": true
+                "Prefix": "72657461696e20616c706861"
+              },
+              "update-alpha-out/bun.lock": {
+                "Exists": true
+              },
+              "update-alpha-out/node_modules/keep-alpha/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c742022616c70686120332e302e30223b"
+              },
+              "update-alpha-out/node_modules/change/package.json": {
+                "Exists": true
+              },
+              "update-alpha-out/change-1.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d312e302e302e74677a00edd3b16ac3"
+              },
+              "update-alpha-out/change-2.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d322e302e302e74677a00edd3314b03"
+              },
+              "update-alpha-out/keep-alpha-3.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6b6565702d616c7068612d332e302e302e74677a00ed"
+              },
+              "update-alpha-out/src/main.ts": {
+                "Exists": true,
+                "Prefix": "6578706f727420636f6e7374206c6162656c203d2022616c70686122"
+              },
+              "update-alpha-out/node_modules/keep-alpha/package.json": {
+                "Exists": true
+              },
+              "update-alpha-out/node_modules/keep-alpha/.bun-tag": {
+                "Exists": true
+              },
+              "update-alpha-out/node_modules/change/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c742022616c70686120322e302e30223b"
+              },
+              "update-alpha-out/node_modules/change/.bun-tag": {
+                "Exists": true
               }
             }
           }
         },
         {
           "Job": "update",
-          "ID": "update-remote",
+          "ID": "update-alpha-remote",
           "Args": [
             "update",
-            "old.json",
-            "https://example.com/a",
+            "https://example.com/source",
+            "change",
+            "change-2.0.0.tgz",
+            "update-alpha-out",
             "--json"
           ],
           "Expected": {
@@ -437,11 +997,114 @@
         },
         {
           "Job": "update",
-          "ID": "update-server",
+          "ID": "update-beta-dry",
           "Args": [
             "update",
-            "old.json",
-            "http://localhost:8080/a",
+            "update-beta",
+            "change",
+            "change-2.0.0.tgz",
+            "update-beta-out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "update-beta-out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "update",
+          "ID": "update-beta",
+          "Args": [
+            "update",
+            "update-beta",
+            "change",
+            "change-2.0.0.tgz",
+            "update-beta-out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "installed_after": true,
+              "version_changed": true
+            },
+            "Files": {
+              "update-beta/package.json": {
+                "Exists": true,
+                "Same": true
+              },
+              "update-beta/sentinel.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "update-beta-out/package.json": {
+                "Exists": true
+              },
+              "update-beta-out/sentinel.txt": {
+                "Exists": true,
+                "Prefix": "72657461696e2062657461"
+              },
+              "update-beta-out/bun.lock": {
+                "Exists": true
+              },
+              "update-beta-out/node_modules/keep-beta/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c7420226265746120332e302e30223b"
+              },
+              "update-beta-out/node_modules/change/package.json": {
+                "Exists": true
+              },
+              "update-beta-out/change-1.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d312e302e302e74677a00edd33d0b02"
+              },
+              "update-beta-out/change-2.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6368616e67652d322e302e302e74677a00edd3416bc2"
+              },
+              "update-beta-out/keep-beta-3.0.0.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b0808a98e316b02ff6b6565702d626574612d332e302e302e74677a00edd4"
+              },
+              "update-beta-out/src/main.ts": {
+                "Exists": true,
+                "Prefix": "6578706f727420636f6e7374206c6162656c203d20226265746122"
+              },
+              "update-beta-out/node_modules/change/index.js": {
+                "Exists": true,
+                "Prefix": "6578706f72742064656661756c7420226265746120322e302e30223b"
+              },
+              "update-beta-out/node_modules/change/.bun-tag": {
+                "Exists": true
+              },
+              "update-beta-out/node_modules/keep-beta/package.json": {
+                "Exists": true
+              },
+              "update-beta-out/node_modules/keep-beta/.bun-tag": {
+                "Exists": true
+              },
+              "update-beta/bun.lock": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "update",
+          "ID": "update-beta-remote",
+          "Args": [
+            "update",
+            "https://example.com/source",
+            "change",
+            "change-2.0.0.tgz",
+            "update-beta-out",
             "--json"
           ],
           "Expected": {

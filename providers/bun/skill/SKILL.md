@@ -1,6 +1,6 @@
 ---
 name: bun
-description: Bundle JS or TS, compile native programs, list installed packages, pack projects, or check install, add, remove and update in a temporary local project.
+description: Bundle JS or TS, compile native programs, list installed packages, pack projects, or install and change local dependencies in a new project copy.
 ---
 
 # Bun
@@ -14,15 +14,13 @@ Use Bun 1.4.5 locally without an account, key, or payment.
 
 Choose a fresh destination and dry-run writes first. Builds disable macros and automatic installs. A dry run checks paths and Bun availability. Only execution checks the build or archive contents.
 
-## Check local package changes
+## Work on a project copy
 
-Use a local JSON file such as `old.json` containing only `{"name":"qa-dep","version":"1.0.0"}`. Use lowercase unscoped names and numeric major.minor.patch versions. Each call creates its own temporary project and archives only this metadata. It leaves your project untouched and runs no lifecycle scripts.
+Replace the former name/version JSON arguments with a project directory and a fresh output path outside it. Use a named project with a standard JSON package.json, direct dependencies on project-relative .tgz files (./ or file:./), and optionally a matching Bun 1.4.5 text lock. Use unscoped lowercase names and numeric versions. Supply a clean source without node_modules, links, other lock formats, .npmrc or bunfig.toml. Workspaces, extra dependency groups, packages with binaries, transitive dependencies, registry lookups and remote sources are unsupported. Scripts stay disabled.
 
-- `ncly bun install old.json` installs a declared archive
-- `ncly bun add old.json` adds the archive to an empty project
-- `ncly bun remove old.json` installs the archive first and checks its removal
-- `ncly bun update old.json new.json` installs the first archive and synchronizes to the second. Give the same name and a different version. This does not discover releases
+- `ncly bun install app install-out --dry-run` previews installing declared local archives
+- `ncly bun add app change-2.0.0.tgz add-out --dry-run` previews adding an archive from the project
+- `ncly bun remove app change remove-out --dry-run` previews removing one direct dependency
+- `ncly bun update app change change-2.0.0.tgz update-out --dry-run` previews replacing one dependency with a different version of the same package
 
-With `--json`, read `name`, `before` and `after`. An empty version means the package was absent. URLs, servers, scripts, dependencies and registry requests are unsupported.
-
-`installed_before` and `installed_after` indicate whether the module was present. `version_changed` compares both version strings, including transitions to or from absence.
+Omit `--dry-run` to publish. Read `output` for the new directory. For add, remove and update, `name` identifies the dependency, `before` is the original archive version and `after` is the installed version. Empty means absent. `version_changed` compares those values and `installed_after` reports final presence. The old `installed_before` field is gone because the source is a clean tree. Install can cover many packages and returns only `output`.

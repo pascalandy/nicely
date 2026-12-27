@@ -1,9 +1,16 @@
 package bun
 
 import (
+	"archive/tar"
+	"bytes"
+	"compress/gzip"
 	"context"
+	"crypto/sha512"
+	"encoding/base64"
+	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -11,98 +18,160 @@ import (
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
-func TestLocalRefusals(t *testing.T) {
-	dir := t.TempDir()
-	t.Chdir(dir)
-	t.Setenv("PATH", t.TempDir())
-	put(t, "one.json", `{"name":"qa-dep","version":"1.0.0"}`)
-	put(t, "two.json", `{"name":"qa-dep","version":"1.1.0"}`)
-	put(t, "other.json", `{"name":"other","version":"1.1.0"}`)
-	put(t, "scripts.json", `{"name":"qa-dep","version":"1.0.0","scripts":{"install":"exit 1"}}`)
-	put(t, "registry.json", `{"name":"qa-dep","version":"1.0.0","dependencies":{"other":"latest"}}`)
-	check := func(op string, args []string, want contract.Verdict) {
-		t.Helper()
-		c := call(t, op, args...)
-		got := registry(t).Decide(Provider.Handlers[c.Path](t.Context(), c))
-		if got.Exit != want.Exit || got.Lead != want.Lead {
-			t.Fatalf("%s %v: %v", op, args, got)
-		}
+const (
+	emptyProject = `{"name":"app"}`
+	original     = `{"name":"app","dependencies":{"dep":"file:./old.tgz"}}`
+)
+
+func writeArchive(t *testing.T, path, filename, body string) string {
+	t.Helper()
+	var b bytes.Buffer
+	gz := gzip.NewWriter(&b)
+	tw := tar.NewWriter(gz)
+	if tw.WriteHeader(&tar.Header{Name: filename, Size: int64(len(body)), Mode: 0o600}) != nil {
+		t.Fatal("tar header")
 	}
-	for _, op := range []string{"install", "add", "remove", "update"} {
-		args := []string{"one.json"}
-		bad := []string{"https://example.com/a", "http://localhost:8080/a", "//example.com/a", "scripts.json", "registry.json"}
-		if op == "update" {
-			args = append(args, "two.json")
-			bad = append(bad, "one.json", "other.json")
+	if _, err := tw.Write([]byte(body)); err != nil || tw.Close() != nil || gz.Close() != nil {
+		t.Fatal("tar contents")
+	}
+	put(t, path, b.String())
+	sum := sha512.Sum512(b.Bytes())
+	return "sha512-" + base64.StdEncoding.EncodeToString(sum[:])
+}
+
+func guard(op string) func(*testing.T, []byte) providertest.FileCase {
+	return func(t *testing.T, b []byte) providertest.FileCase {
+		src := t.TempDir()
+		t.Setenv("NCLY_BUN_PARENT", "private")
+		dst := filepath.Join(t.TempDir(), "out")
+		put(t, src+"/package.json", string(b))
+		old := `{"name":"dep","version":"1.0.0"}`
+		next := `{"name":"dep","version":"2.0.0"}`
+		digest := writeArchive(t, src+"/old.tgz", "package/package.json", old)
+		replacement := writeArchive(t, src+"/new.tgz", "package/package.json", next)
+		args := []string{src}
+		ref := "file:./old.tgz"
+		switch op {
+		case "remove":
+			args = append(args, "dep")
+		case "update":
+			args = append(args, "dep", "new.tgz")
+			ref = "file:./new.tgz"
+			old = next
+			digest = replacement
+		case "add":
+			args = append(args, "new.tgz")
+			ref = "./new.tgz"
+			old = next
+			digest = replacement
 		}
-		check(op, args, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78})
-		for _, input := range bad {
-			args[len(args)-1] = input
-			check(op, args, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2})
+		script := `set -eu
+case " $* " in *" --ignore-scripts "*) ;; *) exit 1;; esac
+while [ "$1" != --cwd ]; do shift; done
+cd "$2"
+test -z "${NCLY_BUN_PARENT:-}"
+test "$HOME" = "${2%/app}/home"
+test "$TMPDIR" = "${2%/app}/tmp"
+test "$BUN_INSTALL_CACHE_DIR" = "${2%/app}/cache"
+`
+		if op == "remove" {
+			script += "echo '" + emptyProject + "' > package.json"
+		} else {
+			script += fmt.Sprintf(`/bin/mkdir -p node_modules/dep
+echo '%s' > node_modules/dep/package.json
+echo '{"name":"app","dependencies":{"dep":"%s"}}' > package.json
+echo '{"lockfileVersion":2,"configVersion":1,"workspaces":{"":{"name":"app","dependencies":{"dep":"%s"}}},"packages":{"dep":["dep@%s",{},"%s"]}}' > bun.lock
+`, old, ref, ref, strings.TrimPrefix(ref, "file:"), digest)
 		}
+		fake(t, script)
+		return providertest.FileCase{Call: call(t, op, append(args, dst)...), Protected: []string{src, filepath.Dir(dst)}, Refusal: contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}}
 	}
 }
 
-func TestLocalNoEffect(t *testing.T) {
-	t.Chdir(t.TempDir())
-	put(t, "old.json", `{"name":"qa-dep","version":"1.0.0"}`)
-	put(t, "new.json", `{"name":"qa-dep","version":"1.1.0"}`)
-	put(t, "package.json", "untouched")
-	fake(t, "exit 0")
-	for _, op := range []string{"install", "add", "remove", "update"} {
-		args := []string{"old.json"}
-		if op == "update" {
-			args = append(args, "new.json")
-		}
-		c := call(t, op, args...)
-		if v := registry(t).Decide(local(op)(t.Context(), c)); v.Lead != contract.Runtime {
-			t.Fatal(op, v)
-		}
-	}
-	if data, err := os.ReadFile("package.json"); err != nil || string(data) != "untouched" {
-		t.Fatal("caller project changed")
+func TestLocalRefusals(t *testing.T) {
+	for _, test := range []string{"registry", "remote", "transitive", "escape", "link", "archive", "tar-path", "lock", "occupied", "nested", "missing"} {
+		t.Run(test, func(t *testing.T) {
+			c := guard("install")(t, []byte(original)).Call
+			src := c.Args[0]
+			want := contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}
+			switch test {
+			case "registry", "remote", "escape":
+				ref := map[string]string{"registry": "latest", "remote": "https://example.com/a.tgz", "escape": "file:../old.tgz"}[test]
+				put(t, src+"/package.json", strings.Replace(original, "file:./old.tgz", ref, 1))
+			case "transitive":
+				writeArchive(t, src+"/old.tgz", "package/package.json", `{"name":"dep","version":"1.0.0","dependencies":{"other":"latest"}}`)
+			case "link":
+				if err := os.Symlink("package.json", src+"/link"); err != nil {
+					t.Fatal(err)
+				}
+			case "archive":
+				put(t, src+"/old.tgz", "bad")
+			case "tar-path":
+				writeArchive(t, src+"/old.tgz", "package/../package.json", original)
+			case "lock":
+				put(t, src+"/bun.lock", "{}")
+			case "nested":
+				c.Args[1] = src + "/out"
+			case "occupied":
+				put(t, c.Args[1], "keep")
+				want = contract.Verdict{Lead: "BUN_OUTPUT_EXISTS", Exit: 2}
+			case "missing":
+				t.Setenv("PATH", t.TempDir())
+				want = contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}
+			}
+			providertest.Refuses(t, Provider, c, want, src, c.Args[1])
+		})
 	}
 }
 
 func TestLocalCancel(t *testing.T) {
-	t.Chdir(t.TempDir())
-	put(t, "old.json", `{"name":"qa-dep","version":"1.0.0"}`)
+	c := guard("install")(t, []byte(original)).Call
 	marker := filepath.Join(t.TempDir(), "started")
 	fake(t, ": > '"+marker+"'\nexec /bin/sleep 10")
-	c := call(t, "install", "old.json")
-	providertest.Cancels(t, registry(t), providertest.CancelCase{Marker: marker, Signal: syscall.SIGTERM, Want: contract.Verdict{Lead: contract.Terminated, Exit: 143}, Paths: []string{"old.json"}}, func(ctx context.Context) contract.Outcome { return local("install")(ctx, c) })
+	providertest.Cancels(t, registry(t), providertest.CancelCase{Marker: marker, Signal: syscall.SIGTERM, Want: contract.Verdict{Lead: contract.Terminated, Exit: 143}, Paths: c.Args}, func(ctx context.Context) contract.Outcome { return local("install")(ctx, c) })
 }
 
-func TestLocalTemporaryProject(t *testing.T) {
-	caller := t.TempDir()
-	t.Chdir(caller)
-	scratch := t.TempDir()
-	t.Setenv("TMPDIR", scratch)
-	t.Setenv("EXPECTED_SCRATCH", scratch)
-	put(t, "old.json", `{"name":"qa-dep","version":"1.0.0"}`)
-	put(t, "package.json", "caller")
-	fake(t, `set -eu
-test "$1" = install && test "$2" = --cwd || exit 1
-root=${3%/app}
-test "${root%/*}" = "$EXPECTED_SCRATCH"
-test "$HOME" = "$root/home"
-test "$TMPDIR" = "$root/tmp"
-test "$BUN_INSTALL_CACHE_DIR" = "$root/cache"
-test -d "$HOME" && test -d "$TMPDIR" && test -d "$BUN_INSTALL_CACHE_DIR" || exit 1
-test -f "$3/package.json"
-test -f "$root/old.tgz"
-printf '%s' "$root" > observed
-exit 1`)
-	c := call(t, "install", "old.json")
-	local("install")(t.Context(), c)
-	root, err := os.ReadFile("observed")
-	if err != nil || filepath.Dir(string(root)) != scratch {
-		t.Fatalf("private project missing: %q %v", root, err)
+func TestLocalRace(t *testing.T) {
+	for _, op := range []string{"install", "add", "remove", "update"} {
+		b := original
+		if op == "add" {
+			b = emptyProject
+		}
+		c := guard(op)(t, []byte(b)).Call
+		dst := c.Args[len(c.Args)-1]
+		path := filepath.Join(os.Getenv("PATH"), "bun")
+		script, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		put(t, path, string(script)+"\n/bin/mkdir '"+dst+"'\n")
+		v := registry(t).Decide(local(op)(t.Context(), c))
+		entries, err := os.ReadDir(dst)
+		if v.Lead != "BUN_OUTPUT_EXISTS" || err != nil || len(entries) != 0 {
+			t.Fatal(op, v, err, entries)
+		}
 	}
-	if _, err = os.Stat(string(root)); !os.IsNotExist(err) {
-		t.Fatal("temporary project survived failure")
-	}
-	if data, err := os.ReadFile("package.json"); err != nil || string(data) != "caller" {
-		t.Fatal("caller project changed")
+}
+
+func TestRejectIncompleteProject(t *testing.T) {
+	for _, damage := range []string{
+		"echo '{}' > bun.lock",
+		"echo '{\"name\":\"dep\",\"version\":\"1.0.0\"}' > node_modules/dep/package.json",
+		"echo '{}' > package.json",
+		"/bin/ln -s package.json linked",
+	} {
+		t.Run(damage, func(t *testing.T) {
+			c := guard("update")(t, []byte(original)).Call
+			path := filepath.Join(os.Getenv("PATH"), "bun")
+			script, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			put(t, path, string(script)+"\n"+damage+"\n")
+			v := registry(t).Decide(local("update")(t.Context(), c))
+			if _, err := os.Lstat(c.Args[len(c.Args)-1]); v.Lead != contract.Runtime || !os.IsNotExist(err) {
+				t.Fatal(v, err)
+			}
+		})
 	}
 }
