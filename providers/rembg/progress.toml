@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "rembg remove"
-status = "implemented"
+status = "tested"
+tool_version = "2.0.98"
+evidence = "providers/rembg/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = ["-om"]
 class = "command"
 wave = 1
 command = "rembg mask"
-status = "implemented"
+status = "tested"
+tool_version = "2.0.98"
+evidence = "providers/rembg/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["-a"]
 class = "command"
 wave = 1
 command = "rembg fine"
-status = "implemented"
+status = "tested"
+tool_version = "2.0.98"
+evidence = "providers/rembg/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = ["-m"]
 class = "command"
 wave = 1
 command = "rembg remove"
-status = "implemented"
+status = "tested"
+tool_version = "2.0.98"
+evidence = "providers/rembg/live.json"
 owner = "codex"
 
 [[jobs]]
