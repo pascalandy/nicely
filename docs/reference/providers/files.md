@@ -14,6 +14,7 @@ This page is part of [First-party providers](../providers.md).
 | `fd` | external | `fd` | none | none | Find local files and folders, list their details, and print their paths through a template | Distilled; verified with `just distill verify` |
 | `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
 | `rename` | external | `perl-rename` | none | none | Rename, copy, or link many files by one rule for their names. Linux only | Distilled; verified with `just distill verify` |
+| `rmlint` | external | `rmlint` | none | none | Report duplicate and empty files, compare copies, and replay saved reports | Distilled; verified with `just distill verify` |
 | `rsync` | external | `rsync` | none | none | Copy, sync, compare, snapshot, and list local files and folders, and make batch updates | Distilled; verified with `just distill verify` |
 | `testdisk` | external | `testdisk` | none | none | List the partitions of a raw disk image file with TestDisk, and save its log | Distilled; verified with `just distill verify` |
 | `trashcli` | external | `trash-put` | none | none | Move local files and folders to the trash instead of deleting them | Distilled; verified with `just distill verify` |
