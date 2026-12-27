@@ -12,7 +12,9 @@
     "unbalanced.test": "MjAyNC0wMS0wMSBTYWxlCiAgICBhc3NldHM6Y2FzaCAgMTAgVVNECiAgICBpbmNvbWU6c2FsZXMgIC05IFVTRAo=",
     "assertion.test": "MjAyNC0wMS0wMSBTYWxlCiAgICBhc3NldHM6Y2FzaCAgMTAgVVNEID0gMTEgVVNECiAgICBpbmNvbWU6c2FsZXMK",
     "validname.test": "MjAyNC0wMS0wMSBTYWxlCiAgICBhc3NldHM6Y2FzaCAgMTAgVVNECiAgICBpbmNsdWRlZDpzYWxlcwo=",
-    "partial.test": "MjAyNC0wMi0wMyBUZXN0CiAgICBBICAzIFVTRAogICAgQiAgNCBV"
+    "partial.test": "MjAyNC0wMi0wMyBUZXN0CiAgICBBICAzIFVTRAogICAgQiAgNCBV",
+    "bang.journal": "IWluY2x1ZGUgYS5qb3VybmFsCg==",
+    "space.journal": "aW5jbHVkZcKgYS5qb3VybmFsCg=="
   },
   "Cases": [
     {
@@ -1136,6 +1138,71 @@
           "Args": [
             "catchup",
             "baseline.journal",
+            "unwritten.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "accounts",
+          "ID": "accounts-include-bang",
+          "Args": [
+            "accounts",
+            "bang.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "accounts",
+          "ID": "accounts-include-space",
+          "Args": [
+            "accounts",
+            "space.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-include-plan",
+          "Args": [
+            "catchup",
+            "bang.journal",
+            "unwritten.journal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-include",
+          "Args": [
+            "catchup",
+            "bang.journal",
             "unwritten.journal",
             "--json"
           ],

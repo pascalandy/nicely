@@ -100,7 +100,13 @@ func TestIncludeBoundary(t *testing.T) {
 		text  string
 		valid bool
 	}{
-		{"include a.journal", false}, {"\ufeffinclude\ta.journal", false}, {"2024-01-01 Sale\n    included:sales  5 USD\n    assets\n", true},
+		{"!include a.journal", false},
+		{"!include\ta.journal", false},
+		{"include\u00a0a.journal", false},
+		{"\ufeff!include\u00a0a.journal", false},
+		{"include a.journal", false},
+		{"\ufeffinclude\ta.journal", false},
+		{"2024-01-01 Sale\n    included:sales  5 USD\n    assets\n", true},
 	} {
 		call := provider.Call{Path: "hledger check", Args: []string{write(t, "sample", tc.text)}, Printer: testPrinter(t)}
 		if v := registry(t).Decide(handle(t.Context(), call)); (v.Exit == 0) != tc.valid {

@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -68,7 +69,9 @@ func readJournal(path string) ([]byte, bool) {
 		return nil, false
 	}
 	for line := range strings.Lines(strings.TrimPrefix(string(b), "\ufeff")) {
-		if strings.HasPrefix(line, "include ") || strings.HasPrefix(line, "include\t") {
+		rest, directive := strings.CutPrefix(strings.TrimPrefix(line, "!"), "include")
+		first, _ := utf8.DecodeRuneInString(rest)
+		if directive && unicode.IsSpace(first) {
 			return nil, false
 		}
 	}
