@@ -1,0 +1,28 @@
+Chromium 159.0.8154.112 Arch Linux
+[\fIOPTION\fR] [\fIPATH\fR|\fIURL\fR]
+If \fIPATH\fR or \fIURL\fR is given, open it in a new window.
+\fB\-\-proxy-server\fR=\fIhost:port\fR
+Specify the HTTP/SOCKS4/SOCKS5 proxy server to use for requests.  This
+  --proxy-server="foopy:99"
+  --proxy-server="socks://foobar:1080"
+  --proxy-server="socks4://foobar:1080"
+  --proxy-server="socks5://foobar:66"
+  --proxy-server="https=proxy1:80;http=socks4://baz:1080"
+\fB\-\-no-proxy-server\fR
+\fB\-\-proxy-pac-url\fR=\fIURL\fR
+Specify proxy autoconfiguration URL.  Overrides any environment variables
+chromium /usr/bin/chromedriver
+screenshot
+screenshot
+screenshot
+remote-debugging-pipe
+remote-debugging-port
+dump-dom
+print-to-pdf
+screenshot
+screenshot
+
+Local probes with --headless --user-data-dir=<fresh> --host-resolver-rules="MAP * ~NOTFOUND" and file:///.../in.html
+--print-to-pdf=<path> exit 0 PDF 1.4 one page
+--screenshot=<path> exit 0 PNG 780 x 437
+--dump-dom exit 0 stdout contains <p>final</p> after inline JavaScript changed initial text.

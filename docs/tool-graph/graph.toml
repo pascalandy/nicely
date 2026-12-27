@@ -2812,7 +2812,8 @@ kind = "cli"
 executable = "chromium"
 collections = ["web"]
 evidence = "unverified; menu: HTML to PDF (iLovePDF, Smallpdf)"
-status = "candidate"
+status = "distilled"
+provider = "chromium"
 access = "open"
 
 [tool."chromium headless".install.linux]

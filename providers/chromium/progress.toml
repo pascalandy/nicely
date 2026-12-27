@@ -1,0 +1,108 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "a5733a4c3d727e7597c2f1796629c96232db930cc6d59693f8657c32e96dc3d6"
+
+[[jobs]]
+id = "pdf"
+source = "chromium"
+flags = ["--print-to-pdf"]
+class = "command"
+wave = 1
+command = "chromium pdf"
+owner = "codex"
+status = "tested"
+tool_version = "159.0.8154.112"
+evidence = "providers/chromium/live.json:14"
+
+[[jobs]]
+id = "png"
+source = "chromium"
+flags = ["--screenshot"]
+class = "command"
+wave = 1
+command = "chromium png"
+owner = "codex"
+status = "tested"
+tool_version = "159.0.8154.112"
+evidence = "providers/chromium/live.json:93"
+
+[[jobs]]
+id = "dom"
+source = "chromium"
+flags = ["--dump-dom"]
+class = "command"
+wave = 1
+command = "chromium dom"
+owner = "codex"
+status = "tested"
+tool_version = "159.0.8154.112"
+evidence = "providers/chromium/live.json:172"
+
+[[jobs]]
+id = "window"
+source = "chromium"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "remote"
+source = "chromium"
+flags = ["--headless"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "debug-port"
+source = "chromium"
+flags = ["--remote-debugging-port"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "debug-pipe"
+source = "chromium"
+flags = ["--remote-debugging-pipe"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "proxy"
+source = "chromium"
+flags = ["--proxy-server"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "pac"
+source = "chromium"
+flags = ["--proxy-pac-url"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "driver"
+source = "chromedriver"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "help"
+source = "chromium"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "chromium"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

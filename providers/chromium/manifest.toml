@@ -1,0 +1,95 @@
+format_version = 1
+contract_version = 1
+domain = "chromium"
+
+[programs.chromium]
+version = "159.0.8154.112"
+install = { pacman = ["sudo", "pacman", "-S", "chromium"] }
+
+[[commands]]
+path = "chromium"
+summary = "chromium.summary"
+
+[[commands]]
+path = "chromium pdf"
+summary = "chromium.pdf"
+examples = ["ncly chromium pdf page.html out.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["chromium"] }
+args = [{ name = "input", required = true, summary = "chromium.input" }, { name = "output", required = true, summary = "chromium.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "chromium.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "chromium png"
+summary = "chromium.png"
+examples = ["ncly chromium png page.html out.png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["chromium"] }
+args = [{ name = "input", required = true, summary = "chromium.input" }, { name = "output", required = true, summary = "chromium.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "chromium.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "chromium dom"
+summary = "chromium.dom"
+examples = ["ncly chromium dom page.html out.html --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["chromium"] }
+args = [{ name = "input", required = true, summary = "chromium.input" }, { name = "output", required = true, summary = "chromium.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "chromium.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

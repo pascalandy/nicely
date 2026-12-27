@@ -1,0 +1,252 @@
+{
+  "Fixtures": {
+    "in.html": "PGJvZHk+aW5pdGlhbDxzY3JpcHQ+ZG9jdW1lbnQuYm9keS50ZXh0Q29udGVudD0iZmluYWwiPC9zY3JpcHQ+",
+    "old.pdf": "b2xk",
+    "old.png": "b2xk",
+    "old.html": "b2xk"
+  },
+  "Cases": [
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "pdf",
+          "ID": "pdf",
+          "Args": [
+            "pdf",
+            "in.html",
+            "out.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.pdf": {
+                "Exists": true,
+                "Prefix": "255044462d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-plan",
+          "Args": [
+            "pdf",
+            "in.html",
+            "out.pdf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.pdf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-occupied",
+          "Args": [
+            "pdf",
+            "in.html",
+            "old.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.pdf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-replace",
+          "Args": [
+            "pdf",
+            "in.html",
+            "old.pdf",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "old.pdf": {
+                "Exists": true,
+                "Prefix": "255044462d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "png",
+          "ID": "png",
+          "Args": [
+            "png",
+            "in.html",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d4948445200000500000002d0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "png",
+          "ID": "png-plan",
+          "Args": [
+            "png",
+            "in.html",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "png",
+          "ID": "png-occupied",
+          "Args": [
+            "png",
+            "in.html",
+            "old.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "png",
+          "ID": "png-replace",
+          "Args": [
+            "png",
+            "in.html",
+            "old.png",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "old.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d4948445200000500000002d0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "dom",
+          "ID": "dom",
+          "Args": [
+            "dom",
+            "in.html",
+            "out.html",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.html": {
+                "Exists": true,
+                "Prefix": "3c68746d6c3e3c686561643e3c2f686561643e3c626f64793e66696e616c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "dom",
+          "ID": "dom-plan",
+          "Args": [
+            "dom",
+            "in.html",
+            "out.html",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.html": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "dom",
+          "ID": "dom-occupied",
+          "Args": [
+            "dom",
+            "in.html",
+            "old.html",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.html": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "dom",
+          "ID": "dom-replace",
+          "Args": [
+            "dom",
+            "in.html",
+            "old.html",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "old.html": {
+                "Exists": true,
+                "Prefix": "3c68746d6c3e3c686561643e3c2f686561643e3c626f64793e66696e616c"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "chromium headless"
+public_name = "chromium"
+executable = "chromium"
+version = "159.0.8154.112"
+
+[[sources]]
+id = "chromium"
+kind = "docs"
+revision = "159.0.8154.112"
+location = "sources/chromium.txt"
+sha256 = "5849dba0da30d1ca6474d136d8f6233461665e14d7d668d6e340b9c87113e51b"
+items = ["pdf","png","dom","window","remote","debug-port","debug-pipe","proxy","pac","driver","help","version"]
+
+[[jobs]]
+id = "pdf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "png"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dom"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "window"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "debug-port"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "debug-pipe"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "proxy"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "pac"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "driver"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "pdf"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--print-to-pdf"]
+target = "result"
+job = "pdf"
+
+[[coverage]]
+id = "png"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--screenshot"]
+target = "result"
+job = "png"
+
+[[coverage]]
+id = "dom"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--dump-dom"]
+target = "result"
+job = "dom"
+
+[[coverage]]
+id = "window"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = []
+target = "exclusion"
+job = "window"
+
+[[coverage]]
+id = "remote"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--headless"]
+target = "exclusion"
+job = "remote"
+
+[[coverage]]
+id = "debug-port"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--remote-debugging-port"]
+target = "exclusion"
+job = "debug-port"
+
+[[coverage]]
+id = "debug-pipe"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--remote-debugging-pipe"]
+target = "exclusion"
+job = "debug-pipe"
+
+[[coverage]]
+id = "proxy"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--proxy-server"]
+target = "exclusion"
+job = "proxy"
+
+[[coverage]]
+id = "pac"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--proxy-pac-url"]
+target = "exclusion"
+job = "pac"
+
+[[coverage]]
+id = "driver"
+source_id = "chromium"
+kind = "operation"
+source = "chromedriver"
+flags = []
+target = "exclusion"
+job = "driver"
+
+[[coverage]]
+id = "help"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "chromium"
+kind = "operation"
+source = "chromium"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

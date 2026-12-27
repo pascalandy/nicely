@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "6f160d5a77b97bc26fd3facb297649f74365edcf66d9e5a8a1e143bed3ef7643"
+request = "convert a local HTML file to PDF, to a PNG screenshot, or to its final DOM. Leave out every remote URL, --remote-debugging-port, --remote-debugging-pipe, --proxy-server and --proxy-pac-url"
+
+[[waves]]
+id = 1
+chosen = "convert a local HTML file to PDF, to a PNG screenshot, or to its final DOM. Leave out every remote URL, --remote-debugging-port, --remote-debugging-pipe, --proxy-server and --proxy-pac-url"
+selected = ["pdf", "png", "dom"]
