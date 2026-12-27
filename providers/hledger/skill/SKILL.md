@@ -11,48 +11,48 @@ Import starts a fresh batch. Give it only transactions still to import. It write
 Catchup saves the latest dates separately. New takes a single checkpoint date and leaves the original checkpoint unchanged.
 Use dry runs before writing. Review generated entries before incorporating them.
 
-- `ncly hledger accounts` — List accounts
-- `ncly hledger codes` — List transaction codes
-- `ncly hledger commodities` — List commodity symbols
-- `ncly hledger descriptions` — List source descriptions
-- `ncly hledger files` — List journal files
-- `ncly hledger notes` — List transaction notes
-- `ncly hledger payees` — List payees
-- `ncly hledger prices` — Show market prices
-- `ncly hledger stats` — Summarize the journal
-- `ncly hledger tags` — List tag names
-- `ncly hledger print` — Print journal entries
-- `ncly hledger aregister` — Show transactions for one account
-- `ncly hledger register` — Show postings and running totals
-- `ncly hledger balancesheet` — Report assets and liabilities
-- `ncly hledger balancesheetequity` — Report assets, liabilities and equity
-- `ncly hledger cashflow` — Report changes in liquid assets
-- `ncly hledger incomestatement` — Report revenue and expenses
-- `ncly hledger balance` — Calculate account balances
-- `ncly hledger roi` — Calculate investment returns
-- `ncly hledger activity` — Chart daily posting counts
-- `ncly hledger close` — Generate a closing entry
-- `ncly hledger rewrite` — Add postings to journal entries on stdout
-- `ncly hledger check` — Validate journal entries
-- `ncly hledger diff` — Compare one account in two journals
-- `ncly hledger run` — Run a sequence of read-only reports
-- `ncly hledger import` — Import entries from a second journal into a new copy
-- `ncly hledger values` — List tag values
-- `ncly hledger reverse` — Include reciprocal market prices
-- `ncly hledger gain` — Calculate unrealized gains
-- `ncly hledger budget` — Compare balances with budget goals
-- `ncly hledger count` — Count postings by account
-- `ncly hledger valuechange` — Report changes in market value
-- `ncly hledger clopen` — Generate closing and opening entries
-- `ncly hledger open` — Generate an opening entry
-- `ncly hledger assign` — Generate balance assignments
-- `ncly hledger assert` — Generate balance assertions
-- `ncly hledger retain` — Transfer earnings to equity
-- `ncly hledger catchup` — Save an import checkpoint for the journal
-- `ncly hledger new` — Print entries after a checkpoint date
-- `ncly hledger average` — Show running posting averages
-- `ncly hledger related` — Show sibling postings for an account
-- `ncly hledger match-transaction` — Find the closest transaction description
-- `ncly hledger match-posting` — Find the closest posting description
-- `ncly hledger patch` — Show a patch for added postings
-- `ncly hledger cashflows` — Explain investment returns with cash flows
+- Use `ncly hledger accounts` to list accounts
+- Use `ncly hledger codes` to list transaction codes
+- Use `ncly hledger commodities` to list commodity symbols
+- Use `ncly hledger descriptions` to list source descriptions
+- Use `ncly hledger files` to list journal files
+- Use `ncly hledger notes` to list transaction notes
+- Use `ncly hledger payees` to list payees
+- Use `ncly hledger prices` to show market prices
+- Use `ncly hledger stats` to summarize the journal
+- Use `ncly hledger tags` to list tag names
+- Use `ncly hledger print` to print journal entries
+- Use `ncly hledger aregister` to show transactions for one account
+- Use `ncly hledger register` to show postings and running totals
+- Use `ncly hledger balancesheet` to report assets and liabilities
+- Use `ncly hledger balancesheetequity` to report assets, liabilities and equity
+- Use `ncly hledger cashflow` to report changes in liquid assets
+- Use `ncly hledger incomestatement` to report revenue and expenses
+- Use `ncly hledger balance` to calculate account balances
+- Use `ncly hledger roi` to calculate investment returns
+- Use `ncly hledger activity` to chart daily posting counts
+- Use `ncly hledger close` to generate a closing entry
+- Use `ncly hledger rewrite` to add postings to journal entries on stdout
+- Use `ncly hledger check` to validate journal entries
+- Use `ncly hledger diff` to compare one account in two journals
+- Use `ncly hledger run` to run a sequence of read-only reports
+- Use `ncly hledger import` to import entries from a second journal into a new copy
+- Use `ncly hledger values` to list tag values
+- Use `ncly hledger reverse` to include reciprocal market prices
+- Use `ncly hledger gain` to calculate unrealized gains
+- Use `ncly hledger budget` to compare balances with budget goals
+- Use `ncly hledger count` to count postings by account
+- Use `ncly hledger valuechange` to report changes in market value
+- Use `ncly hledger clopen` to generate closing and opening entries
+- Use `ncly hledger open` to generate an opening entry
+- Use `ncly hledger assign` to generate balance assignments
+- Use `ncly hledger assert` to generate balance assertions
+- Use `ncly hledger retain` to transfer earnings to equity
+- Use `ncly hledger catchup` to save an import checkpoint for the journal
+- Use `ncly hledger new` to print entries after a checkpoint date
+- Use `ncly hledger average` to show running posting averages
+- Use `ncly hledger related` to show sibling postings for an account
+- Use `ncly hledger match-transaction` to find the closest transaction description
+- Use `ncly hledger match-posting` to find the closest posting description
+- Use `ncly hledger patch` to show a patch for added postings
+- Use `ncly hledger cashflows` to explain investment returns with cash flows
