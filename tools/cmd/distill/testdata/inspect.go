@@ -114,7 +114,7 @@ func (p *provider) scan(pkg *packages.Package) {
 					continue
 				}
 				switch fn.FullName() {
-				case "os/exec.LookPath", "os/exec.Command":
+				case "os/exec.LookPath", "os/exec.Command", "github.com/pascalandy/nicely/sdk/runner.Lookup":
 					uses = append(uses, n.Args[0])
 				case "os/exec.CommandContext", "github.com/pascalandy/nicely/sdk/runner.CheckProgram":
 					if len(n.Args) > 1 {

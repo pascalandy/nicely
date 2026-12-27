@@ -26,14 +26,22 @@ It skips each `_test.go` file, because a test can do on purpose what the rule re
 | `sharedstream` | Two different writers for the `Stdout` and `Stderr` of one `exec.Cmd` or `runner.Program` that reach the same destination, unless it is an `*os.File` or `io.Discard` | One writer value for both streams | #564, at b01764a0 |
 | `boundary` | Raw `os.Environ` or `syscall.Environ` assigned to a child, or the path patterns below | Filter with `runner.Environ`. Preserve link and parent components until lookup | 05fe4802a, 045c142b0, 2c1b5b428 |
 
-**boundary.** The environment check reads direct assignments and keyed literals of `exec.Cmd` and `runner.Program`.
-It follows built-in `append` and local values with a single initializer. Reassignments, helper calls and implicit inheritance need review.
+**boundary.** The environment check reads direct assignments and keyed literals of `exec.Cmd`, `runner.Program` and `verification.Options`.
+It checks the environment argument of `runner.CheckProgram`, which passes that environment to the version probe.
+The analyzer follows built-in `append` and local values with a single initializer. Reassignments, helper calls and implicit inheritance need review.
+The SDK signature test classifies exported functions and methods that take string slices or options with an `Env` string slice.
 The path check flags splitting a cleaned name while inspecting the original with `os.Stat`.
 It flags `os.ReadDir(filepath.Clean(dir + "."))` when `dir` comes from `filepath.Split`.
+The check follows local names for the cleaned result when each has one initializer.
 It permits cleaning before `Lstat`, where a trailing slash can hide the link itself.
 It also rejects a slash appended to the root of `filepath.Walk` or `filepath.WalkDir`.
 These walkers clean child paths even when the root ends with a slash. A link followed by `..` can then select another folder.
 Use `os.ReadDir` and preserve the supplied prefix when descending.
+
+Review other path operations, including `os.Readlink` or a walk on a cleaned root, reassigned paths and paths returned by helpers.
+
+The offline program check reads direct calls to `runner.Lookup`, `runner.CheckProgram` and `exec.LookPath` in provider code.
+It misses lookups through function variables, private wrappers with dynamic arguments, and programs resolved by another process.
 
 **callerenv.** Each check that copies the environment of its caller filters it in its own way.
 Each new caller setting then needs a fix in each copy, as 17 past corrections did.

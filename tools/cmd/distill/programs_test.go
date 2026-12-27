@@ -36,7 +36,7 @@ func TestProviderPrograms(t *testing.T) {
 	}
 	t.Run("declarations", func(t *testing.T) {
 		code := catalog["testdata/programcheck"]
-		want := []string{"assignment", "command", "constant", "context", "declared", "literal", "lookup", "positional", "probe", "runner-assignment", "variable"}
+		want := []string{"assignment", "command", "constant", "context", "declared", "literal", "lookup", "positional", "probe", "runner-assignment", "sha256sum", "variable"}
 		if got := slices.Sorted(maps.Keys(code.Names)); !slices.Equal(got, want) {
 			t.Errorf("program uses %v, want %v", got, want)
 		}

@@ -1,12 +1,15 @@
 package cases
 
 import (
+	"context"
 	environment "os"
 	"os/exec"
 	path "path/filepath"
 	"syscall"
 
+	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/runner"
+	"github.com/pascalandy/nicely/sdk/verification"
 )
 
 func child(cmd *exec.Cmd) {
@@ -50,4 +53,26 @@ func bookDir(name string) {
 	_, _ = environment.Lstat(path.Clean(name))
 	_, _ = path.Split(path.Clean(name))
 	_, _ = environment.ReadDir(path.Clean(name))
+}
+
+func probes(ctx context.Context, req contract.Requirement) {
+	_, _ = runner.CheckProgram(ctx, "qpdf", req, environment.Environ(), 0) // want "raw child environment"
+	raw := syscall.Environ()
+	_, _ = runner.CheckProgram(ctx, "qpdf", req, append(raw, "LC_ALL=C"), 0) // want "raw child environment"
+	_, _ = runner.CheckProgram(ctx, "qpdf", req, runner.Environ(raw, nil), 0)
+	_ = verification.Options{Env: raw} // want "raw child environment"
+}
+
+func indirect(name string) {
+	_, _ = environment.Stat(name)
+	clean := path.Clean(name)
+	_, _ = path.Split(clean) // want "cleaning before"
+	dir, _ := path.Split(name)
+	parent := path.Clean(dir + ".")
+	alias := parent
+	_, _ = environment.ReadDir(alias) // want "cleaning before"
+	_, _ = environment.Lstat(clean)
+	changed := path.Clean(name)
+	changed = name
+	_, _ = path.Split(changed)
 }

@@ -3,6 +3,7 @@ package programcheck
 
 import (
 	"context"
+	"os"
 	child "os/exec"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -27,6 +28,7 @@ func declarations(ctx context.Context) {
 	_ = r
 	_ = runner.ProgramCheck{Path: "checked-result"}
 	_, _ = child.LookPath("lookup")
+	_ = runner.Program{Path: runner.Lookup("sha256sum", os.Getenv("PATH"))}
 	_ = child.Command("command")
 	_ = child.CommandContext(ctx, "context")
 	_, _ = runner.CheckProgram(ctx, "probe", contract.Requirement{}, nil, 0)

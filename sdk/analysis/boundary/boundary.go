@@ -18,6 +18,20 @@ var Analyzer = &analysis.Analyzer{
 	Run:  run,
 }
 
+const sdk = "github.com/pascalandy/nicely/sdk/"
+
+// A child takes its environment directly or through the Env field of an options value.
+type environmentInput struct {
+	index   int
+	options string
+}
+
+var childEnvironments = map[string]environmentInput{
+	sdk + "runner.CheckProgram": {index: 3},
+	sdk + "runner.Run":          {index: 1, options: sdk + "runner.Program"},
+	sdk + "verification.Run":    {index: 0, options: sdk + "verification.Options"},
+}
+
 func run(pass *analysis.Pass) (any, error) {
 	for _, file := range pass.Files {
 		if strings.HasSuffix(pass.Fset.File(file.Pos()).Name(), "_test.go") {
@@ -37,7 +51,7 @@ func run(pass *analysis.Pass) (any, error) {
 					}
 				}
 			case *ast.CallExpr:
-				facts.checkPath(pass, n)
+				facts.checkCall(pass, n)
 			}
 		}
 	}
@@ -106,15 +120,23 @@ func collect(pass *analysis.Pass, file *ast.File) facts {
 	return f
 }
 
-func (f facts) raw(pass *analysis.Pass, expr ast.Expr) bool {
-	if init := f.initial[object(pass, expr)]; init != nil {
-		return f.raw(pass, init)
+func (f facts) resolve(pass *analysis.Pass, expr ast.Expr) ast.Expr {
+	for {
+		init := f.initial[object(pass, expr)]
+		if init == nil {
+			return ast.Unparen(expr)
+		}
+		expr = init
 	}
+}
+
+func (f facts) raw(pass *analysis.Pass, expr ast.Expr) bool {
+	expr = f.resolve(pass, expr)
 	switch called(pass, expr) {
 	case "os.Environ", "syscall.Environ":
 		return true
 	}
-	call, ok := ast.Unparen(expr).(*ast.CallExpr)
+	call, ok := expr.(*ast.CallExpr)
 	if !ok {
 		return false
 	}
@@ -133,21 +155,43 @@ func (f facts) checkEnv(pass *analysis.Pass, key *ast.Ident, value ast.Expr) {
 	if !ok || !field.IsField() || field.Pkg() == nil {
 		return
 	}
-	switch field.Pkg().Path() {
-	case "os/exec", "github.com/pascalandy/nicely/sdk/runner":
-		if f.raw(pass, value) {
-			pass.Reportf(value.Pos(), "raw child environment: filter the caller with runner.Environ")
+	if field.Pkg().Path() == "os/exec" {
+		f.checkRaw(pass, value)
+		return
+	}
+	for _, input := range childEnvironments {
+		name, ok := strings.CutPrefix(input.options, field.Pkg().Path()+".")
+		if !ok {
+			continue
+		}
+		typ := field.Pkg().Scope().Lookup(name)
+		if typ == nil {
+			continue
+		}
+		if env, _, _ := types.LookupFieldOrMethod(typ.Type(), false, field.Pkg(), "Env"); env == field {
+			f.checkRaw(pass, value)
+			return
 		}
 	}
 }
 
-func (f facts) checkPath(pass *analysis.Pass, call *ast.CallExpr) {
+func (f facts) checkRaw(pass *analysis.Pass, value ast.Expr) {
+	if f.raw(pass, value) {
+		pass.Reportf(value.Pos(), "raw child environment: filter the caller with runner.Environ")
+	}
+}
+
+func (f facts) checkCall(pass *analysis.Pass, call *ast.CallExpr) {
 	if len(call.Args) == 0 {
 		return
 	}
-	arg := ast.Unparen(call.Args[0])
-	switch name := called(pass, call); name {
+	name := called(pass, call)
+	if input, ok := childEnvironments[name]; ok && input.options == "" && len(call.Args) > input.index {
+		f.checkRaw(pass, call.Args[input.index])
+	}
+	switch name {
 	case "os.ReadDir", "path/filepath.Split":
+		arg := f.resolve(pass, call.Args[0])
 		if called(pass, arg) != "path/filepath.Clean" {
 			return
 		}
@@ -163,8 +207,9 @@ func (f facts) checkPath(pass *analysis.Pass, call *ast.CallExpr) {
 		} else if !f.stat[object(pass, path)] {
 			return
 		}
-		pass.Reportf(arg.Pos(), "cleaning before lookup can change link/..: keep the original path")
+		pass.Reportf(call.Args[0].Pos(), "cleaning before lookup can change link/..: keep the original path")
 	case "path/filepath.Walk", "path/filepath.WalkDir":
+		arg := ast.Unparen(call.Args[0])
 		if add, ok := arg.(*ast.BinaryExpr); ok && add.Op == token.ADD {
 			if suffix := pass.TypesInfo.Types[add.Y].Value; suffix != nil && suffix.ExactString() == `"/"` {
 				pass.Reportf(arg.Pos(), "walk cleans child paths despite the trailing slash: descend with os.ReadDir and preserve the prefix")
