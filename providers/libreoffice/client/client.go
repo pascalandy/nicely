@@ -70,6 +70,8 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, r Request) (R
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
 	profile := url.URL{Scheme: "file", Path: filepath.Join(dir, "profile")}
+	// LibreOffice otherwise changes the text encoding with the host locale.
+	prog.Env = map[string]string{"LC_ALL": "C.UTF-8", "LANG": "C.UTF-8"}
 	prog.Args = []string{"-env:UserInstallation=" + profile.String(), "--headless"}
 	out := filepath.Join(dir, "out")
 	switch {
