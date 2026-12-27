@@ -1,0 +1,273 @@
+format_version = 1
+contract_version = 1
+domain = "ffmpegnormalize"
+
+[programs.ffmpeg-normalize]
+version = "1.47.2"
+probe = ["--version"]
+install = { uv = ["uv", "tool", "install", "ffmpeg-normalize"] }
+
+[programs.ffmpeg]
+version = "9.1"
+probe = ["-version"]
+install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"] }
+
+[[commands]]
+path = "ffmpegnormalize"
+summary = "ffmpegnormalize.summary"
+examples = ["ncly ffmpegnormalize ebu input.mp3 out.wav --dry-run"]
+
+[[commands]]
+path = "ffmpegnormalize ebu"
+summary = "ffmpegnormalize.ebu"
+examples = ["ncly ffmpegnormalize ebu a.mp3 out.wav --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg-normalize", "ffmpeg"] }
+args = [{ name = "input", required = true, summary = "ffmpegnormalize.input" }, { name = "output", required = true, summary = "ffmpegnormalize.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "ffmpegnormalize.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "mean_db", "peak_db"]
+
+[commands.result.schema.properties]
+mean_db = { type = "integer" }
+peak_db = { type = "integer" }
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffmpegnormalize peak"
+summary = "ffmpegnormalize.peak"
+examples = ["ncly ffmpegnormalize peak a.mp3 out.wav --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg-normalize", "ffmpeg"] }
+args = [{ name = "input", required = true, summary = "ffmpegnormalize.input" }, { name = "output", required = true, summary = "ffmpegnormalize.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "ffmpegnormalize.force" }, { name = "level", type = "integer", value = "db", default = -23, summary = "ffmpegnormalize.level" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "mean_db", "peak_db"]
+
+[commands.result.schema.properties]
+mean_db = { type = "integer" }
+peak_db = { type = "integer" }
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffmpegnormalize rms"
+summary = "ffmpegnormalize.rms"
+examples = ["ncly ffmpegnormalize rms a.mp3 out.wav --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg-normalize", "ffmpeg"] }
+args = [{ name = "input", required = true, summary = "ffmpegnormalize.input" }, { name = "output", required = true, summary = "ffmpegnormalize.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "ffmpegnormalize.force" }, { name = "level", type = "integer", value = "db", default = -23, summary = "ffmpegnormalize.level" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "mean_db", "peak_db"]
+
+[commands.result.schema.properties]
+mean_db = { type = "integer" }
+peak_db = { type = "integer" }
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffmpegnormalize preset"
+summary = "ffmpegnormalize.preset"
+examples = ["ncly ffmpegnormalize preset a.mp3 out.wav --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg-normalize", "ffmpeg"] }
+args = [{ name = "input", required = true, summary = "ffmpegnormalize.input" }, { name = "output", required = true, summary = "ffmpegnormalize.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "ffmpegnormalize.force" }, { name = "name", value = "preset", default = "podcast", summary = "ffmpegnormalize.name" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "mean_db", "peak_db"]
+
+[commands.result.schema.properties]
+mean_db = { type = "integer" }
+peak_db = { type = "integer" }
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffmpegnormalize plan"
+summary = "ffmpegnormalize.plan"
+examples = ["ncly ffmpegnormalize plan a.mp3 out.wav"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["ffmpeg-normalize", "ffmpeg"] }
+args = [{ name = "input", required = true, summary = "ffmpegnormalize.input" }, { name = "output", required = true, summary = "ffmpegnormalize.output" }]
+flags = []
+
+[commands.result.schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+
+[[commands]]
+path = "ffmpegnormalize album"
+summary = "ffmpegnormalize.album"
+examples = ["ncly ffmpegnormalize album out.zip a.mp3 quiet.mp3 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg-normalize", "ffmpeg"] }
+args = [{ name = "output", required = true, summary = "ffmpegnormalize.output" }, { name = "input", required = true, summary = "ffmpegnormalize.input" , variadic = true }]
+flags = [{ name = "force", shorthand = "f", summary = "ffmpegnormalize.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffmpegnormalize replaygain"
+summary = "ffmpegnormalize.replaygain"
+examples = ["ncly ffmpegnormalize replaygain a.mp3 out.mp3 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffmpeg-normalize", "ffmpeg"] }
+args = [{ name = "input", required = true, summary = "ffmpegnormalize.input" }, { name = "output", required = true, summary = "ffmpegnormalize.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "ffmpegnormalize.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "mode", "tracks", "setting", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+mode = { type = "string" }
+tracks = { type = "integer" }
+setting = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

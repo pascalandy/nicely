@@ -1,0 +1,211 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "ffmpeg-normalize"
+executable = "ffmpeg-normalize"
+public_name = "ffmpegnormalize"
+version = "1.47.2"
+
+[[programs]]
+executable = "ffmpeg"
+version = "9.1"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.47.2"
+location = "sources/help.txt"
+sha256 = "0b582b3e519fdec59eb6dae72961d993bf78adad394bb5e3fb42f09938f894fd"
+items = ["ebu", "peak", "rms", "preset", "plan", "album", "replaygain", "list-presets", "recursive", "version", "help", "peak-level", "rms-level", "preset-name"]
+
+[[jobs]]
+id = "ebu"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "ebu"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = []
+target = "result"
+job = "ebu"
+
+[[jobs]]
+id = "peak"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "peak"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["-nt", "peak"]
+target = "result"
+job = "peak"
+
+[[jobs]]
+id = "rms"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "rms"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["-nt", "rms"]
+target = "result"
+job = "rms"
+
+[[jobs]]
+id = "preset"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "preset"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["--preset"]
+target = "result"
+job = "preset"
+
+[[jobs]]
+id = "plan"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "plan"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["--dry-run"]
+target = "result"
+job = "plan"
+
+[[jobs]]
+id = "album"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "album"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["--batch"]
+target = "result"
+job = "album"
+
+[[jobs]]
+id = "replaygain"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "replaygain"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["--replaygain"]
+target = "result"
+job = "replaygain"
+
+[[jobs]]
+id = "list-presets"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "list-presets"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["--list-presets"]
+target = "exclusion"
+job = "list-presets"
+
+[[jobs]]
+id = "recursive"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "recursive"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["--recursive"]
+target = "exclusion"
+job = "recursive"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "ffmpeg-normalize"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "peak-level"
+source_id = "help"
+kind = "flag"
+source = "ffmpeg-normalize"
+flags = ["-nt", "peak", "-t"]
+target = "parameter"
+job = "peak"
+name = "level"
+assertion = "peak-level"
+
+[[coverage]]
+id = "rms-level"
+source_id = "help"
+kind = "flag"
+source = "ffmpeg-normalize"
+flags = ["-nt", "rms", "-t"]
+target = "parameter"
+job = "rms"
+name = "level"
+assertion = "rms-level"
+
+[[coverage]]
+id = "preset-name"
+source_id = "help"
+kind = "flag"
+source = "ffmpeg-normalize"
+flags = ["--preset"]
+target = "parameter"
+job = "preset"
+name = "name"
+assertion = "preset-name"

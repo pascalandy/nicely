@@ -1,0 +1,403 @@
+{
+  "Fixtures": {
+    "a.mp3": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/+M4xAAAAAAAAAAAAEluZm8AAAAPAAAALAAAGZgADg4TExkZHh4eJCQqKi8vNTU1OztAQEZGS0tLUVFXV1xcXGJiaGhtbXNzc3h4fn6EhImJiY+PlZWampqgoKWlq6uxsbG2try8wsLHx8fNzdLS2NjY3t7j4+np7+/v9PT6+v//AAAAAExhdmM2My4yNAAAAAAAAAAAAAAAAALzAAAAAAAAABmYUNaxSQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+MoxAAdSI6MX08AAB/kkuAAfv379+/j3vSjx48eRKUvDfq9Xq+c/BbAM4C2BnCRiHkvUccHAQBAEHROD/BD9PnOX4Pgg6UBMP4PggclATB/B8EDlQDD+TBB2XP93T/y4Pg+HwQBAEDgDB8H33Ah5cHw+CAIAgCADB8HwfjAQBDWD6ogEAiLSRWBIATR/////+MoxA0e8dJ0GZxoAP8tiYCBYXARgcEfu6sj/wdsxihjiwuM+jYwmEjFwvN1xIMJjTzKIMMmY8AgF9ACxAB6AG0LcC1ArX/4nojIXUdwwwwxIj1//8cJkPYexiXS6ZF4vf//5iXS6ZF4vIl0JA1/+JQkDQlce///7F//piABIQoCP//////3//qJKmhTRjAC/+MoxBQhuzINud84AEAaMAXACCgALMBQAxTBCAUcwggNrMEdFXzBggI4wFMO1NVchNjYrSeQxWcRUMOFB7jARwFswGYCjMCqAQzAEQCABADJgBoA0LAA1v////Xf/////X//b5omf/tr//9P/9/+JzW////////+poDCT////9P//UUx0EqNkL7gFBADDoLA/+MoxBAakyoIAK/mZMgCQDSZnMGeB3jCwQbAwqEEyMCrGWjIX+04zSYfwMFjCbzAcATIwC0C1MAYAcDAFwEcwBoAoA5GAl8N4Jf///////qIL/////////kq3////////+Pbv///+lX/1diTEahbIAkFAUEIIB8AKbwMGNYDEPnMBKIfDAyygwwkQNpMb8Cx/+MoxCgdwzH0AK/oZM6TcHKP5ABMzIIQMow4QCBMH9ARDBQAAswM8APMB4APgNFAASlBqCIb//////3+mIc/////6////xdlr9///9f////TDLJ+i3/b/t/En+n/3NPC1pTZCkSAEggAxMA7ACDAigD0wZMGgMKgCdDDDghEwtobJMlH7MTNnCBUwfEKOMDi/+MoxDQaQyoIAAfkLAUswH0DCMBCAdzAFQD4hAEwdYE1C5Q8///////+Oxv////////5Kt/////////UMc7////o//0yACyxvCKgGAoDBojAxIRgMno0DU1EMHBFoTDCBkswe4DGMNXF0TavvUE6L8fzMUcCTDCHQRUwSgCgMC7AbTAfgFQwFcBJA1K0DKDg/+MoxE4dIyn8AK/oZG7yIdtf/////16hc/////t////xunv2///1f///9Yf9v////EP+hf/9RdGWEFQbqgGgIAAHgYJEgGICuBl1uGCVCF5g84qCYXaFJGIti8hqjF2cb9ONIGIcBFJg7II8YIQBTmBPgLxgLQBGUAHwRkAFAuBIl//////2+sjv/////////+MoxFwbgyoEAK/kZPJVv2////////UK0f////0/6P/9RTHQSo2QvuAUEAMOgsDIAkA0mZzBngd4wsEGwMKhBMjAqxloyF/tOM0mH8DBYwm8wHAEyMAtAtTAGAHAwBcBHMAaAKAORgJfDeCX///////6iC/////////5Kt/////////j27////pV//2LY0RB/+MoxHEakyoIAK/mZCCyYEgaDQQALkMABDAYNoJgFAtsYECNiGC/BI5iWAOybe+CWHUPAY5ivID8YSwAmmCngEgGBoTAgwAEwEgAgAxiICJEOsUf/////+/4tz/////////x/Pfv///////+sWS/////kv9K/9zTwtaU2QpEgBIIAMTAOwAgwIoA9MGTBoDC/+MoxIkbayoAAK/oZKAJ0MMOCETC2hskyUfsxM2cIFTB8Qo4wOIFLMB9AwjAQgHcwBUA+IQBMHWBNQuUPP///////jsb////////+Srf////////1DHO////6P/9ZcIOSwuwboAAg8DCAmAxWVwMzNIwScPHMIEEOzBRAHwwjkPnNISpcTbjRVkw2wGEMFlA/+MoxJ4aQyoIAAfkLLMwL4BiMB1AQTATAC4wDMApA51AyAD5yc///////6iL/////////5Kt/////////WL/////1f/9RdGWEFQbqgGgIAAHgYJEgGICuBl1uGCVCF5g84qCYXaFJGIti8hqjF2cb9ONIGIcBFJg7II8YIQBTmBPgLxgLQBGUAHwRkAFAuBI/+MoxLgauy4IAK/mZJf/////9vrI7/////////JVv2////////UK0f////0/6P/9RTHQSo2QvuAUEAMOgsDIAkA0mZzBngd4wsEGwMKhBMjAqxloyF/tOM0mH8DBYwm8wHAEyMAtAtTAGAHAwBcBHMAaAKAORgJfDeCX///////6iC/////////5Kt///////+MoxNAbgyoEAK/kZP//49u////6VUxBTUU0LjBVVVX/1diTEahbIAkFAUEIIB8AKbwMGNYDEPnMBKIfDAyygwwkQNpMb8CxzpNwco/kAEzMghAyjDhAIEwf0BEMFAACzAzwA8wHgA+A0UABKUGoIhv//////f6Yhz/////r////F2Wv3///1////9MMsn6L/+MoxOUakyoIAK/mZH/b/t/En+lMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVVVVf/c08LWlNkKRIASCADEwDsAIMCKAPTBkwaAwqAJ0MMOCETC2hskyUfsxM2cIFTB8Qo4wOIFLMB9AwjAQgHcwBUA+IQBMHWBNQuUPP///////jsb////////+Srf/////////+MoxPMdwzH0AK/oZNQxzv///+hMQU1FNC4wVVVVVVVVVf/9MgAssbwioBgKAwaIwMSEYDJ6NA1NRDBwRaEwwgZLMHuAxjDVxdE2r71BOi/H8zFHAkwwh0EVMEoAoDAuwG0wH4BUMBXASQNStAyg4G7yIdtf/////16hc/////t////xunv2///1f///9Yf9/+MoxOUaQyoIAAfkLL////xD/oVMQU1FNC4wVVVVVf/X0iKiggudAEAIGAQUBgYNgYVHAGMjyBoGTGDFCuphQI2yYeqGvGLWj1htsnl4dImRGGLABa5hN4L4YLABwmBrgQRgPgBuUAMQRqBncDZ0cX//////b6xrf+2v//////8bp79v///////1CFD//////+MoxPEdIyn8AK/oZP////n/9CpMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqr//UUx0EqNkL7gFBADDoLAyAJANJmcwZ4HeMLBBsDCoQTIwKsZaMhf7TjNJh/AwWMJvMBwBMjALQLUwBgBwMAXARzAGgCgDkYCXw3gl///////+ogv////////+Srf/////////+MoxPQdzBH8AK/mZOPbv///+mpMQU1FNC4wqqqqqqr/1diTEahbIAkFAUEIIB8AKbwMGNYDEPnMBKIfDAyygwwkQNpMb8CxzpNwco/kAEzMghAyjDhAIEwf0BEMFAACzAzwA8wHgA+A0UABKUGoIhv//////f6Yhz/////r////F2Wv3///1////9MMsn6L/+MoxOcakyoIAK/mZH/b/t/En+lMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqqqqv/c08LWlNkKRIASCADEwDsAIMCKAPTBkwaAwqAJ0MMOCETC2hskyUfsxM2cIFTB8Qo4wOIFLMB9AwjAQgHcwBUA+IQBMHWBNQuUPP///////jsb////////+Srf/////////+MoxPMdwzH0AK/oZNQxzv///+hMQU1FNC4wqqqqqqqqqv/9MgAssbwioBgKAwaIwMSEYDJ6NA1NRDBwRaEwwgZLMHuAxjDVxdE2r71BOi/H8zFHAkwwh0EVMEoAoDAuwG0wH4BUMBXASQNStAyg4G7yIdtf/////16hc/////t////xunv2///1f///9Yf9/+MoxOUaQyoIAAfkLL////xD/opMQU1FNC4wqqqqqv/X0iKiggudAEAIGAQUBgYNgYVHAGMjyBoGTGDFCuphQI2yYeqGvGLWj1htsnl4dImRGGLABa5hN4L4YLABwmBrgQRgPgBuUAMQRqBncDZ0cX//////b6xrf+2v//////8bp79v///////1CFD//////+MoxPEdIyn8AK/oZP////n/9FVMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVX//UUx0EqNkL7gFBADDoLAyAJANJmcwZ4HeMLBBsDCoQTIwKsZaMhf7TjNJh/AwWMJvMBwBMjALQLUwBgBwMAXARzAGgCgDkYCXw3gl///////+ogv////////+Srf/////////+MoxPQdzBH8AK/mZOPbv///+lVMQU1FNC4wVVVVVVX/1diTEahbIAkFAUEIIB8AKbwMGNYDEPnMBKIfDAyygwwkQNpMb8CxzpNwco/kAEzMghAyjDhAIEwf0BEMFAACzAzwA8wHgA+A0UABKUGoIhv//////f6Yhz/////r////F2Wv3///1////9MMsn6L/+MoxOcakyoIAK/mZH/b/t/En+lMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVVVVf/c08LWlNkKRIASCADEwDsAIMCKAPTBkwaAwqAJ0MMOCETC2hskyUfsxM2cIFTB8Qo4wOIFLMB9AwjAQgHcwBUA+IQBMHWBNQuUPP///////jsb////////+Srf/////////+MoxPMdwzH0AK/oZNQxzv///+hMQU1FNC4wVVVVVVVVVf/9MgAssbwioBgKAwaIwMSEYDJ6NA1NRDBwRaEwwgZLMHuAxjDVxdE2r71BOi/H8zFHAkwwh0EVMEoAoDAuwG0wH4BUMBXASQNStAyg4G7yIdtf/////16hc/////t////xunv2///1f///9Yf9/+MoxOUaQyoIAAfkLL////xD/oVMQU1FNC4wVVVVVf/X0iKiggudAEAIGAQUBgYNgYVHAGMjyBoGTGDFCuphQI2yYeqGvGLWj1htsnl4dImRGGLABa5hN4L4YLABwmBrgQRgPgBuUAMQRqBncDZ0cX//////b6xrf+2v//////8bp79v///////1CFD//////+MoxPEdIyn8AK/oZP////n/9CpMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqr//UUx0EqNkL7gFBADDoLAyAJANJmcwZ4HeMLBBsDCoQTIwKsZaMhf7TjNJh/AwWMJvMBwBMjALQLUwBgBwMAXARzAGgCgDkYCXw3gl///////+ogv////////+Srf/////////+MoxPQdzBH8AK/mZOPbv///+mpMQU1FNC4wqqqqqqr/1diTEahbIAkFAUEIIB8AKbwMGNYDEPnMBKIfDAyygwwkQNpMb8CxzpNwco/kAEzMghAyjDhAIEwf0BEMFAACzAzwA8wHgA+A0UABKUGoIhv//////f6Yhz/////r////F2Wv3///1////9MMsn6L/+MoxOcakyoIAK/mZH/b/t/En+lMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqqqqv/c08LWlNkKRIASCADEwDsAIMCKAPTBkwaAwqAJ0MMOCETC2hskyUfsxM2cIFTB8Qo4wOIFLMB9AwjAQgHcwBUA+IQBMHWBNQuUPP///////jsb////////+Srf/////////+MoxPMdwzH0AK/oZNQxzv///+hMQU1FNC4wqqqqqqqqqv/9MgAssbwioBgKAwaIwMSEYDJ6NA1NRDBwRaEwwgZLMHuAxjDVxdE2r71BOi/H8zFHAkwwh0EVMEoAoDAuwG0wH4BUMBXASQNStAyg4G7yIdtf/////16hc/////t////xunv2///1f///9Yf9/+MoxOUaQyoIAAfkLL////xD/opMQU1FNC4wqqqqqv/X0iKiggudAEAIGAQUBgYNgYVHAGMjyBoGTGDFCuphQI2yYeqGvGLWj1htsnl4dImRGGLABa5hN4L4YLABwmBrgQRgPgBuUAMQRqBncDZ0cX//////b6xrf+2v//////8bp79v///////1CFD//////+MoxPEdIyn8AK/oZP////n/9FVMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVX//UUx0EqNkL7gFBADDoLAyAJANJmcwZ4HeMLBBsDCoQTIwKsZaMhf7TjNJh/AwWMJvMBwBMjALQLUwBgBwMAXARzAGgCgDkYCXw3gl///////+ogv////////+Srf/////////+MoxPQdzBH8AK/mZOPbv///+lVMQU1FNC4wVVVVVVX/1diTEahbIAkFAUEIIB8AKbwMGNYDEPnMBKIfDAyygwwkQNpMb8CxzpNwco/kAEzMghAyjDhAIEwf0BEMFAACzAzwA8wHgA+A0UABKUGoIhv//////f6Yhz/////r////F2Wv3///1////9MMsn6L/+MoxOcakyoIAK/mZH/b/t/En+lMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVVVVf/c08LWlNkKRIASCADEwDsAIMCKAPTBkwaAwqAJ0MMOCETC2hskyUfsxM2cIFTB8Qo4wOIFLMB9AwjAQgHcwBUA+IQBMHWBNQuUPP///////jsb////////+Srf/////////+MoxPMdwzH0AK/oZNQxzv///+hMQU1FNC4wVVVVVVVVVf/9MgAssbwioBgKAwaIwMSEYDJ6NA1NRDBwRaEwwgZLMHuAxjDVxdE2r71BOi/H8zFHAkwwh0EVMEoAoDAuwG0wH4BUMBXASQNStAyg4G7yIdtf/////16hc/////t////xunv2///1f///9Yf9/+MoxOUaQyoIAAfkLL////xD/oVMQU1FNC4wVVVVVf/X0iKiggudAEAIGAQUBgYNgYVHAGMjyBoGTGDFCuphQI2yYeqGvGLWj1htsnl4dImRGGLABa5hN4L4YLABwmBrgQRgPgBuUAMQRqBncDZ0cX//////b6xrf+2v//////8bp79v///////1CFD//////+MoxPEdIyn8AK/oZP////n/9CpMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqr//UUx0EqNkL7gFBADDoLAyAJANJmcwZ4HeMLBBsDCoQTIwKsZaMhf7TjNJh/AwWMJvMBwBMjALQLUwBgBwMAXARzAGgCgDkYCXw3gl///////+ogv////////+Srf/////////+MoxPQdzBH8AK/mZOPbv///+mpMQU1FNC4wqqqqqqr/1diTEahbIAkFAUEIIB8AKbwMGNYDEPnMBKIfDAyygwwkQNpMb8CxzpNwco/kAEzMghAyjDhAIEwf0BEMFAACzAzwA8wHgA+A0UABKUGoIhv//////f6Yhz/////r////F2Wv3///1////9MMsn6L/+MoxOcakyoIAK/mZH/b/t/En+lMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqqqqv/c08LWlNkKRIASCADEwDsAIMCKAPTBkwaAwqAJ0MMOCETC2hskyUfsxM2cIFTB8Qo4wOIFLMB9AwjAQgHcwBUA+IQBMHWBNQuUPP///////jsb////////+Srf/////////+MoxPMdwzH0AK/oZNQxzv///+j/////////23NBdWwt+YAYAdGAbADhgCwAeYGSC+mDnhE5htYsOYZEQTmGAg2phLA1gcW9yNnUVodZkto7SYsSFUiMC+MDWBMDBRgNoOAjBQAgMBOARgcAcQd//z/3/////////rzgl6af///+3///+mLNH9v//9X////h/+MoxOUaQyoIAAfkLIwXT////iv+iv//MCAIMCgIEgAMBQJBAFmBgHmCwSgUEN9nlimBYFiwBmAwGGDgdGCoNGE4dGBQTmGAombAQGoW/GH4TJimP48m3romjApBAQGSRomHxSmXhJmLwkv8GywbBYn8cgSgSAGPQHmgHOwCwwMQQMBf8ukXcroJk4oNmCyI/+MoxP8hIyn8AV9oACwoTaGKQwCLOEFv/QImmbkQLhoRMvm4fEOSKBFAkOFzC5iGjmjm//kELhoRcvm5FC4aEXL5uTQ5w5xRIqRUyIsRYxLpd//ycLhoT5fNycLhoT5fNycLhkXi8iXUVJJLRZSX//5oT5fNy4XDQvl83LhcNC+X0y4XHnbVWlhLlTWl3Lua/+MoxP09u3pcAZ2YAPTz6qYpiv1AKwqpViwK6SJyAZlscUyQlIBldNlBAzINr4EOaCl0YYWGbZaJclpzSVitdnYk7TlO9ZlT/Q9auymGYykaAQlFiQMSyiRKnkiRbBXBQyENxBWwX4R3/4KqTEFNRTQuMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/+MoxIkZCSIEAdgwAaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+    "quiet.mp3": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/+M4xAAAAAAAAAAAAEluZm8AAAAPAAAALAAAGZgADg4TExkZHh4eJCQqKi8vNTU1OztAQEZGS0tLUVFXV1xcXGJiaGhtbXNzc3h4fn6EhImJiY+PlZWampqgoKWlq6uxsbG2try8wsLHx8fNzdLS2NjY3t7j4+np7+/v9PT6+v//AAAAAExhdmM2My4yNAAAAAAAAAAAAAAAAALzAAAAAAAAABmYk2rq6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+MoxAAc8JJ0X08AAAzbktAAfv379+/fx70ePHjx48pS79jV6vV85+CaALYBGAtgqxDyFoW/uCAIAgGMH+UDFH+UdoD/AjtAf5R3P9GCAIA+D4Pg+DgIAgCAYB8H3lwICDqAfP6PeD4Pg+DgIAgCAYB8HwfB8CAgCAIQfB8H6FBhAACSqLlGAQQgJ/9f//5g/+MoxA8fudJYEZyAAgAZggKg0GGEQh3dCmR/4MrMiq47IQjUZKMPh4yAQTltcBxsYOZtCxmb8mBQO4AC2AGgAIfsGKgwF/+MaJREKjlC5hWxDRzf//HNJoixAiiRUipkXi9///mJdLpkXi8iYhIGv/xKEgaErj3///Yv/9IwASIOAj//////9//6iSpoU2Iw/+MoxBMhkyn5ud84AAJAGDAFQAYoABzATALswP4E5MHyDSzBERSswXICIMBPDkTUkn/418MmGMUzEKjDYwdwwEMBVMBiAnTAogD8wA8AeAQAqYAWAMCwANb////13/////1//2+aJn/7a///T//f/ic3////////9TQGB3////pq//1FMdBKjZDBYBQQAw2C/+MoxA8akyn0AK/mZEDHgiA0aYTBjgcowqUGgMKHBJDApRh4yA/kgMyqHpDBVQlcwGoEmMArArTAFgGwwBUBDMAYAJgOBAJbDeCX///////6iC/////////5Kt/////////j27////pq/9XYkxRQtkASCAKB8EA6AJNYGCmYBh/pmAjEFhgYZNYYRcGkmNdB/+MoxCcdmzHgAK/oZFac9mDcH37Ak5j6oGAYbEA9mD0gIBgmgASYGOAGmA5AHgGeeALowagCG//////9/uJM/////6////xdnv3///1////9MPlP0W/7f9v4k/01/9zUAuEpshSJABwYAWmAbgAxgQgB2YMGDHGFDBLhheAP6YV8NDmR38gZmjg+SYO6E6GB/+MoxDMaGyn0AAfkLLAJ+YDuBdGAfAOJgCYB4QgCIOcCYhsRI///////+Oz/////////JVv////////6hnnf///9Cv/9MigssbwioBgKAwWIQMREIDJaHA09ODBsRWswuoYPMHaAvjDNRZk2cLr/Oc/HpzE6gjQwgkEJMEcAmDAswGkwHgBQMBTARwNOpAyQ/+MoxE0c6ynoAK/oZMC4MiHbX//////qGX////9v///+P579v//9X////WH/b////xX/Rf/9RMi5g1aDfQBQIBgAJgYNFQGJjCBml6GCkCTJhDIuKYZyFqGJkjPRrlGa0cV2ObGJRBMZhBYJ4YJMBdmBZgNRgMwBWUAJQR0DNgbwkS//////7fWPr////////+MoxFwb2ynsAK/kZP/x/Pft///////+oVo/////p/0K//1FMdBKjZDBYBQQAw2CQMeCIDRphMGOByjCpQaAwocEkMClGHjID+SAzKoekMFVCVzAagSYwCsCtMAWAbDAFQEMwBgAmA4EAlsN4Jf///////qIL/////////kq3////////+Pbv///+mr//Ytj/+MoxG8akyn0AK/mZERHwWTAkCwaB4B4/AEQAGC5mYBMK/GA9jQhguAReYkIDjm1sgkB0SAF6YqGA8GEgAJJgoYBEBgY0BAfZgIgA8Bs8BV4f4o//////9/xpP/////////H89+////////6xZL////+S/01/9zUAuEpshSJABwYAWmAbgAxgQgB2YMGDHGF/+MoxIca2ynsAK/mZAwS4YXgD+mFfDQ5kd/IGZo4PkmDuhOhgbAJ+YDuBdGAfAOJgCYB4QgCIOcCYhsRI///////+Oz/////////JVv////////6hnnf///9Cv/9ZcIOSwuwbyAAg0DBwkAxSUwMxMgwRsOjMHwEETBOAHYwiMPBNFmn6TaiRSUw0oF0MFXA/+MoxJ4aGyn0AAfkLKswLYBeMBvAPTASACwwC8AnA4zACIIJk5///////1EX/////////yVb////////+sa/////qjABag4MP/X6JFhzRCoZeC10A0QBhkoGp5GBPBLJghYXqYNCC2GE4hqRmBDWEaQqHbAaXiYgZAxLAYigpgYTwUAYJgEgwAoeUMRCyTb9/+MoxLgasy30AK/mZE///r//2+s5/7a///q////Ot////7f/q6/9cij////+mv/9RTHQSo2QwWAUEAMNgkDHgiA0aYTBjgcowqUGgMKHBJDApRh4yA/kgMyqHpDBVQlcwGoEmMArArTAFgGwwBUBDMAYAJgOBAJbDeCX///////6iC/////////5Kt///////+MoxNAbYyoBuKfsYP//49u////6akxBTUU0LjCqqqr/1diTFFC2QBIIAoHwQDoAk1gYKZgGH+mYCMQWGBhk1hhFwaSY10FWnPZg3B9+wJOY+qBgGGxAPZg9ICAYJoAEmBjgBpgOQB4BnngC6MGoAhv//////f7iTP////+v///8XZ79///9f////TD5T9Fv/+MoxOUakyn0AK/mZPt/2/iT/TVMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVVVVf/c1ALhKbIUiQAcGAFpgG4AMYEIAdmDBgxxhQwS4YXgD+mFfDQ5kd/IGZo4PkmDuhOhgbAJ+YDuBdGAfAOJgCYB4QgCIOcCYhsRI///////+Oz/////////JVv////////6/+MoxPMdmzHgAK/oZIZ53////QpMQU1FNC4wqqqqqqqqqqr//TIoLLG8IqAYCgMFiEDERCAyWhwNPTgwbEVrMLqGDzB2gL4wzUWZNnC6/znPx6cxOoI0MIJBCTBHAJgwLMBpMB4AUDAUwEcDTqQMkMC4MiHbX//////qGX////9v///+P579v//9X////WH//+MoxOUaGyn0AAfkLG////8V/0VMQU1FNC4wVVVVVVVVVVVVVf/X0iZFBBikAQAgAgoDAgZAwmNAMYHMDPcaMF6FQTCaRpcw68M+MV3HZDaYuoA55Eg8MVMCuzCVwWwwVIDXMDPAfDAeADUoAXgjMDOwG2o4v/////+31j6/9tf//////4/nv2////////UI/+MoxPAc6ynoAK/oZFH////9P+hMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVX//UUx0EqNkMFgFBADDYJAx4IgNGmEwY4HKMKlBoDChwSQwKUYeMgP5IDMqh6QwVUJXMBqBJjAKwK0wBYBsMAVAQzAGACYDgQCWw3gl///////+ogv////////+Srf/////////+MoxO4cgynoAK/mZOPbv///+lVMQU1FNC4wVVVVVVX/1diTFFC2QBIIAoHwQDoAk1gYKZgGH+mYCMQWGBhk1hhFwaSY10FWnPZg3B9+wJOY+qBgGGxAPZg9ICAYJoAEmBjgBpgOQB4BnngC6MGoAhv//////f7iTP////+v///8XZ79///9f////TD5T9Fv/+MoxOcakyn0AK/mZPt/2/iT/SpMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqqqqv/c1ALhKbIUiQAcGAFpgG4AMYEIAdmDBgxxhQwS4YXgD+mFfDQ5kd/IGZo4PkmDuhOhgbAJ+YDuBdGAfAOJgCYB4QgCIOcCYhsRI///////+Oz/////////JVv////////6/+MoxPMdmzHgAK/oZIZ53////RVMQU1FNC4wVVVVVVVVVVX//TIoLLG8IqAYCgMFiEDERCAyWhwNPTgwbEVrMLqGDzB2gL4wzUWZNnC6/znPx6cxOoI0MIJBCTBHAJgwLMBpMB4AUDAUwEcDTqQMkMC4MiHbX//////qGX////9v///+P579v//9X////WH//+MoxOUaGyn0AAfkLG////8V/0JMQU1FNC4wqqqqqqqqqqqqqv/X0iZFBBikAQAgAgoDAgZAwmNAMYHMDPcaMF6FQTCaRpcw68M+MV3HZDaYuoA55Eg8MVMCuzCVwWwwVIDXMDPAfDAeADUoAXgjMDOwG2o4v/////+31j6/9tf//////4/nv2////////UI/+MoxPAc6ynoAK/oZFH////9P+hMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqr//UUx0EqNkMFgFBADDYJAx4IgNGmEwY4HKMKlBoDChwSQwKUYeMgP5IDMqh6QwVUJXMBqBJjAKwK0wBYBsMAVAQzAGACYDgQCWw3gl///////+ogv////////+Srf/////////+MoxO4cgynoAK/mZOPbv///+mpMQU1FNC4wqqqqqqr/1diTFFC2QBIIAoHwQDoAk1gYKZgGH+mYCMQWGBhk1hhFwaSY10FWnPZg3B9+wJOY+qBgGGxAPZg9ICAYJoAEmBjgBpgOQB4BnngC6MGoAhv//////f7iTP////+v///8XZ79///9f////TD5T9Fv/+MoxOcakyn0AK/mZPt/2/iT/TVMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVVVVf/c1ALhKbIUiQAcGAFpgG4AMYEIAdmDBgxxhQwS4YXgD+mFfDQ5kd/IGZo4PkmDuhOhgbAJ+YDuBdGAfAOJgCYB4QgCIOcCYhsRI///////+Oz/////////JVv////////6/+MoxPMdmzHgAK/oZIZ53////QpMQU1FNC4wqqqqqqqqqqr//TIoLLG8IqAYCgMFiEDERCAyWhwNPTgwbEVrMLqGDzB2gL4wzUWZNnC6/znPx6cxOoI0MIJBCTBHAJgwLMBpMB4AUDAUwEcDTqQMkMC4MiHbX//////qGX////9v///+P579v//9X////WH//+MoxOUaGyn0AAfkLG////8V/0VMQU1FNC4wVVVVVVVVVVVVVf/X0iZFBBikAQAgAgoDAgZAwmNAMYHMDPcaMF6FQTCaRpcw68M+MV3HZDaYuoA55Eg8MVMCuzCVwWwwVIDXMDPAfDAeADUoAXgjMDOwG2o4v/////+31j6/9tf//////4/nv2////////UI/+MoxPAc6ynoAK/oZFH////9P+hMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVX//UUx0EqNkMFgFBADDYJAx4IgNGmEwY4HKMKlBoDChwSQwKUYeMgP5IDMqh6QwVUJXMBqBJjAKwK0wBYBsMAVAQzAGACYDgQCWw3gl///////+ogv////////+Srf/////////+MoxO4cgynoAK/mZOPbv///+lVMQU1FNC4wVVVVVVX/1diTFFC2QBIIAoHwQDoAk1gYKZgGH+mYCMQWGBhk1hhFwaSY10FWnPZg3B9+wJOY+qBgGGxAPZg9ICAYJoAEmBjgBpgOQB4BnngC6MGoAhv//////f7iTP////+v///8XZ79///9f////TD5T9Fv/+MoxOcakyn0AK/mZPt/2/iT/SpMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqqqqv/c1ALhKbIUiQAcGAFpgG4AMYEIAdmDBgxxhQwS4YXgD+mFfDQ5kd/IGZo4PkmDuhOhgbAJ+YDuBdGAfAOJgCYB4QgCIOcCYhsRI///////+Oz/////////JVv////////6/+MoxPMdmzHgAK/oZIZ53////RVMQU1FNC4wVVVVVVVVVVX//TIoLLG8IqAYCgMFiEDERCAyWhwNPTgwbEVrMLqGDzB2gL4wzUWZNnC6/znPx6cxOoI0MIJBCTBHAJgwLMBpMB4AUDAUwEcDTqQMkMC4MiHbX//////qGX////9v///+P579v//9X////WH//+MoxOUaGyn0AAfkLG////8V/0JMQU1FNC4wqqqqqqqqqqqqqv/X0iZFBBikAQAgAgoDAgZAwmNAMYHMDPcaMF6FQTCaRpcw68M+MV3HZDaYuoA55Eg8MVMCuzCVwWwwVIDXMDPAfDAeADUoAXgjMDOwG2o4v/////+31j6/9tf//////4/nv2////////UI/+MoxPAc6ynoAK/oZFH////9P+hMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqr//UUx0EqNkMFgFBADDYJAx4IgNGmEwY4HKMKlBoDChwSQwKUYeMgP5IDMqh6QwVUJXMBqBJjAKwK0wBYBsMAVAQzAGACYDgQCWw3gl///////+ogv////////+Srf/////////+MoxO4cgynoAK/mZOPbv///+mpMQU1FNC4wqqqqqqr/1diTFFC2QBIIAoHwQDoAk1gYKZgGH+mYCMQWGBhk1hhFwaSY10FWnPZg3B9+wJOY+qBgGGxAPZg9ICAYJoAEmBjgBpgOQB4BnngC6MGoAhv//////f7iTP////+v///8XZ79///9f////TD5T9Fv/+MoxOcakyn0AK/mZPt/2/iT/TVMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVVVVf/c1ALhKbIUiQAcGAFpgG4AMYEIAdmDBgxxhQwS4YXgD+mFfDQ5kd/IGZo4PkmDuhOhgbAJ+YDuBdGAfAOJgCYB4QgCIOcCYhsRI///////+Oz/////////JVv////////6/+MoxPMdmzHgAK/oZIZ53////QpMQU1FNC4wqqqqqqqqqqr//TIoLLG8IqAYCgMFiEDERCAyWhwNPTgwbEVrMLqGDzB2gL4wzUWZNnC6/znPx6cxOoI0MIJBCTBHAJgwLMBpMB4AUDAUwEcDTqQMkMC4MiHbX//////qGX////9v///+P579v//9X////WH//+MoxOUaGyn0AAfkLG////8V/0VMQU1FNC4wVVVVVVVVVVVVVf/X0iZFBBikAQAgAgoDAgZAwmNAMYHMDPcaMF6FQTCaRpcw68M+MV3HZDaYuoA55Eg8MVMCuzCVwWwwVIDXMDPAfDAeADUoAXgjMDOwG2o4v/////+31j6/9tf//////4/nv2////////UI/+MoxPAc6ynoAK/oZFH////9P+hMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVX//UUx0EqNkMFgFBADDYJAx4IgNGmEwY4HKMKlBoDChwSQwKUYeMgP5IDMqh6QwVUJXMBqBJjAKwK0wBYBsMAVAQzAGACYDgQCWw3gl///////+ogv////////+Srf/////////+MoxO4cgynoAK/mZOPbv///+lVMQU1FNC4wVVVVVVX/1diTFFC2QBIIAoHwQDoAk1gYKZgGH+mYCMQWGBhk1hhFwaSY10FWnPZg3B9+wJOY+qBgGGxAPZg9ICAYJoAEmBjgBpgOQB4BnngC6MGoAhv//////f7iTP////+v///8XZ79///9f////TD5T9Fv/+MoxOcakyn0AK/mZPt/2/iT/SpMQU1FNC4wqqqqqqqqqqqqqqqqqqqqqqqqqv/c1ALhKbIUiQAcGAFpgG4AMYEIAdmDBgxxhQwS4YXgD+mFfDQ5kd/IGZo4PkmDuhOhgbAJ+YDuBdGAfAOJgCYB4QgCIOcCYhsRI///////+Oz/////////JVv////////6/+MoxPMdmzHgAK/oZIZ53////RX/////////2zMt+nIDgAMwBABCMA+AIjAHABMwOEGlMH/CXzDwxhMw3IjzMNPB4TClB1g5kT6pO5FSkzKWSCMxhULtEIGoYHYCoGC0AeQYBOCgBMYCwAoAoBAg7//n/v/////////XnBL00////9v///9MWaP7f//6v/9v/+MoxOUaGyn0AAfkLP+EGC6f//7PxX/Q//8wGAYwIAZAwwFAcGASYFAaYKBCBQO32eWKYFgShGYCAYYMBwYJgwYShsYEBKYXCaZnA8aba4YdhIoKY8jqbVt+aHCcGA4ZFGOYeE6ZaEaYtCP+DZYNgsT+OQKAKgGHAHeQHGgCwQMQQMA/8ukXcroJk4oOSCyI/+MoxP8huynkAV9oACwoTaGrQyKMcILf+gT6ZuThcNCfL5uILDkigRQJDhcwuYho5o5v/5OFw0J8vm5OFw0J8vm5NEWIEUSKkVMiLF4xLpd//ycLhoT5fNycLhoT5fNycLhkXi8iXUVJJLRZSX//5oXy+blwuGhfL5uXC4gXy+mXC487aq0sL4kypUypmJSJ/+MoxPs8u3pIAZ2YANFQFIl+nhUxTFUFeVuRf4uUumCEvi7xcpOpqoEOaCsvACTYkIC7CgTbKqlpWTNJVKy2diTWmdOVZiTtP9PXYy/sOpGgEJRYkAgqTiRKnNIkdk2cajkshDcQVsF8KO5/QVVMQU1FNC4wVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV/+MoxIsaEUnsAdgwAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+    "bad.wav": "YmFkCg=="
+  },
+  "Cases": [
+    {
+      "ID": "audio",
+      "Assertions": [
+        {
+          "Job": "ebu",
+          "ID": "ebu",
+          "Args": [
+            "ebu",
+            "a.mp3",
+            "out.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "mean_db": -22
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "ebu",
+          "ID": "ebu-dry",
+          "Args": [
+            "ebu",
+            "a.mp3",
+            "out.wav",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "ebu",
+          "ID": "occupied",
+          "Args": [
+            "ebu",
+            "a.mp3",
+            "bad.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "bad.wav": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "ebu",
+          "ID": "invalid",
+          "Args": [
+            "ebu",
+            "bad.wav",
+            "out.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "peak",
+          "ID": "peak",
+          "Args": [
+            "peak",
+            "a.mp3",
+            "out.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "peak_db": -23
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "peak",
+          "ID": "peak-dry",
+          "Args": [
+            "peak",
+            "a.mp3",
+            "out.wav",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "peak",
+          "ID": "peak-level",
+          "Args": [
+            "peak",
+            "a.mp3",
+            "out.wav",
+            "--level",
+            "-6",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "peak_db": -6
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rms",
+          "ID": "rms",
+          "Args": [
+            "rms",
+            "a.mp3",
+            "out.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "mean_db": -23
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rms",
+          "ID": "rms-dry",
+          "Args": [
+            "rms",
+            "a.mp3",
+            "out.wav",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "rms",
+          "ID": "rms-level",
+          "Args": [
+            "rms",
+            "a.mp3",
+            "out.wav",
+            "--level",
+            "-6",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "mean_db": -6
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "preset",
+          "ID": "preset",
+          "Args": [
+            "preset",
+            "a.mp3",
+            "out.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "mean_db": -15
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "preset",
+          "ID": "preset-dry",
+          "Args": [
+            "preset",
+            "a.mp3",
+            "out.wav",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "preset",
+          "ID": "preset-name",
+          "Args": [
+            "preset",
+            "a.mp3",
+            "out.wav",
+            "--name",
+            "broadcast",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1,
+              "mean_db": -22
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "plan",
+          "ID": "plan",
+          "Args": [
+            "plan",
+            "a.mp3",
+            "out.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1
+            },
+            "Files": {
+              "out.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "album",
+          "ID": "album",
+          "Args": [
+            "album",
+            "out.zip",
+            "a.mp3",
+            "quiet.mp3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 2
+            },
+            "Files": {
+              "out.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "album",
+          "ID": "album-dry",
+          "Args": [
+            "album",
+            "out.zip",
+            "a.mp3",
+            "quiet.mp3",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "replaygain",
+          "ID": "replaygain",
+          "Args": [
+            "replaygain",
+            "a.mp3",
+            "out.mp3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "tracks": 1
+            },
+            "Files": {
+              "out.mp3": {
+                "Exists": true,
+                "Prefix": "494433"
+              }
+            }
+          }
+        },
+        {
+          "Job": "replaygain",
+          "ID": "replaygain-dry",
+          "Args": [
+            "replaygain",
+            "a.mp3",
+            "out.mp3",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.mp3": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

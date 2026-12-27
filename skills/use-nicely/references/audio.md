@@ -3,6 +3,7 @@
 | Provider | Tasks |
 |---|---|
 | `chromaprint` | Make an acoustic fingerprint for AcoustID. Make one fingerprint per segment of a long recording. |
+| `ffmpegnormalize` | Plan or match EBU loudness, set peak or RMS levels, apply a preset, preserve relative album levels, or add ReplayGain to an MP3 copy. |
 | `flac` | Encode, decode, verify, and analyze local FLAC audio files. |
 | `lame` | Encode or decode MP3 files. List ID3 genres. |
 | `opustools` | Encode WAV, AIFF, FLAC, and raw audio as Opus, decode Opus, and describe and check Opus files. |

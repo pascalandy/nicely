@@ -1,0 +1,21 @@
+[[facts]]
+kind = "sourced"
+statement = "ffmpeg-normalize uses FFmpeg for EBU, peak, RMS, presets, album gain, planning and ReplayGain. Bound tuning to peak and RMS target levels and built-in preset names. Keep codec, stream, filter, metadata, verification thresholds, logging and parallelism settings internal. Recursive traversal duplicates per-file work."
+source = "sources/help.txt"
+revision = "1.47.2"
+read = "ffmpeg-normalize --help"
+
+[[facts]]
+kind = "sourced"
+statement = "The exit-lies gap requires checking normalized stats and actual output. Stage ReplayGain on a copy and verify tags. Stage the complete batch before publication to prevent partial-batch results. Planning measures no loudness."
+source = "sources/probes.txt"
+revision = "1.47.2"
+read = "Synthetic WAV and MP3 probes with FFmpeg 9.1"
+
+[[experiments]]
+command = "ffmpeg-normalize a.wav -o b.wav"
+result = "Existing output skipped with exit 0."
+
+[[experiments]]
+command = "ffmpeg-normalize a.wav --replaygain"
+result = "Unsupported WAV, no tags despite exit 0."

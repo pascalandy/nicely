@@ -1,0 +1,102 @@
+format_version = 1
+contract_version = 1
+skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
+selection_sha256 = "e47e29cabc93502ea5cf4a2867bc94d0771373b230178606bb55d31e5f16a29c"
+
+[[jobs]]
+id = "ebu"
+source = "ffmpeg-normalize"
+flags = []
+class = "command"
+wave = 1
+command = "ffmpegnormalize ebu"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "peak"
+source = "ffmpeg-normalize"
+flags = ["-nt", "peak"]
+class = "command"
+wave = 1
+command = "ffmpegnormalize peak"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "rms"
+source = "ffmpeg-normalize"
+flags = ["-nt", "rms"]
+class = "command"
+wave = 1
+command = "ffmpegnormalize rms"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "preset"
+source = "ffmpeg-normalize"
+flags = ["--preset"]
+class = "command"
+wave = 1
+command = "ffmpegnormalize preset"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "plan"
+source = "ffmpeg-normalize"
+flags = ["--dry-run"]
+class = "command"
+wave = 1
+command = "ffmpegnormalize plan"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "album"
+source = "ffmpeg-normalize"
+flags = ["--batch"]
+class = "command"
+wave = 1
+command = "ffmpegnormalize album"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "replaygain"
+source = "ffmpeg-normalize"
+flags = ["--replaygain"]
+class = "command"
+wave = 1
+command = "ffmpegnormalize replaygain"
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "list-presets"
+source = "ffmpeg-normalize"
+flags = ["--list-presets"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "recursive"
+source = "ffmpeg-normalize"
+flags = ["--recursive"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "version"
+source = "ffmpeg-normalize"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "ffmpeg-normalize"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"

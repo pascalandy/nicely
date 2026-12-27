@@ -1,0 +1,27 @@
+ffmpeg-normalize v1.47.2
+ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers
+Available presets:
+  - audiobook (builtin)
+  - broadcast (builtin)
+  - music (builtin)
+  - night-mode (builtin)
+  - podcast (builtin)
+  - streaming-video (builtin)
+a.wav -o b.wav
+WARNING: Output file 'b.wav' already exists, skipping. Use -f to force overwriting.
+exit=0
+a.wav --replaygain
+ERROR: Unsupported input file extension: .wav for writing replaygain tags. Only .mp3, .mp4/.m4a, .ogg, .opus are supported. If you think this should support more formats, please let me know at https://github.com/slhck/ffmpeg-normalize/issues
+exit=0
+bad.wav -o badout.wav
+ERROR: Validation failed for the following files:
+ERROR:   - Invalid or corrupted media file: bad.wav
+ERROR: Validation failed for 1 file(s). Please fix the issues above and try again.
+exit=1
+a.wav --dry-run -o planned.wav
+WARNING: Dry run used, not actually running second-pass command
+exit=0
+    REPLAYGAIN_TRACK_GAIN: -0.92 dB
+    REPLAYGAIN_TRACK_PEAK: 0.120088
+mean_volume: -22.4 dB
+max_volume: -19.2 dB

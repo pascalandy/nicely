@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "e21bc7e4853c0bc0bdcccb7f506f687a46b5ca52f759c90cc8fd5c01242276f0"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["ebu", "peak", "rms", "preset", "plan", "album", "replaygain"]

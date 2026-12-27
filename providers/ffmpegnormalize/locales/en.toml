@@ -1,0 +1,75 @@
+["ffmpegnormalize.summary"]
+description = "Audio normalization summary message"
+other = "Normalize loudness or tag an audio copy"
+
+["ffmpegnormalize.input"]
+description = "Audio normalization input message"
+other = "Local media file"
+
+["ffmpegnormalize.output"]
+description = "Audio normalization output message"
+other = "Destination file"
+
+["ffmpegnormalize.force"]
+description = "Audio normalization force message"
+other = "Replace an existing regular output file"
+
+["ffmpegnormalize.level"]
+description = "Audio normalization level message"
+other = "Target in whole dB from -99 to 0"
+
+["ffmpegnormalize.name"]
+description = "Audio normalization name message"
+other = "Built-in preset name"
+
+["ffmpegnormalize.invalid"]
+description = "Audio normalization invalid message"
+other = "Check the input, destination and settings"
+
+["ffmpegnormalize.hint"]
+description = "Audio normalization hint message"
+other = "Use readable local media and a distinct writable destination ending in .wav, .zip for albums or .mp3 for ReplayGain. Choose a level from -99 to 0 or a built-in preset."
+
+["ffmpegnormalize.runtime"]
+description = "Audio normalization runtime message"
+other = "Audio processing or output validation failed"
+
+["ffmpegnormalize.retry"]
+description = "Audio normalization retry message"
+other = "Check the media format, available space and tool versions."
+
+["ffmpegnormalize.done"]
+description = "Audio normalization done message"
+other = "Wrote {{.Output}}"
+
+["ffmpegnormalize.preview"]
+description = "Audio normalization preview message"
+other = "Planned output {{.Output}}"
+
+["ffmpegnormalize.ebu"]
+description = "Audio normalization ebu message"
+other = "Normalize to −23 LUFS using EBU R128"
+
+["ffmpegnormalize.peak"]
+description = "Audio normalization peak message"
+other = "Set the peak level in dB"
+
+["ffmpegnormalize.rms"]
+description = "Audio normalization rms message"
+other = "Set the RMS level in dB"
+
+["ffmpegnormalize.preset"]
+description = "Audio normalization preset message"
+other = "Apply a built-in loudness preset"
+
+["ffmpegnormalize.plan"]
+description = "Audio normalization plan message"
+other = "Check an EBU plan without writing audio"
+
+["ffmpegnormalize.album"]
+description = "Audio normalization album message"
+other = "Keep relative track levels in a ZIP of peak-normalized WAV files"
+
+["ffmpegnormalize.replaygain"]
+description = "Audio normalization replaygain message"
+other = "Write ReplayGain tags to an MP3 copy"

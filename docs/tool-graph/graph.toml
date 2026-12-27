@@ -1026,8 +1026,9 @@ command = "sudo pacman -S opus-tools"
 [tool.ffmpeg-normalize]
 kind = "cli"
 collections = ["audio"]
-evidence = "unverified (not a Homebrew formula)"
-status = "candidate"
+evidence = "ffmpeg-normalize 1.47.2 and FFmpeg 9.1"
+status = "distilled"
+provider = "ffmpegnormalize"
 access = "open"
 
 [tool.ffmpeg-normalize.install.macos]
