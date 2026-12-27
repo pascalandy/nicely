@@ -45,7 +45,7 @@ type CreateRequest struct {
 
 // Create stores files in a new archive.
 func (c Client) Create(ctx context.Context, call provider.Call, req CreateRequest) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
+	if err := c.readyToWrite(ctx, call, req.Target); err != nil {
 		return Written{}, err
 	}
 	out, result, err := req.open()
@@ -103,7 +103,7 @@ func (c Client) Update(ctx context.Context, call provider.Call, req ChangeReques
 }
 
 func (c Client) add(ctx context.Context, call provider.Call, req ChangeRequest, operation string) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
+	if err := c.readyToWrite(ctx, call, req.Target); err != nil {
 		return Written{}, err
 	}
 	var sources []source
@@ -126,7 +126,7 @@ func (c Client) add(ctx context.Context, call provider.Call, req ChangeRequest, 
 
 // Concatenate copies an archive and adds the members of another one.
 func (c Client) Concatenate(ctx context.Context, call provider.Call, req ChangeRequest, other string) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
+	if err := c.readyToWrite(ctx, call, req.Target); err != nil {
 		return Written{}, err
 	}
 	var more []member
@@ -149,7 +149,7 @@ func (c Client) Concatenate(ctx context.Context, call provider.Call, req ChangeR
 
 // Delete copies an archive without the named members. The name of a folder also removes what it holds.
 func (c Client) Delete(ctx context.Context, call provider.Call, req ChangeRequest) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
+	if err := c.readyToWrite(ctx, call, req.Target); err != nil {
 		return Written{}, err
 	}
 	var kept []member

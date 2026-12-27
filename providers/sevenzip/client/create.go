@@ -18,6 +18,7 @@ import (
 
 // Target is one file to publish.
 type Target struct {
+	BeforeProbe   func() error // Check the file as it was before the program reported its version.
 	Path          string
 	Force, DryRun bool
 }
@@ -102,6 +103,9 @@ func (t Target) check(was fs.FileInfo, protected ...string) (destination, bool, 
 	}
 	if err := out.Check(); err != nil {
 		return out, false, outputError(t.Path, err)
+	}
+	if t.Force && t.BeforeProbe != nil && t.BeforeProbe() != nil {
+		return out, false, fail(CodeOutputConflict, t.Path)
 	}
 	out.Replace = was != nil
 	return out, was != nil, nil

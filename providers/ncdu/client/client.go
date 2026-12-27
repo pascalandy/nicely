@@ -208,11 +208,15 @@ func (c Client) publish(ctx context.Context, call provider.Call, out destination
 
 // Export scans a folder into a new export.
 func (c Client) Export(ctx context.Context, call provider.Call, scan Scan, to Output) (Result, error) {
+	checkDestination := platform.WatchOutput(to.Path)
 	if err := c.check(ctx, call); err != nil {
 		return Result{}, err
 	}
 	if err := scan.checkInputs(); err != nil {
 		return Result{}, err
+	}
+	if err := checkDestination(); to.Replace && err != nil {
+		return Result{}, outputError(err, to.Path)
 	}
 	out, err := to.checkOutput(scan.PatternFile)
 	overwrite := out.found != nil
@@ -237,11 +241,15 @@ func (c Client) Export(ctx context.Context, call provider.Call, scan Scan, to Ou
 
 // Convert reads an export and writes it again. A dry run reads it too.
 func (c Client) Convert(ctx context.Context, call provider.Call, source string, to Output) (Result, error) {
+	checkDestination := platform.WatchOutput(to.Path)
 	if err := c.check(ctx, call); err != nil {
 		return Result{}, err
 	}
 	if err := checkSource(source); err != nil {
 		return Result{}, err
+	}
+	if err := checkDestination(); to.Replace && err != nil {
+		return Result{}, outputError(err, to.Path)
 	}
 	out, err := to.checkOutput(source)
 	if err != nil {

@@ -174,3 +174,19 @@ func (p *preparedOutputs) record(path string) {
 	defer p.mu.Unlock()
 	p.leftovers = append(p.leftovers, path)
 }
+
+// WatchOutput snapshots one destination before the first probe. Run the returned check
+// before accepting the current file for replacement, even when the caller gave --force.
+func WatchOutput(path string) func() error {
+	before, err := os.Lstat(path)
+	return func() error {
+		now, statErr := os.Lstat(path)
+		if errors.Is(err, fs.ErrNotExist) && errors.Is(statErr, fs.ErrNotExist) {
+			return nil
+		}
+		if err == nil && statErr == nil && Unchanged(before, now) {
+			return nil
+		}
+		return &os.PathError{Op: "replace", Path: path, Err: ErrOutputChanged}
+	}
+}

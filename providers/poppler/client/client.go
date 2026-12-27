@@ -64,6 +64,7 @@ func (r Request) target() (platform.FileOutput, bool, error) {
 
 // Write extracts the text into a private folder, checks it, then publishes it. A dry run stops before the publication.
 func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Result, error) {
+	checkDestination := platform.WatchOutput(r.Output)
 	args, err := r.args()
 	if err != nil {
 		return Result{}, err
@@ -83,6 +84,9 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	var data []byte
 	var res Result
 	// The extraction runs inside Publish, which sees a file that another program puts there meanwhile.
+	if err := checkDestination(); r.Force && err != nil {
+		return Result{}, mapOutput(r.Output, err)
+	}
 	_, err = out.Publish(
 		func(stage string) (err error) {
 			if data, res, err = c.read(ctx, call, r, args); err != nil {

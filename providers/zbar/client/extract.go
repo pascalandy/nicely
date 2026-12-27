@@ -30,6 +30,7 @@ type ExtractResult struct {
 
 // Extract writes the exact payload bytes of the one code of an image to a new file.
 func (c Client) Extract(ctx context.Context, call provider.Call, req ExtractRequest) (ExtractResult, error) {
+	checkDestination := platform.WatchOutput(req.Output)
 	if err := c.prerequisite(ctx, call); err != nil {
 		return ExtractResult{}, err
 	}
@@ -59,6 +60,9 @@ func (c Client) Extract(ctx context.Context, call provider.Call, req ExtractRequ
 	}
 	// The read runs inside Publish, which sees a file that another program puts there meanwhile.
 	var readErr error
+	if err := checkDestination(); req.Force && err != nil {
+		return ExtractResult{}, outputError(req.Output, err, err)
+	}
 	_, err := out.Publish(
 		func(stage string) error {
 			if readErr = extract(); readErr != nil {

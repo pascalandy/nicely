@@ -17,17 +17,12 @@ import (
 type WriterCodes struct{ Create, Force contract.Code }
 
 // CompetingWriter checks a single file publication against a write during processing.
-// Only suites supplying WriterCodes also exercise the first child, including version probes.
+// Every suite exercises the first child, including version probes.
 // Setup installs the fake with the supplied shell fragment and returns a fresh call for the output path.
 func CompetingWriter(t *testing.T, p provider.Provider, command, name string, setup func(t *testing.T, output, action string) provider.Call, codes ...WriterCodes) {
 	t.Helper()
 	LinkedOutput(t, p, command, name, func(t *testing.T, dir string) provider.Call { return setup(t, dir+"/"+name, ":\n") })
-	kinds := []string{"control", "create", "force-create", "edit"}
-	if len(codes) > 0 {
-		kinds = append(kinds, "first-create", "first-force-create", "first-edit")
-	} else {
-		t.Log("first child is not covered without WriterCodes")
-	}
+	kinds := []string{"control", "create", "force-create", "edit", "first-create", "first-force-create", "first-edit"}
 	for _, kind := range kinds {
 		t.Run(command+"/"+kind, func(t *testing.T) {
 			if err := checkWriter(t, p, command, name, setup, kind, codes...); err != nil {

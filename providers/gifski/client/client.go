@@ -117,6 +117,7 @@ func (c Client) read(ctx context.Context, call provider.Call, r Request, p *plan
 
 // Write makes one GIF. A dry run makes and checks the same GIF in a private temporary folder.
 func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Result, error) {
+	checkDestination := platform.WatchOutput(r.Output)
 	if _, problem := wrap.Check(ctx, call, c.program(nil)); problem != nil {
 		return Result{}, &WrapError{*problem}
 	}
@@ -162,6 +163,9 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if r.DryRun {
 		res.Bytes, err = rehearse(produce, verify)
 		return res, err
+	}
+	if err := checkDestination(); r.Force && err != nil {
+		return Result{}, mapOutput(r.Output, err)
 	}
 	res.Bytes, err = r.output().Publish(produce, verify)
 	return res, mapOutput(r.Output, err)

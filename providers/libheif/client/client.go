@@ -104,6 +104,10 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if err != nil {
 		return Result{}, err
 	}
+	before, err := r.neighbors()
+	if err != nil {
+		return Result{}, err
+	}
 	if _, problem := wrap.Check(ctx, call, c.program()); problem != nil {
 		return Result{}, &WrapError{*problem}
 	}
@@ -116,10 +120,6 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
 	if dir, err = filepath.Abs(dir); err != nil {
-		return Result{}, err
-	}
-	before, err := r.neighbors()
-	if err != nil {
 		return Result{}, err
 	}
 	res := Result{Format: l.format}

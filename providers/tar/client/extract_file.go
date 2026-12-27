@@ -13,7 +13,7 @@ import (
 
 // ExtractFile writes the current copy of one member to a file.
 func (c Client) ExtractFile(ctx context.Context, call provider.Call, archive, name string, target Target) (Written, error) {
-	if err := c.ready(ctx, call); err != nil {
+	if err := c.readyToWrite(ctx, call, target); err != nil {
 		return Written{}, err
 	}
 	if err := checkArchive(archive); err != nil {

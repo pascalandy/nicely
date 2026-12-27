@@ -86,6 +86,7 @@ Validate any remaining bytes after decoding, including permitted whitespace. A s
 A new file takes its permissions from the process umask. Replacement preserves the old file's permission bits.
 The SDK rejects a nonregular destination with `fs.ErrInvalid`. A competing create without permission to replace returns `fs.ErrExist`.
 With permission, a detected conflict returns `platform.ErrOutputChanged`. Do not request confirmation again.
+Use `platform.WatchOutput` before version probes.
 Use `platform.Unchanged` before `Publish`.
 Call `platform.AfterReplace` for later outputs. Replacing one hard link changes the change time of the others.
 Before the rename, the SDK compares the old file with its state at the start of `Publish`: inode, mode, size, modification time, and change time.

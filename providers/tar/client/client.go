@@ -37,6 +37,17 @@ func (c Client) program(input string, args []string, stdout io.Writer) wrap.Prog
 	}
 }
 
+func (c Client) readyToWrite(ctx context.Context, call provider.Call, t Target) error {
+	check := platform.WatchOutput(t.Output)
+	if err := c.ready(ctx, call); err != nil {
+		return err
+	}
+	if t.Force {
+		return publishError(ctx, check(), t.Output)
+	}
+	return nil
+}
+
 // ready checks that the tar of PATH is GNU tar. bsdtar lacks --delete and other options.
 func (c Client) ready(ctx context.Context, call provider.Call) error {
 	found, problem := wrap.Check(ctx, call, c.program("", nil, nil))

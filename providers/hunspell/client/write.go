@@ -45,6 +45,7 @@ type Fixed struct {
 
 // Fix writes a copy of the text with each misspelled word replaced by its first suggestion.
 func (c Client) Fix(ctx context.Context, call provider.Call, input, output string, o Options, w WriteRequest) (Fixed, error) {
+	checkDestination := platform.WatchOutput(output)
 	if err := c.prerequisite(ctx, call); err != nil {
 		return Fixed{}, err
 	}
@@ -60,6 +61,9 @@ func (c Client) Fix(ctx context.Context, call provider.Call, input, output strin
 	}
 	if err := platform.CheckDistinctPaths(input, output); err != nil {
 		return Fixed{}, &UsageError{Field: "output", Detail: err.Error()}
+	}
+	if err := checkDestination(); w.Force && err != nil {
+		return Fixed{}, outputError(output, err)
 	}
 	out, err := target(output, w.Force)
 	if err != nil {
@@ -181,6 +185,7 @@ type Learned struct {
 
 // Learn adds words to a personal dictionary, and creates the file when it is missing.
 func (c Client) Learn(ctx context.Context, call provider.Call, personal string, words []string, o Options, w WriteRequest) (Learned, error) {
+	checkDestination := platform.WatchOutput(personal)
 	if err := c.prerequisite(ctx, call); err != nil {
 		return Learned{}, err
 	}
@@ -188,6 +193,9 @@ func (c Client) Learn(ctx context.Context, call provider.Call, personal string, 
 		if err := checkWord(word); err != nil {
 			return Learned{}, err
 		}
+	}
+	if err := checkDestination(); w.Force && err != nil {
+		return Learned{}, outputError(personal, err)
 	}
 	out, err := target(personal, w.Force)
 	var usage *UsageError

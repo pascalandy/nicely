@@ -11,6 +11,7 @@ import (
 	"github.com/pascalandy/nicely/providers/sevenzip/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -56,12 +57,16 @@ type request struct {
 	provider.Call
 	client *client.Client
 	force  bool
+	before map[string]func() error
 }
 
 func (r request) on(flag string) bool { return r.Flags[flag] == "true" }
 func (r request) dry() bool           { return r.on("dry-run") }
 func (r request) target(path string) client.Target {
-	return client.Target{Path: path, Force: r.force, DryRun: r.dry()}
+	if path == "" {
+		path = r.Args[0]
+	}
+	return client.Target{BeforeProbe: r.before[path], Path: path, Force: r.force, DryRun: r.dry()}
 }
 
 func (r request) number(flag string, value int) int {
@@ -77,11 +82,20 @@ func (r request) number(flag string, value int) int {
 
 func with(handle func(request) (answer, error)) provider.Handler {
 	return func(ctx context.Context, call provider.Call) contract.Outcome {
+		// The command selects its destination from the first three operands or --output.
+		// Keep the original observation even when confirmation runs the handler again.
+		before := map[string]func() error{}
+		for _, arg := range call.Args[:min(3, len(call.Args))] {
+			before[arg] = platform.WatchOutput(arg)
+		}
+		if output := call.Flags["output"]; output != "" {
+			before[output] = platform.WatchOutput(output)
+		}
 		c, err := client.New(ctx, call, manifest)
 		if err != nil {
 			return failed(call, err)
 		}
-		r := request{Call: call, client: c, force: call.Flags["force"] == "true"}
+		r := request{Call: call, before: before, client: c, force: call.Flags["force"] == "true"}
 		a, err := handle(r)
 		var occupied *client.Error
 		if errors.As(err, &occupied) && occupied.Code == contract.ConfirmationRequired && !r.dry() && !r.force {

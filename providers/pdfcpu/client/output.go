@@ -17,6 +17,7 @@ import (
 
 // Target is one file or one folder to publish.
 type Target struct {
+	BeforeProbe   func() error // Check the file as it was before the program reported its version.
 	Path          string
 	Force, DryRun bool
 	// was is the file at the path before the work, which is the one that the caller allows to replace.
@@ -29,7 +30,7 @@ func NewTarget(path string, force, dry bool) Target {
 	if err != nil {
 		was = nil
 	}
-	return Target{path, force, dry, was}
+	return Target{Path: path, Force: force, DryRun: dry, was: was}
 }
 
 // unchanged refuses to replace a file that another program wrote between the start of the command and Publish.
@@ -69,6 +70,9 @@ func (t Target) check(protected ...string) (platform.FileOutput, bool, error) {
 	}
 	if err := out.Check(); err != nil {
 		return out, false, outputError(t.Path, err)
+	}
+	if t.Force && t.BeforeProbe != nil && t.BeforeProbe() != nil {
+		return out, false, fail(CodeOutputConflict, t.Path)
 	}
 	// A file that came after the start of the work is not the one that the caller allows to replace.
 	out.Replace = t.was != nil

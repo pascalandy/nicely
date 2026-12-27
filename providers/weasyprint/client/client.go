@@ -158,7 +158,7 @@ func (c Client) Render(ctx context.Context, call provider.Call, r Request) (Resu
 		if err := res.accept(r, p.variant); err != nil {
 			return err
 		}
-		if err := res.compare(r, p); err != nil || r.DryRun {
+		if err := res.compare(r, p); err != nil || r.DryRun || !r.Force {
 			return err
 		}
 		// This is the last step before the replacement, so another program has the least time to write between them.
@@ -172,12 +172,15 @@ func (c Client) Render(ctx context.Context, call provider.Call, r Request) (Resu
 }
 
 // unchanged refuses to replace a file that another program wrote during the work, also in place.
-// The publication itself refuses a file that was not there before.
+// A file may appear during the version probe before publication starts.
 func unchanged(path string, was os.FileInfo) error {
-	if was == nil {
-		return nil
-	}
 	now, err := os.Lstat(path)
+	if was == nil {
+		if errors.Is(err, os.ErrNotExist) {
+			return nil
+		}
+		return platform.ErrOutputChanged
+	}
 	if err != nil || !platform.Unchanged(was, now) {
 		return platform.ErrOutputChanged
 	}
