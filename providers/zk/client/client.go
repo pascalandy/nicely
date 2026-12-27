@@ -65,13 +65,10 @@ func (r *Request) validate(c provider.Call) *contract.Outcome {
 		return invalid()
 	}
 	r.Notebook = base
-	if r.Command == "new" || r.Command == "preview" {
-		if _, err := os.ReadDir(base + "/.zk/templates"); err != nil && !errors.Is(err, os.ErrNotExist) {
+	if r.Command != "new" && r.Command != "preview" {
+		if err := prepare(base, "", false); err != nil {
 			return invalid()
 		}
-	}
-	if platform.CheckRegularInput(r.Notebook+"/.zk/config.toml") != nil {
-		return invalid()
 	}
 	if (r.Command == "new" || r.Command == "preview") && strings.TrimSpace(r.Title) == "" ||
 		r.Command == "config" && r.Section != "aliases" && r.Section != "filters" && r.Section != "extras" {
@@ -86,11 +83,14 @@ func (r Request) Run(ctx context.Context, c provider.Call, manifest []byte) (fie
 	if _, bad := wrap.Check(ctx, c, p); bad != nil {
 		return nil, bad
 	}
-	if bad := r.validate(c); bad != nil || r.Dry {
+	if bad := r.validate(c); bad != nil {
 		return nil, bad
 	}
 	if r.Command == "new" || r.Command == "preview" {
 		return r.note(ctx, c, p)
+	}
+	if r.Dry {
+		return nil, nil
 	}
 	dir := platform.FileArg(r.Notebook)
 	p.Args = []string{"--notebook-dir", dir, "--no-input"}

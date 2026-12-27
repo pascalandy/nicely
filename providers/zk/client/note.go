@@ -15,33 +15,20 @@ import (
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
-// Even a preview opens notebook.db. Stage only the configuration and templates.
-func stage(dir, src string) error {
-	if err := os.Mkdir(dir+"/.zk", 0o700); err != nil {
-		return err
-	}
-	config, err := os.ReadFile(src + "/.zk/config.toml")
-	if err != nil {
-		return err
-	}
-	if err = os.WriteFile(dir+"/.zk/config.toml", config, 0o600); err != nil {
-		return err
-	}
-	templates := src + "/.zk/templates"
-	if _, err = os.Stat(templates); errors.Is(err, os.ErrNotExist) {
-		return nil
-	}
-	return os.CopyFS(dir+"/.zk/templates", os.DirFS(templates))
-}
-
 func (r Request) note(ctx context.Context, c provider.Call, p wrap.Program) (fields, *contract.Outcome) {
+	if r.Dry {
+		if err := prepare(r.Notebook, "", true); err != nil {
+			return nil, fail(c, "ZK_INVALID_NOTEBOOK", "invalid", "fix")
+		}
+		return nil, nil
+	}
 	dir, err := os.MkdirTemp("", "zk-")
 	if err != nil {
 		return nil, fail(c, contract.Runtime, "stage", "space")
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
 	dir, err = filepath.EvalSymlinks(dir)
-	if err != nil || stage(dir, r.Notebook) != nil {
+	if err != nil || prepare(r.Notebook, dir, true) != nil {
 		return nil, fail(c, "ZK_INVALID_NOTEBOOK", "invalid", "fix")
 	}
 	mode := "--print-path"
@@ -62,6 +49,9 @@ func (r Request) note(ctx context.Context, c provider.Call, p wrap.Program) (fie
 		raw = e.Stderr
 	}
 	path := strings.TrimSuffix(string(raw), "\n")
+	if rel, err := filepath.Rel(dir, path); err == nil && filepath.IsLocal(rel) && filepath.Dir(rel) != "." && path == filepath.Join(dir, rel) {
+		return nil, fail(c, contract.Runtime, "nested", "root")
+	}
 	name := filepath.Base(path)
 	if !filepath.IsLocal(name) || name == "." || path != filepath.Join(dir, name) {
 		o := e.Malformed()

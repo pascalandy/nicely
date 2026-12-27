@@ -97,3 +97,11 @@ other = "The note has no readable content."
 ["zk.template"]
 description = "Choose a template"
 other = "Configure a template that produces nonempty text."
+
+["zk.nested"]
+description = "A rendered note path includes a subdirectory"
+other = "The generated note path includes a subdirectory."
+
+["zk.root"]
+description = "Choose a filename without directory components"
+other = "Set note.filename in .zk/config.toml to a filename in the notebook root, without a directory prefix."
