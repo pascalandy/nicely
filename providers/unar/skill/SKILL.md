@@ -7,7 +7,7 @@ description: Extract files from trusted local archives, read member bytes or fin
 
 Use `ncly unar extract notes.zip out --dry-run` to unpack privately and count the files that would be written. Repeat without the dry run to publish. Only use archives you trust. The tool expands nested archives by default. Use `--no-recursion` to stop at the outer layer. Links and special files are refused. Empty directories are omitted. If publication fails, earlier files can remain.
 
-Existing files stay in place by default. Use `--rename` to keep both versions or `--overwrite` to replace regular files. Repeat `--entry a.txt` for selected members or add `--index` for numerical indexes. Use `--directory` for a containing folder and `--copy-time` for its timestamp. Choose `--forks skip` to discard resource forks.
+Existing files stay in place by default. Use `--rename` to keep both versions or `--overwrite` to replace regular files. Confirm each replacement or pass `--force` with `--overwrite`. The tool refuses TAR archives with extended PAX paths because unar can change their names. Repeat `--entry a.txt` for selected members or add `--index` for numerical indexes. Use `--directory` for a containing folder and `--copy-time` for its timestamp. Choose `--forks skip` to discard resource forks.
 
 Use `ncly unar encodings` to choose a filename encoding for `--encoding`. For protected archives supply `--password-file` and optionally `--password-encoding`. The upstream program receives the password in its process arguments. Only use it where other users cannot inspect those arguments.
 

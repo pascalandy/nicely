@@ -39,6 +39,7 @@ flags = [
   { name = "password-encoding", value = "name", summary = "unar.password-encoding" },
   { name = "no-recursion", summary = "unar.no-recursion" },
   { name = "rename", summary = "unar.rename" },
+  { name = "force", shorthand = "f", summary = "unar.force" },
   { name = "overwrite", summary = "unar.overwrite" },
   { name = "skip", summary = "unar.skip" },
   { name = "directory", summary = "unar.directory" },

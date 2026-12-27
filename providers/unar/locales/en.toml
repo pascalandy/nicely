@@ -34,6 +34,10 @@ other = "Treat entries as numeric indexes"
 description = "English text for unar rename"
 other = "Keep both files by numbering the new one"
 
+["unar.force"]
+description = "Confirm replacing files when overwrite is selected"
+other = "Confirm replacement of existing files with --overwrite"
+
 ["unar.overwrite"]
 description = "English text for unar overwrite"
 other = "Replace existing regular files"

@@ -82,6 +82,9 @@ func publish(ctx context.Context, c provider.Call, stage string) (Result, *contr
 			return nil
 		}
 	})
+	if errors.Is(err, fs.ErrInvalid) {
+		return Result{}, refusal(c, Invalid)
+	}
 	if err != nil {
 		return Result{}, refusal(c, Occupied)
 	}
@@ -91,6 +94,15 @@ func publish(ctx context.Context, c provider.Call, stage string) (Result, *contr
 	result := Result{Files: len(files)}
 	if c.Flags["dry-run"] == "true" || len(files) == 0 {
 		return result, nil
+	}
+	if c.Flags["force"] != "true" {
+		for _, file := range files {
+			if file.before != nil {
+				if ok, out := provider.ConfirmOverwrite(ctx, c, folder+"/"+file.name); !ok {
+					return Result{}, &out
+				}
+			}
+		}
 	}
 	if err := os.MkdirAll(folder, 0o700); err != nil {
 		return Result{}, refusal(c, Occupied)
@@ -138,7 +150,7 @@ func (f item) write(root *os.Root) error {
 		return root.Link(name, f.name)
 	}
 	current, err := root.Lstat(f.name)
-	if err != nil || !os.SameFile(current, f.before) {
+	if err != nil || !os.SameFile(current, f.before) || current.Size() != f.before.Size() || !current.ModTime().Equal(f.before.ModTime()) {
 		return fs.ErrExist
 	}
 	return root.Rename(name, f.name)

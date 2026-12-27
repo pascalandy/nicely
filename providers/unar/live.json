@@ -4,7 +4,8 @@
     "locked.zip": "UEsDBAoACQAAAEw8m10gMDo2EgAAAAYAAAAFABwAYS50eHRVVAkAA3+/MGt/vzBrdXgLAAEE6AMAAAToAwAAunzGest8kZOTvuDv9nQc5FSsUEsHCCAwOjYSAAAABgAAAFBLAQIeAwoACQAAAEw8m10gMDo2EgAAAAYAAAAFABgAAAAAAAEAAACkgQAAAABhLnR4dFVUBQADf78wa3V4CwABBOgDAAAE6AMAAFBLBQYAAAAAAQABAEsAAABhAAAAAAA=",
     "pass.txt": "ZGVtbwo=",
     "bad.zip": "cGxhaW4=",
-    "old/a.txt": "b2xk"
+    "old/a.txt": "b2xk",
+    "demo.tar.gz": "H4sIAAAAAAAC/+3NMQqDQBQE0H8UTyAWqzmPhWAhCmYDOb6bVGKvIL7XzDDNzEse6vzNcaKm6FL6Z3HMot313/5KqYuqiQt83rlfy2U80zhM0xIAAAAAAAAAAADczQYga0FnACgAAA=="
   },
   "Cases": [
     {
@@ -113,10 +114,8 @@
           "ID": "no-recursion",
           "Args": [
             "extract",
-            "sample.zip",
+            "demo.tar.gz",
             "out",
-            "--entry",
-            "a.txt",
             "--no-recursion",
             "--json"
           ],
@@ -125,9 +124,9 @@
               "files": 1
             },
             "Files": {
-              "out/a.txt": {
+              "out/demo.tar": {
                 "Exists": true,
-                "Prefix": "68656c6c6f"
+                "Prefix": "6e6f74652e747874"
               }
             }
           }
@@ -268,6 +267,7 @@
             "--entry",
             "a.txt",
             "--overwrite",
+            "--force",
             "--json"
           ],
           "Expected": {
@@ -389,6 +389,29 @@
           "Expected": {
             "Fields": {
               "count": 232
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "confirm-overwrite",
+          "Args": [
+            "extract",
+            "sample.zip",
+            "old",
+            "--entry",
+            "a.txt",
+            "--overwrite",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old/a.txt": {
+                "Exists": true,
+                "Same": true
+              }
             }
           }
         }

@@ -78,11 +78,9 @@ func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contra
 		return Result{}, bad
 	}
 	if e.Exit != 0 {
-		// sources/trials.txt records the plain text diagnostic.
-		if strings.Contains(string(e.Stderr), "Couldn't recognize the archive format.") {
-			return Result{}, refusal(c, Invalid)
-		}
-		return Result{}, refusal(c, contract.Runtime)
+		// unar has only touched private staging. A rejected archive or password
+		// has the same outcome for read, dry-run and extract.
+		return Result{}, refusal(c, Invalid)
 	}
 	if dest == "-" {
 		if len(e.Stdout) == 0 {
@@ -95,7 +93,7 @@ func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contra
 
 func arguments(c provider.Call, dest string) ([]string, bool) {
 	f := c.Flags
-	if platform.CheckRegularInput(c.Args[0]) != nil {
+	if platform.CheckRegularInput(c.Args[0]) != nil || !intact(c.Args[0]) || c.Path == "unar extract" && c.Args[1] == "" {
 		return nil, false
 	}
 	policy := "-s"
