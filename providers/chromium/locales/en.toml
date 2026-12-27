@@ -1,0 +1,55 @@
+["chromium.summary"]
+description = "Chromium summary message"
+other = "Render local HTML with headless Chromium"
+
+["chromium.pdf"]
+description = "Chromium pdf message"
+other = "Print a local HTML page to PDF"
+
+["chromium.png"]
+description = "Chromium png message"
+other = "Capture a 1280 by 720 PNG screenshot"
+
+["chromium.dom"]
+description = "Chromium dom message"
+other = "Save the HTML after page scripts run"
+
+["chromium.input"]
+description = "Chromium input message"
+other = "Trusted local HTML file (.html or .htm)"
+
+["chromium.output"]
+description = "Chromium output message"
+other = "Destination file"
+
+["chromium.force"]
+description = "Chromium force message"
+other = "Replace an existing file"
+
+["chromium.invalid"]
+description = "Chromium invalid message"
+other = "The input or destination is invalid."
+
+["chromium.fix"]
+description = "Chromium fix message"
+other = "Choose a nonempty local HTML file and a separate writable destination."
+
+["chromium.failed"]
+description = "Chromium failed message"
+other = "Chromium failed or the output could not be verified."
+
+["chromium.inspect"]
+description = "Chromium inspect message"
+other = "Check the page, Chromium installation and destination."
+
+["chromium.pending"]
+description = "Chromium pending message"
+other = "Chromium must render the page and produce a valid file."
+
+["chromium.saved"]
+description = "Chromium saved message"
+other = "Saved {{.Output}}"
+
+["chromium.plan"]
+description = "Chromium plan message"
+other = "Would save {{.Output}}"

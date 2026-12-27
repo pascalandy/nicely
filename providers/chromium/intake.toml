@@ -1,0 +1,17 @@
+[[facts]]
+kind = "sourced"
+statement = "Arch Chromium accepts local paths and URLs. Proxy options select a server or configuration URL. Chromedriver is a separate executable. The approved scope also explicitly omits both debugging transports."
+source = "sources/chromium.txt"
+revision = "159.0.8154.112"
+read = "Version, manual excerpts, package listing and installed switch names"
+
+[[facts]]
+kind = "sourced"
+statement = "Headless rendering produces PDF and PNG files or serialized DOM on stdout. No account is needed. Browser tuning, including window size, stays internal. Check the output even on exit zero and ignore incidental D-Bus diagnostics on success."
+source = "sources/chromium.txt"
+revision = "159.0.8154.112"
+read = "Local probes"
+
+[[experiments]]
+command = "chromium --headless with fresh profiles, blocked resolution and a local scripted HTML page in an isolated network namespace"
+result = "All three modes exited zero. The DOM showed the changed paragraph. The image and document had PNG and PDF signatures."

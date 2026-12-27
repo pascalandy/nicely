@@ -8,6 +8,7 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
+| `chromium` | external | `chromium` | none | none | Render local HTML to PDF, a PNG screenshot, or the final DOM | Distilled; verified with `just distill verify` |
 | `ghostscript` | external | `gs` | none | none | Render pages, rewrite PDF or PostScript files, extract text, and validate documents with Ghostscript | Distilled; verified with `just distill verify` |
 | `img2pdf` | external | `img2pdf` | none | none | Put images on the pages of a PDF or PDF/A-1b document without quality loss | Distilled; verified with `just distill verify` |
 | `pdfcpu` | external | `pdfcpu` | none | none | Inspect, edit, assemble, stamp, fill, and protect local PDF files with pdfcpu | Distilled; verified with `just distill verify` |
