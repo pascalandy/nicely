@@ -4,7 +4,7 @@ inventory_sha256 = "e524bbe2278200f5d832474bb0e2406608831588c63261771124fa839fb9
 request = "all"
 
 previous_sha256 = "e08f877444136f1979016d83cd5ee570eae6389db06d5017b16c0c7289bac07d"
-approval = "« Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » Proposition d’Alfred, règle 1, sous réserve d’approbation de Neon : corriger une liste figée pour la rendre plus complète ou plus exacte, sans jamais retirer une fonction. Ajout du programme d’aide avifdec."
+approval = "nicely ; oui, ajouter à la liste un programme d'aide dont un outil a besoin, si Neon l'approuve et si aucune fonction n'est retirée (95 %)"
 
 [[waves]]
 id = 1
