@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "3843ad4c1efc2107f55d0db83915620b7e2601b68ce633a6d2af1ce6eddc94e7"
+request = "sync of two local folders in text mode with -batch. Leave out -server, -socket, and ssh:// and socket:// roots"
+
+[[waves]]
+id = 1
+chosen = "sync of two local folders in text mode with -batch. Leave out -server, -socket, and ssh:// and socket:// roots"
+selected = ["sync", "prefer", "path"]

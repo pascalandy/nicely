@@ -1,0 +1,150 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "unison"
+public_name = "unison"
+executable = "unison"
+version = "2.54.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "2.54.0"
+location = "sources/help.txt"
+sha256 = "74050b944b4f111abda3fd2a7239a70d827b8b8c699b2551abdeaccf82b81fb9"
+items = ["sync", "prefer", "path", "graphic", "interactive", "server", "remote", "help", "version"]
+
+[[jobs]]
+id = "sync"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "prefer"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "path"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "graphic"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "interactive"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "sync"
+source = "unison"
+flags = ["-batch"]
+source_id = "help"
+kind = "operation"
+target = "result"
+job = "sync"
+
+[[coverage]]
+id = "prefer"
+source = "unison"
+flags = ["-prefer"]
+source_id = "help"
+kind = "operation"
+target = "result"
+job = "prefer"
+
+[[coverage]]
+id = "path"
+source = "unison"
+flags = ["-path"]
+source_id = "help"
+kind = "operation"
+target = "result"
+job = "path"
+
+[[coverage]]
+id = "graphic"
+source = "unison"
+flags = ["-ui", "graphic"]
+source_id = "help"
+kind = "operation"
+target = "exclusion"
+job = "graphic"
+
+[[coverage]]
+id = "interactive"
+source = "unison"
+flags = ["-ui", "text"]
+source_id = "help"
+kind = "operation"
+target = "exclusion"
+job = "interactive"
+
+[[coverage]]
+id = "server"
+source = "unison"
+flags = ["-server", "-socket"]
+source_id = "help"
+kind = "operation"
+target = "exclusion"
+job = "server"
+
+[[coverage]]
+id = "remote"
+source = "unison"
+flags = ["ssh://", "socket://"]
+source_id = "help"
+kind = "operation"
+target = "exclusion"
+job = "remote"
+
+[[coverage]]
+id = "help"
+source = "unison"
+flags = ["-help"]
+source_id = "help"
+kind = "operation"
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source = "unison"
+flags = ["-version"]
+source_id = "help"
+kind = "operation"
+target = "exclusion"
+job = "version"

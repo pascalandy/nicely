@@ -1,0 +1,135 @@
+format_version = 1
+contract_version = 1
+domain = "unison"
+
+[programs.unison]
+version = "2.54.0"
+probe = ["-version"]
+install = { brew = ["brew", "install", "unison"], pacman = ["sudo", "pacman", "-S", "unison"] }
+
+[[errors]]
+code = "UNISON_INVALID_INPUT"
+exit = 2
+
+[[errors]]
+code = "UNISON_INCOMPLETE"
+exit = 1
+modes = ["run"]
+
+[[commands]]
+path = "unison"
+summary = "unison.summary"
+examples = ["ncly unison sync notes backup --dry-run"]
+
+[[commands]]
+path = "unison sync"
+summary = "unison.sync"
+examples = ["ncly unison sync notes backup --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["unison"] }
+args = [
+  { name = "left", required = true, summary = "unison.left" },
+  { name = "right", required = true, summary = "unison.right" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "unison.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["skipped", "items"]
+
+[commands.result.schema.properties]
+skipped = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "left", "right", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+left = { type = "string" }
+right = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "unison prefer"
+summary = "unison.prefer"
+examples = ["ncly unison prefer notes backup right --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["unison"] }
+args = [
+  { name = "left", required = true, summary = "unison.left" },
+  { name = "right", required = true, summary = "unison.right" },
+  { name = "side", required = true, summary = "unison.side" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "unison.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["skipped", "items"]
+
+[commands.result.schema.properties]
+skipped = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "left", "right", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+left = { type = "string" }
+right = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "unison path"
+summary = "unison.path"
+examples = ["ncly unison path notes backup x --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["unison"] }
+args = [
+  { name = "left", required = true, summary = "unison.left" },
+  { name = "right", required = true, summary = "unison.right" },
+  { name = "relative", required = true, summary = "unison.relative" },
+]
+flags = [{ name = "force", shorthand = "f", summary = "unison.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["skipped", "items"]
+
+[commands.result.schema.properties]
+skipped = { type = "integer", minimum = 0 }
+items = { type = "array", items = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "left", "right", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+left = { type = "string" }
+right = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

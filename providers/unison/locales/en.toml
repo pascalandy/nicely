@@ -1,0 +1,64 @@
+["unison.summary"]
+description = "Unison summary message"
+other = "Synchronize two local folders in both directions"
+
+["unison.left"]
+description = "Unison left message"
+other = "First local folder"
+
+["unison.right"]
+description = "Unison right message"
+other = "Second local folder"
+
+["unison.side"]
+description = "Unison side message"
+other = "Side that wins conflicts (left or right)"
+
+["unison.relative"]
+description = "Unison relative message"
+other = "One relative path inside the folders"
+
+["unison.force"]
+description = "Unison force message"
+other = "Allow both folders to change without asking"
+
+["unison.invalid"]
+description = "Unison invalid message"
+other = "Check the folders and synchronization arguments"
+
+["unison.hint"]
+description = "Unison hint message"
+other = "Use separate local folders, left or right for a preference, and a relative path without parent steps"
+
+["unison.partial"]
+description = "Unison partial message"
+other = "Some transfers failed"
+
+["unison.inspect"]
+description = "Unison inspect message"
+other = "Inspect both folders before trying again"
+
+["unison.plan"]
+description = "Unison plan message"
+other = "Both folders may change. Deletions are disabled."
+
+["unison.done"]
+description = "Unison done message"
+one = "Synchronization finished. Skipped items: {{.Count}}"
+other = "Synchronization finished. Skipped items: {{.Count}}"
+
+["unison.item"]
+description = "Unison item message"
+other = "Skipped {{.Item}}"
+
+["unison.sync"]
+description = "Unison sync message"
+other = "Copy changes both ways and skip conflicts"
+
+["unison.prefer"]
+description = "Unison prefer message"
+other = "Resolve conflicts in favor of one folder"
+
+["unison.path"]
+description = "Unison path message"
+other = "Synchronize one relative path"

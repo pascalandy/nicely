@@ -1,0 +1,242 @@
+{
+  "Fixtures": {
+    "a/x": "eA==",
+    "b/y": "eQ==",
+    "c/z": "bA==",
+    "d/z": "cg=="
+  },
+  "Cases": [
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "sync",
+          "ID": "sync",
+          "Args": [
+            "sync",
+            "a",
+            "b",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "skipped": 0
+            },
+            "Files": {
+              "b/x": {
+                "Exists": true,
+                "Prefix": "78"
+              },
+              "a/y": {
+                "Exists": true,
+                "Prefix": "79"
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-plan",
+          "Args": [
+            "sync",
+            "a",
+            "b",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "b/x": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-refuse",
+          "Args": [
+            "sync",
+            "a",
+            "b",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "b/x": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "prefer",
+          "ID": "prefer",
+          "Args": [
+            "prefer",
+            "c",
+            "d",
+            "right",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "skipped": 0
+            },
+            "Files": {
+              "c/z": {
+                "Exists": true,
+                "Prefix": "72"
+              }
+            }
+          }
+        },
+        {
+          "Job": "prefer",
+          "ID": "prefer-plan",
+          "Args": [
+            "prefer",
+            "c",
+            "d",
+            "right",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "c/z": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "prefer",
+          "ID": "prefer-refuse",
+          "Args": [
+            "prefer",
+            "c",
+            "d",
+            "right",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "c/z": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "path",
+          "ID": "path",
+          "Args": [
+            "path",
+            "a",
+            "b",
+            "x",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "skipped": 0
+            },
+            "Files": {
+              "b/x": {
+                "Exists": true,
+                "Prefix": "78"
+              },
+              "a/y": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "path",
+          "ID": "path-plan",
+          "Args": [
+            "path",
+            "a",
+            "b",
+            "x",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "b/x": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "path",
+          "ID": "path-refuse",
+          "Args": [
+            "path",
+            "a",
+            "b",
+            "x",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "b/x": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "conflict",
+          "Args": [
+            "sync",
+            "c",
+            "d",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "skipped": 1
+            },
+            "Files": {
+              "c/z": {
+                "Exists": true,
+                "Same": true
+              },
+              "d/z": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

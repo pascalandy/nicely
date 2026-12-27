@@ -2595,7 +2595,8 @@ command = "sudo pacman -S duplicity"
 kind = "cli"
 collections = ["backup"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "unison"
 access = "open"
 
 [tool.unison.install.macos]

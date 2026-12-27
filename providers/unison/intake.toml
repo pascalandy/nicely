@@ -1,0 +1,21 @@
+[[facts]]
+kind = "sourced"
+statement = "Unison synchronizes local roots in text batch mode. Prefer resolves conflicts and path limits the tree. Graphic and prompted modes require interaction. Server, socket and remote roots require a server. Help and version are upkeep. Other tuning flags are outside this bounded request."
+source = "sources/help.txt"
+revision = "2.54.0"
+read = "unison -version, -help and server and exit excerpts from -doc all"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps: batch prevents prompts. No machine output for skips. Exit 1 means skipped items, 2 means partial failure. Other unexpected exits map to RUNTIME. Files may already have changed."
+source = "sources/help.txt"
+revision = "2.54.0"
+read = "Exit Code"
+
+[[experiments]]
+command = "unison a b -ui text -batch -confirmbigdel=true"
+result = "Distinct files copied both ways with exit 0. Changing the same file on both sides produced exit 1 and skipped: x (contents changed on both sides)."
+
+[[experiments]]
+command = "unison a b -ui text -batch -prefer a -path x"
+result = "Exit 0 and the left version replaced the right."

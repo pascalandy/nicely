@@ -1,0 +1,78 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "561a0e2813d534deacf0320e8171c4f097752013f9828a6f79d1238bcb633dcf"
+
+[[jobs]]
+id = "sync"
+source = "unison"
+flags = ["-batch"]
+class = "command"
+wave = 1
+command = "unison sync"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "prefer"
+source = "unison"
+flags = ["-prefer"]
+class = "command"
+wave = 1
+command = "unison prefer"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "path"
+source = "unison"
+flags = ["-path"]
+class = "command"
+wave = 1
+command = "unison path"
+owner = "astra"
+status = "implemented"
+
+[[jobs]]
+id = "graphic"
+source = "unison"
+flags = ["-ui", "graphic"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "interactive"
+source = "unison"
+flags = ["-ui", "text"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "server"
+source = "unison"
+flags = ["-server", "-socket"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote"
+source = "unison"
+flags = ["ssh://", "socket://"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "help"
+source = "unison"
+flags = ["-help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "unison"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
