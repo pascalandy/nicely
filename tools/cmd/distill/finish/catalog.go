@@ -77,9 +77,9 @@ func readCatalog(repo string) (map[string]string, string, error) {
 
 func readTasks(page, file string, providers map[string]string) error {
 	var table strings.Builder
-	for l := range markdown.Lines(page) {
-		if l.Kind == markdown.Prose {
-			table.WriteString(strings.ReplaceAll(l.Raw, "\r\n", "\n"))
+	for l := range markdown.Lines(markdown.Parse(page)) {
+		if l.Visible() {
+			table.WriteString(strings.ReplaceAll(l.Text, "\r\n", "\n"))
 		} else {
 			table.WriteByte('\n')
 		}
@@ -105,9 +105,9 @@ func readTasks(page, file string, providers map[string]string) error {
 // Ignore link examples in Markdown code spans and fenced blocks.
 func guideProse(body string) string {
 	var prose strings.Builder
-	for l := range markdown.Lines(body) {
-		if l.Kind == markdown.Prose && !strings.HasPrefix(strings.TrimSpace(l.Raw), ">") {
-			prose.WriteString(markdown.WithoutCode(l.Raw))
+	for l := range markdown.Lines(markdown.Parse(body)) {
+		if l.Visible() && !strings.HasPrefix(strings.TrimSpace(l.Text), ">") {
+			prose.WriteString(markdown.WithoutCode(l.Text))
 		}
 	}
 	return prose.String()

@@ -136,19 +136,17 @@ var (
 // - `duration`: the duration. So a bullet that only starts with code holds
 // no ID. The header row of a table is the row above its separator.
 func SpecLines(spec string) []SpecLine {
-	lines := strings.Split(spec, "\n")
+	lines := slices.Collect(markdown.Lines(markdown.Parse(spec)))
 	found := make([]SpecLine, 0, len(lines))
-	reader := markdown.NewReader(spec)
+
 	part := ""
-	for i, text := range lines {
+	for i, line := range lines {
 		l := SpecLine{Number: i + 1}
-		line := reader.Next(text)
+		text := line.Content()
 		row := strings.TrimSpace(text)
 		switch {
 		case row == "":
 			l.Kind = SpecBlank
-		case line.Kind != markdown.Prose:
-			l.Kind = SpecText
 		case line.Level > 0:
 			part = line.Title
 			l.Kind = SpecHeading
@@ -160,7 +158,7 @@ func SpecLines(spec string) []SpecLine {
 			l.Kind = SpecSeparator
 		case strings.HasPrefix(row, "|"):
 			l.Kind, l.Cells = SpecRow, markdown.Cells(row)
-			if i+1 < len(lines) && specSeparator.MatchString(lines[i+1]) {
+			if i+1 < len(lines) && specSeparator.MatchString(lines[i+1].Content()) {
 				l.Kind = SpecHeader
 			} else if m := specCellID.FindStringSubmatch(l.Cells[0]); m != nil {
 				l.ID = m[1]

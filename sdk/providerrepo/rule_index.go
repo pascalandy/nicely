@@ -50,9 +50,9 @@ func printRuleIndex() error {
 // those whose enforcer starts with "Prose only" or "Prose on purpose".
 func countRules(text string) (rules, proseOnly, onPurpose int) {
 	var header []string
-	for l := range markdown.Lines(text) {
-		line := strings.TrimSpace(l.Raw)
-		if l.Kind != markdown.Prose || !strings.HasPrefix(line, "|") {
+	for l := range markdown.Lines(markdown.Parse(text)) {
+		line := strings.TrimSpace(l.Text)
+		if !l.Visible() || !strings.HasPrefix(line, "|") {
 			header = nil
 			continue
 		}

@@ -5,7 +5,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 
 	"github.com/pascalandy/nicely/sdk/markdown"
 
@@ -38,11 +37,11 @@ func knownCodes(root string) (map[string]bool, error) {
 		}
 		section := ""
 		var header []string
-		reader := markdown.NewReader(string(data))
-		for line := range strings.Lines(string(data)) {
+		for l := range markdown.Lines(pageDocument(string(data))) {
+			line := l.Text
 			// A table in an example, such as a fenced Markdown block, defines no code.
-			l := reader.Next(line)
-			if l.Kind != markdown.Prose {
+
+			if !l.Visible() {
 				header = nil
 				continue
 			}

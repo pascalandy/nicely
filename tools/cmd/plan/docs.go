@@ -86,11 +86,11 @@ func checkDocs(root string, codes map[string]bool, c claims) ([]string, error) {
 // links returns the Markdown links of text outside code blocks and spans.
 func links(text string) []docLink {
 	var found []docLink
-	for l := range markdown.Lines(text) {
-		if l.Kind != markdown.Prose {
+	for l := range markdown.Lines(pageDocument(text)) {
+		if !l.Visible() {
 			continue
 		}
-		for _, match := range markdown.Link.FindAllStringSubmatch(markdown.WithoutCode(l.Raw), -1) {
+		for _, match := range markdown.Link.FindAllStringSubmatch(markdown.WithoutCode(l.Text), -1) {
 			found = append(found, docLink{match[1], l.Number})
 		}
 	}
@@ -125,20 +125,15 @@ func brokenLink(root, file, target string) string {
 	return ""
 }
 
-var anchorCache = map[string][]string{}
-
 // anchors returns the GitHub heading slugs of a Markdown file.
 func anchors(file string) []string {
-	if a, ok := anchorCache[file]; ok {
-		return a
-	}
 	data, err := os.ReadFile(file)
 	if err != nil {
 		return nil
 	}
 	var list []string
 	seen := map[string]int{}
-	for l := range markdown.Lines(string(data)) {
+	for l := range markdown.Lines(pageDocument(string(data))) {
 		if l.Level == 0 {
 			continue
 		}
@@ -150,7 +145,6 @@ func anchors(file string) []string {
 		}
 		seen[s]++
 	}
-	anchorCache[file] = list
 	return list
 }
 

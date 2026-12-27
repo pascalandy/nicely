@@ -32,3 +32,15 @@ func cellCodes(cell string) []string {
 	}
 	return []string{cell}
 }
+
+// The checks of one invocation share immutable parses by content, including linked pages.
+var documents = map[string]markdown.Document{}
+
+func pageDocument(source string) markdown.Document {
+	doc, ok := documents[source]
+	if !ok {
+		doc = markdown.Parse(source)
+		documents[source] = doc
+	}
+	return doc
+}

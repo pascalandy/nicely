@@ -111,6 +111,7 @@ func run(args []string, out io.Writer) error {
 
 // checkAll runs every documentation, rule-index, milestone, decision, and truth check.
 func checkAll(root string) ([]ruleIndex, []string, error) {
+	defer clear(documents)
 	indexes, problems, err := ruleIndexes(root)
 	if err != nil {
 		return nil, nil, err
@@ -166,20 +167,18 @@ func checkProse(file, text string, codes map[string]bool) []string {
 	}
 	var header, block []string
 	var first int
-	reader := markdown.NewReader(text)
-	lines := strings.Split(text, "\n")
-	for i, line := range lines {
-		n := i + 1
-		l := reader.Next(line)
-		if l.Kind != markdown.Prose {
-			switch l.Kind {
-			case markdown.Open:
-				first = n + 1
-				block, header = nil, nil
-			case markdown.Close:
-				envelopeCodes(strings.Join(block, "\n"), first, code)
-				block = nil
-			default:
+	for l := range markdown.Lines(pageDocument(text), markdown.Code) {
+		line, n := l.Content(), l.Number
+		if l.Fence != markdown.Body && len(block) > 0 {
+			envelopeCodes(strings.Join(block, "\n"), first, code)
+			block = nil
+		}
+		if !l.Visible() {
+			header = nil
+			if l.Fence == markdown.Body {
+				if len(block) == 0 {
+					first = n
+				}
 				block = append(block, line)
 			}
 			continue

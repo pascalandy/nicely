@@ -63,3 +63,21 @@ func TestInstallScope(t *testing.T) {
 		}
 	}
 }
+
+func TestInstallParsedScript(t *testing.T) {
+	const readme = "## Install\n\n  ~~~sh\n  cat <<EOF\n  value\n  EOF\n  echo after\n  ~~~\n"
+	got, err := releaseInstallBlock([]byte(readme))
+	if err != nil || got != "cat <<EOF\nvalue\nEOF\necho after" {
+		t.Fatal(got, err)
+	}
+}
+
+func TestCommentedAcceptance(t *testing.T) {
+	const table = "| ID | State | Limit | Accepted |\n|---|---|---|---|\n| `demo` | limit | desc; Output: path | by owner |\n"
+	if err := SpecCheckOutputLimit("## Limits\n\n<!--\n"+table+"-->\n", "demo", "path"); err == nil {
+		t.Fatal("comment supplied acceptance")
+	}
+	if err := SpecCheckOutputLimit("## Limits\n\n"+table, "demo", "path"); err != nil {
+		t.Fatal(err)
+	}
+}

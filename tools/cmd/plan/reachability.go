@@ -141,9 +141,9 @@ func startupReadingSet(root string) ([]startupEntry, int, error) {
 		paths = append(paths, "RULES.md")
 	}
 	var header []string
-	reader := markdown.NewReader(string(data))
-	for line := range strings.Lines(string(data)) {
-		if reader.Next(line).Kind != markdown.Prose {
+	for l := range markdown.Lines(pageDocument(string(data))) {
+		line := l.Text
+		if !l.Visible() {
 			header = nil
 			continue
 		}

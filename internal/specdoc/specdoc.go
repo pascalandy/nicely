@@ -19,12 +19,12 @@ func Tables(path, heading string) ([][][]string, error) {
 	}
 	var tables [][][]string
 	inSection, inTable := false, false
-	for l := range markdown.Lines(string(data)) {
+	for l := range markdown.Lines(markdown.Parse(string(data))) {
 		if l.Level == 2 || l.Level == 1 && l.Number == 1 {
 			inSection = strings.HasPrefix(l.Title, heading)
 		}
-		line := strings.TrimSpace(l.Raw)
-		isRow := inSection && l.Kind == markdown.Prose && strings.HasPrefix(line, "|")
+		line := strings.TrimSpace(l.Text)
+		isRow := inSection && l.Visible() && strings.HasPrefix(line, "|")
 		switch {
 		case isRow && !inTable:
 			tables = append(tables, nil)
@@ -54,18 +54,18 @@ func Block(path, heading string) ([]string, error) {
 	}
 	var lines []string
 	inSection := false
-	for l := range markdown.Lines(string(data)) {
+	for l := range markdown.Lines(markdown.Parse(string(data)), markdown.Code) {
 		if l.Level == 2 || l.Level == 1 && l.Number == 1 {
 			inSection = strings.HasPrefix(l.Title, heading)
 		}
 		if !inSection {
 			continue
 		}
-		switch l.Kind {
+		switch l.Fence {
 		case markdown.Close:
 			return lines, nil
 		case markdown.Body:
-			lines = append(lines, strings.TrimRight(l.Raw, "\r\n"))
+			lines = append(lines, strings.TrimRight(l.Text, "\r\n"))
 		}
 	}
 	return nil, fmt.Errorf("%s: no code block under %q", path, heading)

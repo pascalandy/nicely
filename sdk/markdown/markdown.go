@@ -2,75 +2,73 @@
 package markdown
 
 import (
+	"bytes"
 	"iter"
 	"regexp"
+	"slices"
+	"sort"
 	"strings"
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/extension"
+	table "github.com/yuin/goldmark/extension/ast"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/text"
 	"github.com/yuin/goldmark/util"
 )
 
-// A Line retains its source text, including any line ending.
+// A Line holds the source position and the content of one Markdown block line.
 type Line struct {
 	Number int
-	Raw    string
 	Kind   Kind
+	Text   string
 	Level  int
 	Title  string
+	Fence  Marker
 	Info   string
 }
 
-// Kind distinguishes prose from each part of a fenced block.
 type Kind uint8
 
 const (
 	Prose Kind = iota
+	Heading
+	TableRow
+	Code
+	HTML
+	Frontmatter
+)
+
+// Marker distinguishes a fenced code line from indented code.
+type Marker uint8
+
+const (
+	Unfenced Marker = iota
 	Open
 	Body
 	Close
 )
 
-// Section reports a heading that starts or ends a section at depth.
-func (l Line) Section(depth int) bool { return l.Level > 0 && l.Level <= depth }
+func (l Line) Visible() bool          { return l.Kind == Prose || l.Kind == Heading || l.Kind == TableRow }
+func (l Line) Section(depth int) bool { return l.Kind == Heading && l.Level <= depth }
+func (l Line) Content() string        { return strings.TrimRight(l.Text, "\r\n") }
 
-// Lines yields each physical source line once.
-func Lines(source string) iter.Seq[Line] {
+// Document stores one parse, shared by all checks of the same source.
+type Document struct{ lines []Line }
+
+// Lines keeps hidden positions as blank boundaries. Only explicit requests expose their content.
+func Lines(doc Document, include ...Kind) iter.Seq[Line] {
 	return func(yield func(Line) bool) {
-		for _, l := range parse(source) {
-			if l.Raw != "" && !yield(l) {
+		for _, line := range doc.lines {
+			if !line.Visible() && !slices.Contains(include, line.Kind) {
+				line = Line{Number: line.Number, Kind: line.Kind}
+			}
+			if !yield(line) {
 				return
 			}
 		}
 	}
-}
-
-// Reader follows one document. Use NewReader when the complete source is available.
-type Reader struct {
-	lines  []Line
-	offset int
-	prefix strings.Builder
-}
-
-func NewReader(source string) Reader { return Reader{lines: parse(source)} }
-
-// Next preserves the caller's line ending. A zero Reader parses the prefix seen so far.
-func (r *Reader) Next(raw string) Line {
-	lines := r.lines
-	if lines == nil {
-		r.prefix.WriteString(raw)
-		if !strings.HasSuffix(raw, "\n") {
-			r.prefix.WriteByte('\n')
-		}
-		lines = parse(r.prefix.String())
-	}
-	line := lines[r.offset]
-	r.offset++
-	line.Raw = raw
-	return line
 }
 
 // Goldmark drops fence delimiters from the AST, including both lines of an empty block.
@@ -92,6 +90,7 @@ func (f blocks) Open(parent ast.Node, r text.Reader, ctx parser.Context) (ast.No
 	switch block := node.(type) {
 	case *ast.Heading:
 		if parent.Kind() == ast.KindDocument {
+			lines[i].Kind = Heading
 			lines[i].Level = block.Level
 			if block.Lines().Len() > 0 {
 				seg := block.Lines().At(0)
@@ -99,7 +98,8 @@ func (f blocks) Open(parent ast.Node, r text.Reader, ctx parser.Context) (ast.No
 			}
 		}
 	case *ast.FencedCodeBlock:
-		lines[i].Kind = Open
+		lines[i].Kind = Code
+		lines[i].Fence = Open
 		if block.Info != nil && parent.Kind() == ast.KindDocument {
 			lines[i].Info = string(block.Info.Segment.Value(r.Source()))
 		}
@@ -114,23 +114,96 @@ func (f blocks) Continue(node ast.Node, r text.Reader, ctx parser.Context) parse
 		return state
 	}
 	lines := ctx.Get(lineKey).([]Line)
-	lines[i].Kind = Body
+	lines[i].Kind = Code
 	if state == parser.Close {
-		lines[i].Kind = Close
+		lines[i].Fence = Close
+	} else {
+		lines[i].Fence = Body
+		seg := node.Lines().At(node.Lines().Len() - 1)
+		lines[i].Text = string(seg.Value(r.Source()))
 	}
 	return state
 }
 
-func parse(source string) []Line {
+// Parse removes YAML frontmatter before block parsing and retains original line numbers.
+func Parse(source string) Document {
 	parts := strings.SplitAfter(source, "\n")
 	lines := make([]Line, len(parts))
 	for i, raw := range parts {
-		lines[i] = Line{Number: i + 1, Raw: raw}
+		lines[i] = Line{Number: i + 1, Text: raw}
 	}
+	start := 0
+	if lines[0].Content() == "---" {
+		for i := 1; i < len(lines); i++ {
+			if end := lines[i].Content(); end == "---" || end == "..." {
+				start = i + 1
+				break
+			}
+		}
+	}
+	for i := range start {
+		lines[i].Kind = Frontmatter
+		source = source[len(lines[i].Text):]
+	}
+	if start < len(lines) {
+		parseBlocks(lines[start:], []byte(source))
+	}
+	return Document{lines: lines}
+}
+
+func parseBlocks(lines []Line, data []byte) {
 	ctx := parser.NewContext()
 	ctx.Set(lineKey, lines)
-	document.Parser().Parse(text.NewReader([]byte(source)), parser.WithContext(ctx))
-	return lines
+	offsets := make([]int, len(lines))
+	for i := 1; i < len(lines); i++ {
+		offsets[i] = offsets[i-1] + len(lines[i-1].Text)
+	}
+	index := func(pos int) int { return sort.Search(len(offsets), func(i int) bool { return offsets[i] > pos }) - 1 }
+	root := document.Parser().Parse(text.NewReader(data), parser.WithContext(ctx))
+	_ = ast.Walk(root, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
+		if !entering {
+			return ast.WalkContinue, nil
+		}
+		switch n := node.(type) {
+		case *ast.CodeBlock, *ast.HTMLBlock:
+			for i := 0; i < node.Lines().Len(); i++ {
+				seg := node.Lines().At(i)
+				l := &lines[index(seg.Start)]
+				l.Kind = HTML
+				if node.Kind() == ast.KindCodeBlock {
+					l.Kind = Code
+					l.Text = string(seg.Value(data))
+				}
+			}
+			if h, ok := n.(*ast.HTMLBlock); ok && h.HasClosure() {
+				lines[index(h.ClosureLine.Start)].Kind = HTML
+			}
+		case *table.TableCell:
+			if n.Lines().Len() > 0 {
+				i := index(n.Lines().At(0).Start)
+				lines[i].Kind = TableRow
+				if n.Parent().Kind() == table.KindTableHeader && i+1 < len(lines) {
+					lines[i+1].Kind = TableRow
+				}
+			}
+		case *ast.RawHTML:
+			if n.Segments.Len() == 0 {
+				return ast.WalkContinue, nil
+			}
+			first := n.Segments.At(0)
+			if !bytes.HasPrefix(first.Value(data), []byte("<!--")) {
+				return ast.WalkContinue, nil
+			}
+			for j := 0; j < n.Segments.Len(); j++ {
+				seg := n.Segments.At(j)
+				i := index(seg.Start)
+				line := &lines[i]
+				from, to := seg.Start-offsets[i], seg.Stop-offsets[i]
+				line.Text = line.Text[:from] + strings.Repeat(" ", to-from) + line.Text[to:]
+			}
+		}
+		return ast.WalkContinue, nil
+	})
 }
 
 var (

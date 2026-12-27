@@ -27,7 +27,7 @@ func releaseEnv() ([]string, error) {
 func releaseInstallBlock(readme []byte) (string, error) {
 	install, shell := false, false
 	var lines []string
-	for l := range markdown.Lines(string(readme)) {
+	for l := range markdown.Lines(markdown.Parse(string(readme)), markdown.Code) {
 		if l.Section(2) {
 			if install {
 				break
@@ -37,13 +37,13 @@ func releaseInstallBlock(readme []byte) (string, error) {
 		if !install {
 			continue
 		}
-		if l.Kind == markdown.Open {
+		if l.Fence == markdown.Open {
 			shell = l.Info == "sh"
 		}
-		if shell && l.Kind == markdown.Body {
-			lines = append(lines, strings.TrimRight(l.Raw, "\r\n"))
+		if shell && l.Fence == markdown.Body {
+			lines = append(lines, strings.TrimRight(l.Text, "\r\n"))
 		}
-		if shell && l.Kind == markdown.Close {
+		if shell && l.Fence == markdown.Close {
 			if len(lines) == 0 {
 				break
 			}

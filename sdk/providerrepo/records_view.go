@@ -46,7 +46,7 @@ func intakeView(r intakeRecord) string {
 func withIntake(vision, view string) (string, bool) {
 	lines := strings.SplitAfter(vision, "\n")
 	start, end := -1, len(lines)
-	for l := range markdown.Lines(vision) {
+	for l := range markdown.Lines(markdown.Parse(vision)) {
 		if !l.Section(2) {
 			continue
 		}

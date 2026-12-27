@@ -137,10 +137,9 @@ func readRules(root, file, text string, index *ruleIndex, named map[string]bool,
 	var problems []string
 	refs := definitions(text)
 	var header []string
-	reader := markdown.NewReader(text)
-	for i, line := range strings.Split(text, "\n") {
-		n := i + 1
-		if reader.Next(line).Kind != markdown.Prose {
+	for l := range markdown.Lines(pageDocument(text)) {
+		line, n := l.Content(), l.Number
+		if !l.Visible() {
 			header = nil
 			continue
 		}
@@ -204,9 +203,9 @@ func supportCode(root string) map[string]bool {
 	refs := definitions(text)
 	support := map[string]bool{}
 	var section string
-	for l := range markdown.Lines(text) {
-		line := l.Raw
-		if l.Kind != markdown.Prose {
+	for l := range markdown.Lines(pageDocument(text)) {
+		line := l.Text
+		if !l.Visible() {
 			continue
 		}
 		if l.Level == 2 {
@@ -226,9 +225,9 @@ func supportCode(root string) map[string]bool {
 // definitions maps each reference of text, outside code, to its target.
 func definitions(text string) map[string]string {
 	refs := map[string]string{}
-	reader := markdown.NewReader(text)
-	for line := range strings.Lines(text) {
-		if reader.Next(line).Kind != markdown.Prose {
+	for l := range markdown.Lines(pageDocument(text)) {
+		line := l.Text
+		if !l.Visible() {
 			continue
 		}
 		if m := refDefinition.FindStringSubmatch(line); m != nil {

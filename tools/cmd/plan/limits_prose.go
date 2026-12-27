@@ -5,6 +5,7 @@ import (
 	"go/token"
 	"path"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -52,11 +53,10 @@ func extractSentences(file string, content []byte) []sentence {
 		}
 		paragraph = append(paragraph, text)
 	}
-	var reader markdown.Reader
+	var parsed []markdown.Line
 	if ext == ".md" {
-		reader = markdown.NewReader(string(content))
+		parsed = slices.Collect(markdown.Lines(markdown.Parse(string(content))))
 	}
-	front, html := false, false
 	comments := map[int]bool{}
 	if ext == ".go" {
 		var s scanner.Scanner
@@ -97,7 +97,8 @@ func extractSentences(file string, content []byte) []sentence {
 			appendLine(text, i+1)
 			continue
 		}
-		l := reader.Next(line)
+		l := parsed[i]
+		line = l.Content()
 		for {
 			quoted := strings.TrimLeft(line, " \t")
 			if !strings.HasPrefix(quoted, ">") {
@@ -106,26 +107,9 @@ func extractSentences(file string, content []byte) []sentence {
 			line = strings.TrimPrefix(quoted[1:], " ")
 		}
 		text = strings.TrimSpace(line)
-		if i == 0 && text == "---" {
-			front = true
-			continue
-		}
-		if front {
-			front = text != "---"
-			continue
-		}
-		if html {
-			html = !strings.Contains(text, "-->")
-			continue
-		}
 		// A link reference definition, as in a rule index, is no prose.
-		if l.Kind != markdown.Prose || text == "" || l.Level != 0 || refDefinition.MatchString(text) {
+		if !l.Visible() || text == "" || l.Level != 0 || refDefinition.MatchString(text) {
 			flush()
-			continue
-		}
-		if strings.HasPrefix(text, "<!--") {
-			flush()
-			html = !strings.Contains(text, "-->")
 			continue
 		}
 		cells, _ := tableRow(line, &header)

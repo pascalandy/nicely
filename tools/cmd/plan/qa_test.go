@@ -43,12 +43,12 @@ func missingAxes(protocol string) []string {
 	found := map[string]bool{}
 	var section string
 	var header []string
-	for l := range markdown.Lines(protocol) {
-		if l.Kind != markdown.Prose {
+	for l := range markdown.Lines(pageDocument(protocol)) {
+		if !l.Visible() {
 			header = nil
 			continue
 		}
-		line := strings.TrimRight(l.Raw, "\r\n")
+		line := strings.TrimRight(l.Text, "\r\n")
 		if l.Level == 2 {
 			header = nil
 			section = l.Title
@@ -112,12 +112,12 @@ func correctionProblems(ledger string) []string {
 	var section string
 	var header []string
 	found, columns := false, false
-	for l := range markdown.Lines(ledger) {
-		if l.Kind != markdown.Prose {
+	for l := range markdown.Lines(pageDocument(ledger)) {
+		if !l.Visible() {
 			header = nil
 			continue
 		}
-		line := strings.TrimRight(l.Raw, "\r\n")
+		line := strings.TrimRight(l.Text, "\r\n")
 		if l.Level == 2 {
 			header = nil
 			section = l.Title

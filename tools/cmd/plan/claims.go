@@ -38,7 +38,8 @@ func newClaims(root string) claims {
 		if err != nil || e.IsDir() {
 			continue
 		}
-		for line := range strings.Lines(string(data)) {
+		for l := range markdown.Lines(pageDocument(string(data))) {
+			line := l.Text
 			if m := status.FindStringSubmatch(line); m != nil && m[1] == "done" {
 				c.done[path.Join(milestoneDir, e.Name())] = "done"
 				break
@@ -51,7 +52,6 @@ func newClaims(root string) claims {
 // check returns list-count and stale-wait contradictions in file.
 func (c claims) check(file, text string) []string {
 	var problems []string
-	reader := markdown.NewReader(text)
 	var fenceIndented bool
 	var header []string
 	var cnt counter
@@ -60,14 +60,14 @@ func (c claims) check(file, text string) []string {
 			problems = append(problems, p)
 		}
 	}
-	for i, line := range strings.Split(text, "\n") {
-		l := reader.Next(line)
-		if l.Kind == markdown.Open {
+	for l := range markdown.Lines(pageDocument(text), markdown.Code) {
+		line, i := l.Content(), l.Number-1
+		if l.Fence == markdown.Open {
 			fenceIndented = strings.HasPrefix(line, " ") || strings.HasPrefix(line, "\t")
 		}
-		if l.Kind != markdown.Prose {
+		if !l.Visible() {
 			kind := otherLine
-			if fenceIndented {
+			if l.Kind == markdown.Code && fenceIndented {
 				kind = indentedLine
 			}
 			note(cnt.read(file, 0, kind, 0))
