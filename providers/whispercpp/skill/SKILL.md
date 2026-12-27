@@ -12,4 +12,4 @@ Use an existing whisper.cpp model and a WAV, FLAC, Ogg or MP3 recording. No acco
 - Use `json` for model details and timed segments or `csv` for start and end times in milliseconds and text
 - Use `detect` to get a language code without saving a transcript
 
-Choose a new output path. A dry run checks paths and the program. Only execution can check the model and decode the audio.
+Choose a new output path. A dry run checks paths, audio framing, the GGML model structure and the program. Only execution loads the weights and decodes speech.

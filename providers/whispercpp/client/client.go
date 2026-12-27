@@ -44,6 +44,9 @@ func (r Request) check(out platform.FileOutput) error {
 			return ErrPath
 		}
 	}
+	if !validModel(r.Model, r.Job == "detect" || r.Job == "translate") || !validAudio(r.Audio) {
+		return ErrInput
+	}
 	if r.Job == "detect" {
 		return nil
 	}

@@ -3,6 +3,8 @@ package whispercpp
 import (
 	"bytes"
 	"context"
+	"encoding/binary"
+	"encoding/json"
 	"io/fs"
 	"os"
 	"syscall"
@@ -23,8 +25,8 @@ func TestProvider(t *testing.T) {
 func setup(t *testing.T, script string) (provider.Call, string) {
 	t.Helper()
 	dir, bin := t.TempDir(), t.TempDir()
-	for _, name := range []string{"audio", "model"} {
-		if err := os.WriteFile(dir+"/"+name, []byte("input"), 0o600); err != nil {
+	for name, data := range map[string][]byte{"audio": []byte(recording), "model": modelFixture(51865)} {
+		if err := os.WriteFile(dir+"/"+name, data, 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -165,4 +167,111 @@ func TestPhysicalPaths(t *testing.T) {
 	if info, err := os.Stat("real/out"); err != nil || info.Mode().Perm()&0o077 != 0 {
 		t.Fatal(info, err)
 	}
+}
+
+const recording = "RIFF&\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x80>\x00\x00\x00}\x00\x00\x02\x00\x10\x00data\x02\x00\x00\x00\x00\x00"
+
+// A synthetic directory with one block per stack and scalar placeholder weights.
+func modelFixture(vocab uint32) []byte {
+	var b []byte
+	for _, v := range []uint32{0x67676d6c, vocab, 1500, 384, 6, 1, 448, 384, 6, 1, 80, 1, 80, 201} {
+		b = binary.LittleEndian.AppendUint32(b, v)
+	}
+	b = append(b, make([]byte, 80*201*4)...)
+	b = binary.LittleEndian.AppendUint32(b, 1)
+	b = binary.LittleEndian.AppendUint32(b, 0)
+	for range 50 {
+		for _, v := range []uint32{1, 4, 0, 1, 0, 0} {
+			b = binary.LittleEndian.AppendUint32(b, v)
+		}
+	}
+	return b
+}
+
+func TestInputRefusals(t *testing.T) {
+	invalid := contract.Verdict{Lead: "WHISPERCPP_INPUT_INVALID", Exit: 2}
+	for _, tc := range []struct {
+		name    string
+		operand int
+		value   string
+		data    []byte
+	}{
+		{"stdin", 0, "-", nil},
+		{"model stdin", 1, "-", nil},
+		{"stdout", 2, "-", nil},
+		{"missing model", 1, "missing", nil},
+		{"empty model", 1, "bad", []byte{}},
+		{"bad model", 1, "bad", []byte("model")},
+		{"truncated model", 1, "bad", modelFixture(51865)[:65000]},
+		{"bad audio", 0, "bad", []byte("noise")},
+		{"short audio", 0, "bad", []byte(recording[:45])},
+		{"wrong chunk size", 0, "bad", []byte(recording[:40] + "\x04" + recording[41:])},
+		{"trailing audio", 0, "bad", []byte(recording + "trash")},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			c, dir := setup(t, "exit 42")
+			value := tc.value
+			if value != "-" {
+				value = dir + "/" + value
+			}
+			if tc.data != nil {
+				if err := os.WriteFile(value, tc.data, 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			c.Args[tc.operand] = value
+			want := invalid
+			if tc.operand == 2 {
+				want.Lead = contract.UsageInvalid
+			}
+			providertest.Refuses(t, Provider, c, want, dir)
+		})
+	}
+	c, dir := setup(t, "exit 42")
+	if err := os.WriteFile(c.Args[1], modelFixture(51864), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c.Path = "whispercpp translate"
+	providertest.Refuses(t, Provider, c, invalid, dir)
+	c.Path = "whispercpp detect"
+	c.Args = c.Args[:2]
+	m, err := contract.ParseManifest(manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := m.Registry().Decide(handle(t.Context(), c)); got.Lead != invalid.Lead || got.Exit != invalid.Exit {
+		t.Fatal(got)
+	}
+}
+
+// The live harness accepts only numeric and boolean fields. Run this companion
+// with WHISPERCPP_TEST_MODEL pointing to the multilingual tiny GGML model.
+func TestFrenchDetection(t *testing.T) {
+	model := os.Getenv("WHISPERCPP_TEST_MODEL")
+	if model == "" {
+		t.Skip("requires whisper-cli and a local multilingual model")
+	}
+	raw, err := os.ReadFile("live.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var plan struct{ Fixtures map[string][]byte }
+	if err = json.Unmarshal(raw, &plan); err != nil {
+		t.Fatal(err)
+	}
+	audio := t.TempDir() + "/french.wav"
+	if err = os.WriteFile(audio, plan.Fixtures["french.wav"], 0o600); err != nil {
+		t.Fatal(err)
+	}
+	path := os.Getenv("PATH")
+	c, _ := setup(t, "")
+	t.Setenv("PATH", path)
+	c.Path = "whispercpp detect"
+	c.Args = []string{audio, model}
+	out := handle(t.Context(), c)
+	data, _ := out.Data.(fields)
+	if len(out.Errors) != 0 || data["language"] != "fr" || data["detected"] != true {
+		t.Fatal(out)
+	}
+	t.Logf("language=%s", data["language"])
 }
