@@ -886,7 +886,25 @@
         },
         {
           "Job": "mp4",
-          "ID": "mp4-missing-encoder",
+          "ID": "mp4",
+          "Args": [
+            "mp4",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "000000206674797069736f6d0000020069736f6d69736f32617663316d703431"
+              }
+            }
+          }
+        },
+        {
+          "Job": "mp4",
+          "ID": "mp4-plan",
           "Args": [
             "mp4",
             "in.html",
@@ -895,8 +913,49 @@
             "--json"
           ],
           "Expected": {
-            "Exit": 78,
-            "Code": "PREREQ_MISSING",
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "mp4",
+          "ID": "mp4-occupied",
+          "Args": [
+            "mp4",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "mp4",
+          "ID": "mp4-remote",
+          "Args": [
+            "mp4",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
             "Files": {
               "out": {
                 "Exists": false

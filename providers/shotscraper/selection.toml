@@ -1,7 +1,9 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "63d3753920d98e8283d86904c44fe135925ac34bf6cbc0beeb382a244f13eaf1"
+inventory_sha256 = "4438d51a0789b9a7ca93a2ce2fb43751a9091ca7a82193236bf93e4fe7423dc9"
 request = "all"
+previous_sha256 = "7c72747841b3b8437214aa365e3797f9ae4909479460dc21be918345520e5159"
+approval = "nicely ; oui, ajouter à la liste un programme d'aide dont un outil a besoin, si Neon l'approuve et si aucune fonction n'est retirée (95 %)"
 
 [[waves]]
 id = 1

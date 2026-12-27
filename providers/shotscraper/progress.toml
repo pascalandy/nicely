@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
-selection_sha256 = "7c72747841b3b8437214aa365e3797f9ae4909479460dc21be918345520e5159"
+selection_sha256 = "82c0ca13a41845e99f5bdf0a1494107f52ec41adfccda963eef09be6d290928c"
 
 [[jobs]]
 id = "shot"
@@ -143,8 +143,7 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper mp4"
-status = "blocked"
-last_failure = "Error: WebM was created, but MP4 conversion failed: ffmpeg is not installed or not on PATH"
+status = "implemented"
 
 [[jobs]]
 id = "auth"
