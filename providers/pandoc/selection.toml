@@ -1,0 +1,12 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "456c6b57427bbc0b40b5e1c05c654791c46492706625c063f1cb7e031734f51c"
+request = "all"
+
+previous_sha256 = "f3b559b7e0279e1e7b2eab5aa950332c17ccc21d40e602c8ce733a463fa52bcf"
+approval = "Pascal: « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. », « Nicely, 90% et plus, full-send ». Rule 1 of v7 applies to an additive correction without removals. Neon medium approved the additive scope proposal in R2 for file conversion, standalone documents, reference archives, PDF with Typst and media extraction. No grants."
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["convert", "inputs", "outputs", "extensions", "languages", "styles", "template", "data", "style", "arguments", "media", "lua", "export", "pdf", "reference", "extract"]

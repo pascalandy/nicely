@@ -1,0 +1,698 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "pandoc"
+executable = "pandoc"
+public_name = "pandoc"
+version = "3.11"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "3.11"
+location = "sources/help.txt"
+sha256 = "c769623c1e9fe5845f1b17b08cb9511f4b8ab0b53a0e53452e761ad9778d17f8"
+items = ["convert", "inputs", "outputs", "extensions", "languages", "styles", "template", "data", "style", "arguments", "media", "help", "version", "completion", "from", "to"]
+
+[[sources]]
+id = "manual"
+kind = "manual"
+revision = "3.11"
+location = "sources/manual.txt"
+sha256 = "2b00e3cecb59c741d90d5fa2c180a2dc6c9aaeae05ec559c7bd79a1159b9d859"
+items = ["lua", "server", "export", "pdf", "reference", "extract", "convert-standalone", "media-from", "export-from", "export-to", "export-standalone", "export-docx", "export-odt", "export-pptx", "export-epub", "export-epub2", "export-epub3", "export-chunkedhtml", "export-output", "export-force", "export-dry-run", "reference-docx", "reference-odt", "reference-pptx", "reference-output", "reference-force", "reference-dry-run", "pdf-from", "pdf-output", "pdf-force", "pdf-dry-run", "extract-from", "extract-docx", "extract-odt", "extract-pptx", "extract-epub", "extract-output", "extract-force", "extract-dry-run"]
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "inputs"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "outputs"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extensions"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "languages"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "styles"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "template"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "data"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "style"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "arguments"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "media"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lua"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "completion"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "convert"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = []
+target = "result"
+job = "convert"
+
+[[coverage]]
+id = "inputs"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--list-input-formats"]
+target = "result"
+job = "inputs"
+
+[[coverage]]
+id = "outputs"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--list-output-formats"]
+target = "result"
+job = "outputs"
+
+[[coverage]]
+id = "extensions"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--list-extensions"]
+target = "result"
+job = "extensions"
+
+[[coverage]]
+id = "languages"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--list-highlight-languages"]
+target = "result"
+job = "languages"
+
+[[coverage]]
+id = "styles"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--list-highlight-styles"]
+target = "result"
+job = "styles"
+
+[[coverage]]
+id = "template"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--print-default-template"]
+target = "result"
+job = "template"
+
+[[coverage]]
+id = "data"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--print-default-data-file"]
+target = "result"
+job = "data"
+
+[[coverage]]
+id = "style"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--print-highlight-style"]
+target = "result"
+job = "style"
+
+[[coverage]]
+id = "arguments"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--dump-args"]
+target = "result"
+job = "arguments"
+
+[[coverage]]
+id = "media"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--extract-media"]
+target = "result"
+job = "media"
+
+[[coverage]]
+id = "lua"
+source_id = "manual"
+kind = "operation"
+source = "pandoc lua"
+flags = []
+target = "result"
+job = "lua"
+
+[[coverage]]
+id = "server"
+source_id = "manual"
+kind = "operation"
+source = "pandoc server"
+flags = []
+target = "exclusion"
+job = "server"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "completion"
+source_id = "help"
+kind = "operation"
+source = "pandoc"
+flags = ["--completion"]
+target = "exclusion"
+job = "completion"
+
+[[coverage]]
+id = "from"
+source_id = "help"
+kind = "flag"
+source = "pandoc"
+flags = ["--from"]
+target = "parameter"
+job = "convert"
+name = "from"
+assertion = "from"
+
+[[coverage]]
+id = "to"
+source_id = "help"
+kind = "flag"
+source = "pandoc"
+flags = ["--to"]
+target = "parameter"
+job = "convert"
+name = "to"
+assertion = "to"
+
+[[programs]]
+executable = "typst"
+version = "0.15.1"
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "export"
+source_id = "manual"
+kind = "operation"
+source = "pandoc"
+flags = ["--output"]
+target = "result"
+job = "export"
+
+[[jobs]]
+id = "pdf"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "pdf"
+source_id = "manual"
+kind = "operation"
+source = "pandoc"
+flags = ["--pdf-engine"]
+target = "result"
+job = "pdf"
+
+[[jobs]]
+id = "reference"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "reference"
+source_id = "manual"
+kind = "operation"
+source = "pandoc"
+flags = ["--print-default-data-file", "--output"]
+target = "result"
+job = "reference"
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "extract"
+source_id = "manual"
+kind = "operation"
+source = "pandoc"
+flags = ["--extract-media", "--output"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "convert-standalone"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--standalone"]
+target = "parameter"
+job = "convert"
+name = "standalone"
+assertion = "convert-standalone"
+
+[[coverage]]
+id = "media-from"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--extract-media", "--from"]
+target = "parameter"
+job = "media"
+name = "from"
+assertion = "media-from"
+
+[[coverage]]
+id = "export-from"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--output", "--from"]
+target = "parameter"
+job = "export"
+name = "from"
+assertion = "export-from"
+
+[[coverage]]
+id = "export-to"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--output", "--to"]
+target = "parameter"
+job = "export"
+name = "to"
+assertion = "export-to"
+
+[[coverage]]
+id = "export-standalone"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--output", "--standalone"]
+target = "parameter"
+job = "export"
+name = "standalone"
+assertion = "export-standalone"
+
+[[coverage]]
+id = "export-docx"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--output"]
+target = "variant"
+job = "export"
+name = "docx"
+assertion = "export-docx"
+
+[[coverage]]
+id = "export-odt"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--output"]
+target = "variant"
+job = "export"
+name = "odt"
+assertion = "export-odt"
+
+[[coverage]]
+id = "export-pptx"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--output"]
+target = "variant"
+job = "export"
+name = "pptx"
+assertion = "export-pptx"
+
+[[coverage]]
+id = "export-epub"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--output"]
+target = "variant"
+job = "export"
+name = "epub"
+assertion = "export-epub"
+
+[[coverage]]
+id = "export-epub2"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--output"]
+target = "variant"
+job = "export"
+name = "epub2"
+assertion = "export-epub2"
+
+[[coverage]]
+id = "export-epub3"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--output"]
+target = "variant"
+job = "export"
+name = "epub3"
+assertion = "export-epub3"
+
+[[coverage]]
+id = "export-chunkedhtml"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--output"]
+target = "variant"
+job = "export"
+name = "chunkedhtml"
+assertion = "export-chunkedhtml"
+
+[[coverage]]
+id = "export-output"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--output"]
+target = "parameter"
+job = "export"
+name = "output"
+assertion = "export-output"
+
+[[coverage]]
+id = "export-force"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--output", "--force"]
+target = "parameter"
+job = "export"
+name = "force"
+assertion = "export-force"
+
+[[coverage]]
+id = "export-dry-run"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--output", "--dry-run"]
+target = "parameter"
+job = "export"
+name = "dry-run"
+assertion = "export-dry-run"
+
+[[coverage]]
+id = "reference-docx"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--print-default-data-file", "--output"]
+target = "variant"
+job = "reference"
+name = "docx"
+assertion = "reference-docx"
+
+[[coverage]]
+id = "reference-odt"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--print-default-data-file", "--output"]
+target = "variant"
+job = "reference"
+name = "odt"
+assertion = "reference-odt"
+
+[[coverage]]
+id = "reference-pptx"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--print-default-data-file", "--output"]
+target = "variant"
+job = "reference"
+name = "pptx"
+assertion = "reference-pptx"
+
+[[coverage]]
+id = "reference-output"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--print-default-data-file", "--output"]
+target = "parameter"
+job = "reference"
+name = "output"
+assertion = "reference-output"
+
+[[coverage]]
+id = "reference-force"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--print-default-data-file", "--output", "--force"]
+target = "parameter"
+job = "reference"
+name = "force"
+assertion = "reference-force"
+
+[[coverage]]
+id = "reference-dry-run"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--print-default-data-file", "--output", "--dry-run"]
+target = "parameter"
+job = "reference"
+name = "dry-run"
+assertion = "reference-dry-run"
+
+[[coverage]]
+id = "pdf-from"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--pdf-engine", "--from"]
+target = "parameter"
+job = "pdf"
+name = "from"
+assertion = "pdf-from"
+
+[[coverage]]
+id = "pdf-output"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--pdf-engine", "--output"]
+target = "parameter"
+job = "pdf"
+name = "output"
+assertion = "pdf-output"
+
+[[coverage]]
+id = "pdf-force"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--pdf-engine", "--force"]
+target = "parameter"
+job = "pdf"
+name = "force"
+assertion = "pdf-force"
+
+[[coverage]]
+id = "pdf-dry-run"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--pdf-engine", "--dry-run"]
+target = "parameter"
+job = "pdf"
+name = "dry-run"
+assertion = "pdf-dry-run"
+
+[[coverage]]
+id = "extract-from"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--extract-media", "--output", "--from"]
+target = "parameter"
+job = "extract"
+name = "from"
+assertion = "extract-from"
+
+[[coverage]]
+id = "extract-docx"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--extract-media", "--output"]
+target = "variant"
+job = "extract"
+name = "docx"
+assertion = "extract-docx"
+
+[[coverage]]
+id = "extract-odt"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--extract-media", "--output"]
+target = "variant"
+job = "extract"
+name = "odt"
+assertion = "extract-odt"
+
+[[coverage]]
+id = "extract-pptx"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--extract-media", "--output"]
+target = "variant"
+job = "extract"
+name = "pptx"
+assertion = "extract-pptx"
+
+[[coverage]]
+id = "extract-epub"
+source_id = "manual"
+kind = "example"
+source = "pandoc"
+flags = ["--extract-media", "--output"]
+target = "variant"
+job = "extract"
+name = "epub"
+assertion = "extract-epub"
+
+[[coverage]]
+id = "extract-output"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--extract-media", "--output"]
+target = "parameter"
+job = "extract"
+name = "output"
+assertion = "extract-output"
+
+[[coverage]]
+id = "extract-force"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--extract-media", "--output", "--force"]
+target = "parameter"
+job = "extract"
+name = "force"
+assertion = "extract-force"
+
+[[coverage]]
+id = "extract-dry-run"
+source_id = "manual"
+kind = "flag"
+source = "pandoc"
+flags = ["--extract-media", "--output", "--dry-run"]
+target = "parameter"
+job = "extract"
+name = "dry-run"
+assertion = "extract-dry-run"

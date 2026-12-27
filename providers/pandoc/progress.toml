@@ -1,0 +1,225 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "20a900c688ef12dd41a02654af0771b8602adc4866fe60eed05f4735aef2c450"
+
+[[jobs]]
+id = "convert"
+source = "pandoc"
+flags = []
+class = "command"
+wave = 1
+command = "pandoc convert"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "inputs"
+source = "pandoc"
+flags = ["--list-input-formats"]
+class = "command"
+wave = 1
+command = "pandoc inputs"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "outputs"
+source = "pandoc"
+flags = ["--list-output-formats"]
+class = "command"
+wave = 1
+command = "pandoc outputs"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "extensions"
+source = "pandoc"
+flags = ["--list-extensions"]
+class = "command"
+wave = 1
+command = "pandoc extensions"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "languages"
+source = "pandoc"
+flags = ["--list-highlight-languages"]
+class = "command"
+wave = 1
+command = "pandoc languages"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "styles"
+source = "pandoc"
+flags = ["--list-highlight-styles"]
+class = "command"
+wave = 1
+command = "pandoc styles"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "template"
+source = "pandoc"
+flags = ["--print-default-template"]
+class = "command"
+wave = 1
+command = "pandoc template"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "data"
+source = "pandoc"
+flags = ["--print-default-data-file"]
+class = "command"
+wave = 1
+command = "pandoc data"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "style"
+source = "pandoc"
+flags = ["--print-highlight-style"]
+class = "command"
+wave = 1
+command = "pandoc style"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "arguments"
+source = "pandoc"
+flags = ["--dump-args"]
+class = "command"
+wave = 1
+command = "pandoc arguments"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "media"
+source = "pandoc"
+flags = ["--extract-media"]
+class = "command"
+wave = 1
+command = "pandoc media"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "lua"
+source = "pandoc lua"
+flags = []
+class = "command"
+wave = 1
+command = "pandoc lua"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "server"
+source = "pandoc server"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "help"
+source = "pandoc"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "pandoc"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "completion"
+source = "pandoc"
+flags = ["--completion"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "export"
+source = "pandoc"
+flags = ["--output"]
+class = "command"
+wave = 1
+command = "pandoc export"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "pdf"
+source = "pandoc"
+flags = ["--pdf-engine"]
+class = "command"
+wave = 1
+command = "pandoc pdf"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "reference"
+source = "pandoc"
+flags = ["--print-default-data-file", "--output"]
+class = "command"
+wave = 1
+command = "pandoc reference"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
+
+[[jobs]]
+id = "extract"
+source = "pandoc"
+flags = ["--extract-media", "--output"]
+class = "command"
+wave = 1
+command = "pandoc extract"
+owner = "codex"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
