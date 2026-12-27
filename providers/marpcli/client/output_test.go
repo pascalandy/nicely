@@ -99,9 +99,9 @@ func TestRenderingOptions(t *testing.T) {
 		{request{verb: "images", ext: "jpeg"}, []string{"--images", "jpeg"}},
 		{request{verb: "images", ext: "png"}, []string{"--images", "png"}},
 	} {
-		args, err := tc.r.arguments("deck.md", "out")
-		if err != nil || len(args) < 5 || !slices.Equal(args[5:], tc.want) {
-			t.Errorf("got %v %v, want %v", args, err, tc.want)
+		args := tc.r.arguments("deck.md", "out")
+		if len(args) < 5 || !slices.Equal(args[5:], tc.want) {
+			t.Errorf("got %v, want %v", args, tc.want)
 		}
 	}
 }

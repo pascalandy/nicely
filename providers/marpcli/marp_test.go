@@ -113,3 +113,19 @@ func TestCodeDeck(t *testing.T) {
 		t.Fatal(out)
 	}
 }
+
+func TestThemeFallback(t *testing.T) {
+	for _, source := range []string{"garbage {{{ not css", "/* @theme broken */\ngarbage {{{ not css"} {
+		call, dir := setup(t, `echo '<!DOCTYPE html><body><section id="1"></section></body></html>'`)
+		call.Path = "marpcli theme"
+		call.Flags["force"] = "true"
+		css := filepath.Join(dir, "theme.css")
+		call.Args = append(call.Args, css)
+		for path, data := range map[string]string{css: source, call.Args[1]: "old"} {
+			if err := os.WriteFile(path, []byte(data), 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		providertest.Refuses(t, Provider, call, contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}, dir)
+	}
+}

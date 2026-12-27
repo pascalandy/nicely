@@ -141,6 +141,18 @@ func Write(ctx context.Context, call provider.Call, manifest []byte, force bool)
 			return res, err
 		}
 	}
+	if r.css != nil {
+		if !dry {
+			r.option = filepath.Join(dir, "theme.css")
+			if err = os.WriteFile(r.option, r.css, 0o600); err != nil {
+				return res, err
+			}
+		}
+		res.Problem, err = checkTheme(ctx, call, program, r.option)
+		if err != nil || res.Problem != nil {
+			return res, err
+		}
+	}
 	// Inspect Marp's resolved resources before a browser can load them.
 	// Dry runs read the source directly and send all output to memory.
 	var notes []byte
@@ -154,10 +166,7 @@ func Write(ctx context.Context, call provider.Call, manifest []byte, force bool)
 			return os.WriteFile(stage, notes, 0o600)
 		}
 		output := filepath.Join(dir, "slide."+r.ext)
-		program.Args, err = r.arguments(input, output)
-		if err != nil {
-			return err
-		}
+		program.Args = r.arguments(input, output)
 		ended, problem := wrap.Exec(ctx, call, program)
 		if problem != nil {
 			res.Problem = problem
@@ -190,16 +199,10 @@ func Write(ctx context.Context, call provider.Call, manifest []byte, force bool)
 	return res, err
 }
 
-func (r request) arguments(input, output string) ([]string, error) {
+func (r request) arguments(input, output string) []string {
 	args := []string{"--no-stdin", "--no-config-file", platform.FileArg(input), "-o", platform.FileArg(output)}
 	switch r.verb {
 	case "theme":
-		if r.css != nil {
-			r.option = filepath.Join(filepath.Dir(input), "theme.css")
-			if err := os.WriteFile(r.option, r.css, 0o600); err != nil {
-				return nil, err
-			}
-		}
 		args = append(args, "--theme", r.option)
 	case "image", "images":
 		args = append(args, "--"+r.verb, r.ext)
@@ -208,5 +211,32 @@ func (r request) arguments(input, output string) ([]string, error) {
 	case "pdf", "pptx":
 		args = append(args, "--"+r.verb)
 	}
-	return args, nil
+	return args
+}
+
+// Marp 4.5.1 exits successfully even when it cannot register a CSS file.
+// An empty deck has no theme directive of its own, so only a successful
+// override puts data-theme on its slide, including for unnamed CSS.
+func checkTheme(ctx context.Context, call provider.Call, program wrap.Program, path string) (*contract.Outcome, error) {
+	var buf bytes.Buffer
+	program.Stdout = &buf
+	program.Args = []string{"--no-stdin", "--no-config-file", os.DevNull, "--theme", platform.FileArg(path), "--template", "bare", "-o", "-"}
+	ended, problem := wrap.Exec(ctx, call, program)
+	if problem != nil || ended.Exit != 0 {
+		return problem, errFormat
+	}
+	start := bytes.LastIndex(buf.Bytes(), []byte("<body>"))
+	if start < 0 {
+		return nil, errFormat
+	}
+	body := buf.Bytes()[start:]
+	_, slide, ok := bytes.Cut(body, []byte("<section "))
+	tag, _, closed := bytes.Cut(slide, []byte(">"))
+	if !ok || !closed {
+		return nil, errFormat
+	}
+	if !bytes.Contains(tag, []byte(` data-theme="`)) {
+		return nil, ErrInvalid
+	}
+	return nil, nil
 }
