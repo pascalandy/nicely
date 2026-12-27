@@ -16,16 +16,40 @@ func ExistingClipSequence(target ResolvedTarget) ([]string, error) {
 	}
 	var names []string
 	for _, entry := range entries {
-		if MatchesClipSequence(target.Base, entry.Name()) {
-			names = append(names, entry.Name())
+		if name := clipSpelling(target, entry.Name()); name != "" {
+			names = append(names, name)
 		}
 	}
 	sortClipSequenceNames(target.Base, names)
+	names = slices.Compact(names)
 	paths := make([]string, 0, len(names))
 	for _, name := range names {
 		paths = append(paths, joinDirBase(target.Dir, name))
 	}
 	return paths, nil
+}
+
+// A file system that ignores case can list CLIP-1.mp4 for the clip that clip-1.mp4 selects.
+// Return the spelling of the requested output, or "" when the entry is not one of its clips.
+func clipSpelling(target ResolvedTarget, entry string) string {
+	if MatchesClipSequence(target.Base, entry) {
+		return entry
+	}
+	ext := filepath.Ext(target.Base)
+	stem := strings.TrimSuffix(entry, filepath.Ext(entry))
+	name := strings.TrimSuffix(target.Base, ext) + "-" + stem[strings.LastIndex(stem, "-")+1:] + ext
+	if !MatchesClipSequence(target.Base, name) {
+		return ""
+	}
+	listed, err := os.Lstat(joinDirBase(target.Dir, entry))
+	if err != nil {
+		return ""
+	}
+	selected, err := os.Lstat(joinDirBase(target.Dir, name))
+	if err != nil || !os.SameFile(listed, selected) {
+		return ""
+	}
+	return name
 }
 
 func clipSequenceIndex(baseName, entryName string) (int, bool) {

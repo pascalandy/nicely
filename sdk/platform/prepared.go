@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
@@ -55,17 +56,17 @@ func PrepareOutputs(ctx context.Context, files []string, dirs ...string) (contex
 		if trimmed := strings.TrimRight(dir, "/"); trimmed != "" {
 			dir = trimmed
 		}
-		entries, err := OutputEntries(dir)
-		if err != nil {
-			return ctx, err
-		}
 		resolved, err := destinationPath(dir)
 		if err != nil {
 			return ctx, err
 		}
 		p.requested[dir] = resolved
-		for name, info := range entries {
-			p.before[filepath.Join(resolved, name)] = info
+		listing, err := OutputEntries(resolved)
+		if err != nil {
+			return ctx, err
+		}
+		if listing != nil {
+			maps.Copy(p.before, listing.files)
 		}
 	}
 	return context.WithValue(ctx, outputKey{}, p), nil
@@ -134,9 +135,9 @@ func (p *preparedOutputs) check(f StagedFile, path string) error {
 	if p == nil {
 		return nil
 	}
-	old := p.before[path]
+	old := findObserved(p.before, path)
 	if f.Remove {
-		old = p.entries[path]
+		old = findObserved(p.entries, path)
 	}
 	if old == nil && f.Before == nil {
 		return nil

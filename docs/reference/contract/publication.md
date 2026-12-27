@@ -101,6 +101,7 @@ Use `platform.PublishStaged` for verified files in private stages.
 The caller owns consent and stage cleanup.
 Record destinations with `platform.PrepareOutputs` before any child starts, including version probes.
 Pass the resulting context to `PublishStaged`.
+Find names chosen by a tool with `OutputListing.Find`. It also matches names in another case.
 In each `StagedFile`, set `Stage` to the private file and `Path` to its destination.
 Set `Before` to the original file information, or nil for an absent destination even with `--force`.
 For new files, backups and restores, try exclusive rename, then a hard link.

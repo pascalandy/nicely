@@ -9,16 +9,17 @@ import (
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
-func publishFrames(ctx context.Context, stageDir, outDir string, names []string, force bool, before map[string]os.FileInfo) ([]string, error) {
+func publishFrames(ctx context.Context, stageDir, outDir string, names []string, force bool, before *platform.OutputListing) ([]string, error) {
 	files := make([]string, 0, len(names))
 	staged := make([]platform.StagedFile, 0, len(names))
 	for _, name := range names {
 		dest := filepath.Join(outDir, name)
 		files = append(files, dest)
-		if before[name] != nil && !force {
+		old := before.Find(name)
+		if old != nil && !force {
 			return nil, &OverwriteConflictError{Path: dest, Reason: "frame destination already exists"}
 		}
-		staged = append(staged, platform.StagedFile{Stage: filepath.Join(stageDir, name), Path: dest, Before: before[name], ReplaceLink: true})
+		staged = append(staged, platform.StagedFile{Stage: filepath.Join(stageDir, name), Path: dest, Before: old, ReplaceLink: true})
 	}
 	if before == nil {
 		if err := platform.CheckPreparedOutputs(ctx); err != nil {

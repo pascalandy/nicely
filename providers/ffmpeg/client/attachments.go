@@ -201,7 +201,7 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 		name := filepath.Base(entry.Name())
 		dst := filepath.Join(physical, name)
 		// A generated link is itself replaced. Its target may be the input.
-		old := before[name]
+		old := before.Find(name)
 		if old == nil || old.Mode()&os.ModeSymlink == 0 || os.SameFile(inputEntry, old) {
 			if err := ValidateDistinctPaths(req.Input, dst, "output"); err != nil {
 				return WriteResult{}, err
@@ -216,7 +216,7 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 				return WriteResult{}, err
 			}
 		}
-		files = append(files, platform.StagedFile{Stage: stage, Path: dst, Before: before[name], ReplaceLink: true})
+		files = append(files, platform.StagedFile{Stage: stage, Path: dst, Before: old, ReplaceLink: true})
 		outputs = append(outputs, strings.TrimRight(req.OutputDir, "/")+"/"+name)
 	}
 	if len(outputs) == 0 {

@@ -258,30 +258,3 @@ func (ops stageMoves) publish(ctx context.Context, files []StagedFile) error {
 	}
 	return cleanup
 }
-
-// OutputEntries records possible destinations before a tool chooses the names it will write.
-// A nil map means the folder did not exist.
-func OutputEntries(dir string) (map[string]fs.FileInfo, error) {
-	entries, err := os.ReadDir(dir)
-	if errors.Is(err, fs.ErrPermission) {
-		// An unlistable directory may still allow exclusive creation, never replacement.
-		if info, e := os.Stat(dir); e == nil && info.IsDir() {
-			return map[string]fs.FileInfo{}, nil
-		}
-	}
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil, nil
-	}
-	if err != nil {
-		return nil, err
-	}
-	before := make(map[string]fs.FileInfo, len(entries))
-	for _, e := range entries {
-		info, err := e.Info()
-		if err != nil {
-			return nil, err
-		}
-		before[e.Name()] = info
-	}
-	return before, nil
-}
