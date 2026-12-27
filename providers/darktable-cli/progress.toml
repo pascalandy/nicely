@@ -1,0 +1,51 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "84018bcfed6e3b9f73721eae138829886c4923d68f60c9169695144e524ec7d6"
+
+[[jobs]]
+id = "export"
+source = "darktable-cli"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "5.6.2"
+evidence = "providers/darktable-cli/live.json:20"
+command = "darktable cli export"
+owner = "author"
+
+[[jobs]]
+id = "style"
+source = "darktable-cli"
+flags = ["--style"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "batch"
+source = "darktable-cli"
+flags = ["--out-ext"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "paths"
+source = "darktable-cli"
+flags = ["--print-paths"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "darktable-cli"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "darktable-cli"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

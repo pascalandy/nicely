@@ -1,0 +1,340 @@
+{
+  "Fixtures": {
+    "in.png": "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA/UlEQVR4nO3OQQ0AIAwAsUnDvynmgnuUpAI698z3QD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QCzdVJTdOqcrjQAAAABJRU5ErkJggg==",
+    "rotate.xmp": "PHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNC40LjAtRXhpdjIiPgogPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIgogICAgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iCiAgICB4bWxuczpkYXJrdGFibGU9Imh0dHA6Ly9kYXJrdGFibGUuc2YubmV0LyIKICAgeG1wOlJhdGluZz0iMSIKICAgeG1wTU06RGVyaXZlZEZyb209ImluLnBuZyIKICAgZGFya3RhYmxlOnhtcF92ZXJzaW9uPSI1IgogICBkYXJrdGFibGU6cmF3X3BhcmFtcz0iMCIKICAgZGFya3RhYmxlOmF1dG9fcHJlc2V0c19hcHBsaWVkPSIxIgogICBkYXJrdGFibGU6aGlzdG9yeV9lbmQ9IjQiCiAgIGRhcmt0YWJsZTppb3Bfb3JkZXJfdmVyc2lvbj0iNSI+CiAgIDxkYXJrdGFibGU6bWFza3NfaGlzdG9yeT4KICAgIDxyZGY6U2VxLz4KICAgPC9kYXJrdGFibGU6bWFza3NfaGlzdG9yeT4KICAgPGRhcmt0YWJsZTpoaXN0b3J5PgogICAgPHJkZjpTZXE+CiAgICAgPHJkZjpsaQogICAgICBkYXJrdGFibGU6bnVtPSIwIgogICAgICBkYXJrdGFibGU6b3BlcmF0aW9uPSJjb2xvcmluIgogICAgICBkYXJrdGFibGU6ZW5hYmxlZD0iMSIKICAgICAgZGFya3RhYmxlOm1vZHZlcnNpb249IjciCiAgICAgIGRhcmt0YWJsZTpwYXJhbXM9Imd6NDhlSnhqWkJnRm93QUJXQWJhQWFOZ3dBRUFFRGdBQmc9PSIKICAgICAgZGFya3RhYmxlOm11bHRpX25hbWU9IiIKICAgICAgZGFya3RhYmxlOm11bHRpX25hbWVfaGFuZF9lZGl0ZWQ9IjAiCiAgICAgIGRhcmt0YWJsZTptdWx0aV9wcmlvcml0eT0iMCIKICAgICAgZGFya3RhYmxlOmJsZW5kb3BfdmVyc2lvbj0iMTQiCiAgICAgIGRhcmt0YWJsZTpibGVuZG9wX3BhcmFtcz0iZ3oxMWVKeGpZSUFBQ1FZWU9PSEVnQVpZMFFXQWdCR0xHQU5EZ3owRWoxUStkY0YvSUFEUkFHcHlIUVU9Ii8+CiAgICAgPHJkZjpsaQogICAgICBkYXJrdGFibGU6bnVtPSIxIgogICAgICBkYXJrdGFibGU6b3BlcmF0aW9uPSJjb2xvcm91dCIKICAgICAgZGFya3RhYmxlOmVuYWJsZWQ9IjEiCiAgICAgIGRhcmt0YWJsZTptb2R2ZXJzaW9uPSI1IgogICAgICBkYXJrdGFibGU6cGFyYW1zPSJnejM1ZUp4alpCZ0ZvNENCQVFBRUVBQUMiCiAgICAgIGRhcmt0YWJsZTptdWx0aV9uYW1lPSIiCiAgICAgIGRhcmt0YWJsZTptdWx0aV9uYW1lX2hhbmRfZWRpdGVkPSIwIgogICAgICBkYXJrdGFibGU6bXVsdGlfcHJpb3JpdHk9IjAiCiAgICAgIGRhcmt0YWJsZTpibGVuZG9wX3ZlcnNpb249IjE0IgogICAgICBkYXJrdGFibGU6YmxlbmRvcF9wYXJhbXM9Imd6MTFlSnhqWUlBQUNRWVlPT0hFZ0FaWTBRV0FnQkdMR0FORGd6MEVqMVErZGNGL0lBRFJBR3B5SFFVPSIvPgogICAgIDxyZGY6bGkKICAgICAgZGFya3RhYmxlOm51bT0iMiIKICAgICAgZGFya3RhYmxlOm9wZXJhdGlvbj0iZ2FtbWEiCiAgICAgIGRhcmt0YWJsZTplbmFibGVkPSIxIgogICAgICBkYXJrdGFibGU6bW9kdmVyc2lvbj0iMSIKICAgICAgZGFya3RhYmxlOnBhcmFtcz0iMDAwMDAwMDAwMDAwMDAwMCIKICAgICAgZGFya3RhYmxlOm11bHRpX25hbWU9IiIKICAgICAgZGFya3RhYmxlOm11bHRpX25hbWVfaGFuZF9lZGl0ZWQ9IjAiCiAgICAgIGRhcmt0YWJsZTptdWx0aV9wcmlvcml0eT0iMCIKICAgICAgZGFya3RhYmxlOmJsZW5kb3BfdmVyc2lvbj0iMTQiCiAgICAgIGRhcmt0YWJsZTpibGVuZG9wX3BhcmFtcz0iZ3oxMWVKeGpZSUFBQ1FZWU9PSEVnQVpZMFFXQWdCR0xHQU5EZ3owRWoxUStkY0YvSUFEUkFHcHlIUVU9Ii8+CiAgICAgPHJkZjpsaQogICAgICBkYXJrdGFibGU6bnVtPSIzIgogICAgICBkYXJrdGFibGU6b3BlcmF0aW9uPSJmbGlwIgogICAgICBkYXJrdGFibGU6ZW5hYmxlZD0iMSIKICAgICAgZGFya3RhYmxlOm1vZHZlcnNpb249IjIiCiAgICAgIGRhcmt0YWJsZTpwYXJhbXM9IjA2MDAwMDAwIgogICAgICBkYXJrdGFibGU6bXVsdGlfbmFtZT0iX2J1aWx0aW5fYXV0byIKICAgICAgZGFya3RhYmxlOm11bHRpX25hbWVfaGFuZF9lZGl0ZWQ9IjAiCiAgICAgIGRhcmt0YWJsZTptdWx0aV9wcmlvcml0eT0iMCIKICAgICAgZGFya3RhYmxlOmJsZW5kb3BfdmVyc2lvbj0iMTQiCiAgICAgIGRhcmt0YWJsZTpibGVuZG9wX3BhcmFtcz0iZ3oxMWVKeGpZSUFBQ1FZWU9PSEVnQVpZMFFXQWdCR0xHQU5EZ3owRWoxUStkY0YvSUFEUkFHcHlIUVU9Ii8+CiAgICA8L3JkZjpTZXE+CiAgIDwvZGFya3RhYmxlOmhpc3Rvcnk+CiAgPC9yZGY6RGVzY3JpcHRpb24+CiA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgo=",
+    "cut.xmp": "PHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNC40LjAtRXhpdjIiPgogPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY28=",
+    "foreign.xmp": "PHhtcC8+Cg==",
+    "cut.png": "iVBORw0KGgoAAAANSUhEUgAAAHgAAABaCAIAAAD8YgW4AAAA/UlEQVR4nO3OQQ0AIAwAsUnDvynmgnuUpAI698z3QD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A9ANEP0D0A0Q/QPQDRD9A",
+    "old.jpg": "b2xk",
+    "ok.dng": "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",
+    "ok.tiff": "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",
+    "cut.dng": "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",
+    "short.tiff": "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"
+  },
+  "Cases": [
+    {
+      "ID": "photo",
+      "Assertions": [
+        {
+          "Job": "export",
+          "ID": "export",
+          "Args": [
+            "cli",
+            "export",
+            "in.png",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ff"
+              }
+            },
+            "Fields": {
+              "width": 120,
+              "height": 90,
+              "edited": false
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "width",
+          "Args": [
+            "cli",
+            "export",
+            "in.png",
+            "out.jpg",
+            "--width",
+            "64",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ff"
+              }
+            },
+            "Fields": {
+              "width": 64,
+              "height": 48
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "height",
+          "Args": [
+            "cli",
+            "export",
+            "in.png",
+            "out.jpg",
+            "--height",
+            "30",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ff"
+              }
+            },
+            "Fields": {
+              "width": 40,
+              "height": 30
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "xmp",
+          "Args": [
+            "cli",
+            "export",
+            "in.png",
+            "out.png",
+            "--xmp",
+            "rotate.xmp",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            },
+            "Fields": {
+              "width": 90,
+              "height": 120,
+              "edited": true
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "icc-type",
+          "Args": [
+            "cli",
+            "export",
+            "in.png",
+            "out.jpg",
+            "--icc-type",
+            "ADOBERGB",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ff"
+              }
+            },
+            "Fields": {
+              "adobe_rgb": true
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "plan",
+          "Args": [
+            "cli",
+            "export",
+            "in.png",
+            "out.jpg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "occupied",
+          "Args": [
+            "cli",
+            "export",
+            "in.png",
+            "old.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "old.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "damaged",
+          "Args": [
+            "cli",
+            "export",
+            "cut.png",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "cut-history",
+          "Args": [
+            "cli",
+            "export",
+            "in.png",
+            "out.jpg",
+            "--xmp",
+            "cut.xmp",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "foreign-history",
+          "Args": [
+            "cli",
+            "export",
+            "in.png",
+            "out.jpg",
+            "--xmp",
+            "foreign.xmp",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "ok-dng",
+          "Args": [
+            "cli",
+            "export",
+            "ok.dng",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ff"
+              }
+            },
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "edited": false
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "ok-tiff",
+          "Args": [
+            "cli",
+            "export",
+            "ok.tiff",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8ff"
+              }
+            },
+            "Fields": {
+              "width": 32,
+              "height": 24,
+              "edited": false
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "cut-dng",
+          "Args": [
+            "cli",
+            "export",
+            "cut.dng",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "short-tiff",
+          "Args": [
+            "cli",
+            "export",
+            "short.tiff",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

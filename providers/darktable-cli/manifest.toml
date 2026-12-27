@@ -1,0 +1,47 @@
+format_version = 1
+contract_version = 1
+domain = "darktable"
+name = "cli"
+
+[programs.darktable-cli]
+version = "5.6.2"
+probe = ["--version"]
+install = { pacman = ["sudo", "pacman", "-S", "darktable"] }
+
+[[errors]]
+code = "DARKTABLE_CLI_OUTPUT_CONFLICT"
+exit = 1
+commands = ["darktable cli export"]
+modes = ["run"]
+
+[[commands]]
+path = "darktable cli"
+summary = "darktable-cli.summary"
+
+[[commands]]
+path = "darktable cli export"
+summary = "darktable-cli.export"
+examples = ["ncly darktable cli export photo.dng print.jpg --width 1200 --dry-run", "ncly darktable cli export photo.jpg web.png --xmp photo.jpg.xmp --icc-type SRGB"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["darktable-cli"] }
+args = [{ name = "input", required = true, summary = "darktable-cli.input" }, { name = "output", required = true, summary = "darktable-cli.output" }]
+flags = [
+ { name = "width", value = "pixels", type = "integer", summary = "darktable-cli.width" },
+ { name = "height", value = "pixels", type = "integer", summary = "darktable-cli.height" },
+ { name = "icc-type", value = "profile", summary = "darktable-cli.profile" },
+ { name = "xmp", value = "file", summary = "darktable-cli.xmp" },
+ { name = "force", summary = "darktable-cli.force" },
+]
+[commands.result.schema]
+type = "object"
+required = ["output", "width", "height", "bytes_written", "adobe_rgb", "edited"]
+properties = { output = { type = "string" }, width = { type = "integer" }, height = { type = "integer" }, bytes_written = { type = "integer" }, adobe_rgb = { type = "boolean" }, edited = { type = "boolean" } }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+properties = { dry_run = { const = true }, output = { type = "string" }, pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

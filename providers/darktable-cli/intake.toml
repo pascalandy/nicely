@@ -1,0 +1,22 @@
+[[facts]]
+kind = "sourced"
+statement = "The open Arch darktable package provides darktable-cli. Export one image, optionally with an XMP history, maximum dimensions and a built-in ICC profile. Limit tuning to these options. Leave custom styles for a configured installation, batch import to repeated exports and library, presets, masks, quality, intent, profile files, upscaling, verbosity and core configuration private."
+source = "sources/help.txt"
+revision = "5.6.2"
+read = "darktable-cli --help and --help icc-type"
+
+[[experiments]]
+command = "darktable-cli in.png cut.xmp out.jpg --verbose --core --configdir cfg --library :memory:"
+result = "Exit 0 with [empty history stack]. Check complete XML and exported history. For exit-lies, decode PNG and JPEG fully, check TIFF and DNG image blocks, and verify the output before publication."
+
+[[experiments]]
+command = "darktable-cli in.png out.jpg --core --configdir cfg --library :memory:"
+result = "An existing file leads to out_01.jpg and exit 0. Use private files for input, configuration, caches and output. Concurrent runs with --apply-custom-presets 0 both finished."
+
+[[experiments]]
+command = "darktable-cli --print-paths"
+result = "Unknown option at top level in this release. The core option belongs to installation upkeep."
+
+[[experiments]]
+command = "darktable-cli short.tiff out.jpg --icc-type SRGB --apply-custom-presets 0 --verbose --core --configdir cfg --library :memory: --disable-opencl"
+result = "A short declared strip yielded exit 0 and a JPEG without a warning. Check block extents and uncompressed row lengths before export. See sources/raw.txt for TIFF and DNG controls and truncations."

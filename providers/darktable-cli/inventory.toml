@@ -1,0 +1,147 @@
+format_version = 1
+contract_version = 1
+[tool]
+requested = "darktable-cli"
+public_name = "darktable-cli"
+executable = "darktable-cli"
+version = "5.6.2"
+
+[[sources]]
+id = "cli"
+kind = "help"
+revision = "5.6.2"
+location = "sources/help.txt"
+sha256 = "f1db6027690b0b96b3ff372f1e7352652a51abcfa9ca18ba08efd0920f471522"
+items = ["export", "xmp", "width", "height", "icc-type", "style", "batch", "paths", "help", "version"]
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "style"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "batch"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "paths"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "export"
+source_id = "cli"
+source = "darktable-cli"
+kind = "operation"
+flags = []
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "xmp"
+source_id = "cli"
+source = "darktable-cli"
+kind = "operation"
+flags = []
+target = "variant"
+job = "export"
+name = "xmp"
+assertion = "xmp"
+
+[[coverage]]
+id = "width"
+source_id = "cli"
+source = "darktable-cli"
+kind = "flag"
+flags = ["--width"]
+target = "parameter"
+job = "export"
+name = "width"
+assertion = "width"
+
+[[coverage]]
+id = "height"
+source_id = "cli"
+source = "darktable-cli"
+kind = "flag"
+flags = ["--height"]
+target = "parameter"
+job = "export"
+name = "height"
+assertion = "height"
+
+[[coverage]]
+id = "icc-type"
+source_id = "cli"
+source = "darktable-cli"
+kind = "flag"
+flags = ["--icc-type"]
+target = "parameter"
+job = "export"
+name = "icc-type"
+assertion = "icc-type"
+
+[[coverage]]
+id = "style"
+source_id = "cli"
+source = "darktable-cli"
+kind = "operation"
+flags = ["--style"]
+target = "result"
+job = "style"
+
+[[coverage]]
+id = "batch"
+source_id = "cli"
+source = "darktable-cli"
+kind = "operation"
+flags = ["--out-ext"]
+target = "exclusion"
+job = "batch"
+
+[[coverage]]
+id = "paths"
+source_id = "cli"
+source = "darktable-cli"
+kind = "operation"
+flags = ["--print-paths"]
+target = "exclusion"
+job = "paths"
+
+[[coverage]]
+id = "help"
+source_id = "cli"
+source = "darktable-cli"
+kind = "operation"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "cli"
+source = "darktable-cli"
+kind = "operation"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

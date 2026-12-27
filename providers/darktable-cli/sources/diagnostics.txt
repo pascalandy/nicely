@@ -1,0 +1,27 @@
+darktable-cli 5.6.2, --verbose --apply-custom-presets 0 with isolated core settings
+
+PNG or JPEG without sidecar, exit 0:
+stderr: notice: no XMP sidecar file nor library path provided, using default settings for export
+stdout:
+[empty history stack]
+     1.2847 [export_job] exported to `cleanin.png.png'
+
+PNG with the rotation history, exit 0, empty stderr:
+●  orientation _builtin_auto
+●  display encoding
+●  output color profile
+●  input color profile
+     1.3244 [export_job] exported to `ar.jpg'
+
+Replacing the flip operation with an unknown operation, exit 0:
+●   _builtin_auto
+●  display encoding
+●  output color profile
+●  input color profile
+     1.2090 cannot get iop-order for unknown instance 0
+     1.3725 [export_job] exported to `badmodule.jpg'
+
+In bubblewrap with /usr and no font configuration or sysfs, the same
+successful rotation (90 by 120 pixels) also emits these lines on stderr:
+Fontconfig error: Cannot load default config file: File not found
+hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
