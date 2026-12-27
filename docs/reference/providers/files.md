@@ -17,6 +17,7 @@ This page is part of [First-party providers](../providers.md).
 | `jdupes` | external | `jdupes` | none | none | Find duplicates, share extents, link or split files and manage hash databases | Eleven jobs verified. Deletion needs SDK trash support (COR-629). The verifier rejects symbolic links in output trees |
 | `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
 | `rename` | external | `perl-rename` | none | none | Rename, copy, or link many files by one rule for their names. Linux only | Distilled; verified with `just distill verify` |
+| `ripgrepall` | external | `rga`, `rg`, `pandoc`, `pdftotext`, `ffmpeg`, `ffprobe` | none | none | Search local documents, archives and media, count matches and list extraction adapters | Distilled; verified with `just distill verify` |
 | `rmlint` | external | `rmlint` | none | none | Report duplicate and empty files, compare copies, and replay saved reports | Distilled; verified with `just distill verify` |
 | `rsync` | external | `rsync` | none | none | Copy, sync, compare, snapshot, and list local files and folders, and make batch updates | Distilled; verified with `just distill verify` |
 | `testdisk` | external | `testdisk` | none | none | List the partitions of a raw disk image file with TestDisk, and save its log | Distilled; verified with `just distill verify` |

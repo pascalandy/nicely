@@ -11,6 +11,7 @@
 | `jdupes` | Group duplicate files or list unique files. Share extents, link or split copies, or maintain hash databases. |
 | `ncdu` | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export. |
 | `rename` | Rename, copy, or link many files by one rule for their names. Linux only. |
+| `ripgrepall` | Search the text inside PDF, Word, EPUB, HTML, archive, SQLite, and media files. Count or list the matches, and show the extractors, file types, and configuration schema. |
 | `rmlint` | Report empty and duplicate files in JSON or CSV. Mark originals in a folder, compare copies byte by byte, or filter saved reports. |
 | `rsync` | Back up a local folder or compare folders by content. Keep dated snapshots that share unchanged files. Create a small batch for a large file or folder update. |
 | `testdisk` | List the partitions of a raw disk image file with TestDisk, and save its log. |
