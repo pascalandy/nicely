@@ -7,6 +7,8 @@ import (
 	"regexp"
 	"strings"
 	"unicode"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 const sentenceFix = `Rewrite each sentence with writing-standard. Apply STE_11 and STE_09 only:
@@ -50,7 +52,7 @@ func extractSentences(file string, content []byte) []sentence {
 		}
 		paragraph = append(paragraph, text)
 	}
-	var f fence
+	var reader markdown.Reader
 	front, html := false, false
 	comments := map[int]bool{}
 	if ext == ".go" {
@@ -113,7 +115,7 @@ func extractSentences(file string, content []byte) []sentence {
 			continue
 		}
 		// A link reference definition, as in a rule index, is no prose.
-		if f.in(line) || text == "" || strings.HasPrefix(text, "#") || refDefinition.MatchString(text) {
+		if l := reader.Next(line); l.Kind != markdown.Prose || text == "" || l.Level != 0 || refDefinition.MatchString(text) {
 			flush()
 			continue
 		}
