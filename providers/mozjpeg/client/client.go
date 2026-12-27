@@ -2,10 +2,11 @@
 package client
 
 import (
-	"bufio"
 	"bytes"
 	"context"
 	"errors"
+	"hash/crc32"
+	"image"
 	"image/jpeg"
 	"io"
 	"io/fs"
@@ -32,6 +33,7 @@ type Result struct {
 	Input, Output string
 	Overwrite     bool
 	Bytes         int64
+	CRC32         uint32
 }
 
 var region = regexp.MustCompile(`^([1-9][0-9]{0,4})x([1-9][0-9]{0,4})\+([0-9]{1,5})\+([0-9]{1,5})$`)
@@ -132,6 +134,8 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	if err != nil {
 		return res, err
 	}
+	var src image.Image
+	var bounds image.Rectangle
 	run := func(stage string) error {
 		p.Args = append([]string{"-strict"}, args...)
 		p.DiscardStdout = stage == ""
@@ -146,6 +150,10 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		if ended.Exit != 0 {
 			return mapStderr(r.Input, ended.Stderr)
 		}
+		bounds, src, err = r.source()
+		if err != nil {
+			return err
+		}
 		if r.Verb == "optimize" && stage != "" {
 			return keepSmaller(r.Input, stage)
 		}
@@ -155,14 +163,13 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		return res, run("")
 	}
 	res.Bytes, err = out.Publish(run, func(reader io.Reader) error {
-		stream := bufio.NewReader(reader)
-		_, err := jpeg.Decode(stream)
-		if err == nil {
-			if _, tail := stream.ReadByte(); tail != io.EOF {
-				return errors.New("unexpected JPEG trailer")
-			}
+		hash := crc32.NewIEEE()
+		img, err := decodeJPEG(io.TeeReader(reader, hash))
+		if err != nil {
+			return err
 		}
-		return err
+		res.CRC32 = hash.Sum32()
+		return r.verify(src, bounds, img)
 	})
 	if err != nil {
 		return res, mapOutput(r.Output, err)

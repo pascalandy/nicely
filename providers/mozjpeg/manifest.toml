@@ -41,8 +41,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+required = ["input", "output", "bytes_written", "crc32"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" }, crc32 = { type = "integer" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -66,8 +66,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+required = ["input", "output", "bytes_written", "crc32"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" }, crc32 = { type = "integer" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -91,8 +91,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+required = ["input", "output", "bytes_written", "crc32"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" }, crc32 = { type = "integer" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -116,8 +116,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+required = ["input", "output", "bytes_written", "crc32"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" }, crc32 = { type = "integer" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -141,8 +141,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+required = ["input", "output", "bytes_written", "crc32"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" }, crc32 = { type = "integer" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -166,8 +166,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+required = ["input", "output", "bytes_written", "crc32"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" }, crc32 = { type = "integer" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -191,8 +191,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+required = ["input", "output", "bytes_written", "crc32"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" }, crc32 = { type = "integer" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -216,8 +216,8 @@ flags = [
 ]
 [commands.result.schema]
 type = "object"
-required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+required = ["input", "output", "bytes_written", "crc32"]
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" }, crc32 = { type = "integer" } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]

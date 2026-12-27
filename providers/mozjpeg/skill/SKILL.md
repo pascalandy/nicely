@@ -13,4 +13,6 @@ Use MozJPEG 4.1.5 or newer. Put its bin directory first on PATH, including for a
 - Use crop to keep a rectangle or wipe to gray it out. Start at a multiple of 16 on each axis. End a wipe on a multiple of 16 or at the image edge. Inspect the result before sharing
 - Use grayscale to discard color
 
+Successful writes report the IEEE CRC-32 checksum of the published JPEG in `crc32`.
+
 Plan the write with --dry-run first. Choose a distinct output and use --force only to replace an existing file.

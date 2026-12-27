@@ -97,5 +97,6 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	provider.PrintLine(call, call.Printer.T("mozjpeg.text.done", names))
 	data["bytes_written"] = res.Bytes
+	data["crc32"] = res.CRC32
 	return contract.Outcome{Data: data}
 }
