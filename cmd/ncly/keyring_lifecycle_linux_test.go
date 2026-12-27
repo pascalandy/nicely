@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -43,11 +44,22 @@ func TestPrivateKeyringLifecycle(t *testing.T) {
 				t.Fatal(err)
 			}
 			t.Setenv("TMPDIR", runtimeRoot)
+			// The background session inherits the write end through start.
+			// EOF means its shell has finished the runtime and state cleanup.
+			done, writer, err := os.Pipe()
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer func() { _ = done.Close() }()
 			call := func(verb string, args ...string) error {
 				t.Helper()
 				ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 				defer cancel()
 				cmd := exec.CommandContext(ctx, "bash", append([]string{helper, verb}, args...)...)
+				if verb == "start" {
+					cmd.ExtraFiles = []*os.File{writer}
+					defer func() { _ = writer.Close() }()
+				}
 				out, err := cmd.CombinedOutput()
 				if err != nil {
 					t.Logf("private keyring %s: %v\n%s", verb, err, out)
@@ -127,21 +139,21 @@ func TestPrivateKeyringLifecycle(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			deadline := time.Now().Add(5 * time.Second)
-			for {
-				_, ended := os.Stat(filepath.Join(state, "stopped"))
-				finished := ended == nil
-				if ending == "state" {
-					_, err := os.Stat(runtime)
-					finished = os.IsNotExist(err)
+			if err := done.SetReadDeadline(time.Now().Add(15 * time.Second)); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := done.Read(make([]byte, 1)); !errors.Is(err, io.EOF) {
+				t.Fatalf("waiting for private session after loss of %s: %v", ending, err)
+			}
+			if !errors.Is(syscall.Kill(pid, 0), syscall.ESRCH) {
+				t.Error("private daemon survived the loss of its owning " + ending)
+			}
+			if ending == "state" {
+				if _, err := os.Stat(runtime); !os.IsNotExist(err) {
+					t.Errorf("private runtime remains after loss of state: %v", err)
 				}
-				if errors.Is(syscall.Kill(pid, 0), syscall.ESRCH) && finished {
-					break
-				}
-				if time.Now().After(deadline) {
-					t.Fatal("private daemon survived the loss of its owning " + ending)
-				}
-				time.Sleep(20 * time.Millisecond)
+			} else if _, err := os.Stat(filepath.Join(state, "stopped")); err != nil {
+				t.Error(err)
 			}
 		})
 	}
