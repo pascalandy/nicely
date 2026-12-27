@@ -2,6 +2,7 @@ package gnuplot
 
 import (
 	"context"
+	"hash/crc32"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -87,7 +88,7 @@ func TestProvider(t *testing.T) {
 			if exit == 0 {
 				data, _ := out.Data.(map[string]any)
 				chart, ok := data["chart"].(string)
-				if !ok || data["marks"] != 8 || json && buf.Len() != 0 || !json && buf.String() != chart+"\n" {
+				if !ok || data["chart_crc32"] != crc32.ChecksumIEEE([]byte(chart)) || data["marks"] != 8 || json && buf.Len() != 0 || !json && buf.String() != chart+"\n" {
 					t.Fatalf("unexpected chart %v %q", out, buf.String())
 				}
 			}
@@ -108,7 +109,7 @@ func TestProvider(t *testing.T) {
 		write("bad", body)
 		check("script", "GNUPLOT_INVALID_INPUT", 2, "bad")
 	}
-	for _, arg := range []string{"1;quit", "NaN", "1e999", "--1"} {
+	for _, arg := range []string{"1e-308", "1;quit", "NaN", "1e999", "--1"} {
 		check("call", "GNUPLOT_INVALID_INPUT", 2, "param", arg)
 	}
 	fake(t, "echo bad")
@@ -151,4 +152,29 @@ func TestCancels(t *testing.T) {
 	providertest.Cancels(t, registry(t), providertest.CancelCase{Marker: started, Signal: syscall.SIGINT, Want: contract.Verdict{Lead: contract.Interrupted, Exit: contract.ExitInterrupted}}, func(ctx context.Context) contract.Outcome {
 		return draw(ctx, provider.Call{Path: "gnuplot plot", Args: []string{"x"}, JSON: true, Printer: printer})
 	})
+}
+
+func TestLocalRefusals(t *testing.T) {
+	t.Chdir(t.TempDir())
+	if err := os.WriteFile("data", []byte("1 2\n3 4\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Link("data", "alias"); err != nil {
+		t.Fatal(err)
+	}
+	printer := testPrinter(t)
+	fake(t, "printf truncated")
+	for _, test := range []struct {
+		path string
+		args []string
+		code contract.Code
+		exit contract.ExitCode
+	}{
+		{"render", []string{"png", "lines", "data", "alias"}, "GNUPLOT_INVALID_INPUT", 2},
+		{"render", []string{"svg", "function", "x;quit", "out"}, "GNUPLOT_INVALID_INPUT", 2},
+		{"render", []string{"png", "lines", "data", "out"}, "RUNTIME", 1},
+		{"save", []string{"data", "out"}, "GNUPLOT_INVALID_INPUT", 2},
+	} {
+		providertest.Refuses(t, Provider, provider.Call{Path: "gnuplot " + test.path, Args: test.args, Printer: printer}, contract.Verdict{Lead: test.code, Exit: test.exit}, "data", "alias", "out")
+	}
 }

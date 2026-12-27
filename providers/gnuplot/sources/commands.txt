@@ -1,0 +1,26 @@
+ This section lists the commands acceptable to `gnuplot` in alphabetical
+ order.  Printed versions of this document contain all commands; the text
+ available interactively may not be complete.  Indeed, on some systems there may
+ be no commands at all listed under this heading.
+
+ Note that in most cases unambiguous abbreviations for command names and their
+ options are permissible, i.e., "`p f(x) w li`" instead of "`plot f(x) with
+ lines`".
+
+ In the syntax descriptions, braces ({}) denote optional arguments and a
+ vertical bar (|) separates mutually exclusive choices.
+
+Subtopics available for commands:
+    bind              history           raise             stats             
+    break             if                refresh           system            
+    call              import            remultiplot       test              
+    cd                load              replot            toggle            
+    clear             local             reread            undefine          
+    continue          lower             reset             unset             
+    do                pause             return            update            
+    evaluate          plot              save              vclear            
+    exit              print             set               vfill             
+    fit               printerr          shell             warn              
+Press return for more:     function          pwd               show              while             
+    help              quit              splot             
+

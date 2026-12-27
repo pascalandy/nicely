@@ -14,7 +14,7 @@ read = "Features and options"
 
 [[facts]]
 kind = "inference"
-statement = "Bound scripts to one arithmetic plot, with a numeric ARG1 for calls. Render a fixed dumb terminal and verify its frame and data marks to compensate for no-machine-output. Other gaps do not apply to synchronous local reads."
+statement = "Accept bounded definitions, arithmetic and numeric data only. Never run shell escapes, substitutions, flow control, plugins or arbitrary command files. Load only regenerated plots and save only validated definitions and plots. No human exclusions added."
 
 [[experiments]]
 command = "gnuplot --version"
@@ -27,3 +27,14 @@ result = "Text chart with 135 asterisks including its key."
 [[experiments]]
 command = "gnuplot -d -e plot_sin"
 result = "Invalid command on stderr. Reject unsupported syntax before execution."
+
+[[facts]]
+kind = "sourced"
+statement = "Use all file and byte stream drivers including printers without spooling. qt, x11 and wxt require an interactive display. unknown is not a device. Use lua with the installed tikz driver, caca with ANSI export and TeX pairs in ZIP files."
+source = "sources/terminals.txt"
+revision = "6.0 patchlevel 6"
+read = "set terminal"
+
+[[facts]]
+kind = "inference"
+statement = "Always pass -d (--default-settings). Display tuning -p (--persist), -s (--slow), X11 geometry, fonts and background belong to interactive sessions. Treat set, unset, reset, local, function, print, replot, refresh, update and control statements as language primitives, not additional CLI flags. Offer stats, fit, splot and local plot data directly. Fixed styles and geometry bound the renderer."

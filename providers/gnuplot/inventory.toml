@@ -7,22 +7,6 @@ executable = "gnuplot"
 public_name = "gnuplot"
 version = "6.0"
 
-[[sources]]
-id = "help"
-kind = "help"
-revision = "6.0 patchlevel 6"
-location = "sources/help.txt"
-sha256 = "0e1be695148c7c8fe253ba9a6b04711557da3f66a09eb63e59bf3b2377c49c3f"
-items = []
-
-[[sources]]
-id = "manual"
-kind = "manual"
-revision = "6.0 patchlevel 6"
-location = "sources/manual.txt"
-sha256 = "a743f6c7ad6c231420b307345f94bb4b7fbf03e682a561908a3228fbc75509f5"
-items = ["plot", "script", "call", "interactive", "show-help", "show-version"]
-
 [[jobs]]
 id = "plot"
 class = "command"
@@ -56,6 +40,73 @@ class = "command"
 depends_on = []
 reason = "tool-upkeep"
 
+[[jobs]]
+id = "data"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "surface"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "load"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "save"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "render"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stats"
+class = "command"
+depends_on = []
+
+[[sources]]
+id = "manual"
+kind = "manual"
+revision = "6.0 patchlevel 6"
+location = "sources/manual.txt"
+sha256 = "fbaa149810de7a4c1cde3f861bb8bff1880528938aad3155f44e83f6f6501fbf"
+items = ["plot", "plot-multiple", "plot-complex", "plot-operators", "script", "script-ordered", "script-definitions", "call", "call-arguments", "interactive", "show-help", "show-version", "data", "data-lines", "data-points", "data-errorbars", "data-histogram", "data-boxes", "data-boxplot", "data-heatmap", "data-image", "surface", "surface-grid", "surface-function", "fit", "fit-surface-fit"]
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "6.0 patchlevel 6"
+location = "sources/help.txt"
+sha256 = "0e1be695148c7c8fe253ba9a6b04711557da3f66a09eb63e59bf3b2377c49c3f"
+items = ["persist", "slow", "short-help", "short-version", "default-settings"]
+
+[[sources]]
+id = "commands"
+kind = "help"
+revision = "6.0 patchlevel 6"
+location = "sources/commands.txt"
+sha256 = "02914a77c514a7665c1d8100e4717677e21e67869bdbc59eae98ceb5e6eb4deb"
+items = ["load", "save", "stats"]
+
+[[sources]]
+id = "terminals"
+kind = "help"
+revision = "6.0 patchlevel 6"
+location = "sources/terminals.txt"
+sha256 = "afa2804b9a2d6bd368f0466daf644f78989f86323f447624cb1d9ef6f4e5eab2"
+items = ["render", "render-block", "render-caca", "render-cairolatex", "render-canvas", "render-cgm", "render-context", "render-domterm", "render-dpu414", "render-dumb", "render-dxf", "render-emf", "render-epscairo", "render-epslatex", "render-epson-180dpi", "render-epson-60dpi", "render-epson-lx800", "render-fig", "render-gif", "render-hp500c", "render-hpdj", "render-hpgl", "render-hpljii", "render-hppj", "render-jpeg", "render-kittycairo", "render-kittygd", "render-lua", "render-nec-cp6", "render-okidata", "render-pbm", "render-pcl5", "render-pdfcairo", "render-pict2e", "render-png", "render-pngcairo", "render-postscript", "render-pslatex", "render-pstex", "render-pstricks", "render-sixelgd", "render-sixeltek", "render-starc", "render-svg", "render-tandy-60dpi", "render-tek40xx", "render-tek410x", "render-texdraw", "render-tikz", "render-tkcanvas", "render-vttek", "render-webp", "render-xlib", "render-xterm", "qt", "x11", "wxt"]
+
 [[coverage]]
 id = "plot"
 source_id = "manual"
@@ -64,6 +115,39 @@ source = "gnuplot"
 flags = ["-e"]
 target = "result"
 job = "plot"
+
+[[coverage]]
+id = "plot-multiple"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot"
+flags = ["-e"]
+target = "variant"
+job = "plot"
+name = "multiple"
+assertion = "plot-multiple"
+
+[[coverage]]
+id = "plot-complex"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot"
+flags = ["-e"]
+target = "variant"
+job = "plot"
+name = "complex"
+assertion = "plot-complex"
+
+[[coverage]]
+id = "plot-operators"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot"
+flags = ["-e"]
+target = "variant"
+job = "plot"
+name = "operators"
+assertion = "plot-operators"
 
 [[coverage]]
 id = "script"
@@ -75,6 +159,28 @@ target = "result"
 job = "script"
 
 [[coverage]]
+id = "script-ordered"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot"
+flags = []
+target = "variant"
+job = "script"
+name = "ordered"
+assertion = "script-ordered"
+
+[[coverage]]
+id = "script-definitions"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot"
+flags = []
+target = "variant"
+job = "script"
+name = "definitions"
+assertion = "script-definitions"
+
+[[coverage]]
 id = "call"
 source_id = "manual"
 kind = "operation"
@@ -82,6 +188,17 @@ source = "gnuplot"
 flags = ["-c"]
 target = "result"
 job = "call"
+
+[[coverage]]
+id = "call-arguments"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot"
+flags = ["-c"]
+target = "variant"
+job = "call"
+name = "arguments"
+assertion = "call-arguments"
 
 [[coverage]]
 id = "interactive"
@@ -109,3 +226,844 @@ source = "gnuplot"
 flags = ["--version"]
 target = "exclusion"
 job = "show-version"
+
+[[coverage]]
+id = "data"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot plot data"
+flags = []
+target = "result"
+job = "data"
+
+[[coverage]]
+id = "data-lines"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot plot data"
+flags = []
+target = "variant"
+job = "data"
+name = "lines"
+assertion = "data-lines"
+
+[[coverage]]
+id = "data-points"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot plot data"
+flags = []
+target = "variant"
+job = "data"
+name = "points"
+assertion = "data-points"
+
+[[coverage]]
+id = "data-errorbars"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot plot data"
+flags = []
+target = "variant"
+job = "data"
+name = "errorbars"
+assertion = "data-errorbars"
+
+[[coverage]]
+id = "data-histogram"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot plot data"
+flags = []
+target = "variant"
+job = "data"
+name = "histogram"
+assertion = "data-histogram"
+
+[[coverage]]
+id = "data-boxes"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot plot data"
+flags = []
+target = "variant"
+job = "data"
+name = "boxes"
+assertion = "data-boxes"
+
+[[coverage]]
+id = "data-boxplot"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot plot data"
+flags = []
+target = "variant"
+job = "data"
+name = "boxplot"
+assertion = "data-boxplot"
+
+[[coverage]]
+id = "data-heatmap"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot plot data"
+flags = []
+target = "variant"
+job = "data"
+name = "heatmap"
+assertion = "data-heatmap"
+
+[[coverage]]
+id = "data-image"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot plot data"
+flags = []
+target = "variant"
+job = "data"
+name = "image"
+assertion = "data-image"
+
+[[coverage]]
+id = "surface"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot splot"
+flags = []
+target = "result"
+job = "surface"
+
+[[coverage]]
+id = "surface-grid"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot splot"
+flags = []
+target = "variant"
+job = "surface"
+name = "grid"
+assertion = "surface-grid"
+
+[[coverage]]
+id = "surface-function"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot splot"
+flags = []
+target = "variant"
+job = "surface"
+name = "function"
+assertion = "surface-function"
+
+[[coverage]]
+id = "fit"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot fit"
+flags = []
+target = "result"
+job = "fit"
+
+[[coverage]]
+id = "fit-surface-fit"
+source_id = "manual"
+kind = "operation"
+source = "gnuplot fit"
+flags = []
+target = "variant"
+job = "fit"
+name = "surface-fit"
+assertion = "fit-surface-fit"
+
+[[coverage]]
+id = "load"
+source_id = "commands"
+kind = "operation"
+source = "gnuplot load"
+flags = []
+target = "result"
+job = "load"
+
+[[coverage]]
+id = "save"
+source_id = "commands"
+kind = "operation"
+source = "gnuplot save"
+flags = []
+target = "result"
+job = "save"
+
+[[coverage]]
+id = "render"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "result"
+job = "render"
+
+[[coverage]]
+id = "render-block"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "block"
+assertion = "render-block"
+
+[[coverage]]
+id = "render-caca"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "caca"
+assertion = "render-caca"
+
+[[coverage]]
+id = "render-cairolatex"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "cairolatex"
+assertion = "render-cairolatex"
+
+[[coverage]]
+id = "render-canvas"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "canvas"
+assertion = "render-canvas"
+
+[[coverage]]
+id = "render-cgm"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "cgm"
+assertion = "render-cgm"
+
+[[coverage]]
+id = "render-context"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "context"
+assertion = "render-context"
+
+[[coverage]]
+id = "render-domterm"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "domterm"
+assertion = "render-domterm"
+
+[[coverage]]
+id = "render-dpu414"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "dpu414"
+assertion = "render-dpu414"
+
+[[coverage]]
+id = "render-dumb"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "dumb"
+assertion = "render-dumb"
+
+[[coverage]]
+id = "render-dxf"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "dxf"
+assertion = "render-dxf"
+
+[[coverage]]
+id = "render-emf"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "emf"
+assertion = "render-emf"
+
+[[coverage]]
+id = "render-epscairo"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "epscairo"
+assertion = "render-epscairo"
+
+[[coverage]]
+id = "render-epslatex"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "epslatex"
+assertion = "render-epslatex"
+
+[[coverage]]
+id = "render-epson-180dpi"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "epson-180dpi"
+assertion = "render-epson-180dpi"
+
+[[coverage]]
+id = "render-epson-60dpi"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "epson-60dpi"
+assertion = "render-epson-60dpi"
+
+[[coverage]]
+id = "render-epson-lx800"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "epson-lx800"
+assertion = "render-epson-lx800"
+
+[[coverage]]
+id = "render-fig"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "fig"
+assertion = "render-fig"
+
+[[coverage]]
+id = "render-gif"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "gif"
+assertion = "render-gif"
+
+[[coverage]]
+id = "render-hp500c"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "hp500c"
+assertion = "render-hp500c"
+
+[[coverage]]
+id = "render-hpdj"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "hpdj"
+assertion = "render-hpdj"
+
+[[coverage]]
+id = "render-hpgl"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "hpgl"
+assertion = "render-hpgl"
+
+[[coverage]]
+id = "render-hpljii"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "hpljii"
+assertion = "render-hpljii"
+
+[[coverage]]
+id = "render-hppj"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "hppj"
+assertion = "render-hppj"
+
+[[coverage]]
+id = "render-jpeg"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "jpeg"
+assertion = "render-jpeg"
+
+[[coverage]]
+id = "render-kittycairo"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "kittycairo"
+assertion = "render-kittycairo"
+
+[[coverage]]
+id = "render-kittygd"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "kittygd"
+assertion = "render-kittygd"
+
+[[coverage]]
+id = "render-lua"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "lua"
+assertion = "render-lua"
+
+[[coverage]]
+id = "render-nec-cp6"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "nec-cp6"
+assertion = "render-nec-cp6"
+
+[[coverage]]
+id = "render-okidata"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "okidata"
+assertion = "render-okidata"
+
+[[coverage]]
+id = "render-pbm"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "pbm"
+assertion = "render-pbm"
+
+[[coverage]]
+id = "render-pcl5"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "pcl5"
+assertion = "render-pcl5"
+
+[[coverage]]
+id = "render-pdfcairo"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "pdfcairo"
+assertion = "render-pdfcairo"
+
+[[coverage]]
+id = "render-pict2e"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "pict2e"
+assertion = "render-pict2e"
+
+[[coverage]]
+id = "render-png"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "png"
+assertion = "render-png"
+
+[[coverage]]
+id = "render-pngcairo"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "pngcairo"
+assertion = "render-pngcairo"
+
+[[coverage]]
+id = "render-postscript"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "postscript"
+assertion = "render-postscript"
+
+[[coverage]]
+id = "render-pslatex"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "pslatex"
+assertion = "render-pslatex"
+
+[[coverage]]
+id = "render-pstex"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "pstex"
+assertion = "render-pstex"
+
+[[coverage]]
+id = "render-pstricks"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "pstricks"
+assertion = "render-pstricks"
+
+[[coverage]]
+id = "render-sixelgd"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "sixelgd"
+assertion = "render-sixelgd"
+
+[[coverage]]
+id = "render-sixeltek"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "sixeltek"
+assertion = "render-sixeltek"
+
+[[coverage]]
+id = "render-starc"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "starc"
+assertion = "render-starc"
+
+[[coverage]]
+id = "render-svg"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "svg"
+assertion = "render-svg"
+
+[[coverage]]
+id = "render-tandy-60dpi"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "tandy-60dpi"
+assertion = "render-tandy-60dpi"
+
+[[coverage]]
+id = "render-tek40xx"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "tek40xx"
+assertion = "render-tek40xx"
+
+[[coverage]]
+id = "render-tek410x"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "tek410x"
+assertion = "render-tek410x"
+
+[[coverage]]
+id = "render-texdraw"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "texdraw"
+assertion = "render-texdraw"
+
+[[coverage]]
+id = "render-tikz"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "tikz"
+assertion = "render-tikz"
+
+[[coverage]]
+id = "render-tkcanvas"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "tkcanvas"
+assertion = "render-tkcanvas"
+
+[[coverage]]
+id = "render-vttek"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "vttek"
+assertion = "render-vttek"
+
+[[coverage]]
+id = "render-webp"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "webp"
+assertion = "render-webp"
+
+[[coverage]]
+id = "render-xlib"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "xlib"
+assertion = "render-xlib"
+
+[[coverage]]
+id = "render-xterm"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal"
+flags = []
+target = "variant"
+job = "render"
+name = "xterm"
+assertion = "render-xterm"
+
+[[coverage]]
+id = "stats"
+source_id = "commands"
+kind = "operation"
+source = "gnuplot stats"
+flags = []
+target = "result"
+job = "stats"
+
+[[coverage]]
+id = "persist"
+source_id = "help"
+kind = "operation"
+source = "gnuplot"
+flags = ["-p", "--persist"]
+job = "interactive"
+target = "exclusion"
+
+[[coverage]]
+id = "slow"
+source_id = "help"
+kind = "operation"
+source = "gnuplot"
+flags = ["-s", "--slow"]
+job = "interactive"
+target = "exclusion"
+
+[[coverage]]
+id = "short-help"
+source_id = "help"
+kind = "operation"
+source = "gnuplot"
+flags = ["-h"]
+job = "show-help"
+target = "exclusion"
+
+[[coverage]]
+id = "short-version"
+source_id = "help"
+kind = "operation"
+source = "gnuplot"
+flags = ["-V"]
+job = "show-version"
+target = "exclusion"
+
+[[coverage]]
+id = "default-settings"
+source_id = "help"
+kind = "operation"
+source = "gnuplot"
+flags = ["-d", "--default-settings"]
+job = "plot"
+target = "variant"
+name = "default-settings"
+assertion = "default-settings"
+
+[[coverage]]
+id = "qt"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal qt"
+flags = []
+job = "interactive"
+target = "exclusion"
+
+[[coverage]]
+id = "x11"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal x11"
+flags = []
+job = "interactive"
+target = "exclusion"
+
+[[coverage]]
+id = "wxt"
+source_id = "terminals"
+kind = "operation"
+source = "gnuplot set terminal wxt"
+flags = []
+job = "interactive"
+target = "exclusion"

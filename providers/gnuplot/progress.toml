@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "57088dea07c63fef95f1ff25b8d9587c34990e8b"
-selection_sha256 = "071e6eb68fca7597f4cc5ba7d1b4b3ba1cd01d2861fb6b7785652438f9426a89"
+selection_sha256 = "1da89e09e52211f86ae181993e0616f5f563edcf725dee7afd76b7bcd64b42a4"
 
 [[jobs]]
 id = "plot"
@@ -10,9 +10,7 @@ flags = ["-e"]
 class = "command"
 wave = 1
 command = "gnuplot plot"
-status = "tested"
-tool_version = "6.0"
-evidence = "providers/gnuplot/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -22,9 +20,7 @@ flags = []
 class = "command"
 wave = 1
 command = "gnuplot script"
-status = "tested"
-tool_version = "6.0"
-evidence = "providers/gnuplot/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -34,9 +30,7 @@ flags = ["-c"]
 class = "command"
 wave = 1
 command = "gnuplot call"
-status = "tested"
-tool_version = "6.0"
-evidence = "providers/gnuplot/live.json"
+status = "implemented"
 owner = "codex"
 
 [[jobs]]
@@ -59,3 +53,73 @@ source = "gnuplot"
 flags = ["--version"]
 status = "out-of-scope"
 reason = "tool-upkeep"
+
+[[jobs]]
+id = "data"
+source = "gnuplot plot data"
+flags = []
+class = "command"
+wave = 1
+command = "gnuplot data"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "surface"
+source = "gnuplot splot"
+flags = []
+class = "command"
+wave = 1
+command = "gnuplot surface"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "fit"
+source = "gnuplot fit"
+flags = []
+class = "command"
+wave = 1
+command = "gnuplot fit"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "load"
+source = "gnuplot load"
+flags = []
+class = "command"
+wave = 1
+command = "gnuplot load"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "save"
+source = "gnuplot save"
+flags = []
+class = "command"
+wave = 1
+command = "gnuplot save"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "render"
+source = "gnuplot set terminal"
+flags = []
+class = "command"
+wave = 1
+command = "gnuplot render"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "stats"
+source = "gnuplot stats"
+flags = []
+class = "command"
+wave = 1
+command = "gnuplot stats"
+status = "implemented"
+owner = "codex"

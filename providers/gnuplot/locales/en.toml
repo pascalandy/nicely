@@ -1,6 +1,6 @@
 ["gnuplot.summary"]
 description = "Gnuplot summary message"
-other = "Plot mathematical functions as text"
+other = "Plot functions and data, fit models and render files"
 
 ["gnuplot.expression"]
 description = "Gnuplot expression message"
@@ -12,7 +12,7 @@ other = "Local file containing a single plot command"
 
 ["gnuplot.argument"]
 description = "Gnuplot argument message"
-other = "Decimal value for ARG1. For negative values use call -- file.gp -3"
+other = "Decimal values for ARG1 through ARG9. For negative values use call -- file.gp -3"
 
 ["gnuplot.invalid"]
 description = "Gnuplot invalid message"
@@ -20,11 +20,11 @@ other = "The plot input is invalid."
 
 ["gnuplot.hint"]
 description = "Gnuplot hint message"
-other = "Use a function of x or a readable script with one plot command. For call, include ARG1 and supply a decimal number."
+other = "Check the expression, numeric range, data columns and destination. See ncly skill view gnuplot."
 
 ["gnuplot.failed"]
 description = "Gnuplot failed message"
-other = "gnuplot did not return a complete text chart."
+other = "gnuplot did not return a verified result."
 
 ["gnuplot.retry"]
 description = "Gnuplot retry message"
@@ -53,3 +53,79 @@ other = "Cannot read the plot script."
 ["gnuplot.pathHint"]
 description = "How to correct the script path"
 other = "Choose an existing, readable regular file."
+
+["gnuplot.style"]
+description = "Gnuplot style message"
+other = "Plot style"
+
+["gnuplot.input"]
+description = "Gnuplot input message"
+other = "Local data file or expression"
+
+["gnuplot.dimension"]
+description = "Gnuplot dimension message"
+other = "xy or xyz"
+
+["gnuplot.model"]
+description = "Gnuplot model message"
+other = "Model using x, optional y, a and b"
+
+["gnuplot.initial"]
+description = "Gnuplot initial message"
+other = "Initial numeric value"
+
+["gnuplot.terminal"]
+description = "Gnuplot terminal message"
+other = "Installed file terminal"
+
+["gnuplot.output"]
+description = "Gnuplot output message"
+other = "Output path"
+
+["gnuplot.force"]
+description = "Gnuplot force message"
+other = "Replace an existing regular file"
+
+["gnuplot.statistics"]
+description = "Gnuplot statistics message"
+other = "{{.records}} rows, mean {{.mean}}, range {{.min}} to {{.max}}"
+
+["gnuplot.fitted"]
+description = "Gnuplot fitted message"
+other = "a = {{.a}}, b = {{.b}}, weighted residual sum {{.wssr}}"
+
+["gnuplot.preview"]
+description = "Gnuplot preview message"
+other = "Would write {{.Path}}"
+
+["gnuplot.written"]
+description = "Gnuplot written message"
+other = "Wrote {{.Path}}"
+
+["gnuplot.data"]
+description = "Gnuplot data message"
+other = "Plot a numeric table"
+
+["gnuplot.surface"]
+description = "Gnuplot surface message"
+other = "Plot a function or grid in three dimensions"
+
+["gnuplot.load"]
+description = "Gnuplot load message"
+other = "Load a bounded plot"
+
+["gnuplot.stats"]
+description = "Gnuplot stats message"
+other = "Summarize the second column"
+
+["gnuplot.fit"]
+description = "Gnuplot fit message"
+other = "Fit a two-parameter model"
+
+["gnuplot.save"]
+description = "Gnuplot save message"
+other = "Save a checked plot script"
+
+["gnuplot.render"]
+description = "Gnuplot render message"
+other = "Render a local chart"

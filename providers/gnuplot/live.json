@@ -4,7 +4,16 @@
     "call.gp": "cGxvdCBzaW4oQVJHMSp4KQo=",
     "bad.gp": "cGxvdCB4CnF1aXQK",
     "constant.gp": "cGxvdCBBUkcxCg==",
-    "3": "MCAwCjEgMQo="
+    "3": "MCAwCjEgMQo=",
+    "line.dat": "MSAzCjIgNQozIDcKNCA5Cg==",
+    "grid.dat": "MCAwIDEKMSAwIDIKMiAwIDMKMCAxIDMKMSAxIDQKMiAxIDUKMCAyIDUKMSAyIDYKMiAyIDcK",
+    "err.dat": "MSAzIDEKMiA0IDIKMyA3IDEK",
+    "def.gp": "YT0yCmYoeCk9YSp4CnBsb3QgZih4KQo=",
+    "next.gp": "cGxvdCBmKHgpKzEK",
+    "args.gp": "cGxvdCBBUkcxKngrQVJHMgo=",
+    "surface.gp": "Zih4LHkpPXNpbih4KnkpCnNwbG90IGYoeCx5KQo=",
+    "bad.dat": "MSAyCjMgcXVpdAo=",
+    "curve.dat": "MCAyCjEgNAoyIDgKMyAxNgo0IDMyCg=="
   },
   "Cases": [
     {
@@ -152,6 +161,1695 @@
           "Expected": {
             "Exit": 2,
             "Code": "GNUPLOT_UNREADABLE_SCRIPT"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "plot",
+          "ID": "plot-multiple",
+          "Args": [
+            "plot",
+            "sin(x)",
+            "cos(x)",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 2772597301,
+              "marks": 123
+            }
+          }
+        },
+        {
+          "Job": "plot",
+          "ID": "plot-complex",
+          "Args": [
+            "plot",
+            "imag(sqrt(-1))+arg(sqrt(-1))+real(x)+abs(x)",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 621247384,
+              "marks": 72
+            }
+          }
+        },
+        {
+          "Job": "plot",
+          "ID": "plot-operators",
+          "Args": [
+            "plot",
+            "sgn(x)*x**2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 1011227897,
+              "marks": 72
+            }
+          }
+        },
+        {
+          "Job": "plot",
+          "ID": "default-settings",
+          "Args": [
+            "plot",
+            "sin(x)",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 2093311332,
+              "marks": 129
+            }
+          }
+        },
+        {
+          "Job": "plot",
+          "ID": "plot-tiny",
+          "Args": [
+            "plot",
+            "1e-308",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "call",
+          "ID": "call-tiny",
+          "Args": [
+            "call",
+            "constant.gp",
+            "1e-308",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "call",
+          "ID": "call-arguments",
+          "Args": [
+            "call",
+            "args.gp",
+            "2",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 1796163896,
+              "marks": 76
+            }
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "script-ordered",
+          "Args": [
+            "script",
+            "def.gp",
+            "next.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 1986767180,
+              "marks": 148
+            }
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "script-definitions",
+          "Args": [
+            "script",
+            "def.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 3079073458,
+              "marks": 74
+            }
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "spatial",
+          "Args": [
+            "script",
+            "surface.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 1502324198,
+              "marks": 455
+            }
+          }
+        },
+        {
+          "Job": "load",
+          "ID": "load",
+          "Args": [
+            "load",
+            "def.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 3079073458,
+              "marks": 74
+            }
+          }
+        },
+        {
+          "Job": "load",
+          "ID": "load-invalid",
+          "Args": [
+            "load",
+            "bad.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "fit",
+          "ID": "fit",
+          "Args": [
+            "fit",
+            "curve.dat",
+            "xy",
+            "a*b**x",
+            "1.5",
+            "1.8",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "a": 2,
+              "b": 2,
+              "converged": true,
+              "records": 5,
+              "wssr": 0
+            }
+          }
+        },
+        {
+          "Job": "fit",
+          "ID": "fit-surface-fit",
+          "Args": [
+            "fit",
+            "grid.dat",
+            "xyz",
+            "a*x+b*y+1",
+            "0.8",
+            "1.5",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "a": 1,
+              "b": 2,
+              "converged": true,
+              "records": 9,
+              "wssr": 0
+            }
+          }
+        },
+        {
+          "Job": "stats",
+          "ID": "stats",
+          "Args": [
+            "stats",
+            "line.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "max": 9,
+              "mean": 6,
+              "min": 3,
+              "records": 4
+            }
+          }
+        },
+        {
+          "Job": "fit",
+          "ID": "fit-invalid",
+          "Args": [
+            "fit",
+            "bad.dat",
+            "xy",
+            "a*x+b",
+            "1",
+            "2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "stats",
+          "ID": "stats-invalid",
+          "Args": [
+            "stats",
+            "bad.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "surface",
+          "ID": "surface-invalid",
+          "Args": [
+            "surface",
+            "grid",
+            "bad.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-invalid",
+          "Args": [
+            "data",
+            "lines",
+            "bad.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save-invalid",
+          "Args": [
+            "save",
+            "bad.gp",
+            "save.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-invalid",
+          "Args": [
+            "render",
+            "png",
+            "function",
+            "quit",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-lines",
+          "Args": [
+            "data",
+            "lines",
+            "line.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 1703066736,
+              "marks": 68
+            }
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-points",
+          "Args": [
+            "data",
+            "points",
+            "line.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 2786459255,
+              "marks": 0
+            }
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-errorbars",
+          "Args": [
+            "data",
+            "errorbars",
+            "err.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 65649875,
+              "marks": 17
+            }
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-histogram",
+          "Args": [
+            "data",
+            "histogram",
+            "line.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 607593715,
+              "marks": 90
+            }
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-boxes",
+          "Args": [
+            "data",
+            "boxes",
+            "line.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 529857808,
+              "marks": 86
+            }
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-boxplot",
+          "Args": [
+            "data",
+            "boxplot",
+            "line.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 7501274,
+              "marks": 104
+            }
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-heatmap",
+          "Args": [
+            "data",
+            "heatmap",
+            "grid.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 1675347280,
+              "marks": 0
+            }
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-image",
+          "Args": [
+            "data",
+            "image",
+            "grid.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 201968210,
+              "marks": 0
+            }
+          }
+        },
+        {
+          "Job": "surface",
+          "ID": "surface-grid",
+          "Args": [
+            "surface",
+            "grid",
+            "grid.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 2015348277,
+              "marks": 149
+            }
+          }
+        },
+        {
+          "Job": "surface",
+          "ID": "surface-function",
+          "Args": [
+            "surface",
+            "surface",
+            "sin(x*y)",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 1502324198,
+              "marks": 455
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-dry",
+          "Args": [
+            "render",
+            "png",
+            "function",
+            "x",
+            "dry.out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "dry.out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save-dry",
+          "Args": [
+            "save",
+            "def.gp",
+            "dry.out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "dry.out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save",
+          "Args": [
+            "save",
+            "def.gp",
+            "new.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "new.gp": {
+                "Exists": true,
+                "Prefix": "613d320a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-block",
+          "Args": [
+            "render",
+            "block",
+            "function",
+            "sin(x)",
+            "block.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "block.out": {
+                "Exists": true,
+                "Prefix": "c2a0c2a0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-caca",
+          "Args": [
+            "render",
+            "caca",
+            "function",
+            "sin(x)",
+            "caca.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "caca.out": {
+                "Exists": true,
+                "Prefix": "1b5b303b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-cairolatex",
+          "Args": [
+            "render",
+            "cairolatex",
+            "function",
+            "sin(x)",
+            "cairolatex.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "cairolatex.out": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-canvas",
+          "Args": [
+            "render",
+            "canvas",
+            "function",
+            "sin(x)",
+            "canvas.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "canvas.out": {
+                "Exists": true,
+                "Prefix": "3c21444f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-cgm",
+          "Args": [
+            "render",
+            "cgm",
+            "function",
+            "sin(x)",
+            "cgm.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "cgm.out": {
+                "Exists": true,
+                "Prefix": "00220100"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-context",
+          "Args": [
+            "render",
+            "context",
+            "function",
+            "sin(x)",
+            "context.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "context.out": {
+                "Exists": true,
+                "Prefix": "25205772"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-domterm",
+          "Args": [
+            "render",
+            "domterm",
+            "function",
+            "sin(x)",
+            "domterm.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "domterm.out": {
+                "Exists": true,
+                "Prefix": "1b5d3732"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-dpu414",
+          "Args": [
+            "render",
+            "dpu414",
+            "function",
+            "sin(x)",
+            "dpu414.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "dpu414.out": {
+                "Exists": true,
+                "Prefix": "0d1b5500"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-dumb",
+          "Args": [
+            "render",
+            "dumb",
+            "function",
+            "sin(x)",
+            "dumb.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "dumb.out": {
+                "Exists": true,
+                "Prefix": "0c202020"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-dxf",
+          "Args": [
+            "render",
+            "dxf",
+            "function",
+            "sin(x)",
+            "dxf.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "dxf.out": {
+                "Exists": true,
+                "Prefix": "3939390a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-emf",
+          "Args": [
+            "render",
+            "emf",
+            "function",
+            "sin(x)",
+            "emf.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "emf.out": {
+                "Exists": true,
+                "Prefix": "01000000"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-epscairo",
+          "Args": [
+            "render",
+            "epscairo",
+            "function",
+            "sin(x)",
+            "epscairo.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "epscairo.out": {
+                "Exists": true,
+                "Prefix": "25215053"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-epslatex",
+          "Args": [
+            "render",
+            "epslatex",
+            "function",
+            "sin(x)",
+            "epslatex.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "epslatex.out": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-epson-180dpi",
+          "Args": [
+            "render",
+            "epson_180dpi",
+            "function",
+            "sin(x)",
+            "epson_180dpi.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "epson_180dpi.out": {
+                "Exists": true,
+                "Prefix": "1b401b2b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-epson-60dpi",
+          "Args": [
+            "render",
+            "epson_60dpi",
+            "function",
+            "sin(x)",
+            "epson_60dpi.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "epson_60dpi.out": {
+                "Exists": true,
+                "Prefix": "1b33180d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-epson-lx800",
+          "Args": [
+            "render",
+            "epson_lx800",
+            "function",
+            "sin(x)",
+            "epson_lx800.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "epson_lx800.out": {
+                "Exists": true,
+                "Prefix": "1b4a180d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-fig",
+          "Args": [
+            "render",
+            "fig",
+            "function",
+            "sin(x)",
+            "fig.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "fig.out": {
+                "Exists": true,
+                "Prefix": "23464947"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-gif",
+          "Args": [
+            "render",
+            "gif",
+            "function",
+            "sin(x)",
+            "gif.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "gif.out": {
+                "Exists": true,
+                "Prefix": "47494638"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-hp500c",
+          "Args": [
+            "render",
+            "hp500c",
+            "function",
+            "sin(x)",
+            "hp500c.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "hp500c.out": {
+                "Exists": true,
+                "Prefix": "1b2a7437"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-hpdj",
+          "Args": [
+            "render",
+            "hpdj",
+            "function",
+            "sin(x)",
+            "hpdj.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "hpdj.out": {
+                "Exists": true,
+                "Prefix": "1b2a6230"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-hpgl",
+          "Args": [
+            "render",
+            "hpgl",
+            "function",
+            "sin(x)",
+            "hpgl.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "hpgl.out": {
+                "Exists": true,
+                "Prefix": "1b2e590a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-hpljii",
+          "Args": [
+            "render",
+            "hpljii",
+            "function",
+            "sin(x)",
+            "hpljii.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "hpljii.out": {
+                "Exists": true,
+                "Prefix": "1b28304e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-hppj",
+          "Args": [
+            "render",
+            "hppj",
+            "function",
+            "sin(x)",
+            "hppj.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "hppj.out": {
+                "Exists": true,
+                "Prefix": "1b451b2a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-jpeg",
+          "Args": [
+            "render",
+            "jpeg",
+            "function",
+            "sin(x)",
+            "jpeg.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "jpeg.out": {
+                "Exists": true,
+                "Prefix": "ffd8ffe0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-kittycairo",
+          "Args": [
+            "render",
+            "kittycairo",
+            "function",
+            "sin(x)",
+            "kittycairo.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kittycairo.out": {
+                "Exists": true,
+                "Prefix": "1b5b304a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-kittygd",
+          "Args": [
+            "render",
+            "kittygd",
+            "function",
+            "sin(x)",
+            "kittygd.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kittygd.out": {
+                "Exists": true,
+                "Prefix": "1b5b304a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-lua",
+          "Args": [
+            "render",
+            "lua",
+            "function",
+            "sin(x)",
+            "lua.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "lua.out": {
+                "Exists": true,
+                "Prefix": "5c626567"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-nec-cp6",
+          "Args": [
+            "render",
+            "nec_cp6",
+            "function",
+            "sin(x)",
+            "nec_cp6.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "nec_cp6.out": {
+                "Exists": true,
+                "Prefix": "1b501b6c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-okidata",
+          "Args": [
+            "render",
+            "okidata",
+            "function",
+            "sin(x)",
+            "okidata.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "okidata.out": {
+                "Exists": true,
+                "Prefix": "1b253910"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-pbm",
+          "Args": [
+            "render",
+            "pbm",
+            "function",
+            "sin(x)",
+            "pbm.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pbm.out": {
+                "Exists": true,
+                "Prefix": "50340a36"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-pcl5",
+          "Args": [
+            "render",
+            "pcl5",
+            "function",
+            "sin(x)",
+            "pcl5.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pcl5.out": {
+                "Exists": true,
+                "Prefix": "1b451b26"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-pdfcairo",
+          "Args": [
+            "render",
+            "pdfcairo",
+            "function",
+            "sin(x)",
+            "pdfcairo.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pdfcairo.out": {
+                "Exists": true,
+                "Prefix": "25504446"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-pict2e",
+          "Args": [
+            "render",
+            "pict2e",
+            "function",
+            "sin(x)",
+            "pict2e.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pict2e.out": {
+                "Exists": true,
+                "Prefix": "2520474e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-png",
+          "Args": [
+            "render",
+            "png",
+            "function",
+            "sin(x)",
+            "png.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "png.out": {
+                "Exists": true,
+                "Prefix": "89504e47"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-pngcairo",
+          "Args": [
+            "render",
+            "pngcairo",
+            "function",
+            "sin(x)",
+            "pngcairo.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pngcairo.out": {
+                "Exists": true,
+                "Prefix": "89504e47"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-postscript",
+          "Args": [
+            "render",
+            "postscript",
+            "function",
+            "sin(x)",
+            "postscript.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "postscript.out": {
+                "Exists": true,
+                "Prefix": "25215053"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-pslatex",
+          "Args": [
+            "render",
+            "pslatex",
+            "function",
+            "sin(x)",
+            "pslatex.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pslatex.out": {
+                "Exists": true,
+                "Prefix": "2520474e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-pstex",
+          "Args": [
+            "render",
+            "pstex",
+            "function",
+            "sin(x)",
+            "pstex.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pstex.out": {
+                "Exists": true,
+                "Prefix": "2520474e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-pstricks",
+          "Args": [
+            "render",
+            "pstricks",
+            "function",
+            "sin(x)",
+            "pstricks.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "pstricks.out": {
+                "Exists": true,
+                "Prefix": "2520474e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-sixelgd",
+          "Args": [
+            "render",
+            "sixelgd",
+            "function",
+            "sin(x)",
+            "sixelgd.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "sixelgd.out": {
+                "Exists": true,
+                "Prefix": "1b5b481b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-sixeltek",
+          "Args": [
+            "render",
+            "sixeltek",
+            "function",
+            "sin(x)",
+            "sixeltek.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "sixeltek.out": {
+                "Exists": true,
+                "Prefix": "1b5b481b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-starc",
+          "Args": [
+            "render",
+            "starc",
+            "function",
+            "sin(x)",
+            "starc.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "starc.out": {
+                "Exists": true,
+                "Prefix": "1b4a181b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-svg",
+          "Args": [
+            "render",
+            "svg",
+            "function",
+            "sin(x)",
+            "svg.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "svg.out": {
+                "Exists": true,
+                "Prefix": "3c3f786d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-tandy-60dpi",
+          "Args": [
+            "render",
+            "tandy_60dpi",
+            "function",
+            "sin(x)",
+            "tandy_60dpi.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "tandy_60dpi.out": {
+                "Exists": true,
+                "Prefix": "1b211b33"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-tek40xx",
+          "Args": [
+            "render",
+            "tek40xx",
+            "function",
+            "sin(x)",
+            "tek40xx.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "tek40xx.out": {
+                "Exists": true,
+                "Prefix": "1b0c1d21"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-tek410x",
+          "Args": [
+            "render",
+            "tek410x",
+            "function",
+            "sin(x)",
+            "tek410x.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "tek410x.out": {
+                "Exists": true,
+                "Prefix": "1b252521"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-texdraw",
+          "Args": [
+            "render",
+            "texdraw",
+            "function",
+            "sin(x)",
+            "texdraw.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "texdraw.out": {
+                "Exists": true,
+                "Prefix": "25252047"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-tikz",
+          "Args": [
+            "render",
+            "tikz",
+            "function",
+            "sin(x)",
+            "tikz.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "tikz.out": {
+                "Exists": true,
+                "Prefix": "5c626567"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-tkcanvas",
+          "Args": [
+            "render",
+            "tkcanvas",
+            "function",
+            "sin(x)",
+            "tkcanvas.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "tkcanvas.out": {
+                "Exists": true,
+                "Prefix": "70726f63"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-vttek",
+          "Args": [
+            "render",
+            "vttek",
+            "function",
+            "sin(x)",
+            "vttek.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "vttek.out": {
+                "Exists": true,
+                "Prefix": "1b5b3f33"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-webp",
+          "Args": [
+            "render",
+            "webp",
+            "function",
+            "sin(x)",
+            "webp.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "webp.out": {
+                "Exists": true,
+                "Prefix": "52494646"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-xlib",
+          "Args": [
+            "render",
+            "xlib",
+            "function",
+            "sin(x)",
+            "xlib.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "xlib.out": {
+                "Exists": true,
+                "Prefix": "47300a51"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-xterm",
+          "Args": [
+            "render",
+            "xterm",
+            "function",
+            "sin(x)",
+            "xterm.out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "xterm.out": {
+                "Exists": true,
+                "Prefix": "1b5b3f33"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "real-lines",
+          "Args": [
+            "render",
+            "svg",
+            "lines",
+            "line.dat",
+            "lines.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "lines.bin": {
+                "Exists": true,
+                "Prefix": "3c3f786d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "real-image",
+          "Args": [
+            "render",
+            "png",
+            "image",
+            "grid.dat",
+            "image.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "image.bin": {
+                "Exists": true,
+                "Prefix": "89504e47"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "real-surface",
+          "Args": [
+            "render",
+            "pdfcairo",
+            "surface",
+            "x*y",
+            "surface.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "surface.bin": {
+                "Exists": true,
+                "Prefix": "25504446"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "real-script",
+          "Args": [
+            "render",
+            "pngcairo",
+            "script",
+            "surface.gp",
+            "script.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "script.bin": {
+                "Exists": true,
+                "Prefix": "89504e47"
+              }
+            }
           }
         }
       ]
