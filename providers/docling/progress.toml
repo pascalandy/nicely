@@ -161,7 +161,9 @@ class = "command"
 wave = 2
 command = "docling convert"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
 
 [[jobs]]
 id = "hierarchical-chunks"
@@ -171,7 +173,9 @@ class = "command"
 wave = 2
 command = "docling convert"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
 
 [[jobs]]
 id = "native-pdf"
@@ -181,4 +185,6 @@ class = "command"
 wave = 2
 command = "docling convert"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.159.2"
+evidence = "providers/docling/live.json"
