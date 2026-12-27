@@ -1,0 +1,267 @@
+["hledger.summary"]
+description = "Accounting summary"
+other = "Analyze plain-text accounting journals"
+
+["hledger.flag.force"]
+description = "Accounting flag force"
+other = "Replace an existing output file"
+
+["hledger.error.input"]
+description = "Accounting error input"
+other = "Invalid journal, argument or file path"
+
+["hledger.hint.input"]
+description = "Accounting hint input"
+other = "Use readable standalone journals, valid report arguments and a distinct output path. Import and catchup require transactions in the source batch"
+
+["hledger.error.runtime"]
+description = "Accounting error runtime"
+other = "The accounting report failed"
+
+["hledger.hint.runtime"]
+description = "Accounting hint runtime"
+other = "Check the installed hledger version and the journal format"
+
+["hledger.text.report"]
+description = "Accounting text report"
+other = "{{.Report}}"
+
+["hledger.text.valid"]
+description = "Accounting text valid"
+other = "Journal checks passed"
+
+["hledger.text.plan"]
+description = "Accounting text plan"
+other = "Would write {{.Path}}"
+
+["hledger.text.done"]
+description = "Accounting text done"
+other = "Wrote {{.Path}}"
+
+["hledger.arg.journal"]
+description = "Accounting arg journal"
+other = "Standalone journal file"
+
+["hledger.arg.account"]
+description = "Accounting arg account"
+other = "Account name or pattern"
+
+["hledger.arg.investment"]
+description = "Accounting arg investment"
+other = "Investment account query"
+
+["hledger.arg.profit-loss"]
+description = "Accounting arg profit-loss"
+other = "Profit and loss query"
+
+["hledger.arg.posting"]
+description = "Accounting arg posting"
+other = "Account and amount separated by two spaces"
+
+["hledger.arg.reports"]
+description = "Accounting arg reports"
+other = "Comma-separated read-only report names"
+
+["hledger.arg.second"]
+description = "Accounting arg second"
+other = "Second journal to compare or import"
+
+["hledger.arg.output"]
+description = "Accounting arg output"
+other = "Destination for the merged journal or latest dates"
+
+["hledger.arg.date"]
+description = "Accounting arg date"
+other = "Last imported date in YYYY-MM-DD form"
+
+["hledger.arg.description"]
+description = "Accounting arg description"
+other = "Description to match"
+
+["hledger.command.accounts"]
+description = "Accounting command accounts"
+other = "List accounts"
+
+["hledger.command.codes"]
+description = "Accounting command codes"
+other = "List transaction codes"
+
+["hledger.command.commodities"]
+description = "Accounting command commodities"
+other = "List commodity symbols"
+
+["hledger.command.descriptions"]
+description = "Accounting command descriptions"
+other = "List source descriptions"
+
+["hledger.command.files"]
+description = "Accounting command files"
+other = "List journal files"
+
+["hledger.command.notes"]
+description = "Accounting command notes"
+other = "List transaction notes"
+
+["hledger.command.payees"]
+description = "Accounting command payees"
+other = "List payees"
+
+["hledger.command.prices"]
+description = "Accounting command prices"
+other = "Show market prices"
+
+["hledger.command.stats"]
+description = "Accounting command stats"
+other = "Summarize the journal"
+
+["hledger.command.tags"]
+description = "Accounting command tags"
+other = "List tag names"
+
+["hledger.command.print"]
+description = "Accounting command print"
+other = "Print journal entries"
+
+["hledger.command.aregister"]
+description = "Accounting command aregister"
+other = "Show transactions for one account"
+
+["hledger.command.register"]
+description = "Accounting command register"
+other = "Show postings and running totals"
+
+["hledger.command.balancesheet"]
+description = "Accounting command balancesheet"
+other = "Report assets and liabilities"
+
+["hledger.command.balancesheetequity"]
+description = "Accounting command balancesheetequity"
+other = "Report assets, liabilities and equity"
+
+["hledger.command.cashflow"]
+description = "Accounting command cashflow"
+other = "Report changes in liquid assets"
+
+["hledger.command.incomestatement"]
+description = "Accounting command incomestatement"
+other = "Report revenue and expenses"
+
+["hledger.command.balance"]
+description = "Accounting command balance"
+other = "Calculate account balances"
+
+["hledger.command.roi"]
+description = "Accounting command roi"
+other = "Calculate investment returns"
+
+["hledger.command.activity"]
+description = "Accounting command activity"
+other = "Chart daily posting counts"
+
+["hledger.command.close"]
+description = "Accounting command close"
+other = "Generate a closing entry"
+
+["hledger.command.rewrite"]
+description = "Accounting command rewrite"
+other = "Add postings to journal entries on stdout"
+
+["hledger.command.check"]
+description = "Accounting command check"
+other = "Validate journal entries"
+
+["hledger.command.diff"]
+description = "Accounting command diff"
+other = "Compare one account in two journals"
+
+["hledger.command.run"]
+description = "Accounting command run"
+other = "Run a sequence of read-only reports"
+
+["hledger.command.import"]
+description = "Accounting command import"
+other = "Import entries from a second journal into a new copy"
+
+["hledger.command.values"]
+description = "Accounting command values"
+other = "List tag values"
+
+["hledger.command.reverse"]
+description = "Accounting command reverse"
+other = "Include reciprocal market prices"
+
+["hledger.command.gain"]
+description = "Accounting command gain"
+other = "Calculate unrealized gains"
+
+["hledger.command.budget"]
+description = "Accounting command budget"
+other = "Compare balances with budget goals"
+
+["hledger.command.count"]
+description = "Accounting command count"
+other = "Count postings by account"
+
+["hledger.command.valuechange"]
+description = "Accounting command valuechange"
+other = "Report changes in market value"
+
+["hledger.command.clopen"]
+description = "Accounting command clopen"
+other = "Generate closing and opening entries"
+
+["hledger.command.open"]
+description = "Accounting command open"
+other = "Generate an opening entry"
+
+["hledger.command.assign"]
+description = "Accounting command assign"
+other = "Generate balance assignments"
+
+["hledger.command.assert"]
+description = "Accounting command assert"
+other = "Generate balance assertions"
+
+["hledger.command.retain"]
+description = "Accounting command retain"
+other = "Transfer earnings to equity"
+
+["hledger.command.catchup"]
+description = "Accounting command catchup"
+other = "Save an import checkpoint for the journal"
+
+["hledger.command.new"]
+description = "Accounting command new"
+other = "Print entries after one recorded transaction on the checkpoint date"
+
+["hledger.command.average"]
+description = "Accounting command average"
+other = "Show running posting averages"
+
+["hledger.command.related"]
+description = "Accounting command related"
+other = "Show sibling postings for an account"
+
+["hledger.command.match-transaction"]
+description = "Accounting command match-transaction"
+other = "Find the closest transaction description"
+
+["hledger.command.match-posting"]
+description = "Accounting command match-posting"
+other = "Find the closest posting description"
+
+["hledger.command.patch"]
+description = "Accounting command patch"
+other = "Show a patch for added postings"
+
+["hledger.command.cashflows"]
+description = "Accounting command cashflows"
+other = "Explain investment returns with cash flows"
+
+["hledger.error.conflict"]
+description = "A concurrent writer changed the destination"
+other = "The destination changed during processing. The new contents were preserved."
+
+["hledger.hint.conflict"]
+description = "How to proceed after a concurrent change"
+other = "Review the destination and choose a separate output path."

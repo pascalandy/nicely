@@ -1,0 +1,270 @@
+accounts [OPTIONS] [QUERY..]
+  List the account names used or declared in the journal.
+
+Flags:
+  -u --used                 list accounts used
+  -d --declared             list accounts declared
+     --undeclared           list accounts used but not declared
+     --unused               list accounts declared but not used
+     --find                 list the first account matched by the first
+                            argument (a case-insensitive infix regexp)
+     --directives           show as account directives, for use in journals
+     --locations            also show where accounts were declared
+     --types                also show account types when known
+  -l --flat                 list/tree mode: show accounts as a flat list
+                            (default)
+  -t --tree                 list/tree mode: show accounts as a tree
+     --drop=N               flat mode: omit N leading account name parts
+
+tags [OPTIONS] [TAGREGEX [QUERY..]]
+  List the tag names used or declared in the journal, or their values.
+
+Flags:
+     --used                 list tags used
+     --declared             list tags declared
+     --undeclared           list tags used but not declared
+     --unused               list tags declared but not used
+     --find                 list the first tag whose name is matched by the
+                            first argument (a case-insensitive infix regexp)
+     --values               list tag values instead of tag names
+     --parsed               show them in the order they were parsed (mostly),
+                            including duplicates
+
+print [OPTIONS] [QUERY]
+  Show full journal entries, representing transactions.
+
+Flags:
+  -x --explicit             show all amounts explicitly
+     --invert               display all amounts with reversed sign
+     --locations            add tags showing file paths and line numbers
+  -m --match=DESC           fuzzy search for one recent transaction with
+                            description closest to DESC
+     --new                  show only newer-dated transactions added in each
+                            file since last run
+     --round=TYPE           how much rounding or padding should be done when
+                            displaying amounts ?
+                            none - show original decimal digits,
+                                   as in journal (default)
+                            soft - just add or remove decimal zeros
+                                   to match precision
+                            hard - round posting amounts to precision
+                                   (can unbalance transactions)
+                            all  - also round cost amounts to precision
+                                   (can unbalance transactions)
+     --base-url=URLPREFIX   in html output, generate links to hledger-web,
+                            with this prefix. (Usually the base url shown by
+                            hledger-web; can also be relative.)
+  -O --output-format=FMT    select the output format. Supported formats:
+                            txt, beancount, csv, tsv, html, fods, json, sql.
+  -o --output-file=FILE     write output to FILE. A file extension matching
+                            one of the above formats selects that format.
+
+register [OPTIONS] [QUERY]
+  Show postings and their running total.
+
+Flags:
+     --cumulative           accumulation mode: show running total from report
+                            start date (default)
+  -H --historical           accumulation mode: show historical running
+                            total/balance (includes postings before report
+                            start date)
+  -A --average              show running average of posting amounts instead
+                            of total (implies --empty)
+  -m --match=DESC           fuzzy search for one recent posting with
+                            description closest to DESC
+  -r --related              show postings' siblings instead
+     --invert               display all amounts with reversed sign
+     --drop=N               omit N leading account name parts
+     --sort=FIELDS          sort by: date, desc, account, amount, absamount,
+                            or a comma-separated combination of these. For a
+                            descending sort, prefix with -. (Default: date)
+  -w --width=N              set output width (default: terminal width). -wN,M
+                            sets description width as well.
+     --align-all            guarantee alignment across all lines (slower)
+     --base-url=URLPREFIX   in html output, generate links to hledger-web,
+                            with this prefix. (Usually the base url shown by
+                            hledger-web; can also be relative.)
+  -O --output-format=FMT    select the output format. Supported formats:
+                            txt, csv, tsv, html, fods, json.
+  -o --output-file=FILE     write output to FILE. A file extension matching
+                            one of the above formats selects that format.
+
+balance [OPTIONS] [QUERY]
+  A flexible, general purpose "summing" report that shows accounts with
+  some kind of numeric data. This can be balance changes per period, end
+  balances, budget performance, unrealised capital gains, etc.
+
+Flags:
+     --sum                  calculation mode: show sum of posting amounts
+                            (default)
+     --valuechange          calculation mode: show total change of value of
+                            period-end historical balances (caused by deposits,
+                            withdrawals, market price fluctuations)
+     --gain                 calculation mode: show unrealised capital
+                            gain/loss (historical balance value minus cost
+                            basis)
+     --budget[=DESCPAT]     calculation mode: show sum of posting amounts
+                            together with budget goals defined by periodic
+                            transactions. With a DESCPAT argument (must be
+                            separated by = not space),
+                            use only periodic transactions with matching
+                            description
+                            (case insensitive substring match).
+     --count                calculation mode: show the count of postings
+     --change               accumulation mode: accumulate amounts from column
+                            start to column end (in multicolumn reports,
+                            default)
+     --cumulative           accumulation mode: accumulate amounts from report
+                            start (specified by e.g. -b/--begin) to column end
+  -H --historical           accumulation mode: accumulate amounts from
+                            journal start to column end (includes postings
+                            before report start date)
+  -l --flat                 list/tree mode: show accounts as a flat list
+                            (default). Amounts exclude subaccount amounts,
+                            except where the account is depth-clipped.
+  -t --tree                 list/tree mode: show accounts as a tree. Amounts
+                            include subaccount amounts.
+     --drop=N               in list mode, omit N leading account name parts
+     --declared             include non-parent declared accounts (best used
+                            with -E)
+  -A --average              show a row average column (in multicolumn
+                            reports)
+  -T --row-total            show a row total column (in multicolumn reports)
+     --summary-only         display only row summaries (e.g. row total,
+                            average) (in multicolumn reports)
+  -N --no-total             omit the final total row
+     --no-elide             in tree mode, don't squash boring parent accounts
+     --format=FORMATSTR     use this custom line format (in simple reports)
+  -S --sort-amount          sort by amount instead of account code/name (in
+                            flat mode). With multiple columns, sorts by the row
+                            total, or by row average if that is displayed.
+  -% --percent              express values in percentage of each column's
+                            total
+  -r --related              show the other accounts transacted with, instead
+     --invert               display all amounts with reversed sign
+     --transpose            switch rows and columns (use vertical time axis)
+     --layout=ARG           how to lay out multi-commodity amounts and the
+                            overall table:
+                            'wide[,W]': commodities on same line, up to W wide
+                            'tall'    : commodities on separate lines
+                            'bare'    : commodity symbols in a separate column
+                            'tidy'    : each data field in its own column
+     --base-url=URLPREFIX   in html output, generate links to hledger-web,
+                            with this prefix. (Usually the base url shown by
+                            hledger-web; can also be relative.)
+  -O --output-format=FMT    select the output format. Supported formats:
+                            txt, html, csv, tsv, json, fods.
+  -o --output-file=FILE     write output to FILE. A file extension matching
+                            one of the above formats selects that format.
+
+close [OPTIONS] [--close|--open|--clopen|--assign|--assert|--retain]
+[ACCTQUERY]
+  close prints several kinds of "closing" and/or "opening" transactions,
+  useful in various situations: migrating balances to a new journal file,
+  retaining earnings into equity, consolidating balances, viewing lot
+  costs.. Like print, it prints valid journal entries. You can copy these
+  into your journal file(s) when you are happy with how they look.
+
+Flags:
+     --clopen[=TAGVAL]      show closing and opening balances transactions,
+                            for AL accounts by default
+     --close[=TAGVAL]       show just a closing balances transaction
+     --open[=TAGVAL]        show just an opening balances transaction
+     --assert[=TAGVAL]      show a balance assertions transaction
+     --assign[=TAGVAL]      show a balance assignments transaction
+     --retain[=TAGVAL]      show a retain earnings transaction, for RX
+                            accounts by default
+  -x --explicit             show all amounts explicitly
+     --show-costs           show amounts with different costs separately
+     --interleaved          show source and destination postings together
+     --assertion-type=TYPE  =, ==, =* or ==*
+     --close-desc=DESC      set closing transaction's description
+     --close-acct=ACCT      set closing transaction's destination account
+     --open-desc=DESC       set opening transaction's description
+     --open-acct=ACCT       set opening transaction's source account
+     --round=TYPE           how much rounding or padding should be done when
+                            displaying amounts ?
+                            none - show original decimal digits,
+                                   as in journal (default)
+                            soft - just add or remove decimal zeros
+                                   to match precision
+                            hard - round posting amounts to precision
+                                   (can unbalance transactions)
+                            all  - also round cost amounts to precision
+                                   (can unbalance transactions)
+
+import [OPTIONS] [-f JOURNALFILE] DATAFILES...
+  Import new transactions from one or more data files to the main journal.
+
+Flags:
+     --catchup              just mark all transactions as already imported
+     --dry-run              just show the transactions to be imported
+
+rewrite [OPTIONS] [QUERY] --add-posting "ACCT  AMTEXPR" ...
+  Print all transactions, rewriting the postings of matched transactions.
+  For now the only rewrite available is adding new postings, like print
+  --auto.
+
+Flags:
+     --add-posting='ACCT  AMTEXPR'  add a posting to ACCT, which may be
+                                    parenthesised. AMTEXPR is either a literal
+                                    amount, or *N which means the transaction's
+                                    first matched amount multiplied by N (a
+                                    decimal number). Two spaces separate ACCT
+                                    and AMTEXPR.
+     --diff                         generate diff suitable as an input for
+                                    patch tool
+
+roi [OPTIONS] [QUERY]
+  Shows the time-weighted (TWR) and money-weighted (IRR) rate of return on
+  your investments.
+
+Flags:
+     --cashflow                 show all amounts that were used to compute
+                                returns
+     --investment=QUERY         query to select your investment transactions
+     --profit-loss=QUERY --pnl  query to select profit-and-loss or
+                                appreciation/valuation transactions
+
+prices [OPTIONS] [QUERY]
+  Print the market prices declared with P directives. With
+  --infer-market-prices, also show any additional prices inferred from
+  costs. With --show-reverse, also show additional prices inferred by
+  reversing known prices.
+
+Flags:
+     --show-reverse         also show the prices inferred by reversing known
+                            prices
+
+  -n --no-conf              ignore any config file
+  -f --file=[FMT:]FILE      Use this as the journal file (- means stdin). If
+     --infer-costs          infer conversion equity postings from costs
+     --infer-equity         infer costs from conversion equity postings
+     --version              show version information
+     --pager=YN             use a pager when needed ? y/yes (default) or n/no
+     * You  can  manually  update  or  remove  the  .latest  file, or use import
+       --catchup FILE.
+
+     * Download and import more often, eg twice a week, at least while  you  are
+       learning.   It's  easier  to review and troubleshoot when there are fewer
+       transactions.
+
+   First import
+     The first time you import from a file, when no corresponding  .latest  file
+     has been created yet, all of the records will be imported.
+
+     But  perhaps you have been entering the data manually, so you know that all
+     of these transactions are already recorded in the journal.   In  this  case
+     you can run hledger import --catchup once.  This will create a .latest file
+     containing  the  latest CSV record date, so that none of those records will
+     be re-imported.
+
+     Or, if you know that some but not all of the transactions are in the  jour-
+     nal,  you  can  create the .latest file yourself.  Eg, let's say you previ-
+     ously recorded foobank transactions up to 2024-10-31 in the journal.   Then
+hledger: Error: bad.journal:1:1:
+  |
+1 | bad
+  | ^
+unexpected 'b'
+expecting end of input or transaction or directive

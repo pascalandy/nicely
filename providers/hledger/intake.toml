@@ -1,0 +1,28 @@
+[[facts]]
+kind = "sourced"
+statement = "hledger is a local, account-free accounting CLI. Commands cover journal lists, reports, transformations and checks. Add and repl prompt. Setup, test and documentation concern the tool itself."
+source = "sources/commands"
+revision = "1.52.4"
+read = "hledger commands"
+
+[[facts]]
+kind = "sourced"
+statement = "The provider accepts standalone journals. It fixes config, paging and color, leaving format, date, filtering, layout, precision and other tuning flags unexposed. It counts report lines, rejects malformed text and checks silent validation. Run accepts a sequence of read-only reports. Import and new use private copies so upstream latest-date bookkeeping cannot change the source."
+source = "sources/options"
+revision = "1.52.4"
+read = "Command flags, import manual and malformed journal diagnostic"
+
+[[experiments]]
+command = "hledger check -f bad.journal"
+result = "Exit 1 with hledger: Error: and unexpected input. Map journal diagnostics to usage errors and unrecognized failures to RUNTIME."
+
+[[experiments]]
+command = "hledger import -f empty.journal data.journal"
+result = "Exit 0, three transactions appended and .latest.data.journal contains 2024-02-02."
+
+[[facts]]
+kind = "sourced"
+statement = "Invalid dates, unbalanced postings, failed balance assertions, parse errors and invalid regular expressions are input errors. Import and catchup require transactions. Both modes prepare the batch in a private directory before any publication."
+source = "sources/diagnostics"
+revision = "1.52.4"
+read = "Diagnostic lines from check, aregister and an empty import"
