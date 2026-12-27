@@ -105,3 +105,37 @@ func TestStagedCleanupWarnings(t *testing.T) {
 		t.Fatalf("leftovers: %v", paths)
 	}
 }
+
+func TestRestoreLinkUnlinkFailure(t *testing.T) {
+	d := t.TempDir()
+	a, b := StagedFile{Stage: d + "/a", Path: d + "/original"}, StagedFile{Stage: d + "/b", Path: d + "/second"}
+	for _, path := range []string{a.Stage, b.Stage, a.Path} {
+		if err := os.WriteFile(path, []byte(path), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	a.Before = status(t, a.Path)
+	ctx, err := PrepareOutputs(t.Context(), []string{a.Path, b.Path})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ops := stageMoves{prepared: ctx.Value(outputKey{}).(*preparedOutputs), rename: func(from, to string) error {
+		if from == b.Stage {
+			return unix.EIO
+		}
+		if strings.Contains(from, ".ncly-backup-") {
+			return unix.ENOSYS
+		}
+		return renameExclusive(from, to)
+	}, link: os.Link, remove: func(string) error { return unix.EPERM }}
+	err = ops.publish(ctx, []StagedFile{a, b})
+	var recovery *RecoveryError
+	if !errors.As(err, &recovery) || !errors.Is(err, unix.EIO) || len(recovery.Backups) != 1 {
+		t.Fatalf("missing leftover backup: %v", err)
+	}
+	for _, path := range []string{a.Path, recovery.Backups[0]} {
+		if data, e := os.ReadFile(path); e != nil || string(data) != a.Path {
+			t.Fatalf("%s: %q %v", path, data, e)
+		}
+	}
+}

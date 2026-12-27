@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 )
 
@@ -49,6 +50,11 @@ func PrepareOutputs(ctx context.Context, files []string, dirs ...string) (contex
 		p.before[resolved] = info
 	}
 	for _, dir := range dirs {
+		// The final component may not exist. Keep the filesystem meaning of symlink/..
+		// while removing the separator that would make Split treat it as its own parent.
+		if trimmed := strings.TrimRight(dir, "/"); trimmed != "" {
+			dir = trimmed
+		}
 		entries, err := OutputEntries(dir)
 		if err != nil {
 			return ctx, err
@@ -99,6 +105,16 @@ func destinationPath(path string) (string, error) {
 		path = target
 	}
 	return "", fs.ErrInvalid
+}
+
+// CheckPreparedOutputs verifies request paths and cancellation before a directory move.
+// PublishStaged performs these checks itself for files.
+func CheckPreparedOutputs(ctx context.Context) error {
+	p, _ := ctx.Value(outputKey{}).(*preparedOutputs)
+	if err := p.checkRequests(); err != nil {
+		return err
+	}
+	return ctx.Err()
 }
 
 func (p *preparedOutputs) checkRequests() error {

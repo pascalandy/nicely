@@ -18,6 +18,7 @@ import (
 type StagedFile struct {
 	Stage, Path string
 	Before      fs.FileInfo
+	ReplaceLink bool // Replace a generated symbolic link entry itself, never its target.
 	Remove      bool // Remove a stale output as part of the same set, without installing a file.
 }
 
@@ -45,7 +46,8 @@ func (f StagedFile) check() error {
 		}
 		return &os.PathError{Op: "publish", Path: f.Path, Err: errors.Join(fs.ErrExist, ErrOutputChanged)}
 	}
-	if err != nil || !Unchanged(f.Before, now) || !now.Mode().IsRegular() && (!f.Remove || now.Mode()&os.ModeSymlink == 0) {
+	link := (f.Remove || f.ReplaceLink) && f.Before.Mode()&os.ModeSymlink != 0
+	if err != nil || !Unchanged(f.Before, now) || !link && !now.Mode().IsRegular() {
 		return &os.PathError{Op: "replace", Path: f.Path, Err: ErrOutputChanged}
 	}
 	return nil
@@ -182,7 +184,10 @@ func (ops stageMoves) publish(ctx context.Context, files []StagedFile) error {
 				}
 			}
 			if m.backup != "" {
-				if err := ops.moveNew(m.backup, m.path); err != nil {
+				// A failed command cannot return a success warning about a retained backup.
+				restore := ops
+				restore.prepared = nil
+				if err := restore.moveNew(m.backup, m.path); err != nil {
 					saved = append(saved, m.backup)
 					cause = errors.Join(cause, err)
 				}

@@ -119,3 +119,6 @@ Rollback leaves later edits alone. If restoration fails, the error names the bac
 `provider.PublicationFailure` preserves the provider's conflict code and reports recovery errors as `RUNTIME`.
 `provider.PublicationWarnings` reports leftover stages and backups after success with the provider's `_CLEANUP_FAILED` warning.
 Generated attachments must preserve replacement permissions and never replace their source media.
+For generated names, `ReplaceLink` replaces a matching symbolic link entry and leaves its target untouched.
+Before installing a whole directory, call `platform.CheckPreparedOutputs` to check the requested path and cancellation.
+A new directory may have a trailing slash.

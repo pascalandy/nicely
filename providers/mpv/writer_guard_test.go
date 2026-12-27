@@ -1,9 +1,12 @@
 package mpv
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 
 	"github.com/pascalandy/nicely/providers/mpv/client"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -63,5 +66,77 @@ func TestFrameHardLinks(t *testing.T) {
 		if got, err := os.ReadFile(dir + "/" + name); err != nil || string(got) != want {
 			t.Errorf("%s: %q %v", name, got, err)
 		}
+	}
+}
+
+func TestFrameDirectory(t *testing.T) {
+	for _, kind := range []string{"new", "trailing slash", "retarget", "existing link", "dangling link"} {
+		t.Run(kind, func(t *testing.T) {
+			d := t.TempDir()
+			for _, name := range []string{"a", "b"} {
+				if err := os.Mkdir(d+"/"+name, 0o700); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := os.Symlink("a", d+"/current"); err != nil {
+				t.Fatal(err)
+			}
+			out := d + "/current/frames"
+			if kind == "trailing slash" {
+				out += "/"
+			}
+			action := ":"
+			if kind == "retarget" {
+				action = `/bin/rm "` + d + `/current" && /bin/ln -s b "` + d + `/current"`
+			}
+			if kind == "existing link" || kind == "dangling link" {
+				if err := os.Mkdir(out, 0o700); err != nil {
+					t.Fatal(err)
+				}
+				if kind == "existing link" {
+					if err := os.WriteFile(out+"/original", []byte("keep"), 0o600); err != nil {
+						t.Fatal(err)
+					}
+				}
+				if err := os.Symlink("original", out+"/00000001.png"); err != nil {
+					t.Fatal(err)
+				}
+			}
+			input := writerTool(t, action)
+			c := newCall(t, "frame extract", input, out)
+			c.Flags["force"] = "true"
+			c.Flags["dry-run"] = "true"
+			assertVerdict(t, runCall(t, c), "", 0)
+			ctx, err := platform.PrepareOutputs(t.Context(), nil, out)
+			if err != nil {
+				t.Fatal(err)
+			}
+			_, err = client.NewDirect().ExtractFrames(ctx, client.FrameExtractReq{Input: input, OutputDir: out, Force: true})
+			if kind == "retarget" {
+				if !errors.Is(err, platform.ErrOutputChanged) {
+					t.Fatalf("retarget: %v", err)
+				}
+				for _, dir := range []string{"a", "b"} {
+					if _, e := os.Stat(d + "/" + dir + "/frames"); !os.IsNotExist(e) {
+						t.Fatalf("published in %s", dir)
+					}
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if b, e := os.ReadFile(out + "/00000001.png"); e != nil || string(b) != "png\n" {
+				t.Fatalf("frame: %q %v", b, e)
+			}
+			b, e := os.ReadFile(out + "/original")
+			if kind == "existing link" {
+				if e != nil || string(b) != "keep" {
+					t.Fatalf("target: %q %v", b, e)
+				}
+			} else if !os.IsNotExist(e) {
+				t.Fatalf("unexpected target: %v", e)
+			}
+		})
 	}
 }

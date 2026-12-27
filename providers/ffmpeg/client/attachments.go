@@ -203,12 +203,12 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 		if !entry.Type().IsRegular() {
 			return WriteResult{}, &RuntimeError{Reason: "attachment is not a regular file"}
 		}
-		if old := before[name]; old != nil {
+		if old := before[name]; old != nil && old.Mode().IsRegular() {
 			if err := os.Chmod(stage, old.Mode().Perm()); err != nil {
 				return WriteResult{}, err
 			}
 		}
-		files = append(files, platform.StagedFile{Stage: stage, Path: dst, Before: before[name]})
+		files = append(files, platform.StagedFile{Stage: stage, Path: dst, Before: before[name], ReplaceLink: true})
 		outputs = append(outputs, strings.TrimRight(req.OutputDir, "/")+"/"+name)
 	}
 	if len(outputs) == 0 {

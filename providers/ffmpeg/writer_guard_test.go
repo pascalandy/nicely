@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/pascalandy/nicely/sdk/platform"
+
 	"github.com/pascalandy/nicely/providers/ffmpeg/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -87,6 +89,42 @@ printf second > b
 	for name, want := range map[string]string{"a": "first", "b": "second"} {
 		if got, err := os.ReadFile(dir + "/" + name); err != nil || string(got) != want {
 			t.Errorf("%s: %q %v", name, got, err)
+		}
+	}
+}
+
+func TestAttachmentReplacesLinkEntry(t *testing.T) {
+	for _, dangling := range []bool{false, true} {
+		dir := t.TempDir()
+		input := t.TempDir() + "/in.mkv"
+		writeSample(t, input)
+		if !dangling {
+			writeSample(t, dir+"/original")
+		}
+		if err := os.Symlink("original", dir+"/attachment"); err != nil {
+			t.Fatal(err)
+		}
+		bin := t.TempDir()
+		if err := os.WriteFile(bin+"/ffmpeg", []byte("#!/bin/sh\necho data > attachment\n"), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("PATH", bin)
+		ctx, err := platform.PrepareOutputs(t.Context(), nil, dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := client.NewDirect().AttachmentExtractAll(ctx, client.AttachmentExtractAllReq{Input: input, OutputDir: dir}); err != nil {
+			t.Fatal(err)
+		}
+		if b, e := os.ReadFile(dir + "/attachment"); e != nil || string(b) != "data\n" {
+			t.Fatalf("attachment: %q %v", b, e)
+		}
+		if dangling {
+			if _, e := os.Stat(dir + "/original"); !os.IsNotExist(e) {
+				t.Fatal(e)
+			}
+		} else {
+			assertUnchanged(t, dir+"/original")
 		}
 	}
 }

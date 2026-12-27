@@ -18,10 +18,10 @@ func publishFrames(ctx context.Context, stageDir, outDir string, names []string,
 		if before[name] != nil && !force {
 			return nil, &OverwriteConflictError{Path: dest, Reason: "frame destination already exists"}
 		}
-		staged = append(staged, platform.StagedFile{Stage: filepath.Join(stageDir, name), Path: dest, Before: before[name]})
+		staged = append(staged, platform.StagedFile{Stage: filepath.Join(stageDir, name), Path: dest, Before: before[name], ReplaceLink: true})
 	}
 	if before == nil {
-		if err := ctx.Err(); err != nil {
+		if err := platform.CheckPreparedOutputs(ctx); err != nil {
 			return nil, err
 		}
 		// stagedreplace: Go refuses to rename a directory onto an existing directory or a regular file.
