@@ -1,0 +1,211 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "single-file-cli"
+executable = "single-file"
+public_name = "singlefile"
+version = "2.39.0"
+
+[[programs]]
+executable = "node"
+version = "26.15.1"
+
+[[programs]]
+executable = "chromium"
+version = "159.0.8154.112"
+
+[[programs]]
+executable = "sleep"
+version = "9.12"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "2.39.0"
+location = "sources/help.txt"
+sha256 = "813b3f929a179dd22d4b1f7b6863c2477039f5c168c657f9e75006f0241a1cd3"
+items = ["save", "dump", "profile", "download", "proof", "crawl", "browser-server", "proxy", "firefox", "manifest", "help", "version"]
+
+[[jobs]]
+id = "save"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dump"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "profile"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "download"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "proof"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "crawl"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "browser-server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "proxy"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "firefox"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "manifest"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "save"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = []
+target = "result"
+job = "save"
+
+[[coverage]]
+id = "dump"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--dump-content"]
+target = "result"
+job = "dump"
+
+[[coverage]]
+id = "profile"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--create-browser-profile", "--browser-profile"]
+target = "exclusion"
+job = "profile"
+
+[[coverage]]
+id = "download"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--urls-file"]
+target = "exclusion"
+job = "download"
+
+[[coverage]]
+id = "proof"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--add-proof", "--proof-calendar-url"]
+target = "exclusion"
+job = "proof"
+
+[[coverage]]
+id = "crawl"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--crawl-links", "--crawl-inner-links-only", "--crawl-no-parent", "--crawl-load-session", "--crawl-remove-url-fragment", "--crawl-save-session", "--crawl-sync-session", "--crawl-max-depth", "--crawl-external-links-max-depth", "--crawl-replace-urls", "--crawl-rewrite-rule", "--crawl-save-archive", "--crawl-save-archive-dedup", "--crawl-save-archive-mark-unarchived-links", "--crawl-save-archive-page-transitions", "--crawl-save-archive-page-list", "--crawl-save-archive-toc"]
+target = "exclusion"
+job = "crawl"
+
+[[coverage]]
+id = "browser-server"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--browser-server", "--browser-remote-debugging-url"]
+target = "exclusion"
+job = "browser-server"
+
+[[coverage]]
+id = "proxy"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--http-proxy-server", "--http-proxy-username", "--http-proxy-password"]
+target = "exclusion"
+job = "proxy"
+
+[[coverage]]
+id = "firefox"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--browser-engine"]
+target = "exclusion"
+job = "firefox"
+
+[[coverage]]
+id = "manifest"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--manifest"]
+target = "exclusion"
+job = "manifest"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "single-file"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

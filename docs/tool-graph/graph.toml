@@ -2768,7 +2768,8 @@ kind = "cli"
 executable = "single-file"
 collections = ["web"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "singlefile"
 access = "open"
 
 [tool.single-file-cli.install.macos]

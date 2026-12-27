@@ -1,0 +1,59 @@
+["singlefile.summary"]
+description = "SingleFile summary message"
+other = "Capture local HTML pages with Chromium"
+
+["singlefile.save"]
+description = "SingleFile save message"
+other = "Save a rendered page as one HTML file"
+
+["singlefile.dump"]
+description = "SingleFile dump message"
+other = "Print the rendered HTML"
+
+["singlefile.input"]
+description = "SingleFile input message"
+other = "Local .html or .htm file"
+
+["singlefile.output"]
+description = "SingleFile output message"
+other = "Destination HTML file"
+
+["singlefile.force"]
+description = "SingleFile force message"
+other = "Replace an existing regular file"
+
+["singlefile.usage"]
+description = "SingleFile usage message"
+other = "Invalid input or destination"
+
+["singlefile.retry"]
+description = "SingleFile retry message"
+other = "Choose a readable local HTML page and a distinct output path"
+
+["singlefile.conflict"]
+description = "SingleFile conflict message"
+other = "The destination changed during capture"
+
+["singlefile.inspect"]
+description = "SingleFile inspect message"
+other = "Inspect the destination before trying again"
+
+["singlefile.runtime"]
+description = "SingleFile runtime message"
+other = "SingleFile could not produce a complete page"
+
+["singlefile.check"]
+description = "SingleFile check message"
+other = "Check Chromium, SingleFile and file permissions"
+
+["singlefile.plan"]
+description = "SingleFile plan message"
+other = "Would write {{.Path}}"
+
+["singlefile.done"]
+description = "SingleFile done message"
+other = "Saved {{.Path}}"
+
+["singlefile.line"]
+description = "SingleFile line message"
+other = "{{.Value}}"

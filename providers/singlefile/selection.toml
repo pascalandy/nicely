@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "ce9f2f748bcfa200f0b23861c207f9221dc7866ac34168f68b46be5969dc47b1"
+request = "save a local HTML file, as Chromium shows it, in one HTML file or on standard output. Leave out every URL input, --urls-file, --crawl-links and every other --crawl option, --add-proof, --proof-calendar-url, --browser-server, --browser-remote-debugging-url, --http-proxy-server, --http-proxy-username, --http-proxy-password and the browser profiles"
+
+[[waves]]
+id = 1
+chosen = "save a local HTML file, as Chromium shows it, in one HTML file or on standard output. Leave out every URL input, --urls-file, --crawl-links and every other --crawl option, --add-proof, --proof-calendar-url, --browser-server, --browser-remote-debugging-url, --http-proxy-server, --http-proxy-username, --http-proxy-password and the browser profiles"
+selected = ["save", "dump"]
