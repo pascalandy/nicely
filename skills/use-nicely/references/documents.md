@@ -2,6 +2,7 @@
 
 | Provider | Tasks |
 |---|---|
+| `docling` | Convert DOCX, PPTX, XLSX, HTML, EPUB or CSV to Markdown, JSON, YAML, HTML, text, DocTags or LaTeX. Embed sibling PNGs in HTML-to-JSON, split HTML into hierarchical chunks or convert text PDFs to Markdown. List model presets and engine options. |
 | `espeakng` | List voices, create or split WAV speech, inspect and save phonemes, trace pronunciation rules, and compile dictionaries, intonation data and phoneme tables. |
 | `hunspell` | Check or correct spelling. Find word stems or use a personal dictionary. |
 | `jrnl` | Write, search, count, export, and import the entries of plain-text jrnl journals. |
