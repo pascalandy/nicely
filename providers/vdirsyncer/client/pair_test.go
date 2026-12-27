@@ -27,13 +27,19 @@ func TestNoReplace(t *testing.T) {
 	}
 }
 
-func TestPairLayout(t *testing.T) {
+func newPairRoot(t *testing.T) string {
+	t.Helper()
 	root := t.TempDir()
 	for _, side := range []string{"left", "right", "status"} {
 		if err := os.Mkdir(filepath.Join(root, side), 0o700); err != nil {
 			t.Fatal(err)
 		}
 	}
+	return root
+}
+
+func TestPairLayout(t *testing.T) {
+	root := newPairRoot(t)
 	write := func(name, body string) {
 		t.Helper()
 		if err := os.WriteFile(filepath.Join(root, name), []byte(body), 0o600); err != nil {
@@ -45,6 +51,13 @@ func TestPairLayout(t *testing.T) {
 	p, err := Inspect(root)
 	if err != nil || p.Extension != ".vcf" || p.Left != 1 || p.Right != 0 {
 		t.Fatalf("%+v %v", p, err)
+	}
+	alias := filepath.Join(t.TempDir(), "alias")
+	if err := os.Symlink(root, alias); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := Inspect(alias); err != nil || got != p {
+		t.Fatalf("alias returned %+v, %v, want %+v", got, err, p)
 	}
 	if _, err = destination(root, filepath.Join(root, "left", "out")); !errors.Is(err, ErrOutput) {
 		t.Fatal(err)
@@ -92,5 +105,48 @@ func TestMetadataOnBothSides(t *testing.T) {
 	}
 	if !p.matchesMetadata(meta) {
 		t.Fatal("rejected synchronized display names")
+	}
+}
+
+func TestInvalidPairFiles(t *testing.T) {
+	for _, tc := range []struct{ path, body string }{
+		{"right/event.ics", "BEGIN:VCALENDAR\nVERSION:2.0\nEND:VCALENDAR\n"},
+		{"right/bad.vcf", "BEGIN:VCARD\nFN:\xff\nEND:VCARD\n"},
+		{"config", ""},
+		{"left/extra", ""},
+		{"right/extra", ""},
+		{"status/extra", ""},
+	} {
+		t.Run(tc.path, func(t *testing.T) {
+			root := newPairRoot(t)
+			card := []byte("BEGIN:VCARD\nFN:Local\nEND:VCARD\n")
+			if err := os.WriteFile(filepath.Join(root, "left/person.vcf"), card, 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(root, tc.path), []byte(tc.body), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := Inspect(root); !errors.Is(err, ErrInput) {
+				t.Fatalf("Inspect returned %v, want ErrInput", err)
+			}
+		})
+	}
+}
+
+func TestLinkedPairDirectories(t *testing.T) {
+	for _, name := range []string{"left", "right", "status"} {
+		t.Run(name, func(t *testing.T) {
+			root := newPairRoot(t)
+			dir := filepath.Join(root, name)
+			if err := os.Remove(dir); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Symlink(t.TempDir(), dir); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := Inspect(root); !errors.Is(err, ErrInput) {
+				t.Fatalf("Inspect returned %v, want ErrInput", err)
+			}
+		})
 	}
 }

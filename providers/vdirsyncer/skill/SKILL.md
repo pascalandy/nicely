@@ -9,7 +9,8 @@ Use vdirsyncer 0.21.0 for a local pair. No account, payment or server is needed.
 Prepare a folder named `pair` with two folders, `left` and `right`. Either can be empty.
 Use one UTF-8 item per file, all `.ics` or all `.vcf`. Empty pairs default to `.ics`.
 Keep only items and optional `displayname`, `color` and `description` files in each side.
-Use the optional `status` folder only from a trusted previous result. Links and custom configs are refused.
+Use the optional `status` folder only from a trusted previous result.
+A symlink to the pair root resolves to its target. Symlinks inside the pair and custom configs are refused.
 
 - Inspect the generated filesystem config with `ncly vdirsyncer showconfig pair`
 - List both sides and save the collection cache with `ncly vdirsyncer discover pair found --dry-run`
