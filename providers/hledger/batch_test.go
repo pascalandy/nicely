@@ -100,6 +100,11 @@ func TestIncludeBoundary(t *testing.T) {
 		text  string
 		valid bool
 	}{
+		{"; comment\rinclude a.journal", false},
+		{"; comment\r!include a.journal", false},
+		{"; comment\r\n!include a.journal", false},
+		{"; comment\ninclude a.journal", false},
+		{"; comment\r2024-01-01 Sale\r    included:sales  5 USD\r    assets\r", true},
 		{"!include a.journal", false},
 		{"!include\ta.journal", false},
 		{"include\u00a0a.journal", false},

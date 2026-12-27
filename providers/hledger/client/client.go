@@ -68,7 +68,9 @@ func readJournal(path string) ([]byte, bool) {
 	if err != nil || !utf8.Valid(b) || strings.IndexByte(string(b), 0) >= 0 {
 		return nil, false
 	}
-	for line := range strings.Lines(strings.TrimPrefix(string(b), "\ufeff")) {
+	text := strings.TrimPrefix(string(b), "\ufeff")
+	// hledger accepts CR, LF and CRLF. Keep the original bytes for import.
+	for line := range strings.Lines(strings.ReplaceAll(text, "\r", "\n")) {
 		rest, directive := strings.CutPrefix(strings.TrimPrefix(line, "!"), "include")
 		first, _ := utf8.DecodeRuneInString(rest)
 		if directive && unicode.IsSpace(first) {

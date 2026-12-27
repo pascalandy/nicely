@@ -14,7 +14,9 @@
     "validname.test": "MjAyNC0wMS0wMSBTYWxlCiAgICBhc3NldHM6Y2FzaCAgMTAgVVNECiAgICBpbmNsdWRlZDpzYWxlcwo=",
     "partial.test": "MjAyNC0wMi0wMyBUZXN0CiAgICBBICAzIFVTRAogICAgQiAgNCBV",
     "bang.journal": "IWluY2x1ZGUgYS5qb3VybmFsCg==",
-    "space.journal": "aW5jbHVkZcKgYS5qb3VybmFsCg=="
+    "space.journal": "aW5jbHVkZcKgYS5qb3VybmFsCg==",
+    "cr.journal": "OyBjb21tZW50DWluY2x1ZGUgYS5qb3VybmFsCg==",
+    "cr-bang.journal": "OyBjb21tZW50DSFpbmNsdWRlIGEuam91cm5hbAo="
   },
   "Cases": [
     {
@@ -1203,6 +1205,73 @@
           "Args": [
             "catchup",
             "bang.journal",
+            "unwritten.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "accounts",
+          "ID": "accounts-include-cr",
+          "Args": [
+            "accounts",
+            "cr.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "accounts",
+          "ID": "accounts-include-cr-bang",
+          "Args": [
+            "accounts",
+            "cr-bang.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-cr-plan",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "cr.journal",
+            "unwritten.journal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-cr",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "cr.journal",
             "unwritten.journal",
             "--json"
           ],
