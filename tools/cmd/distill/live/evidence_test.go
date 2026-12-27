@@ -20,7 +20,7 @@ func TestFreshEvents(t *testing.T) {
 	obs := observation{"pages", "count", Outcome{Fields: map[string]any{"pages": float64(2)}, Files: map[string]File{"report (cached).pdf": {Exists: true}}}, hash([]byte("answer"))}
 	raw, err := json.Marshal(obs)
 	must(t, err)
-	events := []event{{Action: "start"}, {Action: "run", Test: "TestDistill"}, {Action: "run", Test: child}, {Action: "output", Test: child, Output: "DISTILL_OBSERVATION " + string(raw)}, {Action: "pass", Test: child}, {Action: "pass", Test: "TestDistill"}, {Action: "pass"}}
+	events := []event{{Action: "start"}, {Action: "run", Test: "TestDistill"}, {Action: "run", Test: child}, {Action: "output", Test: child, Output: "DISTILL_OBSERVATION " + string(raw) + "\n"}, {Action: "pass", Test: child}, {Action: "pass", Test: "TestDistill"}, {Action: "pass"}}
 	for _, test := range []string{"valid", "skipped", "cached", "empty", "orphan", "repeated", "unsuccessful"} {
 		stream := append([]event{}, events...)
 		switch test {

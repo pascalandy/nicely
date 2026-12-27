@@ -35,15 +35,18 @@ func readEvents(reader io.Reader) (map[string][]observation, error) {
 	running, passed := map[string]bool{}, map[string]bool{}
 	observed := map[string][]observation{}
 	seen := map[[2]string]bool{}
+	// test2json splits long lines and may interleave output from parallel tests.
+	const maxLine = 4 << 20
+	pending := map[string][]byte{}
 	scanner := bufio.NewScanner(reader)
-	scanner.Buffer(make([]byte, 4096), 4<<20)
+	scanner.Buffer(make([]byte, 4096), maxLine)
 	for scanner.Scan() {
 		var e event
 		if err := json.Unmarshal(scanner.Bytes(), &e); err != nil {
 			return nil, fmt.Errorf("invalid go test event")
 		}
 		// Go writes this mark on the line of the package. A file of a test can have it in its name.
-		if e.Test == "" && strings.Contains(e.Output, "(cached)") {
+		if e.Action != "output" && e.Test == "" && strings.Contains(e.Output, "(cached)") {
 			return nil, fmt.Errorf("cached test events cannot prove execution")
 		}
 		switch e.Action {
@@ -54,27 +57,55 @@ func readEvents(reader io.Reader) (map[string][]observation, error) {
 		case "skip", "fail":
 			return nil, fmt.Errorf("required test skipped or failed")
 		case "pass":
+			if len(pending[e.Test]) != 0 {
+				return nil, fmt.Errorf("unfinished test output")
+			}
 			passed[e.Test] = running[e.Test]
 			delete(running, e.Test)
 		case "output":
-			_, raw, found := strings.Cut(e.Output, "DISTILL_OBSERVATION ")
-			if !found {
-				continue
+			for rest := e.Output; rest != ""; {
+				part, tail, complete := strings.Cut(rest, "\n")
+				if len(part) > maxLine-len(pending[e.Test]) {
+					return nil, fmt.Errorf("test output line too long")
+				}
+				if !complete {
+					if !running[e.Test] {
+						return nil, fmt.Errorf("fragment outside running test")
+					}
+					pending[e.Test] = append(pending[e.Test], part...)
+					break
+				}
+				rest = tail
+				line := part
+				if prefix := pending[e.Test]; len(prefix) != 0 {
+					line = string(append(prefix, part...))
+					delete(pending, e.Test)
+				}
+				if e.Test == "" && strings.Contains(line, "(cached)") {
+					return nil, fmt.Errorf("cached test events cannot prove execution")
+				}
+				_, raw, found := strings.Cut(line, "DISTILL_OBSERVATION ")
+				if !found {
+					continue
+				}
+				var o observation
+				if !running[e.Test] || json.Unmarshal([]byte(strings.TrimSpace(raw)), &o) != nil {
+					return nil, fmt.Errorf("observation without executed test")
+				}
+				id := [2]string{o.Job, o.ID}
+				if seen[id] || !strings.HasPrefix(e.Test, "TestDistill/") || !digest.MatchString(o.AuditSHA256) {
+					return nil, fmt.Errorf("invalid or duplicate observation")
+				}
+				seen[id] = true
+				observed[e.Test] = append(observed[e.Test], o)
 			}
-			var o observation
-			if !running[e.Test] || json.Unmarshal([]byte(strings.TrimSpace(raw)), &o) != nil {
-				return nil, fmt.Errorf("observation without executed test")
-			}
-			id := [2]string{o.Job, o.ID}
-			if seen[id] || !strings.HasPrefix(e.Test, "TestDistill/") || !digest.MatchString(o.AuditSHA256) {
-				return nil, fmt.Errorf("invalid or duplicate observation")
-			}
-			seen[id] = true
-			observed[e.Test] = append(observed[e.Test], o)
 		}
 	}
 	if err := scanner.Err(); err != nil {
 		return nil, err
+	}
+	if len(pending) != 0 {
+		return nil, fmt.Errorf("unfinished test output")
 	}
 	for test := range observed {
 		if !passed[test] {
