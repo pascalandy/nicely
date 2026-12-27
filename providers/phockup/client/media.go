@@ -1,9 +1,12 @@
 package client
 
 import (
+	"bufio"
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"image/jpeg"
 	"image/png"
@@ -50,20 +53,35 @@ func readable(path, mime string) bool {
 		return false
 	}
 	defer func() { _ = f.Close() }()
+	reader := bufio.NewReader(f)
 	if mime == "image/png" {
-		_, err = png.Decode(f)
-		return err == nil
+		_, err = png.Decode(reader)
+	} else {
+		_, err = jpeg.Decode(jpegReader{reader})
 	}
-	// jpeg.Decode stops at EOI and otherwise accepts trailing junk.
-	if _, err = jpeg.Decode(f); err != nil {
+	if err != nil {
 		return false
 	}
-	if _, err = f.Seek(-2, io.SeekEnd); err != nil {
-		return false
+	_, err = reader.Peek(1)
+	return errors.Is(err, io.EOF)
+}
+
+// jpeg.Decode reads ahead. End each read at a possible EOI terminator
+// so only the decoder decides whether it belongs to metadata or ends the image.
+type jpegReader struct{ r *bufio.Reader }
+
+func (s jpegReader) Read(p []byte) (int, error) {
+	if len(p) == 0 {
+		return 0, nil
 	}
-	var end [2]byte
-	_, err = io.ReadFull(f, end[:])
-	return err == nil && end == [2]byte{0xff, 0xd9}
+	b, err := s.r.Peek(min(len(p), s.r.Size()))
+	if len(b) == 0 {
+		return 0, err
+	}
+	if i := bytes.IndexByte(b, 0xd9); i >= 0 {
+		b = b[:i+1]
+	}
+	return s.r.Read(p[:len(b)])
 }
 
 func inspect(ctx context.Context, call provider.Call, p wrap.Program, src string) (inventory, *contract.Outcome) {
