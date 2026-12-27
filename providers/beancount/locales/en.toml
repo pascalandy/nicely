@@ -1,0 +1,107 @@
+["beancount.summary"]
+description = "Beancount summary message"
+other = "Check and format trusted Beancount ledgers or generate fictional transactions"
+
+["beancount.ledger"]
+description = "Beancount ledger message"
+other = "Trusted ledger file that may load other files and Python plugins"
+
+["beancount.output"]
+description = "Beancount output message"
+other = "Destination ledger file"
+
+["beancount.line"]
+description = "Beancount line message"
+other = "Positive line number"
+
+["beancount.selector"]
+description = "Beancount selector message"
+other = "Link starting with ^, tag starting with # or positive line number"
+
+["beancount.range"]
+description = "Beancount range message"
+other = "First and last lines as start:end"
+
+["beancount.seed"]
+description = "Beancount seed message"
+other = "Integer random seed"
+
+["beancount.begin"]
+description = "Beancount begin message"
+other = "Start date in YYYY-MM-DD format"
+
+["beancount.end"]
+description = "Beancount end message"
+other = "Later end date in YYYY-MM-DD format"
+
+["beancount.force"]
+description = "Beancount force message"
+other = "Replace an existing destination file"
+
+["beancount.invalid"]
+description = "Beancount invalid message"
+other = "Invalid ledger path or command argument for {{.Path}}"
+
+["beancount.hint"]
+description = "Beancount hint message"
+other = "Use a readable trusted file, a positive line, a link or tag, an ordered line range or an integer seed with increasing ISO dates."
+
+["beancount.destination"]
+description = "Beancount destination message"
+other = "Cannot write to {{.Path}}"
+
+["beancount.distinct"]
+description = "Beancount distinct message"
+other = "Choose a separate regular file in an existing writable directory."
+
+["beancount.failed"]
+description = "Beancount failed message"
+other = "Could not produce a complete ledger at {{.Path}}"
+
+["beancount.retry"]
+description = "Beancount retry message"
+other = "Check the input, date range and available disk space."
+
+["beancount.done"]
+description = "Beancount done message"
+other = "Wrote {{.Path}}"
+
+["beancount.plan"]
+description = "Beancount plan message"
+other = "Would write {{.Path}}"
+
+["beancount.checked"]
+description = "Beancount checked message"
+other = "Ledger diagnostics for {{.Path}}"
+
+["beancount.report"]
+description = "Beancount report message"
+other = "Report for {{.Path}}"
+
+["beancount.check"]
+description = "Beancount check message"
+other = "Check a trusted ledger and list balance or syntax errors"
+
+["beancount.format"]
+description = "Beancount format message"
+other = "Align posting amounts in a new ledger"
+
+["beancount.example"]
+description = "Beancount example message"
+other = "Generate a fictional ledger for a date range"
+
+["beancount.context"]
+description = "Beancount context message"
+other = "Show an entry and its balances before and after the transaction"
+
+["beancount.linked"]
+description = "Beancount linked message"
+other = "Find transactions by link, tag or line number"
+
+["beancount.region"]
+description = "Beancount region message"
+other = "Compute balances for transactions in a range of lines"
+
+["beancount.missing-open"]
+description = "Beancount missing-open message"
+other = "List missing account opening directives"

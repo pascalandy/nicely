@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "9b6a769b58b37a5542ea162e710e66a2fc72c7bf63f5329a61613caaef2d1b13"
+request = "bean-check, bean-format, bean-example, and bean-doctor context, linked, region and missing-open. No comparison of document folders"
+
+[[waves]]
+id = 1
+chosen = "bean-check, bean-format, bean-example, and bean-doctor context, linked, region and missing-open. No comparison of document folders"
+selected = ["check", "format", "example", "context", "linked", "region", "missing-open"]
