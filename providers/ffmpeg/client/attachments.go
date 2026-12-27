@@ -5,7 +5,10 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 var chdirMu sync.Mutex
@@ -116,7 +119,7 @@ func (c *Client) AttachmentExtract(ctx context.Context, req AttachmentExtractReq
 			return WriteResult{}, &RuntimeError{Reason: "could not set attachment permissions"}
 		}
 	}
-	if err := os.Rename(payload, resolved); err != nil {
+	if err := platform.PublishStaged(platform.StagedFile{Stage: payload, Path: resolved, Before: existingInfo}); err != nil {
 		return WriteResult{}, &RuntimeError{Reason: "could not install extracted attachment"}
 	}
 	if err := reportStaged.publish(); err != nil {
@@ -156,7 +159,15 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 		return WriteResult{}, err
 	}
 	defer reportStaged.cleanup()
-	tmpDir, err := os.MkdirTemp(req.OutputDir, ".ncly-ffmpeg-attall-*")
+	physical, err := filepath.EvalSymlinks(req.OutputDir)
+	if err != nil {
+		return WriteResult{}, &RuntimeError{Reason: "could not resolve attachment output directory"}
+	}
+	before, err := platform.OutputEntries(physical)
+	if err != nil {
+		return WriteResult{}, &RuntimeError{Reason: "could not inspect attachment output directory"}
+	}
+	tmpDir, err := os.MkdirTemp(physical, ".ncly-ffmpeg-attall-*")
 	if err != nil {
 		return WriteResult{}, &RuntimeError{Reason: "could not create attachment staging directory"}
 	}
@@ -180,16 +191,18 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 		return WriteResult{}, &RuntimeError{Reason: "could not read extracted attachments"}
 	}
 	var outputs []string
+	var files []platform.StagedFile
 	for _, entry := range entries {
 		if entry.IsDir() {
 			continue
 		}
 		name := filepath.Base(entry.Name())
-		dst := filepath.Join(req.OutputDir, name)
-		if err := os.Rename(filepath.Join(tmpDir, entry.Name()), dst); err != nil {
-			return WriteResult{}, &RuntimeError{Reason: "could not install extracted attachment"}
-		}
-		outputs = append(outputs, dst)
+		dst := filepath.Join(physical, name)
+		files = append(files, platform.StagedFile{Stage: filepath.Join(tmpDir, name), Path: dst, Before: before[name]})
+		outputs = append(outputs, strings.TrimRight(req.OutputDir, "/")+"/"+name)
+	}
+	if err := platform.PublishStaged(files...); err != nil {
+		return WriteResult{}, &RuntimeError{Reason: "could not install extracted attachment"}
 	}
 	if len(outputs) == 0 {
 		return WriteResult{}, &StreamNotFoundError{Reason: "no attachment streams found"}

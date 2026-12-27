@@ -94,3 +94,15 @@ Another writer can still change that path between the check and rename. A progra
 Some writes can stay invisible to the check: through a memory map, or from another machine on a network file system.
 So can a write of the same size where the file system has coarse times or no change time, such as FAT.
 A failure before publication leaves the destination untouched. The SDK removes its own staging directory.
+
+## Existing stages
+
+Use `platform.PublishStaged` when the program already produced and verified a staged file.
+Set `StagedFile.Before` before the first tool call that can change the destination.
+Pass nil when the destination was absent, even with `--force`.
+A new file uses an exclusive link. A replacement requires the same file and unchanged metadata including change time.
+The caller owns staging cleanup and overwrite consent.
+A comparison cannot protect against a writer between the last check and rename.
+Each `StagedFile` names the private file in `Stage` and the destination in `Path`.
+For a group, the SDK checks every file first, then checks each replacement again immediately before moving the original.
+On failure it tries to roll back earlier moves, leaving any newer edits alone.

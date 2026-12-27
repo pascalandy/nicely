@@ -3,11 +3,14 @@ package client
 import (
 	"os"
 	"path/filepath"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 type stagedDir struct {
 	dir    string
 	target ResolvedTarget
+	before map[string]ResolvedTarget
 }
 
 func newStagedDir(target ResolvedTarget) (*stagedDir, error) {
@@ -16,6 +19,38 @@ func newStagedDir(target ResolvedTarget) (*stagedDir, error) {
 		return nil, &RuntimeError{Reason: "could not create staging directory"}
 	}
 	return &stagedDir{dir: dir, target: target}, nil
+}
+
+// Sidecars and numbered clips are discovered after rendering. Record possible replacements before the child starts.
+func (s *stagedDir) observe(exts []string, clips bool) error {
+	paths := SidecarTargetPaths(s.target, exts)
+	if clips {
+		existing, err := ExistingClipSequence(s.target)
+		if err != nil {
+			return err
+		}
+		paths = append(paths, existing...)
+	}
+	s.before = make(map[string]ResolvedTarget, len(paths))
+	for _, path := range paths {
+		target, err := ResolveOutputTarget(path, "output")
+		if err != nil {
+			return err
+		}
+		s.before[path] = target
+	}
+	return nil
+}
+
+func (s *stagedDir) destination(path string) (ResolvedTarget, error) {
+	if old, ok := s.before[path]; ok {
+		return old, nil
+	}
+	target, err := ResolveOutputTarget(path, "output")
+	if err == nil && target.Info != nil {
+		return ResolvedTarget{}, &RuntimeError{Reason: "output appeared during rendering"}
+	}
+	return target, err
 }
 
 func (s *stagedDir) cleanup() {
@@ -34,7 +69,7 @@ func (s *stagedDir) publishFile(stagedPath string, destTarget ResolvedTarget) er
 	if err := os.Chmod(stagedPath, mode); err != nil {
 		return &RuntimeError{Reason: "could not set output file permissions"}
 	}
-	if err := os.Rename(stagedPath, destTarget.Resolved); err != nil {
+	if err := platform.PublishStaged(platform.StagedFile{Stage: stagedPath, Path: destTarget.Resolved, Before: destTarget.Info}); err != nil {
 		return &RuntimeError{Reason: "could not publish staged output"}
 	}
 	return nil
@@ -59,7 +94,7 @@ func (s *stagedDir) resolveSidecarOutputs(stageStem string, exts []string, reser
 			continue
 		}
 		destPath := joinDirBase(s.target.Dir, destStem+subExt)
-		destTarget, err := ResolveOutputTarget(destPath, "output")
+		destTarget, err := s.destination(destPath)
 		if err != nil {
 			return nil, err
 		}
@@ -100,7 +135,7 @@ func (s *stagedDir) resolveClipOutputs(input string, clipNames []string) ([]stag
 	targets := make([]ResolvedTarget, 0, len(clipNames))
 	for _, name := range clipNames {
 		destPath := joinDirBase(s.target.Dir, name)
-		destTarget, err := ResolveOutputTarget(destPath, "output")
+		destTarget, err := s.destination(destPath)
 		if err != nil {
 			return nil, nil, err
 		}

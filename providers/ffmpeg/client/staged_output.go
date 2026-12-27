@@ -4,9 +4,12 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 type stagedOutput struct {
+	before   os.FileInfo
 	stageDir string
 	path     string
 	dest     string
@@ -39,7 +42,7 @@ func stagePath(dest, field string) (*stagedOutput, error) {
 		_ = os.RemoveAll(stageDir)
 		return nil, &RuntimeError{Reason: "could not stage ffmpeg output"}
 	}
-	staged := &stagedOutput{stageDir: stageDir, path: path, dest: resolved}
+	staged := &stagedOutput{before: info, stageDir: stageDir, path: path, dest: resolved}
 	if info == nil {
 		info, err = f.Stat()
 		if err != nil {
@@ -161,7 +164,7 @@ func (s *stagedOutput) publish() error {
 	if err := os.Chmod(s.path, s.mode); err != nil {
 		return &RuntimeError{Reason: "could not set ffmpeg output permissions"}
 	}
-	if err := os.Rename(s.path, s.dest); err != nil {
+	if err := platform.PublishStaged(platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
 		return &RuntimeError{Reason: "could not install ffmpeg output"}
 	}
 	s.moved = true

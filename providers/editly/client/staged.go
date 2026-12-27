@@ -3,13 +3,16 @@ package client
 import (
 	"os"
 	"path/filepath"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 type stagedOutput struct {
-	dir  string
-	path string
-	dest string
-	mode os.FileMode
+	before os.FileInfo
+	dir    string
+	path   string
+	dest   string
+	mode   os.FileMode
 }
 
 // stageOutput creates a private sibling folder so editly-tmp-* leaks stay contained and get cleaned up.
@@ -38,7 +41,7 @@ func stageOutput(target OutputTarget) (*stagedOutput, error) {
 		_ = os.RemoveAll(stageDir)
 		return nil, &RuntimeError{Reason: "could not prepare staged editly output"}
 	}
-	return &stagedOutput{dir: stageDir, path: path, dest: target.Resolved, mode: mode}, nil
+	return &stagedOutput{before: target.ExistingInfo, dir: stageDir, path: path, dest: target.Resolved, mode: mode}, nil
 }
 
 func (s *stagedOutput) cleanup() {
@@ -53,7 +56,7 @@ func (s *stagedOutput) publish() (int64, error) {
 	if err := os.Chmod(s.path, s.mode); err != nil {
 		return 0, &RuntimeError{Reason: "could not set editly output permissions"}
 	}
-	if err := os.Rename(s.path, s.dest); err != nil {
+	if err := platform.PublishStaged(platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
 		return 0, &RuntimeError{Reason: "could not publish editly output"}
 	}
 	return info.Size(), nil

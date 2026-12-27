@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 // EditResult holds the published file and any retimed subtitle sidecars.
@@ -76,6 +78,9 @@ func (c *Client) Edit(ctx context.Context, inputs []string, output string, editO
 		return EditResult{}, err
 	}
 	defer stage.cleanup()
+	if err := stage.observe(sidecarExts, false); err != nil {
+		return EditResult{}, err
+	}
 
 	stageStem := "render"
 	stagedPath := stage.path(stageStem + ext)
@@ -208,6 +213,9 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 		return ClipSequenceResult{}, err
 	}
 	defer stage.cleanup()
+	if err := stage.observe(sidecarExts, true); err != nil {
+		return ClipSequenceResult{}, err
+	}
 
 	stagedBase := stage.path(target.Base)
 	args := []string{safeFileArg(input)}
@@ -255,6 +263,9 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 			continue
 		}
 		if info, statErr := os.Lstat(prev); statErr == nil && info.Mode().IsRegular() {
+			if was := stage.before[prev].Info; was == nil || !platform.Unchanged(was, info) {
+				return ClipSequenceResult{}, &RuntimeError{Reason: "stale clip changed during rendering"}
+			}
 			if rmErr := os.Remove(prev); rmErr != nil {
 				return ClipSequenceResult{}, &RuntimeError{Reason: "could not remove stale clip file"}
 			}

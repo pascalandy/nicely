@@ -5,6 +5,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 // IsURL reports whether input begins with a protocol scheme handled by mpv.
@@ -166,6 +168,7 @@ func FileArg(path string) string {
 }
 
 type stagedOutput struct {
+	before   os.FileInfo
 	stageDir string
 	path     string
 	dest     string
@@ -187,7 +190,7 @@ func stageOutput(dest string) (*stagedOutput, error) {
 	if err != nil {
 		return nil, &OutputFailedError{Reason: "could not create staged output directory"}
 	}
-	path := filepath.Join(stageDir, "out"+filepath.Ext(base))
+	path := stageDir + "/out" + filepath.Ext(base)
 	file, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o666)
 	if err != nil {
 		_ = os.RemoveAll(stageDir)
@@ -203,7 +206,7 @@ func stageOutput(dest string) (*stagedOutput, error) {
 		_ = os.RemoveAll(stageDir)
 		return nil, &OutputFailedError{Reason: "could not prepare staged output file"}
 	}
-	return &stagedOutput{stageDir: stageDir, path: path, dest: resolved, mode: mode}, nil
+	return &stagedOutput{before: info, stageDir: stageDir, path: path, dest: resolved, mode: mode}, nil
 }
 
 func (s *stagedOutput) cleanup() {
@@ -239,7 +242,7 @@ func (s *stagedOutput) publish(force bool) (int64, error) {
 		s.moved = true
 		return info.Size(), nil
 	}
-	if err := os.Rename(s.path, s.dest); err != nil {
+	if err := platform.PublishStaged(platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
 		return 0, &OutputFailedError{Reason: "could not move staged output to destination"}
 	}
 	_ = os.RemoveAll(s.stageDir)

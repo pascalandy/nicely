@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 func TestStrictParsersAndJPEGExtension(t *testing.T) {
@@ -74,7 +76,11 @@ func TestAtomicPublishPreventsTOCTOUAndPartialFrames(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if _, err := publishFrames(stageDir, outDir, []string{"00000001.png", "00000002.png"}, true); err == nil {
+	before, err := platform.OutputEntries(outDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := publishFrames(stageDir, outDir, []string{"00000001.png", "00000002.png"}, true, before); err == nil {
 		t.Fatal("expected failure when 00000002.png is an existing directory")
 	}
 	if _, err := os.Lstat(filepath.Join(outDir, "00000001.png")); !errors.Is(err, os.ErrNotExist) {

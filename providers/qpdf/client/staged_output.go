@@ -5,13 +5,16 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 type stagedOutput struct {
-	file  *os.File
-	dest  string
-	mode  os.FileMode
-	moved bool
+	before os.FileInfo
+	file   *os.File
+	dest   string
+	mode   os.FileMode
+	moved  bool
 }
 
 func stageOutput(dest string) (*stagedOutput, error) {
@@ -24,7 +27,7 @@ func stageOutput(dest string) (*stagedOutput, error) {
 	if err != nil {
 		return nil, &RuntimeError{Reason: "could not stage qpdf output"}
 	}
-	staged := &stagedOutput{file: f, dest: resolved}
+	staged := &stagedOutput{before: info, file: f, dest: resolved}
 	if info == nil {
 		info, err = f.Stat()
 		if err != nil {
@@ -133,7 +136,7 @@ func (s *stagedOutput) publish() error {
 	if err := os.Chmod(s.file.Name(), s.mode); err != nil {
 		return &RuntimeError{Reason: "could not set qpdf output permissions"}
 	}
-	if err := os.Rename(s.file.Name(), s.dest); err != nil {
+	if err := platform.PublishStaged(platform.StagedFile{Stage: s.file.Name(), Path: s.dest, Before: s.before}); err != nil {
 		return &RuntimeError{Reason: "could not install qpdf output"}
 	}
 	s.moved = true

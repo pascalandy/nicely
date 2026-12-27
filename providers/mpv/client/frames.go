@@ -9,6 +9,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 type FrameExtractReq struct {
@@ -169,7 +171,23 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 	if err != nil {
 		return FrameExtractResult{}, err
 	}
-	parent := filepath.Dir(filepath.Clean(req.OutputDir))
+	outDir, resolveErr := filepath.EvalSymlinks(req.OutputDir)
+	if resolveErr != nil {
+		dir, name := filepath.Split(strings.TrimRight(req.OutputDir, "/"))
+		if dir == "" {
+			dir = "."
+		}
+		parent, err := filepath.EvalSymlinks(dir)
+		if err != nil {
+			return FrameExtractResult{}, &OutputFailedError{Reason: "could not resolve frame directory"}
+		}
+		outDir = filepath.Join(parent, name)
+	}
+	before, err := platform.OutputEntries(outDir)
+	if err != nil {
+		return FrameExtractResult{}, &OutputFailedError{Reason: "could not inspect frame directory"}
+	}
+	parent := filepath.Dir(outDir)
 	stageDir, err := os.MkdirTemp(parent, ".ncly-mpv-frames-")
 	if err != nil {
 		return FrameExtractResult{}, &OutputFailedError{Reason: "could not create staged frame directory"}
@@ -203,7 +221,7 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 		return FrameExtractResult{}, &NoVideoError{Reason: "input produced no video frames"}
 	}
 	slices.Sort(names)
-	files, err := publishFrames(stageDir, req.OutputDir, names, req.Force)
+	files, err := publishFrames(stageDir, outDir, names, req.Force, before)
 	if err != nil {
 		return FrameExtractResult{}, err
 	}

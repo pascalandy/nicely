@@ -1,0 +1,55 @@
+package handbrake
+
+import (
+	"fmt"
+	"os"
+	"testing"
+
+	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/providertest"
+)
+
+func TestWriterGuard(t *testing.T) {
+	providertest.CompetingWriter(t, Provider, "handbrake encode", "out.mkv", func(t *testing.T, output, action string) provider.Call {
+		bin := t.TempDir()
+		script := `#!/bin/sh
+if [ "$1" = --version ]; then echo "HandBrake 1.11.2"; exit 0; fi
+` + action + `
+echo video > "$4"
+echo "Encode done!" >&2
+`
+		if err := os.WriteFile(bin+"/HandBrakeCLI", []byte(script), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("PATH", bin)
+		input := t.TempDir() + "/in.mkv"
+		if err := os.WriteFile(input, []byte("video"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		return testCall(t, "encode", input, output)
+	})
+	providertest.CompetingWriter(t, Provider, "handbrake queue run", "out.mkv", func(t *testing.T, output, action string) provider.Call {
+		bin := t.TempDir()
+		script := `#!/bin/sh
+if [ "$1" = --version ]; then echo "HandBrake 1.11.2"; exit 0; fi
+` + action + `
+out=$(/usr/bin/sed -n 's/.*"File":"\([^"]*\)".*/\1/p' "$2")
+echo video > "$out"
+echo "Encode done!" >&2
+`
+		if err := os.WriteFile(bin+"/HandBrakeCLI", []byte(script), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("PATH", bin)
+		input := t.TempDir() + "/in.mkv"
+		if err := os.WriteFile(input, []byte("video"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		queue := t.TempDir() + "/queue.json"
+		data := fmt.Sprintf(`[{"Job":{"Source":{"Path":%q},"Destination":{"File":%q}}}]`, input, output)
+		if err := os.WriteFile(queue, []byte(data), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		return testCall(t, "queue run", queue)
+	})
+}
