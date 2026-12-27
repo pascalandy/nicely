@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
-selection_sha256 = "3149736b524978923f9c2d729f4c269d9148e3e30ce388d3be3d0a0ffca78043"
+selection_sha256 = "b693e24ce23e259599ee4f067c5c8edd061709f4d576a514672bba0cb72347a0"
 
 [[jobs]]
 id = "remove"
@@ -104,7 +104,7 @@ source = "rembg b"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "remove the background of one image, give its mask, choose a local model, with a model that is already on the machine. Leave out the download of models, the paid remote models, the web server and the raw video input"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "migrate"

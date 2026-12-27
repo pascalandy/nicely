@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "4ff8be01bc7b829f867671789ac8ffb8ae4ef8e189bd07205e57392ec4a881e2"
+inventory_sha256 = "3a000d45d50b505cc3ccac603ff7984a03e2c5a015c3a651c05deccf2ea267b0"
+previous_sha256 = "3149736b524978923f9c2d729f4c269d9148e3e30ce388d3be3d0a0ffca78043"
+approval = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 request = "remove the background of one image, give its mask, choose a local model, with a model that is already on the machine. Leave out the download of models, the paid remote models, the web server and the raw video input"
 
 [[waves]]
