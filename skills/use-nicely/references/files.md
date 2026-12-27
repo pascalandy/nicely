@@ -7,6 +7,7 @@
 | `duf` | Show free disk space, inodes, and mounts. |
 | `duplicity` | Make full or incremental backups on local disk, inspect and verify archives, recover earlier files, or prune a copy. |
 | `dust` | Find what takes disk space, the largest files and folders, file types, file counts, and newest times. |
+| `f2` | Preview, apply or undo batch renames with patterns or CSV, pair files, resolve conflicts, move files and collect empty folders. |
 | `fd` | Find files by name, type, size, or date. |
 | `file` | Identify file types, encodings, extensions and Apple codes, inspect trusted compressed files, or calculate and verify SHA-256 checksums. |
 | `jdupes` | Group duplicate files or list unique files. Share extents, link or split copies, or maintain hash databases. |

@@ -13,6 +13,7 @@ This page is part of [First-party providers](../providers.md).
 | `duf` | external | `duf` | none | none | Show the space and inodes of mounted filesystems, and list mounts with their options | Distilled; verified with `just distill verify` |
 | `duplicity` | external | `duplicity`, `gpg` | none | none | Back up local folders, verify data, restore versions and retain selected chains in a copy | Distilled; verify with `just distill verify` |
 | `dust` | external | `dust` | none | none | Find what takes disk space, the largest files and folders, file types, file counts, and newest times | Distilled; verified with `just distill verify` |
+| `f2` | external | `f2` | none | none | Preview, apply and undo batch renames, move files and recover empty folders | Distilled; verified with `just distill verify` |
 | `fd` | external | `fd` | none | none | Find local files and folders, list their details, and print their paths through a template | Distilled; verified with `just distill verify` |
 | `file` | external | `bzip2`, `file`, `gzip`, `sha256sum`, `xz` | none | none | Identify files, inspect compressed content, and compute and verify SHA-256 checksums | Distilled; verified with `just distill verify` |
 | `jdupes` | external | `jdupes` | none | none | Find duplicates, share extents, link or split files and manage hash databases | Eleven jobs verified. Deletion needs SDK trash support (COR-629). The verifier rejects symbolic links in output trees |
