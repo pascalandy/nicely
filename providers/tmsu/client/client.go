@@ -3,7 +3,9 @@ package client
 
 import (
 	"context"
+	"encoding/binary"
 	"errors"
+	"io"
 	"io/fs"
 	"os"
 	"strings"
@@ -72,6 +74,9 @@ func Prepare(ctx context.Context, c provider.Call, manifest []byte) (Request, *c
 	if err != nil || !parent.IsDir() || !regular(r.Database) {
 		return r, refuse(c, Invalid)
 	}
+	if !databaseHeader(r.Database) {
+		return r, refuse(c, Invalid)
+	}
 	r.program.Args = []string{"-D", r.Database, r.Action}
 	switch r.Action {
 	case "tags", "tag", "untag":
@@ -93,7 +98,12 @@ func Prepare(ctx context.Context, c provider.Call, manifest []byte) (Request, *c
 	switch r.Action {
 	case "tag", "copy", "imply":
 		r.Write = true
-	case "untag", "rename", "merge", "delete", "repair":
+	case "repair":
+		r.Write = true
+		r.Confirm = true
+		// Without a search root TMSU only reports missing files.
+		args = []string{"."}
+	case "untag", "rename", "merge", "delete":
 		r.Write = true
 		r.Confirm = true
 	case "tags":
@@ -142,5 +152,36 @@ func (r Request) Run(ctx context.Context, c provider.Call) (Report, *contract.Ou
 	if !ok {
 		return Report{}, refuse(c, contract.Runtime)
 	}
+	if r.Action == "repair" {
+		for _, line := range report.Items {
+			if strings.HasSuffix(line, ": missing") {
+				out := provider.Fail(c, contract.Runtime, "tmsu.unresolved", "tmsu.recheck", nil)
+				return Report{}, &out
+			}
+		}
+	}
 	return report, nil
+}
+
+// Check for a truncated SQLite file without opening a write transaction during dry-run.
+func databaseHeader(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = f.Close() }()
+	var header [100]byte
+	if _, err = io.ReadFull(f, header[:]); err != nil || string(header[:16]) != "SQLite format 3\x00" {
+		return false
+	}
+	size := int64(binary.BigEndian.Uint16(header[16:18]))
+	if size == 1 {
+		size = 65536
+	}
+	info, err := f.Stat()
+	if err != nil || size < 512 || size&(size-1) != 0 || info.Size()%size != 0 {
+		return false
+	}
+	pages := int64(binary.BigEndian.Uint32(header[28:32]))
+	return binary.BigEndian.Uint32(header[24:28]) != binary.BigEndian.Uint32(header[92:96]) || pages*size <= info.Size()
 }

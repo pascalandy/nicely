@@ -3,8 +3,11 @@ package tmsu
 import (
 	"bytes"
 	"context"
+	_ "embed"
+	"encoding/json"
 	"io/fs"
 	"os"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -13,6 +16,20 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
+
+//go:embed live.json
+var livePlan []byte
+
+func writeDatabase(t *testing.T) {
+	t.Helper()
+	var plan struct{ Fixtures map[string][]byte }
+	if err := json.Unmarshal(livePlan, &plan); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(".tmsu/db", plan.Fixtures[".tmsu/db"], 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
 
 func fixture(t *testing.T, script string) provider.Call {
 	t.Helper()
@@ -59,9 +76,7 @@ func TestRuntime(t *testing.T) {
 		if err := os.Mkdir(".tmsu", 0o700); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(".tmsu/db", []byte("fixture"), 0o600); err != nil {
-			t.Fatal(err)
-		}
+		writeDatabase(t)
 		c.Path = "tmsu info"
 		c.Args = nil
 		m, err := contract.ParseManifest(manifest, "")
@@ -99,11 +114,12 @@ func TestLocalPaths(t *testing.T) {
 	if err := os.Mkdir(".tmsu", 0o700); err != nil {
 		t.Fatal(err)
 	}
-	for _, path := range []string{".tmsu/db", "root/a", "-name"} {
+	for _, path := range []string{"root/a", "-name"} {
 		if err := os.WriteFile(path, []byte("data"), 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
+	writeDatabase(t)
 	c.Path = "tmsu tag"
 	for _, path := range []string{"link/../a", "-name"} {
 		c.Args = []string{path, "fruit"}
@@ -121,5 +137,48 @@ func TestLocalPaths(t *testing.T) {
 	}
 	if !bytes.Contains(c.Stdout.(*bytes.Buffer).Bytes(), []byte("1 result")) {
 		t.Fatal(c.Stdout)
+	}
+}
+
+func TestLocalDatabase(t *testing.T) {
+	c := fixture(t, `[ -z "$TMSU_DB" ] && [ "$1" = -D ] && [ "$2" = .tmsu/db ] && [ "$3" = repair ] && [ "$4" = . ] || exit 9`)
+	t.Setenv("TMSU_DB", t.TempDir()+"/remote.db")
+	c.Path = "tmsu repair"
+	c.Args = nil
+	dir, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	invalid := contract.Verdict{Lead: "TMSU_INVALID", Exit: 2}
+	providertest.Refuses(t, Provider, c, invalid, dir)
+	if err := os.Mkdir(".tmsu", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	providertest.Refuses(t, Provider, c, invalid, dir)
+	writeDatabase(t)
+	if out := handle(t.Context(), c); len(out.Errors) != 1 || out.Errors[0].Code != contract.ConfirmationRequired || !strings.Contains(out.Errors[0].Message, "repair") {
+		t.Fatal(out)
+	}
+	c.Flags["force"] = "true"
+	if out := handle(t.Context(), c); len(out.Errors) != 0 {
+		t.Fatal(out)
+	}
+	if err := os.Truncate(".tmsu/db", 100); err != nil {
+		t.Fatal(err)
+	}
+	providertest.Refuses(t, Provider, c, invalid, dir)
+}
+
+func TestUnresolvedRepair(t *testing.T) {
+	c := fixture(t, "echo 'old: missing'")
+	if err := os.Mkdir(".tmsu", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	writeDatabase(t)
+	c.Path = "tmsu repair"
+	c.Args = nil
+	c.Flags["force"] = "true"
+	if out := handle(t.Context(), c); len(out.Errors) != 1 || out.Errors[0].Code != contract.Runtime {
+		t.Fatal(out)
 	}
 }

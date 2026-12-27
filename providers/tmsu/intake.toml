@@ -28,3 +28,7 @@ result = "Exit 1, stderr contains file is not tagged 'year'."
 [[experiments]]
 command = "tmsu -D .tmsu/db info"
 result = "Exit 0, Database, Root path and Size lines. Size is 26624 bytes for the two-file fixture."
+
+[[experiments]]
+command = "tmsu -D .tmsu/db repair ."
+result = "After moving a tagged file, the command updates its path when the content matches under the current directory. Without a match it exits zero and prints the original path followed by ': missing'."

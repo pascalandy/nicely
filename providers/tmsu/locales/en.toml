@@ -146,3 +146,27 @@ other = "Show the database location and size in bytes"
 ["tmsu.pending"]
 description = "Database checks deferred until execution"
 other = "TMSU must validate the tag relationships and apply the database change"
+
+["tmsu.consent"]
+description = "A tag database change requires confirmation"
+other = "Confirm {{.Action}} before changing tag data in {{.Database}}."
+
+["tmsu.authorize"]
+description = "How to authorize a tag change"
+other = "Review the affected tags and pass --force to confirm."
+
+["tmsu.ask"]
+description = "Interactive confirmation for tag changes"
+other = "Apply {{.Action}} to the local tag database?"
+
+["tmsu.database"]
+description = "Database path in the confirmation"
+other = "Tag database"
+
+["tmsu.unresolved"]
+description = "Repair left missing paths"
+other = "Some tagged files are still missing. Other records may have changed."
+
+["tmsu.recheck"]
+description = "Check which files are still missing"
+other = "Run ncly tmsu status and inspect the missing paths."
