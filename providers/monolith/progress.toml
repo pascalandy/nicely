@@ -60,8 +60,10 @@ flags = ["-d", "-o"]
 class = "command"
 wave = 2
 command = "monolith save"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "2.10.1"
+evidence = "providers/monolith/live.json:1032"
 
 [[jobs]]
 id = "save-remote-url"
