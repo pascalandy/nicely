@@ -13,7 +13,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:15"
+evidence = "providers/ocrmypdf/live.json:19"
 
 [[jobs]]
 id = "image"
@@ -25,7 +25,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:41"
+evidence = "providers/ocrmypdf/live.json:45"
 
 [[jobs]]
 id = "sidecar"
@@ -37,7 +37,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:67"
+evidence = "providers/ocrmypdf/live.json:71"
 
 [[jobs]]
 id = "existing"
@@ -49,7 +49,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:91"
+evidence = "providers/ocrmypdf/live.json:95"
 
 [[jobs]]
 id = "strip"
@@ -61,7 +61,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:151"
+evidence = "providers/ocrmypdf/live.json:182"
 
 [[jobs]]
 id = "straighten"
@@ -73,7 +73,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:174"
+evidence = "providers/ocrmypdf/live.json:205"
 
 [[jobs]]
 id = "clean"
@@ -85,7 +85,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:194"
+evidence = "providers/ocrmypdf/live.json:235"
 
 [[jobs]]
 id = "pages"
@@ -97,7 +97,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:232"
+evidence = "providers/ocrmypdf/live.json:293"
 
 [[jobs]]
 id = "archive"
@@ -109,7 +109,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:258"
+evidence = "providers/ocrmypdf/live.json:322"
 
 [[jobs]]
 id = "optimize"
@@ -121,7 +121,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:330"
+evidence = "providers/ocrmypdf/live.json:394"
 
 [[jobs]]
 id = "metadata"
@@ -133,7 +133,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:351"
+evidence = "providers/ocrmypdf/live.json:418"
 
 [[jobs]]
 id = "plugin"
