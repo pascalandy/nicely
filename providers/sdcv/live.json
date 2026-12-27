@@ -1,0 +1,216 @@
+{
+  "Fixtures": {
+    "unicode/book.ifo": "U3RhckRpY3QncyBkaWN0IGlmbyBmaWxlCnZlcnNpb249Mi40LjIKd29yZGNvdW50PTEKaWR4ZmlsZXNpemU9MTQKYm9va25hbWU9RGljdGlvbm5haXJlIGQnw6l0w6kKc2FtZXR5cGVzZXF1ZW5jZT1tCg==",
+    "unicode/book.idx": "w6l0w6kAAAAAAAAAAA0=",
+    "unicode/book.dict": "c2Fpc29uIGNoYXVkZQ==",
+    "empty/": "",
+    "broken/One.ifo": "Ym9va25hbWU9T25lCg==",
+    "books/One.dict": "ZnJ1aXQ=",
+    "books/One.idx": "YXBwbGUAAAAAAAAAAAU=",
+    "books/One.ifo": "U3RhckRpY3QncyBkaWN0IGlmbyBmaWxlCnZlcnNpb249Mi40LjIKd29yZGNvdW50PTEKaWR4ZmlsZXNpemU9MTQKYm9va25hbWU9T25lCnNhbWV0eXBlc2VxdWVuY2U9bQo=",
+    "cut/Two.dict": "ZnJ1aXRvcmFuZw==",
+    "books/Two.dict": "ZnJ1aXRvcmFuZ2U=",
+    "cut/Two.idx": "YXBwbGUAAAAAAAAAAAVhcHJpY290AAAAAAUAAAAG",
+    "books/Two.idx": "YXBwbGUAAAAAAAAAAAVhcHJpY290AAAAAAUAAAAG",
+    "cut/Two.ifo": "U3RhckRpY3QncyBkaWN0IGlmbyBmaWxlCnZlcnNpb249Mi40LjIKd29yZGNvdW50PTIKaWR4ZmlsZXNpemU9MzAKYm9va25hbWU9VHdvCnNhbWV0eXBlc2VxdWVuY2U9bQo=",
+    "books/Two.ifo": "U3RhckRpY3QncyBkaWN0IGlmbyBmaWxlCnZlcnNpb249Mi40LjIKd29yZGNvdW50PTIKaWR4ZmlsZXNpemU9MzAKYm9va25hbWU9VHdvCnNhbWV0eXBlc2VxdWVuY2U9bQo="
+  },
+  "Cases": [
+    {
+      "ID": "books",
+      "Assertions": [
+        {"Job": "list", "ID": "unicode-list", "Args": ["list", "unicode", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "lookup", "ID": "unicode-book", "Args": ["lookup", "unicode", "été", "--dictionary", "Dictionnaire d'été", "--exact", "--json"], "Expected": {"Fields": {"count": 1}}},
+        {"Job": "lookup", "ID": "unicode-absent", "Args": ["lookup", "unicode", "été", "--dictionary", "Absent-été", "--json"], "Expected": {"Exit": 2, "Code": "SDCV_UNKNOWN_DICTIONARY"}},
+        { "Job": "list", "ID": "cut-data", "Args": ["list", "cut", "--json"], "Expected": { "Exit": 2, "Code": "SDCV_INVALID_DIRECTORY" } },
+        { "Job": "lookup", "ID": "incomplete", "Args": ["lookup", "broken", "apple", "--json"], "Expected": { "Exit": 2, "Code": "SDCV_INVALID_DIRECTORY" } },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "books",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "directory",
+          "Args": [
+            "list",
+            "empty",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "bad-directory",
+          "Args": [
+            "list",
+            "absent",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "SDCV_INVALID_DIRECTORY"
+          }
+        },
+        {
+          "Job": "lookup",
+          "ID": "lookup",
+          "Args": [
+            "lookup",
+            "books",
+            "appl",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "lookup",
+          "ID": "dictionary",
+          "Args": [
+            "lookup",
+            "books",
+            "apple",
+            "--dictionary",
+            "One",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "lookup",
+          "ID": "fuzzy",
+          "Args": [
+            "lookup",
+            "books",
+            "fuzzy:appl",
+            "--exact",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "lookup",
+          "ID": "full-text",
+          "Args": [
+            "lookup",
+            "books",
+            "|fruit",
+            "--dictionary",
+            "One",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "lookup",
+          "ID": "wildcard",
+          "Args": [
+            "lookup",
+            "books",
+            "a*",
+            "--exact",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "lookup",
+          "ID": "single-letter",
+          "Args": [
+            "lookup",
+            "books",
+            "a?ple",
+            "--exact",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "lookup",
+          "ID": "unknown",
+          "Args": [
+            "lookup",
+            "books",
+            "apple",
+            "--dictionary",
+            "Absent",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "SDCV_UNKNOWN_DICTIONARY"
+          }
+        },
+        {
+          "Job": "exact",
+          "ID": "exact",
+          "Args": [
+            "lookup",
+            "books",
+            "appl",
+            "--exact",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "exact",
+          "ID": "hit",
+          "Args": [
+            "lookup",
+            "books",
+            "apple",
+            "--exact",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[[facts]]
+kind = "sourced"
+statement = "Arch sdcv 0.5.5-2 supplies Console version of Stardict, version 0.5.5. List (-l), look up words or suppress automatic fuzzy fallback (-e). Scope the folder with -2 and -x and select a book with -u. Help and version are upkeep."
+source = "sources/help.txt"
+revision = "0.5.5"
+read = "pacman -Q sdcv, sdcv --version and complete --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Lookup variants use / for fuzzy, | for definition text and * or ? for patterns. Pass one expression per call. Fix non-interactive (-n), JSON (-j, --json-output or --json) and UTF-8 (-0 and -1) internally. Omit color (-c), incompatible with JSON. Interactive history and paging are presentation settings."
+source = "sources/manual.txt"
+revision = "Arch 0.5.5-2 (manual header 0.4.2)"
+read = "Description, options, files and environment"
+
+[[experiments]]
+command = "sdcv -njx01 -2 books -l"
+result = "Exit 0, JSON array with name and decimal wordcount strings. A missing directory also yields an empty list, so check it before calling."
+
+[[experiments]]
+command = "sdcv -njx01 -2 books -u One -- apple"
+result = "Exit 0, array with dict, word and definition. Lookup creates .idx.oft and history, so isolate copies and home. An unknown book prints Unknown dictionary: followed by its name and exits 2."
+
+[[experiments]]
+command = "sdcv -njx01 -2 books -e -- appl"
+result = "Empty array and exit 2 for no match. Without -e, appl returns apple. Explicit wildcard syntax still works under -e."
+
+[[experiments]]
+command = "sdcv -njx01 -2 bad -- apple"
+result = "With only One.ifo present, listing succeeds but lookup gives exit 2 and an empty array. Require a nonempty index and data file for each metadata file."

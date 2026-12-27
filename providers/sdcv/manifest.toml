@@ -1,0 +1,59 @@
+format_version = 1
+contract_version = 1
+domain = "sdcv"
+
+[programs.sdcv]
+version = "0.5.5"
+probe = ["--version"]
+install = { pacman = ["sudo", "pacman", "-S", "sdcv"] }
+
+[[errors]]
+code = "SDCV_INVALID_DIRECTORY"
+exit = 2
+
+[[errors]]
+code = "SDCV_UNKNOWN_DICTIONARY"
+exit = 2
+commands = ["sdcv lookup"]
+
+[[commands]]
+path = "sdcv"
+summary = "sdcv.summary"
+examples = ["ncly sdcv list books", "ncly sdcv lookup books apple"]
+
+[[commands]]
+path = "sdcv list"
+summary = "sdcv.list"
+examples = ["ncly sdcv list books", "ncly sdcv list books --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sdcv"] }
+args = [{ name = "directory", required = true, summary = "sdcv.directory" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "dictionaries"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+dictionaries = { type = "array", items = { type = "object", required = ["name", "wordcount"], properties = { name = { type = "string" }, wordcount = { type = "string" } } } }
+
+[[commands]]
+path = "sdcv lookup"
+summary = "sdcv.lookup"
+examples = ["ncly sdcv lookup books apple", "ncly sdcv lookup books apple --dictionary One --exact --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sdcv"] }
+args = [
+  { name = "directory", required = true, summary = "sdcv.directory" },
+  { name = "query", required = true, summary = "sdcv.query" },
+]
+flags = [
+  { name = "dictionary", value = "name", summary = "sdcv.dictionary" },
+  { name = "exact", summary = "sdcv.exact" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "object", required = ["dict", "word", "definition"], properties = { dict = { type = "string" }, word = { type = "string" }, definition = { type = "string" } } } }

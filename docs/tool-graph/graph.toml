@@ -1819,7 +1819,9 @@ command = "pnpm add -g @steipete/summarize"
 kind = "cli"
 collections = ["text"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "sdcv"
+access = "open"
 
 [tool.sdcv.install.linux]
 with = "pacman"

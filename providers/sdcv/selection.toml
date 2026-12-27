@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "7dc23ff0fabab701319afc39de668fea6bd5fe4d2a06b6ab7c7d4108efe6cd25"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["list", "lookup", "exact"]

@@ -1,0 +1,151 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "sdcv"
+executable = "sdcv"
+public_name = "sdcv"
+version = "0.5.5"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.5.5"
+location = "sources/help.txt"
+sha256 = "759602b6bbbbc5b29b5419f16bb1af07d8671c58f2806958f90e11566ffee2b2"
+items = ["list", "lookup", "exact", "show-help", "show-version", "directory", "dictionary"]
+
+[[sources]]
+id = "manual"
+kind = "manual"
+revision = "0.5.5"
+location = "sources/manual.txt"
+sha256 = "172061cfc44fca80581ca3edf7243fddd40036e8b3233f303ae7813205d7d703"
+items = ["fuzzy", "full-text", "wildcard"]
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lookup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "exact"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+source = "sdcv"
+flags = ["-l"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "lookup"
+source_id = "help"
+kind = "operation"
+source = "sdcv"
+flags = []
+target = "result"
+job = "lookup"
+
+[[coverage]]
+id = "exact"
+source_id = "help"
+kind = "operation"
+source = "sdcv"
+flags = ["-e"]
+target = "result"
+job = "exact"
+
+[[coverage]]
+id = "show-help"
+source_id = "help"
+kind = "operation"
+source = "sdcv"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "help"
+kind = "operation"
+source = "sdcv"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "directory"
+source_id = "help"
+kind = "flag"
+source = "sdcv"
+flags = ["-2", "-x"]
+target = "parameter"
+job = "list"
+name = "directory"
+assertion = "directory"
+
+[[coverage]]
+id = "dictionary"
+source_id = "help"
+kind = "flag"
+source = "sdcv"
+flags = ["-u"]
+target = "parameter"
+job = "lookup"
+name = "dictionary"
+assertion = "dictionary"
+
+[[coverage]]
+id = "fuzzy"
+source_id = "manual"
+kind = "example"
+source = "sdcv"
+flags = []
+target = "variant"
+job = "lookup"
+name = "fuzzy"
+assertion = "fuzzy"
+
+[[coverage]]
+id = "full-text"
+source_id = "manual"
+kind = "example"
+source = "sdcv"
+flags = []
+target = "variant"
+job = "lookup"
+name = "full-text"
+assertion = "full-text"
+
+[[coverage]]
+id = "wildcard"
+source_id = "manual"
+kind = "example"
+source = "sdcv"
+flags = []
+target = "variant"
+job = "lookup"
+name = "wildcard"
+assertion = "wildcard"

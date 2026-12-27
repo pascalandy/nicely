@@ -1,0 +1,75 @@
+["sdcv.summary"]
+description = "Dictionary summary for sdcv"
+other = "Search local StarDict dictionaries"
+
+["sdcv.list"]
+description = "Dictionary list for sdcv"
+other = "List dictionary names and word counts"
+
+["sdcv.lookup"]
+description = "Dictionary lookup for sdcv"
+other = "Look up one word or search expression"
+
+["sdcv.directory"]
+description = "Dictionary directory for sdcv"
+other = "Folder containing local StarDict dictionaries"
+
+["sdcv.query"]
+description = "Dictionary query for sdcv"
+other = "Word, fuzzy:word, |definition text or pattern with * and ?"
+
+["sdcv.dictionary"]
+description = "Dictionary dictionary for sdcv"
+other = "Search only the named book"
+
+["sdcv.exact"]
+description = "Dictionary exact for sdcv"
+other = "Disable automatic fuzzy matches"
+
+["sdcv.text.book"]
+description = "Dictionary text book for sdcv"
+other = "{{.Name}} ({{.Words}})"
+
+["sdcv.text.entry"]
+description = "Dictionary text entry for sdcv"
+other = "{{.Word}} [{{.Book}}] {{.Definition}}"
+
+["sdcv.text.empty"]
+description = "Dictionary text empty for sdcv"
+other = "No dictionaries found"
+
+["sdcv.text.miss"]
+description = "Dictionary text miss for sdcv"
+other = "No matches found"
+
+["sdcv.error.directory"]
+description = "Dictionary error directory for sdcv"
+other = "Cannot read the dictionary folder"
+
+["sdcv.hint.directory"]
+description = "Dictionary hint directory for sdcv"
+other = "Choose a readable folder with a metadata file, index and data for each dictionary"
+
+["sdcv.error.book"]
+description = "Dictionary error book for sdcv"
+other = "The dictionary is unknown"
+
+["sdcv.hint.book"]
+description = "Dictionary hint book for sdcv"
+other = "Use a book name from ncly sdcv list"
+
+["sdcv.error.scratch"]
+description = "Dictionary error scratch for sdcv"
+other = "Cannot create a temporary folder"
+
+["sdcv.hint.scratch"]
+description = "Dictionary hint scratch for sdcv"
+other = "Check the permissions and free space in the temporary folder"
+
+["sdcv.error.query"]
+description = "Dictionary error query for sdcv"
+other = "The search expression is empty"
+
+["sdcv.hint.query"]
+description = "Dictionary hint query for sdcv"
+other = "Enter a word or search expression"

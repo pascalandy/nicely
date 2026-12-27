@@ -1,0 +1,54 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "ffe393017d14909de2a58c084b9b0f25dc6aca772fdf70caec98be9e23852dfe"
+
+[[jobs]]
+id = "list"
+source = "sdcv"
+flags = ["-l"]
+class = "command"
+status = "tested"
+wave = 1
+owner = "codex"
+command = "sdcv list"
+tool_version = "0.5.5"
+evidence = "providers/sdcv/live.json:29"
+
+[[jobs]]
+id = "lookup"
+source = "sdcv"
+flags = []
+class = "command"
+status = "tested"
+wave = 1
+owner = "codex"
+command = "sdcv lookup"
+tool_version = "0.5.5"
+evidence = "providers/sdcv/live.json:70"
+
+[[jobs]]
+id = "exact"
+source = "sdcv"
+flags = ["-e"]
+class = "command"
+status = "tested"
+wave = 1
+owner = "codex"
+command = "sdcv lookup"
+tool_version = "0.5.5"
+evidence = "providers/sdcv/live.json:183"
+
+[[jobs]]
+id = "show-help"
+source = "sdcv"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "sdcv"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
