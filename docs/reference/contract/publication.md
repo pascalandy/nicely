@@ -122,3 +122,5 @@ Generated attachments must preserve replacement permissions and never replace th
 For generated names, `ReplaceLink` replaces a matching symbolic link entry and leaves its target untouched.
 Before installing a whole directory, call `platform.CheckPreparedOutputs` to check the requested path and cancellation.
 A new directory may have a trailing slash.
+Use `FileOutput.PublishContext` to cover probes and cancellation.
+Generated names replace a distinct link entry even when its target is the input.

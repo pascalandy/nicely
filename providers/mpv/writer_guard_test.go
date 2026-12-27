@@ -70,7 +70,7 @@ func TestFrameHardLinks(t *testing.T) {
 }
 
 func TestFrameDirectory(t *testing.T) {
-	for _, kind := range []string{"new", "trailing slash", "retarget", "existing link", "dangling link"} {
+	for _, kind := range []string{"new", "trailing slash", "readonly parent", "retarget", "existing link", "dangling link"} {
 		t.Run(kind, func(t *testing.T) {
 			d := t.TempDir()
 			for _, name := range []string{"a", "b"} {
@@ -102,6 +102,19 @@ func TestFrameDirectory(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
+			if kind == "readonly parent" {
+				if err := os.Mkdir(out, 0o700); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.Chmod(d+"/a", 0o555); err != nil {
+					t.Fatal(err)
+				}
+				t.Cleanup(func() {
+					if err := os.Chmod(d+"/a", 0o700); err != nil {
+						t.Error(err)
+					}
+				})
+			}
 			input := writerTool(t, action)
 			c := newCall(t, "frame extract", input, out)
 			c.Flags["force"] = "true"
@@ -111,7 +124,7 @@ func TestFrameDirectory(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			_, err = client.NewDirect().ExtractFrames(ctx, client.FrameExtractReq{Input: input, OutputDir: out, Force: true})
+			result, err := client.NewDirect().ExtractFrames(ctx, client.FrameExtractReq{Input: input, OutputDir: out, Force: true})
 			if kind == "retarget" {
 				if !errors.Is(err, platform.ErrOutputChanged) {
 					t.Fatalf("retarget: %v", err)
@@ -125,6 +138,9 @@ func TestFrameDirectory(t *testing.T) {
 			}
 			if err != nil {
 				t.Fatal(err)
+			}
+			if len(result.Files) != 1 || result.Files[0] != filepath.Join(out, "00000001.png") {
+				t.Errorf("returned frame names: %v", result.Files)
 			}
 			if b, e := os.ReadFile(out + "/00000001.png"); e != nil || string(b) != "png\n" {
 				t.Fatalf("frame: %q %v", b, e)

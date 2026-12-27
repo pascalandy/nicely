@@ -94,14 +94,19 @@ printf second > b
 }
 
 func TestAttachmentReplacesLinkEntry(t *testing.T) {
-	for _, dangling := range []bool{false, true} {
+	for _, kind := range []string{"existing", "dangling", "input"} {
+		dangling := kind == "dangling"
 		dir := t.TempDir()
 		input := t.TempDir() + "/in.mkv"
 		writeSample(t, input)
 		if !dangling {
 			writeSample(t, dir+"/original")
 		}
-		if err := os.Symlink("original", dir+"/attachment"); err != nil {
+		target := "original"
+		if kind == "input" {
+			target = input
+		}
+		if err := os.Symlink(target, dir+"/attachment"); err != nil {
 			t.Fatal(err)
 		}
 		bin := t.TempDir()
@@ -119,6 +124,7 @@ func TestAttachmentReplacesLinkEntry(t *testing.T) {
 		if b, e := os.ReadFile(dir + "/attachment"); e != nil || string(b) != "data\n" {
 			t.Fatalf("attachment: %q %v", b, e)
 		}
+		assertUnchanged(t, input)
 		if dangling {
 			if _, e := os.Stat(dir + "/original"); !os.IsNotExist(e) {
 				t.Fatal(e)

@@ -188,6 +188,10 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 	if err != nil {
 		return WriteResult{}, &RuntimeError{Reason: "could not read extracted attachments"}
 	}
+	inputEntry, err := os.Lstat(req.Input)
+	if err != nil {
+		return WriteResult{}, err
+	}
 	var outputs []string
 	var files []platform.StagedFile
 	for _, entry := range entries {
@@ -196,14 +200,18 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 		}
 		name := filepath.Base(entry.Name())
 		dst := filepath.Join(physical, name)
-		if err := ValidateDistinctPaths(req.Input, dst, "output"); err != nil {
-			return WriteResult{}, err
+		// A generated link is itself replaced. Its target may be the input.
+		old := before[name]
+		if old == nil || old.Mode()&os.ModeSymlink == 0 || os.SameFile(inputEntry, old) {
+			if err := ValidateDistinctPaths(req.Input, dst, "output"); err != nil {
+				return WriteResult{}, err
+			}
 		}
 		stage := filepath.Join(tmpDir, name)
 		if !entry.Type().IsRegular() {
 			return WriteResult{}, &RuntimeError{Reason: "attachment is not a regular file"}
 		}
-		if old := before[name]; old != nil && old.Mode().IsRegular() {
+		if old != nil && old.Mode().IsRegular() {
 			if err := os.Chmod(stage, old.Mode().Perm()); err != nil {
 				return WriteResult{}, err
 			}

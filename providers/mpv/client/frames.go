@@ -187,7 +187,10 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 	if err != nil {
 		return FrameExtractResult{}, &OutputFailedError{Reason: "could not inspect frame directory"}
 	}
-	parent := filepath.Dir(outDir)
+	parent := outDir
+	if before == nil {
+		parent = filepath.Dir(outDir)
+	}
 	stageDir, err := os.MkdirTemp(parent, ".ncly-mpv-frames-")
 	if err != nil {
 		return FrameExtractResult{}, &OutputFailedError{Reason: "could not create staged frame directory"}
@@ -224,6 +227,10 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 	files, err := publishFrames(ctx, stageDir, outDir, names, req.Force, before)
 	if err != nil {
 		return FrameExtractResult{}, err
+	}
+	// Keep the caller's directory in the answer even when the stage used its physical path.
+	for i, name := range names {
+		files[i] = filepath.Join(req.OutputDir, name)
 	}
 	return FrameExtractResult{
 		OutputDir:  req.OutputDir,

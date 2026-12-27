@@ -1,6 +1,7 @@
 package platform
 
 import (
+	"context"
 	"crypto/rand"
 	"errors"
 	"io"
@@ -72,6 +73,11 @@ func (o FileOutput) parent() (*os.Root, fs.FileInfo, error) {
 // old file since the start of Publish, its metadata included. Another program
 // can still change it between that last look and the rename.
 func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) error) (int64, error) {
+	return o.PublishContext(context.Background(), produce, verify)
+}
+
+// PublishContext extends Publish to the request's prepared destinations and cancellation.
+func (o FileOutput) PublishContext(ctx context.Context, produce func(string) error, verify func(io.Reader) error) (int64, error) {
 	if produce == nil || verify == nil {
 		return 0, fs.ErrInvalid
 	}
@@ -80,6 +86,15 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 		return 0, err
 	}
 	defer func() { _ = root.Close() }()
+	if p, _ := ctx.Value(outputKey{}).(*preparedOutputs); p != nil {
+		path, err := entryPath(o.Path)
+		if err != nil {
+			return 0, err
+		}
+		if err := p.check(StagedFile{Path: o.Path, Before: old}, path); err != nil {
+			return 0, err
+		}
+	}
 	_, name := filepath.Split(o.Path)
 	dir := ".ncly-" + rand.Text()
 	if err := root.Mkdir(dir, 0o700); err != nil {
@@ -95,6 +110,9 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 	copyName := dir + "/verified-" + rand.Text()
 	size, err := verifiedCopy(root, stage, copyName, old, verify)
 	if err != nil {
+		return 0, err
+	}
+	if err := CheckPreparedOutputs(ctx); err != nil {
 		return 0, err
 	}
 	if old != nil {

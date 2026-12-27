@@ -123,7 +123,7 @@ func (c *Client) WritePreset(ctx context.Context, req PresetWriteReq) (PresetWri
 		return PresetWriteResult{}, err
 	}
 	out := platform.FileOutput{Path: resolved, Replace: req.AllowOverwrite}
-	size, err := out.Publish(func(path string) error {
+	size, err := out.PublishContext(ctx, func(path string) error {
 		args = append(args, "--preset-export", req.Name, "--preset-export-file", path)
 		if req.Description != "" {
 			args = append(args, "--preset-export-description", req.Description)
@@ -147,6 +147,9 @@ func (c *Client) WritePreset(ctx context.Context, req PresetWriteReq) (PresetWri
 	if err != nil {
 		if !req.AllowOverwrite && errors.Is(err, fs.ErrExist) {
 			return PresetWriteResult{}, &ConfirmationRequiredError{Path: req.Output, Reason: "destination exists"}
+		}
+		if errors.Is(err, platform.ErrOutputChanged) {
+			return PresetWriteResult{}, err
 		}
 		var problem interface{ Code() string }
 		if errors.As(err, &problem) {
