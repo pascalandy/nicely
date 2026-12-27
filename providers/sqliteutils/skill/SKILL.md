@@ -22,7 +22,7 @@ Use rows or search for a page of results. Rows sends the limit and offset to SQL
 For rows and search, an empty JSON page has zero rows and zero columns. CSV and TSV always include the known header and count its columns, even on an empty page. Table output escapes embedded tabs and line breaks.
 
 - `query`, Read rows with SELECT, VALUES or WITH
-- `execute`, Run a single data change on a private copy
+- `execute`, Run a single data change on a private copy. The validated copy replaces the named database
 - `memory`, Query CSV, TSV or JSON files in memory
 - `save`, Build a new database from one CSV, TSV or JSON file
 - `insert`, Add records from JSON, CSV, TSV or newline-delimited JSON
@@ -40,7 +40,7 @@ For rows and search, an empty JSON page has zero rows and zero columns. CSV and 
 - `create-table`, Create a table with typed columns
 - `create-view`, Create a view for the provided SELECT query
 - `create-index`, Index one or more columns
-- `transform`, Change columns or the primary key on a private copy
+- `transform`, Change columns or the primary key on a private copy. The validated copy replaces the named database
 - `extract`, Extract one or more columns into a separate table
 - `add-column`, Add a column to the specified table
 - `add-foreign-key`, Add a foreign key to a table

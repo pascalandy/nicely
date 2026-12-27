@@ -12,13 +12,13 @@ List files again before deleting by number. A deletion requires explicit force. 
 - Use `ncly gphoto2 camera detect` to detect connected cameras
 - Use `ncly gphoto2 camera list` to list supported camera models
 - Use `ncly gphoto2 port list` to list available ports
-- Use `ncly gphoto2 folder list` to list camera folders
-- Use `ncly gphoto2 file list` to list numbered files
-- Use `ncly gphoto2 file count` to count camera files
-- Use `ncly gphoto2 file info` to inspect one numbered file
-- Use `ncly gphoto2 file download` to download one numbered file
-- Use `ncly gphoto2 file import` to download all files and skip existing names
-- Use `ncly gphoto2 file upload` to upload one file under its original name
-- Use `ncly gphoto2 folder create` to create a camera folder
-- Use `ncly gphoto2 folder delete` to remove an empty camera folder
-- Use `ncly gphoto2 file delete` to delete one numbered camera file
+- Use `ncly gphoto2 folder list` to list subfolders in the local folder used as the camera
+- Use `ncly gphoto2 file list` to list numbered files in the local folder used as the camera
+- Use `ncly gphoto2 file count` to count files in the local folder used as the camera
+- Use `ncly gphoto2 file info` to inspect one numbered file in the local folder used as the camera
+- Use `ncly gphoto2 file download` to download one numbered file from the local folder used as the camera
+- Use `ncly gphoto2 file import` to download all files from the local folder used as the camera, skipping existing names
+- Use `ncly gphoto2 file upload` to upload one file under its original name to the local folder used as the camera
+- Use `ncly gphoto2 folder create` to create a subfolder in the local folder used as the camera
+- Use `ncly gphoto2 folder delete` to delete an empty subfolder from the local folder used as the camera
+- Use `ncly gphoto2 file delete` to delete one numbered file from the local folder used as the camera

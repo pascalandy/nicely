@@ -164,15 +164,15 @@ other = "Move a message to Trash or permanently delete it from Trash"
 
 ["himalaya.message-compose"]
 description = "Himalaya message-compose text"
-other = "Compose an unsent message"
+other = "Compose an unsent message. Replace the fictitious sender local@example.com before sending"
 
 ["himalaya.message-reply"]
 description = "Himalaya message-reply text"
-other = "Prepare an unsent reply"
+other = "Prepare an unsent reply. Replace the fictitious sender local@example.com before sending"
 
 ["himalaya.message-forward"]
 description = "Himalaya message-forward text"
-other = "Prepare an unsent forward"
+other = "Prepare an unsent forward. Replace the fictitious sender local@example.com before sending"
 
 ["himalaya.flag-add"]
 description = "Himalaya flag-add text"

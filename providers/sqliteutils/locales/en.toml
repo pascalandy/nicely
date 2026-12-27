@@ -181,7 +181,7 @@ other = "Read rows with one SELECT, VALUES or WITH query"
 
 ["sqliteutils.cmd.execute"]
 description = "SQLite Utilities cmd execute"
-other = "Run a single data change on a private copy"
+other = "Run a single data change on a private copy. The validated copy replaces the named database"
 
 ["sqliteutils.cmd.memory"]
 description = "SQLite Utilities cmd memory"
@@ -253,7 +253,7 @@ other = "Index one or more columns"
 
 ["sqliteutils.cmd.transform"]
 description = "SQLite Utilities cmd transform"
-other = "Change columns or the primary key on a private copy"
+other = "Change columns or the primary key on a private copy. The validated copy replaces the named database"
 
 ["sqliteutils.cmd.extract"]
 description = "SQLite Utilities cmd extract"

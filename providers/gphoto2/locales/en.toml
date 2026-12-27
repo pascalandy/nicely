@@ -76,43 +76,43 @@ other = "List available ports"
 
 ["gphoto2.command.list-folders"]
 description = "Camera command list-folders"
-other = "List camera folders"
+other = "List subfolders in the local folder used as the camera"
 
 ["gphoto2.command.list-files"]
 description = "Camera command list-files"
-other = "List numbered files"
+other = "List numbered files in the local folder used as the camera"
 
 ["gphoto2.command.num-files"]
 description = "Camera command num-files"
-other = "Count camera files"
+other = "Count files in the local folder used as the camera"
 
 ["gphoto2.command.show-info"]
 description = "Camera command show-info"
-other = "Inspect one numbered file"
+other = "Inspect one numbered file in the local folder used as the camera"
 
 ["gphoto2.command.get-file"]
 description = "Camera command get-file"
-other = "Download one numbered file"
+other = "Download one numbered file from the local folder used as the camera"
 
 ["gphoto2.command.get-all-files"]
 description = "Camera command get-all-files"
-other = "Download all files and skip existing names"
+other = "Download all files from the local folder used as the camera, skipping existing names"
 
 ["gphoto2.command.upload-file"]
 description = "Camera command upload-file"
-other = "Upload one file under its original name"
+other = "Upload one file under its original name to the local folder used as the camera"
 
 ["gphoto2.command.mkdir"]
 description = "Camera command mkdir"
-other = "Create a camera folder"
+other = "Create a subfolder in the local folder used as the camera"
 
 ["gphoto2.command.rmdir"]
 description = "Camera command rmdir"
-other = "Remove an empty camera folder"
+other = "Delete an empty subfolder from the local folder used as the camera"
 
 ["gphoto2.command.delete-file"]
 description = "Camera command delete-file"
-other = "Delete one numbered camera file"
+other = "Delete one numbered file from the local folder used as the camera"
 
 ["gphoto2.pending"]
 description = "Checks deferred to the camera write"
