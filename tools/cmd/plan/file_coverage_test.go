@@ -120,7 +120,7 @@ func TestWriterGuard(t *testing.T) {
 }
 func example() { providertest.CompetingWriter(t, Provider, "demo unused", "out", setup) }
 `
-	source += "func setup() { return }\n"
+	source += "func setup() { t.Log(v.Exit); return }\n"
 	write(t, filepath.Join(folder, "writer_guard_test.go"), source)
 	got := fileCases(t, folder)
 	if len(got) != 1 || !got["demo run"] {

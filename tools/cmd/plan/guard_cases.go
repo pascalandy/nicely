@@ -51,8 +51,10 @@ func stopsEarly(node ast.Node, returns bool) bool {
 			return !returns
 		case *ast.ReturnStmt, *ast.BranchStmt:
 			found = found || returns
-		case *ast.SelectorExpr:
-			found = found || slices.Contains([]string{"Skip", "Skipf", "SkipNow", "Goexit", "Exit"}, n.Sel.Name)
+		case *ast.CallExpr:
+			// A verdict has an Exit field too, so only a call ends the guard.
+			call, ok := n.Fun.(*ast.SelectorExpr)
+			found = found || ok && slices.Contains([]string{"Skip", "Skipf", "SkipNow", "Goexit", "Exit"}, call.Sel.Name)
 		}
 		return !found
 	})
