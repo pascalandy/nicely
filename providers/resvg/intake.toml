@@ -1,0 +1,24 @@
+[[facts]]
+kind = "sourced"
+statement = "resvg is a free local CLI. It renders a page, tight drawing or named object as PNG, profiles rendering, queries drawing and object bounds and lists fonts. Help and version describe the installation."
+source = "sources/help.txt"
+revision = "0.51.0"
+read = "resvg --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: file operands replace stdin and stdout transport. Render exposes width, height, zoom, DPI, background, languages and stylesheet. Rendering hints, resource search paths, font selection and loading, and warning suppression are low-level tuning left at their defaults."
+source = "sources/help.txt"
+revision = "0.51.0"
+read = "USAGE and OPTIONS"
+
+[[facts]]
+kind = "sourced"
+statement = "The no-machine-output gap requires parsing comma-separated bounds, font mappings, and stage timings. A missing ID or truncated XML exits 1. Reject malformed responses and decode the PNG before publication."
+source = "sources/probes.txt"
+revision = "0.51.0"
+read = "Synthetic rectangle, missing object and incomplete XML trials"
+
+[[experiments]]
+command = "resvg --query-bbox sample.svg"
+result = "exit 0, 2,3,4,5"

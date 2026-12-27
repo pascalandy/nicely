@@ -1,0 +1,262 @@
+format_version = 1
+contract_version = 1
+domain = "resvg"
+
+[programs.resvg]
+version = "0.51.0"
+install = { brew = ["brew", "install", "resvg"], pacman = ["sudo", "pacman", "-S", "resvg"] }
+
+[[errors]]
+code = "RESVG_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "RESVG_OUTPUT_CONFLICT"
+exit = 1
+modes = ["run"]
+
+[[commands]]
+path = "resvg"
+summary = "resvg.summary"
+
+[[commands]]
+path = "resvg render"
+summary = "resvg.render"
+examples = ["ncly resvg render logo.svg logo.png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["resvg"] }
+args = [{ name = "input", required = true, summary = "resvg.input" }, { name = "output", required = true, summary = "resvg.output" }]
+modes = { dry_run = true }
+flag_groups = [{ flags = ["width", "height", "zoom"], max = 1 }]
+flags = [
+  { name = "width", value = "width", summary = "resvg.width" },
+  { name = "height", value = "height", summary = "resvg.height" },
+  { name = "zoom", value = "zoom", summary = "resvg.zoom" },
+  { name = "dpi", value = "dpi", summary = "resvg.dpi" },
+  { name = "background", value = "background", summary = "resvg.background" },
+  { name = "languages", value = "languages", summary = "resvg.languages" },
+  { name = "stylesheet", value = "stylesheet", summary = "resvg.stylesheet" },
+  { name = "force", summary = "resvg.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "resvg drawing"
+summary = "resvg.drawing"
+examples = ["ncly resvg drawing logo.svg logo.png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["resvg"] }
+args = [{ name = "input", required = true, summary = "resvg.input" }, { name = "output", required = true, summary = "resvg.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "resvg.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "resvg object"
+summary = "resvg.object"
+examples = ["ncly resvg object logo.svg mark logo.png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["resvg"] }
+args = [{ name = "input", required = true, summary = "resvg.input" }, { name = "id", required = true, summary = "resvg.id" }, { name = "output", required = true, summary = "resvg.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "resvg.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "resvg page"
+summary = "resvg.page"
+examples = ["ncly resvg page logo.svg mark logo.png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["resvg"] }
+args = [{ name = "input", required = true, summary = "resvg.input" }, { name = "id", required = true, summary = "resvg.id" }, { name = "output", required = true, summary = "resvg.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "resvg.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "resvg profile"
+summary = "resvg.profile"
+examples = ["ncly resvg profile logo.svg logo.png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["resvg"] }
+args = [{ name = "input", required = true, summary = "resvg.input" }, { name = "output", required = true, summary = "resvg.output" }]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "resvg.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "stages", "milliseconds", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+stages = { type = "integer" }
+milliseconds = { type = "array", items = { type = "number" } }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "width", "height", "visible_pixels", "stages", "milliseconds", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+width = { type = "integer" }
+height = { type = "integer" }
+visible_pixels = { type = "integer" }
+stages = { type = "integer" }
+milliseconds = { type = "array", items = { type = "number" } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "resvg bounds"
+summary = "resvg.bounds"
+examples = ["ncly resvg bounds logo.svg"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["resvg"] }
+args = [{ name = "input", required = true, summary = "resvg.input" }]
+
+[commands.result.schema]
+type = "object"
+required = ["x", "y", "width", "height"]
+
+[commands.result.schema.properties]
+x = { type = "number" }
+y = { type = "number" }
+width = { type = "number" }
+height = { type = "number" }
+
+[[commands]]
+path = "resvg objects"
+summary = "resvg.objects"
+examples = ["ncly resvg objects logo.svg"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["resvg"] }
+args = [{ name = "input", required = true, summary = "resvg.input" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "objects"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+objects = { type = "array", items = { type = "object", required = ["id", "x", "y", "width", "height"], properties = { id = { type = "string" }, x = { type = "number" }, y = { type = "number" }, width = { type = "number" }, height = { type = "number" } } } }
+
+[[commands]]
+path = "resvg fonts"
+summary = "resvg.fonts"
+examples = ["ncly resvg fonts"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["resvg"] }
+
+[commands.result.schema]
+type = "object"
+required = ["families", "faces", "lines"]
+
+[commands.result.schema.properties]
+families = { type = "integer" }
+faces = { type = "integer" }
+lines = { type = "array", items = { type = "string" } }

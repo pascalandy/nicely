@@ -1,0 +1,131 @@
+["resvg.summary"]
+description = "Text for resvg summary"
+other = "Render SVG files and inspect their geometry and fonts"
+
+["resvg.render"]
+description = "Text for resvg render"
+other = "Render a complete SVG page as PNG"
+
+["resvg.drawing"]
+description = "Text for resvg drawing"
+other = "Crop the PNG to the drawing bounds"
+
+["resvg.object"]
+description = "Text for resvg object"
+other = "Render one SVG object at its own size"
+
+["resvg.page"]
+description = "Text for resvg page"
+other = "Render one object on the full page"
+
+["resvg.profile"]
+description = "Text for resvg profile"
+other = "Render a PNG and measure each processing stage"
+
+["resvg.bounds"]
+description = "Text for resvg bounds"
+other = "Measure the drawing including strokes and filters"
+
+["resvg.objects"]
+description = "Text for resvg objects"
+other = "List SVG IDs and their bounding boxes"
+
+["resvg.fonts"]
+description = "Text for resvg fonts"
+other = "List font families and loaded faces"
+
+["resvg.input"]
+description = "Text for resvg input"
+other = "Local SVG file"
+
+["resvg.output"]
+description = "Text for resvg output"
+other = "Destination PNG file"
+
+["resvg.id"]
+description = "Text for resvg id"
+other = "SVG object ID without a leading hash"
+
+["resvg.force"]
+description = "Text for resvg force"
+other = "Replace an existing file"
+
+["resvg.width"]
+description = "Text for resvg width"
+other = "Width in pixels (1 to 32768)"
+
+["resvg.height"]
+description = "Text for resvg height"
+other = "Height in pixels (1 to 32768)"
+
+["resvg.zoom"]
+description = "Text for resvg zoom"
+other = "Scale factor greater than zero, up to 32768"
+
+["resvg.dpi"]
+description = "Text for resvg dpi"
+other = "Pixels per inch (10 to 4000)"
+
+["resvg.background"]
+description = "Text for resvg background"
+other = "Background color such as red or #fff"
+
+["resvg.languages"]
+description = "Text for resvg languages"
+other = "Comma-separated language tags for systemLanguage"
+
+["resvg.stylesheet"]
+description = "Text for resvg stylesheet"
+other = "Local CSS file to apply"
+
+["resvg.invalid"]
+description = "Text for resvg invalid"
+other = "Check the input file, options and output path."
+
+["resvg.fix"]
+description = "Text for resvg fix"
+other = "Use a readable SVG, valid options and a separate writable PNG path."
+
+["resvg.bad"]
+description = "Text for resvg bad"
+other = "The SVG or selection cannot be rendered or measured."
+
+["resvg.repair"]
+description = "Text for resvg repair"
+other = "Check the XML, dimensions and object ID, then try again."
+
+["resvg.conflict"]
+description = "Text for resvg conflict"
+other = "Another writer changed the destination."
+
+["resvg.retry"]
+description = "Text for resvg retry"
+other = "Inspect the destination and choose a new path."
+
+["resvg.runtime"]
+description = "Text for resvg runtime"
+other = "resvg failed or returned unexpected data."
+
+["resvg.inspect"]
+description = "Text for resvg inspect"
+other = "Check the file and the installed resvg version."
+
+["resvg.saved"]
+description = "Text for resvg saved"
+other = "Saved {{.Output}} ({{.Width}} × {{.Height}} pixels)"
+
+["resvg.plan"]
+description = "Text for resvg plan"
+other = "Would save {{.Output}} ({{.Width}} × {{.Height}} pixels)"
+
+["resvg.box"]
+description = "Text for resvg box"
+other = "{{.ID}}  x={{.X}} y={{.Y}} width={{.Width}} height={{.Height}}"
+
+["resvg.font"]
+description = "Text for resvg font"
+other = "{{.Face}}"
+
+["resvg.time"]
+description = "Text for resvg time"
+other = "{{.Stage}} ms for {{.Name}}"

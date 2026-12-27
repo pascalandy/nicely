@@ -1,0 +1,840 @@
+{
+  "Fixtures": {
+    "a.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCI+PHJlY3QgaWQ9ImJveCIgeD0iMiIgeT0iMyIgd2lkdGg9IjQiIGhlaWdodD0iNSIvPjxyZWN0IGlkPSJkb3QiIHg9IjgiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48L3N2Zz4K",
+    "cut.svg": "PHN2Zw==",
+    "kept.png": "b3JpZ2luYWw=",
+    "hide.css": "I2JveCB7ZGlzcGxheTpub25lfQ==",
+    "inch.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxaW4iIGhlaWdodD0iMTAiPjxyZWN0IGlkPSJib3giIHg9IjIiIHk9IjMiIHdpZHRoPSI0IiBoZWlnaHQ9IjUiLz48cmVjdCBpZD0iZG90IiB4PSI4IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PC9zdmc+Cg==",
+    "lang.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCI+PHJlY3QgaWQ9ImJveCIgc3lzdGVtTGFuZ3VhZ2U9ImZyIiB4PSIyIiB5PSIzIiB3aWR0aD0iNCIgaGVpZ2h0PSI1Ii8+PHJlY3QgaWQ9ImRvdCIgeD0iOCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjwvc3ZnPgo=",
+    "empty.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4K",
+    "a.svgz": "H4sICDxyMGsAA2Euc3ZnAF3NQQrCMBCF4b2nGN4BOmmrINLpYTQlCaiRdnDi7U1daHH3Fv/HG5ZnoHK73hdBVH2cmM2ssb7Jc+DOOce1AFnyGgVtB4pTClHrdhiHebooJS845wIqghq8BP1X7H/gAN4An/UDjn+g3TysYP0fd2+NL/3XqAAAAA==",
+    "cut.svgz": "H4sICDxyMGsAA2Euc3ZnAF3NQQrCMBCF4b2nGN4BOmmrINLpYTQlCaiRdnDi7U1daHH3Fv/HG5ZnoHK73hdBVH2cmM2ssb7Jc+DOOce1AFnyGgVtB4pTClHrdhiHebooJS845wIqghq8BP1X7H/gAN4An/UDjn+g3TysYP0fd2+NL/0=",
+    "corrupt.svgz": "H4sICDxyMGsAA2Euc3ZnAF3NQQrCMBCF4b2nGN4BOmmrINLpYTQlCaiRdnDi7U1daHH3Fv/HG5ZnoHK73hdBVH2cmM2ssb7Jc+DOOce1AFnyGgVtB4pTClHrdhiHebooJS845wIqghq8BP1X7H/gAN4An/UDjn+g3TysYP0fd28AAAAAqAAAAA=="
+  },
+  "Cases": [
+    {
+      "ID": "resvg",
+      "Assertions": [
+        {
+          "Job": "render",
+          "ID": "render",
+          "Args": [
+            "render",
+            "a.svg",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 21
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-plan",
+          "Args": [
+            "render",
+            "a.svg",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 21,
+              "dry_run": true
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-occupied",
+          "Args": [
+            "render",
+            "a.svg",
+            "kept.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-replace",
+          "Args": [
+            "render",
+            "a.svg",
+            "kept.png",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 21
+            },
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "drawing",
+          "ID": "drawing",
+          "Args": [
+            "drawing",
+            "a.svg",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 7,
+              "height": 5,
+              "visible_pixels": 21
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "drawing",
+          "ID": "drawing-plan",
+          "Args": [
+            "drawing",
+            "a.svg",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 7,
+              "height": 5,
+              "visible_pixels": 21,
+              "dry_run": true
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "drawing",
+          "ID": "drawing-occupied",
+          "Args": [
+            "drawing",
+            "a.svg",
+            "kept.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "drawing",
+          "ID": "drawing-replace",
+          "Args": [
+            "drawing",
+            "a.svg",
+            "kept.png",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 7,
+              "height": 5,
+              "visible_pixels": 21
+            },
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "object",
+          "ID": "object",
+          "Args": [
+            "object",
+            "a.svg",
+            "box",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 4,
+              "height": 5,
+              "visible_pixels": 20
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "object",
+          "ID": "object-plan",
+          "Args": [
+            "object",
+            "a.svg",
+            "box",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 4,
+              "height": 5,
+              "visible_pixels": 20,
+              "dry_run": true
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "object",
+          "ID": "object-occupied",
+          "Args": [
+            "object",
+            "a.svg",
+            "box",
+            "kept.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "object",
+          "ID": "object-replace",
+          "Args": [
+            "object",
+            "a.svg",
+            "box",
+            "kept.png",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 4,
+              "height": 5,
+              "visible_pixels": 20
+            },
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "page",
+          "ID": "page",
+          "Args": [
+            "page",
+            "a.svg",
+            "box",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 20
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "page",
+          "ID": "page-plan",
+          "Args": [
+            "page",
+            "a.svg",
+            "box",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 20,
+              "dry_run": true
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "page",
+          "ID": "page-occupied",
+          "Args": [
+            "page",
+            "a.svg",
+            "box",
+            "kept.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "page",
+          "ID": "page-replace",
+          "Args": [
+            "page",
+            "a.svg",
+            "box",
+            "kept.png",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 20
+            },
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "profile",
+          "ID": "profile",
+          "Args": [
+            "profile",
+            "a.svg",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 21,
+              "stages": 5
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "profile",
+          "ID": "profile-plan",
+          "Args": [
+            "profile",
+            "a.svg",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 21,
+              "stages": 5,
+              "dry_run": true
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "profile",
+          "ID": "profile-occupied",
+          "Args": [
+            "profile",
+            "a.svg",
+            "kept.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "profile",
+          "ID": "profile-replace",
+          "Args": [
+            "profile",
+            "a.svg",
+            "kept.png",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 21,
+              "stages": 5
+            },
+            "Files": {
+              "kept.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "width",
+          "Args": [
+            "render",
+            "a.svg",
+            "out.png",
+            "--width",
+            "24",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 24
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "height",
+          "Args": [
+            "render",
+            "a.svg",
+            "out.png",
+            "--height",
+            "30",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "height": 30
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "zoom",
+          "Args": [
+            "render",
+            "a.svg",
+            "out.png",
+            "--zoom",
+            "4",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 48,
+              "height": 40
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "dpi",
+          "Args": [
+            "render",
+            "inch.svg",
+            "out.png",
+            "--dpi",
+            "144",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 144
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "background",
+          "Args": [
+            "render",
+            "a.svg",
+            "out.png",
+            "--background",
+            "red",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "visible_pixels": 120
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "languages",
+          "Args": [
+            "render",
+            "lang.svg",
+            "out.png",
+            "--languages",
+            "fr",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "visible_pixels": 21
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "stylesheet",
+          "Args": [
+            "render",
+            "a.svg",
+            "out.png",
+            "--stylesheet",
+            "hide.css",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "visible_pixels": 1
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "bounds",
+          "ID": "bounds",
+          "Args": [
+            "bounds",
+            "a.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "x": 2,
+              "y": 3,
+              "width": 7,
+              "height": 5
+            }
+          }
+        },
+        {
+          "Job": "objects",
+          "ID": "objects",
+          "Args": [
+            "objects",
+            "a.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "fonts",
+          "ID": "fonts",
+          "Args": [
+            "fonts",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "families": 5
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-invalid",
+          "Args": [
+            "render",
+            "cut.svg",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RESVG_INPUT_INVALID",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "object",
+          "ID": "object-invalid",
+          "Args": [
+            "object",
+            "a.svg",
+            "absent",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RESVG_INPUT_INVALID",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "objects",
+          "ID": "objects-invalid",
+          "Args": [
+            "objects",
+            "empty.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RESVG_INPUT_INVALID"
+          }
+        },
+        {
+          "Job": "bounds",
+          "ID": "bounds-invalid",
+          "Args": [
+            "bounds",
+            "empty.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RESVG_INPUT_INVALID"
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "zero-width",
+          "Args": [
+            "render",
+            "a.svg",
+            "out.png",
+            "--width",
+            "0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "compressed",
+          "Args": [
+            "render",
+            "a.svgz",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "width": 12,
+              "height": 10,
+              "visible_pixels": 21
+            },
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "cut-compressed",
+          "Args": [
+            "render",
+            "cut.svgz",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RESVG_INPUT_INVALID",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "corrupt-compressed",
+          "Args": [
+            "render",
+            "corrupt.svgz",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "RESVG_INPUT_INVALID",
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

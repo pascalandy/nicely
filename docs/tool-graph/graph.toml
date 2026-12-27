@@ -467,7 +467,9 @@ command = "sudo pacman -S svgo"
 kind = "cli"
 collections = ["image"]
 evidence = "brew 22,525 (#612)"
-status = "candidate"
+status = "distilled"
+provider = "resvg"
+access = "open"
 
 [tool.resvg.install.macos]
 with = "brew"

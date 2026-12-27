@@ -1,0 +1,235 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "resvg"
+executable = "resvg"
+public_name = "resvg"
+version = "0.51.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.51.0"
+location = "sources/help.txt"
+sha256 = "740166b238ab253b555e07cb69c424d1ed6293da696c233dbb40c3b17e602b47"
+items = ["render", "drawing", "object", "page", "profile", "bounds", "objects", "fonts", "help", "version", "width", "height", "zoom", "dpi", "background", "languages", "stylesheet"]
+
+[[jobs]]
+id = "render"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "drawing"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "object"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "page"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "profile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bounds"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "objects"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fonts"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "render"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = []
+target = "result"
+job = "render"
+
+[[coverage]]
+id = "drawing"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = ["--export-area-drawing"]
+target = "result"
+job = "drawing"
+
+[[coverage]]
+id = "object"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = ["--export-id"]
+target = "result"
+job = "object"
+
+[[coverage]]
+id = "page"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = ["--export-id", "--export-area-page"]
+target = "result"
+job = "page"
+
+[[coverage]]
+id = "profile"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = ["--perf"]
+target = "result"
+job = "profile"
+
+[[coverage]]
+id = "bounds"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = ["--query-bbox"]
+target = "result"
+job = "bounds"
+
+[[coverage]]
+id = "objects"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = ["--query-all"]
+target = "result"
+job = "objects"
+
+[[coverage]]
+id = "fonts"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = ["--list-fonts"]
+target = "result"
+job = "fonts"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "resvg"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "width"
+source_id = "help"
+kind = "flag"
+source = "resvg"
+flags = ["--width"]
+target = "parameter"
+job = "render"
+name = "width"
+assertion = "width"
+
+[[coverage]]
+id = "height"
+source_id = "help"
+kind = "flag"
+source = "resvg"
+flags = ["--height"]
+target = "parameter"
+job = "render"
+name = "height"
+assertion = "height"
+
+[[coverage]]
+id = "zoom"
+source_id = "help"
+kind = "flag"
+source = "resvg"
+flags = ["--zoom"]
+target = "parameter"
+job = "render"
+name = "zoom"
+assertion = "zoom"
+
+[[coverage]]
+id = "dpi"
+source_id = "help"
+kind = "flag"
+source = "resvg"
+flags = ["--dpi"]
+target = "parameter"
+job = "render"
+name = "dpi"
+assertion = "dpi"
+
+[[coverage]]
+id = "background"
+source_id = "help"
+kind = "flag"
+source = "resvg"
+flags = ["--background"]
+target = "parameter"
+job = "render"
+name = "background"
+assertion = "background"
+
+[[coverage]]
+id = "languages"
+source_id = "help"
+kind = "flag"
+source = "resvg"
+flags = ["--languages"]
+target = "parameter"
+job = "render"
+name = "languages"
+assertion = "languages"
+
+[[coverage]]
+id = "stylesheet"
+source_id = "help"
+kind = "flag"
+source = "resvg"
+flags = ["--stylesheet"]
+target = "parameter"
+job = "render"
+name = "stylesheet"
+assertion = "stylesheet"

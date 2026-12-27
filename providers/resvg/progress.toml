@@ -1,0 +1,98 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "580df70a0a0a06ded0914a86ff3d7d616c460ac686d07da9e1d37da0e18a68d0"
+
+[[jobs]]
+id = "render"
+source = "resvg"
+flags = []
+class = "command"
+wave = 1
+command = "resvg render"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "drawing"
+source = "resvg"
+flags = ["--export-area-drawing"]
+class = "command"
+wave = 1
+command = "resvg drawing"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "object"
+source = "resvg"
+flags = ["--export-id"]
+class = "command"
+wave = 1
+command = "resvg object"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "page"
+source = "resvg"
+flags = ["--export-id", "--export-area-page"]
+class = "command"
+wave = 1
+command = "resvg page"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "profile"
+source = "resvg"
+flags = ["--perf"]
+class = "command"
+wave = 1
+command = "resvg profile"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "bounds"
+source = "resvg"
+flags = ["--query-bbox"]
+class = "command"
+wave = 1
+command = "resvg bounds"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "objects"
+source = "resvg"
+flags = ["--query-all"]
+class = "command"
+wave = 1
+command = "resvg objects"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "fonts"
+source = "resvg"
+flags = ["--list-fonts"]
+class = "command"
+wave = 1
+command = "resvg fonts"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "help"
+source = "resvg"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "resvg"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

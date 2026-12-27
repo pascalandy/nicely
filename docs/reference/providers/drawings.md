@@ -9,6 +9,7 @@ This page is part of [First-party providers](../providers.md).
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
 | `librsvg` | external | `rsvg-convert` | none | none | Convert SVG drawings to PNG, PDF, PostScript, EPS, or plain SVG | Distilled; verified with `just distill verify` |
+| `resvg` | external | `resvg` | none | none | Render SVG pages and objects as PNG, measure bounds and rendering time, and list fonts | Distilled; verified with `just distill verify` |
 | `potrace` | external | `potrace` | none | none | Trace black and white bitmaps into vector files, multipage documents, or smooth gray images | Distilled; verified with `just distill verify` |
 | `qrencode` | external | `qrencode` | none | none | Make QR Codes and Micro QR Codes as image files or terminal text, and split data over several codes | Distilled; verified with `just distill verify` |
 | `zbar` | external | `zbarimg` | none | none | Read QR codes and barcodes from local images, and extract the raw payload of a code | Distilled; verified with `just distill verify` |
