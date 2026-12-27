@@ -211,6 +211,8 @@
             "--deskew",
             "--sidecar",
             "words.txt",
+            "--output-type",
+            "pdf",
             "--json"
           ],
           "Expected": {

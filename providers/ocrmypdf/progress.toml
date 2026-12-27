@@ -85,7 +85,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:235"
+evidence = "providers/ocrmypdf/live.json:237"
 
 [[jobs]]
 id = "pages"
@@ -97,7 +97,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:293"
+evidence = "providers/ocrmypdf/live.json:295"
 
 [[jobs]]
 id = "archive"
@@ -109,7 +109,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:322"
+evidence = "providers/ocrmypdf/live.json:324"
 
 [[jobs]]
 id = "optimize"
@@ -121,7 +121,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:394"
+evidence = "providers/ocrmypdf/live.json:396"
 
 [[jobs]]
 id = "metadata"
@@ -133,7 +133,7 @@ wave = 1
 command = "ocrmypdf process"
 owner = "astra"
 tool_version = "17.16.0"
-evidence = "providers/ocrmypdf/live.json:418"
+evidence = "providers/ocrmypdf/live.json:420"
 
 [[jobs]]
 id = "plugin"
