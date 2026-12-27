@@ -164,7 +164,10 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, force bool) (
 		out = platform.FileOutput{Path: filepath.Join(dir, "preview.png")}
 	}
 	r.Bytes, err = out.Publish(run, verify)
-	if errors.Is(err, platform.ErrOutputChanged) || errors.Is(err, fs.ErrExist) {
+	if errors.Is(err, fs.ErrExist) {
+		return r, ErrOccupied
+	}
+	if errors.Is(err, platform.ErrOutputChanged) {
 		return r, ErrConflict
 	}
 	return r, err
@@ -172,13 +175,22 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, force bool) (
 
 // Observed diagnostics in sources/probes.txt. Unknown errors stay runtime failures.
 func classify(stderr string) error {
-	for _, pattern := range []string{"Error: provided data has a malformed GZip content", "Error: unexpected end of stream", "Error: SVG doesn't have '", "Error: the file has no valid ID", "Error: SVG has no content", "Error: unknown token at", "Error: expected '", "Error: the document does not have a root node"} {
-		if strings.HasPrefix(stderr, pattern) {
+	for line := range strings.SplitSeq(stderr, "\n") {
+		if !strings.HasPrefix(line, "Error: ") {
+			continue
+		}
+		if line == "Error: SVG has an invalid size." {
 			return ErrInput
 		}
-	}
-	if strings.Contains(stderr, "Error: failed to parse '") {
-		return ErrUsage
+		for _, pattern := range []string{"Error: provided data has a malformed GZip content", "Error: unexpected end of stream", "Error: SVG doesn't have '", "Error: the file has no valid ID", "Error: SVG has no content", "Error: unknown token at", "Error: expected '", "Error: the document does not have a root node"} {
+			if strings.HasPrefix(line, pattern) {
+				return ErrInput
+			}
+		}
+		if strings.HasPrefix(line, "Error: failed to parse '") {
+			return ErrUsage
+		}
+		break
 	}
 	return errReply
 }

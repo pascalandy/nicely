@@ -93,6 +93,10 @@ func TestRefusals(t *testing.T) {
 		exit   contract.ExitCode
 	}{
 		{"echo 'Error: unexpected end of stream.' >&2; exit 1", "RESVG_INPUT_INVALID", 2},
+		{"echo 'Error: SVG has an invalid size.' >&2; exit 1", "RESVG_INPUT_INVALID", 2},
+		{`echo "Warning (in usvg::parser::shapes:138): Rect 'z' has an invalid 'width' value. Skipped." >&2
+echo "Error: SVG doesn't have 'hid' ID." >&2; exit 1`, "RESVG_INPUT_INVALID", 2},
+		{"echo Warning >&2; echo 'Error: unknown failure' >&2; exit 1", contract.Runtime, 1},
 		{"echo other >&2; exit 1", contract.Runtime, 1},
 		{"echo truncated > \"$2\"; exit", contract.Runtime, 1},
 	} {
@@ -106,12 +110,28 @@ func TestRefusals(t *testing.T) {
 	providertest.Refuses(t, Provider, newCall(t, "render", nil, input, dir+"/out.png"), contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, dir)
 }
 
+func TestWarningOnSuccess(t *testing.T) {
+	dir := t.TempDir()
+	input := writeFile(t, dir+"/warn.svg", "<svg/>")
+	old := writeFile(t, dir+"/old.png", "old")
+	tool(t, `echo "Warning (in usvg::parser::image:112): 'missing.png' is not a path to an image." >&2`)
+	want := contract.Verdict{Lead: contract.Runtime, Exit: 1}
+	providertest.Refuses(t, Provider, newCall(t, "render", nil, input, dir+"/new.png"), want, dir)
+	providertest.Refuses(t, Provider, newCall(t, "render", flags{"force": "true"}, input, old), want, dir)
+}
+
 func TestCompetition(t *testing.T) {
 	dir := t.TempDir()
 	input := writeFile(t, dir+"/a.svg", "<svg/>")
-	output := writeFile(t, dir+"/old.png", "first")
+	output := dir + "/old.png"
 	tool(t, "echo other > '"+output+"'")
-	v, _ := run(t, newCall(t, "render", flags{"force": "true"}, input, output))
+	v, _ := run(t, newCall(t, "render", nil, input, output))
+	created, err := os.ReadFile(output)
+	if err != nil || v.Lead != contract.ConfirmationRequired || v.Exit != 2 || string(created) != "other\n" {
+		t.Fatal(v, string(created), err)
+	}
+	writeFile(t, output, "first")
+	v, _ = run(t, newCall(t, "render", flags{"force": "true"}, input, output))
 	data, _ := os.ReadFile(output)
 	if v.Lead != "RESVG_OUTPUT_CONFLICT" || v.Exit != 1 || string(data) != "other\n" {
 		t.Fatal(v, string(data))

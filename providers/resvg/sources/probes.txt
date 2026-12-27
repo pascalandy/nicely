@@ -173,3 +173,16 @@ rc=1
 trail.svg
 Error: unknown token at 2:1.
 rc=1
+zero_w.svg zero.png
+Error: SVG has an invalid size.
+exit=1
+--export-id=hid hidden.svg hidden.png
+Warning (in usvg::parser::shapes:138): Rect 'z' has an invalid 'width' value. Skipped.
+Error: SVG doesn't have 'hid' ID.
+exit=1
+--query-bbox hidden.svg
+Error: SVG has no content.
+exit=1
+warn.svg warn.png
+Warning (in usvg::parser::image:112): 'missing.png' is not a path to an image.
+exit=0
