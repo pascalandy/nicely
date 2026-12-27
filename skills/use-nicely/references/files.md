@@ -16,3 +16,4 @@
 | `rsync` | Back up a local folder or compare folders by content. Keep dated snapshots that share unchanged files. Create a small batch for a large file or folder update. |
 | `testdisk` | List the partitions of a raw disk image file with TestDisk, and save its log. |
 | `trashcli` | Move local files and folders to the trash instead of deleting them. |
+| `unison` | Synchronize two local folders in both directions. Skip conflicts, choose which side wins, or sync one path. |
