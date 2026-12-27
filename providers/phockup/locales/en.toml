@@ -1,0 +1,67 @@
+["phockup.summary"]
+description = "Phockup summary text"
+other = "Organize photos and videos by capture date"
+
+["phockup.preview"]
+description = "Phockup preview text"
+other = "Show planned copies without creating files"
+
+["phockup.copy"]
+description = "Phockup copy text"
+other = "Copy media into a new dated folder tree"
+
+["phockup.input"]
+description = "Phockup input text"
+other = "Folder containing regular photos and videos"
+
+["phockup.output"]
+description = "Phockup output text"
+other = "New folder outside the input tree"
+
+["phockup.date"]
+description = "Phockup date text"
+other = "Folder layout using YYYY, YY, MM, M, m, DD, DDD, U or W separated by / or -"
+
+["phockup.to"]
+description = "Phockup to text"
+other = "Last date to include (YYYY-MM-DD)"
+
+["phockup.invalid"]
+description = "Phockup invalid text"
+other = "Invalid media folder, destination or date"
+
+["phockup.fix"]
+description = "Phockup fix text"
+other = "Use regular media files, a new folder outside the source and ordered YYYY-MM-DD dates with a valid layout"
+
+["phockup.occupied"]
+description = "Phockup occupied text"
+other = "The output path already exists"
+
+["phockup.move"]
+description = "Phockup move text"
+other = "Choose a new destination"
+
+["phockup.runtime"]
+description = "Phockup runtime text"
+other = "Could not verify the Phockup result"
+
+["phockup.check"]
+description = "Phockup check text"
+other = "Check media metadata and separate files with colliding destinations"
+
+["phockup.line"]
+description = "Phockup line text"
+other = "{{.From}} → {{.To}}"
+
+["phockup.count"]
+description = "Phockup count text"
+other = "Files: {{.Total}}"
+
+["phockup.from"]
+description = "Phockup from text"
+other = "First date to include (YYYY-MM-DD)"
+
+["phockup.pending"]
+description = "Filesystem requirement for publishing a new album"
+other = "The destination filesystem must support renaming a folder without replacing an existing path."

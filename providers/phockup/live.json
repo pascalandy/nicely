@@ -1,0 +1,280 @@
+{
+  "Fixtures": {
+    "in/a.jpg": "/9j/4QB4RXhpZgAATU0AKgAAAAgAAgITAAMAAAABAAEAAIdpAAQAAAABAAAAJgAAAAAABJAAAAcAAAAEMDIzMpADAAIAAAAUAAAAXJEBAAcAAAAEAQIDAKABAAMAAAAB//8AAAAAAAAyMDI0OjAxOjAyIDAzOjA0OjA1AP/bAIQACAYGBwYFCAcHBwkJCAoMFA0MCwsMGRITDxQdGh8eHRocHCAkLicgIiwjHBwoNyksMDE0NDQfJzk9ODI8LjM0MgEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AACwgABAAEAQERAP/EANIAAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKCxAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/APn+v//Z",
+    "in/b.jpg": "/9j/4QB4RXhpZgAATU0AKgAAAAgAAgITAAMAAAABAAEAAIdpAAQAAAABAAAAJgAAAAAABJAAAAcAAAAEMDIzMpADAAIAAAAUAAAAXJEBAAcAAAAEAQIDAKABAAMAAAAB//8AAAAAAAAyMDI1OjAyOjAzIDA1OjA2OjA3AP/bAIQACAYGBwYFCAcHBwkJCAoMFA0MCwsMGRITDxQdGh8eHRocHCAkLicgIiwjHBwoNyksMDE0NDQfJzk9ODI8LjM0MgEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AACwgABAAEAQERAP/EANIAAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKCxAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/APn+v//Z",
+    "taken/": "",
+    "bad/x.jpg": "/9j/4QB4RXhpZgAATU0AKgAAAAgAAgITAAMAAAABAAEAAIdpAAQAAAABAAAAJgAAAAAABJAAAAcAAAAEMDIzMpADAAIAAAAUAAAAXJEBAAcAAAAEAQIDAKABAAMAAAAB//8AAAAAAAAyMDI0OjAxOjAyIDAzOjA0OjA1AP/bAIQACAYGBwYFCAcHBwkJCAoMFA0MCwsMGRITDxQdGh8eHRocHCAkLicgIiwjHBwoNyksMDE0NDQfJzk9ODI8LjM0MgEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AACwgABAAEAQERAP/EANIAAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKCxAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09Q==",
+    "nodate/test.jpg": "/9j/2wCEAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/AAAsIAAQABAEBEQD/xADSAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/aAAgBAQAAPwD5/r//2Q==",
+    "twins/a.jpg": "/9j/4QB4RXhpZgAATU0AKgAAAAgAAgITAAMAAAABAAEAAIdpAAQAAAABAAAAJgAAAAAABJAAAAcAAAAEMDIzMpADAAIAAAAUAAAAXJEBAAcAAAAEAQIDAKABAAMAAAAB//8AAAAAAAAyMDI0OjAxOjAyIDAzOjA0OjA1AP/bAIQACAYGBwYFCAcHBwkJCAoMFA0MCwsMGRITDxQdGh8eHRocHCAkLicgIiwjHBwoNyksMDE0NDQfJzk9ODI8LjM0MgEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AACwgABAAEAQERAP/EANIAAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKCxAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/APn+v//Z",
+    "twins/b.jpg": "/9j/4QB4RXhpZgAATU0AKgAAAAgAAgITAAMAAAABAAEAAIdpAAQAAAABAAAAJgAAAAAABJAAAAcAAAAEMDIzMpADAAIAAAAUAAAAXJEBAAcAAAAEAQIDAKABAAMAAAAB//8AAAAAAAAyMDI0OjAxOjAyIDAzOjA0OjA1AP/bAIQACAYGBwYFCAcHBwkJCAoMFA0MCwsMGRITDxQdGh8eHRocHCAkLicgIiwjHBwoNyksMDE0NDQfJzk9ODI8LjM0MgEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AACwgABAAEAQERAP/EANIAAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKCxAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/APn+v//Z"
+  },
+  "Cases": [
+    {
+      "ID": "album",
+      "Assertions": [
+        {
+          "Job": "copy",
+          "ID": "copy",
+          "Args": [
+            "copy",
+            "in",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "out/2024/01/02/20240102-030405.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              },
+              "out/2025/02/03/20250203-050607.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "preview",
+          "ID": "preview",
+          "Args": [
+            "preview",
+            "in",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "dry-run",
+          "Args": [
+            "copy",
+            "in",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "date",
+          "Args": [
+            "copy",
+            "in",
+            "out",
+            "--date",
+            "YYYY/MM",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "out/2024/01/20240102-030405.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              },
+              "out/2025/02/20250203-050607.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "from-date",
+          "Args": [
+            "copy",
+            "in",
+            "out",
+            "--from-date",
+            "2025-02-03",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out/2025/02/03/20250203-050607.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "to-date",
+          "Args": [
+            "copy",
+            "in",
+            "out",
+            "--to-date",
+            "2024-01-02",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out/2024/01/02/20240102-030405.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "preview",
+          "ID": "range",
+          "Args": [
+            "preview",
+            "in",
+            "out",
+            "--from-date",
+            "2024-02-01",
+            "--to-date",
+            "2024-12-31",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "occupied",
+          "Args": [
+            "copy",
+            "in",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "PHOCKUP_OCCUPIED",
+            "Files": {
+              "taken/": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "invalid",
+          "Args": [
+            "copy",
+            "in",
+            "out",
+            "--date",
+            "YYYY:MM",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "truncated",
+          "Args": [
+            "copy",
+            "bad",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "undated",
+          "Args": [
+            "copy",
+            "nodate",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out/unknown/test.jpg": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "collision",
+          "Args": [
+            "copy",
+            "twins",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "RUNTIME",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

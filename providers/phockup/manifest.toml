@@ -1,0 +1,93 @@
+format_version = 1
+contract_version = 1
+domain = "phockup"
+
+[programs.phockup]
+version = "1.13.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "ivandokov/contrib/phockup"] }
+
+[programs.exiftool]
+version = "13.68"
+probe = ["-ver"]
+install = { brew = ["brew", "install", "exiftool"], pacman = ["sudo", "pacman", "-S", "perl-image-exiftool"] }
+
+[programs.perl]
+version = "5.44.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "perl"], pacman = ["sudo", "pacman", "-S", "perl"] }
+
+[[errors]]
+code = "PHOCKUP_OCCUPIED"
+exit = 2
+commands = ["phockup copy", "phockup preview"]
+
+[[commands]]
+path = "phockup"
+summary = "phockup.summary"
+examples = ["ncly phockup preview inbox album"]
+
+[[commands]]
+path = "phockup preview"
+summary = "phockup.preview"
+examples = ["ncly phockup preview inbox album"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["phockup", "exiftool", "perl"] }
+args = [
+  { name = "input", required = true, summary = "phockup.input" },
+  { name = "output", required = true, summary = "phockup.output" },
+]
+flags = [
+  { name = "date", value = "layout", summary = "phockup.date" },
+  { name = "from-date", value = "date", summary = "phockup.from" },
+  { name = "to-date", value = "date", summary = "phockup.to" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "copies"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+copies = { type = "array", items = { type = "object", required = ["source", "destination"], properties = { source = { type = "string" }, destination = { type = "string" } } } }
+
+[[commands]]
+path = "phockup copy"
+summary = "phockup.copy"
+examples = ["ncly phockup copy inbox album --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["phockup", "exiftool", "perl"] }
+modes = { dry_run = true }
+args = [
+  { name = "input", required = true, summary = "phockup.input" },
+  { name = "output", required = true, summary = "phockup.output" },
+]
+flags = [
+  { name = "date", value = "layout", summary = "phockup.date" },
+  { name = "from-date", value = "date", summary = "phockup.from" },
+  { name = "to-date", value = "date", summary = "phockup.to" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "copies"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+copies = { type = "array", items = { type = "object", required = ["source", "destination"], properties = { source = { type = "string" }, destination = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["count", "copies", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+count = { type = "integer", minimum = 0 }
+copies = { type = "array", items = { type = "object", required = ["source", "destination"], properties = { source = { type = "string" }, destination = { type = "string" } } } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

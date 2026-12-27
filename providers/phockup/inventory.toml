@@ -1,0 +1,143 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "phockup"
+public_name = "phockup"
+executable = "phockup"
+version = "1.13.0"
+
+[[programs]]
+executable = "exiftool"
+version = "13.68"
+
+[[programs]]
+executable = "perl"
+version = "5.44.0*"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.13.0"
+location = "sources/help.txt"
+sha256 = "00f869c687a315aaa49b0798eec9e4b34b1cfebc6d373195c53293f07d79b4d0"
+items = ["copy", "preview", "move", "link", "help", "version", "date", "from-date", "to-date"]
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "preview"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "link"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "copy"
+source_id = "help"
+kind = "operation"
+source = "phockup"
+flags = []
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "preview"
+source_id = "help"
+kind = "operation"
+source = "phockup"
+flags = ["--dry-run"]
+target = "result"
+job = "preview"
+
+[[coverage]]
+id = "move"
+source_id = "help"
+kind = "operation"
+source = "phockup"
+flags = ["--move"]
+target = "result"
+job = "move"
+
+[[coverage]]
+id = "link"
+source_id = "help"
+kind = "operation"
+source = "phockup"
+flags = ["--link"]
+target = "result"
+job = "link"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "phockup"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "phockup"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "date"
+source_id = "help"
+kind = "flag"
+source = "phockup"
+flags = ["--date"]
+target = "parameter"
+job = "copy"
+name = "date"
+assertion = "date"
+
+[[coverage]]
+id = "from-date"
+source_id = "help"
+kind = "flag"
+source = "phockup"
+flags = ["--from-date"]
+target = "parameter"
+job = "copy"
+name = "from-date"
+assertion = "from-date"
+
+[[coverage]]
+id = "to-date"
+source_id = "help"
+kind = "flag"
+source = "phockup"
+flags = ["--to-date"]
+target = "parameter"
+job = "copy"
+name = "to-date"
+assertion = "to-date"

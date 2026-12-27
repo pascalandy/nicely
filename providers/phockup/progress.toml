@@ -1,0 +1,52 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "93ab5b6f08aaef4f4a544373ff50bad668802a000d73c8a1a81eb8c5bde336c2"
+
+[[jobs]]
+id = "copy"
+source = "phockup"
+flags = []
+class = "command"
+wave = 1
+command = "phockup copy"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "preview"
+source = "phockup"
+flags = ["--dry-run"]
+class = "command"
+wave = 1
+command = "phockup preview"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "move"
+source = "phockup"
+flags = ["--move"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "link"
+source = "phockup"
+flags = ["--link"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "help"
+source = "phockup"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "phockup"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

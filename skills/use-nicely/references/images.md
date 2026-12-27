@@ -14,4 +14,5 @@
 | `libheif` | Convert HEIC and AVIF photos. Extract frames, depth maps, or Exif metadata. |
 | `oxipng` | Make PNG images smaller without a change to their pixels, one by one or a whole folder. |
 | `pastel` | Convert colors, build palettes and simulate color blindness. |
+| `phockup` | Preview or copy photos and videos into dated folders, optionally for a date range. |
 | `pngquant` | Compress a PNG with fewer colors. |

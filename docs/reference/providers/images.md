@@ -20,4 +20,5 @@ This page is part of [First-party providers](../providers.md).
 | `libheif` | external | `heif-dec` | none | none | Convert HEIC, HEIF, and AVIF images, and take out their frames, tiles, depth maps, and metadata | Distilled; verified with `just distill verify` |
 | `oxipng` | external | `oxipng` | none | none | Make PNG images smaller without a change to their pixels, one by one or a whole folder | Distilled; verified with `just distill verify` |
 | `pastel` | external | `pastel` | none | none | Convert colors, build palettes and simulate color blindness | Distilled; verified with `just distill verify` |
+| `phockup` | external | `phockup`, `exiftool`, `perl` | none | none | Preview or copy photos and videos into dated folders | Distilled; verified with `just distill verify` |
 | `pngquant` | external | `pngquant` | none | none | Make local PNG images smaller with a palette and a limit on the loss of quality | Distilled; verified with `just distill verify` |

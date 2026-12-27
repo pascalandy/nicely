@@ -739,7 +739,8 @@ command = "sudo pacman -S gphoto2"
 kind = "cli"
 collections = ["photo"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "phockup"
 access = "open"
 
 [tool.phockup.install.macos]

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "2b7989a71dc1611b6d475ee372a2182f3c032ef77664cfef0a27c8334b4f5ac7"
+request = "copy into dated folders and preview. Leave out --move and --link"
+
+[[waves]]
+id = 1
+chosen = "copy into dated folders and preview. Leave out --move and --link"
+selected = ["copy", "preview"]

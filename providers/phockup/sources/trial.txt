@@ -1,0 +1,22 @@
+[2026-12-27 09:22:18] - [WARNING] - Dry-run phockup (does a trial run with no permanent changes)...
+[2026-12-27 09:22:18] - [WARNING] - Output directory 'out' does not exist, creating now
+[2026-12-27 09:22:18] - [INFO] - in/a.jpg => out/2024/01/02/20240102-030405.jpg
+[2026-12-27 09:22:18] - [INFO] - in/b.jpg => out/2025/02/03/20250203-050607.jpg
+[2026-12-27 09:22:18] - [INFO] - Processed 2 files in 0.15 seconds. Average Throughput: 13.65 files/second
+[2026-12-27 09:22:18] - [INFO] - Would have copied 2 files.
+[2026-12-27 09:22:18] - [WARNING] - Output directory 'out' does not exist, creating now
+[2026-12-27 09:22:18] - [INFO] - in/a.jpg => out/2024/01/02/20240102-030405.jpg
+[2026-12-27 09:22:18] - [INFO] - in/b.jpg => out/2025/02/03/20250203-050607.jpg
+[2026-12-27 09:22:18] - [INFO] - Processed 2 files in 0.14 seconds. Average Throughput: 14.07 files/second
+[2026-12-27 09:22:18] - [INFO] - Copied 2 files.
+[2026-12-27 09:22:18] - [WARNING] - Dry-run phockup (does a trial run with no permanent changes)...
+[2026-12-27 09:22:18] - [WARNING] - Output directory 'other' does not exist, creating now
+[2026-12-27 09:22:18] - [INFO] - in/a.jpg => in/a.jpg skipped: date 2024-01-02 03:04:05 is older than --from-date 2025-01-01 00:00:00
+[2026-12-27 09:22:18] - [INFO] - in/b.jpg => other/2025/02/20250203-050607.jpg
+[2026-12-27 09:22:18] - [INFO] - Processed 2 files in 0.14 seconds. Average Throughput: 14.10 files/second
+[2026-12-27 09:22:18] - [INFO] - Would have copied 1 files.
+[2026-12-27 09:22:18] - [WARNING] - Dry-run phockup (does a trial run with no permanent changes)...
+[2026-12-27 09:22:18] - [WARNING] - Output directory 'foo' does not exist, creating now
+[2026-12-27 09:22:19] - [INFO] - in/a.jpg => in/a.jpg skipped: date 2024-01-02 03:04:05 is newer than --to-date 2023-01-01 23:59:59
+[2026-12-27 09:22:19] - [INFO] - in/b.jpg => in/b.jpg skipped: date 2025-02-03 05:06:07 is newer than --to-date 2023-01-01 23:59:59
+[2026-12-27 09:22:19] - [INFO] - Processed 2 files in 0.19 seconds. Average Throughput: 10.47 files/second

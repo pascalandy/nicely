@@ -1,0 +1,21 @@
+[[facts]]
+kind = "sourced"
+statement = "Phockup copies local media by date without an account. This scope exposes default copy, preview, date layout and inclusive date bounds. Move and link are deferred. Delete options require move. Naming, metadata fallback, filtering by type, logging and traversal tuning remain at defaults."
+source = "sources/help.txt"
+revision = "1.13.0"
+read = "phockup --help"
+
+[[facts]]
+kind = "sourced"
+statement = "The CLI prints source and destination pairs and date skips on stderr. Parse these lines, check processing totals and verify staged bytes before publishing a new directory. Reject ambiguous preview collisions."
+source = "sources/trial.txt"
+revision = "1.13.0"
+read = "Synthetic dated JPEG runs with and without --dry-run"
+
+[[experiments]]
+command = "phockup in out --dry-run"
+result = "Exit 0 with two planned copies and no output folder."
+
+[[experiments]]
+command = "phockup in out"
+result = "Exit 0 with two files in separate dated directories."
