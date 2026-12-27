@@ -16,6 +16,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 const (
@@ -165,16 +167,18 @@ func checkProse(file, text string, codes map[string]bool) []string {
 		}
 	}
 	var header, block []string
-	var f fence
+	var reader markdown.Reader
 	lines := strings.Split(text, "\n")
 	for i, line := range lines {
 		n := i + 1
-		if opened := f.open != ""; f.in(line) {
-			switch {
-			case !opened:
+		l := reader.Next(line)
+		if l.Kind != markdown.Prose {
+			switch l.Kind {
+			case markdown.Open:
 				block, header = nil, nil
-			case f.open == "":
+			case markdown.Close:
 				envelopeCodes(strings.Join(block, "\n"), n-len(block), code)
+				block = nil
 			default:
 				block = append(block, line)
 			}
@@ -207,7 +211,7 @@ func checkProse(file, text string, codes map[string]bool) []string {
 		}
 	}
 	// A block that the file never closes runs to its end, as CommonMark says.
-	if f.open != "" {
+	if len(block) > 0 {
 		envelopeCodes(strings.Join(block, "\n"), len(lines)-len(block)+1, code)
 	}
 	return problems
