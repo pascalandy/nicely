@@ -1,0 +1,99 @@
+["espeakng.summary"]
+description = "eSpeak NG summary message"
+other = "Synthesize speech and inspect pronunciation with eSpeak NG"
+
+["espeakng.text"]
+description = "eSpeak NG text message"
+other = "Plain text to pronounce"
+
+["espeakng.voice"]
+description = "eSpeak NG voice message"
+other = "Installed voice name, such as fr"
+
+["espeakng.output"]
+description = "eSpeak NG output message"
+other = "Destination file"
+
+["espeakng.force"]
+description = "eSpeak NG force message"
+other = "Replace an existing file"
+
+["espeakng.invalid"]
+description = "eSpeak NG invalid message"
+other = "The text, voice, source files or destination are invalid."
+
+["espeakng.fix"]
+description = "eSpeak NG fix message"
+other = "Use text with letters or numbers, an exact installed voice, complete self-contained sources and a separate writable destination."
+
+["espeakng.runtime"]
+description = "eSpeak NG runtime message"
+other = "eSpeak NG failed or produced invalid output."
+
+["espeakng.retry"]
+description = "eSpeak NG retry message"
+other = "Check the local voice data, source syntax and output permissions."
+
+["espeakng.done"]
+description = "eSpeak NG done message"
+other = "Wrote {{.Bytes}} bytes to {{.Path}}."
+
+["espeakng.plan"]
+description = "eSpeak NG plan message"
+other = "Would write {{.Path}}."
+
+["espeakng.result"]
+description = "eSpeak NG result message"
+other = "{{.Text}}"
+
+["espeakng.voices"]
+description = "eSpeak NG voices message"
+other = "List installed voices"
+
+["espeakng.phonemes"]
+description = "eSpeak NG phonemes message"
+other = "Show phoneme mnemonics"
+
+["espeakng.ipa"]
+description = "eSpeak NG ipa message"
+other = "Show pronunciation in the International Phonetic Alphabet"
+
+["espeakng.trace"]
+description = "eSpeak NG trace message"
+other = "Trace pronunciation rules"
+
+["espeakng.render"]
+description = "eSpeak NG render message"
+other = "Write speech to a WAV file"
+
+["espeakng.split"]
+description = "eSpeak NG split message"
+other = "Write one-minute WAV segments to a ZIP archive"
+
+["espeakng.save"]
+description = "eSpeak NG save message"
+other = "Save phoneme mnemonics to a text file"
+
+["espeakng.dictionary"]
+description = "eSpeak NG dictionary message"
+other = "Compile en_list and en_rules into an English dictionary"
+
+["espeakng.debug"]
+description = "eSpeak NG debug message"
+other = "Compile an English dictionary with rule line numbers"
+
+["espeakng.intonations"]
+description = "eSpeak NG intonations message"
+other = "Compile intonation into a tune file"
+
+["espeakng.tables"]
+description = "eSpeak NG tables message"
+other = "Compile phonemes into a ZIP of phoneme tables"
+
+["espeakng.changed"]
+description = "A concurrent writer changed the destination"
+other = "The destination changed during processing. Its current contents were preserved."
+
+["espeakng.inspect"]
+description = "Recovery after a concurrent write"
+other = "Inspect the destination and choose a separate output path."

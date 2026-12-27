@@ -1,0 +1,283 @@
+format_version = 1
+contract_version = 1
+domain = "espeakng"
+
+[programs.espeak-ng]
+version = "1.52.0"
+install = { brew = ["brew", "install", "espeak-ng"], pacman = ["sudo", "pacman", "-S", "espeak-ng"] }
+
+[[commands]]
+path = "espeakng"
+summary = "espeakng.summary"
+
+[[commands]]
+path = "espeakng voices"
+summary = "espeakng.voices"
+examples = ["ncly espeakng voices"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "espeakng phonemes"
+summary = "espeakng.phonemes"
+examples = ["ncly espeakng phonemes hello"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+args = [{ name = "text", required = true, summary = "espeakng.text" }]
+flags = [{ name = "voice", value = "name", summary = "espeakng.voice" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "espeakng ipa"
+summary = "espeakng.ipa"
+examples = ["ncly espeakng ipa hello"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+args = [{ name = "text", required = true, summary = "espeakng.text" }]
+flags = [{ name = "voice", value = "name", summary = "espeakng.voice" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "espeakng trace"
+summary = "espeakng.trace"
+examples = ["ncly espeakng trace hello"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+args = [{ name = "text", required = true, summary = "espeakng.text" }]
+flags = [{ name = "voice", value = "name", summary = "espeakng.voice" }]
+
+[commands.result.schema]
+type = "object"
+required = ["text", "bytes"]
+[commands.result.schema.properties]
+text = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "espeakng render"
+summary = "espeakng.render"
+examples = ["ncly espeakng render hello result.wav --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+modes = { dry_run = true }
+args = [{ name = "text", required = true, summary = "espeakng.text" }, { name = "output", required = true, summary = "espeakng.output" }]
+flags = [{ name = "voice", value = "name", summary = "espeakng.voice" }, { name = "force", shorthand = "f", summary = "espeakng.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "espeakng split"
+summary = "espeakng.split"
+examples = ["ncly espeakng split hello result.zip --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+modes = { dry_run = true }
+args = [{ name = "text", required = true, summary = "espeakng.text" }, { name = "output", required = true, summary = "espeakng.output" }]
+flags = [{ name = "voice", value = "name", summary = "espeakng.voice" }, { name = "force", shorthand = "f", summary = "espeakng.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "espeakng save"
+summary = "espeakng.save"
+examples = ["ncly espeakng save hello result.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+modes = { dry_run = true }
+args = [{ name = "text", required = true, summary = "espeakng.text" }, { name = "output", required = true, summary = "espeakng.output" }]
+flags = [{ name = "voice", value = "name", summary = "espeakng.voice" }, { name = "force", shorthand = "f", summary = "espeakng.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "espeakng dictionary"
+summary = "espeakng.dictionary"
+examples = ["ncly espeakng dictionary result.dict --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+modes = { dry_run = true }
+args = [{ name = "output", required = true, summary = "espeakng.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "espeakng.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "espeakng debug"
+summary = "espeakng.debug"
+examples = ["ncly espeakng debug result.dict --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+modes = { dry_run = true }
+args = [{ name = "output", required = true, summary = "espeakng.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "espeakng.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "espeakng intonations"
+summary = "espeakng.intonations"
+examples = ["ncly espeakng intonations result.bin --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+modes = { dry_run = true }
+args = [{ name = "output", required = true, summary = "espeakng.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "espeakng.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "espeakng tables"
+summary = "espeakng.tables"
+examples = ["ncly espeakng tables result.zip --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["espeak-ng"] }
+modes = { dry_run = true }
+args = [{ name = "output", required = true, summary = "espeakng.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "espeakng.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

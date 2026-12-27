@@ -1,0 +1,33 @@
+[[facts]]
+kind = "sourced"
+statement = "Arch espeak-ng 1.52.0-1 provides eSpeak NG 1.52.0. Playback needs sound hardware. MBROLA voices are absent and no optional dependency or official mbrola package is listed."
+source = "sources/probes.txt"
+revision = "1.52.0-1"
+read = "pacman -Si espeak-ng mbrola, --voices=mb, --pho and ALSA diagnostics"
+
+[[facts]]
+kind = "sourced"
+statement = "Voice listing, mnemonic, IPA and trace output, phoneme files, WAV and split WAV synthesis and four data compilers are distinct results. Help (-h) and version are upkeep. --stdout transports the same WAV as -w. --load selects a local voice file. -q suppresses playback."
+source = "sources/help.txt and sources/manual.1"
+revision = "1.52.0"
+read = "Full option list and examples"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded interface: use plain text arguments and installed voices (-v). Omit alternate input and data sources (-f, --stdin, -b, --load, --path), playback device -d, tuning -a -g -k -l -p -P -s -z -D --punct --tie --sep, markup -m and --ssml-break. Use private --path for compilation. Package multiple outputs together. Compilers accept trusted self-contained source files only. Parse and validate text to compensate for no-machine-output and verify files after exit to catch exit-lies."
+
+[[experiments]]
+command = "espeak-ng -q --pho hello"
+result = "No output. Selecting mb-en1 fails with Error: The specified espeak-ng voice does not exist."
+
+[[experiments]]
+command = "espeak-ng --path=. --compile=en"
+result = "With private language data and synthetic en_list and en_rules, writes espeak-ng-data/en_dict. Debug mode adds rule line numbers."
+
+[[experiments]]
+command = "espeak-ng --path=. --compile=en (1.52.0, private language data)"
+result = "With only // empty in both files, stderr reports 0 entries and 0 rules, 0 groups (0). With hello ~~~~~ in en_list and .group a followed by a a in en_rules, stderr reports 1: Bad phoneme [~] (U+7e) in: hello  ~~~~~ and Error: Compile error."
+
+[[experiments]]
+command = "espeak-ng --path=. --compile-phonemes=phsource (1.52.0)"
+result = "With phoneme aa, nonsense and endphoneme on separate lines, stderr reports Compiled phonemes: 2 errors. followed by Error: Compile error."

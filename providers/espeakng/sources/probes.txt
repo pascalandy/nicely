@@ -1,0 +1,33 @@
+error: package 'mbrola' was not found
+Repository      : extra
+Name            : espeak-ng
+Version         : 1.52.0-1
+Description     : Multi-lingual software speech synthesizer
+Architecture    : x86_64
+URL             : https://github.com/espeak-ng/espeak-ng
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : espeak-ng-espeak
+Depends On      : pcaudiolib  libsonic
+Optional Deps   : None
+Conflicts With  : espeak-ng-espeak  espeak
+Replaces        : espeak-ng-espeak
+Download Size   : 7.24 MiB
+Installed Size  : 18.05 MiB
+Packager        : Alexander Epaneshnikov <alex19ep@archlinux.org>
+Build Date      : Thu Dec 12 14:35:51 2024
+Validated By    : SHA-256 Sum  Signature
+
+Pty Language       Age/Gender VoiceName          File                 Other Languages
+0
+Error: The specified espeak-ng voice does not exist.
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+error: No such file or directory
+ls: cannot access '/dev/snd': No such file or directory

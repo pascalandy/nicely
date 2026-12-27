@@ -1,0 +1,173 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "e17b3e0fe3ae3f15a9cbe0fd2e56ba7cd5f2ed57d2663fce7235718cc9bdb77e"
+
+[[jobs]]
+id = "voices"
+source = "espeak-ng"
+flags = ["--voices"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng voices"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "phonemes"
+source = "espeak-ng"
+flags = ["-x"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng phonemes"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "ipa"
+source = "espeak-ng"
+flags = ["--ipa"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng ipa"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "trace"
+source = "espeak-ng"
+flags = ["-X"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng trace"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "render"
+source = "espeak-ng"
+flags = ["-w"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng render"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "split"
+source = "espeak-ng"
+flags = ["--split"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng split"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "save"
+source = "espeak-ng"
+flags = ["--phonout"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng save"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "dictionary"
+source = "espeak-ng"
+flags = ["--compile"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng dictionary"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "debug"
+source = "espeak-ng"
+flags = ["--compile-debug"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng debug"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "intonations"
+source = "espeak-ng"
+flags = ["--compile-intonations"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng intonations"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "tables"
+source = "espeak-ng"
+flags = ["--compile-phonemes"]
+class = "command"
+wave = 1
+status = "tested"
+command = "espeakng tables"
+owner = "codex"
+tool_version = "1.52.0"
+evidence = "providers/espeakng/live.json"
+
+[[jobs]]
+id = "play"
+source = "espeak-ng"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Nicely, 90% et plus, full-send — Audible playback needs a connected audio device. ALSA found no card. See sources/probes.txt and rule 3 (connected device)."
+
+[[jobs]]
+id = "mbrola"
+source = "espeak-ng"
+flags = ["--pho"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "Nicely, 90% et plus, full-send — The installed build has no MBROLA voices. --pho produced zero bytes and Arch lists no MBROLA package. See sources/probes.txt and rule 2 (absent functionality)."
+
+[[jobs]]
+id = "help"
+source = "espeak-ng"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "espeak-ng"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "stdout"
+source = "espeak-ng"
+flags = ["--stdout"]
+status = "out-of-scope"
+reason = "duplicate"

@@ -1,0 +1,781 @@
+{
+  "Fixtures": {
+    "occupied": "a2VlcA==",
+    "en_list": "aGVsbG8gaEBsb1UK",
+    "en_rules": "Lmdyb3VwIGEKYSBhCg==",
+    "intonation": "dHVuZSBzMQpwcmVoZWFkIDIwIDMwCmVuZHR1bmUKdHVuZSBjMQpwcmVoZWFkIDIwIDMwCmVuZHR1bmUKdHVuZSBxMQpwcmVoZWFkIDIwIDMwCmVuZHR1bmUKdHVuZSBlMQpwcmVoZWFkIDIwIDMwCmVuZHR1bmUK",
+    "phonemes": "cGhvbmVtZSBhYQogdndsCiBsZW5ndGggMTAwCmVuZHBob25lbWUK"
+  },
+  "Cases": [
+    {
+      "ID": "speech",
+      "Assertions": [
+        {
+          "Job": "voices",
+          "ID": "voices",
+          "Args": [
+            "voices",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 10466
+            }
+          }
+        },
+        {
+          "Job": "phonemes",
+          "ID": "phonemes",
+          "Args": [
+            "phonemes",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 7
+            }
+          }
+        },
+        {
+          "Job": "ipa",
+          "ID": "ipa",
+          "Args": [
+            "ipa",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 11
+            }
+          }
+        },
+        {
+          "Job": "trace",
+          "ID": "trace",
+          "Args": [
+            "trace",
+            "hello",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 32
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render",
+          "Args": [
+            "render",
+            "hello",
+            "result.wav",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.wav": {
+                "Exists": true,
+                "Prefix": "52494646907b000057415645666d742010000000010001002256000044ac0000"
+              }
+            },
+            "Fields": {
+              "bytes": 31640
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-plan",
+          "Args": [
+            "render",
+            "hello",
+            "result.wav",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "result.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-occupied",
+          "Args": [
+            "render",
+            "hello",
+            "occupied",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split",
+          "Args": [
+            "split",
+            "This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. ",
+            "result.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.zip": {
+                "Exists": true,
+                "Prefix": "504b0304140008000800000000000000000000000000000000000d0000007370"
+              }
+            },
+            "Fields": {
+              "bytes": 2161173
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-plan",
+          "Args": [
+            "split",
+            "This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. ",
+            "result.zip",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "result.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-occupied",
+          "Args": [
+            "split",
+            "This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. ",
+            "occupied",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save",
+          "Args": [
+            "save",
+            "hello",
+            "result.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.txt": {
+                "Exists": true,
+                "Prefix": "68406c276f550a"
+              }
+            },
+            "Fields": {
+              "bytes": 7
+            }
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save-plan",
+          "Args": [
+            "save",
+            "hello",
+            "result.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "result.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save-occupied",
+          "Args": [
+            "save",
+            "hello",
+            "occupied",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "dictionary",
+          "ID": "dictionary",
+          "Args": [
+            "dictionary",
+            "result.dict",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.dict": {
+                "Exists": true,
+                "Prefix": "0004000013040000000000000000000000000000000000000000000000000000"
+              }
+            },
+            "Fields": {
+              "bytes": 1051
+            }
+          }
+        },
+        {
+          "Job": "dictionary",
+          "ID": "dictionary-plan",
+          "Args": [
+            "dictionary",
+            "result.dict",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "result.dict": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "dictionary",
+          "ID": "dictionary-occupied",
+          "Args": [
+            "dictionary",
+            "occupied",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "debug",
+          "ID": "debug",
+          "Args": [
+            "debug",
+            "result.dict",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.dict": {
+                "Exists": true,
+                "Prefix": "0004000013040000000000000000000000000000000000000000000000000000"
+              }
+            },
+            "Fields": {
+              "bytes": 1054
+            }
+          }
+        },
+        {
+          "Job": "debug",
+          "ID": "debug-plan",
+          "Args": [
+            "debug",
+            "result.dict",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "result.dict": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "debug",
+          "ID": "debug-occupied",
+          "Args": [
+            "debug",
+            "occupied",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "intonations",
+          "ID": "intonations",
+          "Args": [
+            "intonations",
+            "result.bin",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.bin": {
+                "Exists": true,
+                "Prefix": "733100000000000000000000000000000028180800000000141e00100000ff4e"
+              }
+            },
+            "Fields": {
+              "bytes": 272
+            }
+          }
+        },
+        {
+          "Job": "intonations",
+          "ID": "intonations-plan",
+          "Args": [
+            "intonations",
+            "result.bin",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "result.bin": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "intonations",
+          "ID": "intonations-occupied",
+          "Args": [
+            "intonations",
+            "occupied",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "tables",
+          "ID": "tables",
+          "Args": [
+            "tables",
+            "result.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.zip": {
+                "Exists": true,
+                "Prefix": "504b030414000800080000000000000000000000000000000000080000007068"
+              }
+            },
+            "Fields": {
+              "bytes": 896
+            }
+          }
+        },
+        {
+          "Job": "tables",
+          "ID": "tables-plan",
+          "Args": [
+            "tables",
+            "result.zip",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "result.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tables",
+          "ID": "tables-occupied",
+          "Args": [
+            "tables",
+            "occupied",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "phonemes",
+          "ID": "voice",
+          "Args": [
+            "phonemes",
+            "hello",
+            "--voice",
+            "fr",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 5
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-invalid",
+          "Args": [
+            "render",
+            "hello",
+            "bad.wav",
+            "--voice",
+            "missing-xyz",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "bad.wav": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "ipa",
+          "ID": "voice-ipa",
+          "Args": [
+            "ipa",
+            "hello",
+            "--voice",
+            "fr",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 7
+            }
+          }
+        },
+        {
+          "Job": "trace",
+          "ID": "voice-trace",
+          "Args": [
+            "trace",
+            "hello",
+            "--voice",
+            "fr",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 196
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "voice-render",
+          "Args": [
+            "render",
+            "hello",
+            "result.wav",
+            "--voice",
+            "fr",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.wav": {
+                "Exists": true,
+                "Prefix": "52494646da5f000057415645666d742010000000010001002256000044ac0000"
+              }
+            },
+            "Fields": {
+              "bytes": 24546
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "voice-split",
+          "Args": [
+            "split",
+            "This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. ",
+            "result.zip",
+            "--voice",
+            "fr",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.zip": {
+                "Exists": true,
+                "Prefix": "504b0304140008000800000000000000000000000000000000000d0000007370"
+              }
+            },
+            "Fields": {
+              "bytes": 2401546
+            }
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "voice-save",
+          "Args": [
+            "save",
+            "hello",
+            "result.txt",
+            "--voice",
+            "fr",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.txt": {
+                "Exists": true,
+                "Prefix": "456c276f0a"
+              }
+            },
+            "Fields": {
+              "bytes": 5
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-occupied-plan",
+          "Args": [
+            "render",
+            "hello",
+            "occupied",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-occupied-plan",
+          "Args": [
+            "split",
+            "This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. This is a test. ",
+            "occupied",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save-occupied-plan",
+          "Args": [
+            "save",
+            "hello",
+            "occupied",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "dictionary",
+          "ID": "dictionary-occupied-plan",
+          "Args": [
+            "dictionary",
+            "occupied",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "debug",
+          "ID": "debug-occupied-plan",
+          "Args": [
+            "debug",
+            "occupied",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "intonations",
+          "ID": "intonations-occupied-plan",
+          "Args": [
+            "intonations",
+            "occupied",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "tables",
+          "ID": "tables-occupied-plan",
+          "Args": [
+            "tables",
+            "occupied",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "occupied": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

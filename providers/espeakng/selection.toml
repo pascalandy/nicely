@@ -1,0 +1,11 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "627512271afc08668607325759414242ab0e18cb98f02867dd6ad3d92c0b18a3"
+request = "all"
+previous_sha256 = "e616971e1465c536848e8efd843945d535736970c88258ecee7d081bda7cc601"
+approval = "Pascal « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » « nicely ; oui, ajouter à la liste toute option oubliée si elle est déjà prouvée et si aucun contrôle ne change ». Alfred v7 rule 1 permits additive inventory corrections without removing functions. Neon high R1 approves adding sources, stdout duplication, voice coverage and precise reasons, pending R2 before delivery."
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["voices", "phonemes", "ipa", "trace", "render", "split", "save", "dictionary", "debug", "intonations", "tables"]

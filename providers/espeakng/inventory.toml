@@ -1,0 +1,338 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "espeak-ng"
+public_name = "espeakng"
+executable = "espeak-ng"
+version = "1.52.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.52.0"
+location = "sources/help.txt"
+sha256 = "9019c0454335f261b4067d920550a263446a84f2a2e4e423775266656b8134d9"
+items = ["voices", "phonemes", "ipa", "trace", "render", "split", "save", "dictionary", "debug", "intonations", "tables", "play", "mbrola", "help", "version", "voice", "stdout"]
+
+[[jobs]]
+id = "voices"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "phonemes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ipa"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "trace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "render"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "save"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dictionary"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "debug"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "intonations"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tables"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "play"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Nicely, 90% et plus, full-send — Audible playback needs a connected audio device. ALSA found no card. See sources/probes.txt and rule 3 (connected device)."
+
+[[jobs]]
+id = "mbrola"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "Nicely, 90% et plus, full-send — The installed build has no MBROLA voices. --pho produced zero bytes and Arch lists no MBROLA package. See sources/probes.txt and rule 2 (absent functionality)."
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "voices"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--voices"]
+target = "result"
+job = "voices"
+
+[[coverage]]
+id = "phonemes"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["-x"]
+target = "result"
+job = "phonemes"
+
+[[coverage]]
+id = "ipa"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--ipa"]
+target = "result"
+job = "ipa"
+
+[[coverage]]
+id = "trace"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["-X"]
+target = "result"
+job = "trace"
+
+[[coverage]]
+id = "render"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["-w"]
+target = "result"
+job = "render"
+
+[[coverage]]
+id = "split"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--split"]
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "save"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--phonout"]
+target = "result"
+job = "save"
+
+[[coverage]]
+id = "dictionary"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--compile"]
+target = "result"
+job = "dictionary"
+
+[[coverage]]
+id = "debug"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--compile-debug"]
+target = "result"
+job = "debug"
+
+[[coverage]]
+id = "intonations"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--compile-intonations"]
+target = "result"
+job = "intonations"
+
+[[coverage]]
+id = "tables"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--compile-phonemes"]
+target = "result"
+job = "tables"
+
+[[coverage]]
+id = "play"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = []
+target = "exclusion"
+job = "play"
+
+[[coverage]]
+id = "mbrola"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--pho"]
+target = "exclusion"
+job = "mbrola"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "voice"
+source_id = "help"
+kind = "flag"
+source = "espeak-ng"
+flags = ["-v"]
+target = "parameter"
+job = "phonemes"
+name = "voice"
+assertion = "voice"
+
+[[sources]]
+id = "manual"
+kind = "manual"
+revision = "1.52.0"
+location = "sources/manual.1"
+sha256 = "5627d8339058a203471e9802c82373dcbbf75a00c18bf69ae27c5971f2ca57f6"
+items = ["voice-ipa", "voice-trace", "voice-render", "voice-split", "voice-save"]
+
+[[sources]]
+id = "probes"
+kind = "docs"
+revision = "1.52.0"
+location = "sources/probes.txt"
+sha256 = "758261738454988dd3292a700b61c127d2d2fce1773a7e3931d63d2828ebfd3d"
+items = ["mbrola-probe"]
+
+[[coverage]]
+id = "voice-ipa"
+source_id = "manual"
+kind = "flag"
+source = "espeak-ng"
+flags = ["--ipa", "-v"]
+target = "parameter"
+job = "ipa"
+name = "voice"
+assertion = "voice-ipa"
+
+[[coverage]]
+id = "voice-trace"
+source_id = "manual"
+kind = "flag"
+source = "espeak-ng"
+flags = ["-X", "-v"]
+target = "parameter"
+job = "trace"
+name = "voice"
+assertion = "voice-trace"
+
+[[coverage]]
+id = "voice-render"
+source_id = "manual"
+kind = "flag"
+source = "espeak-ng"
+flags = ["-w", "-v"]
+target = "parameter"
+job = "render"
+name = "voice"
+assertion = "voice-render"
+
+[[coverage]]
+id = "voice-split"
+source_id = "manual"
+kind = "flag"
+source = "espeak-ng"
+flags = ["-w", "--split", "-v"]
+target = "parameter"
+job = "split"
+name = "voice"
+assertion = "voice-split"
+
+[[coverage]]
+id = "voice-save"
+source_id = "manual"
+kind = "flag"
+source = "espeak-ng"
+flags = ["-x", "--phonout", "-v"]
+target = "parameter"
+job = "save"
+name = "voice"
+assertion = "voice-save"
+
+[[jobs]]
+id = "stdout"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "stdout"
+source_id = "help"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--stdout"]
+target = "exclusion"
+job = "stdout"
+
+[[coverage]]
+id = "mbrola-probe"
+source_id = "probes"
+kind = "operation"
+source = "espeak-ng"
+flags = ["--pho"]
+target = "exclusion"
+job = "mbrola"
