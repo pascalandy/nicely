@@ -75,7 +75,7 @@ func (c claims) check(file, text string) []string {
 		}
 		cells, _ := tableRow(line, &header)
 		quiet := cells != nil
-		prose := markdown.CodeSpan.ReplaceAllString(line, "")
+		prose := markdown.WithoutCode(line)
 		kind, want := kindOf(line, prose, quiet)
 		note(cnt.read(file, i+1, kind, want))
 		if quiet {

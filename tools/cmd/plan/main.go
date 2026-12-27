@@ -201,7 +201,7 @@ func checkProse(file, text string, codes map[string]bool) []string {
 			}
 		}
 		for _, p := range prose {
-			for _, r := range markdown.CodeSpan.ReplaceAllString(p, "") {
+			for _, r := range markdown.WithoutCode(p) {
 				if plain, ok := plainForms[r]; ok {
 					problems = append(problems, fmt.Sprintf("%s:%d: the prose holds %c (U+%04X): write %s", file, n, r, r, plain))
 				}

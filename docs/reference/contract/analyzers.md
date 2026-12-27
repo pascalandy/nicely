@@ -48,6 +48,7 @@ It misses lookups through function variables, private wrappers with dynamic argu
 A fence starts with at least three backticks or tildes after at most three spaces.
 A closing line holds only the same marker, at least as long, and optional spaces or tabs.
 An unclosed block reaches the end of the file.
+Inline code ends at the next backtick run of the same length. A shorter run inside it exposes no link.
 The analyzer checks constant marker arguments of string operations in the documentation, repository, and tools checks.
 
 **callerenv.** Each check that copies the environment of its caller filters it in its own way.

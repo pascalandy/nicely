@@ -107,7 +107,7 @@ func guideProse(body string) string {
 	var prose strings.Builder
 	for l := range markdown.Lines(body) {
 		if l.Kind == markdown.Prose && !strings.HasPrefix(strings.TrimSpace(l.Raw), ">") {
-			prose.WriteString(markdown.CodeSpan.ReplaceAllString(l.Raw, ""))
+			prose.WriteString(markdown.WithoutCode(l.Raw))
 		}
 	}
 	return prose.String()

@@ -54,3 +54,13 @@ func TestFields(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestInlineCode(t *testing.T) {
+	const text = "``one `two` three`` and `four` plus ```unclosed"
+	if got := WithoutCode(text); got != " and  plus ```unclosed" {
+		t.Fatal(got)
+	}
+	if got := Codes(text); !slices.Equal(got, []string{"one `two` three", "four"}) {
+		t.Fatal(got)
+	}
+}

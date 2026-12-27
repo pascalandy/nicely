@@ -148,28 +148,30 @@ func extractSentences(file string, content []byte) []sentence {
 }
 
 // maskProse preserves line positions while hiding syntax from the sentence splitter.
-func maskProse(text string, re *regexp.Regexp, word bool) string {
-	return re.ReplaceAllStringFunc(text, func(s string) string {
-		b := []byte(s)
-		for i := range b {
+func maskProse(text string, labels map[int]string) string {
+	b := []byte(text)
+	mask := func(start, end int) {
+		for i := start; i < end; i++ {
 			if b[i] != '\n' {
 				b[i] = ' '
 			}
 		}
-		if word && len(b) > 0 {
-			b[0] = 'X'
-		}
-		return string(b)
-	})
+	}
+	for start, end := range markdown.CodeSpans(text) {
+		labels[start] = text[start:end]
+		mask(start, end)
+		b[start] = 'X'
+	}
+	for _, loc := range linkTarget.FindAllIndex(b, -1) {
+		mask(loc[0], loc[1])
+	}
+	return string(b)
 }
 
 func splitSentences(text string, first int) []sentence {
 	original := text
 	labels := map[int]string{}
-	for _, span := range markdown.CodeSpan.FindAllStringIndex(text, -1) {
-		labels[span[0]] = text[span[0]:span[1]]
-	}
-	text = maskProse(maskProse(text, markdown.CodeSpan, true), linkTarget, false)
+	text = maskProse(text, labels)
 	var found []sentence
 	start := 0
 	for _, boundary := range sentenceEnd.FindAllStringIndex(text, -1) {

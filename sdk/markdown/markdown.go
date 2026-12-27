@@ -90,15 +90,53 @@ func Cells(row string) []string {
 }
 
 var (
-	CodeSpan = regexp.MustCompile("`([^`]+)`")
-	Link     = regexp.MustCompile(`\]\(([^)\s]+)\)`)
+	backticks = regexp.MustCompile("`+")
+	Link      = regexp.MustCompile(`\]\(([^)\s]+)\)`)
 )
+
+// CodeSpans gives the byte range of each span, including its delimiters.
+func CodeSpans(text string) iter.Seq2[int, int] {
+	return func(yield func(int, int) bool) {
+		runs := backticks.FindAllStringIndex(text, -1)
+		// Index the next run of each width so unmatched markers never rescan a long line.
+		next := make([]int, len(runs))
+		byWidth := map[int]int{}
+		for i := len(runs) - 1; i >= 0; i-- {
+			width := runs[i][1] - runs[i][0]
+			next[i] = byWidth[width]
+			byWidth[width] = i
+		}
+		for i := 0; i < len(runs); i++ {
+			if closeAt := next[i]; closeAt != 0 {
+				if !yield(runs[i][0], runs[closeAt][1]) {
+					return
+				}
+				i = closeAt
+			}
+		}
+	}
+}
+
+// WithoutCode removes inline code from prose before checks read links and punctuation.
+func WithoutCode(text string) string {
+	var b strings.Builder
+	from := 0
+	for start, end := range CodeSpans(text) {
+		b.WriteString(text[from:start])
+		from = end
+	}
+	if from == 0 {
+		return text
+	}
+	b.WriteString(text[from:])
+	return b.String()
+}
 
 // Codes returns the code spans of a cell in document order.
 func Codes(cell string) []string {
 	var values []string
-	for _, m := range CodeSpan.FindAllStringSubmatch(cell, -1) {
-		values = append(values, m[1])
+	for start, end := range CodeSpans(cell) {
+		values = append(values, strings.Trim(cell[start:end], "`"))
 	}
 	return values
 }

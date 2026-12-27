@@ -90,7 +90,7 @@ func links(text string) []docLink {
 		if l.Kind != markdown.Prose {
 			continue
 		}
-		for _, match := range markdown.Link.FindAllStringSubmatch(markdown.CodeSpan.ReplaceAllString(l.Raw, ""), -1) {
+		for _, match := range markdown.Link.FindAllStringSubmatch(markdown.WithoutCode(l.Raw), -1) {
 			found = append(found, docLink{match[1], l.Number})
 		}
 	}
