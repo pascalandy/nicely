@@ -11,7 +11,9 @@ flags = []
 wave = 1
 command = "trafilatura extract"
 owner = "Codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.4.0"
+evidence = "providers/trafilatura/live.json"
 
 [[jobs]]
 id = "markdown"
@@ -21,7 +23,9 @@ flags = ["--markdown"]
 wave = 1
 command = "trafilatura extract"
 owner = "Codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.4.0"
+evidence = "providers/trafilatura/live.json"
 
 [[jobs]]
 id = "json"
@@ -31,7 +35,9 @@ flags = ["--json"]
 wave = 1
 command = "trafilatura extract"
 owner = "Codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.4.0"
+evidence = "providers/trafilatura/live.json"
 
 [[jobs]]
 id = "xml"
@@ -41,7 +47,9 @@ flags = ["--xml"]
 wave = 1
 command = "trafilatura extract"
 owner = "Codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.4.0"
+evidence = "providers/trafilatura/live.json"
 
 [[jobs]]
 id = "xmltei"
@@ -51,7 +59,9 @@ flags = ["--xmltei"]
 wave = 1
 command = "trafilatura extract"
 owner = "Codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.4.0"
+evidence = "providers/trafilatura/live.json"
 
 [[jobs]]
 id = "csv"
@@ -61,7 +71,9 @@ flags = ["--csv"]
 wave = 1
 command = "trafilatura extract"
 owner = "Codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.4.0"
+evidence = "providers/trafilatura/live.json"
 
 [[jobs]]
 id = "html"
@@ -71,7 +83,9 @@ flags = ["--html"]
 wave = 1
 command = "trafilatura extract"
 owner = "Codex"
-status = "implemented"
+status = "tested"
+tool_version = "2.4.0"
+evidence = "providers/trafilatura/live.json"
 
 [[jobs]]
 id = "url"
