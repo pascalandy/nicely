@@ -9,7 +9,7 @@ import (
 )
 
 func TestPrivatePublication(t *testing.T) {
-	for _, phase := range []string{"control", "probe", "work", "companion"} {
+	for _, phase := range []string{"control", "linked", "probe", "work", "companion"} {
 		t.Run(phase, func(t *testing.T) {
 			dir := t.TempDir()
 			input := dir + "/in.mkv"
@@ -20,7 +20,15 @@ func TestPrivatePublication(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			ctx, err := platform.PrepareOutputs(t.Context(), []string{output, companion})
+			if phase == "linked" {
+				if err := os.Rename(output, dir+"/previous"); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.Symlink("previous", output); err != nil {
+					t.Fatal(err)
+				}
+			}
+			ctx, err := platform.PrepareOutputs(t.Context(), nil, dir)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -48,7 +56,12 @@ echo result > "${out%/*}/frame-02.png"
 			t.Setenv("PATH", bin)
 			_, err = NewDirect().VideoFrames(ctx, VideoFramesReq{Input: input, Output: dir + "/frame-%02d.png"})
 			want, second := "original", "original"
-			if phase == "control" {
+			if phase == "linked" {
+				if data, e := os.ReadFile(dir + "/previous"); e != nil || string(data) != "original" {
+					t.Fatalf("link target: %q %v", data, e)
+				}
+			}
+			if phase == "control" || phase == "linked" {
 				if err != nil {
 					t.Fatal(err)
 				}

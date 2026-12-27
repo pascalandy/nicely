@@ -49,15 +49,15 @@ func (c *Client) writeFrames(ctx context.Context, w writeInvocation) (WriteResul
 			dest = name
 		}
 		old := before[name]
-		if old != nil {
-			if w.common.NoOverwrite {
-				return WriteResult{}, platform.ErrOutputChanged
-			}
+		if old != nil && w.common.NoOverwrite {
+			return WriteResult{}, platform.ErrOutputChanged
+		}
+		if old != nil && old.Mode().IsRegular() {
 			if err := os.Chmod(path, old.Mode().Perm()); err != nil {
 				return WriteResult{}, err
 			}
 		}
-		files = append(files, platform.StagedFile{Stage: path, Path: dest, Before: old})
+		files = append(files, platform.StagedFile{Stage: path, Path: dest, Before: old, ReplaceLink: true})
 		result.Outputs = append(result.Outputs, dest)
 	}
 	if len(files) == 0 {
