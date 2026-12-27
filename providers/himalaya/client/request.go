@@ -25,6 +25,8 @@ type Request struct {
 	output            platform.FileOutput
 }
 
+var messageID = regexp.MustCompile(`^[^./\\\p{C}\s-][^/\\\p{C}]*$`)
+
 var name = regexp.MustCompile(`^[a-zA-Z0-9_][a-zA-Z0-9_ .,@:+-]*$`)
 
 func fail(c provider.Call, code contract.Code, msg, hint string) *contract.Outcome {
@@ -58,13 +60,13 @@ func Prepare(ctx context.Context, c provider.Call, manifest []byte) (Request, *c
 	if err != nil || !info.IsDir() {
 		return r, invalid(c)
 	}
-	if !r.arguments(c) {
+	if !r.arguments(c) || !r.validMailboxes(c) {
 		return r, invalid(c)
 	}
 	if r.Extract {
 		if err := r.output.Check(); err != nil {
 			if errors.Is(err, fs.ErrExist) {
-				return r, fail(c, contract.ConfirmationRequired, "occupied", "new")
+				return r, fail(c, "HIMALAYA_OCCUPIED", "occupied", "new")
 			}
 			return r, invalid(c)
 		}
@@ -85,7 +87,7 @@ func (r *Request) arguments(c provider.Call) bool {
 		}
 		a = a[1:]
 	}
-	if len(a) > 0 && r.op != "message compose" && r.op != "message add" && r.op != "envelope search" && !name.MatchString(a[0]) {
+	if len(a) > 0 && r.op != "message compose" && r.op != "message add" && r.op != "envelope search" && !messageID.MatchString(a[0]) {
 		return false
 	}
 	switch r.op {
@@ -94,7 +96,7 @@ func (r *Request) arguments(c provider.Call) bool {
 	case "envelope search":
 		args = append(args, "--", a[0])
 	case "message add":
-		if platform.CheckRegularInput(a[0]) != nil {
+		if platform.CheckRegularInput(a[0]) != nil || !validMail(a[0], false) {
 			return false
 		}
 		args = append(args, "--", platform.FileArg(a[0]))

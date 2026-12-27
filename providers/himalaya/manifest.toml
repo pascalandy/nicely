@@ -8,6 +8,11 @@ version = "2.2.1"
 probe = ["--version"]
 install = { brew = ["brew", "install", "himalaya"], pacman = ["sudo", "pacman", "-S", "himalaya"] }
 
+[[errors]]
+code = "HIMALAYA_OCCUPIED"
+exit = 2
+commands = ["himalaya attachment download"]
+
 [[commands]]
 path = "himalaya"
 summary = "himalaya.summary"

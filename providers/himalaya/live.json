@@ -1460,6 +1460,25 @@
               }
             }
           }
+        },
+        {
+          "Job": "attachment-download",
+          "ID": "attachment-occupied",
+          "Args": [
+            "attachment",
+            "download",
+            "mbox",
+            "boxes",
+            "inbox",
+            "w2dwf5o4gj75yaaz",
+            "3",
+            "letter.eml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HIMALAYA_OCCUPIED"
+          }
         }
       ]
     }

@@ -26,14 +26,15 @@ func (r Request) extract(ctx context.Context, c provider.Call, dir string) (resu
 	}
 	var filename string
 	var size float64
+	var sized bool
 	for _, entry := range metadata["attachments"].([]any) {
 		item := entry.(result)
 		if item["id"] == c.Args[4] {
 			filename, _ = item["filename"].(string)
-			size, _ = item["size"].(float64)
+			size, sized = item["size"].(float64)
 		}
 	}
-	if filename == "" || filename == "." || filename == ".." || strings.ContainsAny(filename, "/\\") || size <= 0 {
+	if filename == "" || filename == "." || filename == ".." || strings.ContainsAny(filename, "/\\") || !sized || size < 0 {
 		return nil, 0, invalid(c)
 	}
 	stage := filepath.Join(dir, "parts")
@@ -57,19 +58,32 @@ func (r Request) extract(ctx context.Context, c provider.Call, dir string) (resu
 	if err != nil || float64(len(payload)) != size {
 		return nil, 0, runtimeFailure(c)
 	}
-	_, err = r.output.Publish(func(dst string) error { return os.WriteFile(dst, payload, 0o600) }, func(reader io.Reader) error {
-		actual, err := io.ReadAll(reader)
-		if err == nil && !bytes.Equal(payload, actual) {
-			return io.ErrUnexpectedEOF
-		}
-		return err
-	})
+	err = r.publish(payload)
 	if errors.Is(err, fs.ErrExist) {
-		return nil, 0, fail(c, contract.ConfirmationRequired, "occupied", "new")
+		return nil, 0, fail(c, "HIMALAYA_OCCUPIED", "occupied", "new")
 	}
 	if err != nil {
 		return nil, 0, runtimeFailure(c)
 	}
 	item["path"] = r.output.Path
 	return data, n, nil
+}
+
+func (r Request) publish(payload []byte) error {
+	if len(payload) == 0 {
+		// FileOutput.Publish requires nonempty data. Exclusive creation commits the entire empty file.
+		f, err := os.OpenFile(r.output.Path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+		if err != nil {
+			return err
+		}
+		return f.Close()
+	}
+	_, err := r.output.Publish(func(dst string) error { return os.WriteFile(dst, payload, 0o600) }, func(reader io.Reader) error {
+		actual, err := io.ReadAll(reader)
+		if err == nil && !bytes.Equal(payload, actual) {
+			return io.ErrUnexpectedEOF
+		}
+		return err
+	})
+	return err
 }
