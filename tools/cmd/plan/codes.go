@@ -38,7 +38,7 @@ func knownCodes(root string) (map[string]bool, error) {
 		}
 		section := ""
 		var header []string
-		var reader markdown.Reader
+		reader := markdown.NewReader(string(data))
 		for line := range strings.Lines(string(data)) {
 			// A table in an example, such as a fenced Markdown block, defines no code.
 			l := reader.Next(line)

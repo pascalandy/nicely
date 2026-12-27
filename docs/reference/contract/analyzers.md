@@ -45,11 +45,15 @@ The offline program check reads direct calls to `runner.Lookup`, `runner.CheckPr
 It misses lookups through function variables, private wrappers with dynamic arguments, and programs resolved by another process.
 
 **markdownreader.** Repository checks read ATX headings and fenced code with the same line reader.
-A fence starts with at least three backticks or tildes after at most three spaces.
+Goldmark reads fence indentation within each list item or quote and ignores fence markers inside HTML comments.
+The table extension keeps escaped pipes inside their cells.
+Only a complete shell block at the document root supplies release installation commands.
 A closing line holds only the same marker, at least as long, and optional spaces or tabs.
 An unclosed block reaches the end of the file.
 Inline code ends at the next backtick run of the same length. A shorter run inside it exposes no link.
 The analyzer checks constant marker arguments of string operations in the documentation, repository, and tools checks.
+It reports fence prefixes and heading patterns. A single hash followed by a space can introduce a shell comment.
+For a marker in another format, add `// markdownreader: reason` on the line that uses it.
 
 **callerenv.** Each check that copies the environment of its caller filters it in its own way.
 Each new caller setting then needs a fix in each copy, as 17 past corrections did.

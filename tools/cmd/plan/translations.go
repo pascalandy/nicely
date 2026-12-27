@@ -207,7 +207,7 @@ func checkTranslations(root string) ([]string, error) {
 func outline(text string) (string, []int) {
 	var code strings.Builder
 	var headings []int
-	var reader markdown.Reader
+	reader := markdown.NewReader(text)
 	for line := range strings.SplitSeq(text, "\n") {
 		l := reader.Next(line)
 		if l.Kind != markdown.Prose {

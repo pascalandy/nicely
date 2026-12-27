@@ -5,6 +5,13 @@ import (
 	"iter"
 	"regexp"
 	"strings"
+
+	"github.com/yuin/goldmark"
+	"github.com/yuin/goldmark/ast"
+	"github.com/yuin/goldmark/extension"
+	"github.com/yuin/goldmark/parser"
+	"github.com/yuin/goldmark/text"
+	"github.com/yuin/goldmark/util"
 )
 
 // A Line retains its source text, including any line ending.
@@ -30,63 +37,100 @@ const (
 // Section reports a heading that starts or ends a section at depth.
 func (l Line) Section(depth int) bool { return l.Level > 0 && l.Level <= depth }
 
-// Lines reads source lines in order, including quoted lines as ordinary text.
-func Lines(text string) iter.Seq[Line] {
+// Lines yields each physical source line once.
+func Lines(source string) iter.Seq[Line] {
 	return func(yield func(Line) bool) {
-		var r Reader
-		for raw := range strings.Lines(text) {
-			if !yield(r.Next(raw)) {
+		for _, l := range parse(source) {
+			if l.Raw != "" && !yield(l) {
 				return
 			}
 		}
 	}
 }
 
-// A Reader tracks one document. Its zero value starts outside code.
+// Reader follows one document. Use NewReader when the complete source is available.
 type Reader struct {
-	number int
-	marker string
+	lines  []Line
+	offset int
+	prefix strings.Builder
 }
 
-// Next reads one line with or without its line ending.
+func NewReader(source string) Reader { return Reader{lines: parse(source)} }
+
+// Next preserves the caller's line ending. A zero Reader parses the prefix seen so far.
 func (r *Reader) Next(raw string) Line {
-	r.number++
-	l := Line{Raw: raw, Number: r.number}
-	text := strings.TrimLeft(raw, " ")
-	if r.marker != "" {
-		l.Kind = Body
-	}
-	if len(raw)-len(text) > 3 || text == "" || !strings.ContainsAny(text[:1], "#~`") {
-		return l
-	}
-	mark := text[:1]
-	n := len(text) - len(strings.TrimLeft(text, mark))
-	tail := strings.Trim(text[n:], " \t\r\n")
-	switch {
-	case r.marker != "":
-		if strings.HasPrefix(text, r.marker) && tail == "" {
-			l.Kind = Close
-			r.marker = ""
+	lines := r.lines
+	if lines == nil {
+		r.prefix.WriteString(raw)
+		if !strings.HasSuffix(raw, "\n") {
+			r.prefix.WriteByte('\n')
 		}
-	case n >= 3 && (mark == "~" || mark == "`" && !strings.Contains(tail, "`")):
-		r.marker = text[:n]
-		l.Kind = Open
-		l.Info = tail
-	case mark == "#" && n <= 6 && (len(text) == n || strings.ContainsAny(text[n:n+1], " \t\r\n")):
-		l.Level = n
-		l.Title = tail
+		lines = parse(r.prefix.String())
 	}
-	return l
+	line := lines[r.offset]
+	r.offset++
+	line.Raw = raw
+	return line
 }
 
-// Cells splits a pipe-delimited row, retaining empty cells at either edge.
-func Cells(row string) []string {
-	row = strings.TrimSpace(row)
-	parts := strings.Split(strings.TrimSuffix(strings.TrimPrefix(row, "|"), "|"), "|")
-	for i := range parts {
-		parts[i] = strings.TrimSpace(parts[i])
+// Goldmark drops fence delimiters from the AST, including both lines of an empty block.
+// Capture their positions while Goldmark resolves the enclosing lists, quotes and HTML.
+type blocks struct{ parser.BlockParser }
+
+var lineKey = parser.NewContextKey()
+
+// Register ahead of the default ATX and fence parsers, at priorities 600 and 700.
+var document = goldmark.New(goldmark.WithExtensions(extension.Table), goldmark.WithParserOptions(parser.WithBlockParsers(
+	util.Prioritized(blocks{parser.NewATXHeadingParser()}, 599),
+	util.Prioritized(blocks{parser.NewFencedCodeBlockParser()}, 699),
+)))
+
+func (f blocks) Open(parent ast.Node, r text.Reader, ctx parser.Context) (ast.Node, parser.State) {
+	i, _ := r.Position()
+	node, state := f.BlockParser.Open(parent, r, ctx)
+	lines := ctx.Get(lineKey).([]Line)
+	switch block := node.(type) {
+	case *ast.Heading:
+		if parent.Kind() == ast.KindDocument {
+			lines[i].Level = block.Level
+			if block.Lines().Len() > 0 {
+				seg := block.Lines().At(0)
+				lines[i].Title = strings.TrimSpace(string(seg.Value(r.Source())))
+			}
+		}
+	case *ast.FencedCodeBlock:
+		lines[i].Kind = Open
+		if block.Info != nil && parent.Kind() == ast.KindDocument {
+			lines[i].Info = string(block.Info.Segment.Value(r.Source()))
+		}
 	}
-	return parts
+	return node, state
+}
+
+func (f blocks) Continue(node ast.Node, r text.Reader, ctx parser.Context) parser.State {
+	i, _ := r.Position()
+	state := f.BlockParser.Continue(node, r, ctx)
+	if node.Kind() != ast.KindFencedCodeBlock {
+		return state
+	}
+	lines := ctx.Get(lineKey).([]Line)
+	lines[i].Kind = Body
+	if state == parser.Close {
+		lines[i].Kind = Close
+	}
+	return state
+}
+
+func parse(source string) []Line {
+	parts := strings.SplitAfter(source, "\n")
+	lines := make([]Line, len(parts))
+	for i, raw := range parts {
+		lines[i] = Line{Number: i + 1, Raw: raw}
+	}
+	ctx := parser.NewContext()
+	ctx.Set(lineKey, lines)
+	document.Parser().Parse(text.NewReader([]byte(source)), parser.WithContext(ctx))
+	return lines
 }
 
 var (

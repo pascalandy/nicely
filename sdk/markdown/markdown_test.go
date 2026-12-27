@@ -64,3 +64,17 @@ func TestInlineCode(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestTableSource(t *testing.T) {
+	for row, want := range map[string][]string{
+		"| a \\| b | c |": {"a \\| b", "c"},
+		"| left ||":       {"left", ""},
+		"| | x |":         {"", "x"},
+		"| a | b \\|":     {"a", "b \\|"},
+		"| `a\\|b` | c |": {"`a\\|b`", "c"},
+	} {
+		if got := Cells(row); !slices.Equal(got, want) {
+			t.Errorf("%s: %q want %q", row, got, want)
+		}
+	}
+}

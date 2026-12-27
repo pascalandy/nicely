@@ -53,6 +53,9 @@ func extractSentences(file string, content []byte) []sentence {
 		paragraph = append(paragraph, text)
 	}
 	var reader markdown.Reader
+	if ext == ".md" {
+		reader = markdown.NewReader(string(content))
+	}
 	front, html := false, false
 	comments := map[int]bool{}
 	if ext == ".go" {
@@ -94,6 +97,7 @@ func extractSentences(file string, content []byte) []sentence {
 			appendLine(text, i+1)
 			continue
 		}
+		l := reader.Next(line)
 		for {
 			quoted := strings.TrimLeft(line, " \t")
 			if !strings.HasPrefix(quoted, ">") {
@@ -115,7 +119,7 @@ func extractSentences(file string, content []byte) []sentence {
 			continue
 		}
 		// A link reference definition, as in a rule index, is no prose.
-		if l := reader.Next(line); l.Kind != markdown.Prose || text == "" || l.Level != 0 || refDefinition.MatchString(text) {
+		if l.Kind != markdown.Prose || text == "" || l.Level != 0 || refDefinition.MatchString(text) {
 			flush()
 			continue
 		}

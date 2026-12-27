@@ -137,7 +137,7 @@ func readRules(root, file, text string, index *ruleIndex, named map[string]bool,
 	var problems []string
 	refs := definitions(text)
 	var header []string
-	var reader markdown.Reader
+	reader := markdown.NewReader(text)
 	for i, line := range strings.Split(text, "\n") {
 		n := i + 1
 		if reader.Next(line).Kind != markdown.Prose {
@@ -226,7 +226,7 @@ func supportCode(root string) map[string]bool {
 // definitions maps each reference of text, outside code, to its target.
 func definitions(text string) map[string]string {
 	refs := map[string]string{}
-	var reader markdown.Reader
+	reader := markdown.NewReader(text)
 	for line := range strings.Lines(text) {
 		if reader.Next(line).Kind != markdown.Prose {
 			continue

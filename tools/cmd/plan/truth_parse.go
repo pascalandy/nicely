@@ -72,7 +72,7 @@ func readProviderPages(root string) (map[string]providerEntry, []string, error) 
 // names each provider that has a second row there.
 func parseProviderTable(text string) (map[string]providerEntry, []string) {
 	var header []string
-	var reader markdown.Reader
+	reader := markdown.NewReader(text)
 	inSection := false
 	var out map[string]providerEntry
 	var twice []string
@@ -129,7 +129,7 @@ func parseProviderTable(text string) (map[string]providerEntry, []string) {
 // parseSkillTable reads the Bundled skills table from docs/reference/commands.md.
 func parseSkillTable(text string) map[string]bool {
 	var header []string
-	var reader markdown.Reader
+	reader := markdown.NewReader(text)
 	inSection := false
 	var out map[string]bool
 	for line := range strings.Lines(text) {

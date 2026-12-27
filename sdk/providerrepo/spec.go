@@ -138,7 +138,7 @@ var (
 func SpecLines(spec string) []SpecLine {
 	lines := strings.Split(spec, "\n")
 	found := make([]SpecLine, 0, len(lines))
-	var reader markdown.Reader
+	reader := markdown.NewReader(spec)
 	part := ""
 	for i, text := range lines {
 		l := SpecLine{Number: i + 1}

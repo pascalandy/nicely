@@ -34,3 +34,32 @@ func TestMarkdownRules(t *testing.T) {
 		t.Fatal(n, p)
 	}
 }
+
+func TestHiddenInstall(t *testing.T) {
+	const example = "## Install\n\n<!--\n~~~sh\nhidden\n~~~\n-->\n"
+	if got, err := releaseInstallBlock([]byte(example)); err == nil {
+		t.Fatalf("accepted hidden script %q", got)
+	}
+	if got, err := releaseInstallBlock([]byte(example + "\n~~~sh\nvisible\n~~~")); err != nil || got != "visible" {
+		t.Fatal(got, err)
+	}
+}
+
+func TestEscapedAcceptance(t *testing.T) {
+	const spec = "## Limits\n| ID | State | Limit | Accepted |\n|---|---|---|---|\n| `demo` | limit | desc; Output: path \\| claimed |"
+	row := SpecLines(spec)[3]
+	if len(row.Cells) != 3 {
+		t.Fatal(row.Cells)
+	}
+	if problems, _ := specProblems(spec); len(problems) == 0 {
+		t.Fatal("accepted a missing cell")
+	}
+}
+
+func TestInstallScope(t *testing.T) {
+	for _, example := range []string{"##\n~~~sh\nwrong\n~~~", "> ~~~sh\n> wrong\n> ~~~", "- ~~~sh\n  wrong\n  ~~~"} {
+		if got, err := releaseInstallBlock([]byte("## Install\n\n" + example)); err == nil {
+			t.Errorf("accepted %q", got)
+		}
+	}
+}

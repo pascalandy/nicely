@@ -51,7 +51,7 @@ func newClaims(root string) claims {
 // check returns list-count and stale-wait contradictions in file.
 func (c claims) check(file, text string) []string {
 	var problems []string
-	var reader markdown.Reader
+	reader := markdown.NewReader(text)
 	var fenceIndented bool
 	var header []string
 	var cnt counter

@@ -165,7 +165,8 @@ func checkProse(file, text string, codes map[string]bool) []string {
 		}
 	}
 	var header, block []string
-	var reader markdown.Reader
+	var first int
+	reader := markdown.NewReader(text)
 	lines := strings.Split(text, "\n")
 	for i, line := range lines {
 		n := i + 1
@@ -173,9 +174,10 @@ func checkProse(file, text string, codes map[string]bool) []string {
 		if l.Kind != markdown.Prose {
 			switch l.Kind {
 			case markdown.Open:
+				first = n + 1
 				block, header = nil, nil
 			case markdown.Close:
-				envelopeCodes(strings.Join(block, "\n"), n-len(block), code)
+				envelopeCodes(strings.Join(block, "\n"), first, code)
 				block = nil
 			default:
 				block = append(block, line)
@@ -210,7 +212,7 @@ func checkProse(file, text string, codes map[string]bool) []string {
 	}
 	// A block that the file never closes runs to its end, as CommonMark says.
 	if len(block) > 0 {
-		envelopeCodes(strings.Join(block, "\n"), len(lines)-len(block)+1, code)
+		envelopeCodes(strings.Join(block, "\n"), first, code)
 	}
 	return problems
 }
