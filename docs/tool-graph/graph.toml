@@ -2812,7 +2812,8 @@ command = "sudo pacman -S gallery-dl"
 kind = "cli"
 collections = ["web"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "shotscraper"
 access = "open"
 
 [tool.shot-scraper.install.macos]

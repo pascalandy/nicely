@@ -1,0 +1,17 @@
+[[facts]]
+kind = "sourced"
+statement = "Use trusted local HTML offline. Capture a viewport or CSS match, request log, accessibility snapshot, final HTML, JavaScript result, PDF, HAR with optional resource extraction, multiple screenshots or storyboard video. Interactive login and browser controls require a person. Install manages Playwright."
+source = "sources/cli.txt"
+revision = "1.12"
+read = "Root and subcommand help"
+
+[[facts]]
+kind = "sourced"
+statement = "Bound tuning to Chromium, PNG, fixed viewport sizes and generated local configurations. Omit browser, timing, print, compression, diagnostic and authentication settings, remote sources and arbitrary storyboard commands. JavaScript is explicit positional code. MP4 additionally needs ffmpeg."
+source = "sources/cli.txt"
+revision = "1.12"
+read = "shot, javascript, multi and video options"
+
+[[experiments]]
+command = "shot-scraper video v.yml --mp4 -o mp.webm with a local HTML path in a disconnected namespace"
+result = "WebM succeeded. MP4 conversion failed because ffmpeg is absent from PATH."

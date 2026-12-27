@@ -1,0 +1,890 @@
+{
+  "Fixtures": {
+    "in.html": "PHRpdGxlPlByb29mPC90aXRsZT48c3R5bGU+Ym9keXttYXJnaW46MDtiYWNrZ3JvdW5kOiMxMjM0NTZ9I2JveHt3aWR0aDo5MHB4O2hlaWdodDo0MHB4O2JhY2tncm91bmQ6I2FiY2RlZn08L3N0eWxlPjxkaXYgaWQ9ImJveCI+PC9kaXY+PGgxPkxvY2FsIHByb29mPC9oMT4=",
+    "old": "b2xk"
+  },
+  "Cases": [
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "shot",
+          "ID": "shot",
+          "Args": [
+            "shot",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d4948445200000500000002d0"
+              }
+            }
+          }
+        },
+        {
+          "Job": "shot",
+          "ID": "shot-plan",
+          "Args": [
+            "shot",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "shot",
+          "ID": "shot-occupied",
+          "Args": [
+            "shot",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "shot",
+          "ID": "shot-remote",
+          "Args": [
+            "shot",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop",
+          "Args": [
+            "crop",
+            "in.html",
+            "out",
+            "#box",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d494844520000005a00000028"
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-plan",
+          "Args": [
+            "crop",
+            "in.html",
+            "out",
+            "#box",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-occupied",
+          "Args": [
+            "crop",
+            "in.html",
+            "old",
+            "#box",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "crop",
+          "ID": "crop-remote",
+          "Args": [
+            "crop",
+            "https://example.invalid/a.html",
+            "out",
+            "#box",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "javascript",
+          "ID": "javascript",
+          "Args": [
+            "javascript",
+            "in.html",
+            "out",
+            "document.title",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "2250726f6f6622"
+              }
+            }
+          }
+        },
+        {
+          "Job": "javascript",
+          "ID": "javascript-plan",
+          "Args": [
+            "javascript",
+            "in.html",
+            "out",
+            "document.title",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "javascript",
+          "ID": "javascript-occupied",
+          "Args": [
+            "javascript",
+            "in.html",
+            "old",
+            "document.title",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "javascript",
+          "ID": "javascript-remote",
+          "Args": [
+            "javascript",
+            "https://example.invalid/a.html",
+            "out",
+            "document.title",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html",
+          "Args": [
+            "html",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "3c68746d6c3e3c686561643e3c7469746c653e50726f6f663c2f7469746c653e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-plan",
+          "Args": [
+            "html",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-occupied",
+          "Args": [
+            "html",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-remote",
+          "Args": [
+            "html",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "accessibility",
+          "ID": "accessibility",
+          "Args": [
+            "accessibility",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "5b0a202020202268656164696e67205c224c6f63616c2070726f6f66"
+              }
+            }
+          }
+        },
+        {
+          "Job": "accessibility",
+          "ID": "accessibility-plan",
+          "Args": [
+            "accessibility",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "accessibility",
+          "ID": "accessibility-occupied",
+          "Args": [
+            "accessibility",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "accessibility",
+          "ID": "accessibility-remote",
+          "Args": [
+            "accessibility",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf",
+          "Args": [
+            "pdf",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "255044462d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-plan",
+          "Args": [
+            "pdf",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-occupied",
+          "Args": [
+            "pdf",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-remote",
+          "Args": [
+            "pdf",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "har",
+          "ID": "har",
+          "Args": [
+            "har",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b226c6f67223a7b2276657273696f6e223a22312e3222"
+              }
+            }
+          }
+        },
+        {
+          "Job": "har",
+          "ID": "har-plan",
+          "Args": [
+            "har",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "har",
+          "ID": "har-occupied",
+          "Args": [
+            "har",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "har",
+          "ID": "har-remote",
+          "Args": [
+            "har",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract",
+          "Args": [
+            "extract",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-plan",
+          "Args": [
+            "extract",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-occupied",
+          "Args": [
+            "extract",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-remote",
+          "Args": [
+            "extract",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "requests",
+          "ID": "requests",
+          "Args": [
+            "requests",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "7b226d6574686f64223a2022474554222c202275726c223a202266696c653a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "requests",
+          "ID": "requests-plan",
+          "Args": [
+            "requests",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "requests",
+          "ID": "requests-occupied",
+          "Args": [
+            "requests",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "requests",
+          "ID": "requests-remote",
+          "Args": [
+            "requests",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "multi",
+          "ID": "multi",
+          "Args": [
+            "multi",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "multi",
+          "ID": "multi-plan",
+          "Args": [
+            "multi",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "multi",
+          "ID": "multi-occupied",
+          "Args": [
+            "multi",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "multi",
+          "ID": "multi-remote",
+          "Args": [
+            "multi",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "video",
+          "ID": "video",
+          "Args": [
+            "video",
+            "in.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out": {
+                "Exists": true,
+                "Prefix": "1a45dfa3"
+              }
+            }
+          }
+        },
+        {
+          "Job": "video",
+          "ID": "video-plan",
+          "Args": [
+            "video",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "video",
+          "ID": "video-occupied",
+          "Args": [
+            "video",
+            "in.html",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "video",
+          "ID": "video-remote",
+          "Args": [
+            "video",
+            "https://example.invalid/a.html",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

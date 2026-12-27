@@ -1,0 +1,319 @@
+format_version = 1
+contract_version = 1
+domain = "shotscraper"
+
+[programs.shot-scraper]
+version = "1.12"
+install = { uv = ["uv", "tool", "install", "shot-scraper"] }
+
+[[commands]]
+path = "shotscraper"
+summary = "shotscraper.summary"
+
+[[commands]]
+path = "shotscraper shot"
+summary = "shotscraper.shot"
+examples = ["ncly shotscraper shot page.html result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper crop"
+summary = "shotscraper.crop"
+examples = ["ncly shotscraper crop page.html result '#box' --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }, { name = "selector", required = true, summary = "shotscraper.selector" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper javascript"
+summary = "shotscraper.javascript"
+examples = ["ncly shotscraper javascript page.html result 'document.title' --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }, { name = "expression", required = true, summary = "shotscraper.expression" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper html"
+summary = "shotscraper.html"
+examples = ["ncly shotscraper html page.html result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper accessibility"
+summary = "shotscraper.accessibility"
+examples = ["ncly shotscraper accessibility page.html result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper pdf"
+summary = "shotscraper.pdf"
+examples = ["ncly shotscraper pdf page.html result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper har"
+summary = "shotscraper.har"
+examples = ["ncly shotscraper har page.html result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper extract"
+summary = "shotscraper.extract"
+examples = ["ncly shotscraper extract page.html result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper requests"
+summary = "shotscraper.requests"
+examples = ["ncly shotscraper requests page.html result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper multi"
+summary = "shotscraper.multi"
+examples = ["ncly shotscraper multi page.html result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "shotscraper video"
+summary = "shotscraper.video"
+examples = ["ncly shotscraper video page.html result --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["shot-scraper"] }
+args = [{ name = "input", required = true, summary = "shotscraper.input" }, { name = "output", required = true, summary = "shotscraper.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", summary = "shotscraper.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

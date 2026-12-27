@@ -1,0 +1,95 @@
+["shotscraper.summary"]
+description = "Shot-scraper summary message"
+other = "Capture trusted local HTML offline"
+
+["shotscraper.input"]
+description = "Shot-scraper input message"
+other = "Trusted local HTML file (.html or .htm)"
+
+["shotscraper.output"]
+description = "Shot-scraper output message"
+other = "Destination file"
+
+["shotscraper.force"]
+description = "Shot-scraper force message"
+other = "Replace an existing file"
+
+["shotscraper.invalid"]
+description = "Shot-scraper invalid message"
+other = "The input or destination is invalid."
+
+["shotscraper.fix"]
+description = "Shot-scraper fix message"
+other = "Use a nonempty local HTML file, a separate writable destination and a nonempty selector or expression when required."
+
+["shotscraper.failed"]
+description = "Shot-scraper failed message"
+other = "Shot-scraper failed or the output could not be verified."
+
+["shotscraper.inspect"]
+description = "Shot-scraper inspect message"
+other = "Check network isolation, the page, Playwright Chromium and the destination."
+
+["shotscraper.pending"]
+description = "Shot-scraper pending message"
+other = "Shot-scraper must render the page and produce a valid file."
+
+["shotscraper.saved"]
+description = "Shot-scraper saved message"
+other = "Saved {{.Output}}"
+
+["shotscraper.plan"]
+description = "Shot-scraper plan message"
+other = "Would save {{.Output}}"
+
+["shotscraper.shot"]
+description = "Describe shot in command help"
+other = "Capture a 1280 by 720 PNG"
+
+["shotscraper.crop"]
+description = "Describe crop in command help"
+other = "Capture the first CSS match as PNG"
+
+["shotscraper.javascript"]
+description = "Describe javascript in command help"
+other = "Evaluate trusted JavaScript and save the JSON result"
+
+["shotscraper.html"]
+description = "Describe html in command help"
+other = "Save the final HTML after page scripts run"
+
+["shotscraper.accessibility"]
+description = "Describe accessibility in command help"
+other = "Save the accessibility snapshot as JSON"
+
+["shotscraper.pdf"]
+description = "Describe pdf in command help"
+other = "Print a page to PDF"
+
+["shotscraper.har"]
+description = "Describe har in command help"
+other = "Record a HAR file"
+
+["shotscraper.extract"]
+description = "Describe extract in command help"
+other = "Bundle a HAR and its extracted resources in a ZIP"
+
+["shotscraper.requests"]
+description = "Describe requests in command help"
+other = "Save the screenshot request log as JSON lines"
+
+["shotscraper.multi"]
+description = "Describe multi in command help"
+other = "Bundle 320 by 180 and 640 by 360 screenshots in a ZIP"
+
+["shotscraper.video"]
+description = "Describe video in command help"
+other = "Record a one-second WebM scene"
+
+["shotscraper.selector"]
+description = "Describe selector in command help"
+other = "CSS selector"
+
+["shotscraper.expression"]
+description = "Describe expression in command help"
+other = "Trusted JavaScript expression to execute in the page"

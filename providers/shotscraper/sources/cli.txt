@@ -1,0 +1,513 @@
+shot-scraper, version 1.12
+
+Usage: shot-scraper [OPTIONS] COMMAND [ARGS]...
+
+  Tools for taking automated screenshots
+
+Options:
+  --version  Show the version and exit.
+  --help     Show this message and exit.
+
+Commands:
+  shot*          Take a single screenshot of a page or portion of a page.
+  accessibility  Dump the Chromium accessibility tree for the specifed page
+  auth           Open a browser so user can manually authenticate with...
+  har            Record a HAR file for the specified page
+  html           Output the final HTML of the specified page
+  install        Install the Playwright browser needed by this tool.
+  javascript     Execute JavaScript against the page and return the...
+  multi          Take multiple screenshots, defined by a YAML file
+  pdf            Create a PDF of the specified page
+  video          Record a WebM video from a YAML storyboard.
+
+Usage: shot-scraper shot [OPTIONS] URL
+
+  Take a single screenshot of a page or portion of a page.
+
+  Usage:
+
+      shot-scraper www.example.com
+
+  This will write the screenshot to www-example-com.png
+
+  Use "-o" to write to a specific file:
+
+      shot-scraper https://www.example.com/ -o example.png
+
+  You can also pass a path to a local file on disk:
+
+      shot-scraper index.html -o index.png
+
+  Using "-o -" will output to standard out:
+
+      shot-scraper https://www.example.com/ -o - > example.png
+
+  Use -s to take a screenshot of one area of the page, identified using one or
+  more CSS selectors:
+
+      shot-scraper https://simonwillison.net -s '#bighead'
+
+Options:
+  -a, --auth FILENAME             Path to JSON authentication context file
+  -w, --width INTEGER             Width of browser window, defaults to 1280
+  -h, --height INTEGER            Height of browser window and shot - defaults
+                                  to the full height of the page
+  -o, --output FILE
+  -s, --selector TEXT             Take shot of first element matching this CSS
+                                  selector
+  --selector-all TEXT             Take shot of all elements matching this CSS
+                                  selector
+  --js-selector TEXT              Take shot of first element matching this JS
+                                  (el) expression
+  --js-selector-all TEXT          Take shot of all elements matching this JS
+                                  (el) expression
+  -p, --padding INTEGER           When using selectors, add this much padding
+                                  in pixels
+  -j, --javascript TEXT           Execute this JS prior to taking the shot
+  --js-file TEXT                  Read JavaScript to execute from this file,
+                                  use - for stdin or gh:username/script to
+                                  load from github.com/username/shot-scraper-
+                                  scripts/script.js
+  --scale-factor FLOAT            Device scale factor. Cannot be used together
+                                  with '--retina'.
+  --retina                        Use device scale factor of 2. Cannot be used
+                                  together with '--scale-factor'.
+  --omit-background               Omit the default browser background from the
+                                  shot, making it possible take advantage of
+                                  transparency. Does not work with JPEGs.
+  --format [png|jpeg|webp]        Image format. Overrides the output
+                                  extension; use with -o - for stdout.
+  --quality INTEGER RANGE         JPEG or WebP quality, e.g. 80. Defaults to
+                                  JPEG unless WebP is selected. WebP defaults
+                                  to 100 (lossless).  [0<=x<=100]
+  --wait INTEGER                  Wait this many milliseconds before taking
+                                  the screenshot
+  --wait-for TEXT                 Wait until this JS expression returns true
+  --timeout INTEGER               Wait this many milliseconds before failing
+  -i, --interactive               Interact with the page in a browser before
+                                  taking the shot
+  --devtools                      Interact mode with developer tools
+  --log-requests FILENAME         Log details of all requests to this file
+  --log-console                   Write console.log() to stderr
+  -b, --browser [chromium|firefox|webkit|chrome|chrome-beta]
+                                  Which browser to use
+  --browser-arg TEXT              Additional arguments to pass to the browser
+  --user-agent TEXT               User-Agent header to use
+  --reduced-motion                Emulate 'prefers-reduced-motion' media
+                                  feature
+  --fail                          Fail with an error code if a page returns an
+                                  HTTP error
+  --skip                          Skip pages that return HTTP errors
+  --bypass-csp                    Bypass Content-Security-Policy
+  --silent                        Do not output any messages
+  --auth-password TEXT            Password for HTTP Basic authentication
+  --auth-username TEXT            Username for HTTP Basic authentication
+  --help                          Show this message and exit.
+
+Usage: shot-scraper multi [OPTIONS] CONFIG
+
+  Take multiple screenshots, defined by a YAML file
+
+  Usage:
+
+      shot-scraper multi config.yml
+
+  Where config.yml contains configuration like this:
+
+      - output: example.png
+        url: http://www.example.com/
+
+  For full YAML syntax documentation, see:
+  https://shot-scraper.datasette.io/en/stable/multi.html
+
+Options:
+  -a, --auth FILENAME             Path to JSON authentication context file
+  --scale-factor FLOAT            Device scale factor. Cannot be used together
+                                  with '--retina'.
+  --retina                        Use device scale factor of 2. Cannot be used
+                                  together with '--scale-factor'.
+  --timeout INTEGER               Wait this many milliseconds before failing
+  -n, --no-clobber                Skip images that already exist
+  -o, --output TEXT               Just take shots matching these output files
+  -b, --browser [chromium|firefox|webkit|chrome|chrome-beta]
+                                  Which browser to use
+  --browser-arg TEXT              Additional arguments to pass to the browser
+  --user-agent TEXT               User-Agent header to use
+  --reduced-motion                Emulate 'prefers-reduced-motion' media
+                                  feature
+  --log-console                   Write console.log() to stderr
+  --fail                          Fail with an error code if a page returns an
+                                  HTTP error
+  --skip                          Skip pages that return HTTP errors
+  --silent                        Do not output any messages
+  --auth-password TEXT            Password for HTTP Basic authentication
+  --auth-username TEXT            Username for HTTP Basic authentication
+  --leave-server                  Leave servers running when script finishes
+  --har                           Save all requests to trace.har file
+  --har-zip                       Save all requests to trace.har.zip file
+  --har-file FILE                 Path to HAR file to save all requests
+  --help                          Show this message and exit.
+
+Usage: shot-scraper accessibility [OPTIONS] URL
+
+  Dump the Chromium accessibility tree for the specifed page
+
+  Usage:
+
+      shot-scraper accessibility https://datasette.io/
+
+Options:
+  -a, --auth FILENAME    Path to JSON authentication context file
+  -o, --output FILENAME
+  -j, --javascript TEXT  Execute this JS prior to taking the snapshot
+  --js-file TEXT         Read JavaScript to execute from this file, use - for
+                         stdin or gh:username/script to load from
+                         github.com/username/shot-scraper-scripts/script.js
+  --timeout INTEGER      Wait this many milliseconds before failing
+  --log-console          Write console.log() to stderr
+  --fail                 Fail with an error code if a page returns an HTTP
+                         error
+  --skip                 Skip pages that return HTTP errors
+  --bypass-csp           Bypass Content-Security-Policy
+  --auth-password TEXT   Password for HTTP Basic authentication
+  --auth-username TEXT   Username for HTTP Basic authentication
+  --help                 Show this message and exit.
+
+Usage: shot-scraper auth [OPTIONS] URL CONTEXT_FILE
+
+  Open a browser so user can manually authenticate with the specified site,
+  then save the resulting authentication context to a file.
+
+  Usage:
+
+      shot-scraper auth https://github.com/ auth.json
+
+Options:
+  -b, --browser [chromium|firefox|webkit|chrome|chrome-beta]
+                                  Which browser to use
+  --browser-arg TEXT              Additional arguments to pass to the browser
+  --user-agent TEXT               User-Agent header to use
+  --devtools                      Open browser DevTools
+  --log-console                   Write console.log() to stderr
+  --help                          Show this message and exit.
+
+Usage: shot-scraper har [OPTIONS] URL
+
+  Record a HAR file for the specified page
+
+  Usage:
+
+      shot-scraper har https://datasette.io/
+
+  This defaults to saving to datasette-io.har - use -o to specify a different
+  filename:
+
+      shot-scraper har https://datasette.io/ -o trace.har
+
+  Use --zip to save as a .har.zip file instead, or specify a filename ending
+  in .har.zip
+
+  Use --extract / -x to also extract all resources from the HAR into a
+  directory. With -x, you can specify a base path and the .har extension will
+  be added automatically:
+
+      shot-scraper har https://datasette.io/ -x -o /tmp/datasette
+
+  This creates /tmp/datasette.har and extracts resources to /tmp/datasette/
+
+Options:
+  -z, --zip              Save as a .har.zip file
+  -x, --extract          Extract resources from the HAR file into a directory
+  -a, --auth FILENAME    Path to JSON authentication context file
+  -o, --output FILE      HAR filename
+  --wait INTEGER         Wait this many milliseconds before taking the
+                         screenshot
+  --wait-for TEXT        Wait until this JS expression returns true
+  -j, --javascript TEXT  Execute this JavaScript on the page
+  --js-file TEXT         Read JavaScript to execute from this file, use - for
+                         stdin or gh:username/script to load from
+                         github.com/username/shot-scraper-scripts/script.js
+  --timeout INTEGER      Wait this many milliseconds before failing
+  --log-console          Write console.log() to stderr
+  --fail                 Fail with an error code if a page returns an HTTP
+                         error
+  --skip                 Skip pages that return HTTP errors
+  --bypass-csp           Bypass Content-Security-Policy
+  --auth-password TEXT   Password for HTTP Basic authentication
+  --auth-username TEXT   Username for HTTP Basic authentication
+  --help                 Show this message and exit.
+
+Usage: shot-scraper html [OPTIONS] URL
+
+  Output the final HTML of the specified page
+
+  Usage:
+
+      shot-scraper html https://datasette.io/
+
+  Use -o to specify a filename:
+
+      shot-scraper html https://datasette.io/ -o index.html
+
+Options:
+  -a, --auth FILENAME             Path to JSON authentication context file
+  -o, --output FILE
+  -j, --javascript TEXT           Execute this JS prior to saving the HTML
+  --js-file TEXT                  Read JavaScript to execute from this file,
+                                  use - for stdin or gh:username/script to
+                                  load from github.com/username/shot-scraper-
+                                  scripts/script.js
+  -s, --selector TEXT             Return outerHTML of first element matching
+                                  this CSS selector
+  --wait INTEGER                  Wait this many milliseconds before taking
+                                  the snapshot
+  --timeout INTEGER               Wait this many milliseconds before failing
+  --log-console                   Write console.log() to stderr
+  -b, --browser [chromium|firefox|webkit|chrome|chrome-beta]
+                                  Which browser to use
+  --browser-arg TEXT              Additional arguments to pass to the browser
+  --user-agent TEXT               User-Agent header to use
+  --fail                          Fail with an error code if a page returns an
+                                  HTTP error
+  --skip                          Skip pages that return HTTP errors
+  --bypass-csp                    Bypass Content-Security-Policy
+  --silent                        Do not output any messages
+  --auth-password TEXT            Password for HTTP Basic authentication
+  --auth-username TEXT            Username for HTTP Basic authentication
+  --help                          Show this message and exit.
+
+Usage: shot-scraper install [OPTIONS]
+
+  Install the Playwright browser needed by this tool.
+
+  Usage:
+
+      shot-scraper install
+
+  Or for browsers other than the Chromium default:
+
+      shot-scraper install -b firefox
+
+Options:
+  -b, --browser [chromium|firefox|webkit|chrome|chrome-beta]
+                                  Which browser to install
+  --help                          Show this message and exit.
+
+Usage: shot-scraper javascript [OPTIONS] URL [JAVASCRIPT]
+
+  Execute JavaScript against the page and return the result as JSON
+
+  Usage:
+
+      shot-scraper javascript https://datasette.io/ "document.title"
+
+  To return a JSON object, use this:
+
+      "({title: document.title, location: document.location})"
+
+  To use setInterval() or similar, pass a promise:
+
+      "new Promise(done => setInterval(
+        () => {
+          done({
+            title: document.title,
+            h2: document.querySelector('h2').innerHTML
+          });
+        }, 1000
+      ));"
+
+  If a JavaScript error occurs an exit code of 1 will be returned.
+
+Options:
+  -i, --input TEXT                Read input JavaScript from this file or use
+                                  gh:username/script to load from
+                                  github.com/username/shot-scraper-
+                                  scripts/script.js
+  -a, --auth FILENAME             Path to JSON authentication context file
+  -w, --width INTEGER             Width of browser window, defaults to 1280
+  -h, --height INTEGER            Height of browser window, defaults to 720
+  -o, --output FILENAME           Save output JSON to this file
+  -r, --raw                       Output JSON strings as raw text
+  --timeout INTEGER               Wait this many milliseconds before failing
+  -b, --browser [chromium|firefox|webkit|chrome|chrome-beta]
+                                  Which browser to use
+  --browser-arg TEXT              Additional arguments to pass to the browser
+  --user-agent TEXT               User-Agent header to use
+  --reduced-motion                Emulate 'prefers-reduced-motion' media
+                                  feature
+  --log-console                   Write console.log() to stderr
+  --fail                          Fail with an error code if a page returns an
+                                  HTTP error
+  --skip                          Skip pages that return HTTP errors
+  --bypass-csp                    Bypass Content-Security-Policy
+  --auth-password TEXT            Password for HTTP Basic authentication
+  --auth-username TEXT            Username for HTTP Basic authentication
+  --help                          Show this message and exit.
+
+Usage: shot-scraper pdf [OPTIONS] URL
+
+  Create a PDF of the specified page
+
+  Usage:
+
+      shot-scraper pdf https://datasette.io/
+
+  Use -o to specify a filename:
+
+      shot-scraper pdf https://datasette.io/ -o datasette.pdf
+
+  You can pass a path to a file instead of a URL:
+
+      shot-scraper pdf invoice.html -o invoice.pdf
+
+Options:
+  -a, --auth FILENAME             Path to JSON authentication context file
+  -o, --output FILE
+  -j, --javascript TEXT           Execute this JS prior to creating the PDF
+  --js-file TEXT                  Read JavaScript to execute from this file,
+                                  use - for stdin or gh:username/script to
+                                  load from github.com/username/shot-scraper-
+                                  scripts/script.js
+  --wait INTEGER                  Wait this many milliseconds before taking
+                                  the screenshot
+  --wait-for TEXT                 Wait until this JS expression returns true
+  --timeout INTEGER               Wait this many milliseconds before failing
+  --media-screen                  Use screen rather than print styles
+  --landscape                     Use landscape orientation
+  --format [letter|legal|tabloid|ledger|a0|a1|a2|a3|a4|a5|a6]
+                                  Which standard paper size to use
+  --width TEXT                    PDF width including units, e.g. 10cm
+  --height TEXT                   PDF height including units, e.g. 10cm
+  --scale FLOAT RANGE             Scale of the webpage rendering
+                                  [0.1<=x<=2.0]
+  --print-background              Print background graphics
+  --log-console                   Write console.log() to stderr
+  --fail                          Fail with an error code if a page returns an
+                                  HTTP error
+  --skip                          Skip pages that return HTTP errors
+  --bypass-csp                    Bypass Content-Security-Policy
+  --silent                        Do not output any messages
+  --auth-password TEXT            Password for HTTP Basic authentication
+  --auth-username TEXT            Username for HTTP Basic authentication
+  --help                          Show this message and exit.
+
+Usage: shot-scraper video [OPTIONS] STORYBOARD_FILE
+
+  Record a WebM video from a YAML storyboard.
+
+  Common usage:
+
+      shot-scraper video storyboard.yml
+      shot-scraper video storyboard.yml -o demo.webm --mp4
+
+  A storyboard is a YAML mapping with an output filename, a starting URL (or
+  an opening scene), and a list of scenes. Each scene can wait, run commands,
+  run browser actions, and pause between steps.
+
+  Example storyboard.yml:
+
+      output: demo.webm
+      url: https://shot-scraper.datasette.io/en/stable/
+      viewport:
+        width: 1280
+        height: 720
+      cursor: true
+      wait_for: "text=Quick start"
+      scenes:
+      - name: Documentation home
+        do:
+        - pause: 1
+      - name: Open installation docs
+        do:
+        - click: ".sidebar-tree a[href='installation.html']"
+        - wait_for: 'h1:has-text("Installation")'
+        - screenshot: installation.png
+        - pause: 1
+      - name: Search the docs
+        do:
+        - click: "input.sidebar-search"
+        - type:
+            into: "input.sidebar-search"
+            text: "authentication"
+            delay_ms: 25
+        - press:
+            selector: "input.sidebar-search"
+            key: Enter
+        - wait_for: "text=Search Results"
+        - pause: 2
+
+  Top-level YAML keys:
+
+      output: WebM filename. -o/--output overrides this. With --mp4, an MP4
+        is also written using the same filename with the suffix replaced by
+        .mp4.
+      url: Starting URL, bare domain, or local HTML path. Omit this only if
+        the first scene has open:.
+      sh: Shell command string or argument list to run before python: and
+        server:.
+      python: Python code to run after sh: and before server:.
+      server: Optional command string or argument list to run while recording.
+      viewport: Mapping with width: and height:. Defaults to 1280 by 720.
+      cursor: true, false, or a mapping with visible, clicks, color, size and
+        click_size.
+      wait: Seconds to pause after the starting page loads.
+      wait_for: Selector or Playwright text selector to wait for.
+      wait_for_url: URL pattern to wait for.
+      javascript: JavaScript to run before scene recording starts.
+      scenes: Required list of scenes.
+
+  Scene YAML keys:
+
+      name: Label shown in progress output.
+      open: URL/path to open at the start of this scene.
+      wait_for: Selector to wait for.
+      wait_for_url: URL pattern to wait for.
+      sh: Shell command string or argument list to run before actions.
+      python: Python code to run before actions.
+      do: List of browser/page actions.
+
+  Actions for a scene's do: list:
+
+      - click: "selector"
+      - click: {selector: "selector", button: right, count: 2}
+      - fill: {into: "selector", text: "value"}
+      - type: {into: "selector", text: "value", delay_ms: 25}
+      - press: {selector: "selector", key: "ControlOrMeta+A"}
+      - scroll: {x: 0, y: 500, duration: 0.5}
+      - scroll: {to: "selector", duration: 0.5}
+      - pause: 1.5
+      - wait_for: "selector"
+      - wait_for_url: "**/finished"
+      - open: "installation.html"
+      - js: "document.body.dataset.demo = '1'"
+      - screenshot: output.png
+      - screenshot: {output: heading.png, selector: "h1"}
+      - sh: "echo scene > scene.txt"
+      - python: "open('scene.txt', 'w').write('ok')"
+
+  For full YAML syntax documentation, see:
+  https://shot-scraper.datasette.io/en/stable/video.html
+
+Options:
+  -o, --output FILE               Output video filename (.webm), overriding
+                                  output: in the storyboard
+  -a, --auth FILENAME             Path to JSON authentication context file
+  --timeout INTEGER               Wait this many milliseconds before failing
+  -b, --browser [chromium|firefox|webkit|chrome|chrome-beta]
+                                  Which browser to use
+  --browser-arg TEXT              Additional arguments to pass to the browser
+  --user-agent TEXT               User-Agent header to use
+  --reduced-motion                Emulate 'prefers-reduced-motion' media
+                                  feature
+  --log-console                   Write console.log() to stderr
+  --fail                          Fail with an error code if a page returns an
+                                  HTTP error
+  --skip                          Skip pages that return HTTP errors
+  --bypass-csp                    Bypass Content-Security-Policy
+  --silent                        Do not output any messages
+  --auth-password TEXT            Password for HTTP Basic authentication
+  --auth-username TEXT            Username for HTTP Basic authentication
+  --leave-server                  Leave servers running when script finishes
+  --mp4                           Also convert the recorded WebM video to MP4
+                                  using ffmpeg
+  --help                          Show this message and exit.

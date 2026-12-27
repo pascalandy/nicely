@@ -1,0 +1,274 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "shot-scraper"
+public_name = "shotscraper"
+executable = "shot-scraper"
+version = "1.12"
+
+[[sources]]
+id = "cli"
+kind = "help"
+revision = "1.12"
+location = "sources/cli.txt"
+sha256 = "5c54d7e712a190c1cefb4b1118a457652d04dfe9fac36f5497db89453a899db6"
+items = ["shot", "crop", "javascript", "html", "accessibility", "pdf", "har", "extract", "requests", "multi", "video", "mp4", "auth", "install", "help", "version", "interactive", "devtools"]
+
+[[jobs]]
+id = "shot"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "crop"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "javascript"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "html"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "accessibility"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pdf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "har"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "requests"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "multi"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "video"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mp4"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "auth"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "install"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "interactive"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "devtools"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "shot"
+source_id = "cli"
+kind = "operation"
+source = "shot"
+flags = []
+target = "result"
+job = "shot"
+
+[[coverage]]
+id = "crop"
+source_id = "cli"
+kind = "operation"
+source = "shot"
+flags = ["--selector"]
+target = "result"
+job = "crop"
+
+[[coverage]]
+id = "javascript"
+source_id = "cli"
+kind = "operation"
+source = "javascript"
+flags = []
+target = "result"
+job = "javascript"
+
+[[coverage]]
+id = "html"
+source_id = "cli"
+kind = "operation"
+source = "html"
+flags = []
+target = "result"
+job = "html"
+
+[[coverage]]
+id = "accessibility"
+source_id = "cli"
+kind = "operation"
+source = "accessibility"
+flags = []
+target = "result"
+job = "accessibility"
+
+[[coverage]]
+id = "pdf"
+source_id = "cli"
+kind = "operation"
+source = "pdf"
+flags = []
+target = "result"
+job = "pdf"
+
+[[coverage]]
+id = "har"
+source_id = "cli"
+kind = "operation"
+source = "har"
+flags = []
+target = "result"
+job = "har"
+
+[[coverage]]
+id = "extract"
+source_id = "cli"
+kind = "operation"
+source = "har"
+flags = ["--extract"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "requests"
+source_id = "cli"
+kind = "operation"
+source = "shot"
+flags = ["--log-requests"]
+target = "result"
+job = "requests"
+
+[[coverage]]
+id = "multi"
+source_id = "cli"
+kind = "operation"
+source = "multi"
+flags = []
+target = "result"
+job = "multi"
+
+[[coverage]]
+id = "video"
+source_id = "cli"
+kind = "operation"
+source = "video"
+flags = []
+target = "result"
+job = "video"
+
+[[coverage]]
+id = "mp4"
+source_id = "cli"
+kind = "operation"
+source = "video"
+flags = ["--mp4"]
+target = "result"
+job = "mp4"
+
+[[coverage]]
+id = "auth"
+source_id = "cli"
+kind = "operation"
+source = "auth"
+flags = []
+target = "exclusion"
+job = "auth"
+
+[[coverage]]
+id = "install"
+source_id = "cli"
+kind = "operation"
+source = "install"
+flags = []
+target = "exclusion"
+job = "install"
+
+[[coverage]]
+id = "help"
+source_id = "cli"
+kind = "operation"
+source = "shot-scraper"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "cli"
+kind = "operation"
+source = "shot-scraper"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "interactive"
+source_id = "cli"
+kind = "operation"
+source = "shot"
+flags = ["--interactive"]
+target = "exclusion"
+job = "interactive"
+
+[[coverage]]
+id = "devtools"
+source_id = "cli"
+kind = "operation"
+source = "shot"
+flags = ["--devtools"]
+target = "exclusion"
+job = "devtools"

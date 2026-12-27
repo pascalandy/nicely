@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "63d3753920d98e8283d86904c44fe135925ac34bf6cbc0beeb382a244f13eaf1"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["shot", "crop", "javascript", "html", "accessibility", "pdf", "har", "extract", "requests", "multi", "video", "mp4"]

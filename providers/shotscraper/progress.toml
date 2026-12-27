@@ -1,0 +1,166 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "7c72747841b3b8437214aa365e3797f9ae4909479460dc21be918345520e5159"
+
+[[jobs]]
+id = "shot"
+source = "shot"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper shot"
+status = "implemented"
+
+[[jobs]]
+id = "crop"
+source = "shot"
+flags = ["--selector"]
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper crop"
+status = "implemented"
+
+[[jobs]]
+id = "javascript"
+source = "javascript"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper javascript"
+status = "implemented"
+
+[[jobs]]
+id = "html"
+source = "html"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper html"
+status = "implemented"
+
+[[jobs]]
+id = "accessibility"
+source = "accessibility"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper accessibility"
+status = "implemented"
+
+[[jobs]]
+id = "pdf"
+source = "pdf"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper pdf"
+status = "implemented"
+
+[[jobs]]
+id = "har"
+source = "har"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper har"
+status = "implemented"
+
+[[jobs]]
+id = "extract"
+source = "har"
+flags = ["--extract"]
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper extract"
+status = "implemented"
+
+[[jobs]]
+id = "requests"
+source = "shot"
+flags = ["--log-requests"]
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper requests"
+status = "implemented"
+
+[[jobs]]
+id = "multi"
+source = "multi"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper multi"
+status = "implemented"
+
+[[jobs]]
+id = "video"
+source = "video"
+flags = []
+class = "command"
+wave = 1
+owner = "codex"
+command = "shotscraper video"
+status = "implemented"
+
+[[jobs]]
+id = "mp4"
+source = "video"
+flags = ["--mp4"]
+class = "command"
+wave = 1
+owner = "codex"
+status = "blocked"
+last_failure = "Error: WebM was created, but MP4 conversion failed: ffmpeg is not installed or not on PATH"
+
+[[jobs]]
+id = "auth"
+source = "auth"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "install"
+source = "install"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "shot-scraper"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "shot-scraper"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "interactive"
+source = "shot"
+flags = ["--interactive"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "devtools"
+source = "shot"
+flags = ["--devtools"]
+status = "out-of-scope"
+reason = "interactive"
