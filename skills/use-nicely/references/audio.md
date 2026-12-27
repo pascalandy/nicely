@@ -7,6 +7,7 @@
 | `ffmpegnormalize` | Plan or match EBU loudness, set peak or RMS levels, apply a preset, preserve relative album levels, or add ReplayGain to a media copy. |
 | `flac` | Encode, decode, verify, and analyze local FLAC audio files. |
 | `lame` | Encode or decode MP3 files. List ID3 genres. |
+| `m4btool` | Merge audiobook files or split them by chapter or duration. Adjust chapters to silences, import or export chapters, export covers, and read or edit tags. |
 | `opustools` | Encode WAV, AIFF, FLAC, and raw audio as Opus, decode Opus, and describe and check Opus files. |
 | `rsgain` | Make songs play at the same volume. Measure loudness or write and remove ReplayGain tags. |
 | `songsee` | Draw a spectrogram or show notes and tempo as an image. |
