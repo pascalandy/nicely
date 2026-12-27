@@ -10,7 +10,7 @@ other = "Save a local HTML page, with its images, styles, scripts, fonts, and me
 
 ["monolith.arg.input"]
 description = "Summary of the input argument"
-other = "HTML page to read, as .html, .htm, or .xhtml"
+other = "Local path or file:/// URL of an .html, .htm, or .xhtml page"
 
 ["monolith.arg.output"]
 description = "Summary of the output argument"
@@ -127,6 +127,10 @@ other = "Put each file where the page names it, or pass --allow-missing. monolit
 ["monolith.error.invalid"]
 description = "Error for refused arguments"
 other = "Invalid call: {{.Detail}}."
+
+["monolith.hint.url"]
+description = "Hint for an unsupported page URL"
+other = "Use a local path or file:///path/page.html. Only an empty host or localhost is allowed. Omit credentials, ports, queries and fragments."
 
 ["monolith.hint.input"]
 description = "Hint for a refused input file"

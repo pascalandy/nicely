@@ -8,7 +8,7 @@ description: Save a local web page as one HTML file that holds its images, style
 monolith is free and local. It needs no account or key. Version 2.10.1 or newer is required.
 
 - Use `ncly monolith save` when a page and its files must travel as one file. Examples are a report to mail and an export to archive
-- The input is a file of this computer. The command never downloads a page or an asset
+- Pass a local path or a URL such as `file:///tmp/my%20page.html`. Only an empty host or `localhost` is allowed. Omit credentials, ports, queries and fragments. The command never downloads a page or an asset
 - Leave out a kind of asset for a smaller file. Without scripts, a page is safer to pass on
 - `remote_assets` counts the files that the page still loads from the web. When it is not 0, the page is not complete offline. Isolate the page to forbid those loads
 - `local_links` counts links and forms that point to files of this computer. They break elsewhere, and they show folder names, so check them before you share the page

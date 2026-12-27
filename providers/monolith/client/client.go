@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -150,8 +151,30 @@ func (r Request) prepare() ([]byte, error) {
 	return page, nil
 }
 
+// inputPath decodes a local file URL once, before any path or overwrite checks.
+// A single slash in file:/name still names a relative path under the directory file:.
+func inputPath(raw string) (string, error) {
+	scheme, _, uri := strings.Cut(raw, "://")
+	if !uri || strings.Contains(scheme, "/") {
+		return raw, nil
+	}
+	u, err := url.Parse(raw)
+	if err != nil || !strings.EqualFold(scheme, "file") || u.User != nil ||
+		(u.Host != "" && !strings.EqualFold(u.Host, "localhost")) ||
+		!filepath.IsAbs(u.Path) || strings.HasPrefix(u.Path, "//") ||
+		strings.ContainsAny(raw, "?#") || strings.ContainsAny(u.Path, "\\\x00") {
+		return "", invalid("url", "expected a local file URL without a remote authority, query or fragment")
+	}
+	return u.Path, nil
+}
+
 // Save makes one page. A dry run makes and checks the same page in a private temporary folder.
 func (c Client) Save(ctx context.Context, call provider.Call, r Request) (Result, error) {
+	input, err := inputPath(r.Input)
+	if err != nil {
+		return Result{}, err
+	}
+	r.Input = input
 	page, err := r.prepare()
 	if err != nil {
 		return Result{}, err
