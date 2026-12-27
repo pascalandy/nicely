@@ -10,6 +10,10 @@ install = { brew = ["brew", "install", "gnuplot"], pacman = ["sudo", "pacman", "
 code = "GNUPLOT_INVALID_INPUT"
 exit = 2
 
+[[errors]]
+code = "GNUPLOT_UNREADABLE_SCRIPT"
+exit = 2
+
 [[commands]]
 path = "gnuplot"
 summary = "gnuplot.summary"
@@ -24,11 +28,12 @@ args = [{ name = "expression", required = true, summary = "gnuplot.expression" }
 
 [commands.result.schema]
 type = "object"
-required = ["chart", "marks"]
+required = ["chart", "marks", "chart_crc32"]
 
 [commands.result.schema.properties]
 chart = { type = "string" }
 marks = { type = "integer" }
+chart_crc32 = { type = "integer" }
 
 [[commands]]
 path = "gnuplot script"
@@ -40,11 +45,12 @@ args = [{ name = "file", required = true, summary = "gnuplot.file" }]
 
 [commands.result.schema]
 type = "object"
-required = ["chart", "marks"]
+required = ["chart", "marks", "chart_crc32"]
 
 [commands.result.schema.properties]
 chart = { type = "string" }
 marks = { type = "integer" }
+chart_crc32 = { type = "integer" }
 
 [[commands]]
 path = "gnuplot call"
@@ -56,8 +62,9 @@ args = [{ name = "file", required = true, summary = "gnuplot.file" }, { name = "
 
 [commands.result.schema]
 type = "object"
-required = ["chart", "marks"]
+required = ["chart", "marks", "chart_crc32"]
 
 [commands.result.schema.properties]
 chart = { type = "string" }
 marks = { type = "integer" }
+chart_crc32 = { type = "integer" }

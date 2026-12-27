@@ -1,8 +1,10 @@
 {
   "Fixtures": {
     "square.gp": "cGxvdCB4KioyCg==",
-    "call.gp": "cGxvdCB4K0FSRzEK",
-    "bad.gp": "cGxvdCB4CnF1aXQK"
+    "call.gp": "cGxvdCBzaW4oQVJHMSp4KQo=",
+    "bad.gp": "cGxvdCB4CnF1aXQK",
+    "constant.gp": "cGxvdCBBUkcxCg==",
+    "3": "MCAwCjEgMQo="
   },
   "Cases": [
     {
@@ -18,7 +20,8 @@
           ],
           "Expected": {
             "Fields": {
-              "marks": 135
+              "marks": 129,
+              "chart_crc32": 2093311332
             }
           }
         },
@@ -45,7 +48,8 @@
           ],
           "Expected": {
             "Fields": {
-              "marks": 82
+              "marks": 74,
+              "chart_crc32": 1058384894
             }
           }
         },
@@ -73,7 +77,8 @@
           ],
           "Expected": {
             "Fields": {
-              "marks": 80
+              "marks": 374,
+              "chart_crc32": 3037254213
             }
           }
         },
@@ -89,6 +94,64 @@
           "Expected": {
             "Exit": 2,
             "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "call",
+          "ID": "call-half",
+          "Args": [
+            "call",
+            "call.gp",
+            ".5",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "marks": 72,
+              "chart_crc32": 2696389802
+            }
+          }
+        },
+        {
+          "Job": "call",
+          "ID": "call-constant",
+          "Args": [
+            "call",
+            "constant.gp",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "marks": 67,
+              "chart_crc32": 562973385
+            }
+          }
+        },
+        {
+          "Job": "plot",
+          "ID": "plot-domain",
+          "Args": [
+            "plot",
+            "log(-1)",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "script-missing",
+          "Args": [
+            "script",
+            "missing.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_UNREADABLE_SCRIPT"
           }
         }
       ]

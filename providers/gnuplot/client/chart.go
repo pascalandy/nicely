@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -21,9 +22,15 @@ type Chart struct {
 	Marks int
 }
 
+const number = `([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?`
+
 var (
-	decimal = regexp.MustCompile(`^[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)$`)
-	token   = regexp.MustCompile(`^(sin\(|cos\(|tan\(|exp\(|log\(|sqrt\(|abs\(|\(|\)|ARG1|x|[0-9]+(\.[0-9]*)?|\.[0-9]+|\*\*|[-+*/])`)
+	decimal    = regexp.MustCompile(`^[+-]?` + number + `$`)
+	token      = regexp.MustCompile(`^((sin|cos|tan|exp|log|sqrt|abs)[ \t]*\(|\(|\)|ARG1|x|` + number + `|\*\*|[-+*/])`)
+	plotPrefix = regexp.MustCompile(`^plot[ \t]+`)
+	// gnuplot 6.0 patchlevel 6, GNUTERM="dumb 79 25" gnuplot -d -e 'plot 1/0 notitle'.
+	// See testdata/undefined.stderr. Unknown failures retain RUNTIME.
+	undefined = regexp.MustCompile(`(?m)line [0-9]+: all points y value undefined!$`)
 )
 
 // Accept only complete arithmetic expressions. In particular no strings,
@@ -32,7 +39,8 @@ func valid(expr string, parameter bool) bool {
 	if len(expr) > 512 || strings.Contains(expr, "ARG1") != parameter {
 		return false
 	}
-	depth, operand := 0, true
+	expr = strings.Trim(expr, " \t")
+	depth, operand, unary := 0, true, true
 	for expr != "" {
 		part := token.FindString(expr)
 		if part == "" {
@@ -51,6 +59,9 @@ func valid(expr string, parameter bool) bool {
 			}
 			depth--
 		case part == "+" || part == "-":
+			if operand && !unary {
+				return false
+			}
 			operand = true
 		case part == "*" || part == "**" || part == "/":
 			if operand {
@@ -63,47 +74,83 @@ func valid(expr string, parameter bool) bool {
 			}
 			operand = false
 		}
+		unary = strings.HasSuffix(part, "(")
 	}
 	return depth == 0 && !operand
 }
 
-func script(path string) string {
-	if platform.CheckRegularInput(path) != nil {
-		return ""
+func script(path string) (string, error) {
+	if err := platform.CheckRegularInput(path); err != nil {
+		return "", err
 	}
 	f, err := os.Open(path)
 	if err != nil {
-		return ""
+		return "", err
 	}
 	defer func() { _ = f.Close() }()
 	data, err := io.ReadAll(io.LimitReader(f, 1025))
-	if err != nil || len(data) > 1024 {
-		return ""
+	if err != nil {
+		return "", err
 	}
-	expr, ok := strings.CutPrefix(strings.TrimSpace(string(data)), "plot ")
-	if !ok {
-		return ""
+	if len(data) > 1024 {
+		return "", nil
 	}
-	return strings.TrimSpace(expr)
+	line := strings.TrimSpace(string(data))
+	prefix := plotPrefix.FindString(line)
+	if prefix == "" {
+		return "", nil
+	}
+	return strings.TrimSpace(line[len(prefix):]), nil
+}
+
+func invalid(call provider.Call) (Chart, *contract.Outcome) {
+	out := provider.Fail(call, "GNUPLOT_INVALID_INPUT", "gnuplot.invalid", "gnuplot.hint", nil)
+	return Chart{}, &out
 }
 
 // Draw checks the prerequisite before reading a script. Only a private copy
 // of the validated expression is executed, even if the source changes.
 func Draw(ctx context.Context, call provider.Call, manifest []byte) (Chart, *contract.Outcome) {
-	p := wrap.Program{Name: "gnuplot", Manifest: manifest, Timeout: 10 * time.Second, Env: map[string]string{"GNUTERM": "dumb 79 25", "LC_ALL": "C", "GNUPLOT_LIB": ""}}
+	p := wrap.Program{Name: "gnuplot", Manifest: manifest, Timeout: 10 * time.Second, Env: map[string]string{
+		"GNUTERM": "dumb 79 25", "LC_ALL": "C", "GNUPLOT_LIB": "", "HOME": "",
+		"GDFONTPATH": "", "GNUPLOT_DEFAULT_GDFONT": "", "GNUPLOT_FONTPATH": "", "GNUPLOT_PS_DIR": "",
+		"FIT_SCRIPT": "", "FIT_LOG": "", "GNUHELP": "", "PAGER": "", "SHELL": "",
+	}}
 	if _, problem := wrap.Check(ctx, call, p); problem != nil {
 		return Chart{}, problem
 	}
 	expr := call.Args[0]
 	inline, param := call.Path == "gnuplot plot", call.Path == "gnuplot call"
 	if !inline {
-		expr = script(expr)
+		var err error
+		expr, err = script(expr)
+		if err != nil {
+			out := provider.Fail(call, "GNUPLOT_UNREADABLE_SCRIPT", "gnuplot.unreadable", "gnuplot.pathHint", nil)
+			return Chart{}, &out
+		}
 	}
-	if !valid(expr, param) || param && (len(call.Args[1]) > 32 || !decimal.MatchString(call.Args[1])) {
-		out := provider.Fail(call, "GNUPLOT_INVALID_INPUT", "gnuplot.invalid", "gnuplot.hint", nil)
-		return Chart{}, &out
+	if !valid(expr, param) {
+		return invalid(call)
 	}
-	line := "plot " + expr
+	line := "plot " + expr + " notitle"
+	var argument string
+	if param {
+		raw := call.Args[1]
+		if len(raw) > 32 || !decimal.MatchString(raw) {
+			return invalid(call)
+		}
+		value, err := strconv.ParseFloat(raw, 64)
+		if err != nil {
+			return invalid(call)
+		}
+		// -c supplies a string. Convert once before plot can interpret it as a filename.
+		// real() stops at the exponent in a string such as "1e2".
+		argument = strconv.FormatFloat(value, 'f', -1, 64)
+		if !strings.Contains(argument, ".") {
+			argument += ".0"
+		}
+		line = "ARG1 = real(ARG1)\n" + line
+	}
 	p.Args = []string{"-d", "-e", line}
 	if !inline {
 		dir, err := os.MkdirTemp("", "gnuplot-")
@@ -117,7 +164,7 @@ func Draw(ctx context.Context, call provider.Call, manifest []byte) (Chart, *con
 		}
 		p.Args = []string{"-d", platform.FileArg(path)}
 		if param {
-			p.Args = []string{"-d", "-c", platform.FileArg(path), call.Args[1]}
+			p.Args = []string{"-d", "-c", platform.FileArg(path), argument}
 		}
 	}
 	end, problem := wrap.Exec(ctx, call, p)
@@ -125,6 +172,9 @@ func Draw(ctx context.Context, call provider.Call, manifest []byte) (Chart, *con
 		return Chart{}, problem
 	}
 	if end.Exit != 0 {
+		if undefined.Match(end.Stderr) {
+			return invalid(call)
+		}
 		out := end.Failed()
 		return Chart{}, &out
 	}
@@ -153,5 +203,5 @@ func parse(raw string) (Chart, bool) {
 		}
 	}
 	marks := strings.Count(text, "*")
-	return Chart{text, marks}, marks > 7
+	return Chart{text, marks}, marks > 0
 }

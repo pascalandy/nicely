@@ -12,7 +12,7 @@ other = "Local file containing a single plot command"
 
 ["gnuplot.argument"]
 description = "Gnuplot argument message"
-other = "Decimal value for ARG1"
+other = "Decimal value for ARG1. For negative values use call -- file.gp -3"
 
 ["gnuplot.invalid"]
 description = "Gnuplot invalid message"
@@ -45,3 +45,11 @@ other = "Plot a function from a script"
 ["gnuplot.call"]
 description = "Gnuplot call message"
 other = "Plot a script with a numeric argument"
+
+["gnuplot.unreadable"]
+description = "Script path error"
+other = "Cannot read the plot script."
+
+["gnuplot.pathHint"]
+description = "How to correct the script path"
+other = "Choose an existing, readable regular file."
