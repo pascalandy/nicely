@@ -126,9 +126,7 @@ func (g *guardRun) proves(ts *testscript.TestScript, name string) string {
 }
 
 // checkCommit requires that the run published destination with an
-// operation of its row, as the guard observed it. Generic cases forbid a
-// rename that replaces in the mode create: a file that appears after the
-// check is lost.
+// operation of its row. This guard cannot verify ownership of a reservation.
 func checkCommit(ts *testscript.TestScript, name string, r guardReport, row publication, destination string) {
 	target := realPath(ts.MkAbs(destination))
 	var used []string
@@ -148,7 +146,7 @@ func checkCommit(ts *testscript.TestScript, name string, r guardReport, row publ
 		}
 		why := ""
 		if row.mode == "create" && op == "rename" {
-			why = " A create never renames over a file, because a file that appears after a check is lost, as Generic cases say."
+			why = " Only platform.PublishStaged may rename over an exclusive reservation. This guard cannot verify a reservation."
 		}
 		ts.Fatalf("%s: the run published %s with `%s`, which the %s mode of `ncly %s` does not declare.%s Fix: publish with %s, or fail", name, destination, op, row.mode, row.path, why, strings.Join(row.operations, " or "))
 	}

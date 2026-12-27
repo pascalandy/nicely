@@ -71,6 +71,7 @@ type linkedSourceError struct{ error }
 func (e *linkedSourceError) Unwrap() error { return e.error }
 
 type stageMoves struct {
+	lstat        func(string) (fs.FileInfo, error)
 	rename, link func(string, string) error
 	replace      func(string, string) error
 	remove       func(string) error

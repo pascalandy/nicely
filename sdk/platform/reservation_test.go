@@ -3,6 +3,7 @@ package platform
 import (
 	"errors"
 	"os"
+	"strings"
 	"testing"
 
 	"golang.org/x/sys/unix"
@@ -125,5 +126,81 @@ func TestReservationRetainsLinkError(t *testing.T) {
 	err := ops.moveNew(dir+"/stage", dir+"/missing/out")
 	if !errors.Is(err, unix.EPERM) || !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("want link and reservation errors, got %v", err)
+	}
+}
+
+func TestReservationBeforeRename(t *testing.T) {
+	for _, kind := range []string{"written", "mode changed", "unreadable", "cleanup unreadable"} {
+		t.Run(kind, func(t *testing.T) {
+			dir := t.TempDir()
+			from, to := dir+"/stage", dir+"/out"
+			if err := os.WriteFile(from, []byte("result"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			calls, renames := 0, 0
+			ops := stageMoves{
+				rename: func(string, string) error { return unix.ENOTSUP },
+				link:   func(string, string) error { return unix.ENOTSUP },
+				lstat: func(path string) (os.FileInfo, error) {
+					calls++
+					switch kind {
+					case "written":
+						if err := os.WriteFile(path, []byte("other"), 0o600); err != nil {
+							t.Fatal(err)
+						}
+					case "mode changed":
+						if err := os.Chmod(path, 0o400); err != nil {
+							t.Fatal(err)
+						}
+					case "unreadable":
+						return nil, unix.EIO
+					case "cleanup unreadable":
+						if calls == 2 {
+							return nil, unix.EIO
+						}
+					}
+					return os.Lstat(path)
+				},
+				replace: func(a, b string) error {
+					renames++
+					if kind == "cleanup unreadable" {
+						return unix.EACCES
+					}
+					return os.Rename(a, b)
+				},
+			}
+			err := ops.moveNew(from, to)
+			expected := ""
+			if kind == "written" {
+				expected = "other"
+			}
+			if kind == "cleanup unreadable" {
+				if renames != 1 || !errors.Is(err, unix.EACCES) {
+					t.Fatalf("rename failure lost: %v", err)
+				}
+			} else if renames != 0 {
+				t.Fatal("unexpected rename")
+			}
+			if strings.HasSuffix(kind, "unreadable") {
+				if !errors.Is(err, unix.EIO) || errors.Is(err, ErrOutputChanged) || !strings.Contains(err.Error(), to) {
+					t.Fatalf("unreported inspection failure: %v", err)
+				}
+			} else if !errors.Is(err, ErrOutputChanged) {
+				t.Fatalf("missing conflict: %v", err)
+			}
+			if data, e := os.ReadFile(to); e != nil || string(data) != expected {
+				t.Fatalf("reservation: %q %v", data, e)
+			}
+		})
+	}
+}
+
+func TestReservationAlreadyWrittenBeforeStat(t *testing.T) {
+	path := t.TempDir() + "/reserved"
+	if err := os.WriteFile(path, []byte("early"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := (stageMoves{}).checkReservation(path, status(t, path)); !errors.Is(err, ErrOutputChanged) {
+		t.Fatal(err)
 	}
 }

@@ -22,8 +22,8 @@ var (
 )
 
 // The operations that publish a file. Each is also an ability that the file
-// system of the destination needs. A create never uses a rename that
-// replaces, because Generic cases forbid a check and then that rename.
+// system of the destination needs. A create cannot declare a replacing rename.
+// The SDK tests the reserved fallback of platform.PublishStaged separately.
 var operations = []string{"link", "rename-noreplace", "rename"}
 
 // A publication is one row of the first table: one mode of one command.

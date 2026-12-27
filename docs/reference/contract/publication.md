@@ -27,7 +27,7 @@ These are the operations:
 |---|---|
 | `link` | Makes a hard link, which fails on an existing file |
 | `rename-noreplace` | Renames, and refuses to replace a file, such as `renameat2` with `RENAME_NOREPLACE` on Linux, or `renamex_np` with `RENAME_EXCL` on macOS |
-| `rename` | Renames, and replaces a file. The mode `create` cannot use it, because Generic cases forbid a check and then a rename that replaces |
+| `rename` | Replaces a file. A create may replace only its own exclusive reservation through `platform.PublishStaged` |
 
 With `pending`, the dry-run answer lists `publication.<operation>` in `pending_checks` for each operation, such as `publication.link`.
 An item is that string, or an object whose `id` is that string.
@@ -86,7 +86,7 @@ Validate any remaining bytes after decoding, including permitted whitespace. A s
 A new file takes its permissions from the process umask. Replacement preserves the old file's permission bits.
 The SDK rejects a nonregular destination with `fs.ErrInvalid`. A competing create without permission to replace returns `fs.ErrExist`.
 With permission, a detected conflict returns `platform.ErrOutputChanged`. Do not request confirmation again.
-Use `platform.Unchanged` to cover work before `Publish`.
+Use `platform.Unchanged` before `Publish`.
 Call `platform.AfterReplace` for later outputs. Replacing one hard link changes the change time of the others.
 Before the rename, the SDK compares the old file with its state at the start of `Publish`: inode, mode, size, modification time, and change time.
 A write in place is thus a conflict. So is a `touch`, a new hard link, or a new extended attribute, because the SDK cannot tell them from a write. A read is none.
@@ -99,14 +99,17 @@ Before publication, failure leaves the destination untouched. The SDK removes it
 
 Use `platform.PublishStaged` for verified files in private stages.
 The caller owns consent and stage cleanup.
-Before any child starts, even a version probe, record destinations or directory contents with `platform.PrepareOutputs`.
+Record destinations with `platform.PrepareOutputs` before any child starts, including version probes.
 Pass the resulting context to `PublishStaged`.
 In each `StagedFile`, set `Stage` to the private file and `Path` to its destination.
 Set `Before` to the original file information, or nil for an absent destination even with `--force`.
 For new files, backups and restores, try exclusive rename, then a hard link.
 If neither operation is supported, reserve the name with `O_CREATE|O_EXCL`.
 Replace or clean up only an unchanged empty reservation. An earlier creator wins.
-A kill can leave an empty file. A writer can still intervene between the final check and rename.
+A kill can leave an empty file. A writer can intervene after the final check before rename or cleanup.
+On macOS exFAT, another empty file can have the same inode number and metadata as the reservation.
+The scenario guard cannot identify reservations. It rejects a bare `rename` declaration for creation.
+Only `platform.PublishStaged` may use this fallback, which the SDK tests directly.
 A replacement requires the same file and unchanged metadata including change time.
 Refresh hard links immediately after moving an original.
 An edit preserving size and modification time between that move and the refresh can escape detection.
@@ -121,8 +124,7 @@ Rollback leaves later edits alone. If restoration fails, the error names the bac
 `provider.PublicationFailure` preserves the provider's conflict code and reports recovery errors as `RUNTIME`.
 `provider.PublicationWarnings` reports leftover stages and backups after success with the provider's `_CLEANUP_FAILED` warning.
 Generated attachments must preserve replacement permissions and never replace their source media.
-For generated names, `ReplaceLink` replaces a matching symbolic link entry and leaves its target untouched.
+For generated names, `ReplaceLink` replaces a matching symbolic link entry and keeps its target, even an input.
 Before installing a whole directory, call `platform.CheckPreparedOutputs` to check the requested path and cancellation.
 A new directory may have a trailing slash.
-Use `FileOutput.PublishContext` to cover probes and cancellation.
-Generated names replace a distinct link entry even when its target is the input.
+`FileOutput.PublishContext` covers probes and cancellation.

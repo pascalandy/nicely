@@ -19,8 +19,8 @@ func (m stageMoves) moveReserved(from, to string) error {
 	if statErr != nil {
 		return errors.Join(statErr, closeErr)
 	}
-	if !reservationUnchanged(to, before) {
-		return ErrOutputChanged
+	if checkErr := m.checkReservation(to, before); checkErr != nil {
+		return errors.Join(checkErr, closeErr)
 	}
 	err = closeErr
 	if err == nil {
@@ -30,14 +30,28 @@ func (m stageMoves) moveReserved(from, to string) error {
 		}
 		err = replace(from, to)
 	}
-	if err != nil && reservationUnchanged(to, before) {
+	if err != nil {
+		if checkErr := m.checkReservation(to, before); checkErr != nil {
+			return errors.Join(err, checkErr)
+		}
 		err = errors.Join(err, os.Remove(to))
 	}
 	return err
 }
 
-func reservationUnchanged(path string, before fs.FileInfo) bool {
-	// On exFAT, empty files may share an inode number and timestamps can be coarse.
-	now, err := os.Lstat(path)
-	return err == nil && before.Mode().IsRegular() && before.Size() == 0 && now.Size() == 0 && Unchanged(before, now)
+func (m stageMoves) checkReservation(path string, before fs.FileInfo) error {
+	lstat := m.lstat
+	if lstat == nil {
+		lstat = os.Lstat
+	}
+	now, err := lstat(path)
+	if err != nil {
+		return &os.PathError{Op: "inspect reservation left at", Path: path, Err: err}
+	}
+	// The exclusive create made a regular file, but it could already have been
+	// written before Stat. Unchanged checks the current size as well as identity.
+	if before.Size() != 0 || !Unchanged(before, now) {
+		return ErrOutputChanged
+	}
+	return nil
 }
