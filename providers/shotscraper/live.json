@@ -883,8 +883,32 @@
               }
             }
           }
+        },
+        {
+          "Job": "mp4",
+          "ID": "mp4-missing-encoder",
+          "Args": [
+            "mp4",
+            "in.html",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 78,
+            "Code": "PREREQ_MISSING",
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
         }
       ]
     }
-  ]
+  ],
+  "Limits": {
+    "RunSeconds": 480,
+    "AssertionSeconds": 60
+  }
 }

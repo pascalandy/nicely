@@ -120,6 +120,7 @@ flags = ["--mp4"]
 class = "command"
 wave = 1
 owner = "codex"
+command = "shotscraper mp4"
 status = "blocked"
 last_failure = "Error: WebM was created, but MP4 conversion failed: ffmpeg is not installed or not on PATH"
 

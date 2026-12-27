@@ -53,6 +53,10 @@ func verify(command string, src io.Reader) error {
 		if len(bytes.TrimSpace(b)) > 0 {
 			return nil
 		}
+	case "mp4":
+		if validMP4(b) {
+			return nil
+		}
 	case "video":
 		if len(b) > 48 && bytes.HasPrefix(b, []byte{0x1a, 0x45, 0xdf, 0xa3}) && bytes.Contains(b[:36], []byte("webm")) && binary.BigEndian.Uint64(b[40:48]) == 1<<56|uint64(len(b)-48) && bytes.Contains(b, []byte("V_VP9")) && bytes.Contains(b, []byte{0x1f, 0x43, 0xb6, 0x75}) {
 			return nil
@@ -142,4 +146,25 @@ func add(z *zip.Writer, dir, name string) error {
 	}
 	_, err = w.Write(b)
 	return err
+}
+
+func validMP4(b []byte) bool {
+	if len(b) < 8 || string(b[4:8]) != "ftyp" {
+		return false
+	}
+	var movie, media bool
+	for len(b) >= 8 {
+		size := int(binary.BigEndian.Uint32(b))
+		if size < 8 || size > len(b) {
+			return false
+		}
+		switch string(b[4:8]) {
+		case "moov":
+			movie = bytes.Contains(b[8:size], []byte("avc1"))
+		case "mdat":
+			media = size > 8
+		}
+		b = b[size:]
+	}
+	return len(b) == 0 && movie && media
 }

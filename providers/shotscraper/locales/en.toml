@@ -93,3 +93,7 @@ other = "CSS selector"
 ["shotscraper.expression"]
 description = "Describe expression in command help"
 other = "Trusted JavaScript expression to execute in the page"
+
+["shotscraper.mp4"]
+description = "Describe the MP4 conversion command"
+other = "Record a short scene and convert it to MP4 with ffmpeg"

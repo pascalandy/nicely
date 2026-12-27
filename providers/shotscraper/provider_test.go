@@ -218,3 +218,11 @@ func TestNetworkAndCode(t *testing.T) {
 	browser.Disconnected = func() bool { return false }
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.Runtime, Exit: 1}, dir)
 }
+
+func TestMissingEncoder(t *testing.T) {
+	tool(t, "exit 1")
+	dir := t.TempDir()
+	c := newCall(t, nil, nil, writeFile(t, dir+"/page.html", "<body>ok"), dir+"/out")
+	c.Path = "shotscraper mp4"
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, dir)
+}

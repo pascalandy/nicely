@@ -43,6 +43,11 @@ func (cl Client) Run(ctx context.Context, c provider.Call, manifest []byte, forc
 	if _, fail := wrap.Check(ctx, c, p); fail != nil {
 		return r, &Failure{*fail}
 	}
+	if c.Path == "shotscraper mp4" {
+		if _, fail := wrap.Check(ctx, c, wrap.Program{Name: "ffmpeg", Manifest: manifest}); fail != nil {
+			return r, &Failure{*fail}
+		}
+	}
 	input, dest := c.Args[0], c.Args[1]
 	ext := strings.ToLower(filepath.Ext(input))
 	if strings.HasPrefix(input, "//") || strings.Contains(input, ":") || ((c.Path == "shotscraper javascript" || c.Path == "shotscraper crop") && (len(c.Args) != 3 || strings.TrimSpace(c.Args[2]) == "")) {
@@ -123,13 +128,17 @@ func render(ctx context.Context, c provider.Call, p wrap.Program, page, path str
 		p.Args = []string{cmd, "-o", output, "--", page, c.Args[2]}
 	case "extract":
 		p.Args = []string{"har", page, "-x", "-o", dir + "/trace.har"}
-	case "video", "multi":
+	case "video", "multi", "mp4":
 		config := dir + "/config.yml"
 		if err = configure(cmd, page, dir, config); err != nil {
 			return err
 		}
 		p.Args = []string{cmd, config}
-		if cmd == "video" {
+		switch cmd {
+		case "mp4":
+			p.Args = []string{"video", config, "--mp4", "-o", output + ".webm"}
+			output += ".mp4"
+		case "video":
 			output += ".webm"
 			p.Args = append(p.Args, "-o", output)
 		}

@@ -31,6 +31,7 @@ var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: sk
 	"shotscraper extract":       handle,
 	"shotscraper requests":      handle,
 	"shotscraper multi":         handle,
+	"shotscraper mp4":           handle,
 	"shotscraper video":         handle,
 }}
 
