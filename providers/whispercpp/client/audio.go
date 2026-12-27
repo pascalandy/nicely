@@ -65,14 +65,12 @@ func wave(r *bufio.Reader, size int64) bool {
 		}
 		switch string(chunk[:4]) {
 		case "fmt ":
-			b, err := r.Peek(24)
-			if err != nil || n < 16 || align != 0 {
+			b, err := r.Peek(8 + min(n, 22))
+			if err != nil || align != 0 {
 				return false
 			}
-			format, channels, rate := le.Uint16(b[8:]), int(le.Uint16(b[10:])), int(le.Uint32(b[12:]))
-			align = int(le.Uint16(b[20:]))
-			bits := int(le.Uint16(b[22:]))
-			if (format != 1 && format != 3 && format != 65534) || channels == 0 || rate == 0 || align == 0 || align != channels*((bits+7)/8) || int(le.Uint32(b[16:])) != rate*align {
+			align = waveAlign(b[8:], n)
+			if align == 0 {
 				return false
 			}
 		case "data":
@@ -86,6 +84,50 @@ func wave(r *bufio.Reader, size int64) bool {
 		}
 	}
 	return data
+}
+
+// waveAlign returns the byte size of one complete sample frame or ADPCM block.
+func waveAlign(b []byte, size int) int {
+	if len(b) < 16 {
+		return 0
+	}
+	format, channels := le.Uint16(b), int(le.Uint16(b[2:]))
+	rate, byteRate := int(le.Uint32(b[4:])), int(le.Uint32(b[8:]))
+	align, bits := int(le.Uint16(b[12:])), int(le.Uint16(b[14:]))
+	if channels == 0 || rate == 0 || byteRate == 0 || align == 0 {
+		return 0
+	}
+	switch format {
+	case 2, 17: // Microsoft and IMA ADPCM store predictor state per channel.
+		if len(b) < 20 || bits != 4 || channels > 2 || int(le.Uint16(b[16:])) != size-18 {
+			return 0
+		}
+		header, initial := 4, 1
+		if format == 2 {
+			header, initial = 7, 2
+			if len(b) < 22 || le.Uint16(b[20:]) == 0 || size != 22+4*int(le.Uint16(b[20:])) {
+				return 0
+			}
+		} else if align%(4*channels) != 0 {
+			return 0
+		}
+		payload := align - header*channels
+		if payload < 0 || int(le.Uint16(b[18:])) != initial+2*payload/channels {
+			return 0
+		}
+		return align
+	case 6, 7: // G.711 A-law and mu-law
+		if bits != 8 {
+			return 0
+		}
+	case 1, 3, 65534:
+	default:
+		return 0
+	}
+	if align != channels*((bits+7)/8) || byteRate != rate*align {
+		return 0
+	}
+	return align
 }
 
 func ogg(r *bufio.Reader, left int64) bool {
@@ -116,8 +158,13 @@ func ogg(r *bufio.Reader, left int64) bool {
 		if err != nil || oggCRC(page) != le.Uint32(page[22:]) {
 			return false
 		}
-		if seq == 0 && (n-start < 7 || string(page[start:start+7]) != "\x01vorbis") {
-			return false
+		if seq == 0 {
+			body := page[start:]
+			vorbis := len(body) >= 30 && string(body[:7]) == "\x01vorbis"
+			opus := len(body) >= 19 && string(body[:8]) == "OpusHead" && body[9] != 0
+			if !vorbis && !opus {
+				return false
+			}
 		}
 		left -= int64(n)
 		if page[5]&4 != 0 {
