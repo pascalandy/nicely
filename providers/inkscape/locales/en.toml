@@ -92,7 +92,7 @@ other = "The drawing names another file or a web address. Embed its images and s
 
 ["inkscape.fix.unsupported"]
 description = "Hint for a drawing with content that Inkscape would leave out"
-other = "For outlines, move display:none from stylesheets onto hidden elements. Remove unsupported HTML, media, XML entities or CSS escapes. Embed images as base64 PNG, JPEG, GIF or SVG."
+other = "Remove unsupported HTML, media, XML entities or CSS escapes. Embed images as base64 PNG, JPEG, GIF or SVG."
 
 ["inkscape.fix.missing"]
 description = "Hint for a page or object that does not exist"
@@ -101,6 +101,10 @@ other = "Choose an existing page, or a visible object that ncly inkscape bounds 
 ["inkscape.fix.font"]
 description = "Hint for a text whose font is missing"
 other = "A font lacks a glyph, or is embedded, which Inkscape ignores. Install the font and remove @font-face, or turn the text into paths first."
+
+["inkscape.fix.hidden"]
+description = "Hint when text remains in an outline and a stylesheet contains display:none"
+other = "A style rule may hide text that Inkscape could not convert to paths. Delete the hidden text or set display=\"none\" directly on the hidden elements."
 
 ["inkscape.usage"]
 description = "Inkscape usage message"

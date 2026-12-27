@@ -27,3 +27,6 @@ An <image> with a negative width is left out, and an unknown width is replaced. 
 A switch with foreignObject and a rect draws the rect: WARNING: unknown type: svg:foreignObject. An old drawing: Ignoring unrecognized CSS property: block-progression.
 @font-face: end_font_face_cb: font face rule limited support. The font is not used. points="0,0 40,0 40": Error parsing a 'points' attribute. An open comment in a style: parsing error.
 130 real drawings were run for their messages. Two others were seen: Failed to open CMS profile URI, and unknown type of an element that is not SVG.
+An embedded image/svg+xml whose root has no viewBox and no absolute width and height (none, %, em, ex, Q, width only, 0) gives a placeholder, create_from_data_uri: malformed document, and exit 0.
+Elements of other vocabularies (x:xmpmeta, v:documentProperties, i:pgf) give WARNING: unknown type: <prefix>:<name>. The picture is complete.
+Saving an SVG that holds i:pgf: An Adobe proprietary tag was found which is known to cause issues. It was removed before saving. The drawing is complete.

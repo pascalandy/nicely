@@ -19,6 +19,7 @@ const (
 	Unsupported = "unsupported"
 	Missing     = "missing"
 	Font        = "font"
+	Hidden      = "hidden"
 )
 
 // Drawing says why a drawing or a selection is refused.
@@ -60,6 +61,7 @@ var harmless = []string{
 	"SPFeImage::reread_href: failed to load image",
 	"unknown type: svg:foreignObject",
 	"Ignoring unrecognized CSS property",
+	"An Adobe proprietary tag was found",
 }
 
 func diagnostics(stderr string) error {

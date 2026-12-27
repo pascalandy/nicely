@@ -238,7 +238,7 @@ func checkResult(raw []byte, plain, outline bool) error {
 	}
 	// A stylesheet can follow the text it hides. Check the complete export first.
 	if rule {
-		return refuse(Unsupported)
+		return refuse(Hidden)
 	}
 	return ErrResult
 }

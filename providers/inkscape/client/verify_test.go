@@ -73,8 +73,8 @@ func TestResult(t *testing.T) {
 	const rule = `<style>.h{display:none}</style>`
 	for _, body := range []string{rule + hiddenText, hiddenText + rule, hiddenText + `<style>.h{DISPLAY : none}</style>`} {
 		var got *Drawing
-		if err := r.verify([]byte("<svg>"+body+"</svg>"), "outline", nil); !errors.As(err, &got) || got.Cause != Unsupported {
-			t.Errorf("%s: %v, want unsupported drawing", body, err)
+		if err := r.verify([]byte("<svg>"+body+"</svg>"), "outline", nil); !errors.As(err, &got) || got.Cause != Hidden {
+			t.Errorf("%s: %v, want hidden text", body, err)
 		}
 	}
 	for _, body := range []string{
@@ -161,6 +161,16 @@ func TestBoxes(t *testing.T) {
 		if _, err := parseBoxes(s); err == nil {
 			t.Error(s)
 		}
+	}
+}
+
+func TestAdobeMetadata(t *testing.T) {
+	const warning = "WARNING: unknown type: i:pgf\nAn Adobe proprietary tag was found which is known to cause issues. It was removed before saving.\n"
+	if err := diagnostics(warning); err != nil {
+		t.Fatal(err)
+	}
+	if err := diagnostics(warning + "Malformed SVG path"); !errors.Is(err, ErrDrawing) {
+		t.Errorf("Adobe warning masked a malformed path: %v", err)
 	}
 }
 
