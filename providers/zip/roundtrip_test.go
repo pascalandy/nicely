@@ -1,5 +1,3 @@
-//go:build live
-
 package zip
 
 import (
@@ -12,12 +10,19 @@ import (
 	"github.com/pascalandy/nicely/sdk/contract"
 )
 
+func TestUTF8RoundTrip(t *testing.T) {
+	t.Run("offline", testReadUTF8Names)
+	if os.Getenv("NCLY_DISTILL_LIVE") == "1" {
+		t.Run("live", testLiveUTF8RoundTrip)
+	}
+}
+
 // Live assertions need accented fixture paths and the output of a prior
 // command, neither of which the isolated live.json cases can supply.
-func TestLiveUTF8RoundTrip(t *testing.T) {
+func testLiveUTF8RoundTrip(t *testing.T) {
 	target := os.Getenv("NCLY_TEST_TARGET")
-	if os.Getenv("NCLY_DISTILL_LIVE") != "1" || !filepath.IsAbs(target) {
-		t.Fatal("set NCLY_DISTILL_LIVE=1 and an absolute NCLY_TEST_TARGET")
+	if !filepath.IsAbs(target) {
+		t.Fatal("set an absolute NCLY_TEST_TARGET")
 	}
 	t.Setenv("TMPDIR", target)
 	path := os.Getenv("PATH")
@@ -67,5 +72,28 @@ func TestLiveUTF8RoundTrip(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func testReadUTF8Names(t *testing.T) {
+	c := setup(t, `[ "$2" = -UU ] || exit 10
+case "$1" in
+-Z1) echo café.txt ;;
+-p) printf content ;;
+-n) printf content > "$6/café.txt" ;;
+*) exit 11 ;;
+esac`)
+	if err := os.WriteFile("in.zip", memberArchive(t, map[string]string{"café.txt": "content"}, false), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	m, err := contract.ParseManifest(manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for op, args := range map[string][]string{"list": {"in.zip"}, "entry": {"in.zip", "café.txt"}, "extract": {"in.zip", "out"}} {
+		c.Path, c.Args = "zip "+op, args
+		if v := m.Registry().Decide(handle(t.Context(), c)); v.Exit != 0 {
+			t.Errorf("%s: %v", op, v)
+		}
 	}
 }

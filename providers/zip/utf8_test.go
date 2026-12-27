@@ -129,26 +129,3 @@ func memberArchive(t *testing.T, entries map[string]string, unflagged bool) []by
 	}
 	return buf.Bytes()
 }
-
-func TestReadUTF8Names(t *testing.T) {
-	c := setup(t, `[ "$2" = -UU ] || exit 10
-case "$1" in
--Z1) echo café.txt ;;
--p) printf content ;;
--n) printf content > "$6/café.txt" ;;
-*) exit 11 ;;
-esac`)
-	if err := os.WriteFile("in.zip", memberArchive(t, map[string]string{"café.txt": "content"}, false), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	m, err := contract.ParseManifest(manifest, "")
-	if err != nil {
-		t.Fatal(err)
-	}
-	for op, args := range map[string][]string{"list": {"in.zip"}, "entry": {"in.zip", "café.txt"}, "extract": {"in.zip", "out"}} {
-		c.Path, c.Args = "zip "+op, args
-		if v := m.Registry().Decide(handle(t.Context(), c)); v.Exit != 0 {
-			t.Errorf("%s: %v", op, v)
-		}
-	}
-}
