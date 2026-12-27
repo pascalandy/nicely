@@ -29,7 +29,9 @@
     "comparison/simple/fixturetool/fixturetool-2.0-py3-none-any.whl": "UEsDBBQAAAAAAAAAIQBE6hNkKQAAACkAAAAOAAAAZml4dHVyZXRvb2wucHlkZWYgbWFpbigpOgogICAgcHJpbnQoImZpeHR1cmV0b29sIDIuMCIpClBLAwQUAAAAAAAAACEAMh+tFDYAAAA2AAAAIgAAAGZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vTUVUQURBVEFNZXRhZGF0YS1WZXJzaW9uOiAyLjEKTmFtZTogZml4dHVyZXRvb2wKVmVyc2lvbjogMi4wCgpQSwMEFAAAAAAAAAAhACLlje0wAAAAMAAAACoAAABmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL2VudHJ5X3BvaW50cy50eHRbY29uc29sZV9zY3JpcHRzXQpmaXh0dXJlY21kID0gZml4dHVyZXRvb2w6bWFpbgpQSwMEFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAABmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL1dIRUVMV2hlZWwtVmVyc2lvbjogMS4wCkdlbmVyYXRvcjogZml4dHVyZQpSb290LUlzLVB1cmVsaWI6IHRydWUKVGFnOiBweTMtbm9uZS1hbnkKUEsDBBQAAAAAAAAAIQDFbDsCeAEAAHgBAAAgAAAAZml4dHVyZXRvb2wtMi4wLmRpc3QtaW5mby9SRUNPUkRmaXh0dXJldG9vbC5weSxzaGEyNTY9a1djTTdUa2hQSklxMzU0bXczQ3FPVVBvb20zbDFOdlZYVjZYVWZVcHFXRSw0MQpmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL01FVEFEQVRBLHNoYTI1Nj0zVXBGazY2eDhqV25CV0RJa2FJN05Gdjk0UFZNVTkyS1RCb0tiWktodkxrLDU0CmZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vZW50cnlfcG9pbnRzLnR4dCxzaGEyNTY9aXY3R3lMTVRIZHRyTVJ6S2c1NjhBbFZxcW5EYzh3Z0M5QlFoOWZIeks0Zyw0OApmaXh0dXJldG9vbC0yLjAuZGlzdC1pbmZvL1dIRUVMLHNoYTI1Nj1kdDZIcGlhTFEtcndwMlhVRjV0MU4wMVYwWGpaVHVqT2luN0tHNzM3YzFnLDc4CmZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vUkVDT1JELCwKUEsBAhQDFAAAAAAAAAAhAETqE2QpAAAAKQAAAA4AAAAAAAAAAAAAAIABAAAAAGZpeHR1cmV0b29sLnB5UEsBAhQDFAAAAAAAAAAhADIfrRQ2AAAANgAAACIAAAAAAAAAAAAAAIABVQAAAGZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vTUVUQURBVEFQSwECFAMUAAAAAAAAACEAIuWN7TAAAAAwAAAAKgAAAAAAAAAAAAAAgAHLAAAAZml4dHVyZXRvb2wtMi4wLmRpc3QtaW5mby9lbnRyeV9wb2ludHMudHh0UEsBAhQDFAAAAAAAAAAhABUPxIBOAAAATgAAAB8AAAAAAAAAAAAAAIABQwEAAGZpeHR1cmV0b29sLTIuMC5kaXN0LWluZm8vV0hFRUxQSwECFAMUAAAAAAAAACEAxWw7AngBAAB4AQAAIAAAAAAAAAAAAAAAgAHOAQAAZml4dHVyZXRvb2wtMi4wLmRpc3QtaW5mby9SRUNPUkRQSwUGAAAAAAUABQB/AQAAhAMAAAAA",
     "comparison/simple/fixturetool/index.html": "PGEgaHJlZj0iZml4dHVyZXRvb2wtMS4wLXB5My1ub25lLWFueS53aGwiPmZpeHR1cmV0b29sLTEuMC1weTMtbm9uZS1hbnkud2hsPC9hPgo8YSBocmVmPSJmaXh0dXJldG9vbC0yLjAtcHkzLW5vbmUtYW55LndobCI+Zml4dHVyZXRvb2wtMi4wLXB5My1ub25lLWFueS53aGw8L2E+Cg==",
     "installed-runtime/.ncly-runtime": "My4xNA==",
-    "installed-runtime/python/cpython-3.14.0-linux-x86_64-gnu/bin/python3.14": "Zml4dHVyZQo="
+    "installed-runtime/python/cpython-3.14.0-linux-x86_64-gnu/bin/python3.14": "Zml4dHVyZQo=",
+    "empty-state/tools/": "",
+    "broken-env/pyvenv.cfg": "aG9tZSA9IC91c3IvYmluCg=="
   },
   "Cases": [
     {
@@ -409,18 +411,32 @@
           "Args": [
             "tool",
             "list",
+            "empty-state",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "tool-list",
+          "ID": "tool-list-incomplete",
+          "Args": [
+            "tool",
+            "list",
             "tool-state",
             "--json"
           ],
           "Expected": {
+            "Exit": 2,
+            "Code": "UV_INCOMPLETE_ENVIRONMENT",
             "Files": {
               "tool-state/tools/fixturetool/uv-receipt.toml": {
                 "Exists": true,
                 "Same": true
               }
-            },
-            "Fields": {
-              "count": 1
             }
           }
         }
@@ -914,6 +930,20 @@
               }
             }
           }
+        },
+        {
+          "Job": "pip-tree",
+          "ID": "pip-tree-incomplete",
+          "Args": [
+            "pip",
+            "tree",
+            "broken-env",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "UV_INCOMPLETE_ENVIRONMENT"
+          }
         }
       ]
     },
@@ -939,6 +969,20 @@
             "Fields": {
               "compatible": true
             }
+          }
+        },
+        {
+          "Job": "pip-check",
+          "ID": "pip-check-incomplete",
+          "Args": [
+            "pip",
+            "check",
+            "broken-env",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "UV_INCOMPLETE_ENVIRONMENT"
           }
         }
       ]
@@ -1960,18 +2004,32 @@
           "Args": [
             "tool",
             "outdated",
+            "empty-state",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "tool-list-outdated",
+          "ID": "tool-list-outdated-incomplete",
+          "Args": [
+            "tool",
+            "outdated",
             "tool-state",
             "--json"
           ],
           "Expected": {
+            "Exit": 2,
+            "Code": "UV_INCOMPLETE_ENVIRONMENT",
             "Files": {
               "tool-state/tools/fixturetool/uv-receipt.toml": {
                 "Exists": true,
                 "Same": true
               }
-            },
-            "Fields": {
-              "count": 1
             }
           }
         }
@@ -1999,6 +2057,20 @@
             "Fields": {
               "count": 1
             }
+          }
+        },
+        {
+          "Job": "sync-check",
+          "ID": "sync-check-incomplete",
+          "Args": [
+            "environment",
+            "check",
+            "broken-env",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "UV_INCOMPLETE_ENVIRONMENT"
           }
         }
       ]

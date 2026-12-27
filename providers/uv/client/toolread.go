@@ -56,14 +56,18 @@ func inspectTools(ctx context.Context, c provider.Call, p wrap.Program, outdated
 		if !d.IsDir() || !packageName.MatchString(d.Name()) {
 			return "", 0, badPath(c)
 		}
+		src := filepath.Join(source, d.Name())
+		if !virtualEnvironment(src) {
+			return "", 0, incomplete(c)
+		}
 		dest := tmp + "/tools/" + d.Name()
 		probe := p
 		probe.Args = append(probe.Args, "venv", "--no-project", "--no-cache", dest)
 		if _, issue := execute(ctx, c, probe); issue != nil {
 			return "", 0, issue
 		}
-		if !copyToolInfo(source+"/"+d.Name(), dest) {
-			return "", 0, badPath(c)
+		if !copyToolInfo(src, dest) || !launchers(src, dest+"/uv-receipt.toml") {
+			return "", 0, incomplete(c)
 		}
 		size++
 	}

@@ -512,7 +512,7 @@ other = "State"
 
 ["uv.command.sync-check"]
 description = "Text for uv command.sync-check"
-other = "Check a target environment against the frozen lock"
+other = "Compare environment or site-packages metadata with the frozen lock"
 
 ["uv.group.environment"]
 description = "Text for uv group.environment"
@@ -561,3 +561,11 @@ other = "Version"
 ["uv.command.python-uninstall"]
 description = "Text for uv command.python-uninstall"
 other = "Remove one managed Python series"
+
+["uv.incomplete"]
+description = "An environment or tool installation lacks required files"
+other = "The Python environment or tool installation is incomplete"
+
+["uv.incomplete-hint"]
+description = "How to repair an incomplete environment before inspection"
+other = "Restore the environment configuration, executable Python interpreter, package metadata and any tool receipt and launchers"

@@ -45,6 +45,16 @@ func TestLocalUpdatesAndRuntimeRemoval(t *testing.T) {
 			put(path, data)
 		}
 	}
+	tool := "tool-state/tools/fixturetool"
+	put(tool+"/pyvenv.cfg", []byte("home = /usr/bin\n"))
+	for name, target := range map[string]string{tool + "/bin/python": "/usr/bin/python", tool + "/bin/fixturecmd": "/usr/bin/false", "tool-state/bin/fixturecmd": "../tools/fixturetool/bin/fixturecmd"} {
+		if err := os.MkdirAll(filepath.Dir(name), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Symlink(target, name); err != nil {
+			t.Fatal(err)
+		}
+	}
 	run := func(path string, args ...string) map[string]any {
 		t.Helper()
 		c := provider.Call{Path: path, Args: args, Printer: testPrinter(t), JSON: true, Mode: contract.NonInteractive}
@@ -93,4 +103,31 @@ func stringJSON(t *testing.T, v any) string {
 		t.Fatal(err)
 	}
 	return string(b)
+}
+
+func TestIncompleteEnvironments(t *testing.T) {
+	t.Chdir(t.TempDir())
+	for _, dir := range []string{"env/lib/python3.14/site-packages", "state/tools/demo/lib/python3.14/site-packages/demo-1.dist-info"} {
+		if err := os.MkdirAll(dir, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for name, data := range map[string]string{
+		"pyproject.toml":                   "[project]\nname='test'\nversion='1'\nrequires-python='>=3.12'\n",
+		"uv.lock":                          "version = 1\nrevision = 5\nrequires-python = '>=3.12'\n[[package]]\nname='test'\nversion='1'\nsource={virtual='.'}\n",
+		"env/pyvenv.cfg":                   "home = /usr/bin\n",
+		"state/tools/demo/uv-receipt.toml": "[tool]\nrequirements=[{name='demo'}]\nentrypoints=[{name='demo',install-path='bin/demo',from='demo'}]\n",
+		"state/tools/demo/lib/python3.14/site-packages/demo-1.dist-info/METADATA": "Metadata-Version: 2.1\nName: demo\nVersion: 1\n",
+	} {
+		if err := os.WriteFile(name, []byte(data), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for path, arg := range map[string]string{"uv environment check": "env", "uv pip tree": "env", "uv pip check": "env", "uv tool list": "state", "uv tool outdated": "state"} {
+		c := provider.Call{Path: path, Args: []string{arg}, Printer: testPrinter(t), JSON: true, Mode: contract.NonInteractive}
+		got := registry(t).Decide(Provider.Handlers[path](t.Context(), c))
+		if got.Lead != "UV_INCOMPLETE_ENVIRONMENT" {
+			t.Errorf("%s: %v", path, got)
+		}
+	}
 }

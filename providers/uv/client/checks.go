@@ -62,16 +62,16 @@ func inspectSite(ctx context.Context, c provider.Call, p wrap.Program, job strin
 	if len(c.Args) != 1 {
 		return bad()
 	}
-	site := c.Args[0]
-	if entries, err := filepath.Glob(filepath.Join(site, "lib", "python*", "site-packages")); err == nil && len(entries) == 1 {
-		site = entries[0]
-	}
-	root, err := os.OpenRoot(site)
+	root, err := os.OpenRoot(c.Args[0])
 	if err != nil {
 		return bad()
 	}
 	defer func() { _ = root.Close() }()
-	entries, err := fs.ReadDir(root.FS(), ".")
+	site, ok := metadataSite(root)
+	if !ok {
+		return nil, incomplete(c)
+	}
+	entries, err := fs.ReadDir(root.FS(), site)
 	if err != nil {
 		return bad()
 	}
@@ -107,7 +107,7 @@ func inspectSite(ctx context.Context, c provider.Call, p wrap.Program, job strin
 			return bad()
 		}
 		for _, key := range []string{"METADATA", "WHEEL"} {
-			path := entry.Name() + "/" + key
+			path := filepath.Join(site, entry.Name(), key)
 			st, err := root.Lstat(path)
 			if os.IsNotExist(err) && key == "WHEEL" {
 				continue

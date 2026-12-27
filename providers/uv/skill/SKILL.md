@@ -89,3 +89,9 @@ Inspect the operation and its targets with a dry run, then authorize it with `--
 Python removal requires an existing private runtime directory with a matching .ncly-runtime marker. Check the selected minor version and path with a dry run before authorizing removal.
 
 - Use `ncly uv python uninstall` to remove one managed Python series
+
+## Inspect local environments
+
+- `environment check`, `pip tree` and `pip check` read distribution metadata from a virtual environment or a bare site-packages directory. An empty directory represents no installed distributions. Virtual environments need pyvenv.cfg, an executable bin/python and one lib/python*/site-packages directory
+- `tool list` and `tool outdated` also check the receipt and executable launchers. An incomplete installation fails the whole query with `UV_INCOMPLETE_ENVIRONMENT`. A successful outdated count of zero means no updates were found
+- These checks follow executable links without running the supplied programs. They use a private interpreter to inspect metadata and cannot establish runtime compatibility

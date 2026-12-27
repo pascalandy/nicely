@@ -1370,3 +1370,7 @@ pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 type = "object"
 required = ["id", "message"]
 properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[errors]]
+code = "UV_INCOMPLETE_ENVIRONMENT"
+exit = 2
