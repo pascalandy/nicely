@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 inventory_sha256 = "6a945eca6cf45a4e721a9573b30be1c899d29e072b512462593e22a0e7af3481"
-previous_sha256 = "bd676b13724ac4e855214ce5d4490659de03260b481389a83d8fb1f3ff6cb520"
+previous_sha256 = "e0717d711fb3880f9327e1c611f1b84dead1bfb438f7576a0ecce0a9999d8d33"
 approval = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 request = "save a local HTML file and its local assets as one HTML file, with or without each kind of asset. Leave out every URL input and every real domain for -d and -B"
 
@@ -14,3 +14,8 @@ selected = ["save-page", "save-without-assets", "save-isolated"]
 id = 2
 chosen = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 selected = ["save-url"]
+
+[[waves]]
+id = 3
+chosen = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
+selected = ["rebase-page", "unwrap-noscript"]

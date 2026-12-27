@@ -58,6 +58,7 @@ func failure(call provider.Call, err error) contract.Outcome {
 func save(ctx context.Context, call provider.Call) contract.Outcome {
 	on := func(name string) bool { return call.Flags[name] == "true" }
 	r := client.Request{Input: call.Args[0], Output: call.Args[1], DryRun: on("dry-run"), Force: on("force"), Options: client.Options{
+		BaseDir: call.Flags["base-dir"], UnwrapNoscript: on("unwrap-noscript"),
 		NoAudio: on("no-audio"), NoCSS: on("no-css"), NoFrames: on("no-frames"), NoFonts: on("no-fonts"), NoImages: on("no-images"),
 		NoJS: on("no-js"), NoVideo: on("no-video"), Isolate: on("isolate"), AllowMissing: on("allow-missing"),
 	}}

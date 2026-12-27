@@ -39,6 +39,8 @@ modes = { dry_run = true }
 requires = { bins = ["monolith"] }
 args = [{ name = "input", required = true, summary = "monolith.arg.input" }, { name = "output", required = true, summary = "monolith.arg.output" }]
 flags = [
+  { name = "base-dir", value = "directory", summary = "monolith.flag.base-dir" },
+  { name = "unwrap-noscript", summary = "monolith.flag.unwrap-noscript" },
   { name = "no-audio", summary = "monolith.flag.no-audio" },
   { name = "no-css", summary = "monolith.flag.no-css" },
   { name = "no-fonts", summary = "monolith.flag.no-fonts" },

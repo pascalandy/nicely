@@ -19,7 +19,6 @@
   "nocharset.html": "PGh0bWw+PGJvZHk+Y2Fm6TwvYm9keT48L2h0bWw+Cg==",
   "note.txt": "aGVsbG8K",
   "object.html": "PGh0bWw+PGJvZHk+PG9iamVjdCBkYXRhPSJyZWQucG5nIj48L29iamVjdD48L2JvZHk+PC9odG1sPgo=",
-  "outside.html": "PGh0bWw+PGJvZHk+PGlmcmFtZSBzcmM9Ii91c3Ivc2hhcmUvbGljZW5zZXMvbW9ub2xpdGgvTElDRU5TRSI+PC9pZnJhbWU+PC9ib2R5PjwvaHRtbD4K",
   "page.html": "PCFET0NUWVBFIGh0bWw+CjxodG1sPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+VDwvdGl0bGU+PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPSJzdHlsZS5jc3MiPjxzY3JpcHQgc3JjPSJhcHAuanMiPjwvc2NyaXB0PjwvaGVhZD4KPGJvZHk+PGgxPkhpPC9oMT48aW1nIHNyYz0icmVkLnBuZyI+PGF1ZGlvIHNyYz0iYS5tcDMiPjwvYXVkaW8+PHZpZGVvIHNyYz0idi5tcDQiIHBvc3Rlcj0icmVkLnBuZyI+PC92aWRlbz48aWZyYW1lIHNyYz0iZnJhbWUuaHRtbCI+PC9pZnJhbWU+PC9ib2R5PjwvaHRtbD4K",
   "red.png": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP4z8CAFWEXHbQSACj/P8Fu7N9hAAAAAElFTkSuQmCC",
   "says16.html": "PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTE2Ij48L2hlYWQ+PGJvZHk+aGk8L2JvZHk+PC9odG1sPgo=",
@@ -29,7 +28,11 @@
   "svg.html": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4K",
   "utf16.html": "//48AGgAdABtAGwAPgA8AGIAbwBkAHkAPgBoAGkAPAAvAGIAbwBkAHkAPgA8AC8AaAB0AG0AbAA+AA==",
   "v.mp4": "AAAAGGZ0eXBtcDQydmlkZW8=",
-  "web.html": "PGh0bWw+PGJvZHk+PGltZyBzcmM9Imh0dHBzOi8vZXhhbXBsZS5jb20vYS5wbmciPjxhIGhyZWY9InBhZ2UuaHRtbCI+cGFnZTwvYT48YSBocmVmPSJodHRwczovL2V4YW1wbGUuY29tLyI+d2ViPC9hPjwvYm9keT48L2h0bWw+Cg=="
+  "web.html": "PGh0bWw+PGJvZHk+PGltZyBzcmM9Imh0dHBzOi8vZXhhbXBsZS5jb20vYS5wbmciPjxhIGhyZWY9InBhZ2UuaHRtbCI+cGFnZTwvYT48YSBocmVmPSJodHRwczovL2V4YW1wbGUuY29tLyI+d2ViPC9hPjwvYm9keT48L2h0bWw+Cg==",
+  "relative.html": "PCFkb2N0eXBlIGh0bWw+PGh0bWw+PGJvZHk+PGEgaHJlZj0icmVhZC5odG1sIj5SZWFkPC9hPjxpbWcgc3JjPSJvbmx5LnBuZyI+PC9ib2R5PjwvaHRtbD4=",
+  "fallback.html": "PCFkb2N0eXBlIGh0bWw+PGh0bWw+PGJvZHk+PG5vc2NyaXB0PjxwPkZhbGxiYWNrPC9wPjwvbm9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4=",
+  "assets/only.png": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP4z8CAFWEXHbQSACj/P8Fu7N9hAAAAAElFTkSuQmCC",
+  "sub/outside.html": "PGh0bWw+PGJvZHk+PGlmcmFtZSBzcmM9Ii4uL2ZhbGxiYWNrLmh0bWwiPjwvaWZyYW1lPjwvYm9keT48L2h0bWw+Cg=="
  },
  "Cases": [
   {
@@ -159,7 +162,7 @@
      "ID": "page-outside-file",
      "Args": [
       "save",
-      "outside.html",
+      "sub/outside.html",
       "out.html",
       "--json"
      ],
@@ -1224,6 +1227,143 @@
         "Exists": false
        }
       }
+     }
+    },
+    {
+     "Job": "rebase-page",
+     "ID": "rebase-page",
+     "Args": [
+      "save",
+      "relative.html",
+      "out.html",
+      "--base-dir",
+      "assets",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.html": {
+        "Exists": true
+       }
+      },
+      "Fields": {
+       "images": 1,
+       "outside_files": 0,
+       "local_links": 1
+      }
+     }
+    },
+    {
+     "Job": "rebase-page",
+     "ID": "rebase-page-dry",
+     "Args": [
+      "save",
+      "relative.html",
+      "out.html",
+      "--base-dir",
+      "assets",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      },
+      "Fields": {
+       "images": 1,
+       "outside_files": 0,
+       "local_links": 1
+      }
+     }
+    },
+    {
+     "Job": "rebase-page",
+     "ID": "rebase-page-invalid",
+     "Args": [
+      "save",
+      "relative.html",
+      "out.html",
+      "--base-dir",
+      "https://example.com/",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      },
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "unwrap-noscript",
+     "ID": "unwrap-noscript",
+     "Args": [
+      "save",
+      "fallback.html",
+      "out.html",
+      "--unwrap-noscript",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.html": {
+        "Exists": true
+       }
+      },
+      "Fields": {
+       "missing_assets": 0
+      }
+     }
+    },
+    {
+     "Job": "unwrap-noscript",
+     "ID": "unwrap-noscript-dry",
+     "Args": [
+      "save",
+      "fallback.html",
+      "out.html",
+      "--unwrap-noscript",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      },
+      "Fields": {
+       "missing_assets": 0
+      }
+     }
+    },
+    {
+     "Job": "unwrap-noscript",
+     "ID": "unwrap-noscript-invalid",
+     "Args": [
+      "save",
+      "cut.html",
+      "out.html",
+      "--unwrap-noscript",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      },
+      "Code": "MONOLITH_INPUT_INVALID"
      }
     }
    ]

@@ -45,6 +45,7 @@ func TestArguments(t *testing.T) {
 	for want, options := range map[string]Options{
 		start:                {AllowMissing: true},
 		start + " --isolate": {Isolate: true},
+		start + " --unwrap-noscript --base-url file:///tmp/a%20b%23c/":                       {UnwrapNoscript: true, BaseDir: "/tmp/a b#c"},
 		start + " --no-audio --no-css --no-frames --no-fonts --no-images --no-js --no-video": none,
 	} {
 		if got := strings.Join(options.args(), " "); got != want {

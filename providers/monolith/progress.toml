@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
-skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "e0717d711fb3880f9327e1c611f1b84dead1bfb438f7576a0ecce0a9999d8d33"
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "d662268725ad1bae98dc1868379f800829ff80b1effa22d230b1682b6ee1eb03"
 
 [[jobs]]
 id = "save-page"
@@ -44,14 +44,24 @@ id = "rebase-page"
 source = "monolith"
 flags = ["-b"]
 class = "command"
-status = "missing"
+wave = 3
+command = "monolith save"
+status = "tested"
+owner = "codex"
+tool_version = "2.10.1"
+evidence = "providers/monolith/live.json:1234"
 
 [[jobs]]
 id = "unwrap-noscript"
 source = "monolith"
 flags = ["-n"]
 class = "command"
-status = "missing"
+wave = 3
+command = "monolith save"
+status = "tested"
+owner = "codex"
+tool_version = "2.10.1"
+evidence = "providers/monolith/live.json:1306"
 
 [[jobs]]
 id = "save-url"

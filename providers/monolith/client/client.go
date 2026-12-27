@@ -35,7 +35,8 @@ type Client struct{ Manifest []byte }
 // Options holds what the page leaves out.
 type Options struct {
 	NoAudio, NoCSS, NoFrames, NoFonts, NoImages, NoJS, NoVideo bool
-	Isolate, AllowMissing                                      bool
+	BaseDir                                                    string
+	UnwrapNoscript, Isolate, AllowMissing                      bool
 }
 
 // Request describes one page to save.
@@ -71,10 +72,15 @@ func (o Options) args() []string {
 		{o.NoJS, "--no-js"},
 		{o.NoVideo, "--no-video"},
 		{o.Isolate, "--isolate"},
+		{o.UnwrapNoscript, "--unwrap-noscript"},
 	} {
 		if f.on {
 			args = append(args, f.name)
 		}
+	}
+	if o.BaseDir != "" {
+		base := url.URL{Scheme: "file", Path: strings.TrimSuffix(filepath.ToSlash(o.BaseDir), "/") + "/"}
+		args = append(args, "--base-url", base.String())
 	}
 	return args
 }
@@ -151,23 +157,6 @@ func (r Request) prepare() ([]byte, error) {
 	return page, nil
 }
 
-// inputPath decodes a local file URL once, before any path or overwrite checks.
-// A single slash in file:/name still names a relative path under the directory file:.
-func inputPath(raw string) (string, error) {
-	scheme, _, uri := strings.Cut(raw, "://")
-	if !uri || strings.Contains(scheme, "/") {
-		return raw, nil
-	}
-	u, err := url.Parse(raw)
-	if err != nil || !strings.EqualFold(scheme, "file") || u.User != nil ||
-		(u.Host != "" && !strings.EqualFold(u.Host, "localhost")) ||
-		!filepath.IsAbs(u.Path) || strings.HasPrefix(u.Path, "//") ||
-		strings.ContainsAny(raw, "?#") || strings.ContainsAny(u.Path, "\\\x00") {
-		return "", invalid("url", "expected a local file URL without a remote authority, query or fragment")
-	}
-	return u.Path, nil
-}
-
 // Save makes one page. A dry run makes and checks the same page in a private temporary folder.
 func (c Client) Save(ctx context.Context, call provider.Call, r Request) (Result, error) {
 	input, err := inputPath(r.Input)
@@ -175,6 +164,17 @@ func (c Client) Save(ctx context.Context, call provider.Call, r Request) (Result
 		return Result{}, err
 	}
 	r.Input = input
+	if r.BaseDir != "" {
+		dir, err := filepath.Abs(r.BaseDir)
+		if err != nil || !utf8.ValidString(dir) || strings.Contains(r.BaseDir, "://") {
+			return Result{}, invalid("base", "expected a local directory")
+		}
+		info, err := os.Stat(dir)
+		if err != nil || !info.IsDir() {
+			return Result{}, invalid("base", "expected an existing directory")
+		}
+		r.BaseDir = dir
+	}
 	page, err := r.prepare()
 	if err != nil {
 		return Result{}, err
