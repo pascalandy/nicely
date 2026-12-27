@@ -82,6 +82,10 @@ fct_main() {
 	trap 'rm -rf "${NCLY_TEMPLATE_TEST_ROOT}"' EXIT
 	# Git, in Copier too, takes its identity from this file, without the signing of the user.
 	printf '[user]\n\tname = template-test\n\temail = template-test@example.com\n[commit]\n\tgpgsign = false\n[tag]\n\tgpgsign = false\n[init]\n\tdefaultBranch = main\n' >"${scratch}/gitconfig"
+	# A background repack can remove loose objects while Copier clones the
+	# source. Keep the scratch repositories stable for local clones.
+	git config --file "${scratch}/gitconfig" maintenance.auto false
+	git config --file "${scratch}/gitconfig" gc.auto 0
 	export GIT_CONFIG_GLOBAL="${scratch}/gitconfig" GIT_CONFIG_NOSYSTEM=1
 	proxy="${scratch}/proxy/github.com/pascalandy/nicely/@v"
 	mkdir -p "${proxy}"
