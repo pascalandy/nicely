@@ -26,11 +26,16 @@ type Copy struct {
 // Occupied identifies a destination that would require replacement.
 const Occupied contract.Code = "PHOCKUP_OCCUPIED"
 
+// Collision identifies two inputs that would share a destination.
+const Collision contract.Code = "PHOCKUP_COLLISION"
+
 func failure(call provider.Call, code contract.Code) *contract.Outcome {
 	message, hint := "runtime", "check"
 	switch code {
 	case contract.UsageInvalid:
 		message, hint = "invalid", "fix"
+	case Collision:
+		message, hint = "collision", "split"
 	case Occupied:
 		message, hint = "occupied", "move"
 	}
@@ -131,9 +136,12 @@ func Run(ctx context.Context, call provider.Call, manifest []byte) ([]Copy, *con
 	if problem != nil {
 		return nil, problem
 	}
-	copies, valid := parse(string(e.Stderr), dst, files)
-	if e.Exit != 0 || len(e.Stdout) != 0 || !valid {
+	copies, code := parse(string(e.Stderr), dst, files)
+	if e.Exit != 0 || len(e.Stdout) != 0 {
 		return nil, failure(call, contract.Runtime)
+	}
+	if code != "" {
+		return nil, failure(call, code)
 	}
 	if len(copies) == 0 || call.Path == "phockup preview" || call.Flags["dry-run"] == "true" {
 		return copies, nil

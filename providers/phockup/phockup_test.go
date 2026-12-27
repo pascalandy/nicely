@@ -159,3 +159,63 @@ func TestCancellation(t *testing.T) {
 		providertest.Cancels(t, registry, providertest.CancelCase{Marker: marker, Signal: signal, Want: want, Paths: []string{dir}}, func(ctx context.Context) contract.Outcome { return handle(ctx, call) })
 	}
 }
+
+func TestPreparation(t *testing.T) {
+	for _, tc := range []struct {
+		name, metadata, script string
+		code                   contract.Code
+	}{
+		{"binary", `printf '[{"SourceFile":"%s","Error":"File format error"}]' "$6"; exit 1`, plan, contract.UsageInvalid},
+		{"stderr", `echo failed >&2; printf '[{"SourceFile":"%s","Error":"bad"}]' "$6"; exit 1`, plan, contract.Runtime},
+		{"drift", "echo malformed; exit 1", plan, contract.Runtime},
+		{"missing", "echo '[]'; exit 1", plan, contract.Runtime},
+		{"unexplained", `printf '[{"SourceFile":"%s","MIMEType":"video/mp4"}]' "$6"; exit 1`, plan, contract.Runtime},
+		{"collision", `printf '[{"SourceFile":"%s","MIMEType":"video/mp4"},{"SourceFile":"%s","MIMEType":"video/mp4"}]' "$6" "$7"`, `
+echo "time - [INFO] - $1/a => $2/2024/a" >&2
+echo "time - [INFO] - $1/b => $2/2024/a" >&2
+echo "time - [INFO] - Processed 2 files in 0.10 seconds." >&2
+echo "time - [INFO] - Would have copied 2 files." >&2`, "PHOCKUP_COLLISION"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			call, _, dir := setup(t, tc.script)
+			if tc.name == "collision" {
+				if err := os.WriteFile("-in/b", []byte("beta"), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			header := "#!/bin/sh\nif [ \"$1\" = -ver ]; then echo 13.68; exit; fi\n"
+			if err := os.WriteFile(filepath.Join(os.Getenv("PATH"), "exiftool"), []byte(header+tc.metadata), 0o700); err != nil {
+				t.Fatal(err)
+			}
+			want := contract.Verdict{Lead: tc.code, Exit: contract.ExitUsage}
+			if tc.code == contract.Runtime {
+				want.Exit = 1
+			}
+			providertest.Refuses(t, Provider, call, want, dir)
+			call.Path = "phockup preview"
+			if r := handle(t.Context(), call); len(r.Errors) != 1 || r.Errors[0].Code != tc.code {
+				t.Fatalf("%+v", r)
+			}
+		})
+	}
+}
+
+func TestPrivateCopies(t *testing.T) {
+	old := syscall.Umask(0o077)
+	defer syscall.Umask(old)
+	for _, mode := range []fs.FileMode{0o644, 0o755} {
+		call, _, _ := setup(t, plan+`/bin/cp -p "$1/a" "$2/2024/a"`)
+		if err := os.Chmod("-in/a", mode); err != nil {
+			t.Fatal(err)
+		}
+		if r := handle(t.Context(), call); len(r.Errors) != 0 {
+			t.Fatal(r.Errors)
+		}
+		for path, want := range map[string]fs.FileMode{"-in/a": mode, "out/2024/a": 0o600} {
+			info, err := os.Stat(path)
+			if err != nil || info.Mode().Perm() != want {
+				t.Fatalf("%s: %v %v, want %o", path, info, err, want)
+			}
+		}
+	}
+}

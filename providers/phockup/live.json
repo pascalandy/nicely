@@ -265,8 +265,8 @@
             "--json"
           ],
           "Expected": {
-            "Exit": 1,
-            "Code": "RUNTIME",
+            "Exit": 2,
+            "Code": "PHOCKUP_COLLISION",
             "Files": {
               "out/": {
                 "Exists": false

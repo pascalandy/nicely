@@ -18,6 +18,11 @@ probe = ["--version"]
 install = { brew = ["brew", "install", "perl"], pacman = ["sudo", "pacman", "-S", "perl"] }
 
 [[errors]]
+code = "PHOCKUP_COLLISION"
+exit = 2
+commands = ["phockup copy", "phockup preview"]
+
+[[errors]]
 code = "PHOCKUP_OCCUPIED"
 exit = 2
 commands = ["phockup copy", "phockup preview"]

@@ -48,7 +48,7 @@ other = "Could not verify the Phockup result"
 
 ["phockup.check"]
 description = "Phockup check text"
-other = "Check media metadata and separate files with colliding destinations"
+other = "Check media metadata and the installed Phockup version"
 
 ["phockup.line"]
 description = "Phockup line text"
@@ -65,3 +65,11 @@ other = "First date to include (YYYY-MM-DD)"
 ["phockup.pending"]
 description = "Filesystem requirement for publishing a new album"
 other = "The destination filesystem must support renaming a folder without replacing an existing path."
+
+["phockup.collision"]
+description = "Duplicate destination in the copy plan"
+other = "Multiple files would have the same destination"
+
+["phockup.split"]
+description = "How to avoid a duplicate destination"
+other = "Split files with colliding destinations into separate batches"
