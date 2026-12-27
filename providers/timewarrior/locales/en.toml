@@ -1,0 +1,271 @@
+["timewarrior.summary"]
+description = "Timewarrior summary"
+other = "Track and report time in a local Timewarrior database"
+
+["timewarrior.data"]
+description = "Timewarrior data"
+other = "Timewarrior database folder"
+
+["timewarrior.force"]
+description = "Timewarrior force"
+other = "Authorize changes to the database"
+
+["timewarrior.invalid"]
+description = "Timewarrior invalid"
+other = "Invalid interval arguments or database folder."
+
+["timewarrior.hint"]
+description = "Timewarrior hint"
+other = "Check the database, interval IDs and arguments with timewarrior export."
+
+["timewarrior.runtime"]
+description = "Timewarrior runtime"
+other = "Timewarrior could not complete the operation."
+
+["timewarrior.pending"]
+description = "Timewarrior pending"
+other = "Check interval conflicts and apply the change in Timewarrior."
+
+["timewarrior.plan"]
+description = "Timewarrior plan"
+other = "Would run {{.Job}} on {{.Data}}."
+
+["timewarrior.done"]
+description = "Timewarrior done"
+other = "{{.Job}} completed. {{.Text}}"
+
+["timewarrior.cmd.export"]
+description = "Timewarrior cmd export"
+other = "Export intervals as JSON"
+
+["timewarrior.arg.export"]
+description = "Timewarrior arg export"
+other = "Optional start and end dates"
+
+["timewarrior.cmd.summary"]
+description = "Timewarrior cmd summary"
+other = "Summarize time by interval"
+
+["timewarrior.arg.summary"]
+description = "Timewarrior arg summary"
+other = "Optional start and end dates"
+
+["timewarrior.cmd.day"]
+description = "Timewarrior cmd day"
+other = "Chart hours by day"
+
+["timewarrior.arg.day"]
+description = "Timewarrior arg day"
+other = "Optional start and end dates"
+
+["timewarrior.cmd.week"]
+description = "Timewarrior cmd week"
+other = "Chart hours by week"
+
+["timewarrior.arg.week"]
+description = "Timewarrior arg week"
+other = "Optional start and end dates"
+
+["timewarrior.cmd.month"]
+description = "Timewarrior cmd month"
+other = "Chart hours by month"
+
+["timewarrior.arg.month"]
+description = "Timewarrior arg month"
+other = "Optional start and end dates"
+
+["timewarrior.cmd.gaps"]
+description = "Timewarrior cmd gaps"
+other = "Show untracked time"
+
+["timewarrior.arg.gaps"]
+description = "Timewarrior arg gaps"
+other = "Optional start and end dates"
+
+["timewarrior.cmd.tags"]
+description = "Timewarrior cmd tags"
+other = "List tags in use"
+
+["timewarrior.cmd.get"]
+description = "Timewarrior cmd get"
+other = "Check whether tracking is active"
+
+["timewarrior.cmd.start"]
+description = "Timewarrior cmd start"
+other = "Start tracking with optional tags"
+
+["timewarrior.arg.start"]
+description = "Timewarrior arg start"
+other = "Optional date followed by tags"
+
+["timewarrior.cmd.stop"]
+description = "Timewarrior cmd stop"
+other = "Stop tracking or remove selected active tags"
+
+["timewarrior.arg.stop"]
+description = "Timewarrior arg stop"
+other = "Optional date followed by tags"
+
+["timewarrior.cmd.track"]
+description = "Timewarrior cmd track"
+other = "Record a closed interval"
+
+["timewarrior.arg.track"]
+description = "Timewarrior arg track"
+other = "Start and end dates followed by optional tags"
+
+["timewarrior.cmd.continue"]
+description = "Timewarrior cmd continue"
+other = "Resume the last interval"
+
+["timewarrior.arg.continue"]
+description = "Timewarrior arg continue"
+other = "Optional restart date"
+
+["timewarrior.cmd.cancel"]
+description = "Timewarrior cmd cancel"
+other = "Discard active tracking"
+
+["timewarrior.cmd.tag"]
+description = "Timewarrior cmd tag"
+other = "Add tags to an interval"
+
+["timewarrior.arg.tag"]
+description = "Timewarrior arg tag"
+other = "Interval ID, then tags"
+
+["timewarrior.cmd.untag"]
+description = "Timewarrior cmd untag"
+other = "Remove tags from an interval"
+
+["timewarrior.arg.untag"]
+description = "Timewarrior arg untag"
+other = "Interval ID, then tags"
+
+["timewarrior.cmd.retag"]
+description = "Timewarrior cmd retag"
+other = "Replace the tags of an interval"
+
+["timewarrior.arg.retag"]
+description = "Timewarrior arg retag"
+other = "Interval ID, then tags"
+
+["timewarrior.cmd.annotate"]
+description = "Timewarrior cmd annotate"
+other = "Set an interval note"
+
+["timewarrior.arg.annotate"]
+description = "Timewarrior arg annotate"
+other = "Interval ID, then note"
+
+["timewarrior.cmd.modify-start"]
+description = "Timewarrior cmd modify-start"
+other = "Change the start of an interval"
+
+["timewarrior.arg.modify-start"]
+description = "Timewarrior arg modify-start"
+other = "Interval ID, then date"
+
+["timewarrior.cmd.modify-end"]
+description = "Timewarrior cmd modify-end"
+other = "Change the end of an interval"
+
+["timewarrior.arg.modify-end"]
+description = "Timewarrior arg modify-end"
+other = "Interval ID, then date"
+
+["timewarrior.cmd.modify-range"]
+description = "Timewarrior cmd modify-range"
+other = "Replace both interval boundaries"
+
+["timewarrior.arg.modify-range"]
+description = "Timewarrior arg modify-range"
+other = "Interval ID, then start and end dates"
+
+["timewarrior.cmd.move"]
+description = "Timewarrior cmd move"
+other = "Move an interval to a new start"
+
+["timewarrior.arg.move"]
+description = "Timewarrior arg move"
+other = "Interval ID, then date"
+
+["timewarrior.cmd.lengthen"]
+description = "Timewarrior cmd lengthen"
+other = "Extend an interval by a duration"
+
+["timewarrior.arg.lengthen"]
+description = "Timewarrior arg lengthen"
+other = "Interval ID, then duration"
+
+["timewarrior.cmd.shorten"]
+description = "Timewarrior cmd shorten"
+other = "Reduce an interval by a duration"
+
+["timewarrior.arg.shorten"]
+description = "Timewarrior arg shorten"
+other = "Interval ID, then duration"
+
+["timewarrior.cmd.resize"]
+description = "Timewarrior cmd resize"
+other = "Set the duration of an interval"
+
+["timewarrior.arg.resize"]
+description = "Timewarrior arg resize"
+other = "Interval ID, then duration"
+
+["timewarrior.cmd.split"]
+description = "Timewarrior cmd split"
+other = "Divide an interval in two"
+
+["timewarrior.arg.split"]
+description = "Timewarrior arg split"
+other = "Interval ID such as @1"
+
+["timewarrior.cmd.fill"]
+description = "Timewarrior cmd fill"
+other = "Extend an interval into adjacent gaps"
+
+["timewarrior.arg.fill"]
+description = "Timewarrior arg fill"
+other = "Interval ID such as @1"
+
+["timewarrior.cmd.join"]
+description = "Timewarrior cmd join"
+other = "Combine two intervals"
+
+["timewarrior.arg.join"]
+description = "Timewarrior arg join"
+other = "Two interval IDs"
+
+["timewarrior.cmd.delete"]
+description = "Timewarrior cmd delete"
+other = "Delete an interval"
+
+["timewarrior.arg.delete"]
+description = "Timewarrior arg delete"
+other = "Interval ID such as @1"
+
+["timewarrior.cmd.import"]
+description = "Timewarrior cmd import"
+other = "Import intervals from a JSON file"
+
+["timewarrior.arg.import"]
+description = "Timewarrior arg import"
+other = "JSON file"
+
+["timewarrior.cmd.undo"]
+description = "Timewarrior cmd undo"
+other = "Reverse the last change"
+
+["timewarrior.consent"]
+description = "A database change needs confirmation"
+other = "Confirm {{.Job}} before changing intervals in {{.Data}}."
+
+["timewarrior.authorize"]
+description = "How to authorize the requested database change"
+other = "Review the intervals with export, then pass --force to apply the change."
+
+["timewarrior.ask"]
+description = "Ask before changing intervals"
+other = "Run {{.Job}} on intervals in this database?"

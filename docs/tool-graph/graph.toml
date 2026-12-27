@@ -4672,7 +4672,8 @@ kind = "cli"
 executable = "timew"
 collections = ["tasks"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "timewarrior"
 access = "open"
 
 [tool.timewarrior.install.macos]

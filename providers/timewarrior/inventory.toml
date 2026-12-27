@@ -1,0 +1,542 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "timewarrior"
+executable = "timew"
+public_name = "timewarrior"
+version = "1.10.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.10.0"
+location = "sources/help.txt"
+sha256 = "23b6ab2cf67171aa7e131d9562d2bc41c6752421824aac03761d11ff61564e40"
+items = ["export", "summary", "day", "week", "month", "gaps", "tags", "get", "start", "stop", "track", "continue", "cancel", "tag", "untag", "retag", "annotate", "modify-start", "modify-end", "modify-range", "move", "lengthen", "shorten", "resize", "split", "fill", "join", "delete", "import", "undo", "config", "show", "extensions", "diagnostics", "help", "version", "timew-refresh-holidays"]
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "summary"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "day"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "week"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "month"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "gaps"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "get"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "start"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "stop"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "track"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "continue"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cancel"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "untag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "retag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "annotate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "modify-start"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "modify-end"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "modify-range"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lengthen"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "shorten"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "resize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fill"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "join"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "undo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "config"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "extensions"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "diagnostics"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "timew-refresh-holidays"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "export"
+source_id = "help"
+kind = "operation"
+source = "timew export"
+flags = []
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "summary"
+source_id = "help"
+kind = "operation"
+source = "timew summary"
+flags = []
+target = "result"
+job = "summary"
+
+[[coverage]]
+id = "day"
+source_id = "help"
+kind = "operation"
+source = "timew day"
+flags = []
+target = "result"
+job = "day"
+
+[[coverage]]
+id = "week"
+source_id = "help"
+kind = "operation"
+source = "timew week"
+flags = []
+target = "result"
+job = "week"
+
+[[coverage]]
+id = "month"
+source_id = "help"
+kind = "operation"
+source = "timew month"
+flags = []
+target = "result"
+job = "month"
+
+[[coverage]]
+id = "gaps"
+source_id = "help"
+kind = "operation"
+source = "timew gaps"
+flags = []
+target = "result"
+job = "gaps"
+
+[[coverage]]
+id = "tags"
+source_id = "help"
+kind = "operation"
+source = "timew tags"
+flags = []
+target = "result"
+job = "tags"
+
+[[coverage]]
+id = "get"
+source_id = "help"
+kind = "operation"
+source = "timew get"
+flags = []
+target = "result"
+job = "get"
+
+[[coverage]]
+id = "start"
+source_id = "help"
+kind = "operation"
+source = "timew start"
+flags = []
+target = "result"
+job = "start"
+
+[[coverage]]
+id = "stop"
+source_id = "help"
+kind = "operation"
+source = "timew stop"
+flags = []
+target = "result"
+job = "stop"
+
+[[coverage]]
+id = "track"
+source_id = "help"
+kind = "operation"
+source = "timew track"
+flags = []
+target = "result"
+job = "track"
+
+[[coverage]]
+id = "continue"
+source_id = "help"
+kind = "operation"
+source = "timew continue"
+flags = []
+target = "result"
+job = "continue"
+
+[[coverage]]
+id = "cancel"
+source_id = "help"
+kind = "operation"
+source = "timew cancel"
+flags = []
+target = "result"
+job = "cancel"
+
+[[coverage]]
+id = "tag"
+source_id = "help"
+kind = "operation"
+source = "timew tag"
+flags = []
+target = "result"
+job = "tag"
+
+[[coverage]]
+id = "untag"
+source_id = "help"
+kind = "operation"
+source = "timew untag"
+flags = []
+target = "result"
+job = "untag"
+
+[[coverage]]
+id = "retag"
+source_id = "help"
+kind = "operation"
+source = "timew retag"
+flags = []
+target = "result"
+job = "retag"
+
+[[coverage]]
+id = "annotate"
+source_id = "help"
+kind = "operation"
+source = "timew annotate"
+flags = []
+target = "result"
+job = "annotate"
+
+[[coverage]]
+id = "modify-start"
+source_id = "help"
+kind = "operation"
+source = "timew modify start"
+flags = []
+target = "result"
+job = "modify-start"
+
+[[coverage]]
+id = "modify-end"
+source_id = "help"
+kind = "operation"
+source = "timew modify end"
+flags = []
+target = "result"
+job = "modify-end"
+
+[[coverage]]
+id = "modify-range"
+source_id = "help"
+kind = "operation"
+source = "timew modify range"
+flags = []
+target = "result"
+job = "modify-range"
+
+[[coverage]]
+id = "move"
+source_id = "help"
+kind = "operation"
+source = "timew move"
+flags = []
+target = "result"
+job = "move"
+
+[[coverage]]
+id = "lengthen"
+source_id = "help"
+kind = "operation"
+source = "timew lengthen"
+flags = []
+target = "result"
+job = "lengthen"
+
+[[coverage]]
+id = "shorten"
+source_id = "help"
+kind = "operation"
+source = "timew shorten"
+flags = []
+target = "result"
+job = "shorten"
+
+[[coverage]]
+id = "resize"
+source_id = "help"
+kind = "operation"
+source = "timew resize"
+flags = []
+target = "result"
+job = "resize"
+
+[[coverage]]
+id = "split"
+source_id = "help"
+kind = "operation"
+source = "timew split"
+flags = []
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "fill"
+source_id = "help"
+kind = "operation"
+source = "timew fill"
+flags = []
+target = "result"
+job = "fill"
+
+[[coverage]]
+id = "join"
+source_id = "help"
+kind = "operation"
+source = "timew join"
+flags = []
+target = "result"
+job = "join"
+
+[[coverage]]
+id = "delete"
+source_id = "help"
+kind = "operation"
+source = "timew delete"
+flags = []
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "import"
+source_id = "help"
+kind = "operation"
+source = "timew import"
+flags = []
+target = "result"
+job = "import"
+
+[[coverage]]
+id = "undo"
+source_id = "help"
+kind = "operation"
+source = "timew undo"
+flags = []
+target = "result"
+job = "undo"
+
+[[coverage]]
+id = "config"
+source_id = "help"
+kind = "operation"
+source = "timew config"
+flags = []
+target = "exclusion"
+job = "config"
+
+[[coverage]]
+id = "show"
+source_id = "help"
+kind = "operation"
+source = "timew show"
+flags = []
+target = "exclusion"
+job = "show"
+
+[[coverage]]
+id = "extensions"
+source_id = "help"
+kind = "operation"
+source = "timew extensions"
+flags = []
+target = "exclusion"
+job = "extensions"
+
+[[coverage]]
+id = "diagnostics"
+source_id = "help"
+kind = "operation"
+source = "timew diagnostics"
+flags = []
+target = "exclusion"
+job = "diagnostics"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "timew help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "timew --version"
+flags = []
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "timew-refresh-holidays"
+source_id = "help"
+kind = "operation"
+source = "timew-refresh-holidays"
+flags = []
+target = "exclusion"
+job = "timew-refresh-holidays"

@@ -1,0 +1,1696 @@
+{
+  "Fixtures": {
+    "opened/timewarrior.cfg": "cmVwb3J0cy5zdW1tYXJ5LmlkcyA9IHllcwpyZXBvcnRzLnN1bW1hcnkuYW5ub3RhdGlvbnMgPSB5ZXMK",
+    "opened/data/2025-01.data": "aW5jIDIwMjUwMTAyVDA5MDAwMFogLSAyMDI1MDEwMlQxMDAwMDBaICMgc2FtcGxlCmluYyAyMDI1MDEwMlQxMTAwMDBaIC0gMjAyNTAxMDJUMTIwMDAwWiAjIHNhbXBsZQppbmMgMjAyNTAxMDJUMTMwMDAwWiAjIHNhbXBsZQo=",
+    "opened/data/undo.data": "dHhuOgogIHR5cGU6IGludGVydmFsCiAgYmVmb3JlOiAKICBhZnRlcjogeyJpZCI6MCwic3RhcnQiOiIyMDI1MDEwMlQwOTAwMDBaIiwiZW5kIjoiMjAyNTAxMDJUMTAwMDAwWiIsInRhZ3MiOlsic2FtcGxlIl19CnR4bjoKICB0eXBlOiBpbnRlcnZhbAogIGJlZm9yZTogCiAgYWZ0ZXI6IHsiaWQiOjAsInN0YXJ0IjoiMjAyNTAxMDJUMTEwMDAwWiIsImVuZCI6IjIwMjUwMTAyVDEyMDAwMFoiLCJ0YWdzIjpbInNhbXBsZSJdfQp0eG46CiAgdHlwZTogaW50ZXJ2YWwKICBiZWZvcmU6IAogIGFmdGVyOiB7ImlkIjowLCJzdGFydCI6IjIwMjUwMTAyVDEzMDAwMFoiLCJ0YWdzIjpbInNhbXBsZSJdfQo=",
+    "opened/data/tags.data": "ewogICJzYW1wbGUiOnsiY291bnQiOjN9Cn0=",
+    "opened/extensions/": "",
+    "closed/timewarrior.cfg": "cmVwb3J0cy5zdW1tYXJ5LmlkcyA9IHllcwpyZXBvcnRzLnN1bW1hcnkuYW5ub3RhdGlvbnMgPSB5ZXMK",
+    "closed/data/2025-01.data": "aW5jIDIwMjUwMTAyVDA5MDAwMFogLSAyMDI1MDEwMlQxMDAwMDBaICMgc2FtcGxlCmluYyAyMDI1MDEwMlQxMTAwMDBaIC0gMjAyNTAxMDJUMTIwMDAwWiAjIHNhbXBsZQo=",
+    "closed/data/undo.data": "dHhuOgogIHR5cGU6IGludGVydmFsCiAgYmVmb3JlOiAKICBhZnRlcjogeyJpZCI6MCwic3RhcnQiOiIyMDI1MDEwMlQwOTAwMDBaIiwiZW5kIjoiMjAyNTAxMDJUMTAwMDAwWiIsInRhZ3MiOlsic2FtcGxlIl19CnR4bjoKICB0eXBlOiBpbnRlcnZhbAogIGJlZm9yZTogCiAgYWZ0ZXI6IHsiaWQiOjAsInN0YXJ0IjoiMjAyNTAxMDJUMTEwMDAwWiIsImVuZCI6IjIwMjUwMTAyVDEyMDAwMFoiLCJ0YWdzIjpbInNhbXBsZSJdfQo=",
+    "closed/data/tags.data": "ewogICJzYW1wbGUiOnsiY291bnQiOjJ9Cn0=",
+    "closed/extensions/": "",
+    "intervals.json": "W3sic3RhcnQiOiIyMDI1MDEwMlQxNDAwMDBaIiwiZW5kIjoiMjAyNTAxMDJUMTUwMDAwWiIsInRhZ3MiOlsiZGVtbyJdfV0="
+  },
+  "Cases": [
+    {
+      "ID": "intervals",
+      "Assertions": [
+        {
+          "Job": "export",
+          "ID": "export",
+          "Args": [
+            "export",
+            "2025-01-02T00:00",
+            "2025-01-02T23:59",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false,
+              "has_text": true
+            }
+          }
+        },
+        {
+          "Job": "summary",
+          "ID": "summary",
+          "Args": [
+            "summary",
+            "2025-01-02T00:00",
+            "2025-01-02T23:59",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false,
+              "has_text": true
+            }
+          }
+        },
+        {
+          "Job": "day",
+          "ID": "day",
+          "Args": [
+            "day",
+            "2025-01-02T00:00",
+            "2025-01-02T23:59",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false,
+              "has_text": true
+            }
+          }
+        },
+        {
+          "Job": "week",
+          "ID": "week",
+          "Args": [
+            "week",
+            "2025-01-02T00:00",
+            "2025-01-02T23:59",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false,
+              "has_text": true
+            }
+          }
+        },
+        {
+          "Job": "month",
+          "ID": "month",
+          "Args": [
+            "month",
+            "2025-01-02T00:00",
+            "2025-01-02T23:59",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false,
+              "has_text": true
+            }
+          }
+        },
+        {
+          "Job": "gaps",
+          "ID": "gaps",
+          "Args": [
+            "gaps",
+            "2025-01-02T00:00",
+            "2025-01-02T23:59",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false,
+              "has_text": true
+            }
+          }
+        },
+        {
+          "Job": "tags",
+          "ID": "tags",
+          "Args": [
+            "tags",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false,
+              "has_text": true
+            }
+          }
+        },
+        {
+          "Job": "get",
+          "ID": "get",
+          "Args": [
+            "get",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false,
+              "has_text": true
+            }
+          }
+        },
+        {
+          "Job": "start",
+          "ID": "start-plan",
+          "Args": [
+            "start",
+            "2025-01-02T13:00",
+            "demo",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "start",
+          "ID": "start-refuse",
+          "Args": [
+            "start",
+            "2025-01-02T13:00",
+            "demo",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "start",
+          "ID": "start",
+          "Args": [
+            "start",
+            "2025-01-02T13:00",
+            "demo",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "active": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "stop",
+          "ID": "stop-plan",
+          "Args": [
+            "stop",
+            "2025-01-02T14:00",
+            "--data",
+            "opened",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "opened/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "stop",
+          "ID": "stop-refuse",
+          "Args": [
+            "stop",
+            "2025-01-02T14:00",
+            "--data",
+            "opened",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "stop",
+          "ID": "stop",
+          "Args": [
+            "stop",
+            "2025-01-02T14:00",
+            "--data",
+            "opened",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "active": false
+            },
+            "Files": {
+              "opened/data/2025-01.data": {
+                "Exists": true
+              },
+              "opened/data/undo.data": {
+                "Exists": true
+              },
+              "opened/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "track",
+          "ID": "track-plan",
+          "Args": [
+            "track",
+            "2025-01-02T14:00",
+            "2025-01-02T15:00",
+            "demo",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "track",
+          "ID": "track-refuse",
+          "Args": [
+            "track",
+            "2025-01-02T14:00",
+            "2025-01-02T15:00",
+            "demo",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "track",
+          "ID": "track",
+          "Args": [
+            "track",
+            "2025-01-02T14:00",
+            "2025-01-02T15:00",
+            "demo",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "continue",
+          "ID": "continue-plan",
+          "Args": [
+            "continue",
+            "2025-01-02T14:00",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "continue",
+          "ID": "continue-refuse",
+          "Args": [
+            "continue",
+            "2025-01-02T14:00",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "continue",
+          "ID": "continue",
+          "Args": [
+            "continue",
+            "2025-01-02T14:00",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "active": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "cancel",
+          "ID": "cancel-plan",
+          "Args": [
+            "cancel",
+            "--data",
+            "opened",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "opened/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "cancel",
+          "ID": "cancel-refuse",
+          "Args": [
+            "cancel",
+            "--data",
+            "opened",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "cancel",
+          "ID": "cancel",
+          "Args": [
+            "cancel",
+            "--data",
+            "opened",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "opened/data/2025-01.data": {
+                "Exists": true
+              },
+              "opened/data/undo.data": {
+                "Exists": true
+              },
+              "opened/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "tag",
+          "ID": "tag-plan",
+          "Args": [
+            "tag",
+            "@1",
+            "demo",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "tag",
+          "ID": "tag-refuse",
+          "Args": [
+            "tag",
+            "@1",
+            "demo",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "tag",
+          "ID": "tag",
+          "Args": [
+            "tag",
+            "@1",
+            "demo",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "untag",
+          "ID": "untag-plan",
+          "Args": [
+            "untag",
+            "@1",
+            "sample",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "untag",
+          "ID": "untag-refuse",
+          "Args": [
+            "untag",
+            "@1",
+            "sample",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "untag",
+          "ID": "untag",
+          "Args": [
+            "untag",
+            "@1",
+            "sample",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "retag",
+          "ID": "retag-plan",
+          "Args": [
+            "retag",
+            "@1",
+            "demo",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "retag",
+          "ID": "retag-refuse",
+          "Args": [
+            "retag",
+            "@1",
+            "demo",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "retag",
+          "ID": "retag",
+          "Args": [
+            "retag",
+            "@1",
+            "demo",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "annotate",
+          "ID": "annotate-plan",
+          "Args": [
+            "annotate",
+            "@1",
+            "meeting",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "annotate",
+          "ID": "annotate-refuse",
+          "Args": [
+            "annotate",
+            "@1",
+            "meeting",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "annotate",
+          "ID": "annotate",
+          "Args": [
+            "annotate",
+            "@1",
+            "meeting",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "modify-start",
+          "ID": "modify-start-plan",
+          "Args": [
+            "modify-start",
+            "@1",
+            "2025-01-02T11:10",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "modify-start",
+          "ID": "modify-start-refuse",
+          "Args": [
+            "modify-start",
+            "@1",
+            "2025-01-02T11:10",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "modify-start",
+          "ID": "modify-start",
+          "Args": [
+            "modify-start",
+            "@1",
+            "2025-01-02T11:10",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "modify-end",
+          "ID": "modify-end-plan",
+          "Args": [
+            "modify-end",
+            "@1",
+            "2025-01-02T12:30",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "modify-end",
+          "ID": "modify-end-refuse",
+          "Args": [
+            "modify-end",
+            "@1",
+            "2025-01-02T12:30",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "modify-end",
+          "ID": "modify-end",
+          "Args": [
+            "modify-end",
+            "@1",
+            "2025-01-02T12:30",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "modify-range",
+          "ID": "modify-range-plan",
+          "Args": [
+            "modify-range",
+            "@1",
+            "2025-01-02T12:00",
+            "2025-01-02T13:00",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "modify-range",
+          "ID": "modify-range-refuse",
+          "Args": [
+            "modify-range",
+            "@1",
+            "2025-01-02T12:00",
+            "2025-01-02T13:00",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "modify-range",
+          "ID": "modify-range",
+          "Args": [
+            "modify-range",
+            "@1",
+            "2025-01-02T12:00",
+            "2025-01-02T13:00",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-plan",
+          "Args": [
+            "move",
+            "@1",
+            "2025-01-02T12:30",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-refuse",
+          "Args": [
+            "move",
+            "@1",
+            "2025-01-02T12:30",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move",
+          "Args": [
+            "move",
+            "@1",
+            "2025-01-02T12:30",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "lengthen",
+          "ID": "lengthen-plan",
+          "Args": [
+            "lengthen",
+            "@1",
+            "15min",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "lengthen",
+          "ID": "lengthen-refuse",
+          "Args": [
+            "lengthen",
+            "@1",
+            "15min",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "lengthen",
+          "ID": "lengthen",
+          "Args": [
+            "lengthen",
+            "@1",
+            "15min",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "shorten",
+          "ID": "shorten-plan",
+          "Args": [
+            "shorten",
+            "@1",
+            "15min",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "shorten",
+          "ID": "shorten-refuse",
+          "Args": [
+            "shorten",
+            "@1",
+            "15min",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "shorten",
+          "ID": "shorten",
+          "Args": [
+            "shorten",
+            "@1",
+            "15min",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-plan",
+          "Args": [
+            "resize",
+            "@1",
+            "30min",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize-refuse",
+          "Args": [
+            "resize",
+            "@1",
+            "30min",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "resize",
+          "ID": "resize",
+          "Args": [
+            "resize",
+            "@1",
+            "30min",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-plan",
+          "Args": [
+            "split",
+            "@1",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split-refuse",
+          "Args": [
+            "split",
+            "@1",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "split",
+          "ID": "split",
+          "Args": [
+            "split",
+            "@1",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "fill",
+          "ID": "fill-plan",
+          "Args": [
+            "fill",
+            "@2",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "fill",
+          "ID": "fill-refuse",
+          "Args": [
+            "fill",
+            "@2",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "fill",
+          "ID": "fill",
+          "Args": [
+            "fill",
+            "@2",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "join",
+          "ID": "join-plan",
+          "Args": [
+            "join",
+            "@1",
+            "@2",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "join",
+          "ID": "join-refuse",
+          "Args": [
+            "join",
+            "@1",
+            "@2",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "join",
+          "ID": "join",
+          "Args": [
+            "join",
+            "@1",
+            "@2",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-plan",
+          "Args": [
+            "delete",
+            "@1",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-refuse",
+          "Args": [
+            "delete",
+            "@1",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete",
+          "Args": [
+            "delete",
+            "@1",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-plan",
+          "Args": [
+            "import",
+            "intervals.json",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-refuse",
+          "Args": [
+            "import",
+            "intervals.json",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import",
+          "Args": [
+            "import",
+            "intervals.json",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "undo",
+          "ID": "undo-plan",
+          "Args": [
+            "undo",
+            "--data",
+            "closed",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "undo",
+          "ID": "undo-refuse",
+          "Args": [
+            "undo",
+            "--data",
+            "closed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "undo",
+          "ID": "undo",
+          "Args": [
+            "undo",
+            "--data",
+            "closed",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "active": false
+            },
+            "Files": {
+              "closed/data/2025-01.data": {
+                "Exists": true
+              },
+              "closed/data/undo.data": {
+                "Exists": true
+              },
+              "closed/data/tags.data": {
+                "Exists": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

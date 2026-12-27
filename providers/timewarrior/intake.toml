@@ -1,0 +1,21 @@
+[[facts]]
+kind = "sourced"
+statement = "Timewarrior exposes interval operations through timew. The fill and import manuals supplement general help. The separate holiday updater downloads from holidata.net. Custom extension reports and tuning hints are outside the listed built-in commands."
+source = "sources/help.txt"
+revision = "1.10.0"
+read = "timew help, fill and import synopses, updater URL"
+
+[[facts]]
+kind = "sourced"
+statement = "Missing interval IDs report does not correspond to any tracking. Export returns an array with UTC starts and optional ends. dom.active returns a binary value."
+source = "sources/help.txt"
+revision = "1.10.0"
+read = "disposable delete, export and get probes"
+
+[[experiments]]
+command = "timew :yes start 2025-01-02T10:00 demo followed by timew :yes stop 2025-01-02T11:00"
+result = "TIMEWARRIORDB selects a disposable folder. :yes suppresses prompts. Text reports have no machine output, so export supplies structured interval state."
+
+[[experiments]]
+command = "TIMEWARRIORDB=<disposable directory> timew :yes help resize"
+result = "Timewarrior 1.10.0, TIMEW-RESIZE(1), SYNOPSIS: timew resize <id>... <duration>. The command changes the duration of a closed interval. General help omits it."

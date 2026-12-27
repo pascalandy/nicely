@@ -1,0 +1,414 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "8c1aa76070ddf5c04c152efa9be76439a0b5a470dd8e99c070f8d1e43dd910f9"
+
+[[jobs]]
+id = "export"
+source = "timew export"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior export"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "summary"
+source = "timew summary"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior summary"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "day"
+source = "timew day"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior day"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "week"
+source = "timew week"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior week"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "month"
+source = "timew month"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior month"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "gaps"
+source = "timew gaps"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior gaps"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "tags"
+source = "timew tags"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior tags"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "get"
+source = "timew get"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior get"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "start"
+source = "timew start"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior start"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "stop"
+source = "timew stop"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior stop"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "track"
+source = "timew track"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior track"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "continue"
+source = "timew continue"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior continue"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "cancel"
+source = "timew cancel"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior cancel"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "tag"
+source = "timew tag"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior tag"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "untag"
+source = "timew untag"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior untag"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "retag"
+source = "timew retag"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior retag"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "annotate"
+source = "timew annotate"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior annotate"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "modify-start"
+source = "timew modify start"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior modify-start"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "modify-end"
+source = "timew modify end"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior modify-end"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "modify-range"
+source = "timew modify range"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior modify-range"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "move"
+source = "timew move"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior move"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "lengthen"
+source = "timew lengthen"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior lengthen"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "shorten"
+source = "timew shorten"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior shorten"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "resize"
+source = "timew resize"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior resize"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "split"
+source = "timew split"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior split"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "fill"
+source = "timew fill"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior fill"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "join"
+source = "timew join"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior join"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "delete"
+source = "timew delete"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior delete"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "import"
+source = "timew import"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior import"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "undo"
+source = "timew undo"
+flags = []
+class = "command"
+wave = 1
+command = "timewarrior undo"
+status = "tested"
+owner = "agent"
+tool_version = "1.10.0"
+evidence = "providers/timewarrior/live.json"
+
+[[jobs]]
+id = "config"
+source = "timew config"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show"
+source = "timew show"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "extensions"
+source = "timew extensions"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "diagnostics"
+source = "timew diagnostics"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "timew help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "timew --version"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "timew-refresh-holidays"
+source = "timew-refresh-holidays"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"

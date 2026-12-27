@@ -1,0 +1,889 @@
+format_version = 1
+contract_version = 1
+domain = "timewarrior"
+
+[programs.timew]
+version = "1.10.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "timewarrior"], pacman = ["sudo", "pacman", "-S", "timew"] }
+
+[[commands]]
+path = "timewarrior"
+summary = "timewarrior.summary"
+examples = ["ncly timewarrior export --data work --json"]
+
+[[commands]]
+path = "timewarrior export"
+summary = "timewarrior.cmd.export"
+examples = ["ncly timewarrior export 2025-01-02T00:00 2025-01-02T23:59 --data closed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["timew"] }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.export" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[[commands]]
+path = "timewarrior summary"
+summary = "timewarrior.cmd.summary"
+examples = ["ncly timewarrior summary 2025-01-02T00:00 2025-01-02T23:59 --data closed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["timew"] }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.summary" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[[commands]]
+path = "timewarrior day"
+summary = "timewarrior.cmd.day"
+examples = ["ncly timewarrior day 2025-01-02T00:00 2025-01-02T23:59 --data closed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["timew"] }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.day" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[[commands]]
+path = "timewarrior week"
+summary = "timewarrior.cmd.week"
+examples = ["ncly timewarrior week 2025-01-02T00:00 2025-01-02T23:59 --data closed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["timew"] }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.week" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[[commands]]
+path = "timewarrior month"
+summary = "timewarrior.cmd.month"
+examples = ["ncly timewarrior month 2025-01-02T00:00 2025-01-02T23:59 --data closed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["timew"] }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.month" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[[commands]]
+path = "timewarrior gaps"
+summary = "timewarrior.cmd.gaps"
+examples = ["ncly timewarrior gaps 2025-01-02T00:00 2025-01-02T23:59 --data closed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["timew"] }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.gaps" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[[commands]]
+path = "timewarrior tags"
+summary = "timewarrior.cmd.tags"
+examples = ["ncly timewarrior tags --data closed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["timew"] }
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[[commands]]
+path = "timewarrior get"
+summary = "timewarrior.cmd.get"
+examples = ["ncly timewarrior get --data closed --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["timew"] }
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[[commands]]
+path = "timewarrior start"
+summary = "timewarrior.cmd.start"
+examples = ["ncly timewarrior start 2025-01-02T13:00 demo --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.start" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior stop"
+summary = "timewarrior.cmd.stop"
+examples = ["ncly timewarrior stop 2025-01-02T14:00 --data opened --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.stop" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior track"
+summary = "timewarrior.cmd.track"
+examples = ["ncly timewarrior track 2025-01-02T14:00 2025-01-02T15:00 demo --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.track" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior continue"
+summary = "timewarrior.cmd.continue"
+examples = ["ncly timewarrior continue 2025-01-02T14:00 --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.continue" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior cancel"
+summary = "timewarrior.cmd.cancel"
+examples = ["ncly timewarrior cancel --data opened --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior tag"
+summary = "timewarrior.cmd.tag"
+examples = ["ncly timewarrior tag @1 demo --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.tag" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior untag"
+summary = "timewarrior.cmd.untag"
+examples = ["ncly timewarrior untag @1 sample --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.untag" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior retag"
+summary = "timewarrior.cmd.retag"
+examples = ["ncly timewarrior retag @1 demo --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.retag" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior annotate"
+summary = "timewarrior.cmd.annotate"
+examples = ["ncly timewarrior annotate @1 meeting --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.annotate" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior modify-start"
+summary = "timewarrior.cmd.modify-start"
+examples = ["ncly timewarrior modify-start @1 2025-01-02T11:10 --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.modify-start" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior modify-end"
+summary = "timewarrior.cmd.modify-end"
+examples = ["ncly timewarrior modify-end @1 2025-01-02T12:30 --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.modify-end" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior modify-range"
+summary = "timewarrior.cmd.modify-range"
+examples = ["ncly timewarrior modify-range @1 2025-01-02T12:00 2025-01-02T13:00 --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.modify-range" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior move"
+summary = "timewarrior.cmd.move"
+examples = ["ncly timewarrior move @1 2025-01-02T12:30 --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.move" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior lengthen"
+summary = "timewarrior.cmd.lengthen"
+examples = ["ncly timewarrior lengthen @1 15min --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.lengthen" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior shorten"
+summary = "timewarrior.cmd.shorten"
+examples = ["ncly timewarrior shorten @1 15min --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.shorten" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior resize"
+summary = "timewarrior.cmd.resize"
+examples = ["ncly timewarrior resize @1 30min --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.resize" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior split"
+summary = "timewarrior.cmd.split"
+examples = ["ncly timewarrior split @1 --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.split" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior fill"
+summary = "timewarrior.cmd.fill"
+examples = ["ncly timewarrior fill @2 --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.fill" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior join"
+summary = "timewarrior.cmd.join"
+examples = ["ncly timewarrior join @1 @2 --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.join" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior delete"
+summary = "timewarrior.cmd.delete"
+examples = ["ncly timewarrior delete @1 --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.delete" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior import"
+summary = "timewarrior.cmd.import"
+examples = ["ncly timewarrior import intervals.json --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+args = [{ name = "values", variadic = true, summary = "timewarrior.arg.import" }]
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "timewarrior undo"
+summary = "timewarrior.cmd.undo"
+examples = ["ncly timewarrior undo --data closed --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["timew"] }
+modes = { dry_run = true }
+flags = [
+  { name = "data", required = true, value = "folder", summary = "timewarrior.data" },
+  { name = "force", summary = "timewarrior.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "active", "intervals", "text", "has_text"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+active = { type = "boolean" }
+intervals = { type = "array", items = { type = "object" } }
+text = { type = "string" }
+has_text = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

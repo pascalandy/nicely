@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "9fcb73dea0d2b6038cbe48553ff47564af5691bff0bacb8512970dc6eb469699"
+request = "every listed timew command, without timew-refresh-holidays, which downloads files. Leave out: timew-refresh-holidays"
+
+[[waves]]
+id = 1
+chosen = "every listed timew command, without timew-refresh-holidays, which downloads files. Leave out: timew-refresh-holidays"
+selected = ["export", "summary", "day", "week", "month", "gaps", "tags", "get", "start", "stop", "track", "continue", "cancel", "tag", "untag", "retag", "annotate", "modify-start", "modify-end", "modify-range", "move", "lengthen", "shorten", "resize", "split", "fill", "join", "delete", "import", "undo"]

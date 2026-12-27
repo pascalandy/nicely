@@ -1,0 +1,87 @@
+
+Usage: timew [--version]
+       timew annotate @<id> [@<id> ...] <annotation>
+       timew cancel
+       timew config [<name> [<value> | '']]
+       timew continue [@<id>] [<date>|<interval>]
+       timew day [<interval>] [<tag> ...]
+       timew delete @<id> [@<id> ...]
+       timew diagnostics
+       timew export [<interval>] [<tag> ...]
+       timew extensions
+       timew gaps [<interval>] [<tag> ...]
+       timew get <DOM> [<DOM> ...]
+       timew help [<command> | dates | dom | durations | hints | ranges]
+       timew join @<id> @<id>
+       timew lengthen @<id> [@<id> ...] <duration>
+       timew modify (start|end) @<id> <date>
+       timew modify range @<id> <interval>
+       timew month [<interval>] [<tag> ...]
+       timew move @<id> <date>
+       timew [report] <report> [<interval>] [<tag> ...]
+       timew retag @<id> [@<id> ...] <tag> [<tag> ...]
+       timew shorten @<id> [@<id> ...] <duration>
+       timew show
+       timew split @<id> [@<id> ...]
+       timew start [<date>] [<tag> ...]
+       timew stop [<tag> ...]
+       timew summary [<interval>] [<tag> ...]
+       timew tag @<id> [@<id> ...] <tag> [<tag> ...]
+       timew tags [<interval>] [<tag> ...]
+       timew track <interval> [<tag> ...]
+       timew undo
+       timew untag @<id> [@<id> ...] <tag> [<tag> ...]
+       timew week [<interval>] [<tag> ...]
+
+Additional help:
+       timew help <command>
+       timew help dates
+       timew help dom
+       timew help durations
+       timew help hints
+       timew help ranges
+
+Interval:
+       [from] <date>
+       [from] <date> to/- <date>
+       [from] <date> for <duration>
+       <duration> before/after <date>
+       <duration> ago
+       [for] <duration>
+
+Tag:
+       Word
+       'Single Quoted Words'
+       "Double Quoted Words"
+       Escaped\ Spaces
+
+Configuration overrides:
+       rc.<name>=<value>
+
+TIMEW-FILL(1)                     User Manuals                    TIMEW-FILL(1)
+
+NAME
+     timew-fill - adjust intervals to fill in surrounding gaps
+
+SYNOPSIS
+     timew fill <id>
+
+DESCRIPTION
+     The  'fill'  command is used to adjust any interval to fill in surrounding
+TIMEW-IMPORT(1)                   User Manuals                  TIMEW-IMPORT(1)
+
+NAME
+     timew-import - import time-tracking data from files
+
+SYNOPSIS
+     timew import [<file>...]
+
+DESCRIPTION
+     Import tracked time from file. If no files are specified, the command will
+            # Holiday data provided by holidata.net
+ID '@99' does not correspond to any tracking.
+[
+{"id":2,"start":"20250101T100000Z","end":"20250101T120000Z","tags":["sample"]},
+{"id":1,"start":"20250101T120000Z","end":"20250101T130000Z","tags":["sample"]}
+]
+0
