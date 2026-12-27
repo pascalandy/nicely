@@ -1,6 +1,6 @@
 ---
 name: rmlint
-description: Find duplicate or empty files, compare copies byte by byte, prefer originals in a chosen folder, or regenerate a local JSON or CSV report.
+description: Find empty or duplicate files and folders, compare or hash files, and save local reports.
 ---
 
 # rmlint
@@ -13,4 +13,10 @@ Use `replay` with a previous rmlint JSON report and a search root to filter save
 
 Hidden files and symbolic links are not scanned. When `unreadable` is not 0, the report lacks files that rmlint could not read. Fix their permissions and scan again before you trust it. Hard links to one file count as copies, but removing one frees no space.
 
-Findings count all rows, including originals. Keep reports outside the scanned folders. Preview publication with `--dry-run`. Only replace an existing report with permission. None of these commands generates a cleanup script.
+Use `duplicate-directories` for folders with matching contents and `empty-directories` for empty folders. Both write JSON. Directory findings count folders, including originals. The JSON can also list the files that belong to a matching folder.
+
+Use `equal FILE OTHER` to get a boolean for two readable regular files. A difference returns `equal: false` successfully. Use `hash FILE` to read its BLAKE2b-512 digest.
+
+Only `script SOURCE REPORT.txt` generates shell text with removal commands. Inspect it strictly as text. Never execute or source it. Choose a non-executable destination outside the scan, as the report can contain untrusted filenames.
+
+File findings count all rows, including originals. Keep reports outside the scanned folders. Preview publication with `--dry-run`. Only replace an existing report with permission.

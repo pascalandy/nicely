@@ -62,11 +62,23 @@ func decode(src io.Reader, mode string) (Report, error) {
 			return r, errReport
 		}
 		switch item.Type {
+		case "part_of_directory":
+			if mode != "duplicate-directories" || remaining != 0 {
+				return r, errReport
+			}
+			continue
+		case "emptydir":
+			if mode != "empty-directories" || *item.Size != 0 {
+				return r, errReport
+			}
 		case "emptyfile":
 			if remaining != 0 || *item.Size != 0 || (mode != "empty" && mode != "replay") {
 				return r, errReport
 			}
-		case "duplicate_file":
+		case "duplicate_dir", "duplicate_file":
+			if (item.Type == "duplicate_dir") != (mode == "duplicate-directories") || mode == "empty-directories" {
+				return r, errReport
+			}
 			if mode == "empty" || item.Twins < 2 {
 				return r, errReport
 			}
@@ -89,7 +101,8 @@ func decode(src io.Reader, mode string) (Report, error) {
 		}
 		r.Rows = append(r.Rows, item)
 	}
-	if remaining != 0 || copies != *footer.Duplicates || r.Originals != *footer.Sets {
+	// With merged directories rmlint counts file sets in the footer, even zero for a matching pair.
+	if remaining != 0 || (mode != "duplicate-directories" && (copies != *footer.Duplicates || r.Originals != *footer.Sets)) {
 		return r, errReport
 	}
 	return r, nil

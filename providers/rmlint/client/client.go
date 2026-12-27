@@ -23,6 +23,8 @@ type Request struct {
 	Manifest                   []byte
 }
 type Result struct {
+	Equal                          bool
+	Digest                         string
 	Overwrite                      bool
 	Bytes                          int64
 	Findings, Originals, Protected int
@@ -66,6 +68,12 @@ func (r Request) checkInput(path string, replay bool) error {
 
 func (r Request) args(stage string) []string {
 	types := "duplicates"
+	if r.Mode == "duplicate-directories" {
+		types = "duplicatedirs"
+	}
+	if r.Mode == "empty-directories" {
+		types = "emptydirs"
+	}
 	if r.Mode == "empty" {
 		types = "emptyfiles"
 	}
@@ -75,6 +83,8 @@ func (r Request) args(stage string) []string {
 	args := []string{"-T", types, "-o", "json:stdout"}
 	input := platform.FileArg(r.Input)
 	switch r.Mode {
+	case "script":
+		args = append(args, "-o", "sh:"+stage)
 	case "csv":
 		args = append(args, "-o", "csv:"+stage)
 	case "compare":
@@ -97,6 +107,12 @@ func (r Request) Run(ctx context.Context, call provider.Call) (res Result, err e
 	}
 	if r.Mode == "protect" || r.Mode == "replay" {
 		if err = r.checkInput(r.Other, false); err != nil {
+			return res, err
+		}
+	}
+	switch r.Mode {
+	case "script", "empty-directories", "duplicate-directories":
+		if err = r.checkLocalOutput(); err != nil {
 			return res, err
 		}
 	}
@@ -128,7 +144,7 @@ func (r Request) Run(ctx context.Context, call provider.Call) (res Result, err e
 		}
 		p.Args = r.args(stage)
 		jsonPath := stage
-		if r.Mode == "csv" {
+		if r.Mode == "csv" || r.Mode == "script" {
 			jsonPath += ".json"
 		}
 		end, problem, e := wrap.StreamFile(ctx, call, p, jsonPath)
@@ -142,7 +158,7 @@ func (r Request) Run(ctx context.Context, call provider.Call) (res Result, err e
 		if end.Exit != 0 {
 			return mapStderr(r.Mode, string(end.Stderr))
 		}
-		if r.Mode == "csv" {
+		if r.Mode == "csv" || r.Mode == "script" {
 			f, e := os.Open(jsonPath)
 			if e != nil {
 				return e
@@ -154,6 +170,9 @@ func (r Request) Run(ctx context.Context, call provider.Call) (res Result, err e
 		return nil
 	}
 	verify := func(src io.Reader) error {
+		if r.Mode == "script" {
+			return report.verifyScript(src)
+		}
 		if r.Mode == "csv" {
 			return report.verifyCSV(src)
 		}

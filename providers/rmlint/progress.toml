@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "18bccf7ac18643e3ad66a3bc99408eb425b33ba292a56532c097a61611454a84"
+selection_sha256 = "a5b8de046ac0b0442506f9346ab922e6283bb21aa01a8d8815ff9c9c645ba86e"
 
 [[jobs]]
 id = "duplicates"
@@ -13,7 +13,7 @@ wave = 1
 command = "rmlint duplicates"
 owner = "Codex"
 tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json:15"
+evidence = "providers/rmlint/live.json:17"
 
 [[jobs]]
 id = "empty"
@@ -25,7 +25,7 @@ wave = 1
 command = "rmlint empty"
 owner = "Codex"
 tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json:100"
+evidence = "providers/rmlint/live.json:102"
 
 [[jobs]]
 id = "protect"
@@ -37,7 +37,7 @@ wave = 1
 command = "rmlint protect"
 owner = "Codex"
 tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json:185"
+evidence = "providers/rmlint/live.json:187"
 
 [[jobs]]
 id = "compare"
@@ -49,7 +49,7 @@ wave = 1
 command = "rmlint compare"
 owner = "Codex"
 tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json:275"
+evidence = "providers/rmlint/live.json:277"
 
 [[jobs]]
 id = "replay"
@@ -61,7 +61,7 @@ wave = 1
 command = "rmlint replay"
 owner = "Codex"
 tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json:360"
+evidence = "providers/rmlint/live.json:362"
 
 [[jobs]]
 id = "csv"
@@ -73,14 +73,19 @@ wave = 1
 command = "rmlint csv"
 owner = "Codex"
 tool_version = "2.11.0+gfd20430e"
-evidence = "providers/rmlint/live.json:449"
+evidence = "providers/rmlint/live.json:451"
 
 [[jobs]]
 id = "script"
 source = "rmlint"
 flags = ["-o", "sh"]
 class = "command"
-status = "missing"
+status = "tested"
+wave = 2
+command = "rmlint script"
+owner = "Codex"
+tool_version = "2.11.0+gfd20430e"
+evidence = "providers/rmlint/live.json:706"
 
 [[jobs]]
 id = "write-attributes"
@@ -101,21 +106,36 @@ id = "empty-directories"
 source = "rmlint"
 flags = ["-T", "emptydirs"]
 class = "command"
-status = "missing"
+status = "tested"
+wave = 2
+command = "rmlint empty-directories"
+owner = "Codex"
+tool_version = "2.11.0+gfd20430e"
+evidence = "providers/rmlint/live.json:621"
 
 [[jobs]]
 id = "duplicate-directories"
 source = "rmlint"
 flags = ["-T", "duplicatedirs"]
 class = "command"
-status = "missing"
+status = "tested"
+wave = 2
+command = "rmlint duplicate-directories"
+owner = "Codex"
+tool_version = "2.11.0+gfd20430e"
+evidence = "providers/rmlint/live.json:536"
 
 [[jobs]]
 id = "equal"
 source = "rmlint"
 flags = ["--equal"]
 class = "command"
-status = "missing"
+status = "tested"
+wave = 2
+command = "rmlint equal"
+owner = "Codex"
+tool_version = "2.11.0+gfd20430e"
+evidence = "providers/rmlint/live.json:791"
 
 [[jobs]]
 id = "dedupe"
@@ -136,7 +156,12 @@ id = "hash"
 source = "rmlint"
 flags = ["--hash"]
 class = "command"
-status = "missing"
+status = "tested"
+wave = 2
+command = "rmlint hash"
+owner = "Codex"
+tool_version = "2.11.0+gfd20430e"
+evidence = "providers/rmlint/live.json:835"
 
 [[jobs]]
 id = "gui"

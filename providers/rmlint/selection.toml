@@ -1,9 +1,16 @@
 format_version = 1
 contract_version = 1
 inventory_sha256 = "94ea6bb413140640545049bed2c77c77cd779e88ee5d36d9b510f967a1ace647"
+previous_sha256 = "18bccf7ac18643e3ad66a3bc99408eb425b33ba292a56532c097a61611454a84"
+approval = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 request = "all reports in JSON or CSV. Leave out the shell script, --xattr-write, and the types badlinks, emptydirs and duplicatedirs"
 
 [[waves]]
 id = 1
 chosen = "all reports in JSON or CSV. Leave out the shell script, --xattr-write, and the types badlinks, emptydirs and duplicatedirs"
 selected = ["duplicates", "empty", "protect", "compare", "replay", "csv"]
+
+[[waves]]
+id = 2
+chosen = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
+selected = ["duplicate-directories", "empty-directories", "equal", "hash", "script"]

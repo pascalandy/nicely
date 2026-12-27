@@ -21,7 +21,7 @@ This page is part of [First-party providers](../providers.md).
 | `organize` | external | `organize` | none | none | Check, show and list rules, preview file changes and apply selected rules | Distilled; verified with `just distill verify` |
 | `rename` | external | `perl-rename` | none | none | Rename, copy, or link many files by one rule for their names. Linux only | Distilled; verified with `just distill verify` |
 | `ripgrepall` | external | `rga`, `rg`, `pandoc`, `pdftotext`, `ffmpeg`, `ffprobe` | none | none | Search local documents, archives and media, count matches and list extraction adapters | Distilled; verified with `just distill verify` |
-| `rmlint` | external | `rmlint` | none | none | Report duplicate and empty files, compare copies, and replay saved reports | Distilled; verified with `just distill verify` |
+| `rmlint` | external | `rmlint` | none | none | Report duplicate and empty files or folders, compare and hash files, replay reports, and inspect cleanup text | Distilled; verified with `just distill verify` |
 | `rsync` | external | `rsync` | none | none | Copy, sync, compare, snapshot, and list local files and folders, and make batch updates | Distilled; verified with `just distill verify` |
 | `testdisk` | external | `testdisk` | none | none | List the partitions of a raw disk image file with TestDisk, and save its log | Distilled; verified with `just distill verify` |
 | `tmsu` | external | `tmsu` | none | none | Tag files, find matches and duplicates, and repair tag records | Distilled; verified with `just distill verify` |

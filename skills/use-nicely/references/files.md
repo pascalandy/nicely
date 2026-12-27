@@ -15,7 +15,7 @@
 | `organize` | Check, show and list rules. Preview file changes or apply rules by tag. |
 | `rename` | Rename, copy, or link many files by one rule for their names. Linux only. |
 | `ripgrepall` | Search the text inside PDF, Word, EPUB, HTML, archive, SQLite, and media files. Count or list the matches, and show the extractors, file types, and configuration schema. |
-| `rmlint` | Report empty and duplicate files in JSON or CSV. Mark originals in a folder, compare copies byte by byte, or filter saved reports. |
+| `rmlint` | Find empty or duplicate files and folders, compare or hash files, prefer originals, filter reports, or save cleanup text for inspection only. |
 | `rsync` | Back up a local folder or compare folders by content. Keep dated snapshots that share unchanged files. Create a small batch for a large file or folder update. |
 | `testdisk` | List the partitions of a raw disk image file with TestDisk, and save its log. |
 | `tmsu` | Tag files, search by tags and values, find untagged or duplicate files, edit tags and implications, and repair the tag database. |

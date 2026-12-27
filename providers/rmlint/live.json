@@ -4,7 +4,10 @@
     "scan/b": "YWJj",
     "scan/zero": "",
     "kept": "a2VwdA==",
-    "old.json": "W3siZGVzY3JpcHRpb24iOiAicm1saW50IGpzb24tZHVtcCBvZiBsaW50IGZpbGVzIiwgImN3ZCI6ICIvZXhhbXBsZS8iLCAiYXJncyI6ICJybWxpbnQgLVQgZHVwbGljYXRlcyAtbyBqc29uOnN0ZG91dCBzYW1wbGUiLCAidmVyc2lvbiI6ICIyLjExLjAiLCAicmV2IjogImZkMjA0MzBlIiwgInByb2dyZXNzIjogMCwgImNoZWNrc3VtX3R5cGUiOiAiYmxha2UyYiIsICJtZXJnZV9kaXJlY3RvcmllcyI6IGZhbHNlfSwgeyJhYm9ydGVkIjogZmFsc2UsICJwcm9ncmVzcyI6IDEwMCwgInRvdGFsX2ZpbGVzIjogMSwgImlnbm9yZWRfZmlsZXMiOiAwLCAiaWdub3JlZF9mb2xkZXJzIjogMCwgImR1cGxpY2F0ZXMiOiAwLCAiZHVwbGljYXRlX3NldHMiOiAwLCAidG90YWxfbGludF9zaXplIjogMH1d"
+    "old.json": "W3siZGVzY3JpcHRpb24iOiAicm1saW50IGpzb24tZHVtcCBvZiBsaW50IGZpbGVzIiwgImN3ZCI6ICIvZXhhbXBsZS8iLCAiYXJncyI6ICJybWxpbnQgLVQgZHVwbGljYXRlcyAtbyBqc29uOnN0ZG91dCBzYW1wbGUiLCAidmVyc2lvbiI6ICIyLjExLjAiLCAicmV2IjogImZkMjA0MzBlIiwgInByb2dyZXNzIjogMCwgImNoZWNrc3VtX3R5cGUiOiAiYmxha2UyYiIsICJtZXJnZV9kaXJlY3RvcmllcyI6IGZhbHNlfSwgeyJhYm9ydGVkIjogZmFsc2UsICJwcm9ncmVzcyI6IDEwMCwgInRvdGFsX2ZpbGVzIjogMSwgImlnbm9yZWRfZmlsZXMiOiAwLCAiaWdub3JlZF9mb2xkZXJzIjogMCwgImR1cGxpY2F0ZXMiOiAwLCAiZHVwbGljYXRlX3NldHMiOiAwLCAidG90YWxfbGludF9zaXplIjogMH1d",
+    "dirs/a/x": "YWJj",
+    "dirs/b/x": "YWJj",
+    "dirs/void/": ""
   },
   "Cases": [
     {
@@ -527,6 +530,332 @@
                 "Exists": false
               }
             }
+          }
+        },
+        {
+          "Job": "duplicate-directories",
+          "ID": "duplicate-directories",
+          "Args": [
+            "duplicate-directories",
+            "dirs",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "findings": 2,
+              "originals": 1,
+              "unreadable": 0,
+              "paranoid": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b0a7b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "duplicate-directories",
+          "ID": "duplicate-directories-plan",
+          "Args": [
+            "duplicate-directories",
+            "dirs",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "duplicate-directories",
+          "ID": "duplicate-directories-occupied",
+          "Args": [
+            "duplicate-directories",
+            "dirs",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "duplicate-directories",
+          "ID": "duplicate-directories-invalid",
+          "Args": [
+            "duplicate-directories",
+            "missing",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "empty-directories",
+          "ID": "empty-directories",
+          "Args": [
+            "empty-directories",
+            "dirs",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "findings": 1,
+              "originals": 0,
+              "unreadable": 0,
+              "paranoid": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": true,
+                "Prefix": "5b0a7b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "empty-directories",
+          "ID": "empty-directories-plan",
+          "Args": [
+            "empty-directories",
+            "dirs",
+            "out.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "empty-directories",
+          "ID": "empty-directories-occupied",
+          "Args": [
+            "empty-directories",
+            "dirs",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "empty-directories",
+          "ID": "empty-directories-invalid",
+          "Args": [
+            "empty-directories",
+            "missing",
+            "out.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "script",
+          "Args": [
+            "script",
+            "scan",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "findings": 2,
+              "originals": 1,
+              "unreadable": 0,
+              "paranoid": false
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": true,
+                "Prefix": "23212f62696e2f7368"
+              }
+            }
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "script-plan",
+          "Args": [
+            "script",
+            "scan",
+            "out.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "script-occupied",
+          "Args": [
+            "script",
+            "scan",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "script",
+          "ID": "script-invalid",
+          "Args": [
+            "script",
+            "missing",
+            "out.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "equal",
+          "ID": "equal",
+          "Args": [
+            "equal",
+            "scan/a",
+            "scan/b",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "equal": true
+            }
+          }
+        },
+        {
+          "Job": "equal",
+          "ID": "equal-different",
+          "Args": [
+            "equal",
+            "scan/a",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "equal": false
+            }
+          }
+        },
+        {
+          "Job": "equal",
+          "ID": "equal-invalid",
+          "Args": [
+            "equal",
+            "scan/a",
+            "missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "hash",
+          "ID": "hash",
+          "Args": [
+            "hash",
+            "scan/a",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "digest": "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923"
+            }
+          }
+        },
+        {
+          "Job": "hash",
+          "ID": "hash-invalid",
+          "Args": [
+            "hash",
+            "scan",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         }
       ]

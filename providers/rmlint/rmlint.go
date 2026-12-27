@@ -24,6 +24,8 @@ var locales embed.FS
 var skill embed.FS
 
 var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: skill, Handlers: map[string]provider.Handler{
+	"rmlint duplicate-directories": handle, "rmlint empty-directories": handle, "rmlint script": handle,
+	"rmlint equal": handle, "rmlint hash": handle,
 	"rmlint duplicates": handle, "rmlint compare": handle, "rmlint empty": handle,
 	"rmlint protect": handle, "rmlint csv": handle, "rmlint replay": handle,
 }}
@@ -33,7 +35,13 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 	if len(c.Args) == 3 {
 		r.Other = c.Args[1]
 	}
-	result, err := r.Run(ctx, c)
+	var result client.Result
+	var err error
+	if r.Mode == "hash" || r.Mode == "equal" {
+		result, err = r.Read(ctx, c)
+	} else {
+		result, err = r.Run(ctx, c)
+	}
 	if errors.Is(err, fs.ErrExist) && result.Overwrite && !r.Dry && !r.Force {
 		ok, denied := provider.ConfirmOverwrite(ctx, c, r.Output)
 		if !ok {
@@ -56,6 +64,18 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 		return provider.Fail(c, contract.Runtime, "rmlint.changed", "rmlint.output_hint", nil)
 	case err != nil:
 		return provider.Fail(c, contract.Runtime, "rmlint.failed", "rmlint.retry", nil)
+	}
+	if r.Mode == "hash" {
+		provider.PrintLine(c, c.Printer.T("rmlint.digest", map[string]any{"Digest": result.Digest}))
+		return contract.Outcome{Data: map[string]any{"digest": result.Digest}}
+	}
+	if r.Mode == "equal" {
+		key := "rmlint.different"
+		if result.Equal {
+			key = "rmlint.same"
+		}
+		provider.PrintLine(c, c.Printer.T(key, nil))
+		return contract.Outcome{Data: map[string]any{"equal": result.Equal}}
 	}
 	data := map[string]any{"output": r.Output}
 	text := map[string]any{"Output": provider.Display(r.Output)}

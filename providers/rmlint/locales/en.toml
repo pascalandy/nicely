@@ -1,6 +1,6 @@
 ["rmlint.summary"]
 description = "Text for the rmlint summary message"
-other = "Write local duplicate and empty file reports with rmlint"
+other = "Scan folders, compare files and write local rmlint reports"
 
 ["rmlint.source"]
 description = "Text for the rmlint source message"
@@ -95,3 +95,39 @@ other = "Regenerate JSON from a saved report under a search root"
 ["rmlint.csv"]
 description = "Text for the rmlint csv command"
 other = "List duplicate files in CSV"
+
+["rmlint.duplicate-directories"]
+description = "Text for the rmlint duplicate-directories message"
+other = "Report matching folders in JSON"
+
+["rmlint.empty-directories"]
+description = "Text for the rmlint empty-directories message"
+other = "List empty folders in JSON"
+
+["rmlint.script"]
+description = "Text for the rmlint script message"
+other = "Save a cleanup script as text for inspection only"
+
+["rmlint.equal"]
+description = "Text for the rmlint equal message"
+other = "Check whether two regular files have equal content"
+
+["rmlint.hash"]
+description = "Text for the rmlint hash message"
+other = "Compute the BLAKE2b digest of a regular file"
+
+["rmlint.file"]
+description = "Text for the rmlint file message"
+other = "Readable regular file"
+
+["rmlint.same"]
+description = "Text for the rmlint same message"
+other = "The files match."
+
+["rmlint.different"]
+description = "Text for the rmlint different message"
+other = "The files differ."
+
+["rmlint.digest"]
+description = "Text for the rmlint digest message"
+other = "{{.Digest}}"
