@@ -15,7 +15,7 @@ Hidden files and symbolic links are not scanned. When `unreadable` is not 0, the
 
 Use `duplicate-directories` for folders with matching contents and `empty-directories` for empty folders. Both write JSON. Directory findings count folders, including originals. The JSON can also list the files that belong to a matching folder.
 
-Use `equal FILE OTHER` to get a boolean for two readable regular files. A difference returns `equal: false` successfully. Use `hash FILE` to read its BLAKE2b-512 digest.
+Use `equal FILE OTHER` to get a boolean for two readable regular files. A difference returns `equal: false` successfully. Use `hash FILE` to read its BLAKE2b-512 digest and its length in bits (`digest_bits`).
 
 Only `script SOURCE REPORT.txt` generates shell text with removal commands. Inspect it strictly as text. Never execute or source it. Choose a non-executable destination outside the scan, as the report can contain untrusted filenames.
 

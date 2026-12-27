@@ -416,7 +416,8 @@ args = [{ name = "file", required = true, summary = "rmlint.file" }]
 
 [commands.result.schema]
 type = "object"
-required = ["digest"]
+required = ["digest", "digest_bits"]
 
 [commands.result.schema.properties]
 digest = { type = "string" }
+digest_bits = { type = "integer", minimum = 1 }

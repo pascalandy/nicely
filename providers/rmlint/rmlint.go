@@ -67,7 +67,7 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 	}
 	if r.Mode == "hash" {
 		provider.PrintLine(c, c.Printer.T("rmlint.digest", map[string]any{"Digest": result.Digest}))
-		return contract.Outcome{Data: map[string]any{"digest": result.Digest}}
+		return contract.Outcome{Data: map[string]any{"digest": result.Digest, "digest_bits": len(result.Digest) * 4}}
 	}
 	if r.Mode == "equal" {
 		key := "rmlint.different"
