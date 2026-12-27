@@ -42,7 +42,7 @@ func TestCompetingWriter(t *testing.T) {
 	if err := os.WriteFile(out.Path, []byte("other"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := publish(out, []byte("ours")); !errors.Is(err, ErrConflict) {
+	if err := publishFiles(t.Context(), []platform.FileOutput{out}, [][]byte{[]byte("ours")}); !errors.Is(err, ErrConflict) {
 		t.Fatal(err)
 	}
 	if data, err := os.ReadFile(out.Path); err != nil || string(data) != "other" {
@@ -62,10 +62,39 @@ func TestEmptyConflict(t *testing.T) {
 	if err := os.WriteFile(out.Path, []byte("other"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := publish(out, nil); !errors.Is(err, ErrConflict) {
+	if err := publishFiles(t.Context(), []platform.FileOutput{out}, [][]byte{nil}); !errors.Is(err, ErrConflict) {
 		t.Fatal(err)
 	}
 	if b, err := os.ReadFile(out.Path); err != nil || string(b) != "other" {
 		t.Fatal(err)
+	}
+}
+
+func TestSidecarChangedAfterLastPreflight(t *testing.T) {
+	for _, text := range []string{"", "new transcript"} {
+		d := t.TempDir()
+		pdf, side := d+"/doc.pdf", d+"/doc.txt"
+		for _, path := range []string{pdf, side} {
+			if err := os.WriteFile(path, []byte("original"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		ctx, err := platform.PrepareOutputs(t.Context(), []string{pdf, side})
+		if err != nil {
+			t.Fatal(err)
+		}
+		files := []platform.FileOutput{{Path: pdf, Replace: true}, {Path: side, Replace: true}}
+		if err := os.WriteFile(side, []byte("other writer"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		err = publishFiles(ctx, files, [][]byte{[]byte("new PDF"), []byte(text)})
+		if !errors.Is(err, ErrConflict) {
+			t.Errorf("expected conflict, got %v", err)
+		}
+		for path, want := range map[string]string{pdf: "original", side: "other writer"} {
+			if b, e := os.ReadFile(path); e != nil || string(b) != want {
+				t.Errorf("%s: %q %v", path, b, e)
+			}
+		}
 	}
 }

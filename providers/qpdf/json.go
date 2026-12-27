@@ -36,11 +36,16 @@ func writeJSON(r *request) execution {
 	if stream == "file" {
 		r.streams = r.pick("stream-prefix", r.output)
 	}
-	return writing(r, (*client.Client).JSONWrite, client.JSONWriteReq{
+	req := client.JSONWriteReq{
 		Input: r.input, Output: r.output, Version: version, Keys: sections,
 		Objects: objects, StreamData: stream, StreamPrefix: prefix, Common: r.common,
 		DecodeLevel: r.optional("decode-level", client.ValidateDecodeLevel),
-	})
+	}
+	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.NoOverwrite = !r.conflict && !r.is("force")
+		result, err := c.JSONWrite(ctx, req)
+		return r.writeReport(result), err
+	}
 }
 
 func createJSON(r *request) execution {

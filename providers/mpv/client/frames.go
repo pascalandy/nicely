@@ -166,6 +166,11 @@ func MatchesFrameOutput(name, format string) bool {
 	return true
 }
 
+// ListedFrame matches a generated name using the output folder's spelling rules.
+func ListedFrame(dir, name, format string) bool {
+	return platform.MatchesGenerated(dir, name, "", "."+frameExtension(format), func(s string) bool { return MatchesFrameOutput(s, format) })
+}
+
 func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
 	format, optArgs, err := ValidateFrameExtractReq(req)
 	if err != nil {
@@ -216,6 +221,9 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 	var names []string
 	for _, entry := range entries {
 		if !entry.IsDir() && MatchesFrameOutput(entry.Name(), format) {
+			if err := ValidateDistinctPaths(req.Input, filepath.Join(outDir, entry.Name()), "outdir"); err != nil {
+				return FrameExtractResult{}, err
+			}
 			names = append(names, entry.Name())
 		}
 	}

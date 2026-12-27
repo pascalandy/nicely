@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 func inputFileError(path, field string, err error) error {
@@ -282,7 +284,7 @@ func ValidateOutputPattern(input, pattern, field string) error {
 		return nil
 	}
 	for _, entry := range entries {
-		matched := (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && fp.matchName(entry.Name()))
+		matched := (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && platform.MatchesGenerated(dir, entry.Name(), fp.prefix, fp.suffix, fp.matchName))
 		if !matched {
 			continue
 		}
@@ -320,7 +322,7 @@ func PatternMatches(pattern string) ([]string, error) {
 	}
 	var matched []string
 	for _, entry := range entries {
-		if (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && fp.matchName(entry.Name())) {
+		if (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && platform.MatchesGenerated(dir, entry.Name(), fp.prefix, fp.suffix, fp.matchName)) {
 			matched = append(matched, dir+entry.Name())
 		}
 	}

@@ -176,3 +176,18 @@ func TestFrameDirectory(t *testing.T) {
 		})
 	}
 }
+
+func TestFrameCannotReplaceInput(t *testing.T) {
+	input := writerTool(t, ":")
+	dir := t.TempDir()
+	if err := os.Link(input, dir+"/00000001.png"); err != nil {
+		t.Fatal(err)
+	}
+	c := newCall(t, "frame extract", input, dir)
+	c.Flags["force"] = "true"
+	c.Flags["dry-run"] = "true"
+	assertVerdict(t, runCall(t, c), contract.UsageInvalid, 2)
+	if _, err := client.NewDirect().ExtractFrames(t.Context(), client.FrameExtractReq{Input: input, OutputDir: dir, Force: true}); err == nil {
+		t.Fatal("replaced input alias")
+	}
+}

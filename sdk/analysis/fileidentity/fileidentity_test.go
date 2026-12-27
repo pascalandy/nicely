@@ -29,6 +29,17 @@ import (
 
 type file = fs.FileInfo
 
+func savedSize(info,b,c file)bool{
+ size:=info.Size()
+ old:=info
+ info=c
+ return disk.SameFile(old,b)&&size==b.Size() // want "platform.Unchanged"
+}
+func distinctSize(a,b,c file)bool{
+ size:=a.Size()
+ a=c
+ return disk.SameFile(a,b)&&size==b.Size()
+}
 func reassign(path string)bool{
  info,_:=disk.Lstat(path)
  old:=info

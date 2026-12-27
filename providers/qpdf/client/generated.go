@@ -14,12 +14,13 @@ import (
 
 // generatedSet keeps numbered pages or external streams private until the entire result is ready.
 type generatedSet struct {
-	dir, output string
-	before      *platform.OutputListing
-	files       []platform.StagedFile
+	dir, output, input string
+	noOverwrite        bool
+	before             *platform.OutputListing
+	files              []platform.StagedFile
 }
 
-func newGeneratedSet(output string) (*generatedSet, error) {
+func newGeneratedSet(input, output string, noOverwrite bool) (*generatedSet, error) {
 	dir, _ := filepath.Split(output)
 	if dir == "" {
 		dir = "."
@@ -40,7 +41,7 @@ func newGeneratedSet(output string) (*generatedSet, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &generatedSet{dir: stage, output: output, before: before}, nil
+	return &generatedSet{input: input, noOverwrite: noOverwrite, dir: stage, output: output, before: before}, nil
 }
 
 func (s *generatedSet) add(from, to string) error {
@@ -49,10 +50,14 @@ func (s *generatedSet) add(from, to string) error {
 		return malformed("generated file")
 	}
 	was := s.before.Find(filepath.Base(to))
-	if was != nil && was.Mode().IsRegular() {
-		if err := os.Chmod(from, was.Mode().Perm()); err != nil {
-			return err
-		}
+	if err := ValidateDistinctPaths(s.input, to, "output"); err != nil {
+		return err
+	}
+	if was != nil && s.noOverwrite {
+		return platform.ErrOutputChanged
+	}
+	if err := platform.PreserveGeneratedMode(from, to, was); err != nil {
+		return err
 	}
 	s.files = append(s.files, platform.StagedFile{Stage: from, Path: to, Before: was, ReplaceLink: true})
 	return nil

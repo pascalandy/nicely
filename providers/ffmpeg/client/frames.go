@@ -48,14 +48,15 @@ func (c *Client) writeFrames(ctx context.Context, w writeInvocation) (WriteResul
 		if dir == "." {
 			dest = name
 		}
+		if err := ValidateDistinctPaths(w.inputs[0], dest, "output"); err != nil {
+			return WriteResult{}, err
+		}
 		old := before.Find(name)
 		if old != nil && w.common.NoOverwrite {
 			return WriteResult{}, platform.ErrOutputChanged
 		}
-		if old != nil && old.Mode().IsRegular() {
-			if err := os.Chmod(path, old.Mode().Perm()); err != nil {
-				return WriteResult{}, err
-			}
+		if err := platform.PreserveGeneratedMode(path, dest, old); err != nil {
+			return WriteResult{}, err
 		}
 		files = append(files, platform.StagedFile{Stage: path, Path: dest, Before: old, ReplaceLink: true})
 		result.Outputs = append(result.Outputs, dest)

@@ -19,7 +19,11 @@ func publishFrames(ctx context.Context, stageDir, outDir string, names []string,
 		if old != nil && !force {
 			return nil, &OverwriteConflictError{Path: dest, Reason: "frame destination already exists"}
 		}
-		staged = append(staged, platform.StagedFile{Stage: filepath.Join(stageDir, name), Path: dest, Before: old, ReplaceLink: true})
+		stage := filepath.Join(stageDir, name)
+		if err := platform.PreserveGeneratedMode(stage, dest, old); err != nil {
+			return nil, err
+		}
+		staged = append(staged, platform.StagedFile{Stage: stage, Path: dest, Before: old, ReplaceLink: true})
 	}
 	if before == nil {
 		if err := platform.CheckPreparedOutputs(ctx); err != nil {

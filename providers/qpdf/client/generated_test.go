@@ -10,7 +10,7 @@ import (
 
 func TestGeneratedPublication(t *testing.T) {
 	for _, kind := range []string{"pages", "streams"} {
-		for _, phase := range []string{"control", "probe", "during"} {
+		for _, phase := range []string{"control", "probe", "during", "linked", "input"} {
 			t.Run(kind+"/"+phase, func(t *testing.T) {
 				d := t.TempDir()
 				in, first, second := d+"/in.pdf", d+"/out-1.pdf", d+"/out-2.pdf"
@@ -20,6 +20,23 @@ func TestGeneratedPublication(t *testing.T) {
 				for _, p := range []string{in, first, second} {
 					if err := os.WriteFile(p, []byte("original"), 0o600); err != nil {
 						t.Fatal(err)
+					}
+				}
+				if phase == "input" || phase == "linked" {
+					if err := os.Remove(second); err != nil {
+						t.Fatal(err)
+					}
+					if phase == "input" {
+						if err := os.Link(in, second); err != nil {
+							t.Fatal(err)
+						}
+					} else {
+						if err := os.WriteFile(d+"/private", []byte("private"), 0o600); err != nil {
+							t.Fatal(err)
+						}
+						if err := os.Symlink("private", second); err != nil {
+							t.Fatal(err)
+						}
 					}
 				}
 				ctx, err := platform.PrepareOutputs(t.Context(), []string{first}, d)
@@ -60,6 +77,30 @@ fi
 					_, err = NewDirect().PageSplit(ctx, PageSplitReq{Input: in, Output: d + "/out-%d.pdf"})
 				} else {
 					_, err = NewDirect().JSONWrite(ctx, JSONWriteReq{Input: in, Output: first, StreamPrefix: d + "/data", StreamData: "file", Version: 2})
+				}
+				if phase == "input" {
+					if err == nil {
+						t.Error("accepted input alias")
+					}
+					if b, e := os.ReadFile(in); e != nil || string(b) != "original" {
+						t.Error("input changed")
+					}
+					if b, e := os.ReadFile(first); e != nil || string(b) != "original" {
+						t.Error("primary changed")
+					}
+					return
+				}
+				if phase == "linked" {
+					if err != nil {
+						t.Fatal(err)
+					}
+					if st, e := os.Lstat(second); e != nil || !st.Mode().IsRegular() || st.Mode().Perm() != 0o600 {
+						t.Fatalf("private target mode lost: %v %v", st, e)
+					}
+					if b, e := os.ReadFile(d + "/private"); e != nil || string(b) != "private" {
+						t.Error("target changed")
+					}
+					return
 				}
 				if phase == "control" {
 					if err != nil {

@@ -9,6 +9,7 @@ import (
 
 	"github.com/pascalandy/nicely/providers/qpdf/client"
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -224,10 +225,10 @@ func (r *request) checkOutput() {
 		return
 	}
 	if r.split {
-		r.reject(client.ValidateOutputPattern(r.input, r.output, "output", client.MatchesSplitOutput))
+		r.reject(client.ValidateOutputPattern(r.input, r.output, "output", client.ListedSplit(outputDir(r.output))))
 	}
 	if r.streams != "" && r.outputDirectory(r.streams, "stream-prefix") {
-		r.reject(client.ValidateOutputPattern(r.input, r.streams, "stream-prefix", matchesStreamOutput))
+		r.reject(client.ValidateOutputPattern(r.input, r.streams, "stream-prefix", r.listedStream))
 	}
 	if r.err != nil {
 		return
@@ -240,10 +241,10 @@ func (r *request) checkOutput() {
 		conflict = r.existingOutput(r.pass1, "pass1-output") || conflict
 	}
 	if r.split {
-		conflict = r.patternExists(r.output, "output", client.MatchesSplitOutput) || conflict
+		conflict = r.patternExists(r.output, "output", client.ListedSplit(outputDir(r.output))) || conflict
 	}
 	if r.streams != "" {
-		conflict = r.patternExists(r.streams, "stream-prefix", matchesStreamOutput) || conflict
+		conflict = r.patternExists(r.streams, "stream-prefix", r.listedStream) || conflict
 	}
 	r.conflict = conflict
 	if conflict && r.change == "" {
@@ -298,6 +299,10 @@ func (r *request) patternExists(path, field string, matches func(string, string)
 		}
 	}
 	return false
+}
+
+func (r *request) listedStream(prefix, name string) bool {
+	return platform.MatchesGenerated(outputDir(r.streams), name, prefix+"-", "", func(candidate string) bool { return matchesStreamOutput(prefix, candidate) })
 }
 
 func matchesStreamOutput(prefix, name string) bool {

@@ -29,6 +29,7 @@ type JSONExportResult struct {
 }
 
 type JSONWriteReq struct {
+	NoOverwrite  bool
 	Input        string
 	Output       string
 	Version      int
@@ -142,7 +143,7 @@ func (c *Client) JSONWrite(ctx context.Context, req JSONWriteReq) (WriteResult, 
 		if prefix == "" {
 			prefix = req.Output
 		}
-		streams, err = newGeneratedSet(prefix)
+		streams, err = newGeneratedSet(req.Input, prefix, req.NoOverwrite)
 		if err != nil {
 			return WriteResult{}, err
 		}

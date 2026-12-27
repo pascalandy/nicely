@@ -211,10 +211,8 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 		if !entry.Type().IsRegular() {
 			return WriteResult{}, &RuntimeError{Reason: "attachment is not a regular file"}
 		}
-		if old != nil && old.Mode().IsRegular() {
-			if err := os.Chmod(stage, old.Mode().Perm()); err != nil {
-				return WriteResult{}, err
-			}
+		if err := platform.PreserveGeneratedMode(stage, dst, old); err != nil {
+			return WriteResult{}, err
 		}
 		files = append(files, platform.StagedFile{Stage: stage, Path: dst, Before: old, ReplaceLink: true})
 		outputs = append(outputs, strings.TrimRight(req.OutputDir, "/")+"/"+name)

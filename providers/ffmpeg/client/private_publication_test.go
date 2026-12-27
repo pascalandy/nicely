@@ -57,6 +57,9 @@ echo result > "${out%/*}/frame-02.png"
 			_, err = NewDirect().VideoFrames(ctx, VideoFramesReq{Input: input, Output: dir + "/frame-%02d.png"})
 			want, second := "original", "original"
 			if phase == "linked" {
+				if st, e := os.Lstat(output); e != nil || st.Mode().Perm() != 0o600 {
+					t.Errorf("private mode lost: %v %v", st, e)
+				}
 				if data, e := os.ReadFile(dir + "/previous"); e != nil || string(data) != "original" {
 					t.Fatalf("link target: %q %v", data, e)
 				}

@@ -69,6 +69,7 @@ func (c Client) staged(ctx context.Context, e Export, stage string) (*book, stri
 
 // Export writes the selected entries to one file.
 func (c Client) Export(ctx context.Context, call provider.Call, e Export, w WriteRequest) (Exported, error) {
+	check := platform.WatchOutput(e.Output)
 	c, err := c.checked(ctx, call)
 	if err != nil {
 		return Exported{}, err
@@ -99,6 +100,9 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export, w Writ
 	result := Exported{Entries: len(found), Files: []string{e.Output}, Overwrite: out.was != nil}
 	if w.DryRun {
 		return result, nil
+	}
+	if w.Force && check() != nil {
+		return Exported{}, outputError(e.Output, platform.ErrOutputChanged)
 	}
 	result.Bytes, err = out.publish(content)
 	return result, err

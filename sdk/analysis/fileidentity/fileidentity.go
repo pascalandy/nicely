@@ -57,15 +57,21 @@ type (
 	}
 )
 
+type metadataValue struct {
+	file observation
+	kind string
+}
+
 type scope struct {
 	info    *types.Info
 	aliases map[types.Object]ast.Expr
 	values  map[types.Object]observation
+	saved   map[types.Object]metadataValue
 	pairs   map[pair]*checks
 }
 
 func check(pass *analysis.Pass, body *ast.BlockStmt, reasons map[int]bool) {
-	s := scope{pass.TypesInfo, map[types.Object]ast.Expr{}, map[types.Object]observation{}, map[pair]*checks{}}
+	s := scope{pass.TypesInfo, map[types.Object]ast.Expr{}, map[types.Object]observation{}, map[types.Object]metadataValue{}, map[pair]*checks{}}
 	ast.Inspect(body, func(n ast.Node) bool {
 		switch x := n.(type) {
 		case *ast.FuncLit:
@@ -160,13 +166,24 @@ func (s scope) field(e ast.Expr) (ast.Expr, string) {
 	return nil, ""
 }
 
+func (s scope) readMetadata(e ast.Expr) metadataValue {
+	if id, ok := ast.Unparen(e).(*ast.Ident); ok {
+		return s.saved[s.info.ObjectOf(id)]
+	}
+	receiver, kind := s.field(e)
+	if receiver == nil {
+		return metadataValue{}
+	}
+	return metadataValue{s.key(receiver), kind}
+}
+
 func (s scope) metadata(pos token.Pos, x, y ast.Expr) {
-	a, kind := s.field(x)
-	if a == nil {
+	a := s.readMetadata(x)
+	if a.kind == "" {
 		return
 	}
-	if b, other := s.field(y); kind == other {
-		s.record(pos, a, b, kind)
+	if b := s.readMetadata(y); a.kind == b.kind {
+		s.compare(pos, a.file, b.file, a.kind)
 	}
 }
 
@@ -174,9 +191,11 @@ func (s scope) metadata(pos token.Pos, x, y ast.Expr) {
 // In particular, old := info retains the first observation after info is reassigned.
 func (s scope) assign(lhs, rhs []ast.Expr) {
 	keys := make([]observation, len(lhs))
+	fields := make([]metadataValue, len(lhs))
 	if len(lhs) == len(rhs) {
 		for i, e := range rhs {
 			keys[i] = s.key(e)
+			fields[i] = s.readMetadata(e)
 		}
 	}
 	for i, e := range lhs {
@@ -193,6 +212,7 @@ func (s scope) assign(lhs, rhs []ast.Expr) {
 			keys[i] = observation{base: obj, version: id.Pos()}
 		}
 		s.values[obj] = keys[i]
+		s.saved[obj] = fields[i]
 	}
 }
 
@@ -217,7 +237,10 @@ func (s scope) key(e ast.Expr) observation {
 }
 
 func (s scope) record(pos token.Pos, x, y ast.Expr, kind string) {
-	a, b := s.key(x), s.key(y)
+	s.compare(pos, s.key(x), s.key(y), kind)
+}
+
+func (s scope) compare(pos token.Pos, a, b observation, kind string) {
 	if a.base == nil || b.base == nil || a == b {
 		return
 	}

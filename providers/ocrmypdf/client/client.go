@@ -1,10 +1,8 @@
 package client
 
 import (
-	"bytes"
 	"context"
 	"errors"
-	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -23,6 +21,7 @@ type Result struct {
 	Smaller                     bool
 	Occupied                    string
 	Problem                     *contract.Outcome
+	Warnings                    []contract.Problem
 }
 
 func destinations(call provider.Call, approved map[string]bool) ([]platform.FileOutput, error) {
@@ -71,9 +70,13 @@ func Process(ctx context.Context, call provider.Call, manifest []byte, approved 
 	if err != nil {
 		return r, err
 	}
-	checks := make([]func() error, len(files))
-	for i, file := range files {
-		checks[i] = platform.WatchOutput(file.Path)
+	var paths []string
+	for _, file := range files {
+		paths = append(paths, file.Path)
+	}
+	ctx, err = platform.PrepareOutputs(ctx, paths)
+	if err != nil {
+		return r, err
 	}
 	for _, name := range []string{"ocrmypdf", "tesseract", "gs", "unpaper", "pngquant"} {
 		if _, problem := wrap.Check(ctx, call, wrap.Program{Name: name, Manifest: manifest}); problem != nil {
@@ -126,39 +129,20 @@ func Process(ctx context.Context, call provider.Call, manifest []byte, approved 
 		data = append(data, txt)
 		r.TextBytes = len(txt)
 	}
-	if call.Flags["dry-run"] != "true" {
-		for _, check := range checks {
-			if check() != nil {
-				return r, ErrConflict
-			}
-		}
-	}
-	for i, file := range files {
+	for _, file := range files {
 		if file.Replace {
 			r.Occupied = file.Path
 		}
-		if call.Flags["dry-run"] != "true" {
-			if err := publish(file, data[i]); err != nil {
-				return r, err
+	}
+	if call.Flags["dry-run"] != "true" {
+		if err := publishFiles(ctx, files, data); err != nil {
+			if problem, ok := provider.PublicationFailure(call, err); ok {
+				r.Problem = &problem
+				return r, nil
 			}
+			return r, err
 		}
+		r.Warnings = provider.PublicationWarnings(ctx, call, contract.Outcome{}).Warnings
 	}
 	return r, nil
-}
-
-func publish(file platform.FileOutput, data []byte) error {
-	if len(data) == 0 {
-		return publishEmpty(file)
-	}
-	_, err := file.Publish(func(stage string) error { return os.WriteFile(stage, data, 0o600) }, func(reader io.Reader) error {
-		got, err := io.ReadAll(reader)
-		if err != nil || !bytes.Equal(got, data) {
-			return errors.New("staging mismatch")
-		}
-		return nil
-	})
-	if errors.Is(err, fs.ErrExist) || errors.Is(err, platform.ErrOutputChanged) {
-		return ErrConflict
-	}
-	return err
 }

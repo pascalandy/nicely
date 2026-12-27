@@ -60,5 +60,5 @@ func process(ctx context.Context, call provider.Call) contract.Outcome {
 		data["smaller"] = r.Smaller
 	}
 	provider.PrintLine(call, call.Printer.T(key, map[string]any{"Output": provider.Display(call.Args[1])}))
-	return contract.Outcome{Data: data}
+	return contract.Outcome{Data: data, Warnings: r.Warnings}
 }

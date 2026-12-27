@@ -124,8 +124,8 @@ Backups stay beside the destination and include its filename, shortened if neces
 Rollback leaves later edits alone. If restoration fails, the error names the backups.
 `provider.PublicationFailure` preserves the provider's conflict code and reports recovery errors as `RUNTIME`.
 `provider.PublicationWarnings` reports leftover stages and backups after success with the provider's `_CLEANUP_FAILED` warning.
-Generated attachments must preserve replacement permissions and never replace their source media.
-For generated names, `ReplaceLink` replaces a matching symbolic link entry and keeps its target, even an input.
+Check input identity and consent for every generated file, including alternate spellings.
+`ReplaceLink` replaces a generated link entry, preserving its regular target and permissions.
 Before installing a whole directory, call `platform.CheckPreparedOutputs` to check the requested path and cancellation.
 A new directory may have a trailing slash.
 `FileOutput.PublishContext` covers probes and cancellation.

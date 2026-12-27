@@ -202,12 +202,14 @@ func (r *request) framesExist(dir, format string) bool {
 	if err != nil {
 		return false
 	}
+	found := false
 	for _, entry := range entries {
-		if !entry.IsDir() && client.MatchesFrameOutput(entry.Name(), format) {
-			return true
+		if !entry.IsDir() && client.ListedFrame(dir, entry.Name(), format) {
+			r.reject(client.ValidateDistinctPaths(r.input, strings.TrimSuffix(dir, "/")+"/"+entry.Name(), "outdir"))
+			found = true
 		}
 	}
-	return false
+	return found
 }
 
 type pendingCheck struct {

@@ -27,6 +27,7 @@ type PageSelectReq struct {
 }
 
 type PageSplitReq struct {
+	NoOverwrite  bool
 	Input        string
 	Output       string
 	PagesPerFile int
@@ -133,7 +134,7 @@ func (c *Client) PageSplit(ctx context.Context, req PageSplitReq) (SplitResult, 
 	}
 	common := req.Common
 	common.Verbose = true
-	set, err := newGeneratedSet(req.Output)
+	set, err := newGeneratedSet(req.Input, req.Output, req.NoOverwrite)
 	if err != nil {
 		return SplitResult{}, err
 	}
@@ -210,6 +211,14 @@ func MatchesSplitOutput(template, name string) bool {
 	remainder, matchesPrefix := strings.CutPrefix(name, prefix)
 	pageRange, matchesSuffix := strings.CutSuffix(remainder, suffix)
 	return matchesPrefix && matchesSuffix && splitRange(pageRange)
+}
+
+// ListedSplit matches alternate spellings only when the folder resolves them to one file.
+func ListedSplit(dir string) func(string, string) bool {
+	return func(base, name string) bool {
+		prefix, suffix := splitTemplate(base)
+		return platform.MatchesGenerated(dir, name, prefix, suffix, func(candidate string) bool { return MatchesSplitOutput(base, candidate) })
+	}
 }
 
 func splitRange(value string) bool {

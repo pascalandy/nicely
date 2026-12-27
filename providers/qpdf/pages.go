@@ -77,6 +77,7 @@ func splitPages(r *request) execution {
 	}
 	req := client.PageSplitReq{Input: r.input, Output: r.output, PagesPerFile: size, Common: r.common}
 	return func(ctx context.Context, c *client.Client) (report, error) {
+		req.NoOverwrite = !r.conflict && !r.is("force")
 		result, err := c.PageSplit(ctx, req)
 		lines := r.count("qpdf.text.split", len(result.Files))
 		for _, file := range result.Files {

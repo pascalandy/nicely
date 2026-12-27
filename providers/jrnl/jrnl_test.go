@@ -253,3 +253,23 @@ printf '%s' '`+newEntry+`' > "$last/2026-01-03_b.json"`)
 	holds(t, first, oneEntry)
 	holds(t, second, newEntry)
 }
+
+func TestExportProbeWriter(t *testing.T) {
+	_, config := diary(t)
+	d := t.TempDir()
+	out := write(t, d+"/out.json", "original")
+	entries := answer(oneEntry)
+	fake(t, entries, entries, `printf '%s' '`+entries+`' > "$last"`)
+	bin := os.Getenv("PATH") + "/jrnl"
+	script, err := os.ReadFile(bin)
+	if err != nil {
+		t.Fatal(err)
+	}
+	write(t, bin, strings.Replace(string(script), "for last;", `if [ "$1" = --version ] && [ ! -f "`+d+`/done" ];then echo other > "`+out+`";touchfile="`+d+`/done";: > "$touchfile";fi
+for last;`, 1))
+	c := provider.Call{Path: "jrnl export", Args: []string{out}, Flags: map[string]string{"config": config, "force": "true", "format": "json"}, Printer: testPrinter(t), JSON: true}
+	if v := registry(t).Decide(handleExport(t.Context(), c)); v.Lead != client.CodeOutputConflict {
+		t.Errorf("expected conflict: %v", v)
+	}
+	holds(t, out, "other\n")
+}
