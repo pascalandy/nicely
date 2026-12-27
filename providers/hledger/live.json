@@ -3,7 +3,16 @@
     "a.journal": "UCAyMDI0LTAxLTAxIEVVUiAyIFVTRAoyMDI0LTAxLTAxIChBKSBTaG9wIHwgU3RhcnQgIDsgcHJvamVjdDogYmx1ZQogICAgYXNzZXRzOmNhc2ggIDEwMCBVU0QKICAgIGluY29tZTpzYWxhcnkKMjAyNC0wMS0wMiBGdW5kCiAgICBhc3NldHM6ZnVuZCAgNTAgVVNECiAgICBhc3NldHM6Y2FzaAoyMDI0LTAyLTAyIEdhaW4KICAgIGFzc2V0czpmdW5kICA1IFVTRAogICAgaW5jb21lOmdhaW4K",
     "baseline.journal": "OyBiYXNlbGluZQo=",
     "bad.journal": "YmFkCg==",
-    "kept": "a2VlcAo="
+    "kept": "a2VlcAo=",
+    "market.journal": "UCAyMDI0LTAxLTAxIEFCQyAxMCBVU0QKUCAyMDI0LTAyLTAxIEFCQyAxNyBVU0QKfiBtb250aGx5IGZyb20gMjAyNC0wMS0wMSB0byAyMDI0LTAzLTAxCiAgICBleHBlbnNlczpmb29kICA4MCBVU0QKICAgIGFzc2V0czpjYXNoCgoyMDI0LTAxLTAxIFNlZWQKICAgIGFzc2V0czpjYXNoICA1MDAgVVNECiAgICBlcXVpdHk6aW5pdGlhbAoKMjAyNC0wMS0wMiBCdXkKICAgIGFzc2V0czpmdW5kICAxMCBBQkMgQCAxMCBVU0QKICAgIGFzc2V0czpjYXNoCgoyMDI0LTAyLTEwIEx1bmNoCiAgICBleHBlbnNlczpmb29kICAyNSBVU0QKICAgIGFzc2V0czpjYXNoCgoyMDI0LTAyLTE1IFBheQogICAgYXNzZXRzOmNhc2ggIDc1IFVTRAogICAgaW5jb21lOnBheQoKMjAyNC0wMi0xNSBDbGVhcgogICAgYXNzZXRzOmNsZWFyaW5nICA1IFVTRAogICAgYXNzZXRzOmNsZWFyaW5nICAtNSBVU0QK",
+    "returns.journal": "MjAyMy0wMS0wMSBJbnZlc3QKICAgIGFzc2V0czpmdW5kICAxMDAwIFVTRAogICAgYXNzZXRzOmJvbmQgIDIwMCBVU0QKICAgIGFzc2V0czpjYXNoCgoyMDIzLTA2LTAxIEdyb3d0aAogICAgYXNzZXRzOmZ1bmQgIDkwIFVTRAogICAgaW5jb21lOmdhaW4KCjIwMjMtMDctMDEgSW50ZXJlc3QKICAgIGFzc2V0czpib25kICA1MCBVU0QKICAgIGluY29tZTpnYWluCgoyMDIzLTA4LTAxIERpdmlkZW5kCiAgICBhc3NldHM6ZnVuZCAgNDAgVVNECiAgICBpbmNvbWU6ZGl2aWRlbmQKCjIwMjMtMTItMzEgRGVwb3NpdAogICAgYXNzZXRzOmZ1bmQgIDIwIFVTRAogICAgYXNzZXRzOmJvbmQgIDEwIFVTRAogICAgYXNzZXRzOmNhc2gK",
+    "average.journal": "MjAyNC0wMS0wMSBEZXBvc2l0CiAgICBhc3NldHM6w6lwYXJnbmUgIDkwMDAwMDAwMDAwMDAwMDAgVVNECiAgICBhc3NldHM6w6lwYXJnbmUgIDkwMDAwMDAwMDAwMDAwMDAgVVNECiAgICBhc3NldHM6w6lwYXJnbmUgIDkwMDAwMDAwMDAwMDAwMDAgVVNECiAgICDDqXF1aXTDqTpiYXNlCg==",
+    "closing.journal": "UCAyMDI0LTAxLTAxIEFCQyAxMCBVU0QKUCAyMDI0LTAyLTAxIEFCQyAxNyBVU0QKfiBtb250aGx5IGZyb20gMjAyNC0wMS0wMSB0byAyMDI0LTAzLTAxCiAgICBleHBlbnNlczpmb29kICA4MCBVU0QKICAgIGFzc2V0czpjYXNoCgoyMDI0LTAxLTAxIFNlZWQKICAgIGFzc2V0czpjYXNoICAxMjM0NTY3ODkgVVNECiAgICBlcXVpdHk6aW5pdGlhbAoKMjAyNC0wMS0wMiBCdXkKICAgIGFzc2V0czpmdW5kICAxMCBBQkMgQCAxMCBVU0QKICAgIGFzc2V0czpjYXNoCgoyMDI0LTAyLTEwIEx1bmNoCiAgICBleHBlbnNlczpmb29kICAyNSBVU0QKICAgIGFzc2V0czpjYXNoCgoyMDI0LTAyLTE1IFBheQogICAgYXNzZXRzOmNhc2ggIDc1IFVTRAogICAgaW5jb21lOnBheQo=",
+    "bad.test": "MjAyNC0wMi0zMCBJbnZhbGlkCiAgICBhc3NldHMgIDUgVVNECiAgICBleHBlbnNlcwo=",
+    "unbalanced.test": "MjAyNC0wMS0wMSBTYWxlCiAgICBhc3NldHM6Y2FzaCAgMTAgVVNECiAgICBpbmNvbWU6c2FsZXMgIC05IFVTRAo=",
+    "assertion.test": "MjAyNC0wMS0wMSBTYWxlCiAgICBhc3NldHM6Y2FzaCAgMTAgVVNEID0gMTEgVVNECiAgICBpbmNvbWU6c2FsZXMK",
+    "validname.test": "MjAyNC0wMS0wMSBTYWxlCiAgICBhc3NldHM6Y2FzaCAgMTAgVVNECiAgICBpbmNsdWRlZDpzYWxlcwo=",
+    "partial.test": "MjAyNC0wMi0wMyBUZXN0CiAgICBBICAzIFVTRAogICAgQiAgNCBV"
   },
   "Cases": [
     {
@@ -193,13 +202,13 @@
           "ID": "register",
           "Args": [
             "register",
-            "a.journal",
+            "average.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 6,
-              "bytes": 486
+              "lines": 4,
+              "bytes": 328
             }
           }
         },
@@ -268,13 +277,13 @@
           "ID": "balance",
           "Args": [
             "balance",
-            "a.journal",
+            "market.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 6,
-              "bytes": 182
+              "lines": 8,
+              "bytes": 239
             }
           }
         },
@@ -283,7 +292,7 @@
           "ID": "roi",
           "Args": [
             "roi",
-            "a.journal",
+            "returns.journal",
             "assets:fund",
             "income:gain",
             "--json"
@@ -291,7 +300,7 @@
           "Expected": {
             "Fields": {
               "lines": 6,
-              "bytes": 596
+              "bytes": 591
             }
           }
         },
@@ -305,7 +314,8 @@
           ],
           "Expected": {
             "Fields": {
-              "lines": 33
+              "lines": 33,
+              "bytes": 402
             }
           }
         },
@@ -314,12 +324,13 @@
           "ID": "close",
           "Args": [
             "close",
-            "a.journal",
+            "closing.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 5
+              "lines": 5,
+              "bytes": 200
             }
           }
         },
@@ -400,8 +411,11 @@
             "Files": {
               "result.journal": {
                 "Exists": true,
-                "Prefix": "3b20626173656c696e650a"
+                "Prefix": "3b20626173656c696e650a0a323032342d30312d3031202841292053686f7020"
               }
+            },
+            "Fields": {
+              "bytes_written": 287
             }
           }
         },
@@ -484,13 +498,13 @@
           "ID": "gain",
           "Args": [
             "gain",
-            "a.journal",
+            "market.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 2,
-              "bytes": 44
+              "lines": 3,
+              "bytes": 78
             }
           }
         },
@@ -499,13 +513,13 @@
           "ID": "budget",
           "Args": [
             "budget",
-            "a.journal",
+            "market.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 6,
-              "bytes": 163
+              "lines": 10,
+              "bytes": 495
             }
           }
         },
@@ -514,13 +528,13 @@
           "ID": "count",
           "Args": [
             "count",
-            "a.journal",
+            "market.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 6,
-              "bytes": 182
+              "lines": 8,
+              "bytes": 256
             }
           }
         },
@@ -529,13 +543,13 @@
           "ID": "valuechange",
           "Args": [
             "valuechange",
-            "a.journal",
+            "market.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 6,
-              "bytes": 182
+              "lines": 7,
+              "bytes": 218
             }
           }
         },
@@ -544,12 +558,13 @@
           "ID": "clopen",
           "Args": [
             "clopen",
-            "a.journal",
+            "closing.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 10
+              "lines": 10,
+              "bytes": 407
             }
           }
         },
@@ -558,12 +573,13 @@
           "ID": "open",
           "Args": [
             "open",
-            "a.journal",
+            "closing.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 5
+              "lines": 5,
+              "bytes": 207
             }
           }
         },
@@ -572,12 +588,13 @@
           "ID": "assign",
           "Args": [
             "assign",
-            "a.journal",
+            "closing.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 5
+              "lines": 5,
+              "bytes": 205
             }
           }
         },
@@ -586,12 +603,13 @@
           "ID": "assert",
           "Args": [
             "assert",
-            "a.journal",
+            "closing.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 4
+              "lines": 4,
+              "bytes": 128
             }
           }
         },
@@ -600,12 +618,13 @@
           "ID": "retain",
           "Args": [
             "retain",
-            "a.journal",
+            "closing.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 5
+              "lines": 5,
+              "bytes": 174
             }
           }
         },
@@ -622,8 +641,11 @@
             "Files": {
               "result.journal": {
                 "Exists": true,
-                "Prefix": "323032342d30322d3032"
+                "Prefix": "323032342d30322d30320a"
               }
+            },
+            "Fields": {
+              "bytes_written": 11
             }
           }
         },
@@ -680,7 +702,8 @@
           ],
           "Expected": {
             "Fields": {
-              "lines": 4
+              "lines": 4,
+              "bytes": 65
             }
           }
         },
@@ -689,13 +712,13 @@
           "ID": "average",
           "Args": [
             "average",
-            "a.journal",
+            "average.journal",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 6,
-              "bytes": 486
+              "lines": 4,
+              "bytes": 329
             }
           }
         },
@@ -705,12 +728,13 @@
           "Args": [
             "related",
             "a.journal",
-            "assets:cash",
+            "assets",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 2
+              "lines": 2,
+              "bytes": 162
             }
           }
         },
@@ -720,13 +744,13 @@
           "Args": [
             "match-transaction",
             "a.journal",
-            "Fund",
+            "Shop",
             "--json"
           ],
           "Expected": {
             "Fields": {
               "lines": 4,
-              "bytes": 65
+              "bytes": 98
             }
           }
         },
@@ -766,15 +790,15 @@
           "ID": "cashflows",
           "Args": [
             "cashflows",
-            "a.journal",
+            "returns.journal",
             "assets:fund",
             "income:gain",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "lines": 27,
-              "bytes": 1911
+              "lines": 33,
+              "bytes": 2349
             }
           }
         },
@@ -783,14 +807,15 @@
           "ID": "investment",
           "Args": [
             "roi",
-            "a.journal",
-            "assets:cash",
+            "returns.journal",
+            "assets:bond",
             "income:gain",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "bytes": 576
+              "lines": 6,
+              "bytes": 596
             }
           }
         },
@@ -799,14 +824,15 @@
           "ID": "profit-loss",
           "Args": [
             "roi",
-            "a.journal",
+            "returns.journal",
             "assets:fund",
-            "income:salary",
+            "income",
             "--json"
           ],
           "Expected": {
             "Fields": {
-              "bytes": 576
+              "lines": 6,
+              "bytes": 601
             }
           }
         },
@@ -821,6 +847,7 @@
           ],
           "Expected": {
             "Fields": {
+              "lines": 18,
               "bytes": 706
             }
           }
@@ -879,6 +906,247 @@
           "Expected": {
             "Exit": 2,
             "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-bad",
+          "Args": [
+            "check",
+            "bad.test",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-unbalanced",
+          "Args": [
+            "check",
+            "unbalanced.test",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-assertion",
+          "Args": [
+            "check",
+            "assertion.test",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-partial",
+          "Args": [
+            "check",
+            "partial.test",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-account",
+          "Args": [
+            "check",
+            "validname.test",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 0,
+              "bytes": 0
+            }
+          }
+        },
+        {
+          "Job": "aregister",
+          "ID": "aregister-regex",
+          "Args": [
+            "aregister",
+            "a.journal",
+            "[bad",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-invalid-date-plan",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "bad.test",
+            "unwritten.journal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-invalid-date",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "bad.test",
+            "unwritten.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-empty-plan",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "baseline.journal",
+            "unwritten.journal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-empty",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "baseline.journal",
+            "unwritten.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-invalid-date-plan",
+          "Args": [
+            "catchup",
+            "bad.test",
+            "unwritten.journal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-invalid-date",
+          "Args": [
+            "catchup",
+            "bad.test",
+            "unwritten.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-empty-plan",
+          "Args": [
+            "catchup",
+            "baseline.journal",
+            "unwritten.journal",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-empty",
+          "Args": [
+            "catchup",
+            "baseline.journal",
+            "unwritten.journal",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT",
+            "Files": {
+              "unwritten.journal": {
+                "Exists": false
+              }
+            }
           }
         }
       ]

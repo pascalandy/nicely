@@ -38,8 +38,11 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	if r.Code != "" {
 		key := "runtime"
-		if r.Code == client.Invalid {
+		switch r.Code {
+		case client.Invalid:
 			key = "input"
+		case client.Conflict:
+			key = "conflict"
 		}
 		return provider.Fail(call, r.Code, "hledger.error."+key, "hledger.hint."+key, nil)
 	}

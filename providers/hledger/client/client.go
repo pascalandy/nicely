@@ -16,7 +16,10 @@ import (
 
 const Invalid contract.Code = "HLEDGER_INVALID_INPUT"
 
+const Conflict contract.Code = "HLEDGER_OUTPUT_CONFLICT"
+
 type Result struct {
+	content   []byte
 	Report    string
 	Size      int64
 	Overwrite bool
@@ -36,11 +39,11 @@ func (c Client) Run(ctx context.Context, call provider.Call, force bool) Result 
 	if _, fail := wrap.Check(ctx, call, prog); fail != nil {
 		return Result{Failure: fail}
 	}
-	if !journal(a[0]) || ((job == "diff" || job == "import") && !journal(a[1])) {
-		return Result{Code: Invalid}
-	}
 	if job == "import" || job == "catchup" || job == "new" {
 		return batch(ctx, call, prog, job, force)
+	}
+	if !journal(a[0]) || (job == "diff" && !journal(a[1])) {
+		return Result{Code: Invalid}
 	}
 	args := arguments(job, op, a)
 	if args == nil {
@@ -52,20 +55,24 @@ func (c Client) Run(ctx context.Context, call provider.Call, force bool) Result 
 
 // A journal include could open another input outside the checked set.
 func journal(path string) bool {
+	_, ok := readJournal(path)
+	return ok
+}
+
+func readJournal(path string) ([]byte, bool) {
 	if path == "-" || platform.CheckRegularInput(path) != nil {
-		return false
+		return nil, false
 	}
 	b, err := os.ReadFile(path)
-	if err != nil || !utf8.Valid(b) {
-		return false
+	if err != nil || !utf8.Valid(b) || strings.IndexByte(string(b), 0) >= 0 {
+		return nil, false
 	}
-	for line := range strings.Lines(string(b)) {
-		s := strings.TrimSpace(strings.TrimPrefix(line, "\ufeff"))
-		if strings.HasPrefix(strings.ToLower(s), "include") {
-			return false
+	for line := range strings.Lines(strings.TrimPrefix(string(b), "\ufeff")) {
+		if strings.HasPrefix(line, "include ") || strings.HasPrefix(line, "include\t") {
+			return nil, false
 		}
 	}
-	return true
+	return b, true
 }
 
 func base(cmd, path string) []string {
@@ -96,7 +103,7 @@ func arguments(job string, op operation, a []string) []string {
 	case "run":
 		for name := range strings.SplitSeq(a[1], ",") {
 			sub, ok := operations[name]
-			if !ok || sub.arity != 1 || sub.flag != "" {
+			if !ok || sub.arity != 1 || (sub.flag != "" && name != "close") {
 				return nil
 			}
 			args = append(args, "--", sub.name)
@@ -111,16 +118,35 @@ func execute(ctx context.Context, call provider.Call, p wrap.Program) Result {
 		return Result{Failure: fail}
 	}
 	if ended.Exit != 0 {
-		// sources/options records the parser's journal location and diagnostic.
-		s := string(ended.Stderr)
-		if strings.Contains(s, "hledger: Error:") && (strings.Contains(s, "unexpected") || strings.Contains(s, "does not balance") || strings.Contains(s, "assertion failed")) {
+		if ended.Exit == 1 && inputDiagnostic(string(ended.Stderr)) {
 			return Result{Code: Invalid}
 		}
 		return Result{Code: contract.Runtime}
+	}
+	if p.Args[0] == "import" && strings.HasPrefix(string(ended.Stderr), "no new transactions found in ") {
+		return Result{Code: Invalid}
 	}
 	s := string(ended.Stdout)
 	if !utf8.ValidString(s) || strings.ContainsRune(s, 0) || (s != "" && !strings.HasSuffix(s, "\n")) || (p.Args[0] == "check" && s != "") {
 		return Result{Code: contract.Runtime}
 	}
 	return Result{Report: s}
+}
+
+// See sources/diagnostics for hledger 1.52.4 input errors.
+func inputDiagnostic(s string) bool {
+	rest, ok := strings.CutPrefix(s, "hledger: Error: ")
+	if !ok {
+		return false
+	}
+	for line := range strings.Lines(rest) {
+		switch {
+		case strings.HasPrefix(line, "unexpected "), strings.HasPrefix(line, "This is not a valid date,"),
+			strings.HasPrefix(line, "This regular expression is invalid or unsupported,"),
+			strings.HasPrefix(line, "Balance assertion failed in "),
+			strings.HasSuffix(strings.TrimSpace(line), "transaction is unbalanced."):
+			return true
+		}
+	}
+	return false
 }

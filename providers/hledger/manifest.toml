@@ -11,6 +11,11 @@ install = { brew = ["brew", "install", "hledger"], pacman = ["sudo", "pacman", "
 code = "HLEDGER_INVALID_INPUT"
 exit = 2
 
+[[errors]]
+code = "HLEDGER_OUTPUT_CONFLICT"
+exit = 1
+commands = ["hledger import", "hledger catchup"]
+
 [[commands]]
 path = "hledger"
 summary = "hledger.summary"

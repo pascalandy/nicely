@@ -6,9 +6,9 @@ description: Check plain-text journals, compare accounts, report balances and re
 # hledger
 
 Use hledger 1.52.4 locally for free without an account. Supply standalone journal files without include directives.
-Use run with comma-separated report names such as accounts,codes. Only reports that need the journal alone are accepted.
-Import starts a fresh batch. Give it only transactions still to import. It writes a merged copy and leaves both inputs unchanged.
-Catchup saves the latest dates separately. New takes a single checkpoint date and leaves the original checkpoint unchanged.
+Use run with comma-separated report names such as accounts,codes. Choose base reports that need only a journal, including close. Run variants such as average separately.
+Import and catchup require at least one transaction in the new batch. Import starts a fresh batch. Give it only transactions still to import. It writes a merged copy and leaves both inputs unchanged.
+Catchup saves the latest dates separately. New takes one date and treats one transaction on that date as already seen. It can repeat entries when several transactions share that date.
 Use dry runs before writing. Review generated entries before incorporating them.
 
 - Use `ncly hledger accounts` to list accounts

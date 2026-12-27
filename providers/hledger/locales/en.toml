@@ -12,7 +12,7 @@ other = "Invalid journal, argument or file path"
 
 ["hledger.hint.input"]
 description = "Accounting hint input"
-other = "Use readable standalone journals, valid report arguments and a distinct output path"
+other = "Use readable standalone journals, valid report arguments and a distinct output path. Import and catchup require transactions in the source batch"
 
 ["hledger.error.runtime"]
 description = "Accounting error runtime"
@@ -232,7 +232,7 @@ other = "Save an import checkpoint for the journal"
 
 ["hledger.command.new"]
 description = "Accounting command new"
-other = "Print entries after a checkpoint date"
+other = "Print entries after one recorded transaction on the checkpoint date"
 
 ["hledger.command.average"]
 description = "Accounting command average"
@@ -257,3 +257,11 @@ other = "Show a patch for added postings"
 ["hledger.command.cashflows"]
 description = "Accounting command cashflows"
 other = "Explain investment returns with cash flows"
+
+["hledger.error.conflict"]
+description = "A concurrent writer changed the destination"
+other = "The destination changed during processing. The new contents were preserved."
+
+["hledger.hint.conflict"]
+description = "How to proceed after a concurrent change"
+other = "Review the destination and choose a separate output path."
