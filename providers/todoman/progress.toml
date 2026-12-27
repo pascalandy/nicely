@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman list"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman lists"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman show"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman path"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman new"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman edit"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman copy"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman move"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -90,7 +106,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman done"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -100,7 +118,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman cancel"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -110,7 +130,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman delete"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -120,7 +142,9 @@ flags = []
 class = "command"
 wave = 1
 command = "todoman flush"
-status = "implemented"
+status = "tested"
+tool_version = "4.7.0"
+evidence = "providers/todoman/live.json"
 owner = "codex"
 
 [[jobs]]
