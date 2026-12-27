@@ -72,7 +72,7 @@ func (j *journal) valid(path, src string) bool {
 		if !bytes.Equal(frame[8:16], h[16:24]) || !next.matches(frame[16:24]) {
 			// Only the independently confirmed end of a commit can
 			// precede a detached spill or an earlier WAL generation.
-			return indexed && committed == n && validTail(f, frame, h[16:24], order)
+			return indexed && committed == n && validTail(path, f, frame, h[16:24], order)
 		}
 		sum = next
 		if pg == 1 && n < index.backfill {
@@ -99,7 +99,7 @@ func (j *journal) valid(path, src string) bool {
 // A shorter transaction can overwrite the start of a rolled-back spill.
 // Updates and deletes spill existing pages too. Check the detached chain
 // or a run of deferred writes, never infer a boundary from page numbers.
-func validTail(f io.Reader, frame, salt []byte, order binary.ByteOrder) bool {
+func validTail(path string, f io.Reader, frame, salt []byte, order binary.ByteOrder) bool {
 	be := binary.BigEndian
 	var oldSalt []byte
 	var sum walSum
@@ -141,10 +141,42 @@ func validTail(f io.Reader, frame, salt []byte, order binary.ByteOrder) bool {
 			}
 			spill++
 		}
-		if _, err := io.ReadFull(f, frame); err != nil {
-			return errors.Is(err, io.EOF) && spill != 1
+		if oldSalt != nil {
+			sum = walSum{be.Uint32(frame[16:]), be.Uint32(frame[20:])}
+		}
+		if n, err := io.ReadFull(f, frame); err != nil {
+			if spill == 1 {
+				return false
+			}
+			return errors.Is(err, io.EOF) || (errors.Is(err, io.ErrUnexpectedEOF) &&
+				oldSalt != nil && checkpointFragment(path, frame, n, oldSalt, sum, order))
 		}
 	}
+}
+
+// journal_size_limit can cut a previous generation mid-page. Only trust
+// a complete old header whose payload prefix and rolling checksum agree
+// with the checkpointed page in the staged database.
+func checkpointFragment(path string, frame []byte, n int, salt []byte, sum walSum, order binary.ByteOrder) bool {
+	if n <= 24 || !bytes.Equal(frame[8:16], salt) {
+		return false
+	}
+	pg := binary.BigEndian.Uint32(frame)
+	if pg == 0 {
+		return false
+	}
+	db, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = db.Close() }()
+	page := make([]byte, len(frame)-24)
+	if _, err := db.ReadAt(page, int64(pg-1)*int64(len(page))); err != nil || !bytes.Equal(page[:n-24], frame[24:n]) {
+		return false
+	}
+	sum.add(order, frame[:8])
+	sum.add(order, page)
+	return sum.matches(frame[16:24])
 }
 
 type walIndex struct {
