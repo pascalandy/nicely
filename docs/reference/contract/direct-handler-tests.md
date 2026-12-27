@@ -40,7 +40,7 @@ The intact case must succeed.
 The kit tests empty data, two cuts and trailing junk.
 For each rejected variant, the call must fail and keep the protected paths unchanged.
 Supply a refusal verdict to require the same refusal during preparation and execution.
-For formats that permit trailing bytes or partial data, give a reason for each exception.
+For formats that permit empty files, trailing bytes or partial data, give a reason for each exception.
 The corresponding variant must then succeed.
 
 ## First-party coverage
@@ -48,7 +48,8 @@ The corresponding variant must then succeed.
 Use `writer_guard_test.go`, `damage_guard_test.go` or `linked_guard_test.go`.
 Declare cases directly in `TestWriterGuard`, `TestDamageGuard` or `TestLinkedGuard` with the literal command path.
 The repository checks runnable commands with user writes, undeclared effects, or file operands.
-A guard file that contains a skip covers nothing.
+A guard file that contains a skip or an exit covers nothing.
+A guard function that contains its own `return`, `break`, `continue` or `goto` covers nothing either.
 The manifest has no file type, so `tools/cmd/plan/file_operands_test.go` lists reviewed operand names.
 A name that is missing from its lists fails the test until you say whether it names a file.
 The baseline lists exact commands that still need fixtures.

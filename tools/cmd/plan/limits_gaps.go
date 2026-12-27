@@ -42,6 +42,7 @@ func gapProblems(root, base string, changes []change) ([]string, error) {
 		}
 	}
 	var problems []string
+	var err error
 	for provider, commands := range added {
 		// A file that the base lacks reads as empty.
 		atBase := func(name string) string {
@@ -59,9 +60,15 @@ func gapProblems(root, base string, changes []change) ([]string, error) {
 		for _, c := range manifest.Commands {
 			known[c.Path] = true
 		}
-		guards := map[string]string{}
-		for _, kind := range []string{"writer", "damage", "linked", "private"} {
-			guards[kind] = atBase(kind + "_guard_test.go")
+		guards := map[string][]string{}
+		for kind := range guardHelpers {
+			src := atBase(kind + "_guard_test.go")
+			if src == "" {
+				continue
+			}
+			if guards[kind], err = guardCommands(kind, []byte(src)); err != nil {
+				return nil, fmt.Errorf("%s guard of %s at %s: %w", kind, provider, base, err)
+			}
 		}
 		for _, command := range commands {
 			quoted := strconv.Quote(command)
@@ -69,8 +76,8 @@ func gapProblems(root, base string, changes []change) ([]string, error) {
 				problems = append(problems, fmt.Sprintf("%s is a new command. Give it a case of sdk/providertest, not a line in the list of file gaps", quoted))
 				continue
 			}
-			for kind, text := range guards {
-				if strings.Contains(text, quoted) {
+			for kind, tested := range guards {
+				if slices.Contains(tested, command) {
 					problems = append(problems, fmt.Sprintf("%s had a %s case. Keep that case, and leave the command out of the list of file gaps", quoted, kind))
 				}
 			}

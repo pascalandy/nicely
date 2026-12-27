@@ -21,7 +21,7 @@ func TestLimitsRefuseNewFileGaps(t *testing.T) {
 			root := limitsRepository(t, map[string]string{
 				gapFile:                               gaps("old"),
 				"providers/demo/manifest.toml":        manifest,
-				"providers/demo/damage_guard_test.go": "package demo\n\nvar _ = \"demo tested\"\n",
+				"providers/demo/damage_guard_test.go": "package demo\n\nimport \"github.com/pascalandy/nicely/sdk/providertest\"\n\nfunc TestDamageGuard(t *testing.T) {\n\tprovidertest.DamagedFile(t, Provider, `demo tested`, whole, setup)\n}\n",
 			})
 			write(t, filepath.Join(root, gapFile), gaps(tc.verbs))
 			limitsTestGit(t, root, "add", gapFile)

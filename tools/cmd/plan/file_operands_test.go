@@ -9,10 +9,13 @@ import (
 // The manifest gives an operand a name but no file type, so these lists hold the reviewed names.
 // A word of fileWords marks a file or folder anywhere in a hyphenated name.
 var fileWords = strings.Fields(`
-	archive audio compared config database destination dir directory document file filename files first folder
-	geojson image input inputs journal ledger left local log logo model notebook other output path paths pdf photo
-	reference repository right schema script second source sources sums video
+	archive audio config database destination dir directory document file filename files folder geojson image
+	input inputs journal ledger log logo model notebook output path paths pdf photo repository schema script
+	source sources sums video
 `)
+
+// A name in fileNames marks a file only as the whole name, since --first-page counts pages.
+var fileNames = strings.Fields("compared first left local other reference right second")
 
 var plainNames = strings.Fields(`
 	a account action amount argument attribute b backend base bytes camera case cells choice chunks code codec
@@ -46,7 +49,7 @@ func fileOperand(provider string, c fileCommand) (file bool, unknown []string) {
 	note := func(name string) {
 		if own, ok := ownOperands[provider+" "+name]; ok {
 			file = file || own
-		} else if named(name) {
+		} else if named(name) || slices.Contains(fileNames, name) {
 			file = true
 		} else if !slices.Contains(plainNames, name) {
 			unknown = append(unknown, name)
@@ -74,6 +77,7 @@ func TestFileOperand(t *testing.T) {
 		{"hledger", "journal", true, 0},
 		{"demo", "json-file", true, 0},
 		{"demo", "color", false, 0},
+		{"demo", "first", true, 0},
 		{"gdal", "reference", true, 0},
 		{"taskwarrior", "reference", false, 0},
 		{"demo", "unreviewed", false, 1},
@@ -81,6 +85,15 @@ func TestFileOperand(t *testing.T) {
 		file, unknown := fileOperand(tc.provider, fileCommand{Args: []named{{tc.arg}}})
 		if file != tc.file || len(unknown) != tc.unknown {
 			t.Errorf("%s %s: file=%t, unknown=%v", tc.provider, tc.arg, file, unknown)
+		}
+	}
+}
+
+func TestFlagWordsStayExact(t *testing.T) {
+	type flag = struct{ Name, Value string }
+	for name, want := range map[string]bool{"first-page": false, "config": true} {
+		if file, unknown := fileOperand("demo", fileCommand{Flags: []flag{{name, "number"}}}); file != want || len(unknown) != 0 {
+			t.Errorf("--%s number: file=%t, unknown=%v", name, file, unknown)
 		}
 	}
 }

@@ -56,6 +56,16 @@ func TestProviderFilesStayAffected(t *testing.T) {
 			t.Errorf("%s: tier %s, targets %v, want %v", name, p.Tier, got, want)
 		}
 	}
+	// A changed guard also needs the test that decides whether it still counts.
+	const guard = "providers/leaf/writer_guard_test.go"
+	put(t, root, guard, "package leaf\n")
+	testGit(t, root, "add", ".")
+	testGit(t, root, "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-c", "user.name=Fixture", "-c", "user.email=test@example.com", "commit", "-qm", "guard")
+	testGit(t, root, "tag", "-f", "base")
+	put(t, root, guard, "package leaf\n\nconst changed = 1\n")
+	if p := planned(t, root); p.Tier != "affected" || !slices.ContainsFunc(p.Targets, func(g target) bool { return g.Dir == "tools/cmd/plan" }) {
+		t.Errorf("%s: tier %s, targets %+v, want tools/cmd/plan", guard, p.Tier, p.Targets)
+	}
 	// The scenarios of a provider run in the core tests, so its files select every Go package.
 	for _, name := range []string{"manifest.toml", "testdata/script/new.txtar"} {
 		if p := change("providers/scripted/" + name); p.Tier != "affected" || !hasTarget(p, "cmd/ncly") || !hasTarget(p, "providers/other") {

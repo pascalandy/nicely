@@ -13,12 +13,12 @@ import (
 
 // FileCase supplies a fresh call and the files or folders a refusal must preserve.
 // Set Refusal for input errors that both the dry run and execution must report.
-// AllowCuts and AllowTrailing give format-specific reasons to require success for those variants.
+// AllowEmpty, AllowCuts and AllowTrailing give format-specific reasons to require success for those variants.
 type FileCase struct {
-	Call                     provider.Call
-	Protected                []string
-	Refusal                  contract.Verdict
-	AllowCuts, AllowTrailing string
+	Call                                 provider.Call
+	Protected                            []string
+	Refusal                              contract.Verdict
+	AllowEmpty, AllowCuts, AllowTrailing string
 }
 
 // DamagedFile passes each variant to setup as an input or a successful fake's output.
@@ -37,6 +37,8 @@ func DamagedFile(t *testing.T, p provider.Provider, command string, whole []byte
 			c := setup(t, bytes.Clone(tc.data))
 			success := tc.name == "control"
 			switch tc.name {
+			case "empty":
+				success = strings.TrimSpace(c.AllowEmpty) != ""
 			case "trailing":
 				success = strings.TrimSpace(c.AllowTrailing) != ""
 			case "cut", "half":

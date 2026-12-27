@@ -49,3 +49,12 @@ func TestDamagedFileDetectsMutation(t *testing.T) {
 		}
 	}
 }
+
+func TestDamagedFileAllowsWhatTheFormatPermits(t *testing.T) {
+	handler := func(context.Context, provider.Call) contract.Outcome { return contract.Outcome{} }
+	p := provider.Provider{Manifest: []byte(refusalManifest), Handlers: map[string]provider.Handler{"demo run": handler}}
+	DamagedFile(t, p, "demo run", []byte("whole"), func(t *testing.T, _ []byte) FileCase {
+		const reason = "the command reads any bytes"
+		return FileCase{Call: provider.Call{Path: "demo run"}, Protected: []string{t.TempDir()}, AllowEmpty: reason, AllowCuts: reason, AllowTrailing: reason}
+	})
+}
