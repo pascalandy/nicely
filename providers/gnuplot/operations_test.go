@@ -110,7 +110,7 @@ func TestAnalysisAndPlots(t *testing.T) {
 		}
 	}
 	fake(t, "exit 1")
-	for _, a := range [][]string{{"data", "function", "sin(x)"}, {"data", "script", "valid"}, {"data", "grid", "table"}, {"surface", "function", "x"}, {"stats", "valid"}, {"fit", "table", "xy", "a*x+b", "NaN", "1"}} {
+	for _, a := range [][]string{{"data", "function", "sin(x)"}, {"data", "script", "valid"}, {"data", "grid", "table"}, {"surface", "function", "x"}, {"stats", "valid"}, {"fit", "table", "xy", "a*x+b", "NaN", "1"}, {"fit", "table", "xy", "a+b", "1", "1"}, {"fit", "table", "xy", "a*x", "1", "1"}} {
 		invoke(t, provider.Call{Path: "gnuplot " + a[0], Args: a[1:]}, "GNUPLOT_INVALID_INPUT", 2)
 	}
 	invoke(t, provider.Call{Path: "gnuplot load", Args: []string{"missing"}}, "GNUPLOT_UNREADABLE_SCRIPT", 2)

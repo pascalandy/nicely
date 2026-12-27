@@ -22,7 +22,11 @@ var styles = map[string]string{
 	"image": "using 1:2:3 with image",
 }
 
-func table(path string, cols int, grid bool) (string, int) {
+// An unvarying model cannot identify two independent parameters. Gnuplot
+// sometimes reports convergence anyway when finite differences introduce noise.
+var fitVariable = regexp.MustCompile(`\b[abxy]\b`)
+
+func table(path string, cols int, grid bool, model string) (string, int) {
 	raw, err := read(path, 32768)
 	if err != nil || raw == "" {
 		return "", 0
@@ -31,6 +35,12 @@ func table(path string, cols int, grid bool) (string, int) {
 	b.WriteString("$D << EOD\n")
 	var xs []float64
 	var lastY float64
+	var first [2]float64
+	varying := false
+	vars := strings.Join(fitVariable.FindAllString(model, -1), "")
+	if model != "" && (!strings.Contains(vars, "a") || !strings.Contains(vars, "b")) {
+		return "", 0
+	}
 	n, row, col := 0, 0, 0
 	for _, line := range strings.Split(raw, "\n") {
 		fields := strings.Fields(line)
@@ -43,6 +53,16 @@ func table(path string, cols int, grid bool) (string, int) {
 		for _, f := range fields {
 			if !numeric(f) {
 				return "", 0
+			}
+		}
+		if model != "" && !varying {
+			for i := 0; i < cols-1; i++ {
+				v, _ := strconv.ParseFloat(fields[i], 64)
+				if n == 0 {
+					first[i] = v
+				} else if v != first[i] && strings.Contains(vars, "xy"[i:i+1]) {
+					varying = true
+				}
 			}
 		}
 		if grid {
@@ -70,7 +90,7 @@ func table(path string, cols int, grid bool) (string, int) {
 		b.WriteString(strings.Join(fields, " ") + "\n")
 		n++
 	}
-	if n < 2 || grid && (row < 1 || col != len(xs)) {
+	if n < 2 || model != "" && !varying || grid && (row < 1 || col != len(xs)) {
 		return "", 0
 	}
 	return b.String() + "EOD\n", n
@@ -90,7 +110,7 @@ func source(kind, input string) (string, bool) {
 	if grid || kind == "errorbars" {
 		cols = 3
 	}
-	block, n := table(input, cols, grid)
+	block, n := table(input, cols, grid, "")
 	cmd := "plot "
 	switch kind {
 	case "grid":
@@ -114,7 +134,11 @@ func Analyze(ctx context.Context, c provider.Call, m []byte) (map[string]any, *c
 	if fit && c.Args[1] == "xyz" {
 		cols = 3
 	}
-	block, n := table(c.Args[0], cols, false)
+	model := ""
+	if fit {
+		model = c.Args[2]
+	}
+	block, n := table(c.Args[0], cols, false, model)
 	if n == 0 {
 		return nil, bad(c)
 	}
@@ -129,7 +153,7 @@ func Analyze(ctx context.Context, c provider.Call, m []byte) (map[string]any, *c
 		} else if c.Args[1] != "xy" {
 			return nil, bad(c)
 		}
-		model, a, b := c.Args[2], c.Args[3], c.Args[4]
+		a, b := c.Args[3], c.Args[4]
 		if n < 3 || !numeric(a) || !numeric(b) || !expression(model, vars, 0) {
 			return nil, bad(c)
 		}

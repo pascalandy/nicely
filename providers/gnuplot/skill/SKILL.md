@@ -39,7 +39,8 @@ For xyz, use x and y as predictors. Inspect converged and wssr (weighted
 sum of squared residuals). A false converged flag means the returned parameters
 are provisional. The iterative fit stops after 100 iterations. For an
 exact xy line with model a*x+b, gnuplot can solve the regression directly
-and verify zero residual on every row. Models must return real values.
+and verify zero residual on every row. Models must return real values,
+use both parameters and depend on a predictor that varies across rows.
 
 Use `render` with a terminal, source kind, input and output. Choose
 function, surface, script or any data style including grid.

@@ -14,7 +14,9 @@
     "surface.gp": "Zih4LHkpPXNpbih4KnkpCnNwbG90IGYoeCx5KQo=",
     "bad.dat": "MSAyCjMgcXVpdAo=",
     "curve.dat": "MCAyCjEgNAoyIDgKMyAxNgo0IDMyCg==",
-    "exact.dat": "MSAyCjIgNAozIDYKNCA4Cg=="
+    "exact.dat": "MSAyCjIgNAozIDYKNCA4Cg==",
+    "rank.dat": "MSAxCjEgMgoxIDMKMSA0Cg==",
+    "noisy.dat": "MSAzCjIgNQozIDcuMQo0IDkK"
   },
   "Cases": [
     {
@@ -2171,6 +2173,40 @@
                 "Same": true
               }
             }
+          }
+        },
+        {
+          "Job": "fit",
+          "ID": "fit-rank",
+          "Args": [
+            "fit",
+            "rank.dat",
+            "xy",
+            "a*x+b",
+            "1",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "fit",
+          "ID": "fit-noisy",
+          "Args": [
+            "fit",
+            "noisy.dat",
+            "xy",
+            "a+b",
+            "1",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
           }
         }
       ]
