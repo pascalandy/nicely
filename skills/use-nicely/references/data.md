@@ -3,6 +3,7 @@
 | Provider | Tasks |
 |---|---|
 | `beancount` | Check or format a plain-text ledger. Generate fictional accounts, inspect balances around a transaction or across lines, find linked transactions and list missing account openings. |
+| `daff` | Compare delimited tables, view changes as HTML, render a saved comparison, apply patches, or merge edits. Trim trailing empty rows and columns or change delimiters. |
 | `duckdb` | Run SQL on CSV, JSON, or Parquet files. Convert data files or query and change DuckDB databases. |
 | `hledger` | Check accounting journals, list accounts, compare balances, calculate returns, rewrite postings, close books and import transactions into a copy. |
 | `jq` | Query, transform, build, and check local JSON files with jq filters. |

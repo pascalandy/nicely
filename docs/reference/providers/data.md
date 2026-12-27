@@ -9,6 +9,7 @@ This page is part of [First-party providers](../providers.md).
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
 | `beancount` | external | `bean-check`, `bean-doctor`, `bean-example`, `bean-format` | none | none | Check and format ledgers, generate examples and inspect transactions and missing account openings | Distilled; verified with `just distill verify` |
+| `daff` | external | `daff` | none | none | Compare, patch, merge, render, trim and convert tables | Distilled |
 | `duckdb` | external | `duckdb` | none | none | Query data files and DuckDB databases, and change, load, dump, and export them | Distilled; verified with `just distill verify` |
 | `hledger` | external | `hledger` | none | none | Check journals, import transactions and report balances and investment returns | Distilled; verified with `just distill verify` |
 | `jq` | external | `jq` | none | none | Query, transform, build, and check local JSON files with jq filters | Distilled; verified with `just distill verify` |
