@@ -1,4 +1,4 @@
-// Package client reads a standalone Messages snapshot with imsg.
+// Package client reads a private Messages snapshot with imsg.
 package client
 
 import (
@@ -21,7 +21,6 @@ type Client struct{ Manifest []byte }
 type Request struct {
 	Job, DB, Query string
 	ChatID         int64
-	Size           int64
 }
 
 type Failure struct {
@@ -71,16 +70,8 @@ func prepare(call provider.Call) (Request, *Failure) {
 	if err != nil {
 		return r, inputError(err)
 	}
-	r.Size = info.Size()
 	if info.Size() == 0 {
 		return r, failure("IMSG_EMPTY")
-	}
-	for _, suffix := range []string{"-wal", "-shm", "-journal"} {
-		if _, err := os.Lstat(r.DB + suffix); err == nil {
-			return r, failure("IMSG_SIDECAR")
-		} else if !errors.Is(err, fs.ErrNotExist) {
-			return r, inputError(err)
-		}
 	}
 	return r, nil
 }
@@ -124,12 +115,25 @@ func (c Client) Read(ctx context.Context, call provider.Call) (Result, *Failure)
 			return Result{}, &Failure{Outcome: problem}
 		}
 	}
+	dir, err := os.MkdirTemp("", "imsg-")
+	if err != nil {
+		return Result{}, failure(contract.Runtime)
+	}
+	defer os.RemoveAll(dir)
+	r.DB, f = c.snapshot(ctx, call, r.DB, dir)
+	if f != nil {
+		return Result{}, f
+	}
+	info, err := os.Stat(r.DB)
+	if err != nil {
+		return Result{}, failure(contract.Runtime)
+	}
 	raw, f := c.run(ctx, call, "sqlite3", "-batch", "-readonly", "-safe", "-init", "/dev/null", platform.FileArg(r.DB), "pragma integrity_check; select page_size*page_count from pragma_page_size,pragma_page_count")
 	if f != nil {
 		return Result{}, f
 	}
 	// SQLite can report ok when the last page is short or has trailing bytes.
-	if string(raw) != "ok\n"+strconv.FormatInt(r.Size, 10)+"\n" {
+	if string(raw) != "ok\n"+strconv.FormatInt(info.Size(), 10)+"\n" {
 		return Result{}, failure("IMSG_CORRUPT")
 	}
 	check, f := c.fetch(ctx, call, r, "database-check")
@@ -154,6 +158,10 @@ func (c Client) fetch(ctx context.Context, call provider.Call, r Request, job st
 	}
 	if job == "search" {
 		args = append(args, "--query="+r.Query)
+	}
+	// Override the upstream default of 50 without exposing another flag.
+	if job == "chats" || job == "history" || job == "search" {
+		args = append(args, "--limit", "2147483647")
 	}
 	raw, f := c.run(ctx, call, "imsg", args...)
 	if f != nil {

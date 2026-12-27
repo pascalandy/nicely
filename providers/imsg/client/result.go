@@ -71,8 +71,16 @@ func decode(job string, id int64, raw []byte) (Result, *Failure) {
 	case "history", "search":
 		r.Messages = []Message{}
 		for line := range bytes.Lines(raw) {
-			var m Message
-			if json.Unmarshal(line, &m) != nil || m.ID <= 0 || m.ChatID <= 0 || m.CreatedAt == "" || m.Text == nil || m.Sender == nil || m.FromMe == nil || job == "history" && m.ChatID != id {
+			var row struct {
+				Message
+				Chat *int64 `json:"chat_id"`
+			}
+			if json.Unmarshal(line, &row) != nil || row.Chat == nil || *row.Chat < 0 {
+				return r, bad
+			}
+			m := row.Message
+			m.ChatID = *row.Chat
+			if m.ID <= 0 || m.CreatedAt == "" || m.Text == nil || m.Sender == nil || m.FromMe == nil || job == "history" && m.ChatID != id {
 				return r, bad
 			}
 			r.Messages = append(r.Messages, m)

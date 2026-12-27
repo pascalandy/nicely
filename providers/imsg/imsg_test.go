@@ -134,3 +134,55 @@ func TestCancel(t *testing.T) {
 		providertest.Cancels(t, m.Registry(), providertest.CancelCase{Marker: marker, Signal: tc.sig, Want: tc.want, Paths: []string{call.Flags["db"]}}, func(ctx context.Context) contract.Outcome { return read(ctx, call) })
 	}
 }
+
+func TestPrivateReads(t *testing.T) {
+	for _, job := range []string{"chats", "history", "search"} {
+		t.Run(job, func(t *testing.T) {
+			call := setup(t, `
+[ "$2" = --db ] && [ "${3##*/}" = chat.db ] && [ -f "$3" ] || exit 1
+[ ! -e "$3-shm" ] || exit 1
+case "$1" in
+database-check) echo '{"ok":true}' ;;
+group) echo '{"id":1,"name":"Birds","identifier":"birds","participants":[],"is_group":true}' ;;
+chats) [ "$5 $6 $7" = "--no-contacts --limit 2147483647" ] || exit 1 ;;
+history) [ "$7 $8 $9" = "--no-contacts --limit 2147483647" ] || exit 1 ;;
+search) [ "$6 $7" = "--limit 2147483647" ] || exit 1 ;;
+*) exit 1 ;;
+esac`)
+			src := call.Flags["db"]
+			write(t, src+"-shm", "original")
+			write(t, src+"-wal", strings.Repeat("x", 32))
+			write(t, os.Getenv("PATH")+"/sqlite3", `#!/bin/sh
+if [ "$1" = --version ]; then echo 3.55.0; exit; fi
+if [ "$2" = -safe ]; then
+  [ -f "$5-wal" ] && [ "${5##*/}" = chat.db ] || exit 1
+  echo '0|0|0'
+  echo delete
+else
+  [ "${6##*/}" = chat.db ] || exit 1
+  echo ok; echo 8
+fi
+`)
+			call.Path = "imsg " + job
+			call.Flags["query"] = "bird"
+			call.Flags["chat-id"] = "1"
+			call.Stdout = &bytes.Buffer{}
+			for range 2 {
+				out := read(t.Context(), call)
+				data, ok := out.Data.(fields)
+				if !ok || data["count"] != 0 {
+					t.Fatalf("read: %v", out)
+				}
+			}
+		})
+	}
+}
+
+func TestMissingSQLite(t *testing.T) {
+	call := setup(t, "exit 1")
+	if err := os.Remove(filepath.Join(os.Getenv("PATH"), "sqlite3")); err != nil {
+		t.Fatal(err)
+	}
+	want := contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}
+	providertest.Refuses(t, Provider, call, want, filepath.Dir(call.Flags["db"]))
+}

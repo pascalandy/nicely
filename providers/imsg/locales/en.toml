@@ -4,7 +4,7 @@ other = "Inspect and search local Apple Messages databases"
 
 ["imsg.flag.db"]
 description = "Messages provider flag db"
-other = "Path to a standalone chat.db snapshot"
+other = "Path to a chat.db snapshot"
 
 ["imsg.flag.chat_id"]
 description = "Messages provider flag chat id"
@@ -116,7 +116,7 @@ other = "Give --query at least one visible character."
 
 ["imsg.error.imsg_sidecar"]
 description = "Messages provider error imsg sidecar"
-other = "A SQLite journal or shared memory file accompanies the database."
+other = "The database changed during copying or has an unsupported journal."
 
 ["imsg.hint.imsg_sidecar"]
 description = "Messages provider hint imsg sidecar"
@@ -132,7 +132,7 @@ other = "Check the installed program versions and the snapshot schema."
 
 ["imsg.command.chats"]
 description = "Messages provider command chats"
-other = "List recent conversations"
+other = "List conversations"
 
 ["imsg.command.group"]
 description = "Messages provider command group"
@@ -140,11 +140,11 @@ other = "Show one chat and its participants"
 
 ["imsg.command.history"]
 description = "Messages provider command history"
-other = "Read recent messages in one chat"
+other = "Read messages in one chat"
 
 ["imsg.command.search"]
 description = "Messages provider command search"
-other = "Find up to 50 messages containing text"
+other = "Find messages containing text"
 
 ["imsg.command.stats"]
 description = "Messages provider command stats"

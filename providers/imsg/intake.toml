@@ -1,6 +1,6 @@
 [[facts]]
 kind = "sourced"
-statement = "imsg reads an explicit local Messages database. Limit the interface to --db, --chat-id for group and history, and --query for contains search. Keep default limits and omit filters, media and edit options, logging and conversion. Use --no-contacts where available. The iCloud actions concern server sync."
+statement = "imsg reads an explicit local Messages database. Limit the interface to --db, --chat-id for group and history, and --query for contains search. Omit filters, media and edit options, logging and conversion. Use --no-contacts where available. The iCloud actions concern server sync."
 source = "sources/help.txt"
 revision = "0.22.3"
 read = "Command tree, actions, options and examples"
