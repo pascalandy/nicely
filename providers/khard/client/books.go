@@ -82,8 +82,8 @@ func (b book) write(dir string) error {
 	return nil
 }
 
-// Reject symlink components before comparing directory ancestry.
-func plainDir(path string) string {
+// Resolve aliases before checking ancestry or publishing a result.
+func canonicalDir(path string) string {
 	if path == "" || path == "-" {
 		return ""
 	}
@@ -96,13 +96,24 @@ func plainDir(path string) string {
 	if err != nil {
 		return ""
 	}
-	for d := abs; d != "/"; d = filepath.Dir(d) {
-		info, err := os.Lstat(d)
-		if err != nil || !info.IsDir() {
-			return ""
-		}
+	resolved, err := filepath.EvalSymlinks(abs)
+	if err != nil {
+		return ""
 	}
-	return abs
+	info, err := os.Stat(resolved)
+	if err != nil || !info.IsDir() {
+		return ""
+	}
+	return resolved
+}
+
+func bookDir(path string) string {
+	// Clean trailing slashes and dots so Lstat sees the book entry itself.
+	info, err := os.Lstat(filepath.Clean(path))
+	if err != nil || !info.IsDir() {
+		return ""
+	}
+	return canonicalDir(path)
 }
 
 func inside(path, root string) bool {
@@ -126,7 +137,7 @@ func books(ctx context.Context, c provider.Call, p wrap.Program, op string) (Res
 	if parent == "" {
 		parent = "."
 	}
-	parent = plainDir(parent)
+	parent = canonicalDir(parent)
 	if parent == "" || name == "" || name == "." || name == ".." || output == "-" || strings.TrimSpace(query) == "" {
 		return r, invalid(c)
 	}
@@ -134,7 +145,7 @@ func books(ctx context.Context, c provider.Call, p wrap.Program, op string) (Res
 	if _, err := os.Lstat(dest); !errors.Is(err, fs.ErrNotExist) {
 		return r, invalid(c)
 	}
-	src := plainDir(args[0])
+	src := bookDir(args[0])
 	if src == "" || inside(dest, src) {
 		return r, invalid(c)
 	}
@@ -144,8 +155,9 @@ func books(ctx context.Context, c provider.Call, p wrap.Program, op string) (Res
 		return r, invalid(c)
 	}
 	b := book{}
+	var dst string
 	if op == "move" {
-		dst := plainDir(args[1])
+		dst = bookDir(args[1])
 		if dst == "" || inside(dest, dst) || inside(src, dst) || inside(dst, src) {
 			return r, invalid(c)
 		}
@@ -158,7 +170,13 @@ func books(ctx context.Context, c provider.Call, p wrap.Program, op string) (Res
 		o := provider.Fail(c, contract.ConfirmationRequired, "khard.confirm", "khard.confirm_hint", nil)
 		return r, &o
 	}
-	dir, err := os.MkdirTemp("/tmp", "khard-")
+	// Keep scratch files outside both books and use the resolved path in
+	// khard's line-based configuration and filename response.
+	tmp := canonicalDir(os.TempDir())
+	if tmp == "" || strings.ContainsAny(tmp, "\r\n#,%$") || inside(tmp, src) || (dst != "" && inside(tmp, dst)) {
+		return r, invalid(c)
+	}
+	dir, err := os.MkdirTemp(tmp, "khard-")
 	if err != nil {
 		return r, failure(c)
 	}

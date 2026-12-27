@@ -18,6 +18,6 @@ Use a trusted local khard configuration for reports. Relative address book paths
 - Use `ncly khard remove SOURCE QUERY OUTPUT --force` to save a new book without one matching contact
 - Use `ncly khard move SOURCE TARGET QUERY OUTPUT --force` to save both books together under `OUTPUT/source` and `OUTPUT/target`
 
-Both commands preserve the originals. Supply flat directories of regular .vcf files with distinct plain UIDs, a unique search term and a new output directory outside both books. Avoid symlinks. The move names the transferred card after its UID. Khard may reorder properties.
+Both commands preserve the originals. Supply flat directories of regular .vcf files with distinct plain UIDs, a unique search term and a new output directory outside both books. Ancestor directories may be symlinks. Book roots and cards must not be symlinks. Keep the temporary directory outside both books. The move names the transferred card after its UID. Khard may reorder properties.
 
 Run writes with `--dry-run` first. After a lost response, inspect the destination before repeating a write.
