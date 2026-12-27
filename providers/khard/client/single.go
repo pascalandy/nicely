@@ -8,6 +8,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"go.yaml.in/yaml/v3"
+
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -49,8 +51,7 @@ func single(ctx context.Context, c provider.Call, p wrap.Program, op string) (Re
 	if os.Mkdir(source, 0o700) != nil || os.Mkdir(target, 0o700) != nil {
 		return r, failure(c)
 	}
-	cfg := "[addressbooks]\n[[Local]]\npath = " + source + "\n[[Target]]\npath = " + target + "\n[general]\neditor = /usr/bin/false\nmerge_editor = /usr/bin/false\n"
-	if os.WriteFile(dir+"/config", []byte(cfg), 0o600) != nil {
+	if config(dir, source, target) != nil {
 		return r, failure(c)
 	}
 	p.Args = []string{"-c", dir + "/config"}
@@ -64,6 +65,11 @@ func single(ctx context.Context, c provider.Call, p wrap.Program, op string) (Re
 		}
 		input := source + "/input.vcf"
 		if op == "new" {
+			// Khard expects a mapping and raises an exception on scalar YAML.
+			var fields map[string]any
+			if yaml.Unmarshal(data, &fields) != nil || len(fields) == 0 {
+				return r, invalid(c)
+			}
 			input = dir + "/input.yaml"
 		}
 		if os.WriteFile(input, data, 0o600) != nil {
@@ -141,4 +147,9 @@ func validView(op, s string) bool {
 	default:
 		return strings.HasPrefix(s, "# Contact template for khard version ") && strings.Contains(s, "\nFormatted name") && strings.Contains(s, "\nNote")
 	}
+}
+
+func config(dir, source, target string) error {
+	cfg := "[addressbooks]\n[[Local]]\npath = " + source + "\n[[Target]]\npath = " + target + "\n[general]\neditor = /usr/bin/false\nmerge_editor = /usr/bin/false\n"
+	return os.WriteFile(dir+"/config", []byte(cfg), 0o600)
 }

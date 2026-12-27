@@ -3,6 +3,8 @@ package khard
 import "github.com/pascalandy/nicely/sdk/provider"
 
 var handlers = map[string]provider.Handler{
+	"khard move":         handle,
+	"khard remove":       handle,
 	"khard list":         handle,
 	"khard show":         handle,
 	"khard pretty":       handle,

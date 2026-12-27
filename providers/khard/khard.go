@@ -45,6 +45,9 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 		key = "khard.plan"
 		data["dry_run"] = true
 		data["pending_checks"] = provider.PendingWrite(c.Printer, r.Overwrite)
+		if c.Path == "khard move" || c.Path == "khard remove" {
+			data["pending_checks"] = []provider.PendingCheck{{ID: "publication.rename-noreplace", Message: c.Printer.T("khard.pending")}}
+		}
 	} else {
 		data["bytes"] = r.Bytes
 	}

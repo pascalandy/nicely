@@ -14,3 +14,11 @@ func TestViews(t *testing.T) {
 		}
 	}
 }
+
+func TestUnsafeIdentifier(t *testing.T) {
+	for _, v := range []string{"UID:../outside", "UID:/absolute", "UID:a\nUID:b", "UID:a\n /path", "UID:a\nitem.UID:b", "UID;ENCODING=b:test"} {
+		if identifier(v) != "" {
+			t.Fatal(v)
+		}
+	}
+}

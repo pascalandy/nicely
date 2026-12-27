@@ -109,3 +109,47 @@ other = "List configured address books with khard"
 ["khard.command.filename"]
 description = "Khard command filename"
 other = "Find contact file paths with khard"
+
+["khard.source"]
+description = "Khard source"
+other = "Source address book directory"
+
+["khard.target"]
+description = "Khard target"
+other = "Target address book directory"
+
+["khard.term"]
+description = "Khard term"
+other = "Search term matching exactly one contact"
+
+["khard.directory"]
+description = "Khard directory"
+other = "New destination directory outside the input books"
+
+["khard.approve"]
+description = "Khard approve"
+other = "Confirm the change to the private copy"
+
+["khard.confirm"]
+description = "Khard confirm"
+other = "The change to the copied address book needs confirmation."
+
+["khard.confirm_hint"]
+description = "Khard confirm_hint"
+other = "Use --force to confirm. The original books stay unchanged."
+
+["khard.changed"]
+description = "Khard changed"
+other = "The destination changed before publication."
+
+["khard.command.move"]
+description = "Khard command move"
+other = "Move a contact between copies of two address books"
+
+["khard.command.remove"]
+description = "Khard command remove"
+other = "Save a copy of an address book without one contact"
+
+["khard.pending"]
+description = "Filesystem operation pending for a new address book"
+other = "Check that the file system can rename the directory without replacing an existing destination."

@@ -21,8 +21,15 @@ read = "Installed khard.py control flow and command help"
 
 [[facts]]
 kind = "inference"
-statement = "Use private books for mutations. Moving and removing need SDK trash support. No login, server, billing or module download is required."
+statement = "Use private books for mutations. Move and remove transform disposable copies and publish new books, preserving all originals. No login, server, billing or module download is required."
 
 [[experiments]]
 command = "khard -c khard.conf list -a Essai -p Absent"
 result = "Exit 1 with empty stdout and stderr"
+
+[[facts]]
+kind = "sourced"
+statement = "Malformed YAML, a scalar, a missing contact name or organisation, and a missing configured directory produce diagnostics on exit 1. Validate the YAML mapping before calling new."
+source = "sources/captures.txt"
+revision = "0.22.0"
+read = "Local new and list probes with synthetic inputs"

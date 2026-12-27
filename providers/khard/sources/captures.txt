@@ -21,3 +21,16 @@ BDAY:1990-12-03
 END:VCARD
 badconfig exit 3
 Error in config file: Invalid line ('[addressbooks') (matched as neither section nor keyword) at line 1.
+khard -c conf new -a Local -i person (First name: [unclosed), exit 1
+Wrapping unversioned vCard object, setting version to 3.0.
+while parsing a flow sequence
+  in "<unicode string>", line 1, column 13
+did not find expected ',' or ']'
+  in "<unicode string>", line 2, column 1
+khard -c conf new -a Local -i person (Note: only a note), exit 1
+Wrapping unversioned vCard object, setting version to 3.0.
+You must either enter a name or an organisation
+khard -c conf new -a Local -i person (foo), exit 1, final diagnostic
+AttributeError: 'str' object has no attribute 'get'
+khard -c missing.conf list -p, exit 1
+The path missing to the address book Local is not a directory

@@ -4,6 +4,7 @@ package client
 import (
 	"bytes"
 	"context"
+	"errors"
 	"io"
 	"io/fs"
 	"os"
@@ -40,6 +41,9 @@ func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contra
 		return r, problem
 	}
 	op := strings.TrimPrefix(c.Path, "khard ")
+	if op == "move" || op == "remove" {
+		return books(ctx, c, p, op)
+	}
 	if op != "template" && platform.CheckRegularInput(c.Args[0]) != nil {
 		return r, invalid(c)
 	}
@@ -78,6 +82,12 @@ func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contra
 
 func failed(c provider.Call, e wrap.Ended) *contract.Outcome {
 	// sources/captures.txt
+	if e.Exit == 1 && bytes.Contains(e.Stderr, []byte(" to the address book ")) && bytes.Contains(e.Stderr, []byte(" is not a directory")) {
+		return invalid(c)
+	}
+	if c.Path == "khard new" && e.Exit == 1 && bytes.Contains(e.Stderr, []byte("You must either enter a name or an organisation")) {
+		return invalid(c)
+	}
 	for _, pattern := range []struct {
 		exit int
 		text string
@@ -119,10 +129,22 @@ func publish(c provider.Call, out platform.FileOutput, data []byte) (int64, *con
 	size, err := out.Publish(func(path string) error { return os.WriteFile(path, data, 0o600) }, func(reader io.Reader) error {
 		got, err := io.ReadAll(reader)
 		if err != nil || !bytes.Equal(got, data) || !card(got) {
-			return fs.ErrInvalid
+			return errors.New("invalid staged vCard")
 		}
 		return nil
 	})
+	if errors.Is(err, fs.ErrExist) && !out.Replace {
+		c.Mode = contract.NonInteractive
+		_, o := provider.ConfirmOverwrite(context.Background(), c, out.Path)
+		return 0, &o
+	}
+	if errors.Is(err, fs.ErrInvalid) || errors.Is(err, fs.ErrNotExist) {
+		return 0, invalid(c)
+	}
+	if errors.Is(err, platform.ErrOutputChanged) {
+		o := provider.Fail(c, contract.Runtime, "khard.changed", "khard.retry", nil)
+		return 0, &o
+	}
 	if err != nil {
 		return 0, failure(c)
 	}

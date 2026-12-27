@@ -143,3 +143,164 @@ func TestExport(t *testing.T) {
 		t.Fatal(string(got), err)
 	}
 }
+
+const sample = "BEGIN:VCARD\nVERSION:3.0\nUID:test\nFN:Alice\nEND:VCARD\n"
+
+func TestWriteConfirmations(t *testing.T) {
+	fake(t, "exit 9")
+	dir := t.TempDir()
+	c := testCall(t, dir)
+	src, dst := dir+"/source", dir+"/target"
+	for _, path := range []string{src, dst} {
+		if err := os.Mkdir(path, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, path := range []string{src + "/a.vcf", dir + "/occupied"} {
+		if err := os.WriteFile(path, []byte(sample), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for op, args := range map[string][]string{
+		"new":    {c.Args[0], dir + "/occupied"},
+		"copy":   {src + "/a.vcf", dir + "/occupied"},
+		"export": {src + "/a.vcf", dir + "/occupied"},
+		"move":   {src, dst, "Alice", dir + "/result"},
+		"remove": {src, "Alice", dir + "/result"},
+	} {
+		c.Path = "khard " + op
+		c.Args = args
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.ConfirmationRequired, Exit: 2}, dir)
+	}
+}
+
+func TestBookGuards(t *testing.T) {
+	fake(t, "exit 9")
+	dir := t.TempDir()
+	c := testCall(t, dir)
+	c.Path = "khard move"
+	c.Flags = map[string]string{"force": "true"}
+	src, dst, out := dir+"/source", dir+"/target", dir+"/result"
+	for _, path := range []string{src, dst} {
+		if err := os.Mkdir(path, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(src+"/a.vcf", []byte(sample), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(src, dir+"/alias"); err != nil {
+		t.Fatal(err)
+	}
+	for _, args := range [][]string{
+		{src, src + "/.", "Alice", out},
+		{src, dir + "/alias", "Alice", out},
+		{src, dst, "Alice", dir + "/alias/out"},
+		{src, dst, "Alice", src + "/out"},
+		{src, dst, "Alice", dst + "/out"},
+		{src, dst, "Alice", dst},
+	} {
+		c.Args = args
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
+	}
+	c.Args = []string{src, dst, "Alice", out}
+	if err := os.Symlink(src+"/a.vcf", dst+"/link.vcf"); err != nil {
+		t.Fatal(err)
+	}
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
+}
+
+func TestChangedBook(t *testing.T) {
+	dir := t.TempDir()
+	c := testCall(t, dir)
+	src := dir + "/source"
+	if err := os.Mkdir(src, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(src+"/a.vcf", []byte(sample), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c.Path = "khard remove"
+	c.Args = []string{src, "Alice", dir + "/result"}
+	c.Flags = map[string]string{"force": "true"}
+	fake(t, `if [ "$3" = filename ]; then echo "${2%/*}/source/a.vcf"; fi`)
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.Runtime, Exit: 1}, dir)
+}
+
+func TestPublicationRace(t *testing.T) {
+	dir := t.TempDir()
+	c := testCall(t, dir)
+	c.Path = "khard export"
+	if err := os.WriteFile(c.Args[0], []byte(sample), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	fake(t, "for last do :; done\nprintf '%s' '"+sample+"' > \"$last\"\nprintf keep > '"+c.Args[1]+"'")
+	o := handle(t.Context(), c)
+	if len(o.Errors) != 1 || o.Errors[0].Code != contract.ConfirmationRequired {
+		t.Fatal(o)
+	}
+	if data, err := os.ReadFile(c.Args[1]); err != nil || string(data) != "keep" {
+		t.Fatal(string(data), err)
+	}
+}
+
+func TestMoveIntegrity(t *testing.T) {
+	dir := t.TempDir()
+	c := testCall(t, dir)
+	src, dst := dir+"/source", dir+"/target"
+	for _, path := range []string{src, dst} {
+		if err := os.Mkdir(path, 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(src+"/a.vcf", []byte(sample), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(dst+"/kept.vcf", []byte("BEGIN:VCARD\nVERSION:3.0\nUID:keep\nFN:Bob\nEND:VCARD\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c.Path = "khard move"
+	c.Args = []string{src, dst, "Alice", dir + "/result"}
+	c.Flags = map[string]string{"force": "true"}
+	for _, change := range []string{
+		`/bin/sed -i 's/Alice/Eve/' "$root/target/test.vcf"`,
+		`/bin/sed -i 's/UID:test/UID:other/' "$root/target/test.vcf"`,
+		`/bin/sed -i 's/Bob/Eve/' "$root/target/kept.vcf"`,
+	} {
+		fake(t, `root=${2%/*}
+if [ "$3" = filename ]; then echo "$root/source/a.vcf"; exit 0; fi
+/bin/mv "$root/source/a.vcf" "$root/target/test.vcf"
+`+change)
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.Runtime, Exit: 1}, dir)
+	}
+}
+
+func TestInvalidInputs(t *testing.T) {
+	dir := t.TempDir()
+	c := testCall(t, dir)
+	want := contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}
+	fake(t, "exit 9")
+	for _, input := range []string{"First name: [unclosed", "foo", "[]"} {
+		if err := os.WriteFile(c.Args[0], []byte(input), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		providertest.Refuses(t, Provider, c, want, dir)
+	}
+	if err := os.WriteFile(c.Args[0], []byte("Note: only a note"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	fake(t, "echo 'You must either enter a name or an organisation' >&2; exit 1")
+	providertest.Refuses(t, Provider, c, want, dir)
+	c.Path = "khard list"
+	c.Args = c.Args[:1]
+	for _, script := range []string{
+		"echo 'Error in config file: Invalid line' >&2; exit 3",
+		"echo 'The path missing to the address book Local is not a directory' >&2; exit 1",
+	} {
+		fake(t, script)
+		o := handle(t.Context(), c)
+		if len(o.Errors) != 1 || o.Errors[0].Code != contract.UsageInvalid {
+			t.Fatal(o)
+		}
+	}
+}

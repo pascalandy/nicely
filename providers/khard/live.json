@@ -4,7 +4,13 @@
     "person.yaml": "Rmlyc3QgbmFtZTogVGVzdApMYXN0IG5hbWU6IEFscGhhCg==",
     "khard.conf": "W2FkZHJlc3Nib29rc10KW1tMb2NhbF1dCnBhdGggPSAuL2Jvb2sKW2dlbmVyYWxdCmVkaXRvciA9IC91c3IvYmluL2ZhbHNlCm1lcmdlX2VkaXRvciA9IC91c3IvYmluL2ZhbHNlCg==",
     "occupied.vcf": "a2VlcA==",
-    "bad.vcf": "SU5WQUxJRAo="
+    "bad.vcf": "SU5WQUxJRAo=",
+    "invalid.yaml": "Rmlyc3QgbmFtZTogW3VuY2xvc2VkCg==",
+    "noname.yaml": "Tm90ZTogb25seSBhIG5vdGUK",
+    "missing.conf": "W2FkZHJlc3Nib29rc10KW1tMb2NhbF1dCnBhdGggPSAuL2Fic2VudApbZ2VuZXJhbF0KZWRpdG9yID0gL3Vzci9iaW4vZmFsc2UKbWVyZ2VfZWRpdG9yID0gL3Vzci9iaW4vZmFsc2UK",
+    "source/a.vcf": "QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpVSUQ6dGVzdC1hbHBoYQ0KRk46VGVzdCBBbHBoYQ0KTjpBbHBoYTtUZXN0Ozs7DQpFTUFJTDphbHBoYUBleGFtcGxlLmludmFsaWQNCkVORDpWQ0FSRA0K",
+    "source/b.vcf": "QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpVSUQ6dGVzdC1iZXRhDQpGTjpUZXN0IEJldGENCk46QmV0YTtUZXN0Ozs7DQpFTUFJTDpiZXRhQGV4YW1wbGUuaW52YWxpZA0KRU5EOlZDQVJEDQo=",
+    "target/g.vcf": "QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpVSUQ6dGVzdC1nYW1tYQ0KRk46VGVzdCBHYW1tYQ0KTjpHYW1tYTtUZXN0Ozs7DQpFTUFJTDpnYW1tYUBleGFtcGxlLmludmFsaWQNCkVORDpWQ0FSRA0K"
   },
   "Cases": [
     {
@@ -376,6 +382,405 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "missing-book",
+          "Args": [
+            "list",
+            "missing.conf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "invalid-yaml",
+          "Args": [
+            "new",
+            "invalid.yaml",
+            "out.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.vcf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "invalid-plan",
+          "Args": [
+            "new",
+            "invalid.yaml",
+            "out.vcf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.vcf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "noname-yaml",
+          "Args": [
+            "new",
+            "noname.yaml",
+            "out.vcf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.vcf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "noname-plan",
+          "Args": [
+            "new",
+            "noname.yaml",
+            "out.vcf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.vcf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move",
+          "Args": [
+            "move",
+            "source",
+            "target",
+            "Alpha",
+            "result",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false,
+              "bytes": 338
+            },
+            "Files": {
+              "source/a.vcf": {
+                "Exists": true,
+                "Same": true
+              },
+              "source/b.vcf": {
+                "Exists": true,
+                "Same": true
+              },
+              "target/g.vcf": {
+                "Exists": true,
+                "Same": true
+              },
+              "result/source/a.vcf": {
+                "Exists": false
+              },
+              "result/source/b.vcf": {
+                "Exists": true,
+                "Prefix": "424547494e3a56434152440d0a56455253494f4e3a332e300d0a5549443a7465"
+              },
+              "result/target/test-alpha.vcf": {
+                "Exists": true,
+                "Prefix": "424547494e3a56434152440d0a56455253494f4e3a332e300d0a5549443a7465"
+              },
+              "result/target/g.vcf": {
+                "Exists": true,
+                "Prefix": "424547494e3a56434152440d0a56455253494f4e3a332e300d0a5549443a7465"
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-plan",
+          "Args": [
+            "move",
+            "source",
+            "target",
+            "Alpha",
+            "result",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "result/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-confirm",
+          "Args": [
+            "move",
+            "source",
+            "target",
+            "Alpha",
+            "result",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "result/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-occupied",
+          "Args": [
+            "move",
+            "source",
+            "target",
+            "Alpha",
+            "occupied.vcf",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "occupied.vcf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-ambiguous",
+          "Args": [
+            "move",
+            "source",
+            "target",
+            "Test",
+            "result",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "result/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-overlap",
+          "Args": [
+            "move",
+            "source",
+            "target",
+            "Alpha",
+            "source/result",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "source/result/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove",
+          "Args": [
+            "remove",
+            "source",
+            "Alpha",
+            "result",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false,
+              "bytes": 110
+            },
+            "Files": {
+              "source/a.vcf": {
+                "Exists": true,
+                "Same": true
+              },
+              "source/b.vcf": {
+                "Exists": true,
+                "Same": true
+              },
+              "target/g.vcf": {
+                "Exists": true,
+                "Same": true
+              },
+              "result/a.vcf": {
+                "Exists": false
+              },
+              "result/b.vcf": {
+                "Exists": true,
+                "Prefix": "424547494e3a56434152440d0a56455253494f4e3a332e300d0a5549443a7465"
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-plan",
+          "Args": [
+            "remove",
+            "source",
+            "Alpha",
+            "result",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "result/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-confirm",
+          "Args": [
+            "remove",
+            "source",
+            "Alpha",
+            "result",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "result/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-occupied",
+          "Args": [
+            "remove",
+            "source",
+            "Alpha",
+            "occupied.vcf",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "occupied.vcf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-ambiguous",
+          "Args": [
+            "remove",
+            "source",
+            "Test",
+            "result",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "result/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-overlap",
+          "Args": [
+            "remove",
+            "source",
+            "Alpha",
+            "source/result",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "source/result/": {
+                "Exists": false
+              }
+            }
           }
         }
       ]
