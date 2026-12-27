@@ -14,4 +14,4 @@ Work from a trusted, idle directory. Use clean relative paths with no symlinks o
 - Use `ncly f2 csv` for a headerless list of original and destination paths relative to the working directory
 - Save the successful JSON result's `changes` array. Use `ncly f2 undo` with that array in a file to reverse the batch. Keep the identity and digest intact. A hand-authored list with only from, to and sha256 checks contents alone and cannot distinguish identical replacements
 
-Preview each write with `--dry-run`. Existing names, cycles and symbolic links are refused. Hard links keep their inode. No operation overwrites files. If interrupted, inspect every source and destination before retrying. Recovery can fail if another writer changes a name.
+Preview each write with `--dry-run`. Keep the CSV or undo receipt outside any directory being moved. Case-only renames are refused when both names already resolve to the same file. Existing names, cycles and symbolic links are refused. Hard links keep their inode. No operation overwrites files. If interrupted, inspect every source and destination before retrying. Recovery can fail if another writer changes a name.

@@ -3,10 +3,11 @@ package client
 import (
 	"context"
 	"encoding/json"
-	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 func (r request) decode(ctx context.Context, op string, data []byte) ([]Change, error) {
@@ -39,18 +40,13 @@ func (r request) decode(ctx context.Context, op string, data []byte) ([]Change, 
 			}
 		} else {
 			dirs := op == "f2 directories" || op == "f2 clean"
-			if v.Base != r.source || v.Destination != r.target || filepath.Base(v.Target) != v.Target || dirs != *v.Dir || strings.HasPrefix(v.Source, ".") {
+			if v.Base != r.source || (v.Destination != r.target && v.Destination != platform.FileArg(r.target)) || filepath.Base(v.Target) != v.Target || dirs != *v.Dir || strings.HasPrefix(v.Source, ".") {
 				return nil, errDrift
 			}
-			name, ext := v.Source, ""
-			if op == "f2 pair" {
-				ext = filepath.Ext(name)
-				name = strings.TrimSuffix(name, ext)
-			}
-			if !r.pattern.MatchString(name) {
+			want, matched := r.targetName(op, v.Source)
+			if !matched {
 				return nil, errDrift
 			}
-			want := r.pattern.ReplaceAllString(name, r.replacement) + ext
 			if v.Target != want && (op != "f2 resolve" || !numbered(want, v.Target)) {
 				return nil, errDrift
 			}
@@ -58,20 +54,18 @@ func (r request) decode(ctx context.Context, op string, data []byte) ([]Change, 
 			if v.Status == "unchanged" && from == c.To {
 				continue
 			}
+			if op == "f2 clean" {
+				info, ok := r.empty[from]
+				if !ok {
+					return nil, errDrift
+				}
+				c.emptyOnly, c.Identity = true, identity(info)
+			}
 			if err := c.prepare(ctx); err != nil {
 				return nil, err
 			}
 			if c.info.IsDir() != dirs {
 				return nil, errInvalid
-			}
-			if op == "f2 clean" {
-				entries, err := os.ReadDir(from)
-				if err != nil {
-					return nil, err
-				}
-				if len(entries) > 0 {
-					continue
-				}
 			}
 		}
 		if v.Status != "ok" || seen[c.From] {

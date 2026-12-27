@@ -21,7 +21,7 @@ func TestInterveningChanges(t *testing.T) {
 		t.Run(kind, func(t *testing.T) {
 			t.Chdir(t.TempDir())
 			alias := filepath.Join(t.TempDir(), "outside")
-			plan := []Change{{From: "-a", To: "-A"}, {From: "b", To: "c"}}
+			plan := []Change{{From: "-a", To: "-next"}, {From: "b", To: "c"}}
 			for i := range plan {
 				must(t, os.WriteFile(plan[i].From, []byte("data"), 0o600))
 				must(t, plan[i].prepare(t.Context()))
@@ -101,13 +101,47 @@ func TestCaseAndLinks(t *testing.T) {
 		t.Fatal("accepted symlink")
 	}
 	c.From, c.To = "-a", "-A"
-	if err := c.prepare(t.Context()); errors.Is(err, errOccupied) {
-		return
-	} else {
+	before, err := os.Stat("-a")
+	must(t, err)
+	other, lookup := os.Lstat("-A")
+	err = c.prepare(t.Context())
+	if lookup == nil {
+		if !os.SameFile(before, other) || !errors.Is(err, errOccupied) {
+			t.Fatalf("expected occupied case alias, got %v", err)
+		}
+		after, err := os.Stat("-a")
 		must(t, err)
+		if !os.SameFile(before, after) {
+			t.Fatal("refusal changed source")
+		}
+	} else {
+		if !os.IsNotExist(lookup) {
+			t.Fatal(lookup)
+		}
+		must(t, err)
+		must(t, apply(t.Context(), []Change{c}))
+		if !c.matches(t.Context(), "-A") {
+			t.Fatal("case rename lost identity")
+		}
 	}
-	must(t, apply(t.Context(), []Change{c}))
-	if !c.matches(t.Context(), "-A") {
-		t.Fatal("case rename lost identity")
+}
+
+func TestCleanInterveningChild(t *testing.T) {
+	t.Chdir(t.TempDir())
+	must(t, os.Mkdir("empty", 0o700))
+	c := Change{From: "empty", To: "moved", emptyOnly: true}
+	must(t, c.prepare(t.Context()))
+	alias := filepath.Join(t.TempDir(), "alias")
+	must(t, os.WriteFile(alias, []byte("keep"), 0o600))
+	must(t, os.Link(alias, "empty/new"))
+	if !errors.Is(apply(t.Context(), []Change{c}), errDrift) {
+		t.Fatal("moved newly populated directory")
+	}
+	a, err := os.Stat(alias)
+	must(t, err)
+	b, err := os.Stat("empty/new")
+	must(t, err)
+	if !os.SameFile(a, b) {
+		t.Fatal("split alias")
 	}
 }

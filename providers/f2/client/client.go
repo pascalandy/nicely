@@ -45,6 +45,7 @@ type request struct {
 	mapping             map[string]Change
 	pattern             *regexp.Regexp
 	replacement         string
+	empty               map[string]os.FileInfo
 }
 
 func readMap(ctx context.Context, path string, undo bool) (map[string]Change, error) {
@@ -85,7 +86,7 @@ func readMap(ctx context.Context, path string, undo bool) (map[string]Change, er
 	}
 	m := map[string]Change{}
 	for _, c := range changes {
-		if _, ok := m[c.From]; ok || c.From == path {
+		if _, ok := m[c.From]; ok || protectsInput(c.From, path) {
 			return nil, errInvalid
 		}
 		if err := c.prepare(ctx); err != nil {
@@ -129,8 +130,15 @@ func (r *request) args(ctx context.Context, call provider.Call) ([]string, func(
 		return nil, nil, errInvalid
 	}
 	var opts []string
-	find, repl := "(.+)", "$1"
-	if call.Path != "f2 clean" {
+	var find, repl string
+	if call.Path == "f2 clean" {
+		var err error
+		find, err = r.emptyPattern()
+		if err != nil {
+			return nil, nil, err
+		}
+		repl = "$1"
+	} else {
 		find, repl = a[1], a[2]
 	}
 	pattern, err := regexp.Compile(find)
@@ -152,6 +160,11 @@ func (r *request) args(ctx context.Context, call provider.Call) ([]string, func(
 			return nil, nil, errInvalid
 		}
 		opts = append(opts, "-t", platform.FileArg(r.target))
+	}
+	if call.Path != "f2 clean" {
+		if err := r.validateNames(call.Path); err != nil {
+			return nil, nil, err
+		}
 	}
 	return append(opts, "-f", find, "-r", repl, "--", platform.FileArg(r.source)), func() {}, nil
 }

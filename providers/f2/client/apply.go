@@ -21,12 +21,13 @@ var (
 )
 
 type Change struct {
-	From     string `json:"from"`
-	To       string `json:"to"`
-	Digest   string `json:"sha256"`
-	Identity string `json:"identity,omitempty"`
-	info     os.FileInfo
-	parent   os.FileInfo
+	From      string `json:"from"`
+	To        string `json:"to"`
+	Digest    string `json:"sha256"`
+	Identity  string `json:"identity,omitempty"`
+	info      os.FileInfo
+	parent    os.FileInfo
+	emptyOnly bool
 }
 
 func safe(path string) bool {
@@ -55,7 +56,7 @@ func identity(info os.FileInfo) string {
 }
 
 // Hash names and contents relative to the root so a directory rename preserves its digest.
-func digest(ctx context.Context, path string, info os.FileInfo) (string, error) {
+func (c Change) digest(ctx context.Context, path string, info os.FileInfo) (string, error) {
 	h := sha256.New()
 	err := filepath.WalkDir(path, func(name string, d fs.DirEntry, err error) error {
 		if err != nil {
@@ -63,6 +64,9 @@ func digest(ctx context.Context, path string, info os.FileInfo) (string, error) 
 		}
 		if ctx.Err() != nil {
 			return ctx.Err()
+		}
+		if c.emptyOnly && name != path {
+			return errDrift
 		}
 		fi, err := d.Info()
 		if err != nil {
@@ -112,9 +116,12 @@ func (c *Change) prepare(ctx context.Context) error {
 	} else if !os.IsNotExist(err) {
 		return errInvalid
 	}
-	sum, err := digest(ctx, c.From, info)
+	sum, err := c.digest(ctx, c.From, info)
 	if err != nil {
 		return err
+	}
+	if c.emptyOnly && !info.IsDir() {
+		return errDrift
 	}
 	if c.Digest != "" && c.Digest != sum || c.Identity != "" && c.Identity != identity(info) {
 		return errInvalid
@@ -128,7 +135,7 @@ func (c Change) matches(ctx context.Context, path string) bool {
 	if err != nil || !os.SameFile(info, c.info) {
 		return false
 	}
-	sum, err := digest(ctx, path, info)
+	sum, err := c.digest(ctx, path, info)
 	return err == nil && sum == c.Digest
 }
 
