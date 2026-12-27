@@ -10,7 +10,9 @@ source = "detox"
 flags = []
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
+tool_version = "3.0.1"
+evidence = "providers/detox/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ source = "detox"
 flags = ["--inline"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
+tool_version = "3.0.1"
+evidence = "providers/detox/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ source = "detox"
 flags = ["-L"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
+tool_version = "3.0.1"
+evidence = "providers/detox/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ source = "detox"
 flags = ["-L", "-v"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
+tool_version = "3.0.1"
+evidence = "providers/detox/live.json"
 owner = "codex"
 
 [[jobs]]
