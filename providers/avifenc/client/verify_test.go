@@ -157,29 +157,3 @@ func TestReadInputDimensionsAndPixelsEqual(t *testing.T) {
 		t.Fatalf("got %dx%d (%v)", w, h, ok)
 	}
 }
-
-func TestSiblingAVIFDecDirFollowsSymlink(t *testing.T) {
-	dir := t.TempDir()
-	realDir := filepath.Join(dir, "real")
-	linkDir := filepath.Join(dir, "link")
-	if err := os.MkdirAll(realDir, 0o700); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.MkdirAll(linkDir, 0o700); err != nil {
-		t.Fatal(err)
-	}
-	enc := filepath.Join(realDir, "avifenc")
-	dec := filepath.Join(realDir, "avifdec")
-	for _, p := range []string{enc, dec} {
-		if err := os.WriteFile(p, []byte("#!/bin/sh\nexit 0\n"), 0o700); err != nil {
-			t.Fatal(err)
-		}
-	}
-	link := filepath.Join(linkDir, "avifenc")
-	if err := os.Symlink(enc, link); err != nil {
-		t.Fatal(err)
-	}
-	if got := siblingAVIFDecDir(link); got != realDir {
-		t.Fatalf("got %q, want %q", got, realDir)
-	}
-}

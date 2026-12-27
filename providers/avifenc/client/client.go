@@ -196,18 +196,10 @@ func (c Client) program(input string, args []string) wrap.Program {
 	}
 }
 
-func (c Client) decoderProgram(input, encPath string) wrap.Program {
-	env := map[string]string{"LC_ALL": "C"}
-	if dir := siblingAVIFDecDir(encPath); dir != "" {
-		if cur := os.Getenv("PATH"); cur != "" {
-			env["PATH"] = dir + string(os.PathListSeparator) + cur
-		} else {
-			env["PATH"] = dir
-		}
-	}
+func (c Client) decoderProgram(input string) wrap.Program {
 	return wrap.Program{
 		Name:     "avifdec",
-		Env:      env,
+		Env:      map[string]string{"LC_ALL": "C"},
 		Manifest: c.Manifest,
 		Input:    input,
 	}
@@ -261,11 +253,11 @@ func (c Client) Convert(ctx context.Context, call provider.Call, r Request) (Res
 	}
 	_, statErr := os.Lstat(r.Output)
 	overwrite := statErr == nil && r.Force
-	foundEnc, problem := wrap.Check(ctx, call, c.program(r.Inputs[0], nil))
+	_, problem := wrap.Check(ctx, call, c.program(r.Inputs[0], nil))
 	if problem != nil {
 		return Result{}, &WrapError{Outcome: *problem}
 	}
-	foundDec, problem := wrap.Check(ctx, call, c.decoderProgram(r.Inputs[0], foundEnc.Path))
+	foundDec, problem := wrap.Check(ctx, call, c.decoderProgram(r.Inputs[0]))
 	if problem != nil {
 		return Result{}, &WrapError{Outcome: *problem}
 	}

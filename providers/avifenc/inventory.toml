@@ -7,6 +7,10 @@ executable = "avifenc"
 public_name = "avifenc"
 version = "1.4.2"
 
+[[programs]]
+executable = "avifdec"
+version = "1.4.2"
+
 [[sources]]
 id = "avifenc-help"
 kind = "help"

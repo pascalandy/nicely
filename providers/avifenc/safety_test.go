@@ -46,9 +46,17 @@ func TestMissingAVIFDecFailsDryRunAndRunWithPrereqMissing(t *testing.T) {
 	in := filepath.Join(dir, "in.png")
 	writeTestPNG(t, in, 8, 8, color.NRGBA{R: 10, G: 20, B: 30, A: 255})
 	encRan := filepath.Join(dir, "enc-ran")
-	installFakeAVIFENC(t, `if [ "$1" = "--version" ]; then echo "Version: 1.4.2"; exit 0; fi
+	realBin := installFakeAVIFENC(t, `if [ "$1" = "--version" ]; then echo "Version: 1.4.2"; exit 0; fi
 : > '`+encRan+`'
 exit 0`)
+
+	// Only the encoder link is on PATH. Its sibling must remain unavailable.
+	installFakeBin(t, realBin, "avifdec", `echo "Version: 1.4.2"`)
+	bin := t.TempDir()
+	if err := os.Symlink(filepath.Join(realBin, "avifenc"), filepath.Join(bin, "avifenc")); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
 
 	for _, dryRun := range []bool{true, false} {
 		dest := filepath.Join(dir, "out.avif")

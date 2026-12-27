@@ -34,26 +34,6 @@ var (
 	pngSignature        = []byte("\x89PNG\r\n\x1a\n")
 )
 
-func siblingAVIFDecDir(encPath string) string {
-	if encPath == "" {
-		return ""
-	}
-	resolved := encPath
-	if realPath, err := filepath.EvalSymlinks(encPath); err == nil {
-		resolved = realPath
-	}
-	dir := filepath.Dir(resolved)
-	if isExecutableFile(filepath.Join(dir, "avifdec")) {
-		return dir
-	}
-	return ""
-}
-
-func isExecutableFile(path string) bool {
-	info, err := os.Stat(path)
-	return err == nil && info.Mode().IsRegular() && info.Mode().Perm()&0o111 != 0
-}
-
 func verifyDecoded(ctx context.Context, decPath, stage string, r Request) (DecodedInfo, error) {
 	if decPath == "" {
 		return DecodedInfo{}, errors.New("avifdec path is empty")
