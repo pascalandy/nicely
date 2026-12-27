@@ -151,3 +151,81 @@ func TestRetention(t *testing.T) {
 		}
 	}
 }
+
+func TestRestorePrivate(t *testing.T) {
+	for _, path := range []string{"", "sub/item"} {
+		c, _ := fixture(t, `for last in "$@"; do :; done
+case "$last" in
+ */item) file="$last" ;;
+ *) /bin/mkdir "$last/sub"; /bin/chmod 755 "$last" "$last/sub"; file="$last/sub/item" ;;
+esac
+printf saved > "$file"
+/bin/chmod 644 "$file"
+echo 'Duplicity backup complete.'`)
+		c.Flags["path"] = path
+		c.Stdout = &bytes.Buffer{}
+		if out := handle(t.Context(), c); len(out.Errors) > 0 {
+			t.Fatal(out)
+		}
+		dir := c.Args[1]
+		file := "sub/item"
+		if path != "" {
+			file = "item"
+		}
+		data, err := os.ReadFile(filepath.Join(dir, file))
+		if err != nil || string(data) != "saved" {
+			t.Fatal(string(data), err)
+		}
+		if err := filepath.WalkDir(dir, func(name string, d fs.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			info, err := d.Info()
+			if err == nil && info.Mode().Perm()&0o077 != 0 {
+				t.Errorf("%s: %o", name, info.Mode().Perm())
+			}
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestInvalidRepositoryAndDates(t *testing.T) {
+	c, dir := fixture(t, "exit 1")
+	repo, dst := c.Args[0], c.Args[1]
+	refuse := func(verb string, args ...string) {
+		t.Helper()
+		c.Path = "duplicity " + verb
+		c.Args = args
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "DUPLICITY_INVALID", Exit: 2}, dir)
+	}
+	refuse("restore", "file://"+repo, dst)
+	for _, name := range []string{"empty", "other", "duplicity-key.gpg", "duplicity-link"} {
+		bad := t.TempDir()
+		file := filepath.Join(bad, name)
+		var err error
+		switch name {
+		case "empty":
+		case "duplicity-link":
+			err = os.Symlink(filepath.Join(repo, "duplicity-test"), file)
+		default:
+			err = os.WriteFile(file, []byte("test"), 0o600)
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		refuse("restore", bad, dst)
+	}
+	if err := os.WriteFile(filepath.Join(repo, "duplicity-full.20231114T221320Z.manifest"), nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, epoch := range []string{"0", "1699999999", "1700000000"} {
+		refuse("backup", repo, repo, epoch, dst)
+	}
+	for _, op := range []string{"expire", "trim", "prune"} {
+		refuse(op, repo, "0", dst)
+	}
+	c.Flags["time"] = "0"
+	refuse("restore", repo, dst)
+}

@@ -135,8 +135,13 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 			return result, bad, err
 		}
 	}
-	if p.Operation == "restore" && p.Path != "" && result.Count != 1 {
-		return result, nil, errFailed
+	if p.Operation == "restore" {
+		if p.Path != "" && result.Count != 1 {
+			return result, nil, errFailed
+		}
+		if err = privateRestore(ctx, stage); err != nil {
+			return result, nil, err
+		}
 	}
 	if err = os.Mkdir(p.Output, 0o700); errors.Is(err, fs.ErrExist) {
 		return result, nil, ErrOccupied
@@ -203,4 +208,28 @@ func checkContents(ctx context.Context, call provider.Call, program wrap.Program
 		return nil, errFailed
 	}
 	return nil, compare(ctx, target, source)
+}
+
+// Duplicity reapplies archived modes even under umask 077. Restrict the
+// restored tree before publication, without changing symlink targets.
+func privateRestore(ctx context.Context, stage string) error {
+	return filepath.WalkDir(stage, func(path string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if entry.Type()&os.ModeSymlink != 0 {
+			return nil
+		}
+		info, err := entry.Info()
+		if err != nil {
+			return err
+		}
+		if !info.IsDir() && !info.Mode().IsRegular() {
+			return errFailed
+		}
+		return os.Chmod(path, info.Mode().Perm()&0o700)
+	})
 }
