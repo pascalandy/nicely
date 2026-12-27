@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 )
 
 func TestDistillationRecords(t *testing.T) {
@@ -58,7 +60,11 @@ owner=`
 	if r := invoke(t, root, "--phase", "test"); r.err != nil {
 		t.Fatalf("valid unfinished progress failed: %+v", r)
 	}
-	put(t, root, progress, record+"17")
+	invalid := record + "17"
+	if _, ds := records.DecodeProgress(progress, []byte(invalid)); len(ds) != 1 || ds[0].Field != "jobs[0].owner" {
+		t.Fatalf("numeric owner fixture: %v", ds)
+	}
+	put(t, root, progress, invalid)
 	for _, tier := range []string{"affected", "full"} {
 		t.Run(tier, func(t *testing.T) {
 			args := []string{"--phase", "test"}
