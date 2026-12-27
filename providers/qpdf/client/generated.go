@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"io/fs"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -16,7 +15,7 @@ import (
 // generatedSet keeps numbered pages or external streams private until the entire result is ready.
 type generatedSet struct {
 	dir, output string
-	before      map[string]fs.FileInfo
+	before      *platform.OutputListing
 	files       []platform.StagedFile
 }
 
@@ -49,7 +48,7 @@ func (s *generatedSet) add(from, to string) error {
 	if err != nil || !info.Mode().IsRegular() {
 		return malformed("generated file")
 	}
-	was := s.before[filepath.Base(to)]
+	was := s.before.Find(filepath.Base(to))
 	if was != nil && was.Mode().IsRegular() {
 		if err := os.Chmod(from, was.Mode().Perm()); err != nil {
 			return err

@@ -179,7 +179,7 @@ func (r *ExtractRequest) clear(l Listing) error {
 func linked(e Entry) bool { return e.Kind != KindFile && e.Kind != KindFolder }
 
 // occupied finds the files that the new ones replace, before any of them moves.
-func (got *content) occupied(req ExtractRequest, protected []string, before map[string]os.FileInfo) error {
+func (got *content) occupied(req ExtractRequest, protected []string, before *platform.OutputListing) error {
 	got.was = map[string]fs.FileInfo{}
 	for _, name := range got.names {
 		target := strings.TrimSuffix(req.Folder, "/") + "/" + name
@@ -211,7 +211,7 @@ func (got *content) occupied(req ExtractRequest, protected []string, before map[
 		if old, planned := got.before[name]; planned && (old == nil || !platform.Unchanged(old, info)) {
 			return fail(CodeOutputConflict, target)
 		}
-		if before != nil && (before[name] == nil || !platform.Unchanged(before[name], info)) {
+		if old := before.Find(name); before != nil && (old == nil || !platform.Unchanged(old, info)) {
 			return fail(CodeOutputConflict, target)
 		}
 		got.was[name] = info

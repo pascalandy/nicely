@@ -74,3 +74,25 @@ func TestListingKeepsFoldersApart(t *testing.T) {
 		t.Error("an absent folder authorized a replacement")
 	}
 }
+
+// A directory alias exercises the parent identity check on a case-sensitive filesystem.
+func TestTreeFindsAlternateParentSpelling(t *testing.T) {
+	dir := t.TempDir()
+	must(t, os.Mkdir(dir+"/Docs", 0o700))
+	must(t, os.WriteFile(dir+"/Docs/File", []byte("old"), 0o600))
+	must(t, os.Symlink("Docs", dir+"/alias"))
+	listing := OutputTree(t.Context(), dir)
+	old := listing.Find("alias/File")
+	if old == nil || !Unchanged(old, status(t, dir+"/Docs/File")) {
+		t.Fatal("unrecognized parent alias")
+	}
+	must(t, os.WriteFile(dir+"/Docs/File", []byte("other"), 0o600))
+	if Unchanged(listing.Find("alias/File"), status(t, dir+"/Docs/File")) {
+		t.Fatal("lost the earlier observation")
+	}
+	must(t, os.Mkdir(dir+"/other", 0o700))
+	must(t, os.Link(dir+"/Docs/File", dir+"/other/File"))
+	if listing.Find("other/File") != nil {
+		t.Fatal("accepted a name from a different parent")
+	}
+}

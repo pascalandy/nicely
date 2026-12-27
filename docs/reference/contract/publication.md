@@ -86,9 +86,8 @@ Validate any remaining bytes after decoding, including permitted whitespace. A s
 A new file takes its permissions from the process umask. Replacement preserves the old file's permission bits.
 The SDK rejects a nonregular destination with `fs.ErrInvalid`. A competing create without permission to replace returns `fs.ErrExist`.
 With permission, a detected conflict returns `platform.ErrOutputChanged`. Do not request confirmation again.
-Use `platform.WatchOutput` before version probes.
-`platform.OutputTree` records files before archive probes.
-If `platform.HasLinks` is true, call `platform.AfterReplace` for later outputs. Replacing one hard link changes the change time of the others.
+Use `platform.WatchOutput` or `platform.OutputTree` before probes.
+When `platform.HasLinks` is true, refresh later outputs with `platform.AfterReplace`.
 Before the rename, the SDK compares the old file with its state at the start of `Publish`: inode, mode, size, modification time, and change time.
 A write in place is thus a conflict. So is a `touch`, a new hard link, or a new extended attribute, because the SDK cannot tell them from a write. A read is none.
 Another writer can still change that path between the check and rename. A program that keeps the old file open can also write to it later.
@@ -102,7 +101,7 @@ Use `platform.PublishStaged` for verified files in private stages.
 The caller owns consent and stage cleanup.
 Record destinations with `platform.PrepareOutputs` before any child starts, including version probes.
 Pass the resulting context to `PublishStaged`.
-Find names chosen by a tool with `OutputListing.Find`. It also matches names in another case.
+`OutputListing.Find` checks alternate spellings by file and parent directory identity.
 In each `StagedFile`, set `Stage` to the private file and `Path` to its destination.
 Set `Before` to the original file information, or nil for an absent destination even with `--force`.
 For new files, backups and restores, try exclusive rename, then a hard link.

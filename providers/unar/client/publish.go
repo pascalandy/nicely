@@ -23,7 +23,7 @@ type item struct {
 
 // Inspect every staged entry before creating the destination. Only ordinary
 // files may leave staging. No existing directory component may be a link.
-func publish(ctx context.Context, c provider.Call, stage string, before map[string]os.FileInfo) (Result, *contract.Outcome) {
+func publish(ctx context.Context, c provider.Call, stage string, before *platform.OutputListing) (Result, *contract.Outcome) {
 	folder := c.Args[1]
 	if info, err := os.Lstat(folder); err == nil && !info.IsDir() || err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return Result{}, refusal(c, Occupied)
@@ -78,7 +78,7 @@ func publish(ctx context.Context, c provider.Call, stage string, before map[stri
 			if platform.CheckDistinctPaths(c.Args[0], full) != nil || platform.CheckDistinctPaths(c.Flags["password-file"], full) != nil {
 				return fs.ErrExist
 			}
-			if before != nil && (before[target] == nil || !platform.Unchanged(before[target], info)) {
+			if old := before.Find(target); before != nil && (old == nil || !platform.Unchanged(old, info)) {
 				return fs.ErrExist
 			}
 			files = append(files, item{path, target, info})

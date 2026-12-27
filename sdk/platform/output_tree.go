@@ -17,10 +17,10 @@ func HasLinks(info fs.FileInfo) bool {
 }
 
 // OutputTree records files and link entries before probing an archive whose names
-// are still unknown. Never authorize replacement of a path missing from the map.
+// are still unknown. Never authorize replacement of a path missing from the listing.
 // An unreadable subtree therefore cannot grant permission to replace any file.
-func OutputTree(ctx context.Context, dir string) map[string]fs.FileInfo {
-	before := map[string]fs.FileInfo{}
+func OutputTree(ctx context.Context, dir string) *OutputListing {
+	before := &OutputListing{dir: dir, files: make(map[string]fs.FileInfo)}
 	root, err := os.OpenRoot(dir)
 	if err != nil {
 		return before
@@ -32,7 +32,7 @@ func OutputTree(ctx context.Context, dir string) map[string]fs.FileInfo {
 		}
 		if err == nil && !d.IsDir() {
 			if info, e := d.Info(); e == nil {
-				before[path] = info
+				before.files[before.path(path)] = info
 			}
 		}
 		return nil

@@ -48,7 +48,7 @@ func (c *Client) writeFrames(ctx context.Context, w writeInvocation) (WriteResul
 		if dir == "." {
 			dest = name
 		}
-		old := before[name]
+		old := before.Find(name)
 		if old != nil && w.common.NoOverwrite {
 			return WriteResult{}, platform.ErrOutputChanged
 		}

@@ -69,7 +69,7 @@ func findObserved(before map[string]fs.FileInfo, path string) fs.FileInfo {
 		if info == nil || !os.SameFile(info, now) {
 			continue
 		}
-		if d, _ := filepath.Split(listed); d != dir {
+		if d, _ := filepath.Split(listed); d != dir && !sameDirectory(d, dir) {
 			continue
 		}
 		if same, err := os.Lstat(listed); err == nil && os.SameFile(same, now) {

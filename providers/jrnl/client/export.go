@@ -140,7 +140,7 @@ func (c Client) Split(ctx context.Context, call provider.Call, e Export, w Write
 		if err != nil {
 			return Exported{}, err
 		}
-		if place.was != nil && !w.DryRun && (readErr != nil || before[name] == nil || !platform.Unchanged(before[name], place.was)) {
+		if old := before.Find(name); place.was != nil && !w.DryRun && (readErr != nil || old == nil || !platform.Unchanged(old, place.was)) {
 			return Exported{}, &SubjectError{Code: CodeOutputConflict, Subject: file}
 		}
 		result.Overwrite = result.Overwrite || place.was != nil

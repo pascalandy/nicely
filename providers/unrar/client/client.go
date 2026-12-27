@@ -25,7 +25,7 @@ const (
 
 // Client runs the unrar that New checked.
 type Client struct {
-	before   map[string]os.FileInfo
+	before   *platform.OutputListing
 	ctx      context.Context
 	path     string
 	env      []string
@@ -45,7 +45,7 @@ func New(ctx context.Context, call provider.Call, manifest []byte) (*Client, err
 	// The locale C would replace each letter outside ASCII with a question mark.
 	// Without HOME, no .rarrc of the user can hide the version that the check reads.
 	set := map[string]string{"LC_ALL": "C.UTF-8", "RARINISWITCHES": "", "HOME": ""}
-	var before map[string]os.FileInfo
+	var before *platform.OutputListing
 	if call.Path == "unrar extract" && len(call.Args) >= 2 && call.Flags["dry-run"] != "true" {
 		before = platform.OutputTree(ctx, call.Args[1])
 	}

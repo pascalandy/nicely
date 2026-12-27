@@ -40,7 +40,7 @@ type extraction struct {
 	formats []format
 	// was holds the file that each member replaces, as the caller could know it.
 	was    map[string]state
-	before map[string]os.FileInfo
+	before *platform.OutputListing
 	// open holds the mode bits that the umask of the caller leaves.
 	open fs.FileMode
 }
@@ -85,7 +85,7 @@ func (r DecompressRequest) target() (parent string, creates bool, err error) {
 // Decompress extracts each archive into a private folder, checks it whole, then publishes its members.
 func (c Client) Decompress(ctx context.Context, call provider.Call, r DecompressRequest) (DecompressResult, error) {
 	res := DecompressResult{Items: []string{}}
-	var before map[string]os.FileInfo
+	var before *platform.OutputListing
 	if !r.DryRun {
 		before = platform.OutputTree(ctx, r.Folder)
 	}
@@ -211,7 +211,7 @@ func (x *extraction) occupied(all tree) error {
 			}
 		}
 		x.was[m.name] = state{info}
-		if !x.DryRun && (x.before[m.name] == nil || !platform.Unchanged(x.before[m.name], info)) {
+		if before := x.before.Find(m.name); !x.DryRun && (before == nil || !platform.Unchanged(before, info)) {
 			return fail(CodeOutputConflict, "output_conflict", dst)
 		}
 		if first == "" {
