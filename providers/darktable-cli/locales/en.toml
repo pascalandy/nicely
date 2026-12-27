@@ -3,10 +3,10 @@ description = "Provider purpose"
 other = "Export local photos with darktable"
 ["darktable-cli.export"]
 description = "Export command"
-other = "Export one JPEG or PNG with optional edits and size limits"
+other = "Export one photo to JPEG or PNG with optional edits and size limits"
 ["darktable-cli.input"]
 description = "Input path"
-other = "Path to a complete JPEG or PNG"
+other = "Path to a complete DNG, TIFF, JPEG or PNG"
 ["darktable-cli.output"]
 description = "Output path"
 other = "Destination ending in .jpg, .jpeg or .png"
@@ -30,7 +30,7 @@ description = "Invalid request"
 other = "Cannot export this photo to {{.Path}}"
 ["darktable-cli.fix"]
 description = "Correct the request"
-other = "Check the JPEG or PNG, destination, optional darktable XMP history, size limits and profile"
+other = "Check the DNG, TIFF, JPEG or PNG input, destination, optional darktable XMP history, size limits and profile"
 ["darktable-cli.failure"]
 description = "Export failed"
 other = "Darktable could not produce a verified image at {{.Path}}"

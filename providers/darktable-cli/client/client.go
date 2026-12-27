@@ -58,7 +58,7 @@ func (r *Request) prepare(call provider.Call) error {
 	r.Width, r.Height = limit(call.Flags["width"]), limit(call.Flags["height"])
 	profile := call.Flags["icc-type"]
 	r.Adobe = profile == "ADOBERGB"
-	if r.Width == 0 || r.Height == 0 || (!r.Adobe && profile != "" && profile != "SRGB") || format(r.Output) == "" || format(r.Input) == "" {
+	if r.Width == 0 || r.Height == 0 || (!r.Adobe && profile != "" && profile != "SRGB") || format(r.Output) == "" {
 		return ErrInvalid
 	}
 	var err error
@@ -66,7 +66,7 @@ func (r *Request) prepare(call provider.Call) error {
 	if err != nil {
 		return ErrInvalid
 	}
-	if _, err = decode(r.photo, format(r.Input)); err != nil {
+	if !validPhoto(r.Input, r.photo) {
 		return ErrInvalid
 	}
 	r.XMP = call.Flags["xmp"]

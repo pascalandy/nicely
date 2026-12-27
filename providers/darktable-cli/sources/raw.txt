@@ -1,0 +1,29 @@
+darktable-cli 5.6.2 on Arch Linux. Generated little-endian 32 by 24 images,
+RGB TIFF (8 bits per channel) and Bayer RGGB DNG 1.4 (16 bits per sample).
+Uncompressed strips, one of 24 rows or two of 12 rows. No sidecar.
+
+timeout 25 darktable-cli INPUT OUTPUT.jpg --icc-type SRGB --apply-custom-presets 0 --verbose --core --configdir cfg --library :memory: --disable-opencl
+
+All trials printed this stderr notice:
+notice: no XMP sidecar file nor library path provided, using default settings for export
+All stdout started with [empty history stack].
+
+Complete single strips: exit 0, no other stderr, stdout ended with
+[export_job] exported to OUTPUT.jpg. JPEG dimensions 32 by 24.
+DNG gave 17856 bytes, TIFF 14331. Both two-strip controls also exited 0
+with the same messages and JPEGs of 17864 and 14339 bytes respectively.
+
+Remove one byte or half the pixel payload, or remove the final byte of
+the second strip: exit 1, no output. Stdout ended with
+[imageio_storage_disk] could not export to file.
+DNG stdout included [rawspeed] Buffer overflow: image file may be truncated
+with no further stderr. TIFF stdout included [rawspeed] No decoder found
+and [GraphicsMagick_open] ReadImage failed. Stderr reported TIFFFillStrip
+and TIFFReadEncodedStrip read errors (2303 or 1152 of 2304 bytes for
+strip 0, or 1151 of 1152 bytes for strip 1).
+
+Keep all bytes but halve StripByteCounts in the single-strip directory:
+DNG exited 1 with the same buffer overflow on stdout, only the notice
+on stderr and no file. TIFF exited 0 with the same stdout and stderr as
+the control and a 14334-byte 32 by 24 JPEG. The streams and dimensions
+alone cannot identify this malformed TIFF.

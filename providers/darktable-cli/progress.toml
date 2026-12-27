@@ -11,7 +11,7 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "5.6.2"
-evidence = "providers/darktable-cli/live.json:16"
+evidence = "providers/darktable-cli/live.json:20"
 command = "darktable cli export"
 owner = "author"
 

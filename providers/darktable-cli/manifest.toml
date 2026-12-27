@@ -21,7 +21,7 @@ summary = "darktable-cli.summary"
 [[commands]]
 path = "darktable cli export"
 summary = "darktable-cli.export"
-examples = ["ncly darktable cli export photo.png print.jpg --width 1200 --dry-run", "ncly darktable cli export photo.jpg web.png --xmp photo.jpg.xmp --icc-type SRGB"]
+examples = ["ncly darktable cli export photo.dng print.jpg --width 1200 --dry-run", "ncly darktable cli export photo.jpg web.png --xmp photo.jpg.xmp --icc-type SRGB"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["darktable-cli"] }
