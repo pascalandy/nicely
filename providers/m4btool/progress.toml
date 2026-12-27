@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "f346e3cfbd427572f94665e7b3308c2a775d1df0dcd3c1ca6b0ca5a978b8e483"
+selection_sha256 = "b2b136bce16ef5910f288b0c2e3b4936cb7972fdce618878b6ca1fcd6e2e03eb"
 
 [[jobs]]
 id = "merge"
@@ -168,7 +168,7 @@ source = "chapters"
 flags = ["--epub"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "merge, split, chapters by silence, and meta. No batch pattern, no MusicBrainz, no EPUB mapping"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "plugins"

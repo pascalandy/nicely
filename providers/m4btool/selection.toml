@@ -1,8 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "4645e7734db84bac81c620f19c4b590abd38decca7cc91aa4d0a8d1ae2dc0cf9"
-previous_sha256 = "4dee4442ec41419279d4fac5b3c9b6b8865bba2bc61100ffce38305f40feb3c0"
-approval = "Pascal, 2026-12-25: « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » Clarification: « Nicely, 90% et plus, full-send ». Rule 1 proposed by Alfred at 95% permits correcting a frozen list without removing a function if Neon approves. Correct public_name from m4b-tool to m4btool and keep all twelve jobs."
+inventory_sha256 = "5f6d3d94df48f94da6bf30375c81e8f63dfd417162b30e3d704516f616cbc2f6"
+previous_sha256 = "f346e3cfbd427572f94665e7b3308c2a775d1df0dcd3c1ca6b0ca5a978b8e483"
+approval = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 request = "merge, split, chapters by silence, and meta. No batch pattern, no MusicBrainz, no EPUB mapping"
 
 [[waves]]
