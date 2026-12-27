@@ -12,7 +12,7 @@ wave = 1
 command = "libreoffice convert"
 status = "tested"
 tool_version = "26.8.3.1"
-evidence = "providers/libreoffice/live.json:15"
+evidence = "providers/libreoffice/live.json:16"
 owner = "gpt-6.3-astra"
 
 [[jobs]]
@@ -24,7 +24,7 @@ wave = 1
 command = "libreoffice text"
 status = "tested"
 tool_version = "26.8.3.1"
-evidence = "providers/libreoffice/live.json:329"
+evidence = "providers/libreoffice/live.json:327"
 owner = "gpt-6.3-astra"
 
 [[jobs]]
@@ -36,7 +36,7 @@ wave = 1
 command = "libreoffice scripts"
 status = "tested"
 tool_version = "26.8.3.1"
-evidence = "providers/libreoffice/live.json:356"
+evidence = "providers/libreoffice/live.json:354"
 owner = "gpt-6.3-astra"
 
 [[jobs]]

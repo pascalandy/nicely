@@ -4,7 +4,8 @@
     "slide.fodp": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPG9mZmljZTpkb2N1bWVudCB4bWxuczpvZmZpY2U9InVybjpvYXNpczpuYW1lczp0YzpvcGVuZG9jdW1lbnQ6eG1sbnM6b2ZmaWNlOjEuMCIgeG1sbnM6ZHJhdz0idXJuOm9hc2lzOm5hbWVzOnRjOm9wZW5kb2N1bWVudDp4bWxuczpkcmF3aW5nOjEuMCIgb2ZmaWNlOm1pbWV0eXBlPSJhcHBsaWNhdGlvbi92bmQub2FzaXMub3BlbmRvY3VtZW50LnByZXNlbnRhdGlvbiIgb2ZmaWNlOnZlcnNpb249IjEuMyI+PG9mZmljZTpib2R5PjxvZmZpY2U6cHJlc2VudGF0aW9uPjxkcmF3OnBhZ2UgZHJhdzpuYW1lPSJPcmNoYXJkIi8+PC9vZmZpY2U6cHJlc2VudGF0aW9uPjwvb2ZmaWNlOmJvZHk+PC9vZmZpY2U6ZG9jdW1lbnQ+Cg==",
     "table.fods": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPG9mZmljZTpkb2N1bWVudCB4bWxuczpvZmZpY2U9InVybjpvYXNpczpuYW1lczp0YzpvcGVuZG9jdW1lbnQ6eG1sbnM6b2ZmaWNlOjEuMCIgeG1sbnM6dGFibGU9InVybjpvYXNpczpuYW1lczp0YzpvcGVuZG9jdW1lbnQ6eG1sbnM6dGFibGU6MS4wIiB4bWxuczp0ZXh0PSJ1cm46b2FzaXM6bmFtZXM6dGM6b3BlbmRvY3VtZW50OnhtbG5zOnRleHQ6MS4wIiBvZmZpY2U6bWltZXR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vYXNpcy5vcGVuZG9jdW1lbnQuc3ByZWFkc2hlZXQiIG9mZmljZTp2ZXJzaW9uPSIxLjMiPjxvZmZpY2U6Ym9keT48b2ZmaWNlOnNwcmVhZHNoZWV0Pjx0YWJsZTp0YWJsZSB0YWJsZTpuYW1lPSJGcnVpdCI+PHRhYmxlOnRhYmxlLXJvdz48dGFibGU6dGFibGUtY2VsbCBvZmZpY2U6dmFsdWUtdHlwZT0ic3RyaW5nIj48dGV4dDpwPkFwcGxlPC90ZXh0OnA+PC90YWJsZTp0YWJsZS1jZWxsPjwvdGFibGU6dGFibGUtcm93PjwvdGFibGU6dGFibGU+PC9vZmZpY2U6c3ByZWFkc2hlZXQ+PC9vZmZpY2U6Ym9keT48L29mZmljZTpkb2N1bWVudD4K",
     "fruit.csv": "TmFtZSxRdHkKQXBwbGUsMwo=",
-    "old.pdf": "b2xk"
+    "old.pdf": "b2xk",
+    "fake.docx": "cGxhaW4gdGV4dA=="
   },
   "Cases": [
     {
@@ -23,7 +24,7 @@
             "Files": {
               "result.pdf": {
                 "Exists": true,
-                "Prefix": "25504446"
+                "Prefix": "255044462d"
               }
             }
           }
@@ -77,7 +78,7 @@
             "Files": {
               "result.rtf": {
                 "Exists": true,
-                "Prefix": "7b5c727466"
+                "Prefix": "7b5c72746631"
               }
             }
           }
@@ -95,7 +96,7 @@
             "Files": {
               "result.html": {
                 "Exists": true,
-                "Prefix": "3c21"
+                "Prefix": "3c21444f43545950452068746d6c3e"
               }
             }
           }
@@ -113,7 +114,7 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "efbbbf4f726368617264"
+                "Prefix": "efbbbf4f7263686172640a"
               }
             }
           }
@@ -131,7 +132,7 @@
             "Files": {
               "result.csv": {
                 "Exists": true,
-                "Prefix": "4170706c65"
+                "Prefix": "4170706c650a"
               }
             }
           }
@@ -264,21 +265,18 @@
         },
         {
           "Job": "convert",
-          "ID": "preview-epub",
+          "ID": "to-epub",
           "Args": [
             "convert",
             "note.fodt",
             "result.epub",
-            "--dry-run",
             "--json"
           ],
           "Expected": {
-            "Fields": {
-              "dry_run": true
-            },
             "Files": {
               "result.epub": {
-                "Exists": false
+                "Exists": true,
+                "Prefix": "504b0304"
               }
             }
           }
@@ -371,6 +369,51 @@
           "Args": [
             "scripts",
             "missing.odt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "LIBREOFFICE_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-fake-docx",
+          "Args": [
+            "convert",
+            "fake.docx",
+            "bad.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "LIBREOFFICE_INVALID_INPUT",
+            "Files": {
+              "bad.pdf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "text-fake-docx",
+          "Args": [
+            "text",
+            "fake.docx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "LIBREOFFICE_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "scripts",
+          "ID": "scripts-fake-docx",
+          "Args": [
+            "scripts",
+            "fake.docx",
             "--json"
           ],
           "Expected": {

@@ -14,8 +14,8 @@ command = "soffice --headless --script-cat note.txt"
 result = "Exit 0, Libraries: 0 for a synthetic plain text file."
 
 [[experiments]]
-command = "soffice --headless --convert-to epub note.txt"
-result = "The Arch container reports an export error and no file. Its libwpftwriterlo.so lacks libwpg-0.3.so.3. EPUB remains available, with preview only proven here."
+command = "soffice --headless --convert-to epub note.fodt"
+result = "With libwpg installed, Writer exported an EPUB with application/epub+zip and Orchard in the section XHTML."
 
 [[facts]]
 kind = "sourced"

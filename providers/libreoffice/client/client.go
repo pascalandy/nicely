@@ -32,7 +32,7 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, r Request) (R
 		o := provider.Fail(call, code, "libreoffice."+key, "libreoffice.hint", nil)
 		return Result{}, &o
 	}
-	if strings.Contains(r.Input, "://") || platform.CheckRegularInput(r.Input) != nil {
+	if strings.Contains(r.Input, "://") || platform.CheckRegularInput(r.Input) != nil || !validInput(r.Input) {
 		return fail("LIBREOFFICE_INVALID_INPUT", "invalid")
 	}
 	dest := platform.FileOutput{Path: r.Output}
@@ -127,7 +127,7 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, r Request) (R
 			return err
 		}
 		return closed
-	}, func(reader io.Reader) error { _, err := io.Copy(io.Discard, reader); return err })
+	}, func(reader io.Reader) error { return verifyOutput(reader, ext) })
 	if err != nil {
 		return fail(contract.Runtime, "runtime")
 	}
