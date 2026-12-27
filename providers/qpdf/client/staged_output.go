@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"crypto/rand"
 	"errors"
 	"os"
@@ -132,18 +133,18 @@ func (s *stagedOutput) cleanup() {
 	}
 }
 
-func (s *stagedOutput) publish() error {
+func (s *stagedOutput) publish(ctx context.Context) error {
 	if err := os.Chmod(s.file.Name(), s.mode); err != nil {
 		return &RuntimeError{Reason: "could not set qpdf output permissions"}
 	}
-	if err := platform.PublishStaged(platform.StagedFile{Stage: s.file.Name(), Path: s.dest, Before: s.before}); err != nil {
+	if err := platform.PublishStaged(ctx, platform.StagedFile{Stage: s.file.Name(), Path: s.dest, Before: s.before}); err != nil {
 		return err
 	}
 	s.moved = true
 	return nil
 }
 
-func (s *stagedOutput) writeAtomicBytes(data []byte) error {
+func (s *stagedOutput) writeAtomicBytes(ctx context.Context, data []byte) error {
 	if _, err := s.file.Write(data); err != nil {
 		return &RuntimeError{Reason: "could not write qpdf output"}
 	}
@@ -153,5 +154,5 @@ func (s *stagedOutput) writeAtomicBytes(data []byte) error {
 	if err := s.file.Close(); err != nil {
 		return &RuntimeError{Reason: "could not close qpdf output"}
 	}
-	return s.publish()
+	return s.publish(ctx)
 }

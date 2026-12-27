@@ -145,7 +145,7 @@ func TestStagedOutputRejectsAndCleansSideFiles(t *testing.T) {
 	if err := os.WriteFile(side, []byte("side-plane"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	_, err = staged.publish(true)
+	_, err = staged.publish(t.Context(), true)
 	var usage *UsageError
 	if !errors.As(err, &usage) {
 		t.Fatalf("expected UsageError when side file exists in staging dir, got %T: %v", err, err)

@@ -192,7 +192,7 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 	if err != nil {
 		return FrameExtractResult{}, &OutputFailedError{Reason: "could not create staged frame directory"}
 	}
-	defer func() { _ = os.RemoveAll(stageDir) }()
+	defer platform.CleanupStage(ctx, stageDir)
 
 	args := append(HeadlessBaseArgs(),
 		"--no-audio",
@@ -221,7 +221,7 @@ func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameE
 		return FrameExtractResult{}, &NoVideoError{Reason: "input produced no video frames"}
 	}
 	slices.Sort(names)
-	files, err := publishFrames(stageDir, outDir, names, req.Force, before)
+	files, err := publishFrames(ctx, stageDir, outDir, names, req.Force, before)
 	if err != nil {
 		return FrameExtractResult{}, err
 	}

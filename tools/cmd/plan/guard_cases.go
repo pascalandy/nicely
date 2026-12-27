@@ -68,7 +68,7 @@ func guardCommand(stmt ast.Stmt, helper string) string {
 		return ""
 	}
 	call, ok := expr.X.(*ast.CallExpr)
-	if !ok || len(call.Args) != 5 {
+	if !ok || len(call.Args) != 5 && (helper != "CompetingWriter" || len(call.Args) != 6) {
 		return ""
 	}
 	selector, ok := call.Fun.(*ast.SelectorExpr)

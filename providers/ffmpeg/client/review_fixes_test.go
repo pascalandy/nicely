@@ -111,7 +111,7 @@ func TestStagedOutputRejectsAuxiliaryFiles(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(staged.stageDir, "side.m4s"), []byte("extra"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := staged.publish(); err == nil {
+	if err := staged.publish(t.Context()); err == nil {
 		t.Fatal("expected publish to fail when auxiliary files exist in staging directory")
 	}
 	staged.cleanup()

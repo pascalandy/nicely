@@ -52,7 +52,7 @@ func TestAtomicPublishPreventsTOCTOUAndPartialFrames(t *testing.T) {
 	if err := os.WriteFile(dest, []byte("existing"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := staged.publish(false); err == nil {
+	if _, err := staged.publish(t.Context(), false); err == nil {
 		t.Fatal("expected OverwriteConflictError on concurrent dest creation")
 	} else {
 		var conflict *OverwriteConflictError
@@ -80,7 +80,7 @@ func TestAtomicPublishPreventsTOCTOUAndPartialFrames(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := publishFrames(stageDir, outDir, []string{"00000001.png", "00000002.png"}, true, before); err == nil {
+	if _, err := publishFrames(t.Context(), stageDir, outDir, []string{"00000001.png", "00000002.png"}, true, before); err == nil {
 		t.Fatal("expected failure when 00000002.png is an existing directory")
 	}
 	if _, err := os.Lstat(filepath.Join(outDir, "00000001.png")); !errors.Is(err, os.ErrNotExist) {
@@ -205,7 +205,7 @@ func TestPlayItemDiagnosticsUseSingleTable(t *testing.T) {
 	if err := os.WriteFile(st.path, []byte("ok"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := st.publish(false); err != nil {
+	if _, err := st.publish(t.Context(), false); err != nil {
 		t.Fatal(err)
 	}
 	pubInfo, err := os.Stat(newDest)

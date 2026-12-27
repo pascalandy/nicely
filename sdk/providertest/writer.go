@@ -3,6 +3,7 @@ package providertest
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -12,21 +13,31 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
+// WriterCodes gives the expected refusal for a competing create and for either forced case.
+type WriterCodes struct{ Create, Force contract.Code }
+
 // CompetingWriter checks a single file publication against a write during processing.
+// Only suites supplying WriterCodes also exercise the first child, including version probes.
 // Setup installs the fake with the supplied shell fragment and returns a fresh call for the output path.
-func CompetingWriter(t *testing.T, p provider.Provider, command, name string, setup func(t *testing.T, output, action string) provider.Call) {
+func CompetingWriter(t *testing.T, p provider.Provider, command, name string, setup func(t *testing.T, output, action string) provider.Call, codes ...WriterCodes) {
 	t.Helper()
 	LinkedOutput(t, p, command, name, func(t *testing.T, dir string) provider.Call { return setup(t, dir+"/"+name, ":\n") })
-	for _, kind := range []string{"control", "create", "force-create", "edit"} {
+	kinds := []string{"control", "create", "force-create", "edit"}
+	if len(codes) > 0 {
+		kinds = append(kinds, "first-create", "first-force-create", "first-edit")
+	} else {
+		t.Log("first child is not covered without WriterCodes")
+	}
+	for _, kind := range kinds {
 		t.Run(command+"/"+kind, func(t *testing.T) {
-			if err := checkWriter(t, p, command, name, setup, kind); err != nil {
+			if err := checkWriter(t, p, command, name, setup, kind, codes...); err != nil {
 				t.Fatal(err)
 			}
 		})
 	}
 }
 
-func checkWriter(t *testing.T, p provider.Provider, command, name string, setup func(*testing.T, string, string) provider.Call, kind string) error {
+func checkWriter(t *testing.T, p provider.Provider, command, name string, setup func(*testing.T, string, string) provider.Call, kind string, codes ...WriterCodes) error {
 	m, err := contract.ParseManifest(p.Manifest, "")
 	if err != nil {
 		return err
@@ -34,6 +45,7 @@ func checkWriter(t *testing.T, p provider.Provider, command, name string, setup 
 	if !filepath.IsLocal(name) || filepath.Base(name) != name || name == "." {
 		return fmt.Errorf("expected a base filename, got %q", name)
 	}
+	kind, first := strings.CutPrefix(kind, "first-")
 	dir := t.TempDir()
 	output := filepath.Join(dir, name)
 	marker := filepath.Join(t.TempDir(), "done")
@@ -53,7 +65,27 @@ func checkWriter(t *testing.T, p provider.Provider, command, name string, setup 
 		}
 	}
 	script := "if [ ! -f " + quote(marker) + " ]; then " + action + " && echo done > " + quote(marker) + " || exit 1; fi\n"
-	c := setup(t, output, script)
+	actionForTool := script
+	if first {
+		actionForTool = ":\n"
+	}
+	c := setup(t, output, actionForTool)
+	if first {
+		// Wrap every declared tool so the first one to run performs the disturbance.
+		bin := t.TempDir()
+		cmd, _ := m.Command(command)
+		for _, name := range cmd.Requires.Bins {
+			path, err := exec.LookPath(name)
+			if err != nil {
+				continue
+			}
+			wrapper := "#!/bin/sh\n" + script + "exec " + quote(path) + " \"$@\"\n"
+			if err := os.WriteFile(filepath.Join(bin, name), []byte(wrapper), 0o700); err != nil {
+				return err
+			}
+		}
+		t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+	}
 	if c.Path != command || p.Handlers[command] == nil {
 		return fmt.Errorf("expected handler call for %q, got %q", command, c.Path)
 	}
@@ -70,6 +102,15 @@ func checkWriter(t *testing.T, p provider.Provider, command, name string, setup 
 		return fmt.Errorf("fake did not complete the action, verdict %+v: %w", v, err)
 	} else if string(b) != "done\n" {
 		return fmt.Errorf("incomplete action marker, verdict %+v", v)
+	}
+	if len(codes) > 0 && kind != "control" {
+		want := codes[0].Force
+		if kind == "create" {
+			want = codes[0].Create
+		}
+		if v.Lead != want {
+			return fmt.Errorf("writer conflict: got %s, want %s", v.Lead, want)
+		}
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {

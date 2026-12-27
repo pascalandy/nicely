@@ -12,6 +12,7 @@ import (
 	"github.com/pascalandy/nicely/providers/mpv/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/tui"
 )
@@ -70,6 +71,15 @@ func handler(plan prepare, writes bool) provider.Handler {
 			if r.err != nil {
 				return r.failure(r.err)
 			}
+			var err error
+			if r.isDirOutput {
+				ctx, err = platform.PrepareOutputs(ctx, nil, r.output)
+			} else if !r.isSocketOutput {
+				ctx, err = platform.PrepareOutputs(ctx, []string{r.output})
+			}
+			if err != nil {
+				return r.failure(err)
+			}
 			if err := c.CheckProgram(ctx); err != nil {
 				return r.failure(err)
 			}
@@ -94,7 +104,7 @@ func handler(plan prepare, writes bool) provider.Handler {
 		if writes && (!r.optionalOutput || r.output != "") {
 			outcome.Effect = contract.NonRepeatableEffect
 		}
-		return outcome
+		return provider.PublicationWarnings(ctx, call, outcome)
 	}
 }
 

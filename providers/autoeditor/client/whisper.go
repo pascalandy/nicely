@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 // WhisperCue represents one JSON cue emitted by `auto-editor whisper -f json`.
@@ -97,7 +99,7 @@ func (c *Client) WhisperWrite(ctx context.Context, input, model, output string, 
 	if err != nil {
 		return WhisperWriteResult{}, err
 	}
-	defer stage.cleanup()
+	defer platform.CleanupStage(ctx, stage.dir)
 
 	ext := filepath.Ext(target.Base)
 	stagedPath := stage.path("transcript" + ext)
@@ -110,7 +112,7 @@ func (c *Client) WhisperWrite(ctx context.Context, input, model, output string, 
 	if _, statErr := os.Stat(stagedPath); statErr != nil {
 		return WhisperWriteResult{}, &RuntimeError{Reason: "auto-editor whisper did not write the staged output"}
 	}
-	if err := stage.publishFile(stagedPath, target); err != nil {
+	if err := stage.publishFile(ctx, stagedPath, target); err != nil {
 		return WhisperWriteResult{}, err
 	}
 	format := opts.Format

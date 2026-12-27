@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/mpv/client"
+	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
@@ -33,16 +34,17 @@ done
 }
 
 func TestWriterGuard(t *testing.T) {
+	codes := providertest.WriterCodes{Create: contract.ConfirmationRequired, Force: client.CodeOutputFailed}
 	providertest.CompetingWriter(t, Provider, "mpv audio extract", "out.wav", func(t *testing.T, output, action string) provider.Call {
 		return newCall(t, "audio extract", writerTool(t, action), output)
-	})
+	}, codes)
 	providertest.CompetingWriter(t, Provider, "mpv encode", "out.mkv", func(t *testing.T, output, action string) provider.Call {
 		return newCall(t, "encode", writerTool(t, action), output)
-	})
+	}, codes)
 	providertest.CompetingWriter(t, Provider, "mpv frame extract", "00000001.png", func(t *testing.T, output, action string) provider.Call {
 		dir, _ := filepath.Split(output)
 		return newCall(t, "frame extract", writerTool(t, action), dir)
-	})
+	}, codes)
 }
 
 func TestFrameHardLinks(t *testing.T) {

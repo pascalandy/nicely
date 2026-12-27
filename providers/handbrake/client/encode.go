@@ -34,7 +34,7 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 	if _, err := c.invoke(ctx, req.Input, modeEncode, discardStdout, args...); err != nil {
 		return EncodeResult{}, err
 	}
-	size, err := staged.publish(req.AllowOverwrite)
+	size, err := staged.publish(ctx, req.AllowOverwrite)
 	if err != nil {
 		return EncodeResult{}, err
 	}

@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"context"
 	"errors"
 	"strconv"
 	"strings"
@@ -28,4 +29,13 @@ func PublicationFailure(call Call, err error) (contract.Outcome, bool) {
 		code = contract.Code(coded.Code())
 	}
 	return Fail(call, code, "provider.output_changed", "provider.output_changed_hint", nil), true
+}
+
+// PublicationWarnings names temporary files that remain after successful publication.
+func PublicationWarnings(ctx context.Context, call Call, out contract.Outcome) contract.Outcome {
+	for _, path := range platform.CleanupPaths(ctx) {
+		name, _, _ := strings.Cut(call.Path, " ")
+		out.Warnings = append(out.Warnings, contract.Problem{Code: contract.Code(strings.ToUpper(name) + "_CLEANUP_FAILED"), Message: resolveHelperPrinter(call.Printer).T("provider.cleanup_failed", map[string]any{"Path": strconv.QuoteToGraphic(path)})})
+	}
+	return out
 }

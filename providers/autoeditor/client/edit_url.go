@@ -5,6 +5,8 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 // EditURL downloads a media URL via yt-dlp into staging and renders to output.
@@ -48,7 +50,7 @@ func (c *Client) EditURL(ctx context.Context, rawURL, output string, urlOpts URL
 	if err != nil {
 		return EditResult{}, err
 	}
-	defer stage.cleanup()
+	defer platform.CleanupStage(ctx, stage.dir)
 
 	dlTemplate := urlOpts.OutputFormat
 	if dlTemplate == "" {
@@ -73,7 +75,7 @@ func (c *Client) EditURL(ctx context.Context, rawURL, output string, urlOpts URL
 	if _, statErr := os.Stat(stagedPath); statErr != nil {
 		return EditResult{}, &RuntimeError{Reason: "auto-editor did not write the staged URL output"}
 	}
-	if err := stage.publishFile(stagedPath, target); err != nil {
+	if err := stage.publishFile(ctx, stagedPath, target); err != nil {
 		return EditResult{}, err
 	}
 	return EditResult{Output: output, Warnings: warnings}, nil

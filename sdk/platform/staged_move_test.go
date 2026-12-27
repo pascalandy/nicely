@@ -41,7 +41,7 @@ func TestExclusiveMoves(t *testing.T) {
 					return os.Link(a, b)
 				},
 			}
-			if err := ops.publish([]StagedFile{f}); !errors.Is(err, tc.want) {
+			if err := ops.publish(t.Context(), []StagedFile{f}); !errors.Is(err, tc.want) {
 				t.Fatalf("got %v, want %v", err, tc.want)
 			}
 			data, err := os.ReadFile(f.Path)
@@ -73,7 +73,7 @@ func TestStagedRecovery(t *testing.T) {
 			},
 			link: func(string, string) error { return unix.EPERM },
 		}
-		err := ops.publish([]StagedFile{first, second})
+		err := ops.publish(t.Context(), []StagedFile{first, second})
 		if !errors.Is(err, unix.EPERM) {
 			t.Fatalf("missing install failure: %v", err)
 		}
@@ -86,7 +86,7 @@ func TestStagedRecovery(t *testing.T) {
 			t.Fatalf("restore blocked=%t: %v", blockRestore, err)
 		}
 		if blockRestore {
-			if len(recovery.Backups) != 1 || !strings.Contains(err.Error(), recovery.Backups[0]) {
+			if len(recovery.Backups) != 1 || !strings.HasSuffix(recovery.Backups[0], "-old") || !strings.Contains(err.Error(), recovery.Backups[0]) {
 				t.Fatalf("missing backup path: %v", err)
 			}
 			path = recovery.Backups[0]

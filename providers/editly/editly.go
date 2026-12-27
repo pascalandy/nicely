@@ -12,6 +12,7 @@ import (
 	"github.com/pascalandy/nicely/providers/editly/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/tui"
 )
@@ -52,6 +53,10 @@ func runWrite(plan prepareFn) provider.Handler {
 			return r.failure(r.err)
 		}
 		c := client.New(call, manifest)
+		ctx, err := platform.PrepareOutputs(ctx, []string{r.target.Resolved})
+		if err != nil {
+			return r.failure(err)
+		}
 		if _, _, err := c.CheckPrograms(ctx); err != nil {
 			return r.failure(err)
 		}
@@ -86,7 +91,8 @@ func runWrite(plan prepareFn) provider.Handler {
 		if len(res.VerboseLines) > 0 {
 			data["verbose_lines"] = res.VerboseLines
 		}
-		return contract.Outcome{Data: data, Effect: contract.NonRepeatableEffect}
+		outcome := contract.Outcome{Data: data, Effect: contract.NonRepeatableEffect}
+		return provider.PublicationWarnings(ctx, call, outcome)
 	}
 }
 

@@ -203,7 +203,7 @@ func (c *Client) LinearizeWithPass1(ctx context.Context, req SimpleWriteReq, pas
 	if err != nil {
 		return WriteResult{}, err
 	}
-	if err := staged.publish(); err != nil {
+	if err := staged.publish(ctx); err != nil {
 		return WriteResult{}, err
 	}
 	result.Pass1Output = pass1

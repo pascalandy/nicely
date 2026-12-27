@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"errors"
 	"os"
 	"path/filepath"
@@ -215,7 +216,7 @@ func (s *stagedOutput) cleanup() {
 	}
 }
 
-func (s *stagedOutput) publish(force bool) (int64, error) {
+func (s *stagedOutput) publish(ctx context.Context, force bool) (int64, error) {
 	entries, err := os.ReadDir(s.stageDir)
 	if err != nil {
 		return 0, &OutputFailedError{Reason: "could not inspect staged output directory"}
@@ -234,14 +235,14 @@ func (s *stagedOutput) publish(force bool) (int64, error) {
 	if force {
 		f.Before = s.before
 	}
-	if err := platform.PublishStaged(f); err != nil {
+	if err := platform.PublishStaged(ctx, f); err != nil {
 		if !force && errors.Is(err, os.ErrExist) {
 			return 0, errors.Join(&OverwriteConflictError{Path: s.dest, Reason: "destination appeared before publication"}, err)
 		}
 		return 0, errors.Join(&OutputFailedError{Reason: "could not move staged output to destination"}, err)
 	}
 
-	_ = os.RemoveAll(s.stageDir)
+	platform.CleanupStage(ctx, s.stageDir)
 	s.stageDir = ""
 	s.moved = true
 	return info.Size(), nil

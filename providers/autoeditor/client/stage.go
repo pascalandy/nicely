@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 
@@ -53,26 +54,12 @@ func (s *stagedDir) destination(path string) (ResolvedTarget, error) {
 	return target, err
 }
 
-func (s *stagedDir) cleanup() {
-	_ = os.RemoveAll(s.dir)
-}
-
 func (s *stagedDir) path(name string) string {
 	return joinDirBase(s.dir, name)
 }
 
-func (s *stagedDir) publishFile(stagedPath string, destTarget ResolvedTarget) error {
-	mode, err := desiredMode(destTarget.Info, s.dir)
-	if err != nil {
-		return err
-	}
-	if err := os.Chmod(stagedPath, mode); err != nil {
-		return &RuntimeError{Reason: "could not set output file permissions"}
-	}
-	if err := platform.PublishStaged(platform.StagedFile{Stage: stagedPath, Path: destTarget.Resolved, Before: destTarget.Info}); err != nil {
-		return err
-	}
-	return nil
+func (s *stagedDir) publishFile(ctx context.Context, stagedPath string, destTarget ResolvedTarget) error {
+	return s.publishOutputs(ctx, []stagedOutput{{src: stagedPath, target: destTarget}}, nil)
 }
 
 type stagedOutput struct {
@@ -116,18 +103,34 @@ func (s *stagedDir) resolveSidecarOutputs(stageStem string, exts []string, reser
 	return planned, nil
 }
 
-func (s *stagedDir) publishOutputs(planned []stagedOutput) ([]string, error) {
-	if len(planned) == 0 {
-		return nil, nil
-	}
-	published := make([]string, 0, len(planned))
+func outputPaths(planned []stagedOutput) []string {
+	var paths []string
 	for _, item := range planned {
-		if err := s.publishFile(item.src, item.target); err != nil {
-			return nil, err
-		}
-		published = append(published, item.path)
+		paths = append(paths, item.path)
 	}
-	return published, nil
+	return paths
+}
+
+func (s *stagedDir) publishOutputs(ctx context.Context, planned []stagedOutput, stale []string) error {
+	files := make([]platform.StagedFile, 0, len(planned)+len(stale))
+	for _, item := range planned {
+		mode, err := desiredMode(item.target.Info, s.dir)
+		if err != nil {
+			return err
+		}
+		if err := os.Chmod(item.src, mode); err != nil {
+			return &RuntimeError{Reason: "could not set output file permissions"}
+		}
+		files = append(files, platform.StagedFile{Stage: item.src, Path: item.target.Resolved, Before: item.target.Info})
+	}
+	for _, path := range stale {
+		old := s.before[path]
+		if old.Info == nil {
+			return platform.ErrOutputChanged
+		}
+		files = append(files, platform.StagedFile{Path: path, Before: old.Info, Remove: true})
+	}
+	return platform.PublishStaged(ctx, files...)
 }
 
 func (s *stagedDir) resolveClipOutputs(input string, clipNames []string) ([]stagedOutput, []ResolvedTarget, error) {

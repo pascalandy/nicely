@@ -13,6 +13,7 @@ import (
 	"github.com/pascalandy/nicely/providers/autoeditor/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/tui"
 )
@@ -78,6 +79,13 @@ func handler(plan prepare, writes bool) provider.Handler {
 			if r.err != nil {
 				return r.failure(r.err)
 			}
+			files := append([]string{r.output}, r.sidecarTargets...)
+			files = append(files, r.existingClips...)
+			var err error
+			ctx, err = platform.PrepareOutputs(ctx, files)
+			if err != nil {
+				return r.failure(err)
+			}
 			for _, bin := range r.programs {
 				if err := c.CheckProgram(ctx, bin); err != nil {
 					return r.failure(err)
@@ -106,7 +114,7 @@ func handler(plan prepare, writes bool) provider.Handler {
 		if len(result.warnings) > 0 {
 			outcome.Warnings = []contract.Problem{r.warning(result.warnings)}
 		}
-		return outcome
+		return provider.PublicationWarnings(ctx, call, outcome)
 	}
 }
 

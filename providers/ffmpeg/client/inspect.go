@@ -201,7 +201,7 @@ func (c *Client) Inspect(ctx context.Context, req InspectReq) (InspectResult, er
 	if req.DebugTimestamps {
 		res.DebugLines = countSubstrLines(string(raw.stderr), "pkt_pts:")
 	}
-	if err := reportStaged.publish(); err != nil {
+	if err := reportStaged.publish(ctx); err != nil {
 		return InspectResult{}, err
 	}
 	return res, nil
@@ -239,7 +239,7 @@ func (c *Client) ReadMetadata(ctx context.Context, req MetadataReadReq) (Metadat
 	if err != nil {
 		return MetadataResult{}, err
 	}
-	if err := reportStaged.publish(); err != nil {
+	if err := reportStaged.publish(ctx); err != nil {
 		return MetadataResult{}, err
 	}
 	return MetadataResult{Input: req.Input, Tags: tags, Chapters: chapters}, nil
@@ -286,7 +286,7 @@ func (c *Client) Verify(ctx context.Context, req VerifyReq) (VerifyResult, error
 	if err != nil {
 		return VerifyResult{}, err
 	}
-	if err := reportStaged.publish(); err != nil {
+	if err := reportStaged.publish(ctx); err != nil {
 		return VerifyResult{}, err
 	}
 	res := VerifyResult{Input: req.Input, Valid: true, ReportFile: req.Common.ReportFile}

@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 
@@ -44,11 +45,7 @@ func stageOutput(target OutputTarget) (*stagedOutput, error) {
 	return &stagedOutput{before: target.ExistingInfo, dir: stageDir, path: path, dest: target.Resolved, mode: mode}, nil
 }
 
-func (s *stagedOutput) cleanup() {
-	_ = os.RemoveAll(s.dir)
-}
-
-func (s *stagedOutput) publish() (int64, error) {
+func (s *stagedOutput) publish(ctx context.Context) (int64, error) {
 	info, err := os.Stat(s.path)
 	if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
 		return 0, &RuntimeError{Reason: "editly did not produce an output file"}
@@ -56,7 +53,7 @@ func (s *stagedOutput) publish() (int64, error) {
 	if err := os.Chmod(s.path, s.mode); err != nil {
 		return 0, &RuntimeError{Reason: "could not set editly output permissions"}
 	}
-	if err := platform.PublishStaged(platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
+	if err := platform.PublishStaged(ctx, platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
 		return 0, err
 	}
 	return info.Size(), nil

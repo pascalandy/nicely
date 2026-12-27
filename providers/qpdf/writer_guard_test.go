@@ -4,11 +4,13 @@ import (
 	"os"
 	"testing"
 
+	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
 func TestWriterGuard(t *testing.T) {
+	codes := providertest.WriterCodes{Create: contract.Runtime, Force: contract.Runtime}
 	providertest.CompetingWriter(t, Provider, "qpdf linearize", "out.pdf", func(t *testing.T, output, action string) provider.Call {
 		bin := t.TempDir()
 		script := `#!/bin/sh
@@ -23,5 +25,5 @@ for out; do :; done; echo pdf > "$out"
 		input := t.TempDir() + "/in.pdf"
 		writeSample(t, input)
 		return testCall(t, "linearize", input, output)
-	})
+	}, codes)
 }

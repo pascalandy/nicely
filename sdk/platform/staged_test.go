@@ -52,7 +52,7 @@ func TestPublishStaged(t *testing.T) {
 				}
 				want, code = "old", fs.ErrInvalid
 			}
-			if err := PublishStaged(f); !errors.Is(err, code) {
+			if err := PublishStaged(t.Context(), f); !errors.Is(err, code) {
 				t.Fatalf("got %v, want %v", err, code)
 			}
 			b, err := os.ReadFile(f.Path)
@@ -77,7 +77,7 @@ func TestPublishStagedSet(t *testing.T) {
 		if conflict {
 			two.Path = dir + "/missing/other"
 		}
-		err := PublishStaged(one, two)
+		err := PublishStaged(t.Context(), one, two)
 		got, readErr := os.ReadFile(one.Path)
 		if readErr != nil || conflict && (err == nil || string(got) != "original") || !conflict && (err != nil || string(got) != "result") {
 			t.Fatalf("conflict=%t: %v %q %v", conflict, err, got, readErr)

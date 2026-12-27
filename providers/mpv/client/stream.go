@@ -135,7 +135,7 @@ func (c *Client) StreamDump(ctx context.Context, req StreamDumpReq) (StreamDumpR
 	if _, err := c.invoke(ctx, req.Input, modeStreamDump, smallOutput, runTimeout, args...); err != nil {
 		return StreamDumpResult{}, err
 	}
-	size, err := staged.publish(req.Force)
+	size, err := staged.publish(ctx, req.Force)
 	if err != nil {
 		return StreamDumpResult{}, err
 	}
@@ -160,7 +160,7 @@ func (c *Client) StreamRecord(ctx context.Context, req StreamRecordReq) (StreamR
 	if _, err := c.invoke(ctx, req.Input, modeStreamRecord, smallOutput, runTimeout, args...); err != nil {
 		return StreamRecordResult{}, err
 	}
-	size, err := staged.publish(req.Force)
+	size, err := staged.publish(ctx, req.Force)
 	if err != nil {
 		return StreamRecordResult{}, err
 	}
@@ -190,7 +190,7 @@ func (c *Client) DumpStats(ctx context.Context, req StatsReq) (StatsResult, erro
 		return StatsResult{}, &OutputFailedError{Reason: "mpv produced no stats file"}
 	}
 	events := bytes.Count(data, []byte("\n"))
-	size, err := staged.publish(req.Force)
+	size, err := staged.publish(ctx, req.Force)
 	if err != nil {
 		return StatsResult{}, err
 	}

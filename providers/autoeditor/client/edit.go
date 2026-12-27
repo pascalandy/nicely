@@ -77,7 +77,7 @@ func (c *Client) Edit(ctx context.Context, inputs []string, output string, editO
 	if err != nil {
 		return EditResult{}, err
 	}
-	defer stage.cleanup()
+	defer platform.CleanupStage(ctx, stage.dir)
 	if err := stage.observe(sidecarExts, false); err != nil {
 		return EditResult{}, err
 	}
@@ -102,13 +102,11 @@ func (c *Client) Edit(ctx context.Context, inputs []string, output string, editO
 	if err != nil {
 		return EditResult{}, err
 	}
-	if err := stage.publishFile(stagedPath, target); err != nil {
+	outputs := append([]stagedOutput{{src: stagedPath, target: target}}, plannedSidecars...)
+	if err := stage.publishOutputs(ctx, outputs, nil); err != nil {
 		return EditResult{}, err
 	}
-	sidecars, err := stage.publishOutputs(plannedSidecars)
-	if err != nil {
-		return EditResult{}, err
-	}
+	sidecars := outputPaths(plannedSidecars)
 	return EditResult{Output: output, Sidecars: sidecars, Warnings: warnings}, nil
 }
 
@@ -154,7 +152,7 @@ func (c *Client) Export(ctx context.Context, inputs []string, output string, exp
 	if err != nil {
 		return ExportResult{}, err
 	}
-	defer stage.cleanup()
+	defer platform.CleanupStage(ctx, stage.dir)
 
 	stagedPath := stage.path("export" + formatExt)
 	args := make([]string, 0, len(inputs)+len(editArgs)+6)
@@ -170,7 +168,7 @@ func (c *Client) Export(ctx context.Context, inputs []string, output string, exp
 	if _, statErr := os.Stat(stagedPath); statErr != nil {
 		return ExportResult{}, &RuntimeError{Reason: "auto-editor did not write the staged export"}
 	}
-	if err := stage.publishFile(stagedPath, target); err != nil {
+	if err := stage.publishFile(ctx, stagedPath, target); err != nil {
 		return ExportResult{}, err
 	}
 	return ExportResult{Output: output, Format: exportOpts.Format, Warnings: warnings}, nil
@@ -212,7 +210,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 	if err != nil {
 		return ClipSequenceResult{}, err
 	}
-	defer stage.cleanup()
+	defer platform.CleanupStage(ctx, stage.dir)
 	if err := stage.observe(sidecarExts, true); err != nil {
 		return ClipSequenceResult{}, err
 	}
@@ -249,10 +247,7 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 	if err != nil {
 		return ClipSequenceResult{}, err
 	}
-	published, err := stage.publishOutputs(plannedClips)
-	if err != nil {
-		return ClipSequenceResult{}, err
-	}
+	published := outputPaths(plannedClips)
 	publishedSet := make(map[string]bool, len(published))
 	for _, path := range published {
 		publishedSet[path] = true
@@ -262,19 +257,11 @@ func (c *Client) ClipSequence(ctx context.Context, input, output string, editOpt
 		if publishedSet[prev] {
 			continue
 		}
-		if info, statErr := os.Lstat(prev); statErr == nil && info.Mode().IsRegular() {
-			if was := stage.before[prev].Info; was == nil || !platform.Unchanged(was, info) {
-				return ClipSequenceResult{}, platform.ErrOutputChanged
-			}
-			if rmErr := os.Remove(prev); rmErr != nil {
-				return ClipSequenceResult{}, &RuntimeError{Reason: "could not remove stale clip file"}
-			}
-			removed = append(removed, prev)
-		}
+		removed = append(removed, prev)
 	}
-	sidecars, err := stage.publishOutputs(plannedSidecars)
-	if err != nil {
+	if err := stage.publishOutputs(ctx, append(plannedClips, plannedSidecars...), removed); err != nil {
 		return ClipSequenceResult{}, err
 	}
+	sidecars := outputPaths(plannedSidecars)
 	return ClipSequenceResult{Files: published, Removed: removed, Sidecars: sidecars, Warnings: warnings}, nil
 }

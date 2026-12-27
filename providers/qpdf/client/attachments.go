@@ -241,7 +241,7 @@ func (c *Client) ExportAttachment(ctx context.Context, req ExportAttachmentReq) 
 	if err != nil {
 		return ExportAttachmentResult{}, err
 	}
-	if err := staged.writeAtomicBytes(raw.stdout); err != nil {
+	if err := staged.writeAtomicBytes(ctx, raw.stdout); err != nil {
 		return ExportAttachmentResult{}, err
 	}
 	return ExportAttachmentResult{Attachment: req.Key, Output: req.Output, Bytes: len(raw.stdout), Warnings: warnings}, nil

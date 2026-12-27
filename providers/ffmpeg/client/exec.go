@@ -260,10 +260,10 @@ func (c *Client) runWrite(ctx context.Context, w writeInvocation) (WriteResult, 
 		}
 		res.Benchmark = bench
 	}
-	if err := staged.publish(); err != nil {
+	if err := staged.publish(ctx); err != nil {
 		return WriteResult{}, err
 	}
-	if err := reportStaged.publish(); err != nil {
+	if err := reportStaged.publish(ctx); err != nil {
 		return WriteResult{}, err
 	}
 	if !w.direct {

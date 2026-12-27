@@ -89,7 +89,7 @@ func TestDanglingRelativeSymlinkPublishesToResolvedTarget(t *testing.T) {
 	if err := os.WriteFile(staged.path, []byte(`{"ok":true}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := staged.publish(true); err != nil {
+	if _, err := staged.publish(t.Context(), true); err != nil {
 		t.Fatalf("publish failed: %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(root, "dangling-target.json")); !os.IsNotExist(err) {

@@ -12,6 +12,7 @@ import (
 	"github.com/pascalandy/nicely/providers/ffmpeg/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/tui"
 )
@@ -102,6 +103,20 @@ func handler(plan prepare, writes bool) provider.Handler {
 			if r.err != nil {
 				return r.failure(r.err)
 			}
+			files := []string{r.output}
+			var dirs []string
+			if r.outputDir {
+				dirs = []string{r.output}
+				files = nil
+			}
+			for _, extra := range r.extraOuts {
+				files = append(files, extra.path)
+			}
+			var err error
+			ctx, err = platform.PrepareOutputs(ctx, files, dirs...)
+			if err != nil {
+				return r.failure(err)
+			}
 			if err := c.CheckProgram(ctx); err != nil {
 				return r.failure(err)
 			}
@@ -125,7 +140,7 @@ func handler(plan prepare, writes bool) provider.Handler {
 		if writes {
 			outcome.Effect = contract.NonRepeatableEffect
 		}
-		return outcome
+		return provider.PublicationWarnings(ctx, call, outcome)
 	}
 }
 

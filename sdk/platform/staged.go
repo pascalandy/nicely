@@ -1,6 +1,7 @@
 package platform
 
 import (
+	"context"
 	"crypto/rand"
 	"errors"
 	"fmt"
@@ -17,15 +18,22 @@ import (
 type StagedFile struct {
 	Stage, Path string
 	Before      fs.FileInfo
+	Remove      bool // Remove a stale output as part of the same set, without installing a file.
 }
 
 func (f StagedFile) check() error {
-	stage, err := os.Lstat(f.Stage)
-	if err != nil {
-		return err
-	}
-	if !stage.Mode().IsRegular() {
-		return fs.ErrInvalid
+	if f.Remove {
+		if f.Stage != "" || f.Before == nil {
+			return fs.ErrInvalid
+		}
+	} else {
+		stage, err := os.Lstat(f.Stage)
+		if err != nil {
+			return err
+		}
+		if !stage.Mode().IsRegular() {
+			return fs.ErrInvalid
+		}
 	}
 	now, err := os.Lstat(f.Path)
 	if f.Before == nil {
@@ -57,6 +65,24 @@ func (e *RecoveryError) Unwrap() error { return e.cause }
 
 type stageMoves struct {
 	rename, link func(string, string) error
+	remove       func(string) error
+	prepared     *preparedOutputs
+}
+
+func (m stageMoves) cleanup(path string) error {
+	remove := m.remove
+	if remove == nil {
+		remove = os.Remove
+	}
+	err := remove(path)
+	if err == nil || errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	if m.prepared == nil {
+		return err
+	}
+	m.prepared.record(path)
+	return nil
 }
 
 func (m stageMoves) moveNew(from, to string) error {
@@ -66,8 +92,7 @@ func (m stageMoves) moveNew(from, to string) error {
 	}
 	if errors.Is(err, unix.ENOSYS) || errors.Is(err, unix.EINVAL) || errors.Is(err, unix.ENOTSUP) || errors.Is(err, unix.EOPNOTSUPP) {
 		if err = m.link(from, to); err == nil {
-			_ = os.Remove(from)
-			return nil
+			return m.cleanup(from)
 		}
 	}
 	if errors.Is(err, fs.ErrExist) {
@@ -78,17 +103,25 @@ func (m stageMoves) moveNew(from, to string) error {
 
 // PublishStaged commits files already verified by their producer. The caller cleans up the stages.
 // For a set, keep the originals until all moves succeed. Rollback cannot undo a subsequent writer's change.
-func PublishStaged(files ...StagedFile) error {
-	return (stageMoves{rename: renameExclusive, link: os.Link}).publish(files)
+// Honor cancellation up to the first move. Once started, finish the set or roll it back.
+func PublishStaged(ctx context.Context, files ...StagedFile) error {
+	p, _ := ctx.Value(outputKey{}).(*preparedOutputs)
+	return (stageMoves{rename: renameExclusive, link: os.Link, prepared: p}).publish(ctx, files)
 }
 
-func (ops stageMoves) publish(files []StagedFile) error {
+func (ops stageMoves) publish(ctx context.Context, files []StagedFile) error {
 	for _, f := range files {
+		if err := ops.prepared.check(f); err != nil {
+			return err
+		}
 		if err := f.check(); err != nil {
 			return err
 		}
 	}
-	if len(files) == 1 {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if len(files) == 1 && !files[0].Remove {
 		f := files[0]
 		if f.Before != nil {
 			return os.Rename(f.Stage, f.Path)
@@ -106,7 +139,7 @@ func (ops stageMoves) publish(files []StagedFile) error {
 		for _, m := range slices.Backward(done) {
 			if m.installed != nil {
 				if now, err := os.Lstat(m.path); err == nil && Unchanged(m.installed, now) {
-					_ = os.Remove(m.path)
+					cause = errors.Join(cause, os.Remove(m.path))
 				}
 			}
 			if m.backup != "" {
@@ -126,35 +159,48 @@ func (ops stageMoves) publish(files []StagedFile) error {
 			return rollback(err)
 		}
 		m := move{path: f.Path}
-		if f.Before != nil {
-			dir, _ := filepath.Split(f.Path)
-			m.backup = dir + ".ncly-backup-" + rand.Text()
-			if err := ops.moveNew(f.Path, m.backup); err != nil {
+		var staged fs.FileInfo
+		if !f.Remove {
+			var err error
+			staged, err = os.Lstat(f.Stage)
+			if err != nil {
 				return rollback(err)
 			}
 		}
-		done = append(done, m)
-		if err := ops.moveNew(f.Stage, f.Path); err != nil {
-			return rollback(err)
+		if i == 0 && ctx.Err() != nil {
+			return ctx.Err()
 		}
-		installed, err := os.Lstat(f.Path)
-		if err != nil {
-			return rollback(err)
-		}
-		done[len(done)-1].installed = installed
 		if f.Before != nil {
+			dir, base := filepath.Split(f.Path)
+			m.backup = dir + ".ncly-backup-" + rand.Text() + "-" + base
+			// Unlinking the original is part of the move, never optional cleanup.
+			backupOps := ops
+			backupOps.prepared = nil
+			if err := backupOps.moveNew(f.Path, m.backup); err != nil {
+				return rollback(err)
+			}
 			for j := i + 1; j < len(files); j++ {
 				next := &files[j]
 				next.Before = AfterReplace(next.Path, next.Before, f.Before)
 			}
 		}
+		done = append(done, m)
+		if f.Remove {
+			continue
+		}
+		if err := ops.moveNew(f.Stage, f.Path); err != nil {
+			return rollback(err)
+		}
+		// Rename changes ctime. Refresh it only for the inode observed in the private stage.
+		done[len(done)-1].installed = AfterReplace(f.Path, staged, staged)
 	}
+	var cleanup error
 	for _, m := range done {
 		if m.backup != "" {
-			_ = os.Remove(m.backup)
+			cleanup = errors.Join(cleanup, ops.cleanup(m.backup))
 		}
 	}
-	return nil
+	return cleanup
 }
 
 // OutputEntries records possible destinations before a tool chooses the names it will write.

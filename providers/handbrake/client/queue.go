@@ -136,7 +136,7 @@ func (c *Client) RunQueue(ctx context.Context, req QueueRunReq) (QueueRunResult,
 	if countExactLine(textLines(raw.stderr), "Encode done!") < len(jobs) {
 		return QueueRunResult{}, &EncodeFailedError{Reason: "handbrake did not finish every queue job"}
 	}
-	if err := publishAll(staged, req.AllowOverwrite); err != nil {
+	if err := publishAll(ctx, staged, req.AllowOverwrite); err != nil {
 		return QueueRunResult{}, err
 	}
 	return QueueRunResult{QueueFile: req.QueueFile, Outputs: outputs}, nil

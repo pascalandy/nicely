@@ -112,3 +112,11 @@ Backups stay beside the destination, outside the private staging folder.
 If rollback cannot restore a backup, the error names the saved file so the user can recover it.
 `provider.PublicationFailure` gives a specific message and hint for an output conflict or incomplete recovery.
 It preserves the provider's error code for a conflict. Recovery errors use `RUNTIME`.
+Record the destinations before starting any child, including a version probe.
+Check cancellation immediately before the first move. Once a set starts moving, finish it or roll it back even after cancellation.
+Include the original filename in each backup name so that users can identify it after a crash.
+Refresh hard links immediately after moving an original.
+An edit preserving size and modification time between that move and the refresh can escape detection.
+Use `platform.PrepareOutputs` to pass the initial file list or directory contents through the request context to `PublishStaged`.
+A stale file marked `Remove` joins the same rollback set as the new files.
+Use `provider.PublicationWarnings` to report leftover stages and backups with the provider's `_CLEANUP_FAILED` warning after success.

@@ -693,3 +693,7 @@ other = "Nicely could not restore every original file. It saved the originals he
 ["provider.recovery_hint"]
 description = "Advice when restoring a backup could overwrite another writer's work."
 other = "Compare the saved originals with the current outputs before moving or deleting any file."
+
+["provider.cleanup_failed"]
+description = "Reports a stage or backup left behind after successful publication."
+other = "Published the output but could not remove {{.Path}}."

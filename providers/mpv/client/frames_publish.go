@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"errors"
 	"os"
 	"path/filepath"
@@ -8,7 +9,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
-func publishFrames(stageDir, outDir string, names []string, force bool, before map[string]os.FileInfo) ([]string, error) {
+func publishFrames(ctx context.Context, stageDir, outDir string, names []string, force bool, before map[string]os.FileInfo) ([]string, error) {
 	files := make([]string, 0, len(names))
 	staged := make([]platform.StagedFile, 0, len(names))
 	for _, name := range names {
@@ -20,13 +21,16 @@ func publishFrames(stageDir, outDir string, names []string, force bool, before m
 		staged = append(staged, platform.StagedFile{Stage: filepath.Join(stageDir, name), Path: dest, Before: before[name]})
 	}
 	if before == nil {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
 		// stagedreplace: Go refuses to rename a directory onto an existing directory or a regular file.
 		if os.Chmod(stageDir, 0o755) != nil || os.Rename(stageDir, outDir) != nil {
 			return nil, &OutputFailedError{Reason: "could not create output directory"}
 		}
 		return files, nil
 	}
-	if err := platform.PublishStaged(staged...); err != nil {
+	if err := platform.PublishStaged(ctx, staged...); err != nil {
 		var pathErr *os.PathError
 		if !force && errors.Is(err, os.ErrExist) && errors.As(err, &pathErr) {
 			return nil, errors.Join(&OverwriteConflictError{Path: pathErr.Path, Reason: "frame destination appeared before publication"}, err)

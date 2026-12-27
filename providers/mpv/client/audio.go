@@ -104,7 +104,7 @@ func (c *Client) ExtractAudio(ctx context.Context, req AudioExtractReq) (AudioEx
 	if err != nil {
 		return AudioExtractResult{}, err
 	}
-	size, err := staged.publish(req.Force)
+	size, err := staged.publish(ctx, req.Force)
 	if err != nil {
 		return AudioExtractResult{}, err
 	}

@@ -105,7 +105,7 @@ func TestValidationAndQueueConflicts(t *testing.T) {
 	if err := os.Mkdir(dirDest, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	assertClientError(t, publishAll([]*stagedOutput{s1, s2}, true), "RUNTIME", 1)
+	assertClientError(t, publishAll(t.Context(), []*stagedOutput{s1, s2}, true), "RUNTIME", 1)
 	gotOrig, err := os.ReadFile(origDest)
 	if err != nil || string(gotOrig) != "original-destination" {
 		t.Fatalf("publishAll failed to roll back dest 1: %q, %v", gotOrig, err)

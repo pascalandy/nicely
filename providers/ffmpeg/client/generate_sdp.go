@@ -117,10 +117,10 @@ func (c *Client) ExportSDP(ctx context.Context, req ExportSDPReq) (WriteResult, 
 	}); err != nil {
 		return WriteResult{}, err
 	}
-	if err := staged.publish(); err != nil {
+	if err := staged.publish(ctx); err != nil {
 		return WriteResult{}, err
 	}
-	if err := reportStaged.publish(); err != nil {
+	if err := reportStaged.publish(ctx); err != nil {
 		return WriteResult{}, err
 	}
 	res := WriteResult{Output: req.Output}

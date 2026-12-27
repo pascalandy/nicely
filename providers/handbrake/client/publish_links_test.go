@@ -29,7 +29,7 @@ func TestQueueHardLinks(t *testing.T) {
 	}
 	// The change time can stay constant within one filesystem tick.
 	time.Sleep(20 * time.Millisecond)
-	if err := publishAll(files, true); err != nil {
+	if err := publishAll(t.Context(), files, true); err != nil {
 		t.Fatal(err)
 	}
 	for _, name := range []string{"a.mkv", "b.mkv"} {

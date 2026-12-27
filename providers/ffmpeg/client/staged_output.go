@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"errors"
 	"os"
 	"path/filepath"
@@ -149,7 +150,7 @@ func (s *stagedOutput) cleanup() {
 	}
 }
 
-func (s *stagedOutput) publish() error {
+func (s *stagedOutput) publish(ctx context.Context) error {
 	if s == nil {
 		return nil
 	}
@@ -164,10 +165,10 @@ func (s *stagedOutput) publish() error {
 	if err := os.Chmod(s.path, s.mode); err != nil {
 		return &RuntimeError{Reason: "could not set ffmpeg output permissions"}
 	}
-	if err := platform.PublishStaged(platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
+	if err := platform.PublishStaged(ctx, platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
 		return err
 	}
 	s.moved = true
-	_ = os.RemoveAll(s.stageDir)
+	platform.CleanupStage(ctx, s.stageDir)
 	return nil
 }

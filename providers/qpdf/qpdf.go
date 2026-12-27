@@ -12,6 +12,7 @@ import (
 	"github.com/pascalandy/nicely/providers/qpdf/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/tui"
 )
@@ -98,6 +99,11 @@ func handler(plan prepare, writes bool) provider.Handler {
 			if r.err != nil {
 				return r.failure(r.err)
 			}
+			var err error
+			ctx, err = platform.PrepareOutputs(ctx, []string{r.output, r.pass1})
+			if err != nil {
+				return r.failure(err)
+			}
 			if err := c.CheckProgram(ctx); err != nil {
 				return r.failure(err)
 			}
@@ -124,7 +130,7 @@ func handler(plan prepare, writes bool) provider.Handler {
 		if len(result.warnings) != 0 {
 			outcome.Warnings = []contract.Problem{r.warning(result.warnings)}
 		}
-		return outcome
+		return provider.PublicationWarnings(ctx, call, outcome)
 	}
 }
 

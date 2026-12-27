@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"crypto/rand"
 	"errors"
 	"os"
@@ -105,7 +106,7 @@ func (s *stagedOutput) preparePublish() (int64, error) {
 	return info.Size(), nil
 }
 
-func (s *stagedOutput) publish(allowOverwrite bool) (int64, error) {
+func (s *stagedOutput) publish(ctx context.Context, allowOverwrite bool) (int64, error) {
 	size, err := s.preparePublish()
 	if err != nil {
 		return 0, err
@@ -114,7 +115,7 @@ func (s *stagedOutput) publish(allowOverwrite bool) (int64, error) {
 	if allowOverwrite {
 		f.Before = s.before
 	}
-	if err := platform.PublishStaged(f); err != nil {
+	if err := platform.PublishStaged(ctx, f); err != nil {
 		return 0, publishError(err, allowOverwrite)
 	}
 	s.moved = true
@@ -129,7 +130,7 @@ func publishError(err error, allowOverwrite bool) error {
 	return errors.Join(&RuntimeError{Reason: "could not publish handbrake output"}, err)
 }
 
-func publishAll(outputs []*stagedOutput, allowOverwrite bool) error {
+func publishAll(ctx context.Context, outputs []*stagedOutput, allowOverwrite bool) error {
 	files := make([]platform.StagedFile, 0, len(outputs))
 	for _, s := range outputs {
 		if _, err := s.preparePublish(); err != nil {
@@ -141,7 +142,7 @@ func publishAll(outputs []*stagedOutput, allowOverwrite bool) error {
 		}
 		files = append(files, f)
 	}
-	if err := platform.PublishStaged(files...); err != nil {
+	if err := platform.PublishStaged(ctx, files...); err != nil {
 		return publishError(err, allowOverwrite)
 	}
 	for _, s := range outputs {

@@ -8,6 +8,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/pascalandy/nicely/sdk/platform"
+
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/runner"
@@ -65,7 +67,7 @@ func (c *Client) Compose(ctx context.Context, req ComposeReq) (RenderResult, err
 	if err != nil {
 		return RenderResult{}, err
 	}
-	defer staged.cleanup()
+	defer platform.CleanupStage(ctx, staged.dir)
 
 	args, err := BuildCommonArgs(req.Common, staged.path, false)
 	if err != nil {
@@ -115,7 +117,7 @@ func (c *Client) Render(ctx context.Context, req RenderReq) (RenderResult, error
 	if err != nil {
 		return RenderResult{}, err
 	}
-	defer staged.cleanup()
+	defer platform.CleanupStage(ctx, staged.dir)
 
 	stagedSpec, err := spec.WriteStagedSpec(staged.path, req.Common)
 	if err != nil {
@@ -145,7 +147,7 @@ func (c *Client) executeRender(ctx context.Context, opts CommonOpts, target Outp
 	if err != nil {
 		return RenderResult{}, err
 	}
-	size, err := staged.publish()
+	size, err := staged.publish(ctx)
 	if err != nil {
 		return RenderResult{}, err
 	}

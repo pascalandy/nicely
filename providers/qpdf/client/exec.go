@@ -242,7 +242,7 @@ func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, opts write
 			return WriteResult{}, err
 		}
 	}
-	if err := staged.publish(); err != nil {
+	if err := staged.publish(ctx); err != nil {
 		return WriteResult{}, err
 	}
 	return result, nil

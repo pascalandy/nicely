@@ -167,7 +167,7 @@ func (c *Client) Encode(ctx context.Context, req EncodeReq) (EncodeResult, error
 	if err != nil {
 		return EncodeResult{}, err
 	}
-	size, err := staged.publish(req.Force)
+	size, err := staged.publish(ctx, req.Force)
 	if err != nil {
 		return EncodeResult{}, err
 	}
