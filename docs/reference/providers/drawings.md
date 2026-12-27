@@ -12,4 +12,5 @@ This page is part of [First-party providers](../providers.md).
 | `potrace` | external | `potrace` | none | none | Trace black and white bitmaps into vector files, multipage documents, or smooth gray images | Distilled; verified with `just distill verify` |
 | `qrencode` | external | `qrencode` | none | none | Make QR Codes and Micro QR Codes as image files or terminal text, and split data over several codes | Distilled; verified with `just distill verify` |
 | `resvg` | external | `resvg` | none | none | Render SVG pages and objects as PNG, measure bounds and rendering time, and list fonts | Distilled; verified with `just distill verify` |
+| `svgo` | external | `svgo`, `node` | none | none | Optimize SVG files and folders, encode data URIs, and list plugins | Distilled; verified with `just distill verify` |
 | `zbar` | external | `zbarimg` | none | none | Read QR codes and barcodes from local images, and extract the raw payload of a code | Distilled; verified with `just distill verify` |
