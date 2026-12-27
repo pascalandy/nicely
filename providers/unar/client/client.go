@@ -68,7 +68,7 @@ func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contra
 		defer func() { _ = os.RemoveAll(stage) }()
 		dest = stage
 	}
-	args, ok := arguments(c, dest)
+	args, ok := arguments(ctx, c, dest)
 	if !ok {
 		return Result{}, refusal(c, Invalid)
 	}
@@ -91,9 +91,9 @@ func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contra
 	return publish(ctx, c, dest)
 }
 
-func arguments(c provider.Call, dest string) ([]string, bool) {
+func arguments(ctx context.Context, c provider.Call, dest string) ([]string, bool) {
 	f := c.Flags
-	if platform.CheckRegularInput(c.Args[0]) != nil || !intact(c.Args[0]) || c.Path == "unar extract" && c.Args[1] == "" {
+	if platform.CheckRegularInput(c.Args[0]) != nil || !intact(ctx, c.Args[0], f["no-recursion"] != "true") || c.Path == "unar extract" && c.Args[1] == "" {
 		return nil, false
 	}
 	policy := "-s"
