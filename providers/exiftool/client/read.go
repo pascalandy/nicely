@@ -96,7 +96,11 @@ func (c Client) Read(ctx context.Context, call provider.Call, q Query) ([]File, 
 	if err := q.check(); err != nil {
 		return nil, err
 	}
-	return c.records(ctx, call, q.name(), args)
+	files, err := c.records(ctx, call, q.name(), args)
+	if err == nil && !q.Recurse && len(q.Inputs) > 0 && len(files) == 0 {
+		return nil, runtimeError(q.name())
+	}
+	return files, err
 }
 
 // records decodes one JSON answer. ExifTool puts the error of a file in its record.
@@ -109,6 +113,9 @@ func (c Client) records(ctx context.Context, call provider.Call, input string, a
 	decoder := json.NewDecoder(bytes.NewReader(ended.Stdout))
 	decoder.UseNumber()
 	if err := decoder.Decode(&records); err != nil && (err != io.EOF || ended.Exit == 0 && len(bytes.TrimSpace(ended.Stdout)) > 0) {
+		return nil, runtimeError(input)
+	}
+	if _, err := decoder.Token(); err != io.EOF {
 		return nil, runtimeError(input)
 	}
 	files := []File{}

@@ -52,12 +52,16 @@ func DamagedFile(t *testing.T, p provider.Provider, command string, whole []byte
 }
 
 func checkDamage(t *testing.T, p provider.Provider, command string, c FileCase, success bool) error {
+	return checkFile(t, p, command, c, success, contract.Verdict{})
+}
+
+func checkFile(t *testing.T, p provider.Provider, command string, c FileCase, success bool, want contract.Verdict) error {
 	call := c.Call
 	if call.Path != command || p.Handlers[command] == nil || len(c.Protected) == 0 {
 		return fmt.Errorf("expected handler call for %q and protected paths", command)
 	}
-	if !success && c.Refusal != (contract.Verdict{}) {
-		return checkRefusal(t.Context(), p, call, c.Refusal, c.Protected)
+	if !success && want == (contract.Verdict{}) && c.Refusal != (contract.Verdict{}) {
+		return checkRefusal(t.Context(), p, c.Call, c.Refusal, c.Protected)
 	}
 	m, err := contract.ParseManifest(p.Manifest, "")
 	if err != nil {
@@ -72,6 +76,9 @@ func checkDamage(t *testing.T, p provider.Provider, command string, c FileCase, 
 	v, err := refusalVerdict(m.Registry(), out)
 	if err != nil {
 		return err
+	}
+	if want != (contract.Verdict{}) && v != want {
+		return fmt.Errorf("diagnostic returned %+v, want %+v", v, want)
 	}
 	if (v.Exit == 0) != success {
 		return fmt.Errorf("file acceptance: got %+v, want success=%t", v, success)

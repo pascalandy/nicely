@@ -14,6 +14,7 @@ Use `ncly pdfcpu` when a user wants a changed PDF, or facts about one. It needs 
 - Change the shape: `ncly pdfcpu rotate`, `ncly pdfcpu resize`, `ncly pdfcpu zoom`, `ncly pdfcpu crop`, and `ncly pdfcpu boxes add` for a print shop
 - Print: `ncly pdfcpu nup` saves paper, `ncly pdfcpu booklet` folds, and `ncly pdfcpu grid` gives an overview. `ncly pdfcpu poster`, `ncly pdfcpu ndown`, and `ncly pdfcpu cut` spread a large page over small paper
 - Make a PDF: `ncly pdfcpu import` for images, and `ncly pdfcpu create` for a JSON description
+- Supply a nonempty image to `ncly pdfcpu import`. An empty file has no picture to import
 - Mark pages: `ncly pdfcpu stamp add` draws over the content, and `ncly pdfcpu watermark add` behind it
 - Take parts out: `ncly pdfcpu extract`, `ncly pdfcpu images list`, and `ncly pdfcpu attachments extract`
 - Fill forms: run `ncly pdfcpu form export`, edit the values, then run `ncly pdfcpu form fill`. For many people, use `ncly pdfcpu form multifill` with a CSV file whose header holds the field names

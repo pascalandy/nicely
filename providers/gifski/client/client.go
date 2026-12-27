@@ -63,6 +63,15 @@ func (r Request) checkPaths() error {
 		if err := platform.CheckRegularInput(path); err != nil {
 			return invalid("input", "%s", err)
 		}
+		if r.Video {
+			info, err := os.Stat(path)
+			if err != nil {
+				return invalid("input", "%s", err)
+			}
+			if info.Size() == 0 {
+				return &InputError{Code: CodeVideoInvalid, Path: path}
+			}
+		}
 		if err := platform.CheckDistinctPaths(path, r.Output); err != nil {
 			return invalid("output", "%s", err)
 		}

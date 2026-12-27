@@ -10,7 +10,7 @@ import (
 )
 
 // guardHelpers names the kit function that each kind of guard file calls.
-var guardHelpers = map[string]string{"writer": "CompetingWriter", "damage": "DamagedFile", "linked": "LinkedOutput", "private": "PrivateOutput"}
+var guardHelpers = map[string]string{"writer": "CompetingWriter", "damage": "DamagedFile", "linked": "LinkedOutput", "private": "PrivateOutput", "results": "RequiresAll", "diagnostic": "Diagnostic"}
 
 // guardCommands returns the commands that a guard file always checks.
 // The coverage test and the limits of its baseline share it, so that they agree on what counts.

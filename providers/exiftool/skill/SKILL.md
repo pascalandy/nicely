@@ -9,6 +9,7 @@ ExifTool 13.68 or newer and Perl are required. Both are free and need no account
 Each writing command saves a new file and keeps its input. It refuses an existing output without `--force` or a typed yes.
 
 - Use `ncly exiftool read` first, to learn which group holds a tag, such as `IFD0:Artist`
+- A read of named files needs a metadata record. An empty folder search can return no records
 - Use `ncly exiftool export` for a report on many files, `format` for one line per file, and `plot` for a chart of numbers
 - Use `ncly exiftool strip` before sharing a photo. It keeps the orientation and the color profile, unless `--everything` is set
 - Use `ncly exiftool strip --group GPS` to remove only the GPS position. The names of places, such as `City`, stay

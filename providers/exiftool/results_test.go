@@ -145,3 +145,12 @@ func TestEarlyChange(t *testing.T) {
 		})
 	}
 }
+
+func TestReadEmptySearch(t *testing.T) {
+	dir := t.TempDir()
+	installFake(t, "echo '[]'")
+	c := provider.Call{Path: "exiftool read", Args: []string{dir}, Flags: flags("recurse", "true"), JSON: true, Printer: testPrinter(t)}
+	if got := verdict(t, c); got.Exit != 0 {
+		t.Fatalf("empty folder: %+v", got)
+	}
+}

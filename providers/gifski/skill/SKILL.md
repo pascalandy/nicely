@@ -8,6 +8,7 @@ description: Make an animated GIF of high quality from a local video, a screen r
 gifski is a free, local GIF encoder. It needs no account or key. Version 1.34.0 or newer of `gifski` is required. `convert` also needs `ffprobe`, which comes with FFmpeg.
 
 - Use `ncly gifski convert` to turn a video or a screen recording into a GIF
+- An empty video fails with `GIFSKI_VIDEO_INVALID` before the program reads it
 - Use `ncly gifski animate` to turn 2 PNG images or more into a GIF. The images need one size. They are sorted by name unless you ask to keep your order
 - A GIF is large. To get a smaller file, reduce the width first, then the frame rate, then the quality
 - Run `--dry-run` first. It makes the same GIF in a temporary folder, so `expected_bytes` lets you compare settings. It takes as long as the real run

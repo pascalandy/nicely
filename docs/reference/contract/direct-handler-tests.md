@@ -80,3 +80,22 @@ The run must succeed under umask 077 and create that output.
 Every file and folder in it must exclude group and other permissions.
 Use a serial test because the process shares one umask.
 Declare the case in `TestPrivateGuard` in `private_guard_test.go`.
+
+## Required results
+
+Use `providertest.RequiresAll` when a successful program must return one result for each requested item.
+Pass the complete list of results and a setup function that installs a fresh fake.
+Keep the request fixed and return only the supplied results from the fake.
+The complete list must succeed.
+The kit omits each result in turn, then all results.
+Each incomplete run must fail without changing protected paths.
+Declare the case directly in `TestResultsGuard` in `results_guard_test.go`.
+
+## Program diagnostics
+
+Use `providertest.Diagnostic` with a known diagnostic and its expected verdict.
+Setup installs a failing fake that prints the supplied message and returns a fresh file case.
+An unknown message must give `RUNTIME`.
+The known message must give its declared code and exit, even after an unrelated line.
+Each refusal preserves the protected paths.
+Declare the case directly in `TestDiagnosticGuard` in `diagnostic_guard_test.go`.

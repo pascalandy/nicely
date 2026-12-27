@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strconv"
+	"strings"
 )
 
 // modelFiles counts the files that hold the stored answers of describegpt.
@@ -44,7 +45,7 @@ func (j *job) modelDelete() (Result, error) {
 }
 
 // forgotten is a line of describegpt --forget for one phase (sources/qsv-failures.txt).
-var forgotten = regexp.MustCompile(`(?m)^(?:(Removed the cached)|No cached) [A-Z][a-z]+ answer`)
+var forgotten = regexp.MustCompile(`(?m)^(?:(Removed the cached)|No cached) ([A-Z][a-z]+) answer\b`)
 
 // modelForget tries the deletion on a private copy of the stored answers first, because qsv has no list of them.
 func (j *job) modelForget() (Result, error) {
@@ -75,13 +76,22 @@ func (j *job) modelForget() (Result, error) {
 			return 0, err
 		}
 		found := forgotten.FindAllSubmatch(end.Stderr, -1)
+		expected := map[string]bool{j.req.Args["phase"]: true}
+		if expected["all"] {
+			expected = map[string]bool{"dictionary": true, "description": true, "tags": true}
+		}
 		removed := 0
 		for _, m := range found {
+			phase := strings.ToLower(string(m[2]))
+			if !expected[phase] {
+				return 0, malformed("report")
+			}
+			delete(expected, phase)
 			if len(m[1]) > 0 {
 				removed++
 			}
 		}
-		if len(found) == 0 {
+		if len(expected) != 0 {
 			return 0, malformed("report")
 		}
 		return removed, nil

@@ -40,8 +40,14 @@ func (c *Client) importable(path, link string) (string, error) {
 // wholeJPEG decodes a JPEG to its end. It leaves the other formats, and the rare kinds that Go cannot decode, to pdfcpu.
 func wholeJPEG(path string) error {
 	data, err := os.ReadFile(path)
-	if err != nil || !bytes.HasPrefix(data, []byte("\xff\xd8\xff")) {
+	if err != nil {
 		return err
+	}
+	if len(data) == 0 {
+		return errors.New("empty image")
+	}
+	if !bytes.HasPrefix(data, []byte("\xff\xd8\xff")) {
+		return nil
 	}
 	_, err = jpeg.Decode(bytes.NewReader(data))
 	var rare jpeg.UnsupportedError
