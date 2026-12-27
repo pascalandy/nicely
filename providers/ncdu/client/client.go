@@ -145,7 +145,7 @@ func (d destination) unchanged() bool {
 	if err != nil || d.found == nil {
 		return errors.Is(err, fs.ErrNotExist) && d.found == nil
 	}
-	return os.SameFile(d.found, now) && now.Size() == d.found.Size() && now.ModTime().Equal(d.found.ModTime())
+	return platform.Unchanged(d.found, now)
 }
 
 // checkOutput refuses an output that is an input or is occupied.

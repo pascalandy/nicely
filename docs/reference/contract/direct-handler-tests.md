@@ -19,3 +19,55 @@ It runs `run` against a real cancellable context and waits for the test's startu
 Once started, it cancels the context with `runner.SignalCause` and waits for `run` to return.
 It checks the returned verdict through `registry` and verifies that every protected path stays unchanged.
 It relies only on `os.Stat` and timers, so it behaves the same on Linux and macOS without FIFOs or socket deadlines.
+
+## Competing writers
+
+Use `providertest.CompetingWriter(t, p, command, filename, setup)` for commands that publish one file.
+Give a base filename with the required extension.
+For each case, setup installs a successful fake and returns a fresh call for the supplied output path.
+Insert the supplied shell fragment before the fake does its work.
+The kit checks that an undisturbed forced replacement succeeds.
+It also runs the linked output checks below.
+It then creates the destination during work, with and without force.
+It also edits an existing destination in place, preserving size and modification time.
+Each disturbed run must fail, keep the other writer's bytes and leave no staging files beside the destination.
+
+## Damaged files
+
+Use `providertest.DamagedFile` with a complete fixture and a fresh handler call for each variant.
+Pass the supplied bytes as input or as the complete output of a fake that exits successfully.
+The intact case must succeed.
+The kit tests empty data, two cuts and trailing junk.
+For each rejected variant, the call must fail and keep the protected paths unchanged.
+Supply a refusal verdict to require the same refusal during preparation and execution.
+For formats that permit trailing bytes or partial data, give a reason for each exception.
+The corresponding variant must then succeed.
+
+## First-party coverage
+
+Use `writer_guard_test.go`, `damage_guard_test.go` or `linked_guard_test.go`.
+Declare cases directly in `TestWriterGuard`, `TestDamageGuard` or `TestLinkedGuard` with the literal command path.
+The repository checks runnable commands with user writes, undeclared effects, or file operands.
+The manifest has no file type, so the check recognizes common file names in arguments and flags.
+Review other names for file semantics.
+The baseline lists exact commands that still need fixtures.
+New gaps and obsolete entries fail the test.
+In the baseline, `writer` needs an isolated destination and fake tool.
+An `input` needs a complete fixture and a decision about which variants its format permits.
+
+## Linked output folders
+
+Use `providertest.LinkedOutput` for a command that creates a file in a supplied folder.
+The kit tries a plain folder and a symlink followed by `..`.
+The lexical parent is read-only and holds a file with the same name.
+Append the filename without cleaning the path.
+The dry run must leave both folders unchanged.
+The run must create the named file in the physical parent and leave the lexical parent unchanged.
+
+## Creation permissions
+
+Use `providertest.PrivateOutput(t, p, command, call, path)` with an absent file or tree.
+The run must succeed under umask 077 and create that output.
+Every file and folder in it must exclude group and other permissions.
+Use a serial test because the process shares one umask.
+Declare the case in `TestPrivateGuard` in `private_guard_test.go`.

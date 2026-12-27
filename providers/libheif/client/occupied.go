@@ -38,13 +38,13 @@ func (r Request) neighbors() (map[string]fs.FileInfo, error) {
 	return found, nil
 }
 
-// unchanged reports whether a path still holds the same file with the same mode, or still nothing.
+// unchanged reports whether a path still holds the same file with unchanged metadata, or still nothing.
 func unchanged(path string, was fs.FileInfo) bool {
 	now, err := os.Lstat(path)
 	if was == nil {
 		return errors.Is(err, fs.ErrNotExist)
 	}
-	return err == nil && os.SameFile(was, now) && was.Mode() == now.Mode()
+	return err == nil && platform.Unchanged(was, now)
 }
 
 // allow stops at an occupied path that the caller did not allow to replace.

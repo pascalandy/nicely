@@ -218,7 +218,7 @@ func changed(path string, force bool, was fs.FileInfo) error {
 	if !force || was == nil && now == nil {
 		return nil
 	}
-	if was == nil || now == nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime()) {
+	if was == nil || now == nil || !platform.Unchanged(was, now) {
 		return errChanged
 	}
 	return nil

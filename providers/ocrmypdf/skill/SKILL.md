@@ -6,6 +6,7 @@ description: Make a scan searchable, save recognized text, strip invisible OCR, 
 # OCRmyPDF
 
 Use `ncly ocrmypdf process` for one local PDF or image. It runs offline without an account, key or payment. Install OCRmyPDF, Tesseract with the requested language data, Ghostscript, unpaper and pngquant.
+An empty file fails preparation before the converter starts.
 
 - Choose OCR for scans. Select pages or straighten them first. A sidecar holds newly recognized text only
 - Skip existing text to keep it, redo an old OCR layer, or force recognition to rasterize the page. Strip removes invisible text without recognizing it

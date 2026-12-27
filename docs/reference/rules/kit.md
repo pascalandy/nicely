@@ -1,7 +1,7 @@
 # Test kit
 
 The [core rule index](README.md) lists SDK checks by owner.
-This part holds rules S09 to S18 for `sdk/providertest/`.
+This part holds rules S09 to S18 and K01 to K05 for `sdk/providertest/`.
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
@@ -15,6 +15,11 @@ This part holds rules S09 to S18 for `sdk/providertest/`.
 | S16 | Build the host, the provider, and the fake child from Go source | [providertest.go][kit], [fake/main.go][fake] | [build.go][kit-build], [kit test][kit-test] |
 | S17 | Copy each program to its run location, and never hard-link it | [providertest.go][kit] | Prose only |
 | S18 | Each failure of the kit names the file, the missing link, and the fix | [providertest.go][kit] | [Kit test][kit-test], partial: its negative fixtures |
+| K01 | A competing writer keeps its output during a forced replacement or creation | [Direct handler tests](../contract/direct-handler-tests.md) | [Writer](../../../sdk/providertest/writer.go), [Writer test](../../../sdk/providertest/writer_test.go) |
+| K02 | Refuse damaged files unless the format permits that variant | [Direct handler tests](../contract/direct-handler-tests.md) | [Damage](../../../sdk/providertest/damage.go), [Damage test](../../../sdk/providertest/damage_test.go) |
+| K03 | Each first-party file command needs a disturbance case | [Direct handler tests](../contract/direct-handler-tests.md) | [Coverage](../../../tools/cmd/plan/file_coverage_test.go), partial: review file operands with unusual names |
+| K04 | Publish through the physical parent after a symlink | [Direct handler tests](../contract/direct-handler-tests.md) | [Linked output](../../../sdk/providertest/linked.go), [Linked test](../../../sdk/providertest/linked_test.go) |
+| K05 | A private umask limits new files and folders | [Direct handler tests](../contract/direct-handler-tests.md) | [Permissions](../../../sdk/providertest/private.go), [Permissions test](../../../sdk/providertest/private_test.go) |
 
 [kit]: ../../../sdk/providertest/providertest.go
 [kit-build]: ../../../sdk/providertest/build.go

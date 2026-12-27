@@ -102,7 +102,7 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 		if statErr != nil && !errors.Is(statErr, fs.ErrNotExist) {
 			return 0, statErr
 		}
-		if statErr != nil || !unchanged(old, current) {
+		if statErr != nil || !Unchanged(old, current) {
 			return 0, &os.PathError{Op: "replace", Path: o.Path, Err: ErrOutputChanged}
 		}
 		err = root.Rename(copyName, name)
@@ -118,10 +118,10 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 	return size, nil
 }
 
-// unchanged reports whether a file is still as it was at an earlier look. The inode alone misses a
+// Unchanged reports whether a file is still as it was at an earlier look. The inode alone misses a
 // write in place, and a new file that got the inode of the old one. The change time alone catches both,
 // even with the same size and modification time. The other fields serve a file system without it.
-func unchanged(old, current fs.FileInfo) bool {
+func Unchanged(old, current fs.FileInfo) bool {
 	return os.SameFile(old, current) && old.Mode() == current.Mode() && old.Size() == current.Size() &&
 		old.ModTime().Equal(current.ModTime()) && changeTime(old) == changeTime(current)
 }

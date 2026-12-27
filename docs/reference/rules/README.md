@@ -21,7 +21,7 @@ A card that adds a check moves its rule up, as D068 says.
 | [landing.md](landing.md) | D27 to D46 of `dev-preferences.md`: reviews, merges, stacks, UATs, and releases |
 | [principles.md](principles.md) | P01 to P32 of `principles.md` |
 | [sdk.md](sdk.md) | S01 to S08 and S19 to S26: contract, provider, repository, and i18n. S52 to S53: owned runs and results. S54 to S55: publication. S66: update environments. S71: dry runs. S72: PDF outputs |
-| [kit.md](kit.md) | S09 to S18: the provider test kit |
+| [kit.md](kit.md) | S09 to S18 and K01 to K05: the provider test kit |
 | [documentation.md](documentation.md) | S65: pinned documentation |
 | [models.md](models.md) | S56 to S58: the TLC runner |
 | [acceptance.md](acceptance.md) | S59: acceptance cases of the kit |

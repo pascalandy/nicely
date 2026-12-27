@@ -130,7 +130,7 @@ func (res Result) changed(r Request) error {
 	if !r.Force || was == nil && errors.Is(err, fs.ErrNotExist) {
 		return nil
 	}
-	if err != nil || was == nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime()) {
+	if err != nil || was == nil || !platform.Unchanged(was, now) {
 		return errChanged
 	}
 	return nil

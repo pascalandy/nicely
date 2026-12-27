@@ -238,7 +238,7 @@ func unchanged(path string, before os.FileInfo) bool {
 	if err != nil || before == nil {
 		return before == nil && errors.Is(err, os.ErrNotExist)
 	}
-	return os.SameFile(now, before) && now.Size() == before.Size() && now.ModTime().Equal(before.ModTime()) && now.Mode() == before.Mode()
+	return platform.Unchanged(before, now)
 }
 
 // publish puts the checked copy at its destination, unless another program changed the input or the output meanwhile.
@@ -252,7 +252,7 @@ func (j *job) publish() (int64, error) {
 			return errors.New("the copy differs from the checked file")
 		}
 		now, err := os.Stat(j.Input)
-		if err != nil || !os.SameFile(now, j.before) || now.Size() != j.before.Size() || !now.ModTime().Equal(j.before.ModTime()) {
+		if err != nil || !platform.Unchanged(j.before, now) {
 			return platform.ErrOutputChanged
 		}
 		if j.Output != j.Input && !unchanged(j.Output, j.target) {

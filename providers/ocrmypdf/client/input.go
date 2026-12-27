@@ -11,7 +11,7 @@ import (
 // Leave other image formats and document semantics to the upstream decoder.
 func checkInput(path string) error {
 	data, err := os.ReadFile(path)
-	if err != nil {
+	if err != nil || len(data) == 0 {
 		return ErrInvalid
 	}
 	if bytes.HasPrefix(data, []byte("%PDF-")) && !validPDF(data) {

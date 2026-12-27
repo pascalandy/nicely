@@ -56,19 +56,7 @@ func checkRefusal(ctx context.Context, p provider.Provider, call provider.Call, 
 		return err
 	}
 	for _, mode := range []string{"dry_run", "run"} {
-		c := call
-		c.Args = slices.Clone(call.Args)
-		c.Flags = map[string]string{}
-		maps.Copy(c.Flags, call.Flags)
-		if mode == "dry_run" {
-			c.Flags["dry-run"] = "true"
-		}
-		c.Lists = make(map[string][]string, len(call.Lists))
-		for key, values := range call.Lists {
-			c.Lists[key] = slices.Clone(values)
-		}
-		c.JSON, c.Mode = true, contract.NonInteractive
-		c.Stdin, c.Stdout, c.Stderr = strings.NewReader(""), io.Discard, io.Discard
+		c := machineCall(call, mode == "dry_run")
 		out := handler(ctx, c)
 		got, err := refusalVerdict(registry, out)
 		if err != nil {
@@ -101,4 +89,21 @@ func refusalVerdict(r contract.Registry, out contract.Outcome) (v contract.Verdi
 	}()
 	answer := r.Finish(out, func(code contract.Code) contract.Problem { return contract.Problem{Code: code} })
 	return answer.Verdict, nil
+}
+
+func machineCall(call provider.Call, dry bool) provider.Call {
+	c := call
+	c.Args = slices.Clone(call.Args)
+	c.Flags = map[string]string{}
+	maps.Copy(c.Flags, call.Flags)
+	if dry {
+		c.Flags["dry-run"] = "true"
+	}
+	c.Lists = make(map[string][]string, len(call.Lists))
+	for key, values := range call.Lists {
+		c.Lists[key] = slices.Clone(values)
+	}
+	c.JSON, c.Mode = true, contract.NonInteractive
+	c.Stdin, c.Stdout, c.Stderr = strings.NewReader(""), io.Discard, io.Discard
+	return c
 }
