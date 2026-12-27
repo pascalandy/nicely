@@ -105,7 +105,7 @@ func Mask(ctx context.Context, c provider.Call, manifest []byte, r Request) (Res
 	if err := out.Check(); err != nil {
 		return result, destination(err)
 	}
-	p := wrap.Program{Name: "deface", Manifest: manifest, Input: r.Input, Env: map[string]string{"LC_ALL": "C", "IMAGEIO_NO_INTERNET": "1", "IMAGEIO_FFMPEG_EXE": ""}}
+	p := wrap.Program{Name: "deface", Manifest: manifest, Input: r.Input, DiscardStdout: true, Env: map[string]string{"LC_ALL": "C", "IMAGEIO_NO_INTERNET": "1", "IMAGEIO_FFMPEG_EXE": ""}}
 	if _, problem := wrap.Check(ctx, c, p); problem != nil {
 		return result, &Failure{Problem: problem}
 	}
