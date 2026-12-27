@@ -2,7 +2,7 @@ format_version = 1
 contract_version = 1
 [tool]
 requested = "darktable-cli"
-public_name = "darktable-cli"
+public_name = "darktablecli"
 executable = "darktable-cli"
 version = "5.6.2"
 

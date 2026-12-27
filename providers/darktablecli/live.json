@@ -19,7 +19,6 @@
           "Job": "export",
           "ID": "export",
           "Args": [
-            "cli",
             "export",
             "in.png",
             "out.jpg",
@@ -43,7 +42,6 @@
           "Job": "export",
           "ID": "width",
           "Args": [
-            "cli",
             "export",
             "in.png",
             "out.jpg",
@@ -68,7 +66,6 @@
           "Job": "export",
           "ID": "height",
           "Args": [
-            "cli",
             "export",
             "in.png",
             "out.jpg",
@@ -93,7 +90,6 @@
           "Job": "export",
           "ID": "xmp",
           "Args": [
-            "cli",
             "export",
             "in.png",
             "out.png",
@@ -119,7 +115,6 @@
           "Job": "export",
           "ID": "icc-type",
           "Args": [
-            "cli",
             "export",
             "in.png",
             "out.jpg",
@@ -143,7 +138,6 @@
           "Job": "export",
           "ID": "plan",
           "Args": [
-            "cli",
             "export",
             "in.png",
             "out.jpg",
@@ -165,7 +159,6 @@
           "Job": "export",
           "ID": "occupied",
           "Args": [
-            "cli",
             "export",
             "in.png",
             "old.jpg",
@@ -186,7 +179,6 @@
           "Job": "export",
           "ID": "damaged",
           "Args": [
-            "cli",
             "export",
             "cut.png",
             "out.jpg",
@@ -206,7 +198,6 @@
           "Job": "export",
           "ID": "cut-history",
           "Args": [
-            "cli",
             "export",
             "in.png",
             "out.jpg",
@@ -228,7 +219,6 @@
           "Job": "export",
           "ID": "foreign-history",
           "Args": [
-            "cli",
             "export",
             "in.png",
             "out.jpg",
@@ -250,7 +240,6 @@
           "Job": "export",
           "ID": "ok-dng",
           "Args": [
-            "cli",
             "export",
             "ok.dng",
             "out.jpg",
@@ -274,7 +263,6 @@
           "Job": "export",
           "ID": "ok-tiff",
           "Args": [
-            "cli",
             "export",
             "ok.tiff",
             "out.jpg",
@@ -298,7 +286,6 @@
           "Job": "export",
           "ID": "cut-dng",
           "Args": [
-            "cli",
             "export",
             "cut.dng",
             "out.jpg",
@@ -318,7 +305,6 @@
           "Job": "export",
           "ID": "short-tiff",
           "Args": [
-            "cli",
             "export",
             "short.tiff",
             "out.jpg",

@@ -1,54 +1,54 @@
-["darktable-cli.summary"]
+["darktablecli.summary"]
 description = "Provider purpose"
 other = "Export local photos with darktable"
-["darktable-cli.export"]
+["darktablecli.export"]
 description = "Export command"
 other = "Export one photo to JPEG or PNG with optional edits and size limits"
-["darktable-cli.input"]
+["darktablecli.input"]
 description = "Input path"
 other = "Path to a complete DNG, TIFF, JPEG or PNG"
-["darktable-cli.output"]
+["darktablecli.output"]
 description = "Output path"
 other = "Destination ending in .jpg, .jpeg or .png"
-["darktable-cli.width"]
+["darktablecli.width"]
 description = "Maximum width"
 other = "Maximum width in pixels, from 1 to 65535"
-["darktable-cli.height"]
+["darktablecli.height"]
 description = "Maximum height"
 other = "Maximum height in pixels, from 1 to 65535"
-["darktable-cli.profile"]
+["darktablecli.profile"]
 description = "Colour profile"
 other = "Output profile, SRGB (default) or ADOBERGB"
-["darktable-cli.xmp"]
+["darktablecli.xmp"]
 description = "Edit history"
 other = "Path to a darktable version 5 XMP sidecar with edits"
-["darktable-cli.force"]
+["darktablecli.force"]
 description = "Overwrite permission"
 other = "Replace an existing regular file"
-["darktable-cli.invalid"]
+["darktablecli.invalid"]
 description = "Invalid request"
 other = "Cannot export this photo to {{.Path}}"
-["darktable-cli.fix"]
+["darktablecli.fix"]
 description = "Correct the request"
 other = "Check the DNG, TIFF, JPEG or PNG input, destination, optional darktable XMP history, size limits and profile"
-["darktable-cli.failure"]
+["darktablecli.failure"]
 description = "Export failed"
 other = "Darktable could not produce a verified image at {{.Path}}"
-["darktable-cli.inspect"]
+["darktablecli.inspect"]
 description = "Check source"
 other = "Check that darktable can read the photo and apply all requested edits"
-["darktable-cli.conflict"]
+["darktablecli.conflict"]
 description = "Publication conflict"
 other = "Another process changed {{.Path}} during export"
-["darktable-cli.choose"]
+["darktablecli.choose"]
 description = "Resolve conflict"
 other = "Inspect the destination or choose another path"
-["darktable-cli.pending"]
+["darktablecli.pending"]
 description = "Pending image checks"
 other = "Render and verify the image, edits, dimensions and colour profile"
-["darktable-cli.plan"]
+["darktablecli.plan"]
 description = "Planned export"
 other = "Would export the photo to {{.Path}}"
-["darktable-cli.done"]
+["darktablecli.done"]
 description = "Completed export"
 other = "Exported the photo to {{.Path}}"

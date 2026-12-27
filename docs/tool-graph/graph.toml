@@ -311,9 +311,9 @@ command = "sudo pacman -S libheif"
 [tool.darktable-cli]
 kind = "cli"
 collections = ["image"]
-evidence = "provider: `ncly darktable cli`"
+evidence = "provider: `ncly darktablecli`"
 status = "distilled"
-provider = "darktable-cli"
+provider = "darktablecli"
 access = "open"
 
 [tool.darktable-cli.install.linux]

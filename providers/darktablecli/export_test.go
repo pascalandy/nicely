@@ -1,4 +1,4 @@
-package darktable
+package darktablecli
 
 import (
 	"bytes"
@@ -114,7 +114,7 @@ func TestCompetingWriter(t *testing.T) {
 		tool(t, "echo other > out.png\n"+save, rendered(t))
 		v, _ := run(t, call(t, map[string]string{"force": force}, "in.png", "out.png"))
 		data, _ := os.ReadFile("out.png")
-		if v.Lead != "DARKTABLE_CLI_OUTPUT_CONFLICT" || v.Exit != 1 || string(data) != "other\n" {
+		if v.Lead != "DARKTABLECLI_OUTPUT_CONFLICT" || v.Exit != 1 || string(data) != "other\n" {
 			t.Fatal(v, string(data))
 		}
 	}

@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "84018bcfed6e3b9f73721eae138829886c4923d68f60c9169695144e524ec7d6"
+selection_sha256 = "56bac8312d320123f5338cc4cdb477e3a974b7693b5165388ad0d14da9ba70f8"
 
 [[jobs]]
 id = "export"
@@ -11,8 +11,8 @@ class = "command"
 wave = 1
 status = "tested"
 tool_version = "5.6.2"
-evidence = "providers/darktable-cli/live.json:20"
-command = "darktable cli export"
+evidence = "providers/darktablecli/live.json:20"
+command = "darktablecli export"
 owner = "author"
 
 [[jobs]]

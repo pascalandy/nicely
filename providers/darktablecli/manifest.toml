@@ -1,7 +1,6 @@
 format_version = 1
 contract_version = 1
-domain = "darktable"
-name = "cli"
+domain = "darktablecli"
 
 [programs.darktable-cli]
 version = "5.6.2"
@@ -9,29 +8,29 @@ probe = ["--version"]
 install = { pacman = ["sudo", "pacman", "-S", "darktable"] }
 
 [[errors]]
-code = "DARKTABLE_CLI_OUTPUT_CONFLICT"
+code = "DARKTABLECLI_OUTPUT_CONFLICT"
 exit = 1
-commands = ["darktable cli export"]
+commands = ["darktablecli export"]
 modes = ["run"]
 
 [[commands]]
-path = "darktable cli"
-summary = "darktable-cli.summary"
+path = "darktablecli"
+summary = "darktablecli.summary"
 
 [[commands]]
-path = "darktable cli export"
-summary = "darktable-cli.export"
-examples = ["ncly darktable cli export photo.dng print.jpg --width 1200 --dry-run", "ncly darktable cli export photo.jpg web.png --xmp photo.jpg.xmp --icc-type SRGB"]
+path = "darktablecli export"
+summary = "darktablecli.export"
+examples = ["ncly darktablecli export photo.dng print.jpg --width 1200 --dry-run", "ncly darktablecli export photo.jpg web.png --xmp photo.jpg.xmp --icc-type SRGB"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
 requires = { bins = ["darktable-cli"] }
-args = [{ name = "input", required = true, summary = "darktable-cli.input" }, { name = "output", required = true, summary = "darktable-cli.output" }]
+args = [{ name = "input", required = true, summary = "darktablecli.input" }, { name = "output", required = true, summary = "darktablecli.output" }]
 flags = [
- { name = "width", value = "pixels", type = "integer", summary = "darktable-cli.width" },
- { name = "height", value = "pixels", type = "integer", summary = "darktable-cli.height" },
- { name = "icc-type", value = "profile", summary = "darktable-cli.profile" },
- { name = "xmp", value = "file", summary = "darktable-cli.xmp" },
- { name = "force", summary = "darktable-cli.force" },
+ { name = "width", value = "pixels", type = "integer", summary = "darktablecli.width" },
+ { name = "height", value = "pixels", type = "integer", summary = "darktablecli.height" },
+ { name = "icc-type", value = "profile", summary = "darktablecli.profile" },
+ { name = "xmp", value = "file", summary = "darktablecli.xmp" },
+ { name = "force", summary = "darktablecli.force" },
 ]
 [commands.result.schema]
 type = "object"

@@ -1,4 +1,4 @@
-package darktable
+package darktablecli
 
 import (
 	"bytes"
@@ -73,7 +73,7 @@ func source(t *testing.T, w int) []byte { return encode(t, image.NewNRGBA(image.
 
 func call(t *testing.T, flags map[string]string, args ...string) provider.Call {
 	t.Helper()
-	return provider.Call{Path: "darktable cli export", Args: args, Flags: flags, JSON: true, Printer: printer(t)}
+	return provider.Call{Path: "darktablecli export", Args: args, Flags: flags, JSON: true, Printer: printer(t)}
 }
 
 func run(t *testing.T, c provider.Call) (contract.Verdict, map[string]any) {
