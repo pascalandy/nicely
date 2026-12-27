@@ -1671,7 +1671,9 @@ command = "uv tool install xlsx2csv"
 kind = "cli"
 collections = ["spreadsheet"]
 evidence = "brew 4,154"
-status = "candidate"
+status = "distilled"
+provider = "visidata"
+access = "open"
 
 [tool.visidata.install.macos]
 with = "brew"

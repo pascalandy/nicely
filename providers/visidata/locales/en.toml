@@ -1,0 +1,111 @@
+["visidata.summary"]
+description = "VisiData summary text"
+other = "Inspect, sort, export and profile local sheets"
+
+["visidata.input"]
+description = "VisiData input text"
+other = "Local sheet up to 900000 bytes, with a header and data"
+
+["visidata.output"]
+description = "VisiData output text"
+other = "New local output path"
+
+["visidata.column"]
+description = "VisiData column text"
+other = "Zero-based column index"
+
+["visidata.row"]
+description = "VisiData row text"
+other = "Zero-based data row index"
+
+["visidata.log"]
+description = "VisiData log text"
+other = "VDX file with column moves and sorts"
+
+["visidata.force"]
+description = "VisiData force text"
+other = "Replace a regular output file"
+
+["visidata.failed"]
+description = "VisiData failed text"
+other = "VisiData did not produce the expected result."
+
+["visidata.retry"]
+description = "VisiData retry text"
+other = "Check the VisiData version, input and available disk space."
+
+["visidata.saved"]
+description = "VisiData saved text"
+other = "Saved {{.Bytes}} bytes to {{.Path}}"
+
+["visidata.plan"]
+description = "VisiData plan text"
+other = "Would write {{.Path}}"
+
+["visidata.value"]
+description = "VisiData value text"
+other = "{{.Value}}"
+
+["visidata.sheet"]
+description = "VisiData sheet text"
+other = "Read a local sheet as tab-separated text"
+
+["visidata.export"]
+description = "VisiData export text"
+other = "Save a local sheet as the format named by the output extension"
+
+["visidata.cell"]
+description = "VisiData cell text"
+other = "Read a cell by zero-based column and data row"
+
+["visidata.replay"]
+description = "VisiData replay text"
+other = "Replay safe VDX moves and sorts on a local sheet"
+
+["visidata.options"]
+description = "VisiData options text"
+other = "List built-in options with values, defaults and descriptions before loading user settings"
+
+["visidata.profile"]
+description = "VisiData profile text"
+other = "Save a CPU profile of a batch read"
+
+["visidata.error.input"]
+description = "input error for VisiData"
+other = "Invalid local sheet."
+
+["visidata.hint.input"]
+description = "input hint for VisiData"
+other = "Use a supported rectangular file up to 900000 bytes with a header and data. Use UTF-8 without a BOM, tabs or line breaks in cells."
+
+["visidata.error.coordinates"]
+description = "coordinates error for VisiData"
+other = "The cell is outside the sheet."
+
+["visidata.hint.coordinates"]
+description = "coordinates hint for VisiData"
+other = "Count columns and data rows from zero, excluding the header."
+
+["visidata.error.log"]
+description = "log error for VisiData"
+other = "Invalid VDX log."
+
+["visidata.hint.log"]
+description = "log hint for VisiData"
+other = "Use up to 4096 bytes with one go-left, go-right, sort-asc or sort-desc per line. Stay within the columns and include a sort."
+
+["visidata.error.destination"]
+description = "destination error for VisiData"
+other = "Invalid output path."
+
+["visidata.hint.destination"]
+description = "destination hint for VisiData"
+other = "Choose a separate regular file in an existing writable directory."
+
+["visidata.error.format"]
+description = "format error for VisiData"
+other = "This output format is unsupported or would change a cell."
+
+["visidata.hint.format"]
+description = "format hint for VisiData"
+other = "Choose a supported extension such as .tsv or .json and avoid ambiguous separators or padding."

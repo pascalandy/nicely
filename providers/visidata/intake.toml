@@ -1,0 +1,51 @@
+[[facts]]
+kind = "sourced"
+statement = "VisiData runs locally as visidata (also vd). Batch mode suppresses the terminal. It can stream a sheet, save it, return a cursor cell, replay a command log, preplay a BaseSheet command and profile threads. Help, guides and version describe the installation."
+source = "sources/cli.txt"
+revision = "3.5.1"
+read = "Synopsis, replay mode, options and installed entry point"
+
+[[facts]]
+kind = "sourced"
+statement = "The TCP and Unix listeners start servers. HTTP input connects to a server and the message of the day uses a URL cache. Disable startup messages and config with --motd-url= and -N."
+source = "sources/cli.txt"
+revision = "3.5.1"
+read = "Server and transport options, motd.py and --nothing"
+
+[[facts]]
+kind = "inference"
+statement = "Normalize rectangular local data to text cells before saving. VDX permits column navigation and sorting. Other replay commands can invoke code, alter files, prompt or change the sheet shape outside this contract. Display, timing and configuration flags remain internal. Terminal keystrokes are not CLI paths. Reject ambiguous cells and compare complete output because an invalid position can still exit zero. No account, credit, asynchronous job, retry or self-update is needed."
+
+[[experiments]]
+command = "visidata -N --motd-url= -b a.csv -p sort.vdx -o - -of tsv"
+result = "Exit 0. A sort-asc log changed the first data column from z,a to a,z."
+
+[[experiments]]
+command = "visidata -N --motd-url= -b a.csv +1:2 -O -"
+result = "Exit 0 with a no row warning on a two-row sheet. Coordinates start at zero."
+
+[[experiments]]
+command = "visidata -N --motd-url= -b --preplay options-global -p empty.vdx -of tsv"
+result = "Exit 0. The options sheet has option, global_value, default and description columns."
+
+[[experiments]]
+command = "visidata -N --motd-url= -b a.csv --profile -o -"
+result = "Exit 0, TSV on stdout and a 57357-byte vd.pyprof in the working directory."
+
+[[facts]]
+kind = "sourced"
+statement = "The local -f loaders and -of savers are selected by extension. SQLite and rec open a subsheet. The CLI reports missing openpyxl, pyarrow, numpy or lxml for the excluded conversions. A pipe inside PSV or Markdown adds a column. Fixed and Markdown pad cells. Compare complete output against source values and reject ambiguous cells."
+source = "sources/cli.txt"
+revision = "3.5.1"
+read = "SUPPORTED SOURCES, EXAMPLES and local loader, saver and delimiter trials"
+
+[[experiments]]
+command = "visidata -N --motd-url= -b -f csv space.csv --csv-skipinitialspace=False -of tsv -o -"
+result = "Exit 0. A space before x was preserved. The provider rejects a leading BOM before either mode."
+
+[[facts]]
+kind = "sourced"
+statement = "Use the installed sqlite3 only for SQLite, in safe read-only mode. Check the table count and storage types before loading and compare the complete table with the VisiData sheet."
+source = "sources/cli.txt"
+revision = "3.55.0"
+read = "sqlite3 --version and typeof(a) on a mixed text and BLOB fixture"

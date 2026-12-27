@@ -1,0 +1,11 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "366509ebaac6eab1e9c5db5619127a84ea8d89b1681880080a88055a77bd1b32"
+request = "all"
+previous_sha256 = "7ca8faf380df95718305ff1b855a0e8fbb0dd4efd1738148473391305b37835b"
+approval = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["sheet", "export", "cell", "replay", "options", "profile", "read-tsv", "read-json", "read-jsonl", "read-psv", "read-usv", "read-jsonla", "read-fixed", "read-toml", "read-sqlite", "read-rec", "read-lsv", "write-csv", "write-json", "write-jsonl", "write-md", "write-html", "write-fixed", "write-usv", "write-psv", "write-lsv", "write-jsonla", "write-rec", "write-sqlite", "write-jira"]

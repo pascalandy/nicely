@@ -1,0 +1,479 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "54a93f16f638ab330bb039e95040caf5840ff05a0109225735d512605365699e"
+
+[[jobs]]
+id = "sheet"
+source = "visidata"
+flags = ["--batch"]
+class = "command"
+wave = 1
+command = "visidata sheet"
+owner = "codex"
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "export"
+source = "visidata"
+flags = ["--output"]
+class = "command"
+wave = 1
+command = "visidata export"
+owner = "codex"
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "cell"
+source = "visidata"
+flags = ["--output-cell"]
+class = "command"
+wave = 1
+command = "visidata cell"
+owner = "codex"
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "replay"
+source = "visidata"
+flags = ["--play"]
+class = "command"
+wave = 1
+command = "visidata replay"
+owner = "codex"
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "options"
+source = "visidata"
+flags = ["--preplay"]
+class = "command"
+wave = 1
+command = "visidata options"
+owner = "codex"
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "profile"
+source = "visidata"
+flags = ["--profile"]
+class = "command"
+wave = 1
+command = "visidata profile"
+owner = "codex"
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "browse"
+source = "visidata"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "interactive"
+source = "visidata"
+flags = ["--interactive"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "guides"
+source = "visidata"
+flags = ["--guides"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "visidata"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "visidata"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "serve"
+source = "visidata"
+flags = ["--server-port"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "socket"
+source = "visidata"
+flags = ["--server-socket"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote"
+source = "visidata"
+flags = ["http"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "motd"
+source = "visidata"
+flags = ["--motd-url"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "read-tsv"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "tsv"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-json"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "json"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-jsonl"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "jsonl"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-psv"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "psv"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-usv"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "usv"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-jsonla"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "jsonla"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-fixed"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "fixed"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-toml"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "toml"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-sqlite"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "sqlite"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-rec"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "rec"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-lsv"
+command = "visidata sheet"
+owner = "codex"
+source = "visidata"
+flags = ["-f", "lsv"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "read-xml"
+source = "visidata"
+flags = ["-f", "xml"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "read-html"
+source = "visidata"
+flags = ["-f", "html"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "write-csv"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "csv"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-json"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "json"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-jsonl"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "jsonl"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-md"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "md"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-html"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "html"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-fixed"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "fixed"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-usv"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "usv"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-psv"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "psv"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-lsv"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "lsv"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-jsonla"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "jsonla"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-rec"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "rec"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-sqlite"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "sqlite"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-jira"
+command = "visidata export"
+owner = "codex"
+source = "visidata"
+flags = ["-of", "jira"]
+class = "command"
+wave = 1
+status = "tested"
+tool_version = "3.5.1"
+evidence = "providers/visidata/live.json"
+
+[[jobs]]
+id = "write-xlsx"
+source = "visidata"
+flags = ["-of", "xlsx"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "write-parquet"
+source = "visidata"
+flags = ["-of", "parquet"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "write-arrow"
+source = "visidata"
+flags = ["-of", "arrow"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "write-npy"
+source = "visidata"
+flags = ["-of", "npy"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
