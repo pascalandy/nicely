@@ -18,7 +18,8 @@ func TestExclusiveMoves(t *testing.T) {
 	}{
 		{"no hard links", nil, unix.EPERM, nil},
 		{"link fallback", unix.ENOSYS, nil, nil},
-		{"no primitive", unix.ENOTSUP, unix.EPERM, unix.EPERM},
+		{"no primitive", unix.ENOTSUP, unix.EPERM, nil},
+		{"vfat", unix.EINVAL, unix.EPERM, nil},
 		{"race", fs.ErrExist, nil, fs.ErrExist},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -71,10 +72,10 @@ func TestStagedRecovery(t *testing.T) {
 				}
 				return os.Rename(a, b)
 			},
-			link: func(string, string) error { return unix.EPERM },
+			link: func(string, string) error { return unix.EIO },
 		}
 		err := ops.publish(t.Context(), []StagedFile{first, second})
-		if !errors.Is(err, unix.EPERM) {
+		if !errors.Is(err, unix.EIO) {
 			t.Fatalf("missing install failure: %v", err)
 		}
 		if e := os.RemoveAll(stage); e != nil {

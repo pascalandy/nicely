@@ -105,10 +105,13 @@ func (m stageMoves) moveNew(from, to string) error {
 			}
 			return nil
 		}
-		if errors.Is(err, unix.ENOTSUP) || errors.Is(err, unix.EOPNOTSUPP) || errors.Is(err, unix.ENOSYS) {
+		// vfat and FUSE without a link operation report EPERM. Exclusive creation still checks directory permissions.
+		if errors.Is(err, unix.EPERM) || errors.Is(err, unix.ENOTSUP) || errors.Is(err, unix.EOPNOTSUPP) || errors.Is(err, unix.ENOSYS) {
+			linkErr := err
 			if err = m.moveReserved(from, to); err == nil {
 				return nil
 			}
+			err = errors.Join(err, linkErr)
 		}
 	}
 	if errors.Is(err, fs.ErrExist) {

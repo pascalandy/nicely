@@ -118,3 +118,12 @@ func TestEmptyReservationRejectsContent(t *testing.T) {
 		t.Fatal("nonempty file matched empty reservation")
 	}
 }
+
+func TestReservationRetainsLinkError(t *testing.T) {
+	dir := t.TempDir()
+	ops := stageMoves{rename: func(string, string) error { return unix.EINVAL }, link: func(string, string) error { return unix.EPERM }}
+	err := ops.moveNew(dir+"/stage", dir+"/missing/out")
+	if !errors.Is(err, unix.EPERM) || !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("want link and reservation errors, got %v", err)
+	}
+}
