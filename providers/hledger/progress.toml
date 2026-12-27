@@ -8,450 +8,540 @@ id = "accounts"
 source = "accounts"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger accounts"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "codes"
 source = "codes"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger codes"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "commodities"
 source = "commodities"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger commodities"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "descriptions"
 source = "descriptions"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger descriptions"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "files"
 source = "files"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger files"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "notes"
 source = "notes"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger notes"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "payees"
 source = "payees"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger payees"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "prices"
 source = "prices"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger prices"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "stats"
 source = "stats"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger stats"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "tags"
 source = "tags"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger tags"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "print"
 source = "print"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger print"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "aregister"
 source = "aregister"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger aregister"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "register"
 source = "register"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger register"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "balancesheet"
 source = "balancesheet"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger balancesheet"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "balancesheetequity"
 source = "balancesheetequity"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger balancesheetequity"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "cashflow"
 source = "cashflow"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger cashflow"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "incomestatement"
 source = "incomestatement"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger incomestatement"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "balance"
 source = "balance"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger balance"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "roi"
 source = "roi"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger roi"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "activity"
 source = "activity"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger activity"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "close"
 source = "close"
 flags = ["--close"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger close"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "rewrite"
 source = "rewrite"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger rewrite"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "check"
 source = "check"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger check"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "diff"
 source = "diff"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger diff"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "run"
 source = "run"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger run"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "import"
 source = "import"
 flags = []
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger import"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "values"
 source = "tags"
 flags = ["--values"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger values"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "reverse"
 source = "prices"
 flags = ["--show-reverse"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger reverse"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "gain"
 source = "balance"
 flags = ["--gain"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger gain"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "budget"
 source = "balance"
 flags = ["--budget"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger budget"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "count"
 source = "balance"
 flags = ["--count"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger count"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "valuechange"
 source = "balance"
 flags = ["--valuechange"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger valuechange"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "clopen"
 source = "close"
 flags = ["--clopen"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger clopen"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "open"
 source = "close"
 flags = ["--open"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger open"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "assign"
 source = "close"
 flags = ["--assign"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger assign"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "assert"
 source = "close"
 flags = ["--assert"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger assert"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "retain"
 source = "close"
 flags = ["--retain"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger retain"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "catchup"
 source = "import"
 flags = ["--catchup"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger catchup"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "new"
 source = "print"
 flags = ["--new"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger new"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "average"
 source = "register"
 flags = ["--average"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger average"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "related"
 source = "register"
 flags = ["--related"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger related"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "match-transaction"
 source = "print"
 flags = ["--match"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger match-transaction"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "match-posting"
 source = "register"
 flags = ["--match"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger match-posting"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "patch"
 source = "rewrite"
 flags = ["--diff"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger patch"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "cashflows"
 source = "roi"
 flags = ["--cashflow"]
 class = "command"
-status = "implemented"
+status = "tested"
 wave = 1
 owner = "author"
 command = "hledger cashflows"
+tool_version = "1.52.4"
+evidence = "providers/hledger/live.json"
 
 [[jobs]]
 id = "commands"
