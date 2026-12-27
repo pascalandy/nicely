@@ -180,6 +180,10 @@ func (p *preparedOutputs) record(path string) {
 func WatchOutput(path string) func() error {
 	before, err := os.Lstat(path)
 	return func() error {
+		// Leave directory operands to the provider's output-name validation.
+		if strings.HasSuffix(path, "/") {
+			return nil
+		}
 		now, statErr := os.Lstat(path)
 		if errors.Is(err, fs.ErrNotExist) && errors.Is(statErr, fs.ErrNotExist) {
 			return nil

@@ -23,7 +23,7 @@ type item struct {
 
 // Inspect every staged entry before creating the destination. Only ordinary
 // files may leave staging. No existing directory component may be a link.
-func publish(ctx context.Context, c provider.Call, stage string) (Result, *contract.Outcome) {
+func publish(ctx context.Context, c provider.Call, stage string, before map[string]os.FileInfo) (Result, *contract.Outcome) {
 	folder := c.Args[1]
 	if info, err := os.Lstat(folder); err == nil && !info.IsDir() || err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return Result{}, refusal(c, Occupied)
@@ -78,6 +78,9 @@ func publish(ctx context.Context, c provider.Call, stage string) (Result, *contr
 			if platform.CheckDistinctPaths(c.Args[0], full) != nil || platform.CheckDistinctPaths(c.Flags["password-file"], full) != nil {
 				return fs.ErrExist
 			}
+			if before != nil && (before[target] == nil || !platform.Unchanged(before[target], info)) {
+				return fs.ErrExist
+			}
 			files = append(files, item{path, target, info})
 			return nil
 		}
@@ -116,9 +119,11 @@ func publish(ctx context.Context, c provider.Call, stage string) (Result, *contr
 		if ctx.Err() != nil || file.write(root) != nil {
 			return Result{}, refusal(c, contract.Runtime)
 		}
-		for j := i + 1; j < len(files); j++ {
-			next := &files[j]
-			next.before = platform.AfterReplace(folder+"/"+next.name, next.before, file.before)
+		if platform.HasLinks(file.before) {
+			for j := i + 1; j < len(files); j++ {
+				next := &files[j]
+				next.before = platform.AfterReplace(folder+"/"+next.name, next.before, file.before)
+			}
 		}
 	}
 	for _, dir := range containers {
@@ -157,6 +162,6 @@ func (f item) write(root *os.Root) error {
 	if err != nil || !platform.Unchanged(current, f.before) {
 		return fs.ErrExist
 	}
-	// stagedreplace: The rooted destination was checked with platform.Unchanged immediately above.
+	// stagedreplace: Compare the pre-probe snapshot during planning, then recheck the rooted file immediately before the move.
 	return root.Rename(name, f.name)
 }

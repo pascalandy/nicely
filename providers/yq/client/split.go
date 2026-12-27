@@ -75,7 +75,7 @@ func publish(files []SplitFile) ([]SplitFile, error) {
 		if err := file.dest.publish(file.data); err != nil {
 			return files[:i], err
 		}
-		if file.dest.was != nil {
+		if platform.HasLinks(file.dest.was) {
 			for j := i + 1; j < len(files); j++ {
 				next := &files[j].dest
 				next.was = platform.AfterReplace(next.path, next.was, file.dest.was)

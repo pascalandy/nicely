@@ -69,7 +69,7 @@ func (c *Client) Extract(req ExtractRequest) (Extracted, error) {
 			return got, err
 		}
 		done.Files, done.Folders, done.Links, done.Bytes = got.files, got.dirs, got.links, got.bytes
-		err = got.occupied(req, protected)
+		err = got.occupied(req, protected, c.before)
 		done.Replaced = len(got.was)
 		return got, err
 	}
@@ -179,7 +179,7 @@ func (r *ExtractRequest) clear(l Listing) error {
 func linked(e Entry) bool { return e.Kind != KindFile && e.Kind != KindFolder }
 
 // occupied finds the files that the new ones replace, before any of them moves.
-func (got *content) occupied(req ExtractRequest, protected []string) error {
+func (got *content) occupied(req ExtractRequest, protected []string, before map[string]os.FileInfo) error {
 	got.was = map[string]fs.FileInfo{}
 	for _, name := range got.names {
 		target := strings.TrimSuffix(req.Folder, "/") + "/" + name
@@ -209,6 +209,9 @@ func (got *content) occupied(req ExtractRequest, protected []string) error {
 		}
 		// A file that another program wrote during the work is not the one that the caller allows to replace.
 		if old, planned := got.before[name]; planned && (old == nil || !platform.Unchanged(old, info)) {
+			return fail(CodeOutputConflict, target)
+		}
+		if before != nil && (before[name] == nil || !platform.Unchanged(before[name], info)) {
 			return fail(CodeOutputConflict, target)
 		}
 		got.was[name] = info

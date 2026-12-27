@@ -45,8 +45,9 @@ func run(pass *analysis.Pass) (any, error) {
 }
 
 type observation struct {
-	base types.Object
-	path string
+	base    types.Object
+	version token.Pos
+	path    string
 }
 type (
 	pair   struct{ a, b observation }
@@ -59,31 +60,24 @@ type (
 type scope struct {
 	info    *types.Info
 	aliases map[types.Object]ast.Expr
+	values  map[types.Object]observation
 	pairs   map[pair]*checks
 }
 
 func check(pass *analysis.Pass, body *ast.BlockStmt, reasons map[int]bool) {
-	s := scope{pass.TypesInfo, map[types.Object]ast.Expr{}, map[pair]*checks{}}
+	s := scope{pass.TypesInfo, map[types.Object]ast.Expr{}, map[types.Object]observation{}, map[pair]*checks{}}
 	ast.Inspect(body, func(n ast.Node) bool {
 		switch x := n.(type) {
 		case *ast.FuncLit:
 			return false
 		case *ast.AssignStmt:
-			for i, lhs := range x.Lhs {
-				if id, ok := lhs.(*ast.Ident); ok {
-					obj := s.info.ObjectOf(id)
-					delete(s.aliases, obj)
-					if len(x.Lhs) == len(x.Rhs) {
-						s.aliases[obj] = x.Rhs[i]
-					}
-				}
-			}
+			s.assign(x.Lhs, x.Rhs)
 		case *ast.ValueSpec:
-			if len(x.Names) == len(x.Values) {
-				for i, id := range x.Names {
-					s.aliases[s.info.Defs[id]] = x.Values[i]
-				}
+			lhs := make([]ast.Expr, len(x.Names))
+			for i, id := range x.Names {
+				lhs[i] = id
 			}
+			s.assign(lhs, x.Values)
 		case *ast.BinaryExpr:
 			if x.Op == token.EQL || x.Op == token.NEQ {
 				s.metadata(x.Pos(), x.X, x.Y)
@@ -176,22 +170,46 @@ func (s scope) metadata(pos token.Pos, x, y ast.Expr) {
 	}
 }
 
-func (s scope) key(e ast.Expr, depth int) observation {
+// Capture every right-hand observation before rebinding any left-hand name.
+// In particular, old := info retains the first observation after info is reassigned.
+func (s scope) assign(lhs, rhs []ast.Expr) {
+	keys := make([]observation, len(lhs))
+	if len(lhs) == len(rhs) {
+		for i, e := range rhs {
+			keys[i] = s.key(e)
+		}
+	}
+	for i, e := range lhs {
+		id, ok := e.(*ast.Ident)
+		if !ok || id.Name == "_" {
+			continue
+		}
+		obj := s.info.ObjectOf(id)
+		delete(s.aliases, obj)
+		if len(lhs) == len(rhs) {
+			s.aliases[obj] = rhs[i]
+		}
+		if keys[i].base == nil {
+			keys[i] = observation{base: obj, version: id.Pos()}
+		}
+		s.values[obj] = keys[i]
+	}
+}
+
+func (s scope) key(e ast.Expr) observation {
 	switch x := ast.Unparen(e).(type) {
 	case *ast.Ident:
 		obj := s.info.ObjectOf(x)
-		if rhs := s.aliases[obj]; rhs != nil && depth > 0 {
-			if k := s.key(rhs, depth-1); k.base != nil {
-				return k
-			}
+		if k, ok := s.values[obj]; ok {
+			return k
 		}
 		return observation{base: obj}
 	case *ast.SelectorExpr:
-		k := s.key(x.X, depth)
+		k := s.key(x.X)
 		k.path += "." + x.Sel.Name
 		return k
 	case *ast.IndexExpr:
-		k := s.key(x.X, depth)
+		k := s.key(x.X)
 		k.path += "[" + types.ExprString(x.Index) + "]"
 		return k
 	}
@@ -199,7 +217,7 @@ func (s scope) key(e ast.Expr, depth int) observation {
 }
 
 func (s scope) record(pos token.Pos, x, y ast.Expr, kind string) {
-	a, b := s.key(x, len(s.aliases)), s.key(y, len(s.aliases))
+	a, b := s.key(x), s.key(y)
 	if a.base == nil || b.base == nil || a == b {
 		return
 	}

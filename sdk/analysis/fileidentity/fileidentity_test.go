@@ -29,6 +29,16 @@ import (
 
 type file = fs.FileInfo
 
+func reassign(path string)bool{
+ info,_:=disk.Lstat(path)
+ old:=info
+ info,_=disk.Lstat(path)
+ return disk.SameFile(old,info)&&old.Size()==info.Size() // want "platform.Unchanged"
+}
+func unchangedAlias(info file)bool{
+ old:=info
+ return disk.SameFile(old,info)&&old.Size()==info.Size()
+}
 func changed(a, b disk.FileInfo) bool {
 	return !disk.SameFile(a, b) || a.ModTime() != b.ModTime() // want "platform.Unchanged"
 }

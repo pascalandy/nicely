@@ -192,13 +192,15 @@ func (p *publication) run() (string, error) {
 		if err := p.mode(name, was); err != nil {
 			return name, err
 		}
-		// stagedreplace: The rooted destination was checked with platform.Unchanged before setting the staged mode.
+		// stagedreplace: Observe before the version probe and listing, then recheck the rooted file before setting the staged mode.
 		if err := p.root.Rename(p.stage+name, name); err != nil {
 			return name, err
 		}
 		delete(p.got.was, name)
-		for next, before := range p.got.was {
-			p.got.was[next] = platform.AfterReplace(p.root.Name()+"/"+next, before, was)
+		if platform.HasLinks(was) {
+			for next, before := range p.got.was {
+				p.got.was[next] = platform.AfterReplace(p.root.Name()+"/"+next, before, was)
+			}
 		}
 	}
 	// A folder gets its mode and its time last, children first, because it may refuse writes.

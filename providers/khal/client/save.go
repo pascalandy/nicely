@@ -194,9 +194,11 @@ func publishAll(call provider.Call, plans []destination) (Result, *contract.Outc
 			if problem := d.publish(call); problem != nil {
 				return r, problem
 			}
-			for j := i + 1; j < len(plans); j++ {
-				next := &plans[j]
-				next.old.info = platform.AfterReplace(next.out.Path, next.old.info, d.old.info)
+			if platform.HasLinks(d.old.info) {
+				for j := i + 1; j < len(plans); j++ {
+					next := &plans[j]
+					next.old.info = platform.AfterReplace(next.out.Path, next.old.info, d.old.info)
+				}
 			}
 		}
 		r.Outputs = append(r.Outputs, d.out.Path)

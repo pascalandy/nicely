@@ -28,3 +28,17 @@ func TestHardLinkedDestinations(t *testing.T) {
 		}
 	}
 }
+
+func TestWriterDuringExtraction(t *testing.T) {
+	out := t.TempDir()
+	source := put(t, t.TempDir()+"/in.zip", "archive")
+	path := put(t, out+"/a", "original")
+	tool(t, `printf other > "`+path+`"; printf result > "$5/a"`)
+	c := provider.Call{Path: "unar extract", Args: []string{source, out}, Flags: map[string]string{"overwrite": "true", "force": "true"}, Printer: printer(t), JSON: true}
+	if o := run(t.Context(), c); len(o.Errors) == 0 {
+		t.Fatal("allowed competing edit")
+	}
+	if data, e := os.ReadFile(path); e != nil || string(data) != "other" {
+		t.Fatal(string(data), e)
+	}
+}

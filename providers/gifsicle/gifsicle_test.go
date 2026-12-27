@@ -200,3 +200,19 @@ func TestCancels(t *testing.T) {
 		})
 	}
 }
+
+func TestLinkedExplode(t *testing.T) {
+	dir := t.TempDir()
+	in := put(t, dir+"/in.gif", animation(t, 5, 1, 1))
+	first := put(t, dir+"/f-000.gif", []byte("old"))
+	if err := os.Link(first, dir+"/f-001.gif"); err != nil {
+		t.Fatal(err)
+	}
+	tool(t, `for last;do :;done
+for n in 000 001;do /bin/cat "$MADE" > "$last.$n";done
+`, animation(t, 5, 1))
+	v, _ := run(t, call(t, "explode", map[string]string{"force": "true"}, in, dir+"/f.gif"))
+	if v.Exit != 0 {
+		t.Fatal(v)
+	}
+}

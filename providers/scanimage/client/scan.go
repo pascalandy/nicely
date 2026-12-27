@@ -269,7 +269,7 @@ func (c Client) Batch(ctx context.Context, call provider.Call, r Request) (Resul
 			}
 			continue
 		}
-		if before[i] != nil {
+		if platform.HasLinks(before[i]) {
 			for j := i + 1; j < len(before); j++ {
 				before[j] = platform.AfterReplace(paths[j], before[j], before[i])
 			}

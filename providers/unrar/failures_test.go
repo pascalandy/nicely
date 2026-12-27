@@ -141,3 +141,14 @@ func TestPublication(t *testing.T) {
 	clean(t, "-new")
 	clean(t, "real/new")
 }
+
+func TestWriterDuringListing(t *testing.T) {
+	d := t.TempDir()
+	archive := put(t, d+"/x.rar", whole)
+	path := put(t, d+"/out/a.txt", "old")
+	tool(t, `[ "$1" != lt ] || printf other > "`+path+`"`)
+	fails(t, call(t, "extract", flags{"force": "true"}, archive, d+"/out"), client.CodeOutputConflict, contract.ExitRuntime)
+	if got := read(t, path); got != "other" {
+		t.Fatal(got)
+	}
+}

@@ -69,7 +69,7 @@ func (s *generatedSet) publishPages(ctx context.Context, text, template string) 
 	for _, from := range staged {
 		page := strings.TrimSuffix(strings.TrimPrefix(filepath.Base(from), "page-"), ".pdf")
 		to := prefix + page + suffix
-		if err := s.add(from, to); err != nil {
+		if err := s.add(filepath.Join(s.dir, filepath.Base(from)), to); err != nil {
 			return nil, err
 		}
 		outputs = append(outputs, to)

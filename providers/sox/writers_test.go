@@ -152,3 +152,21 @@ func TestCancel(t *testing.T) {
 		})
 	}
 }
+
+func TestSplitLinkedOutputs(t *testing.T) {
+	tool(t, "")
+	inputs(t)
+	writeFile(t, "p01.wav", "old")
+	if err := os.Link("p01.wav", "p02.wav"); err != nil {
+		t.Fatal(err)
+	}
+	v, _ := run(t, newCall(t, "split", flags{"silence": "1", "force": "true"}, nil, "tone.wav", "p%2n.wav"))
+	if v.Exit != 0 {
+		t.Fatal(v)
+	}
+	for _, name := range []string{"p01.wav", "p02.wav"} {
+		if b, e := os.ReadFile(name); e != nil || string(b) == "old" {
+			t.Fatalf("%s %q %v", name, b, e)
+		}
+	}
+}

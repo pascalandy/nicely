@@ -84,3 +84,37 @@ fi
 		}
 	}
 }
+
+func TestSplitPercentInFolder(t *testing.T) {
+	dir := t.TempDir() + "/100%done"
+	if err := os.Mkdir(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	input := dir + "/input.pdf"
+	if err := os.WriteFile(input, []byte("pdf"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	bin := t.TempDir()
+	script := `#!/bin/sh
+for template; do :; done
+case "${template%/*}" in *%d*) exit 2;; esac
+n=1
+while [ "$n" -le 101 ]; do
+ file=$(printf '%s/page-%03d.pdf' "${template%/*}" "$n")
+ echo page > "$file"
+ echo "qpdf: wrote file $file"
+ n=$((n+1))
+done
+`
+	if err := os.WriteFile(bin+"/qpdf", []byte(script), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+	result, err := NewDirect().PageSplit(t.Context(), PageSplitReq{Input: input, Output: dir + "/out-%d.pdf"})
+	if err != nil || len(result.Files) != 101 || result.Files[100] != dir+"/out-101.pdf" {
+		t.Fatalf("pages: %d, %v", len(result.Files), err)
+	}
+	if b, e := os.ReadFile(result.Files[100]); e != nil || string(b) != "page\n" {
+		t.Fatalf("last page: %q %v", b, e)
+	}
+}

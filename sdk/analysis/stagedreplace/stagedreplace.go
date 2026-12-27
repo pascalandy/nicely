@@ -3,6 +3,8 @@ package stagedreplace
 
 import (
 	"go/ast"
+	"go/constant"
+	"go/token"
 	"go/types"
 	"strings"
 
@@ -68,15 +70,20 @@ func identifier(expr ast.Expr) *ast.Ident {
 }
 
 func noReplace(info *types.Info, fn *ast.Ident, flags ast.Expr) bool {
-	flag, ok := info.Uses[identifier(flags)].(*types.Const)
-	if !ok || flag.Pkg() == nil || flag.Pkg().Path() != unixPath {
+	target, ok := info.Uses[fn].(*types.Func)
+	if !ok || target.Pkg() == nil || target.Pkg().Path() != unixPath {
 		return false
 	}
-	switch fn.Name {
+	var name string
+	switch target.Name() {
 	case "Renameat2":
-		return flag.Name() == "RENAME_NOREPLACE"
+		name = "RENAME_NOREPLACE"
 	case "RenamexNp", "RenameatxNp":
-		return flag.Name() == "RENAME_EXCL"
+		name = "RENAME_EXCL"
+	default:
+		return false
 	}
-	return false
+	flag, ok := info.Uses[identifier(flags)].(*types.Const)
+	expected, _ := target.Pkg().Scope().Lookup(name).(*types.Const)
+	return ok && expected != nil && constant.Compare(flag.Val(), token.EQL, expected.Val())
 }

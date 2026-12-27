@@ -222,3 +222,23 @@ func TestRepairableInputs(t *testing.T) {
 		}
 	}
 }
+
+func TestWriterDuringOCR(t *testing.T) {
+	c, d := fixture(t)
+	path := d + "/side.txt"
+	if err := os.WriteFile(path, []byte("old"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c.Flags["force"] = "true"
+	c.Flags["sidecar"] = path
+	tools(t, `echo competing > "`+path+`"`+blankScript, "")
+	if out := process(t.Context(), c); len(out.Errors) == 0 {
+		t.Fatal("accepted competing edit")
+	}
+	if b, e := os.ReadFile(path); e != nil || string(b) != "competing\n" {
+		t.Fatal(string(b), e)
+	}
+	if _, e := os.Stat(c.Args[1]); !os.IsNotExist(e) {
+		t.Fatal("published primary", e)
+	}
+}

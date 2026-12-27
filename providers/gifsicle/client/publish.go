@@ -9,8 +9,6 @@ import (
 	"path/filepath"
 	"strings"
 
-	"golang.org/x/sys/unix"
-
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
@@ -48,18 +46,16 @@ func (r Request) reserve(f *File) error {
 }
 
 // look keeps the state of an output before the work, so a later change by another program is seen.
-func (f *File) look() { f.stood = unix.Lstat(f.Path, &f.was) == nil }
+func (f *File) look() { f.was, _ = os.Lstat(f.Path) }
 
 // unchanged reports whether an output is as the call found it: still free, or still the same file to replace.
 // A program cannot set the change time, as it can set the time of the content.
 func (f *File) unchanged() bool {
-	var now unix.Stat_t
-	err := unix.Lstat(f.Path, &now)
+	now, err := os.Lstat(f.Path)
 	if !f.Replaces {
-		return err != nil
+		return errors.Is(err, fs.ErrNotExist)
 	}
-	return f.stood && err == nil && now.Dev == f.was.Dev && now.Ino == f.was.Ino && now.Mode == f.was.Mode &&
-		now.Size == f.was.Size && now.Mtim == f.was.Mtim && now.Ctim == f.was.Ctim
+	return f.was != nil && err == nil && platform.Unchanged(f.was, now)
 }
 
 // publish writes the checked bytes to the paths of the caller. A file that another program changed is kept.
@@ -92,6 +88,12 @@ func publish(files []File, force bool) error {
 			})
 		if err != nil {
 			return mapOutput(f.Path, force || f.Replaces || i > 0, err)
+		}
+		if platform.HasLinks(f.was) {
+			for j := i + 1; j < len(files); j++ {
+				next := &files[j]
+				next.was = platform.AfterReplace(next.Path, next.was, f.was)
+			}
 		}
 	}
 	return nil

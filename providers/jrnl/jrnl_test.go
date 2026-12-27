@@ -234,3 +234,22 @@ func TestCancels(t *testing.T) {
 			})
 	}
 }
+
+func TestLinkedSplit(t *testing.T) {
+	_, cfg := diary(t)
+	d := t.TempDir()
+	first := write(t, d+"/2026-01-02_a.json", "old")
+	second := d + "/2026-01-03_b.json"
+	if err := os.Link(first, second); err != nil {
+		t.Fatal(err)
+	}
+	entries := answer(oneEntry, newEntry)
+	fake(t, entries, entries, `printf '%s' '`+oneEntry+`' > "$last/2026-01-02_a.json"
+printf '%s' '`+newEntry+`' > "$last/2026-01-03_b.json"`)
+	c := provider.Call{Path: "jrnl split", Args: []string{d}, Flags: map[string]string{"config": cfg, "force": "true", "format": "json"}, Printer: testPrinter(t), JSON: true}
+	if out := handleSplit(t.Context(), c); len(out.Errors) != 0 {
+		t.Fatal(out.Errors)
+	}
+	holds(t, first, oneEntry)
+	holds(t, second, newEntry)
+}

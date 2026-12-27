@@ -72,6 +72,6 @@ func publishEmpty(out platform.FileOutput) error {
 		old.Size != now.Size || old.Mtim != now.Mtim || old.Ctim != now.Ctim {
 		return ErrConflict
 	}
-	// stagedreplace: The anchored stat above compares identity, mode, size, modification time and change time.
+	// stagedreplace: Check both pre-probe destinations before publishing, then compare the anchored stat including change time.
 	return root.Rename(tmp, name)
 }

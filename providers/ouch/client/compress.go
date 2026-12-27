@@ -105,6 +105,7 @@ func mapOutput(path string, err error) error {
 // Compress writes the inputs to a private file, extracts it again to compare each byte, then publishes it.
 func (c Client) Compress(ctx context.Context, call provider.Call, r CompressRequest) (CompressResult, error) {
 	var res CompressResult
+	checkOutput := platform.WatchOutput(r.Output)
 	if err := c.Check(ctx, call); err != nil {
 		return res, err
 	}
@@ -124,6 +125,9 @@ func (c Client) Compress(ctx context.Context, call provider.Call, r CompressRequ
 	out, was, parent, err := r.place(s)
 	if res.Overwrite = out.Replace; err != nil {
 		return res, err
+	}
+	if r.Force && !r.DryRun && checkOutput() != nil {
+		return res, fail(CodeOutputConflict, "output_conflict", r.Output)
 	}
 	if r.DryRun {
 		var t tree
@@ -254,7 +258,7 @@ func digest(path string) ([]byte, error) {
 
 // move renames a private file, or copies it when the output lies on another file system.
 func move(from, to string) error {
-	// stagedreplace: The FileOutput producer receives the private destination.
+	// stagedreplace: The producer gets a private stage. Snapshot the requested output before probing and check it before publication.
 	if os.Rename(from, to) == nil {
 		return nil
 	}

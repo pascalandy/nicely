@@ -303,7 +303,7 @@ func place(root *os.Root, from, to string) error {
 			return err
 		}
 	}
-	// stagedreplace: Only directories reach this branch. A file or populated directory cannot be replaced.
+	// stagedreplace: Only a new directory is installed here. At the move, Go refuses an existing file or populated directory.
 	if err := root.Rename(from, to); err != nil {
 		return err
 	}

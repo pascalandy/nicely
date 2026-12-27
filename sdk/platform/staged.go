@@ -235,9 +235,11 @@ func (ops stageMoves) publish(ctx context.Context, files []StagedFile) error {
 				}
 				return rollback(err)
 			}
-			for j := i + 1; j < len(files); j++ {
-				next := &files[j]
-				next.Before = AfterReplace(next.Path, next.Before, f.Before)
+			if HasLinks(f.Before) {
+				for j := i + 1; j < len(files); j++ {
+					next := &files[j]
+					next.Before = AfterReplace(next.Path, next.Before, f.Before)
+				}
 			}
 		}
 		done = append(done, m)

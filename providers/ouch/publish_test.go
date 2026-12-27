@@ -21,8 +21,10 @@ func TestLateWriterIsKept(t *testing.T) {
 	done(t, "compress in.tar a.txt", nil)
 	for _, tc := range []struct{ line, behavior, late, before string }{
 		{"compress out.tar a.txt", "late-compress:out.tar", "out.tar", "old"},
+		{"compress out.tar a.txt", "late-probe:out.tar", "out.tar", "old"},
 		{"compress new.tar a.txt", "late-compress:new.tar", "new.tar", ""},
 		{"decompress d in.tar", "late-decompress:d/a.txt", "d/a.txt", "old"},
+		{"decompress d in.tar", "late-probe:d/a.txt", "d/a.txt", "old"},
 	} {
 		if tc.before != "" {
 			write(t, map[string]string{tc.late: tc.before})

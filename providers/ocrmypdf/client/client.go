@@ -71,6 +71,10 @@ func Process(ctx context.Context, call provider.Call, manifest []byte, approved 
 	if err != nil {
 		return r, err
 	}
+	checks := make([]func() error, len(files))
+	for i, file := range files {
+		checks[i] = platform.WatchOutput(file.Path)
+	}
 	for _, name := range []string{"ocrmypdf", "tesseract", "gs", "unpaper", "pngquant"} {
 		if _, problem := wrap.Check(ctx, call, wrap.Program{Name: name, Manifest: manifest}); problem != nil {
 			r.Problem = problem
@@ -121,6 +125,13 @@ func Process(ctx context.Context, call provider.Call, manifest []byte, approved 
 		}
 		data = append(data, txt)
 		r.TextBytes = len(txt)
+	}
+	if call.Flags["dry-run"] != "true" {
+		for _, check := range checks {
+			if check() != nil {
+				return r, ErrConflict
+			}
+		}
 	}
 	for i, file := range files {
 		if file.Replace {

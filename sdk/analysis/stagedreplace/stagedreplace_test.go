@@ -27,6 +27,8 @@ func move(root *disk.Root,stage,dest string){
  alias(stage,dest)
  disk.Link(stage,dest)
  unix.Renameat2(0,stage,0,dest,unix.RENAME_NOREPLACE)
+ const local=unix.RENAME_NOREPLACE
+ unix.Renameat2(0,stage,0,dest,local)
  unix.Renameat2(0,stage,0,dest,0) // want "platform.PublishStaged"
  // stagedreplace:
  disk.Rename(stage,dest) // want "platform.PublishStaged"

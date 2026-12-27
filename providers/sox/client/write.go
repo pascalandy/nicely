@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -113,6 +114,12 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 			return res, err
 		}
 		res.Published++
+		if old := res.Files[i].was; platform.HasLinks(old) {
+			for j := i + 1; j < len(res.Files); j++ {
+				next := &res.Files[j]
+				next.was = platform.AfterReplace(next.Path, next.was, old)
+			}
+		}
 	}
 	return res, nil
 }

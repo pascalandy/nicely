@@ -39,32 +39,22 @@ type extraction struct {
 	stems   []string
 	formats []format
 	// was holds the file that each member replaces, as the caller could know it.
-	was map[string]state
-	// since is the time of the first change that this run made. A file that changed later is not the one that --force allows.
-	since int64
+	was    map[string]state
+	before map[string]os.FileInfo
 	// open holds the mode bits that the umask of the caller leaves.
 	open fs.FileMode
 }
 
-// state is a file at one moment. Its change time moves with each write and each rename.
-type state struct {
-	info    fs.FileInfo
-	changed int64
-}
+type state struct{ info fs.FileInfo }
 
-// stateOf gives an empty state without a file.
 func stateOf(path string) state {
-	info, err := os.Lstat(path)
-	var st unix.Stat_t
-	if err != nil || unix.Lstat(path, &st) != nil {
-		return state{}
-	}
-	return state{info, st.Ctim.Nano()}
+	info, _ := os.Lstat(path)
+	return state{info}
 }
 
 func (s state) same(path string) bool {
-	now := stateOf(path)
-	return now.info != nil && os.SameFile(s.info, now.info) && s.changed == now.changed
+	now, err := os.Lstat(path)
+	return err == nil && s.info != nil && platform.Unchanged(s.info, now)
 }
 
 func under(folder, name string) string { return strings.TrimSuffix(folder, "/") + "/" + name }
@@ -95,6 +85,10 @@ func (r DecompressRequest) target() (parent string, creates bool, err error) {
 // Decompress extracts each archive into a private folder, checks it whole, then publishes its members.
 func (c Client) Decompress(ctx context.Context, call provider.Call, r DecompressRequest) (DecompressResult, error) {
 	res := DecompressResult{Items: []string{}}
+	var before map[string]os.FileInfo
+	if !r.DryRun {
+		before = platform.OutputTree(ctx, r.Folder)
+	}
 	if err := c.Check(ctx, call); err != nil {
 		return res, err
 	}
@@ -104,7 +98,7 @@ func (c Client) Decompress(ctx context.Context, call provider.Call, r Decompress
 	if err := r.prepare(); err != nil {
 		return res, err
 	}
-	x := extraction{DecompressRequest: r, was: map[string]state{}}
+	x := extraction{DecompressRequest: r, before: before, was: map[string]state{}}
 	for _, path := range r.Archives {
 		stem, f, err := r.archive(path)
 		if err != nil {
@@ -126,7 +120,7 @@ func (c Client) Decompress(ctx context.Context, call provider.Call, r Decompress
 		return res, err
 	}
 	defer removeTree(work)
-	x.since = stateOf(work).changed
+
 	if err := os.Mkdir(work+"/umask", 0o777); err != nil {
 		return res, err
 	}
@@ -216,8 +210,8 @@ func (x *extraction) occupied(all tree) error {
 				return invalid("folder", "%s", err)
 			}
 		}
-		x.was[m.name] = stateOf(dst)
-		if !x.DryRun && x.was[m.name].changed > x.since {
+		x.was[m.name] = state{info}
+		if !x.DryRun && (x.before[m.name] == nil || !platform.Unchanged(x.before[m.name], info)) {
 			return fail(CodeOutputConflict, "output_conflict", dst)
 		}
 		if first == "" {
@@ -262,8 +256,14 @@ func (x *extraction) publish(all tree, folder string) error {
 			if !old.same(dst) {
 				return fail(CodeOutputConflict, "output_conflict", dst)
 			}
-			// stagedreplace: The preceding state check verifies identity and change time for files and symbolic links.
+			// stagedreplace: Compare the pre-probe observation before confirmation and recheck identity and change time here.
 			err = os.Rename(m.path, dst)
+			if err == nil && platform.HasLinks(old.info) {
+				delete(x.was, m.name)
+				for name, next := range x.was {
+					x.was[name] = state{platform.AfterReplace(under(folder, name), next.info, old.info)}
+				}
+			}
 		case m.kind == KindLink:
 			err = os.Symlink(m.target, dst)
 		default:

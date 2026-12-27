@@ -2,6 +2,7 @@ package client
 
 import (
 	"context"
+	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -137,7 +138,24 @@ func (c *Client) PageSplit(ctx context.Context, req PageSplitReq) (SplitResult, 
 		return SplitResult{}, err
 	}
 	defer platform.CleanupStage(ctx, set.dir)
-	template := filepath.Join(set.dir, "page-%d.pdf")
+	// QPDF interprets the first %d anywhere in the path. Hide a literal one in
+	// the parent behind a private alias while keeping the files on their volume.
+	dir := set.dir
+	if strings.Contains(dir, "%d") {
+		temp, err := os.MkdirTemp("", "ncly-split-")
+		if err != nil {
+			return SplitResult{}, err
+		}
+		defer platform.CleanupStage(ctx, temp)
+		dir = filepath.Join(temp, "pages")
+		if strings.Contains(dir, "%d") {
+			return SplitResult{}, &RuntimeError{Reason: "temporary folder contains a page placeholder"}
+		}
+		if err := os.Symlink(set.dir, dir); err != nil {
+			return SplitResult{}, err
+		}
+	}
+	template := filepath.Join(dir, "page-%d.pdf")
 	raw, warnings, err := c.invoke(ctx, common, req.Input, exitRules{}, largeOutput, fileArg(req.Input), split, fileArg(template))
 	if err != nil {
 		return SplitResult{}, err
@@ -175,8 +193,9 @@ func splitFiles(text, output string) ([]string, error) {
 }
 
 func splitTemplate(path string) (string, string) {
-	if before, after, ok := strings.Cut(path, "%d"); ok {
-		return before, after
+	dir, base := filepath.Split(path)
+	if before, after, ok := strings.Cut(base, "%d"); ok {
+		return dir + before, after
 	}
 	ext := filepath.Ext(path)
 	if strings.ToLower(ext) == ".pdf" {

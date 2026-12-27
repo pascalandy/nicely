@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -106,6 +107,7 @@ func (c Client) Export(ctx context.Context, call provider.Call, e Export, w Writ
 // Split writes one file per selected entry to an existing folder.
 // After an error, Files names the files that the call wrote before it stopped.
 func (c Client) Split(ctx context.Context, call provider.Call, e Export, w WriteRequest) (Exported, error) {
+	before, readErr := platform.OutputEntries(e.Output)
 	c, err := c.checked(ctx, call)
 	if err != nil {
 		return Exported{}, err
@@ -138,6 +140,9 @@ func (c Client) Split(ctx context.Context, call provider.Call, e Export, w Write
 		if err != nil {
 			return Exported{}, err
 		}
+		if place.was != nil && !w.DryRun && (readErr != nil || before[name] == nil || !platform.Unchanged(before[name], place.was)) {
+			return Exported{}, &SubjectError{Code: CodeOutputConflict, Subject: file}
+		}
 		result.Overwrite = result.Overwrite || place.was != nil
 		places, planned = append(places, place), append(planned, file)
 	}
@@ -154,6 +159,12 @@ func (c Client) Split(ctx context.Context, call provider.Call, e Export, w Write
 				err = &SubjectError{Code: CodeOutputConflict, Subject: place.Path}
 			}
 			return result, err
+		}
+		if platform.HasLinks(place.was) {
+			for j := i + 1; j < len(places); j++ {
+				next := &places[j]
+				next.was = platform.AfterReplace(next.Path, next.was, place.was)
+			}
 		}
 		result.Files = append(result.Files, planned[i])
 		result.Bytes += size

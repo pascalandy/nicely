@@ -25,6 +25,7 @@ const (
 
 // Client runs the unrar that New checked.
 type Client struct {
+	before   map[string]os.FileInfo
 	ctx      context.Context
 	path     string
 	env      []string
@@ -44,11 +45,15 @@ func New(ctx context.Context, call provider.Call, manifest []byte) (*Client, err
 	// The locale C would replace each letter outside ASCII with a question mark.
 	// Without HOME, no .rarrc of the user can hide the version that the check reads.
 	set := map[string]string{"LC_ALL": "C.UTF-8", "RARINISWITCHES": "", "HOME": ""}
+	var before map[string]os.FileInfo
+	if call.Path == "unrar extract" && len(call.Args) >= 2 && call.Flags["dry-run"] != "true" {
+		before = platform.OutputTree(ctx, call.Args[1])
+	}
 	found, problem := wrap.Check(ctx, call, wrap.Program{Name: program, Env: set, Manifest: manifest})
 	if problem != nil {
 		return nil, &OutcomeError{Outcome: *problem}
 	}
-	c := &Client{ctx: ctx, path: found.Path, env: runner.Environ(os.Environ(), set)}
+	c := &Client{ctx: ctx, before: before, path: found.Path, env: runner.Environ(os.Environ(), set)}
 	file, given := call.Flags["password-file"]
 	if !given {
 		return c, nil

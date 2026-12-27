@@ -43,6 +43,16 @@ func useFake(t *testing.T, behavior string) {
 
 func fakeOuch(args []string) error {
 	if args[0] == "--version" {
+		if path, ok := strings.CutPrefix(os.Getenv("FAKE_OUCH"), "late-probe:"); ok {
+			if b, _ := os.ReadFile(path); string(b) == "LATE" {
+				fmt.Println("ouch 0.8.3")
+				return nil
+			}
+			if err := os.WriteFile(path, []byte("LATE"), 0o600); err != nil {
+				return err
+			}
+		}
+
 		fmt.Println("ouch 0.8.3")
 		return nil
 	}

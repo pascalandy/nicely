@@ -25,7 +25,7 @@ func publishFrames(ctx context.Context, stageDir, outDir string, names []string,
 		if err := platform.CheckPreparedOutputs(ctx); err != nil {
 			return nil, err
 		}
-		// stagedreplace: Go refuses to rename a directory onto an existing directory or a regular file.
+		// stagedreplace: Check the prepared directory path again above. Go refuses an existing directory or file at the new name.
 		if os.Chmod(stageDir, 0o755) != nil || os.Rename(stageDir, outDir) != nil {
 			return nil, &OutputFailedError{Reason: "could not create output directory"}
 		}

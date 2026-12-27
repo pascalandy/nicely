@@ -219,7 +219,7 @@ func (r *request) checkOutput() {
 	if r.err != nil {
 		return
 	}
-	if _, _, placeholder := strings.Cut(outputDir(r.output), "%d"); r.split && placeholder {
+	if r.split && strings.Contains("/"+outputDir(r.output), "/%d/") {
 		r.invalid("output", "split_pattern")
 		return
 	}

@@ -32,6 +32,10 @@ func refusal(c provider.Call, code contract.Code) *contract.Outcome {
 }
 
 func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contract.Outcome) {
+	var before map[string]os.FileInfo
+	if c.Path == "unar extract" && len(c.Args) >= 2 && c.Flags["overwrite"] == "true" && c.Flags["dry-run"] != "true" {
+		before = platform.OutputTree(ctx, c.Args[1])
+	}
 	p := wrap.Program{Name: "unar", Manifest: manifest, Timeout: time.Minute}
 	if _, bad := wrap.Check(ctx, c, p); bad != nil {
 		return Result{}, bad
@@ -88,7 +92,7 @@ func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contra
 		}
 		return Result{Bytes: e.Stdout}, nil
 	}
-	return publish(ctx, c, dest)
+	return publish(ctx, c, dest, before)
 }
 
 func arguments(ctx context.Context, c provider.Call, dest string) ([]string, bool) {

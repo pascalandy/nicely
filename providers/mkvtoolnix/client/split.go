@@ -222,8 +222,10 @@ func (c Client) cut(ctx context.Context, call provider.Call, r Request, was map[
 			}
 			return nil, nil, err
 		}
-		for _, next := range results[i+1:] {
-			was[next.Path] = platform.AfterReplace(next.Path, was[next.Path], was[results[i].Path])
+		if platform.HasLinks(was[results[i].Path]) {
+			for _, next := range results[i+1:] {
+				was[next.Path] = platform.AfterReplace(next.Path, was[next.Path], was[results[i].Path])
+			}
 		}
 	}
 	return results, warnings, nil
