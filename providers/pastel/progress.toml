@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel color"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel colorblind"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel colorcheck"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel complement"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel darken"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel desaturate"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel distinct"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel format"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -90,7 +106,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel gradient"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -100,7 +118,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel gray"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -110,7 +130,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel lighten"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -120,7 +142,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel list"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -130,7 +154,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel mix"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -140,7 +166,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel paint"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -150,7 +178,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel random"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -160,7 +190,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel rotate"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -170,7 +202,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel saturate"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -180,7 +214,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel set"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -190,7 +226,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel textcolor"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -200,7 +238,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel sort-by"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -210,7 +250,9 @@ flags = []
 class = "command"
 wave = 1
 command = "pastel to-gray"
-status = "implemented"
+status = "tested"
+tool_version = "0.12.0"
+evidence = "providers/pastel/live.json"
 owner = "codex"
 
 [[jobs]]
