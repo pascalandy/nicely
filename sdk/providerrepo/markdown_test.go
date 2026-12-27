@@ -20,3 +20,10 @@ func TestMarkdownInstall(t *testing.T) {
 		t.Fatal("unclosed script")
 	}
 }
+
+func TestMarkdownSpec(t *testing.T) {
+	lines := SpecLines("## Limits\n~~~\n## Other\n| `fake` |\n~~~\n| `real` |")
+	if lines[3].ID != "" || lines[5].ID != "real" || lines[5].Part != "Limits" {
+		t.Fatal(lines)
+	}
+}

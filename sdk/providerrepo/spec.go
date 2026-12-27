@@ -5,6 +5,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 // SpecCheckOutputLimit requires one accepted Limits row with a description and
@@ -122,7 +124,6 @@ type SpecLine struct {
 }
 
 var (
-	specHeading   = regexp.MustCompile(`^#{1,6}\s+(.+?)\s*$`)
 	specLabel     = regexp.MustCompile(`^\*\*([^*]+)\*\*`)
 	specBullet    = regexp.MustCompile(`^\s*(?:[-*+]|\d+[.)])\s+(.*)$`)
 	specSeparator = regexp.MustCompile(`^\s*\|?(?:\s*:?-+:?\s*\|)*\s*:?-+:?\s*\|?\s*$`)
@@ -137,15 +138,19 @@ var (
 func SpecLines(spec string) []SpecLine {
 	lines := strings.Split(spec, "\n")
 	found := make([]SpecLine, 0, len(lines))
+	var reader markdown.Reader
 	part := ""
 	for i, text := range lines {
 		l := SpecLine{Number: i + 1}
+		line := reader.Next(text)
 		row := strings.TrimSpace(text)
 		switch {
+		case line.Kind != markdown.Prose:
+			l.Kind = SpecText
 		case row == "":
 			l.Kind = SpecBlank
-		case specHeading.MatchString(text):
-			part = specHeading.FindStringSubmatch(text)[1]
+		case line.Level > 0:
+			part = line.Title
 			l.Kind = SpecHeading
 		case specLabel.MatchString(text):
 			m := specLabel.FindStringSubmatch(text)
@@ -154,7 +159,7 @@ func SpecLines(spec string) []SpecLine {
 		case strings.HasPrefix(row, "|") && specSeparator.MatchString(row):
 			l.Kind = SpecSeparator
 		case strings.HasPrefix(row, "|"):
-			l.Kind, l.Cells = SpecRow, cells(row)
+			l.Kind, l.Cells = SpecRow, markdown.Cells(row)
 			if i+1 < len(lines) && specSeparator.MatchString(lines[i+1]) {
 				l.Kind = SpecHeader
 			} else if m := specCellID.FindStringSubmatch(l.Cells[0]); m != nil {
@@ -170,13 +175,4 @@ func SpecLines(spec string) []SpecLine {
 		found = append(found, l)
 	}
 	return found
-}
-
-// cells splits a row of a table, which starts with a pipe.
-func cells(row string) []string {
-	parts := strings.Split(strings.TrimSuffix(strings.TrimPrefix(row, "|"), "|"), "|")
-	for i, cell := range parts {
-		parts[i] = strings.TrimSpace(cell)
-	}
-	return parts
 }
