@@ -205,11 +205,16 @@ func (j Job) Write(ctx context.Context, c provider.Call) (int, *contract.Outcome
 		return nil
 	}
 	produce := func(stage string) error {
+		utf8Names := j.hasUTF8Names()
 		args := []string{"-q", "-r", "-MM", platform.FileArg(stage), j.Item}
 		if j.Op == "remove" {
 			args = []string{"-q", "-d", platform.FileArg(stage), j.Item}
 		}
 		if j.Archive != "" {
+			if utf8Names {
+				// Match literal bytes instead of Info-ZIP's locale-specific escapes.
+				args = append([]string{"-UN=N"}, args...)
+			}
 			if e := copyArchive(j.Archive, stage); e != nil {
 				return e
 			}
@@ -223,6 +228,11 @@ func (j Job) Write(ctx context.Context, c provider.Call) (int, *contract.Outcome
 			f := end.Failed()
 			problem = &f
 			return ErrInvalidInput
+		}
+		if utf8Names {
+			if err := restoreUTF8(stage); err != nil {
+				return err
+			}
 		}
 		z, e := zip.OpenReader(stage)
 		if e != nil {
