@@ -1,0 +1,65 @@
+4.1.0
+SvgoParserError: <input>:1:5: Unclosed root tag
+
+> 1 | <svg>
+    |     ^
+
+exit=1
+data:image/svg+xml;base64,PHN2Zy8+
+6:import { loadConfig, optimize } from '../svgo-node.js';
+159:  const loadedConfig = await loadConfig(opts.config);
+Currently available plugins:
+ [ preset-default ]
+ [ addAttributesToSVGElement ] adds attributes to an outer <svg> element
+ [ addClassesToSVGElement ] adds classnames to an outer <svg> element
+ [ cleanupAttrs ] cleanups attributes from newlines, trailing and repeating spaces (preset-default)
+ [ cleanupEnableBackground ] remove or cleanup enable-background attribute when possible (preset-default)
+ [ cleanupIds ] removes unused IDs and minifies used (preset-default)
+ [ cleanupListOfValues ] rounds list of values to the fixed precision
+ [ cleanupNumericValues ] rounds numeric values to the fixed precision, removes default "px" units (preset-default)
+ [ collapseGroups ] collapses useless groups (preset-default)
+ [ convertColors ] converts colors: rgb() to #rrggbb and #rrggbb to #rgb (preset-default)
+ [ convertEllipseToCircle ] converts non-eccentric <ellipse>s to <circle>s (preset-default)
+ [ convertOneStopGradients ] converts one-stop (single color) gradients to a plain color
+ [ convertPathData ] optimizes path data: writes in shorter form, applies transformations (preset-default)
+ [ convertShapeToPath ] converts basic shapes to more compact path form (preset-default)
+ [ convertStyleToAttrs ] converts style to attributes
+ [ convertTransform ] collapses multiple transformations and optimizes it (preset-default)
+ [ inlineStyles ] inline styles (additional options) (preset-default)
+ [ mergePaths ] merges multiple paths in one if possible (preset-default)
+ [ mergeStyles ] merge multiple style elements into one (preset-default)
+ [ minifyStyles ] minifies styles and removes unused styles (preset-default)
+ [ moveElemsAttrsToGroup ] Move common attributes of group children to the group (preset-default)
+ [ moveGroupAttrsToElems ] moves some group attributes to the content elements (preset-default)
+ [ prefixIds ] prefix IDs
+ [ removeAttributesBySelector ] removes attributes of elements that match a css selector
+ [ removeAttrs ] removes specified attributes
+ [ removeComments ] removes comments (preset-default)
+ [ removeDeprecatedAttrs ] removes deprecated attributes (preset-default)
+ [ removeDesc ] removes <desc> (preset-default)
+ [ removeDimensions ] removes width and height in presence of viewBox (opposite to removeViewBox)
+ [ removeDoctype ] removes doctype declaration (preset-default)
+ [ removeEditorsNSData ] removes editors namespaces, elements and attributes (preset-default)
+ [ removeElementsByAttr ] removes arbitrary elements by ID or className
+ [ removeEmptyAttrs ] removes empty attributes (preset-default)
+ [ removeEmptyContainers ] removes empty container elements (preset-default)
+ [ removeEmptyText ] removes empty <text> elements (preset-default)
+ [ removeHiddenElems ] removes hidden elements (zero sized, with absent attributes) (preset-default)
+ [ removeMetadata ] removes <metadata> (preset-default)
+ [ removeNonInheritableGroupAttrs ] removes non-inheritable group's presentational attributes (preset-default)
+ [ removeOffCanvasPaths ] removes elements that are drawn outside of the viewBox
+ [ removeRasterImages ] removes raster images
+ [ removeScripts ] removes scripts
+ [ removeStyleElement ] removes <style> element
+ [ removeTitle ] removes <title>
+ [ removeUnknownsAndDefaults ] removes unknown elements content and attributes, removes attrs with default values (preset-default)
+ [ removeUnusedNS ] removes unused namespaces declaration (preset-default)
+ [ removeUselessDefs ] removes elements in <defs> without id (preset-default)
+ [ removeUselessStrokeAndFill ] removes useless stroke and fill attributes (preset-default)
+ [ removeViewBox ] removes viewBox attribute when possible
+ [ removeXlink ] remove xlink namespace and replaces attributes with the SVG 2 equivalent where applicable
+ [ removeXMLNS ] removes xmlns attribute (for inline svg)
+ [ removeXMLProcInst ] removes XML processing instructions (preset-default)
+ [ reusePaths ] Finds <path> elements with the same d, fill, and stroke, and converts them to <use> elements referencing a single <path> def.
+ [ sortAttrs ] Sort element attributes for better compression (preset-default)
+ [ sortDefsChildren ] Sorts children of <defs> to improve compression (preset-default)

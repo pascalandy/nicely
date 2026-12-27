@@ -1,0 +1,58 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "10994d7b447064b52cc0f2a782b41760d2afee4ac19fe87eefe3599614e2ef06"
+
+[[jobs]]
+id = "optimize"
+source = "svgo"
+flags = ["--input"]
+class = "command"
+command = "svgo optimize"
+wave = 1
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "uri"
+source = "svgo"
+flags = ["--datauri"]
+class = "command"
+command = "svgo uri"
+wave = 1
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "folder"
+source = "svgo"
+flags = ["--folder"]
+class = "command"
+command = "svgo folder"
+wave = 1
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "plugins"
+source = "svgo"
+flags = ["--show-plugins"]
+class = "command"
+command = "svgo plugins"
+wave = 1
+status = "implemented"
+owner = "Codex"
+
+[[jobs]]
+id = "show-help"
+source = "svgo"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "svgo"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

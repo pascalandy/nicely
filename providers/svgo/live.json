@@ -1,0 +1,209 @@
+{
+  "Fixtures": {
+    "a.svg": "PHN2Zz48IS0teC0tPjxjaXJjbGUgcj0iMi4zNDUiLz48L3N2Zz4=",
+    "bad.svg": "PHN2Zz4=",
+    "icons/a.svg": "PHN2Zz48IS0teC0tPjxjaXJjbGUgcj0iMi4zNDUiLz48L3N2Zz4=",
+    "icons/b.svg": "PHN2Zy8+",
+    "icons/n/c.svg": "PHN2Zy8+"
+  },
+  "Cases": [
+    {
+      "ID": "drawings",
+      "Assertions": [
+        {
+          "Job": "optimize",
+          "ID": "optimize",
+          "Args": [
+            "optimize",
+            "a.svg",
+            "out.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 30
+            },
+            "Files": {
+              "out.svg": {
+                "Exists": true,
+                "Prefix": "3c7376673e3c636972636c6520723d22322e333435222f3e3c2f7376673e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "pretty",
+          "Args": [
+            "optimize",
+            "a.svg",
+            "out.svg",
+            "--pretty",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 37
+            },
+            "Files": {
+              "out.svg": {
+                "Exists": true,
+                "Prefix": "3c7376673e0a202020203c636972636c6520723d22322e333435222f3e0a3c2f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "precision",
+          "Args": [
+            "optimize",
+            "a.svg",
+            "out.svg",
+            "--precision",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 28
+            },
+            "Files": {
+              "out.svg": {
+                "Exists": true,
+                "Prefix": "3c7376673e3c636972636c6520723d22322e33222f3e3c2f7376673e"
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "plan",
+          "Args": [
+            "optimize",
+            "a.svg",
+            "out.svg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.svg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "invalid",
+          "Args": [
+            "optimize",
+            "bad.svg",
+            "out.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "SVGO_INVALID_SVG",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "optimize",
+          "ID": "occupied",
+          "Args": [
+            "optimize",
+            "a.svg",
+            "bad.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2,
+            "Files": {
+              "bad.svg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "plugins",
+          "ID": "plugins",
+          "Args": [
+            "plugins",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 54
+            }
+          }
+        },
+        {
+          "Job": "uri",
+          "ID": "uri",
+          "Args": [
+            "uri",
+            "a.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 66
+            }
+          }
+        },
+        {
+          "Job": "folder",
+          "ID": "folder",
+          "Args": [
+            "folder",
+            "icons",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "folder",
+          "ID": "recursive",
+          "Args": [
+            "folder",
+            "icons",
+            "--recursive",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "folder",
+          "ID": "exclude",
+          "Args": [
+            "folder",
+            "icons",
+            "--exclude",
+            "^a",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

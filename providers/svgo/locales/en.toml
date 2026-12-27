@@ -1,0 +1,99 @@
+["svgo.summary"]
+description = "SVGO summary message"
+other = "Optimize SVG files and inspect SVGO plugins"
+
+["svgo.optimize"]
+description = "SVGO optimize message"
+other = "Save an optimized copy of an SVG drawing"
+
+["svgo.uri"]
+description = "SVGO uri message"
+other = "Return an optimized SVG as a base64 data URI"
+
+["svgo.folder"]
+description = "SVGO folder message"
+other = "Return optimized drawings from a directory without rewriting them"
+
+["svgo.plugins"]
+description = "SVGO plugins message"
+other = "List the available SVGO plugins"
+
+["svgo.input"]
+description = "SVGO input message"
+other = "Local SVG file"
+
+["svgo.output"]
+description = "SVGO output message"
+other = "Destination for the optimized SVG"
+
+["svgo.directory"]
+description = "SVGO directory message"
+other = "Directory of SVG files"
+
+["svgo.pretty"]
+description = "SVGO pretty message"
+other = "Indent the optimized SVG"
+
+["svgo.precision"]
+description = "SVGO precision message"
+other = "Fractional digits from 0 to 10"
+
+["svgo.recursive"]
+description = "SVGO recursive message"
+other = "Include nested directories"
+
+["svgo.exclude"]
+description = "SVGO exclude message"
+other = "Skip filenames matching this Go regular expression"
+
+["svgo.force"]
+description = "SVGO force message"
+other = "Replace an existing regular file"
+
+["svgo.invalid"]
+description = "SVGO invalid message"
+other = "The input is not a complete SVG drawing"
+
+["svgo.fix"]
+description = "SVGO fix message"
+other = "Check the XML and the svg root element"
+
+["svgo.usage"]
+description = "SVGO usage message"
+other = "Invalid path or option"
+
+["svgo.retry"]
+description = "SVGO retry message"
+other = "Check the input, destination and option values"
+
+["svgo.conflict"]
+description = "SVGO conflict message"
+other = "The destination changed during optimization"
+
+["svgo.inspect"]
+description = "SVGO inspect message"
+other = "Inspect the destination before trying again"
+
+["svgo.runtime"]
+description = "SVGO runtime message"
+other = "SVGO did not return a usable result"
+
+["svgo.check"]
+description = "SVGO check message"
+other = "Check the SVGO installation and file permissions"
+
+["svgo.plan"]
+description = "SVGO plan message"
+other = "Would write {{.Path}}"
+
+["svgo.done"]
+description = "SVGO done message"
+other = "Saved {{.Path}}"
+
+["svgo.line"]
+description = "SVGO line message"
+other = "{{.Value}}"
+
+["svgo.drawing"]
+description = "SVGO drawing message"
+other = "{{.Path}}\n{{.Value}}"

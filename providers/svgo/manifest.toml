@@ -1,0 +1,110 @@
+format_version = 1
+contract_version = 1
+domain = "svgo"
+
+[programs.svgo]
+version = "4.1.0"
+install = { brew = ["brew", "install", "svgo"], pacman = ["sudo", "pacman", "-S", "svgo"] }
+
+[[errors]]
+code = "SVGO_INVALID_SVG"
+exit = 2
+commands = ["svgo optimize", "svgo uri", "svgo folder"]
+
+[[errors]]
+code = "SVGO_OUTPUT_CONFLICT"
+exit = 1
+commands = ["svgo optimize"]
+modes = ["run"]
+
+[[commands]]
+path = "svgo"
+summary = "svgo.summary"
+
+[[commands]]
+path = "svgo optimize"
+summary = "svgo.optimize"
+examples = ["ncly svgo optimize logo.svg small.svg", "ncly svgo optimize logo.svg small.svg --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["svgo"] }
+modes = { dry_run = true }
+args = [{ name = "input", required = true, summary = "svgo.input" }, { name = "output", required = true, summary = "svgo.output" }]
+flags = [
+  { name = "pretty", summary = "svgo.pretty" },
+  { name = "precision", value = "digits", type = "integer", summary = "svgo.precision" },
+  { name = "force", summary = "svgo.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "svgo uri"
+summary = "svgo.uri"
+examples = ["ncly svgo uri logo.svg", "ncly svgo uri logo.svg --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["svgo"] }
+args = [{ name = "input", required = true, summary = "svgo.input" }]
+
+[commands.result.schema]
+type = "object"
+required = ["uri", "bytes"]
+
+[commands.result.schema.properties]
+uri = { type = "string" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "svgo folder"
+summary = "svgo.folder"
+examples = ["ncly svgo folder icons", "ncly svgo folder icons --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["svgo"] }
+args = [{ name = "directory", required = true, summary = "svgo.directory" }]
+flags = [
+  { name = "recursive", summary = "svgo.recursive" },
+  { name = "exclude", value = "pattern", summary = "svgo.exclude" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "drawings"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+drawings = { type = "array", items = { type = "object", required = ["path", "svg"], properties = { path = { type = "string" }, svg = { type = "string" } } } }
+
+[[commands]]
+path = "svgo plugins"
+summary = "svgo.plugins"
+examples = ["ncly svgo plugins", "ncly svgo plugins --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["svgo"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "plugins"]
+
+[commands.result.schema.properties]
+count = { type = "integer" }
+plugins = { type = "array", items = { type = "string" } }

@@ -1,0 +1,17 @@
+[[facts]]
+kind = "sourced"
+statement = "SVGO optimizes local SVG, emits data URIs, processes folders and lists plugins. Help and version are upkeep. File input covers the same drawing as stdin or inline text. Each file runs separately so a folder returns all results together without modifying originals. Precision and pretty printing are exposed for file output. Bounded scope leaves multipass, indent, line endings, final newline and diagnostic styling at defaults. Use an empty provider-owned config to avoid loading executable JavaScript from the current directory."
+source = "sources/help.txt"
+revision = "4.1.0"
+read = "svgo --help"
+
+[[facts]]
+kind = "sourced"
+statement = "SvgoParserError on stderr with exit 1 indicates malformed XML. Validate SVG before and after optimization. Plugin output is human text so check its heading and every row."
+source = "sources/probes.txt"
+revision = "4.1.0"
+read = "svgo --version, malformed input, data URI and --show-plugins"
+
+[[experiments]]
+command = "svgo -s '<svg>' -o -"
+result = "exit 1, SvgoParserError: unclosed root tag"

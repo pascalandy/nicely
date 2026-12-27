@@ -1,0 +1,146 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "svgo"
+public_name = "svgo"
+executable = "svgo"
+version = "4.1.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "4.1.0"
+location = "sources/help.txt"
+sha256 = "a313a95cb64202143c67dd636d1a0943d6e196f6aff8b9957079d840f66e030b"
+items = ["optimize", "uri", "folder", "plugins", "show-help", "show-version", "pretty", "precision", "recursive", "exclude"]
+
+[[jobs]]
+id = "optimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "uri"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "folder"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "plugins"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "optimize"
+source_id = "help"
+kind = "operation"
+source = "svgo"
+flags = ["--input"]
+target = "result"
+job = "optimize"
+
+[[coverage]]
+id = "uri"
+source_id = "help"
+kind = "operation"
+source = "svgo"
+flags = ["--datauri"]
+target = "result"
+job = "uri"
+
+[[coverage]]
+id = "folder"
+source_id = "help"
+kind = "operation"
+source = "svgo"
+flags = ["--folder"]
+target = "result"
+job = "folder"
+
+[[coverage]]
+id = "plugins"
+source_id = "help"
+kind = "operation"
+source = "svgo"
+flags = ["--show-plugins"]
+target = "result"
+job = "plugins"
+
+[[coverage]]
+id = "show-help"
+source_id = "help"
+kind = "operation"
+source = "svgo"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "help"
+kind = "operation"
+source = "svgo"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "pretty"
+source_id = "help"
+kind = "flag"
+source = "svgo"
+flags = ["--pretty"]
+target = "parameter"
+job = "optimize"
+name = "pretty"
+assertion = "pretty"
+
+[[coverage]]
+id = "precision"
+source_id = "help"
+kind = "flag"
+source = "svgo"
+flags = ["--precision"]
+target = "parameter"
+job = "optimize"
+name = "precision"
+assertion = "precision"
+
+[[coverage]]
+id = "recursive"
+source_id = "help"
+kind = "flag"
+source = "svgo"
+flags = ["--recursive"]
+target = "parameter"
+job = "folder"
+name = "recursive"
+assertion = "recursive"
+
+[[coverage]]
+id = "exclude"
+source_id = "help"
+kind = "flag"
+source = "svgo"
+flags = ["--exclude"]
+target = "parameter"
+job = "folder"
+name = "exclude"
+assertion = "exclude"

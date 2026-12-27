@@ -462,7 +462,9 @@ command = "sudo pacman -S libjxl"
 kind = "cli"
 collections = ["image"]
 evidence = "brew 2,653"
-status = "candidate"
+status = "distilled"
+provider = "svgo"
+access = "open"
 
 [tool.svgo.install.macos]
 with = "brew"

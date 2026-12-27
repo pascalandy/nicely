@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "1e9177b82b4b24ce47b6ba95e96b1bcb6dd87ac251a3f8c6c13fdd4152df9d9f"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["optimize", "uri", "folder", "plugins"]
