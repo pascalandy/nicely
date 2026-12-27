@@ -11,6 +11,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 const translationsDir = "docs/translations"
@@ -205,15 +207,17 @@ func checkTranslations(root string) ([]string, error) {
 func outline(text string) (string, []int) {
 	var code strings.Builder
 	var headings []int
-	var f fence
+	var reader markdown.Reader
 	for line := range strings.SplitSeq(text, "\n") {
-		if f.in(line) {
+		l := reader.Next(line)
+		if l.Kind != markdown.Prose {
 			code.WriteString(line + "\n")
 			continue
 		}
-		if level := len(line) - len(strings.TrimLeft(line, "#")); level > 0 && strings.HasPrefix(line[level:], " ") {
-			headings = append(headings, level)
+		if l.Level != 0 {
+			headings = append(headings, l.Level)
 		}
+
 	}
 	return code.String(), headings
 }
