@@ -104,6 +104,7 @@ func TestMalformed(t *testing.T) {
 		job := v.job
 		if job == "doctor" {
 			job = "context"
+			file(t, filepath.Join(os.Getenv("PATH"), "bean-check"), "#!/bin/sh\nif [ \"$1\" = --version ]; then echo Beancount 3.2.3; exit 0; fi\necho '{\"errors\":[]}'\n")
 		}
 		c := call(t, job, v.args...)
 		got := registry(t).Decide(Provider.Handlers[c.Path](t.Context(), c))
@@ -168,5 +169,30 @@ func TestCompetingWriter(t *testing.T) {
 	data, err := os.ReadFile("output")
 	if got.Lead != contract.Runtime || err != nil || string(data) != "competing\n" {
 		t.Fatal(got, err, string(data))
+	}
+}
+
+func TestReportBounds(t *testing.T) {
+	t.Setenv("PATH", t.TempDir())
+	path := t.TempDir() + "/ledger"
+	for _, body := range []string{"one\ntwo", "one\ntwo\n"} {
+		file(t, path, body)
+		for job, sel := range map[string]string{"context": "999", "linked": "3", "region": "2:3"} {
+			c := call(t, job, path, sel)
+			if got := registry(t).Decide(read(t.Context(), c)); got.Lead != contract.UsageInvalid {
+				t.Fatal(job, got)
+			}
+		}
+	}
+}
+
+func TestPartialLedger(t *testing.T) {
+	path := t.TempDir() + "/ledger"
+	file(t, path, "first\nsecond\n")
+	fake(t, "check", `echo '{"errors":[{"message":"Transaction does not balance: (-1 USD)","filename":"ledger","lineno":1},{"message":"Invalid token","filename":"ledger","lineno":2}]}'; exit 1`)
+	for _, c := range []provider.Call{call(t, "context", path, "1"), call(t, "linked", path, "#food"), call(t, "region", path, "1:2"), call(t, "missing-open", path)} {
+		if got := registry(t).Decide(read(t.Context(), c)); got.Lead != contract.UsageInvalid {
+			t.Fatal(c.Path, got)
+		}
 	}
 }

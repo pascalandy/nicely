@@ -2,8 +2,11 @@
 package client
 
 import (
+	"bufio"
 	"context"
 	"encoding/json"
+	"errors"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
@@ -57,22 +60,73 @@ func validSelector(job, s string) bool {
 	return false
 }
 
+func containsLine(path, selector string) bool {
+	if tag.MatchString(selector) {
+		return true
+	}
+	_, end, region := strings.Cut(selector, ":")
+	if !region {
+		end = selector
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = f.Close() }()
+	r := bufio.NewReader(f)
+	for n := line(end); n > 1; n-- {
+		_, err := r.ReadSlice('\n')
+		for errors.Is(err, bufio.ErrBufferFull) {
+			_, err = r.ReadSlice('\n')
+		}
+		if err != nil {
+			return false
+		}
+	}
+	_, err = r.Peek(1)
+	return err == nil
+}
+
+// bean-check 3.2.3 does not identify error classes in JSON. Allow only
+// known accounting findings so a loader or parser error cannot go unnoticed.
+func reportable(ds []Diagnostic) bool {
+	for _, d := range ds {
+		if !strings.HasPrefix(d.Message, "Invalid reference to unknown account '") &&
+			!strings.HasPrefix(d.Message, "Transaction does not balance: ") &&
+			!strings.HasPrefix(d.Message, "Balance failed for ") {
+			return false
+		}
+	}
+	return true
+}
+
 // Read preserves validation findings even when bean-check exits with status one.
 func Read(ctx context.Context, c provider.Call, manifest []byte, job string) (Report, *contract.Outcome) {
 	path := c.Args[0]
 	p := wrap.Program{Name: "bean-doctor", Manifest: manifest, Input: path, Timeout: 60 * time.Second, Args: []string{job, platform.FileArg(path)}}
-	if job == "check" {
-		p.Name = "bean-check"
-		p.Args = []string{"--no-cache", "--json", platform.FileArg(path)}
-	} else if job != "missing-open" {
-		if !validSelector(job, c.Args[1]) {
+	if platform.CheckRegularInput(path) != nil {
+		return Report{}, failure(c, contract.UsageInvalid, "invalid", "hint", path)
+	}
+	if job != "check" && job != "missing-open" {
+		if !validSelector(job, c.Args[1]) || !containsLine(path, c.Args[1]) {
 			return Report{}, failure(c, contract.UsageInvalid, "invalid", "hint", c.Args[1])
 		}
 		p.Args = append(p.Args, c.Args[1])
 	}
-	if platform.CheckRegularInput(path) != nil {
-		return Report{}, failure(c, contract.UsageInvalid, "invalid", "hint", path)
+	check := p
+	check.Name = "bean-check"
+	check.Args = []string{"--no-cache", "--json", platform.FileArg(path)}
+	result, problem := run(ctx, c, check, "check")
+	if job == "check" || problem != nil {
+		return result, problem
 	}
+	if !reportable(result.Diagnostics) {
+		return Report{}, failure(c, contract.UsageInvalid, "incomplete", "inspect", path)
+	}
+	return run(ctx, c, p, job)
+}
+
+func run(ctx context.Context, c provider.Call, p wrap.Program, job string) (Report, *contract.Outcome) {
 	e, problem := wrap.Exec(ctx, c, p)
 	if problem != nil {
 		return Report{}, problem

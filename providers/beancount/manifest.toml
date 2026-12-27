@@ -125,7 +125,7 @@ summary = "beancount.context"
 examples = ["ncly beancount context good.bean 3"]
 effects = { user_writes = false, network = false, paid = false }
 modes = { dry_run = false }
-requires = { bins = ["bean-doctor"] }
+requires = { bins = ["bean-doctor", "bean-check"] }
 args = [
   { name = "ledger", required = true, summary = "beancount.ledger" },
   { name = "line", required = true, summary = "beancount.line" },
@@ -146,7 +146,7 @@ summary = "beancount.linked"
 examples = ["ncly beancount linked good.bean ^meal"]
 effects = { user_writes = false, network = false, paid = false }
 modes = { dry_run = false }
-requires = { bins = ["bean-doctor"] }
+requires = { bins = ["bean-doctor", "bean-check"] }
 args = [
   { name = "ledger", required = true, summary = "beancount.ledger" },
   { name = "selector", required = true, summary = "beancount.selector" },
@@ -167,7 +167,7 @@ summary = "beancount.region"
 examples = ["ncly beancount region good.bean 3:5"]
 effects = { user_writes = false, network = false, paid = false }
 modes = { dry_run = false }
-requires = { bins = ["bean-doctor"] }
+requires = { bins = ["bean-doctor", "bean-check"] }
 args = [
   { name = "ledger", required = true, summary = "beancount.ledger" },
   { name = "range", required = true, summary = "beancount.range" },
@@ -188,7 +188,7 @@ summary = "beancount.missing-open"
 examples = ["ncly beancount missing-open good.bean"]
 effects = { user_writes = false, network = false, paid = false }
 modes = { dry_run = false }
-requires = { bins = ["bean-doctor"] }
+requires = { bins = ["bean-doctor", "bean-check"] }
 args = [
   { name = "ledger", required = true, summary = "beancount.ledger" },
 ]

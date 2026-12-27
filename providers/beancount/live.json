@@ -2,7 +2,9 @@
   "Fixtures": {
     "good.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg==",
     "bad.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNiBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg==",
-    "missing.bean": "MjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg=="
+    "missing.bean": "MjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECg==",
+    "broken.bean": "MjAyNC0wMS0wMiAqICJ1bmNsb3NlZAo=",
+    "partial.bean": "MjAyNC0wMS0wMSBvcGVuIEFzc2V0czpDYXNoIFVTRAoyMDI0LTAxLTAxIG9wZW4gRXhwZW5zZXM6Rm9vZCBVU0QKMjAyNC0wMS0wMiAqICJMdW5jaCIgXm1lYWwgI2Zvb2QKICBBc3NldHM6Q2FzaCAtNSBVU0QKICBFeHBlbnNlczpGb29kIDUgVVNECjIwMjQtMDEtMDIgKiAidW5jbG9zZWQK"
   },
   "Cases": [
     {
@@ -407,6 +409,130 @@
             "Fields": {
               "lines": 2
             }
+          }
+        },
+        {
+          "Job": "context",
+          "ID": "context-good",
+          "Args": [
+            "context",
+            "good.bean",
+            "999",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "linked",
+          "ID": "linked-good",
+          "Args": [
+            "linked",
+            "good.bean",
+            "999",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "region",
+          "ID": "region-good",
+          "Args": [
+            "region",
+            "good.bean",
+            "3:6",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "region",
+          "ID": "region-broken",
+          "Args": [
+            "region",
+            "broken.bean",
+            "1:1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "missing-open",
+          "ID": "missing-open-broken",
+          "Args": [
+            "missing-open",
+            "broken.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "context",
+          "ID": "context-partial",
+          "Args": [
+            "context",
+            "partial.bean",
+            "3",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "linked",
+          "ID": "linked-partial",
+          "Args": [
+            "linked",
+            "partial.bean",
+            "#food",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "region",
+          "ID": "region-partial",
+          "Args": [
+            "region",
+            "partial.bean",
+            "3:3",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "missing-open",
+          "ID": "missing-open-partial",
+          "Args": [
+            "missing-open",
+            "partial.bean",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         }
       ]
