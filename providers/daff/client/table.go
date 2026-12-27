@@ -143,7 +143,7 @@ func (w work) process() ([]byte, error) {
 			return nil, e
 		}
 		w.Different = w.different(tables[0], tables[1], delta)
-		w.RoundTrip = same(patched, tables[1])
+		w.RoundTrip = same(patched, tables[1]) && fits(tables[0], delta, patched)
 		w.Rows = len(tables[1]) - 1
 		if op == "html" {
 			return w.render(d)

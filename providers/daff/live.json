@@ -34,7 +34,10 @@
   "sparse-base.csv": "aWQsbmFtZQoxLG4xCjIsbjIKMyxuMwo0LG40CjUsbjUKNixuNgo3LG43CjgsbjgKOSxuOQoxMCxuMTAKMTEsbjExCjEyLG4xMgoxMyxuMTMKMTQsbjE0CjE1LG4xNQoxNixuMTYKMTcsbjE3CjE4LG4xOAoxOSxuMTkKMjAsbjIwCg==",
   "sparse-diff.csv": "ISwsLCsrKwpAQCxpZCxuYW1lLG5vdGUKKywxMCxuMTAsY2FsbCBiYWNrCg==",
   "last-base.csv": "aWQsdgoxLGEKMixiCjMsYwo=",
-  "last-diff.csv": "QEAsaWQsdgotPiwzLGMtPnoK"
+  "last-diff.csv": "QEAsaWQsdgotPiwzLGMtPnoK",
+  "moved-a.csv": "aWQsbmFtZSxwcmljZQoxLGFwcGxlLDEwCjIscGVhciwyMAozLHBsdW0sMzAKNCxmaWcsNDAKNSxraXdpLDUwCjYsbGltZSw2MAo=",
+  "moved-b.csv": "aWQsbmFtZSxwcmljZQo1LGtpd2ksNQoxLGFwcGxlLDEwCjIscGVhciwyMAozLHBsdW0sMzAKNCxmaWcsNDAKNixsaW1lLDYwCg==",
+  "moved-d.csv": "QEAsaWQsbmFtZSxwcmljZQotPiw1LGtpd2ksNTAtPjUKLDEsYXBwbGUsMTAKLi4uLC4uLiwuLi4sLi4uCg=="
  },
  "Cases": [
   {
@@ -1276,6 +1279,51 @@
       "last-diff.csv",
       "out.csv",
       "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "DAFF_PATCH_MISMATCH",
+      "Files": {
+       "out.csv": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "moved-edit",
+     "Args": [
+      "diff",
+      "moved-a.csv",
+      "moved-b.csv",
+      "out.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "round_trip": false,
+       "changed": 1,
+       "different": true
+      },
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c6e616d652c70726963650a2d3e2c352c6b6977692c35302d3e350a2c312c6170706c652c31300a2e2e2e2c2e2e2e2c2e2e2e2c2e2e2e0a"
+       }
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "moved-refused",
+     "Args": [
+      "patch",
+      "moved-a.csv",
+      "moved-d.csv",
+      "out.csv",
       "--json"
      ],
      "Expected": {

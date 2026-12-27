@@ -185,3 +185,22 @@ func TestParentPaths(t *testing.T) {
 		t.Fatal(e)
 	}
 }
+
+func TestMovedEditRoundTrip(t *testing.T) {
+	c := fixture(t, "id,v\n1,a\n2,b\n3,c\n")
+	c.Path = "daff diff"
+	target := filepath.Dir(c.Args[0]) + "/target.csv"
+	if err := os.WriteFile(target, []byte("id,v\n3,z\n1,a\n2,b\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c.Args = []string{c.Args[0], target, c.Args[1]}
+	// Daff restores the target, but the diff does not mark the move.
+	tool(t, `case "$1" in
+	diff) printf '@@,id,v\n->,3,c->z\n,1,a\n...,...,...\n' > "$3" ;;
+	patch) printf 'id,v\n3,z\n1,a\n2,b\n' > "$3" ;;
+	esac`)
+	o := handle(t.Context(), c)
+	if registry(t).Decide(o).Exit != 0 || o.Data.(fields)["round_trip"] != false {
+		t.Fatal(o)
+	}
+}

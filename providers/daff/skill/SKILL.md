@@ -11,7 +11,7 @@ Use CSV (comma), TSV (tab), SSV (semicolon) or PSV (pipe). The first line identi
 
 - Use `diff` to save a compact comparison. Choose context for surrounding rows or columns, or all for the complete table. Repeat id to form a unique composite key and ignore to omit columns
 - Read `different` with `comparison`. Exact compares parsed tables, projected drops ignored columns, and daff uses the reported changes for unordered, case, whitespace or numeric tolerance comparisons
-- Use `patch` on the original table. Only rely on reconstruction when `round_trip` is true. A false result means that applying the comparison did not restore the second table. Keep that comparison for review
+- Use `patch` on the original table. When `round_trip` is true, the result passed the patch checks and matched the second table exactly, including row and column order. Otherwise, keep the comparison for review
 - Use `html` for a visual comparison with the same matching options or `render` to read a saved comparison
 - Use `merge` for two edits of one parent. Review marked cells when `conflicts` is positive. Counts compare the result with the parent
 - Use `trim` for trailing empty rows and columns and `copy` for delimiter conversion
