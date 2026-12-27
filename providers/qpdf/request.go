@@ -224,11 +224,10 @@ func (r *request) checkOutput() {
 		r.invalid("output", "split_pattern")
 		return
 	}
-	if r.split {
-		r.reject(client.ValidateOutputPattern(r.input, r.output, "output", client.ListedSplit(outputDir(r.output))))
-	}
-	if r.streams != "" && r.outputDirectory(r.streams, "stream-prefix") {
-		r.reject(client.ValidateOutputPattern(r.input, r.streams, "stream-prefix", r.listedStream))
+	// The page and stream numbers are unknown until QPDF runs. Check the
+	// actual destinations against the input before publishing the set.
+	if r.streams != "" {
+		r.outputDirectory(r.streams, "stream-prefix")
 	}
 	if r.err != nil {
 		return

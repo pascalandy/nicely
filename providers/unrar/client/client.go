@@ -25,11 +25,12 @@ const (
 
 // Client runs the unrar that New checked.
 type Client struct {
-	before   *platform.OutputListing
-	ctx      context.Context
-	path     string
-	env      []string
-	password string
+	entryBefore func() error
+	before      *platform.OutputListing
+	ctx         context.Context
+	path        string
+	env         []string
+	password    string
 	// secret is the password file, which no output may replace.
 	secret string
 }
@@ -49,11 +50,15 @@ func New(ctx context.Context, call provider.Call, manifest []byte) (*Client, err
 	if call.Path == "unrar extract" && len(call.Args) >= 2 && call.Flags["dry-run"] != "true" {
 		before = platform.OutputTree(ctx, call.Args[1])
 	}
+	var entryBefore func() error
+	if call.Path == "unrar entry" && len(call.Args) >= 3 {
+		entryBefore = platform.WatchOutput(call.Args[2])
+	}
 	found, problem := wrap.Check(ctx, call, wrap.Program{Name: program, Env: set, Manifest: manifest})
 	if problem != nil {
 		return nil, &OutcomeError{Outcome: *problem}
 	}
-	c := &Client{ctx: ctx, before: before, path: found.Path, env: runner.Environ(os.Environ(), set)}
+	c := &Client{ctx: ctx, entryBefore: entryBefore, before: before, path: found.Path, env: runner.Environ(os.Environ(), set)}
 	file, given := call.Flags["password-file"]
 	if !given {
 		return c, nil

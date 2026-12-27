@@ -184,10 +184,28 @@ func TestFrameCannotReplaceInput(t *testing.T) {
 		t.Fatal(err)
 	}
 	c := newCall(t, "frame extract", input, dir)
+	c.Flags["frames"] = "1"
 	c.Flags["force"] = "true"
 	c.Flags["dry-run"] = "true"
 	assertVerdict(t, runCall(t, c), contract.UsageInvalid, 2)
 	if _, err := client.NewDirect().ExtractFrames(t.Context(), client.FrameExtractReq{Input: input, OutputDir: dir, Force: true}); err == nil {
 		t.Fatal("replaced input alias")
+	}
+}
+
+func TestFrameOutsideRequestedCount(t *testing.T) {
+	input := writerTool(t, ":")
+	dir := t.TempDir()
+	if err := os.Symlink(input, dir+"/00000010.png"); err != nil {
+		t.Fatal(err)
+	}
+	for _, count := range []string{"1", ""} {
+		c := newCall(t, "frame extract", input, dir)
+		c.Flags["force"] = "true"
+		c.Flags["dry-run"] = "true"
+		if count != "" {
+			c.Flags["frames"] = count
+		}
+		assertVerdict(t, runCall(t, c), "", 0)
 	}
 }

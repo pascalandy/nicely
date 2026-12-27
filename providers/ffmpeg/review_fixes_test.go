@@ -102,3 +102,20 @@ func TestInteractiveConfirmPropagatesToVideoFrames(t *testing.T) {
 		t.Fatal("expected forceAuthorized() to become true after interactive confirmation")
 	}
 }
+
+func TestFrameOutsideRequestedCount(t *testing.T) {
+	f := localFiles(t)
+	dir := t.TempDir()
+	if err := os.Symlink(f.input, dir+"/out-10.png"); err != nil {
+		t.Fatal(err)
+	}
+	for _, count := range []string{"1", ""} {
+		c := testCall(t, "video frames", f.input, dir+"/out-%02d.png")
+		c.Flags["force"] = "true"
+		c.Flags["dry-run"] = "true"
+		if count != "" {
+			c.Flags["frames"] = count
+		}
+		assertCore(t, runTestCall(t, c), "", 0)
+	}
+}

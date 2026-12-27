@@ -66,6 +66,9 @@ func (c *Client) Entry(req EntryRequest) (Saved, error) {
 		}
 		return done, err
 	}
+	if req.Force && c.entryBefore != nil && c.entryBefore() != nil {
+		return Saved{}, fail(CodeOutputConflict, req.Path)
+	}
 	sum := sha256.New()
 	done.Bytes, err = out.Publish(func(stage string) error {
 		f, err := os.OpenFile(stage, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)

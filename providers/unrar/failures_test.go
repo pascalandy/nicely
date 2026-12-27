@@ -152,3 +152,14 @@ func TestWriterDuringListing(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestEntryWriterDuringListing(t *testing.T) {
+	dir := t.TempDir()
+	archive := put(t, dir+"/x.rar", whole)
+	dest := put(t, dir+"/out", "original")
+	tool(t, `[ "$1" != lt ] || printf LATE > "`+dest+`"; `+one(`        Name: a.txt\n        Type: File\n        Size: 6`, "6"))
+	fails(t, call(t, "entry", flags{"force": "true"}, archive, "a.txt", dest), client.CodeOutputConflict, contract.ExitRuntime)
+	if got := read(t, dest); got != "LATE" {
+		t.Fatal(got)
+	}
+}

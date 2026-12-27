@@ -250,47 +250,19 @@ func (fp framePattern) matchName(name string) bool {
 	return err == nil
 }
 
-// ValidateOutputPattern rejects generated frame filenames that overwrite an input.
-func ValidateOutputPattern(input, pattern, field string) error {
-	fp, err := parseFramePattern(pattern)
+// CheckFrameInputs checks the possible numbered frames only for a bounded
+// run. The client always checks the actual names immediately before publication.
+func CheckFrameInputs(input, pattern string, limit *int) error {
+	if limit == nil {
+		return nil
+	}
+	names, err := PlannedFrames(pattern, limit)
 	if err != nil {
 		return err
 	}
-	inputInfo, err := os.Stat(input)
-	if err != nil {
-		return inputFileError(input, "input", err)
-	}
-	resolved, err := filepath.EvalSymlinks(input)
-	if err != nil {
-		return inputFileError(input, "input", err)
-	}
-	dir := fp.dir
-	if !fp.isPat {
-		dir, _ = filepath.Split(pattern)
-	}
-	for _, path := range []string{input, resolved} {
-		inputDir, inputBase := filepath.Split(path)
-		matched := (!fp.isPat && filepath.Base(pattern) == inputBase) || (fp.isPat && fp.matchName(inputBase))
-		if matched && sameDirectory(dir, inputDir) {
-			return &UsageError{Name: field, HintKey: "output_pattern_input", Reason: "generated frames would overwrite the input"}
-		}
-	}
-	lookupDir := dir
-	if lookupDir == "" {
-		lookupDir = "."
-	}
-	entries, err := os.ReadDir(lookupDir)
-	if err != nil {
-		return nil
-	}
-	for _, entry := range entries {
-		matched := (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && platform.MatchesGenerated(dir, entry.Name(), fp.prefix, fp.suffix, fp.matchName))
-		if !matched {
-			continue
-		}
-		info, statErr := os.Stat(dir + entry.Name())
-		if statErr == nil && os.SameFile(inputInfo, info) {
-			return &UsageError{Name: field, HintKey: "output_pattern_input", Reason: "generated frames would overwrite the input"}
+	for _, name := range names {
+		if err := ValidateDistinctPaths(input, name, "output"); err != nil {
+			return &UsageError{Name: "output", HintKey: "output_pattern_input", Reason: "generated frames would overwrite the input"}
 		}
 	}
 	return nil
@@ -303,7 +275,11 @@ func IsPattern(path string) bool {
 }
 
 // PatternMatches lists files in pattern's expanded directory matching its frame format.
-func PatternMatches(pattern string) ([]string, error) {
+func PatternMatches(pattern string) ([]string, error) { return PlannedFrames(pattern, nil) }
+
+// PlannedFrames returns possible existing outputs. --start changes the input
+// timestamp, while image2 still numbers generated images from one.
+func PlannedFrames(pattern string, limit *int) ([]string, error) {
 	fp, err := parseFramePattern(pattern)
 	if err != nil {
 		return nil, err
@@ -323,6 +299,13 @@ func PatternMatches(pattern string) ([]string, error) {
 	var matched []string
 	for _, entry := range entries {
 		if (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && platform.MatchesGenerated(dir, entry.Name(), fp.prefix, fp.suffix, fp.matchName)) {
+			if limit != nil && fp.isPat {
+				digits := entry.Name()[len(fp.prefix) : len(entry.Name())-len(fp.suffix)]
+				n, _ := strconv.Atoi(digits)
+				if n < 1 || n > *limit {
+					continue
+				}
+			}
 			matched = append(matched, dir+entry.Name())
 		}
 	}

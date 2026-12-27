@@ -106,7 +106,7 @@ func (c *Client) VideoFrames(ctx context.Context, req VideoFramesReq) (WriteResu
 	}
 	pattern := IsPattern(req.Output)
 	if pattern {
-		if err := ValidateOutputPattern(req.Input, req.Output, "output"); err != nil {
+		if err := CheckFrameInputs(req.Input, req.Output, req.Frames); err != nil {
 			return WriteResult{}, err
 		}
 	} else {
