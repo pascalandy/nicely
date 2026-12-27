@@ -1,0 +1,359 @@
+format_version = 1
+contract_version = 1
+domain = "todoman"
+
+[programs.todo]
+version = "4.7.0"
+install = { brew = ["brew", "install", "todoman"], pacman = ["sudo", "pacman", "-S", "todoman"] }
+
+[[errors]]
+code = "TODOMAN_OCCUPIED"
+exit = 2
+
+[[errors]]
+code = "TODOMAN_RECURRING"
+exit = 2
+
+[[commands]]
+path = "todoman"
+summary = "todoman.summary"
+examples = ["ncly todoman list tasks"]
+
+[[commands]]
+path = "todoman list"
+summary = "todoman.list"
+examples = ["ncly todoman list tasks"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todoman lists"
+summary = "todoman.lists"
+examples = ["ncly todoman lists tasks"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todoman show"
+summary = "todoman.show"
+examples = ["ncly todoman show tasks A/a.ics"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "task", required = true, summary = "todoman.task" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todoman path"
+summary = "todoman.path"
+examples = ["ncly todoman path tasks A/a.ics"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "task", required = true, summary = "todoman.task" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "entries"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "todoman new"
+summary = "todoman.new"
+examples = ["ncly todoman new tasks out B 0 Milk --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "output", required = true, summary = "todoman.output" },
+  { name = "destination", required = true, summary = "todoman.destination" },
+  { name = "priority", required = true, summary = "todoman.priority" },
+  { name = "summarytext", required = true, summary = "todoman.summarytext" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todoman edit"
+summary = "todoman.edit"
+examples = ["ncly todoman edit tasks out A/a.ics 0 Office --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "output", required = true, summary = "todoman.output" },
+  { name = "task", required = true, summary = "todoman.task" },
+  { name = "priority", required = true, summary = "todoman.priority" },
+  { name = "location", required = true, summary = "todoman.location" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todoman copy"
+summary = "todoman.copy"
+examples = ["ncly todoman copy tasks out A/a.ics B --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "output", required = true, summary = "todoman.output" },
+  { name = "task", required = true, summary = "todoman.task" },
+  { name = "destination", required = true, summary = "todoman.destination" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todoman move"
+summary = "todoman.move"
+examples = ["ncly todoman move tasks out A/a.ics B --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "output", required = true, summary = "todoman.output" },
+  { name = "task", required = true, summary = "todoman.task" },
+  { name = "destination", required = true, summary = "todoman.destination" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todoman done"
+summary = "todoman.done"
+examples = ["ncly todoman done tasks out A/a.ics --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "output", required = true, summary = "todoman.output" },
+  { name = "task", required = true, summary = "todoman.task" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todoman cancel"
+summary = "todoman.cancel"
+examples = ["ncly todoman cancel tasks out A/a.ics --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "output", required = true, summary = "todoman.output" },
+  { name = "task", required = true, summary = "todoman.task" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todoman delete"
+summary = "todoman.delete"
+examples = ["ncly todoman delete tasks out A/a.ics --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "output", required = true, summary = "todoman.output" },
+  { name = "task", required = true, summary = "todoman.task" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "todoman flush"
+summary = "todoman.flush"
+examples = ["ncly todoman flush finished out --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["todo"] }
+args = [
+  { name = "input", required = true, summary = "todoman.input" },
+  { name = "output", required = true, summary = "todoman.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "output", "done"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+output = { type = "string" }
+done = { type = "integer" }
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run","output","overwrite","pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id","message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

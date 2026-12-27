@@ -1,0 +1,169 @@
+todoman, version 4.7.0
+Usage: todo [OPTIONS] [COMMAND] [ARGS]...
+
+Options:
+  -v, --verbosity LVL             Either CRITICAL, ERROR, WARNING, INFO or
+                                  DEBUG
+  --colour, --color [always|auto|never]
+                                  By default todoman will disable colored
+                                  output if stdout is not a TTY (value
+                                  `auto`). Set to `never` to disable colored
+                                  output entirely, or `always` to enable it
+                                  regardless.
+  --porcelain                     Use a JSON format that will remain stable
+                                  regardless of configuration or version.
+  -h, --humanize                  Format all dates and times in a human
+                                  friendly way
+  -c, --config PATH               The config file to use.
+  --version                       Show the version and exit.
+  --help                          Show this message and exit.
+
+Commands:
+  cancel  Cancel one or more tasks.
+  copy    Copy tasks to another list.
+  delete  Delete tasks.
+  done    Mark one or more tasks as done.
+  edit    Edit the task with id ID.
+  flush   Delete done tasks.
+  list    List tasks (default).
+  lists   Returns all the lists
+  move    Move tasks to another list.
+  new     Create a new task with SUMMARY.
+  path    Print the path to a task's file.
+  repl    Start an interactive shell.
+  show    Show details about a task.
+Usage: todo cancel [OPTIONS] TODOS...
+
+  Cancel one or more tasks.
+
+Options:
+  --help  Show this message and exit.
+Usage: todo copy [OPTIONS] IDS...
+
+  Copy tasks to another list.
+
+Options:
+  -l, --list TEXT  The list to copy the tasks to.
+  --help           Show this message and exit.
+Usage: todo delete [OPTIONS] IDS...
+
+  Delete tasks.
+
+  Permanently deletes one or more task. It is recommended that you use the
+  `cancel` command if you wish to remove this from the pending list, but keep
+  the actual task around.
+
+Options:
+  --yes
+  --help  Show this message and exit.
+Usage: todo done [OPTIONS] TODOS...
+
+  Mark one or more tasks as done.
+
+Options:
+  --help  Show this message and exit.
+Usage: todo edit [OPTIONS] ID
+
+  Edit the task with id ID.
+
+Options:
+  -r, --read-description  Read task description from stdin.
+  --raw                   Open the raw file for editing in $EDITOR. Only use
+                          this if you REALLY know what you're doing!
+  -s, --start TEXT        When the task starts.
+  -d, --due TEXT          Due date of the task, in the format specified in the
+                          configuration.
+  --location TEXT         The location where this todo takes place.
+  --priority TEXT         Priority for this task
+  -c, --category TEXT     Task categories. Can be used multiple times.
+  -i, --interactive       Go into interactive mode before saving the task.
+  --help                  Show this message and exit.
+Usage: todo flush [OPTIONS]
+
+  Delete done tasks. This will also clear the cache to reset task IDs.
+
+Options:
+  --yes   Confirm the action without prompting.
+  --help  Show this message and exit.
+Usage: todo list [OPTIONS] [LISTS]...
+
+  List tasks (default). Filters any completed or cancelled tasks by default.
+
+  If no arguments are provided, all lists will be displayed, and only
+  incomplete tasks are show. Otherwise, only todos for the specified list will
+  be displayed.
+
+  eg:      - `todo list' shows all unfinished tasks from all lists.   - `todo
+  list work' shows all unfinished tasks from the list `work`.
+
+  This is the default action when running `todo'.
+
+  The following commands can further filter shown todos, or include those
+  omited by default:
+
+Options:
+  --location TEXT           Only show tasks with location containg TEXT
+  --grep TEXT               Only show tasks with message containg TEXT
+  --sort TEXT               Sort tasks using fields like : "start", "due",
+                            "priority", "created_at", "percent_complete" etc.
+                            For all fields please refer to: <https://todoman.r
+                            eadthedocs.io/en/stable/usage.html>
+  --reverse / --no-reverse  Sort tasks in reverse order (see --sort). Defaults
+                            to true.
+  --due INTEGER             Only show tasks due in INTEGER hours
+  -c, --category TEXT       Only show tasks with specified categories.
+  --priority TEXT           Only show tasks with priority at least as high as
+                            TEXT (low, medium or high).
+  --start TEXT...           Only shows tasks before/after given DATE
+  --startable               Show only todos which should can be started today
+                            (i.e.: start time is not in the future).
+  -s, --status TEXT         Show only todos with the provided comma-separated
+                            statuses. Valid statuses are "NEEDS-ACTION",
+                            "CANCELLED", "COMPLETED", "IN-PROCESS" or "ANY"
+  --help                    Show this message and exit.
+Usage: todo lists [OPTIONS]
+
+  Returns all the lists
+
+Options:
+  --help  Show this message and exit.
+Usage: todo move [OPTIONS] IDS...
+
+  Move tasks to another list.
+
+Options:
+  -l, --list TEXT  The list to move the tasks to.
+  --help           Show this message and exit.
+Usage: todo new [OPTIONS] [SUMMARY]...
+
+  Create a new task with SUMMARY.
+
+Options:
+  -l, --list TEXT         List in which the task will be saved.
+  -r, --read-description  Read task description from stdin.
+  -s, --start TEXT        When the task starts.
+  -d, --due TEXT          Due date of the task, in the format specified in the
+                          configuration.
+  --location TEXT         The location where this todo takes place.
+  --priority TEXT         Priority for this task
+  -c, --category TEXT     Task categories. Can be used multiple times.
+  -i, --interactive       Go into interactive mode before saving the task.
+  --help                  Show this message and exit.
+Usage: todo path [OPTIONS] ID
+
+  Print the path to a task's file.
+
+Options:
+  --help  Show this message and exit.
+Usage: todo repl [OPTIONS]
+
+  Start an interactive shell.
+
+Options:
+  --help  Show this message and exit.
+Usage: todo show [OPTIONS] ID
+
+  Show details about a task.
+
+Options:
+  --help  Show this message and exit.

@@ -1,0 +1,152 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "1da6ff58eac95f378ed687e4e332d51859cbd135e309767448bcc0dc90ef6916"
+
+[[jobs]]
+id = "list"
+source = "list"
+flags = []
+class = "command"
+wave = 1
+command = "todoman list"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "lists"
+source = "lists"
+flags = []
+class = "command"
+wave = 1
+command = "todoman lists"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "show"
+source = "show"
+flags = []
+class = "command"
+wave = 1
+command = "todoman show"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "path"
+source = "path"
+flags = []
+class = "command"
+wave = 1
+command = "todoman path"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "new"
+source = "new"
+flags = []
+class = "command"
+wave = 1
+command = "todoman new"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "edit"
+source = "edit"
+flags = []
+class = "command"
+wave = 1
+command = "todoman edit"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "copy"
+source = "copy"
+flags = []
+class = "command"
+wave = 1
+command = "todoman copy"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "move"
+source = "move"
+flags = []
+class = "command"
+wave = 1
+command = "todoman move"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "done"
+source = "done"
+flags = []
+class = "command"
+wave = 1
+command = "todoman done"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "cancel"
+source = "cancel"
+flags = []
+class = "command"
+wave = 1
+command = "todoman cancel"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "delete"
+source = "delete"
+flags = []
+class = "command"
+wave = 1
+command = "todoman delete"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "flush"
+source = "flush"
+flags = []
+class = "command"
+wave = 1
+command = "todoman flush"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "repl"
+source = "repl"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "edit-raw"
+source = "edit"
+flags = ["--raw"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+source = "todo"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "todo"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -4691,7 +4691,8 @@ kind = "cli"
 executable = "todo"
 collections = ["tasks"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "todoman"
 access = "open"
 
 [tool.todoman.install.macos]

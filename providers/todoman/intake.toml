@@ -1,0 +1,18 @@
+[[facts]]
+kind = "sourced"
+statement = "The Arch todoman package supplies todo. The local CLI lists calendars and tasks, resolves details and paths, creates, edits, copies, moves, completes, cancels and removes tasks, and flushes finished tasks. The REPL and raw editor require interaction."
+source = "sources/todo.txt"
+revision = "4.7.0"
+read = "Version, root and all subcommand help"
+
+[[facts]]
+kind = "inference"
+statement = "Use private Python configuration and a new cache per call. Bind IDs to paths before acting. Expose one task per call, explicit priority and location for edits and a destination list for creation and transfers. Keep date, category, description, sorting, filtering, presentation and interactive options internal or unset. Save one fresh calendar tree atomically, so a retry cannot append duplicates."
+
+[[experiments]]
+command = "todo --porcelain copy, move, delete, path and list --status ANY"
+result = "V22 synthetic suite: copy can return null ID, move the old list, delete two documents and path plain text. Read back files and list instead of trusting mutation output."
+
+[[experiments]]
+command = "todo --porcelain done followed by list --status ANY"
+result = "V22 DATE and UTC boundary runs: daily COUNT=3 left a fourth task, COUNT=1 generated an undated task and UNTIL lost DUE. Refuse recurring completion before mutation."

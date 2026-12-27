@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "d53352b0e13b0929dd1580fbe4fcfd5cc5aa2f15e607cc5708e540a0efd58b77"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["list", "lists", "show", "path", "new", "edit", "copy", "move", "done", "cancel", "delete", "flush"]

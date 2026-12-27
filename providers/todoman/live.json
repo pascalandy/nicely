@@ -1,0 +1,961 @@
+{
+  "Fixtures": {
+    "tasks/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGFza3MvL0VODQpCRUdJTjpWVE9ETw0KVUlEOmENCkRUU1RBTVA6MjAyNjAxMDFUMDAwMDAwWg0KU1VNTUFSWTpUZWENClNUQVRVUzpORUVEUy1BQ1RJT04NCkVORDpWVE9ETw0KRU5EOlZDQUxFTkRBUg0K",
+    "tasks/B/": "",
+    "finished/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGFza3MvL0VODQpCRUdJTjpWVE9ETw0KVUlEOmENCkRUU1RBTVA6MjAyNjAxMDFUMDAwMDAwWg0KU1VNTUFSWTpUZWENClNUQVRVUzpDT01QTEVURUQNCkVORDpWVE9ETw0KRU5EOlZDQUxFTkRBUg0K",
+    "count/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ7VkFMVUU9REFURToyMDI2MTIyMQ0KRFVFO1ZBTFVFPURBVEU6MjAyNjEyMjINClJSVUxFOkZSRVE9REFJTFk7Q09VTlQ9Mw0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo=",
+    "one/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ7VkFMVUU9REFURToyMDI2MTIyMQ0KRFVFO1ZBTFVFPURBVEU6MjAyNjEyMjINClJSVUxFOkZSRVE9REFJTFk7Q09VTlQ9MQ0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo=",
+    "until/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ7VkFMVUU9REFURToyMDI2MTIyMQ0KRFVFO1ZBTFVFPURBVEU6MjAyNjEyMjINClJSVUxFOkZSRVE9REFJTFk7VU5USUw9MjAyNjEyMjMNClNUQVRVUzpORUVEUy1BQ1RJT04NCkVORDpWVE9ETw0KRU5EOlZDQUxFTkRBUg0K",
+    "count-utc/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ6MjAyNjEyMjFUMDU0OTM0Wg0KRFVFOjIwMjYxMjIyVDA1NDkzNFoNClJSVUxFOkZSRVE9REFJTFk7Q09VTlQ9Mw0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo=",
+    "one-utc/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ6MjAyNjEyMjFUMDU0OTM0Wg0KRFVFOjIwMjYxMjIyVDA1NDkzNFoNClJSVUxFOkZSRVE9REFJTFk7Q09VTlQ9MQ0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo=",
+    "until-utc/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ6MjAyNjEyMjFUMDU0OTM1Wg0KRFVFOjIwMjYxMjIyVDA1NDkzNVoNClJSVUxFOkZSRVE9REFJTFk7VU5USUw9MjAyNjEyMjNUMDU0OTM1Wg0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo="
+  },
+  "Limits": {
+    "RunSeconds": 900
+  },
+  "Cases": [
+    {
+      "ID": "calendar",
+      "Assertions": [
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "lists",
+          "ID": "lists",
+          "Args": [
+            "lists",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show",
+          "Args": [
+            "show",
+            "tasks",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "path",
+          "ID": "path",
+          "Args": [
+            "path",
+            "tasks",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new",
+          "Args": [
+            "new",
+            "tasks",
+            "out",
+            "B",
+            "0",
+            "Milk",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              },
+              "out/B/task-1.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 2,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-list",
+          "Args": [
+            "new",
+            "tasks",
+            "out",
+            "A",
+            "0",
+            "Milk",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              },
+              "out/A/task-1.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 2,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-priority",
+          "Args": [
+            "new",
+            "tasks",
+            "out",
+            "B",
+            "5",
+            "Milk",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              },
+              "out/B/task-1.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 2,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-plan",
+          "Args": [
+            "new",
+            "tasks",
+            "out",
+            "B",
+            "0",
+            "Milk",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-occupied",
+          "Args": [
+            "new",
+            "tasks",
+            "tasks",
+            "B",
+            "0",
+            "Milk",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_OCCUPIED"
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit",
+          "Args": [
+            "edit",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "0",
+            "Office",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 1,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-location",
+          "Args": [
+            "edit",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "0",
+            "Workshop",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 1,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-priority",
+          "Args": [
+            "edit",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "5",
+            "Office",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 1,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-plan",
+          "Args": [
+            "edit",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "0",
+            "Office",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "edit",
+          "ID": "edit-occupied",
+          "Args": [
+            "edit",
+            "tasks",
+            "tasks",
+            "A/a.ics",
+            "0",
+            "Office",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_OCCUPIED"
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy",
+          "Args": [
+            "copy",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "B",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              },
+              "out/B/task-1.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 2,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-list",
+          "Args": [
+            "copy",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "B",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              },
+              "out/B/task-1.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 2,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-plan",
+          "Args": [
+            "copy",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "B",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "copy",
+          "ID": "copy-occupied",
+          "Args": [
+            "copy",
+            "tasks",
+            "tasks",
+            "A/a.ics",
+            "B",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_OCCUPIED"
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move",
+          "Args": [
+            "move",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "B",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/B/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 1,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-list",
+          "Args": [
+            "move",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "B",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/B/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 1,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-plan",
+          "Args": [
+            "move",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "B",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-occupied",
+          "Args": [
+            "move",
+            "tasks",
+            "tasks",
+            "A/a.ics",
+            "B",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_OCCUPIED"
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "done",
+          "Args": [
+            "done",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 1,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "done-plan",
+          "Args": [
+            "done",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "done-occupied",
+          "Args": [
+            "done",
+            "tasks",
+            "tasks",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_OCCUPIED"
+          }
+        },
+        {
+          "Job": "cancel",
+          "ID": "cancel",
+          "Args": [
+            "cancel",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              },
+              "out/A/a.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            },
+            "Fields": {
+              "count": 1,
+              "done": 1
+            }
+          }
+        },
+        {
+          "Job": "cancel",
+          "ID": "cancel-plan",
+          "Args": [
+            "cancel",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "cancel",
+          "ID": "cancel-occupied",
+          "Args": [
+            "cancel",
+            "tasks",
+            "tasks",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_OCCUPIED"
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete",
+          "Args": [
+            "delete",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              },
+              "out/B/": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 0,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-plan",
+          "Args": [
+            "delete",
+            "tasks",
+            "out",
+            "A/a.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-occupied",
+          "Args": [
+            "delete",
+            "tasks",
+            "tasks",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_OCCUPIED"
+          }
+        },
+        {
+          "Job": "flush",
+          "ID": "flush",
+          "Args": [
+            "flush",
+            "finished",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/A/": {
+                "Exists": true
+              }
+            },
+            "Fields": {
+              "count": 0,
+              "done": 0
+            }
+          }
+        },
+        {
+          "Job": "flush",
+          "ID": "flush-plan",
+          "Args": [
+            "flush",
+            "finished",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "flush",
+          "ID": "flush-occupied",
+          "Args": [
+            "flush",
+            "finished",
+            "tasks",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_OCCUPIED"
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "refuse-count",
+          "Args": [
+            "done",
+            "count",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_RECURRING"
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "refuse-one",
+          "Args": [
+            "done",
+            "one",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_RECURRING"
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "refuse-until",
+          "Args": [
+            "done",
+            "until",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_RECURRING"
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "refuse-count-utc",
+          "Args": [
+            "done",
+            "count-utc",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_RECURRING"
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "refuse-one-utc",
+          "Args": [
+            "done",
+            "one-utc",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_RECURRING"
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "refuse-until-utc",
+          "Args": [
+            "done",
+            "until-utc",
+            "out",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TODOMAN_RECURRING"
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-missing",
+          "Args": [
+            "show",
+            "tasks",
+            "A/no.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "path",
+          "ID": "path-missing",
+          "Args": [
+            "path",
+            "tasks",
+            "A/no.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-missing",
+          "Args": [
+            "list",
+            "missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "lists",
+          "ID": "lists-missing",
+          "Args": [
+            "lists",
+            "missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "todoman"
+executable = "todo"
+public_name = "todoman"
+version = "4.7.0"
+
+[[sources]]
+id = "todo"
+kind = "help"
+revision = "4.7.0"
+location = "sources/todo.txt"
+sha256 = "c7ede6b60fc25492be305e4c838fdc076c47e099530b46ee55f5c63c4e711e09"
+items = ["list", "lists", "show", "path", "new", "edit", "copy", "move", "done", "cancel", "delete", "flush", "repl", "edit-raw", "help", "version", "new-list", "new-priority", "edit-priority", "edit-location", "copy-list", "move-list"]
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "lists"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "path"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "new"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "done"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cancel"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flush"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "repl"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "edit-raw"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "list"
+source_id = "todo"
+kind = "operation"
+source = "list"
+flags = []
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "lists"
+source_id = "todo"
+kind = "operation"
+source = "lists"
+flags = []
+target = "result"
+job = "lists"
+
+[[coverage]]
+id = "show"
+source_id = "todo"
+kind = "operation"
+source = "show"
+flags = []
+target = "result"
+job = "show"
+
+[[coverage]]
+id = "path"
+source_id = "todo"
+kind = "operation"
+source = "path"
+flags = []
+target = "result"
+job = "path"
+
+[[coverage]]
+id = "new"
+source_id = "todo"
+kind = "operation"
+source = "new"
+flags = []
+target = "result"
+job = "new"
+
+[[coverage]]
+id = "edit"
+source_id = "todo"
+kind = "operation"
+source = "edit"
+flags = []
+target = "result"
+job = "edit"
+
+[[coverage]]
+id = "copy"
+source_id = "todo"
+kind = "operation"
+source = "copy"
+flags = []
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "move"
+source_id = "todo"
+kind = "operation"
+source = "move"
+flags = []
+target = "result"
+job = "move"
+
+[[coverage]]
+id = "done"
+source_id = "todo"
+kind = "operation"
+source = "done"
+flags = []
+target = "result"
+job = "done"
+
+[[coverage]]
+id = "cancel"
+source_id = "todo"
+kind = "operation"
+source = "cancel"
+flags = []
+target = "result"
+job = "cancel"
+
+[[coverage]]
+id = "delete"
+source_id = "todo"
+kind = "operation"
+source = "delete"
+flags = []
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "flush"
+source_id = "todo"
+kind = "operation"
+source = "flush"
+flags = []
+target = "result"
+job = "flush"
+
+[[coverage]]
+id = "repl"
+source_id = "todo"
+kind = "operation"
+source = "repl"
+flags = []
+target = "exclusion"
+job = "repl"
+
+[[coverage]]
+id = "edit-raw"
+source_id = "todo"
+kind = "operation"
+source = "edit"
+flags = ["--raw"]
+target = "exclusion"
+job = "edit-raw"
+
+[[coverage]]
+id = "help"
+source_id = "todo"
+kind = "operation"
+source = "todo"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "todo"
+kind = "operation"
+source = "todo"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "new-list"
+source_id = "todo"
+kind = "flag"
+source = "new"
+flags = ["--list"]
+target = "parameter"
+job = "new"
+name = "list"
+assertion = "new-list"
+
+[[coverage]]
+id = "new-priority"
+source_id = "todo"
+kind = "flag"
+source = "new"
+flags = ["--priority"]
+target = "parameter"
+job = "new"
+name = "priority"
+assertion = "new-priority"
+
+[[coverage]]
+id = "edit-priority"
+source_id = "todo"
+kind = "flag"
+source = "edit"
+flags = ["--priority"]
+target = "parameter"
+job = "edit"
+name = "priority"
+assertion = "edit-priority"
+
+[[coverage]]
+id = "edit-location"
+source_id = "todo"
+kind = "flag"
+source = "edit"
+flags = ["--location"]
+target = "parameter"
+job = "edit"
+name = "location"
+assertion = "edit-location"
+
+[[coverage]]
+id = "copy-list"
+source_id = "todo"
+kind = "flag"
+source = "copy"
+flags = ["--list"]
+target = "parameter"
+job = "copy"
+name = "list"
+assertion = "copy-list"
+
+[[coverage]]
+id = "move-list"
+source_id = "todo"
+kind = "flag"
+source = "move"
+flags = ["--list"]
+target = "parameter"
+job = "move"
+name = "list"
+assertion = "move-list"

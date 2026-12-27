@@ -1,0 +1,128 @@
+["todoman.summary"]
+description = "Todoman summary message"
+other = "Read local Todoman calendars and save changed copies"
+
+["todoman.bad"]
+description = "Todoman bad message"
+other = "Invalid calendar, task or destination"
+
+["todoman.fix"]
+description = "Todoman fix message"
+other = "Use a calendar with one VTODO per file, an existing list and a fresh sibling output folder"
+
+["todoman.failed"]
+description = "Todoman failed message"
+other = "Todoman could not verify the calendar"
+
+["todoman.retry"]
+description = "Todoman retry message"
+other = "Check the VTODO files and the installed todo version"
+
+["todoman.occupied"]
+description = "Todoman occupied message"
+other = "The output already exists"
+
+["todoman.fresh"]
+description = "Todoman fresh message"
+other = "Choose a new folder"
+
+["todoman.recurring"]
+description = "Todoman recurring message"
+other = "Todoman may create another occurrence or lose dates"
+
+["todoman.single"]
+description = "Todoman single message"
+other = "Choose a nonrecurring task to complete"
+
+["todoman.shown"]
+description = "Todoman shown message"
+one = "Entry: {{.Count}}"
+other = "Entries: {{.Count}}"
+
+["todoman.plan"]
+description = "Todoman plan message"
+other = "Publish the checked calendar in {{.Output}}"
+
+["todoman.saved"]
+description = "Todoman saved message"
+other = "Saved the calendar in {{.Output}}"
+
+["todoman.input"]
+description = "Todoman input argument"
+other = "Calendar root containing list folders"
+
+["todoman.output"]
+description = "Todoman output argument"
+other = "New sibling folder for the result"
+
+["todoman.task"]
+description = "Todoman task argument"
+other = "Relative task path from list"
+
+["todoman.summarytext"]
+description = "Todoman summarytext argument"
+other = "Task summary"
+
+["todoman.destination"]
+description = "Todoman destination argument"
+other = "Destination list name"
+
+["todoman.priority"]
+description = "Todoman priority argument"
+other = "Numeric priority from 0 to 9"
+
+["todoman.location"]
+description = "Todoman location argument"
+other = "New location"
+
+["todoman.list"]
+description = "Todoman list command summary"
+other = "List all tasks with their relative file paths"
+
+["todoman.lists"]
+description = "Todoman lists command summary"
+other = "List the calendar folders"
+
+["todoman.show"]
+description = "Todoman show command summary"
+other = "Show the details of one task"
+
+["todoman.path"]
+description = "Todoman path command summary"
+other = "Locate the original task file"
+
+["todoman.new"]
+description = "Todoman new command summary"
+other = "Create a task in a list"
+
+["todoman.edit"]
+description = "Todoman edit command summary"
+other = "Set a task location and priority"
+
+["todoman.copy"]
+description = "Todoman copy command summary"
+other = "Copy a task to another list"
+
+["todoman.move"]
+description = "Todoman move command summary"
+other = "Move a task to another list"
+
+["todoman.done"]
+description = "Todoman done command summary"
+other = "Complete a nonrecurring task"
+
+["todoman.cancel"]
+description = "Todoman cancel command summary"
+other = "Cancel a task"
+
+["todoman.delete"]
+description = "Todoman delete command summary"
+other = "Remove one task from the snapshot"
+
+["todoman.flush"]
+description = "Todoman flush command summary"
+other = "Remove completed and cancelled tasks from the snapshot"
+
+["todoman.verify"]
+description = "Check deferred until Todoman applies the requested change"
+other = "Reread the private copy and verify the changed tasks"
