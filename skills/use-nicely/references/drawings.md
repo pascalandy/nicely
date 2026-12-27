@@ -2,6 +2,7 @@
 
 | Provider | Tasks |
 |---|---|
+| `inkscape` | Measure SVG objects, export SVG drawings, and import a PDF page. |
 | `librsvg` | Convert SVG drawings to PNG, PDF, PostScript, EPS, or plain SVG. |
 | `potrace` | Trace a logo or signature to SVG, PDF, or DXF. |
 | `qrencode` | Make QR Codes and Micro QR Codes as image files or terminal text, and split data over several codes. |
