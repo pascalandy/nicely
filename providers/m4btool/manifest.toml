@@ -1,0 +1,492 @@
+format_version = 1
+contract_version = 1
+domain = "m4btool"
+
+[programs.m4b-tool]
+version = "0.5.2"
+probe = ["--version"]
+install = { brew = ["brew", "install", "sandreas/tap/m4b-tool"] }
+
+[programs.php]
+version = "8.5.14"
+probe = ["--version"]
+install = { brew = ["brew", "install", "php"] }
+
+[programs.ffmpeg]
+version = "9.1"
+probe = ["-version"]
+install = { brew = ["brew", "install", "ffmpeg"] }
+
+[programs.mp4art]
+version = "2.1.4"
+probe = ["--version"]
+install = { brew = ["brew", "install", "mp4v2"] }
+
+[programs.mp4chaps]
+version = "2.1.4"
+probe = ["--version"]
+install = { brew = ["brew", "install", "mp4v2"] }
+
+[programs.mp4info]
+version = "2.1.4"
+probe = ["--version"]
+install = { brew = ["brew", "install", "mp4v2"] }
+
+[programs.mp4tags]
+version = "2.1.4"
+probe = ["--version"]
+install = { brew = ["brew", "install", "mp4v2"] }
+
+[[commands]]
+path = "m4btool"
+summary = "m4btool.summary"
+examples = ["ncly m4btool meta book.m4b"]
+
+[[commands]]
+path = "m4btool merge"
+summary = "m4btool.command.merge"
+examples = ["ncly m4btool merge merged.m4b a.mp3 b.mp3 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "tracks", required = true, variadic = true, summary = "m4btool.arg.tracks" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+chapter_marks = { type = "string" }
+title = { type = "string" }
+artist = { type = "string" }
+cover = { type = "string" }
+second_chapter_ms = { type = "integer" }
+has_title = { type = "boolean" }
+has_artist = { type = "boolean" }
+has_cover = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool merge-tags"
+summary = "m4btool.command.merge-tags"
+examples = ["ncly m4btool merge-tags story.m4b Story Reader cover.jpg a.mp3 b.mp3 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "title", required = true, summary = "m4btool.arg.title" },
+  { name = "artist", required = true, summary = "m4btool.arg.artist" },
+  { name = "cover", required = true, summary = "m4btool.arg.cover" },
+  { name = "tracks", required = true, variadic = true, summary = "m4btool.arg.tracks" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+chapter_marks = { type = "string" }
+title = { type = "string" }
+artist = { type = "string" }
+cover = { type = "string" }
+second_chapter_ms = { type = "integer" }
+has_title = { type = "boolean" }
+has_artist = { type = "boolean" }
+has_cover = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool merge-filenames"
+summary = "m4btool.command.merge-filenames"
+examples = ["ncly m4btool merge-filenames names.m4b a.mp3 b.mp3 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "tracks", required = true, variadic = true, summary = "m4btool.arg.tracks" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+chapter_marks = { type = "string" }
+title = { type = "string" }
+artist = { type = "string" }
+cover = { type = "string" }
+second_chapter_ms = { type = "integer" }
+has_title = { type = "boolean" }
+has_artist = { type = "boolean" }
+has_cover = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool split"
+summary = "m4btool.command.split"
+examples = ["ncly m4btool split parts book.m4b mp3 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "input", required = true, summary = "m4btool.arg.input" },
+  { name = "format", required = true, summary = "m4btool.arg.format" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool split-fixed"
+summary = "m4btool.command.split-fixed"
+examples = ["ncly m4btool split-fixed parts book.m4b 4 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "input", required = true, summary = "m4btool.arg.input" },
+  { name = "seconds", required = true, summary = "m4btool.arg.seconds" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool chapters"
+summary = "m4btool.command.chapters"
+examples = ["ncly m4btool chapters adjusted.m4b book.m4b --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "input", required = true, summary = "m4btool.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+chapter_marks = { type = "string" }
+title = { type = "string" }
+artist = { type = "string" }
+cover = { type = "string" }
+second_chapter_ms = { type = "integer" }
+has_title = { type = "boolean" }
+has_artist = { type = "boolean" }
+has_cover = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool meta"
+summary = "m4btool.command.meta"
+examples = ["ncly m4btool meta book.m4b"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "input", required = true, summary = "m4btool.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+
+[[commands]]
+path = "m4btool export-chapters"
+summary = "m4btool.command.export-chapters"
+examples = ["ncly m4btool export-chapters marks.txt book.m4b --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "input", required = true, summary = "m4btool.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool export-cover"
+summary = "m4btool.command.export-cover"
+examples = ["ncly m4btool export-cover art.jpg tagged.m4b --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "input", required = true, summary = "m4btool.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool import-chapters"
+summary = "m4btool.command.import-chapters"
+examples = ["ncly m4btool import-chapters edited.m4b book.m4b new.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "input", required = true, summary = "m4btool.arg.input" },
+  { name = "marks", required = true, summary = "m4btool.arg.marks" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+chapter_marks = { type = "string" }
+title = { type = "string" }
+artist = { type = "string" }
+cover = { type = "string" }
+second_chapter_ms = { type = "integer" }
+has_title = { type = "boolean" }
+has_artist = { type = "boolean" }
+has_cover = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool tag"
+summary = "m4btool.command.tag"
+examples = ["ncly m4btool tag edited.m4b book.m4b Story Reader --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "input", required = true, summary = "m4btool.arg.input" },
+  { name = "title", required = true, summary = "m4btool.arg.title" },
+  { name = "artist", required = true, summary = "m4btool.arg.artist" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+chapter_marks = { type = "string" }
+title = { type = "string" }
+artist = { type = "string" }
+cover = { type = "string" }
+second_chapter_ms = { type = "integer" }
+has_title = { type = "boolean" }
+has_artist = { type = "boolean" }
+has_cover = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "m4btool remove"
+summary = "m4btool.command.remove"
+examples = ["ncly m4btool remove edited.m4b tagged.m4b artist --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["m4b-tool", "php", "ffmpeg", "mp4art", "mp4chaps", "mp4info", "mp4tags"] }
+args = [
+  { name = "output", required = true, summary = "m4btool.arg.output" },
+  { name = "input", required = true, summary = "m4btool.arg.input" },
+  { name = "tags", required = true, summary = "m4btool.arg.tags" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "text"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+text = { type = "string" }
+chapter_marks = { type = "string" }
+title = { type = "string" }
+artist = { type = "string" }
+cover = { type = "string" }
+second_chapter_ms = { type = "integer" }
+has_title = { type = "boolean" }
+has_artist = { type = "boolean" }
+has_cover = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[errors]]
+code = "M4BTOOL_OCCUPIED"
+exit = 2

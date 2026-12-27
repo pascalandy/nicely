@@ -1,0 +1,347 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "m4b-tool"
+public_name = "m4btool"
+executable = "m4b-tool"
+version = "0.5.2"
+
+[[programs]]
+executable = "php"
+version = "8.5.14"
+
+[[programs]]
+executable = "ffmpeg"
+version = "9.1"
+
+[[programs]]
+executable = "mp4art"
+version = "2.1.4"
+
+[[programs]]
+executable = "mp4chaps"
+version = "2.1.4"
+
+[[programs]]
+executable = "mp4info"
+version = "2.1.4"
+
+[[programs]]
+executable = "mp4tags"
+version = "2.1.4"
+
+[[sources]]
+id = "merge-help"
+kind = "help"
+revision = "0.5.2"
+location = "sources/merge.txt"
+sha256 = "12c181398cdcd2da745002793ccccc30b8a2ff405776f7b747264727dab6a3fa"
+items = ["merge", "merge-tags", "merge-filenames", "batch"]
+
+[[sources]]
+id = "chapters-help"
+kind = "help"
+revision = "0.5.2"
+location = "sources/chapters.txt"
+sha256 = "d3fda36ad907b0f4b281f8a0ce9268f1f9fd13f75f93b4c879bcc99a88d57ccd"
+items = ["chapters", "musicbrainz", "epub"]
+
+[[sources]]
+id = "split-help"
+kind = "help"
+revision = "0.5.2"
+location = "sources/split.txt"
+sha256 = "5396b04c36dd33406e1a6b9c24a549548d0100e91fa01307ed8138e6e02fb06b"
+items = ["split", "split-fixed"]
+
+[[sources]]
+id = "meta-help"
+kind = "help"
+revision = "0.5.2"
+location = "sources/meta.txt"
+sha256 = "c74b728aaa073debf2a03386322208c4bfbcb614fef5a6b1a9cd8d3dc20ac4a8"
+items = ["meta", "export-chapters", "export-cover", "import-chapters", "tag", "remove"]
+
+[[sources]]
+id = "list-help"
+kind = "help"
+revision = "0.5.2"
+location = "sources/list.txt"
+sha256 = "29bb21f38a4446c2646ee60de0e8fcc12f7a0bf73ce4f07478dbbbbe70121f8a"
+items = ["plugins", "help", "version", "list"]
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge-filenames"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "split-fixed"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "chapters"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "meta"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-chapters"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-cover"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import-chapters"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "batch"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "musicbrainz"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "epub"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "merge, split, chapters by silence, and meta. No batch pattern, no MusicBrainz, no EPUB mapping"
+
+[[jobs]]
+id = "plugins"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "merge"
+source_id = "merge-help"
+kind = "operation"
+source = "merge"
+flags = []
+target = "result"
+job = "merge"
+
+[[coverage]]
+id = "merge-tags"
+source_id = "merge-help"
+kind = "operation"
+source = "merge"
+flags = ["--name", "--artist", "--cover"]
+target = "result"
+job = "merge-tags"
+
+[[coverage]]
+id = "merge-filenames"
+source_id = "merge-help"
+kind = "operation"
+source = "merge"
+flags = ["--use-filenames-as-chapters"]
+target = "result"
+job = "merge-filenames"
+
+[[coverage]]
+id = "split"
+source_id = "split-help"
+kind = "operation"
+source = "split"
+flags = ["--audio-format"]
+target = "result"
+job = "split"
+
+[[coverage]]
+id = "split-fixed"
+source_id = "split-help"
+kind = "operation"
+source = "split"
+flags = ["--fixed-length"]
+target = "result"
+job = "split-fixed"
+
+[[coverage]]
+id = "chapters"
+source_id = "chapters-help"
+kind = "operation"
+source = "chapters"
+flags = ["--adjust-by-silence"]
+target = "result"
+job = "chapters"
+
+[[coverage]]
+id = "meta"
+source_id = "meta-help"
+kind = "operation"
+source = "meta"
+flags = []
+target = "result"
+job = "meta"
+
+[[coverage]]
+id = "export-chapters"
+source_id = "meta-help"
+kind = "operation"
+source = "meta"
+flags = ["--export-chapters"]
+target = "result"
+job = "export-chapters"
+
+[[coverage]]
+id = "export-cover"
+source_id = "meta-help"
+kind = "operation"
+source = "meta"
+flags = ["--export-cover"]
+target = "result"
+job = "export-cover"
+
+[[coverage]]
+id = "import-chapters"
+source_id = "meta-help"
+kind = "operation"
+source = "meta"
+flags = ["--import-chapters"]
+target = "result"
+job = "import-chapters"
+
+[[coverage]]
+id = "tag"
+source_id = "meta-help"
+kind = "operation"
+source = "meta"
+flags = ["--name", "--artist"]
+target = "result"
+job = "tag"
+
+[[coverage]]
+id = "remove"
+source_id = "meta-help"
+kind = "operation"
+source = "meta"
+flags = ["--remove"]
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "batch"
+source_id = "merge-help"
+kind = "operation"
+source = "merge"
+flags = ["--batch-pattern"]
+target = "exclusion"
+job = "batch"
+
+[[coverage]]
+id = "musicbrainz"
+source_id = "chapters-help"
+kind = "operation"
+source = "chapters"
+flags = ["--musicbrainz-id"]
+target = "exclusion"
+job = "musicbrainz"
+
+[[coverage]]
+id = "epub"
+source_id = "chapters-help"
+kind = "operation"
+source = "chapters"
+flags = ["--epub"]
+target = "exclusion"
+job = "epub"
+
+[[coverage]]
+id = "plugins"
+source_id = "list-help"
+kind = "operation"
+source = "list"
+flags = ["M4B_TOOL_PLUGINS"]
+target = "exclusion"
+job = "plugins"
+
+[[coverage]]
+id = "help"
+source_id = "list-help"
+kind = "operation"
+source = "list"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "list-help"
+kind = "operation"
+source = "list"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "list"
+source_id = "list-help"
+kind = "operation"
+source = "list"
+flags = []
+target = "exclusion"
+job = "list"

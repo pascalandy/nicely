@@ -1,0 +1,10 @@
+[[facts]]
+kind = "sourced"
+statement = "m4b-tool 0.5.2 merges tracks, splits by chapter or length, adjusts chapters by silence and reads or edits metadata. Restrict metadata to tags, cover export and chapter exchange. Omit encoder tuning, templates and external lookups. Work on copies because metadata edits are in place. Parse text metadata and check outputs after writes, including when a cover warning accompanies success."
+source = "sources/merge.txt, sources/split.txt, sources/chapters.txt, sources/meta.txt"
+revision = "0.5.2"
+read = "Command help and synthetic tone trials"
+
+[[experiments]]
+command = "m4b-tool merge a.mp3 b.mp3 --output-file book.m4b"
+result = "Two tones produced an M4B and book.chapters.txt despite a missing cover warning. The meta command reported two chapter timestamps."

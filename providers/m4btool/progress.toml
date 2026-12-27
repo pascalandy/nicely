@@ -1,0 +1,199 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "f346e3cfbd427572f94665e7b3308c2a775d1df0dcd3c1ca6b0ca5a978b8e483"
+
+[[jobs]]
+id = "merge"
+source = "merge"
+flags = []
+class = "command"
+wave = 1
+command = "m4btool merge"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "merge-tags"
+source = "merge"
+flags = ["--name", "--artist", "--cover"]
+class = "command"
+wave = 1
+command = "m4btool merge-tags"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "merge-filenames"
+source = "merge"
+flags = ["--use-filenames-as-chapters"]
+class = "command"
+wave = 1
+command = "m4btool merge-filenames"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "split"
+source = "split"
+flags = ["--audio-format"]
+class = "command"
+wave = 1
+command = "m4btool split"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "split-fixed"
+source = "split"
+flags = ["--fixed-length"]
+class = "command"
+wave = 1
+command = "m4btool split-fixed"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "chapters"
+source = "chapters"
+flags = ["--adjust-by-silence"]
+class = "command"
+wave = 1
+command = "m4btool chapters"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "meta"
+source = "meta"
+flags = []
+class = "command"
+wave = 1
+command = "m4btool meta"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "export-chapters"
+source = "meta"
+flags = ["--export-chapters"]
+class = "command"
+wave = 1
+command = "m4btool export-chapters"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "export-cover"
+source = "meta"
+flags = ["--export-cover"]
+class = "command"
+wave = 1
+command = "m4btool export-cover"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "import-chapters"
+source = "meta"
+flags = ["--import-chapters"]
+class = "command"
+wave = 1
+command = "m4btool import-chapters"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "tag"
+source = "meta"
+flags = ["--name", "--artist"]
+class = "command"
+wave = 1
+command = "m4btool tag"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "remove"
+source = "meta"
+flags = ["--remove"]
+class = "command"
+wave = 1
+command = "m4btool remove"
+owner = "codex"
+status = "tested"
+tool_version = "0.5.2"
+evidence = "providers/m4btool/live.json"
+
+[[jobs]]
+id = "batch"
+source = "merge"
+flags = ["--batch-pattern"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "musicbrainz"
+source = "chapters"
+flags = ["--musicbrainz-id"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "epub"
+source = "chapters"
+flags = ["--epub"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "merge, split, chapters by silence, and meta. No batch pattern, no MusicBrainz, no EPUB mapping"
+
+[[jobs]]
+id = "plugins"
+source = "list"
+flags = ["M4B_TOOL_PLUGINS"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "list"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "list"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list"
+source = "list"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"

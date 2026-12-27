@@ -1,0 +1,115 @@
+["m4btool.summary"]
+description = "Audiobook summary"
+other = "Prepare local audiobooks with m4b-tool"
+
+["m4btool.command.merge"]
+description = "Audiobook command merge"
+other = "Merge tracks into one audiobook"
+
+["m4btool.command.merge-tags"]
+description = "Audiobook command merge-tags"
+other = "Merge tracks with a title, artist and JPEG or PNG cover"
+
+["m4btool.command.merge-filenames"]
+description = "Audiobook command merge-filenames"
+other = "Name chapters after the input files"
+
+["m4btool.command.split"]
+description = "Audiobook command split"
+other = "Split chapters into MP3 or M4B files in a new folder"
+
+["m4btool.command.split-fixed"]
+description = "Audiobook command split-fixed"
+other = "Split into MP3 parts of a fixed length in whole seconds (1 to 86400)"
+
+["m4btool.command.chapters"]
+description = "Audiobook command chapters"
+other = "Adjust chapter marks to nearby silence in a copy"
+
+["m4btool.command.meta"]
+description = "Audiobook command meta"
+other = "Read tags and count chapter marks"
+
+["m4btool.command.export-chapters"]
+description = "Audiobook command export-chapters"
+other = "Save chapter marks as text"
+
+["m4btool.command.export-cover"]
+description = "Audiobook command export-cover"
+other = "Extract the embedded cover"
+
+["m4btool.command.import-chapters"]
+description = "Audiobook command import-chapters"
+other = "Replace chapter marks in a copy"
+
+["m4btool.command.tag"]
+description = "Audiobook command tag"
+other = "Set the title and artist in a copy"
+
+["m4btool.command.remove"]
+description = "Audiobook command remove"
+other = "Remove comma-separated tags from a copy"
+
+["m4btool.arg.input"]
+description = "Audiobook arg input"
+other = "Input"
+
+["m4btool.arg.output"]
+description = "Audiobook arg output"
+other = "New file or folder"
+
+["m4btool.arg.title"]
+description = "Audiobook arg title"
+other = "Title"
+
+["m4btool.arg.artist"]
+description = "Audiobook arg artist"
+other = "Artist"
+
+["m4btool.arg.tracks"]
+description = "Audiobook arg tracks"
+other = "Audio tracks in playback order"
+
+["m4btool.arg.cover"]
+description = "Audiobook arg cover"
+other = "Cover"
+
+["m4btool.arg.marks"]
+description = "Audiobook arg marks"
+other = "Chapter text file"
+
+["m4btool.arg.tags"]
+description = "Audiobook arg tags"
+other = "Comma-separated lowercase metadata keys"
+
+["m4btool.arg.format"]
+description = "Audiobook arg format"
+other = "mp3 or m4b"
+
+["m4btool.arg.seconds"]
+description = "Audiobook arg seconds"
+other = "Seconds"
+
+["m4btool.invalid"]
+description = "Audiobook invalid"
+other = "Check the input files, tags and output path."
+
+["m4btool.occupied"]
+description = "Audiobook occupied"
+other = "Choose an unused destination."
+
+["m4btool.runtime"]
+description = "Audiobook runtime"
+other = "Check the media and enable PHP curl, zip, iconv and intl."
+
+["m4btool.done"]
+description = "Audiobook done"
+other = "{{.Text}}"
+
+["m4btool.plan"]
+description = "Audiobook plan"
+other = "Would write {{.Path}}"
+
+["m4btool.folder"]
+description = "Pending atomic split folder publication"
+other = "The filesystem must support renaming a folder without replacing an existing destination."

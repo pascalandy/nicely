@@ -1,0 +1,88 @@
+Description:
+  Merges a set of files to one single file
+
+Usage:
+  merge [options] [--] <input> [<more-input-files>...]
+
+Arguments:
+  input                                          Input file or folder
+  more-input-files                               Other Input files or folders
+
+Options:
+      --logfile[=LOGFILE]                        file to log all output [default: ""]
+      --debug                                    enable debug mode - sets verbosity to debug, logfile to m4b-tool.log and temporary encoded files are not deleted
+  -f, --force                                    force overwrite of existing files
+      --tmp-dir[=TMP-DIR]                        use this directory for creating temporary files
+      --no-cleanup                               do not cleanup generated metadata files (e.g. <filename>.chapters.txt)
+      --no-cache                                 clear cache completely before doing anything
+      --ffmpeg-threads[=FFMPEG-THREADS]          specify -threads parameter for ffmpeg - you should also consider --jobs when merge is used [default: ""]
+      --platform-charset[=PLATFORM-CHARSET]      Convert from this filesystem charset to utf-8, when tagging files (e.g. Windows-1252, mainly used on Windows Systems) [default: ""]
+      --ffmpeg-param[=FFMPEG-PARAM]              Add argument to every ffmpeg call, append after all other ffmpeg parameters (e.g. --ffmpeg-param="-max_muxing_queue_size" --ffmpeg-param="1000" for ffmpeg [...] -max_muxing_queue_size 1000) (multiple values allowed)
+  -a, --silence-min-length[=SILENCE-MIN-LENGTH]  silence minimum length in milliseconds [default: 1750]
+  -b, --silence-max-length[=SILENCE-MAX-LENGTH]  silence maximum length in milliseconds [default: 0]
+      --min-chapter-length[=MIN-CHAPTER-LENGTH]  minimum chapter length in seconds - its also possible to provide chapter indexes to keep although they are shorter, e.g. --min-chapter-length=2.5[0,1,-1] to limit chapter length to 2.5 seconds and keep first, second and last chapter, even when shorter [default: "1"]
+      --max-chapter-length[=MAX-CHAPTER-LENGTH]  maximum chapter length in seconds - its also possible to provide a desired chapter length in form of 300,900 where 300 is desired and 900 is max - if the max chapter length is exceeded, the chapter is placed on the first silence between desired and max chapter length [default: "0"]
+      --enable-improvers[=ENABLE-IMPROVERS]      Enable ONLY the provided improvers / metadata loaders (whitelist, e.g. --enable-improvers=ChaptersFromTxt to ONLY load chapters from txt) [default: ""]
+      --disable-improvers[=DISABLE-IMPROVERS]    Disable the provided improvers / metadata loaders (blacklist, e.g. --disable-improvers=ChaptersFromTxt to not load chapters from txt) [default: ""]
+  -p, --filename-template[=FILENAME-TEMPLATE]    filename twig-template for output file naming
+      --name[=NAME]                              custom name, otherwise the existing metadata will be used
+      --sortname[=SORTNAME]                      custom sortname, that is used only for sorting
+      --album[=ALBUM]                            custom album, otherwise the existing metadata for name will be used
+      --sortalbum[=SORTALBUM]                    custom sortalbum, that is used only for sorting
+      --artist[=ARTIST]                          custom artist, otherwise the existing metadata will be used
+      --sortartist[=SORTARTIST]                  custom sortartist, that is used only for sorting
+      --genre[=GENRE]                            custom genre, otherwise the existing metadata will be used
+      --writer[=WRITER]                          custom writer, otherwise the existing metadata will be used
+      --albumartist[=ALBUMARTIST]                custom albumartist, otherwise the existing metadata will be used
+      --year[=YEAR]                              custom year, otherwise the existing metadata will be used
+      --description[=DESCRIPTION]                custom short description, otherwise the existing metadata will be used
+      --longdesc[=LONGDESC]                      custom long description, otherwise the existing metadata will be used
+      --comment[=COMMENT]                        custom comment, otherwise the existing metadata will be used
+      --copyright[=COPYRIGHT]                    custom copyright, otherwise the existing metadata will be used
+      --encoded-by[=ENCODED-BY]                  custom encoded-by, otherwise the existing metadata will be used
+      --grouping[=GROUPING]                      custom grouping, otherwise existing metadata will be used
+      --purchase-date[=PURCHASE-DATE]            custom purchase date
+      --encoder[=ENCODER]                        custom encoder, otherwise m4b-tool will be used
+      --cover[=COVER]                            custom cover, otherwise the existing metadata will be used
+      --skip-cover-if-exists                     skip cover extraction only if a file exists, but still embed the existing cover
+      --skip-cover                               skip extracting and embedding covers
+      --series[=SERIES]                          custom series, this pseudo tag will be used to auto create sort order (e.g. Thrawn or The Kingkiller Chronicles)
+      --series-part[=SERIES-PART]                custom series part, this pseudo tag will be used to auto create sort order (e.g. 1 or 2.5)
+      --remove[=REMOVE]                          remove these tags (either comma separated --remove='title,album' or multiple usage '--remove=title --remove=album' (multiple values allowed)
+      --ignore-source-tags                       ignore all tags from source files
+      --prefer-metadata-tags                     prefer tags from metadata files over input parameters (e.g. ffmetadata.txt) 
+      --audio-format[=AUDIO-FORMAT]              output format, that ffmpeg will use to create files [default: "m4b"]
+      --audio-extension[=AUDIO-EXTENSION]        output extension, that ffmpeg will use to create files
+      --audio-channels[=AUDIO-CHANNELS]          audio channels, e.g. 1, 2
+      --audio-bitrate[=AUDIO-BITRATE]            audio bitrate, e.g. 64k, 128k, ...
+      --audio-samplerate[=AUDIO-SAMPLERATE]      audio samplerate, e.g. 22050, 44100, ...
+      --audio-codec[=AUDIO-CODEC]                audio codec, e.g. libmp3lame, aac, ...
+      --audio-quality[=AUDIO-QUALITY]            Use variable bitrate for encoding - value is in percent (e.g. --audio-quality=80)
+      --audio-profile[=AUDIO-PROFILE]            audio profile, when using extra low bitrate - valid values: aac_he, aac_he_v2
+      --adjust-for-ipod                          auto adjust bitrate and sampling rate for ipod, if track is too long (may result in low audio quality)
+      --use-nero-chapter-format                  use nero format instead of quicktime format for chapters 
+      --fix-mime-type                            try to fix MIME-type (e.g. from video/mp4 to audio/mp4) - this is needed for some players to prevent an empty video window
+      --no-conversion                            skip conversion (destination file uses same encoding as source - all encoding specific options will be ignored)
+      --trim-silence                             Try to trim silences at the start and end of files
+      --add-silence[=ADD-SILENCE]                Silence length in ms to add between merged files
+  -o, --output-file=OUTPUT-FILE                  output file
+      --include-extensions[=INCLUDE-EXTENSIONS]  comma separated list of file extensions to include (others are skipped) [default: "aac,aax,aif,aiff,alac,ape,au,caf,flac,m4a,m4b,m4p,m4r,mka,mp2,mp3,mp4,mpa,rif,oga,ogg,opus,wav,wma"]
+  -m, --musicbrainz-id=MUSICBRAINZ-ID            musicbrainz id so load chapters from
+      --batch-pattern[=BATCH-PATTERN]            multiple batch patterns that can be used to merge all audio books in a directory matching the given patterns (e.g. %a/%t for author/title) - parameter --output-file must be a directory (multiple values allowed)
+      --batch-pattern-path[=BATCH-PATTERN-PATH]  optional base path for batch pattern, that is used to trim output paths instead of auto trimming
+      --batch-filter[=BATCH-FILTER]              Skip files that do not contain this string [default: ""]
+      --batch-resume-file[=BATCH-RESUME-FILE]    Enables you to resume a interrupted batch encoding process by skipping all items in this file and appending currently processed output files [default: ""]
+      --dry-run                                  perform a dry run without converting all the files in batch mode (requires --batch-pattern)
+      --jobs[=JOBS]                              Specifies the number of jobs (commands) to run simultaneously [default: 1]
+      --use-filenames-as-chapters                Use filenames for chapter titles instead of tag contents
+      --chapter-algo[=CHAPTER-ALGO]              Use a specific algorithm to reindex / rename the chapters: none, legacy, grouping [default: "legacy"]
+      --tag-debug-path[=TAG-DEBUG-PATH]          dump tagging debug information to this path [default: ""]
+      --no-chapter-reindexing                    Do not perform any reindexing for index-only chapter names (by default m4b-tool will try to detect index-only chapters like Chapter 1, Chapter 2 and reindex it with its numbers only)
+      --prepend-series-to-longdesc               Prepend series and part to description, if available (e.g. Thrawn 1: Thrawn and the Philosopher's Stone is a...) - this option is mainly meant for iPods not showing the series or part in the listing
+      --equate[=EQUATE]                          Forces the same value for specific tag fields (e.g. --equate=artist,albumartist,sortArtist takes value of artist and forces albumartist and sortartist to contain the same value) (multiple values allowed)
+  -h, --help                                     Display help for the given command. When no command is given display help for the list command
+  -q, --quiet                                    Do not output any message
+  -V, --version                                  Display this application version
+      --ansi|--no-ansi                           Force (or disable --no-ansi) ANSI output
+  -n, --no-interaction                           Do not ask any interactive question
+  -v|vv|vvv, --verbose                           Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug

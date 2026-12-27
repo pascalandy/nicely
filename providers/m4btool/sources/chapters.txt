@@ -1,0 +1,56 @@
+Description:
+  Adds chapters to m4b file
+
+Usage:
+  chapters [options] [--] <input>
+
+Arguments:
+  input                                                      Input file or folder
+
+Options:
+      --logfile[=LOGFILE]                                    file to log all output [default: ""]
+      --debug                                                enable debug mode - sets verbosity to debug, logfile to m4b-tool.log and temporary encoded files are not deleted
+  -f, --force                                                force overwrite of existing files
+      --tmp-dir[=TMP-DIR]                                    use this directory for creating temporary files
+      --no-cleanup                                           do not cleanup generated metadata files (e.g. <filename>.chapters.txt)
+      --no-cache                                             clear cache completely before doing anything
+      --ffmpeg-threads[=FFMPEG-THREADS]                      specify -threads parameter for ffmpeg - you should also consider --jobs when merge is used [default: ""]
+      --platform-charset[=PLATFORM-CHARSET]                  Convert from this filesystem charset to utf-8, when tagging files (e.g. Windows-1252, mainly used on Windows Systems) [default: ""]
+      --ffmpeg-param[=FFMPEG-PARAM]                          Add argument to every ffmpeg call, append after all other ffmpeg parameters (e.g. --ffmpeg-param="-max_muxing_queue_size" --ffmpeg-param="1000" for ffmpeg [...] -max_muxing_queue_size 1000) (multiple values allowed)
+  -a, --silence-min-length[=SILENCE-MIN-LENGTH]              silence minimum length in milliseconds [default: 1750]
+  -b, --silence-max-length[=SILENCE-MAX-LENGTH]              silence maximum length in milliseconds [default: 0]
+      --min-chapter-length[=MIN-CHAPTER-LENGTH]              minimum chapter length in seconds - its also possible to provide chapter indexes to keep although they are shorter, e.g. --min-chapter-length=2.5[0,1,-1] to limit chapter length to 2.5 seconds and keep first, second and last chapter, even when shorter [default: "1"]
+      --max-chapter-length[=MAX-CHAPTER-LENGTH]              maximum chapter length in seconds - its also possible to provide a desired chapter length in form of 300,900 where 300 is desired and 900 is max - if the max chapter length is exceeded, the chapter is placed on the first silence between desired and max chapter length [default: "0"]
+      --enable-improvers[=ENABLE-IMPROVERS]                  Enable ONLY the provided improvers / metadata loaders (whitelist, e.g. --enable-improvers=ChaptersFromTxt to ONLY load chapters from txt) [default: ""]
+      --disable-improvers[=DISABLE-IMPROVERS]                Disable the provided improvers / metadata loaders (blacklist, e.g. --disable-improvers=ChaptersFromTxt to not load chapters from txt) [default: ""]
+  -p, --filename-template[=FILENAME-TEMPLATE]                filename twig-template for output file naming
+      --epub[=EPUB]                                          use this epub to extract chapter names [default: false]
+      --epub-restore                                         try to restore chapters from a previous attempt of an epub chapter mapping
+      --epub-dump                                            only dump epub chapters to find and ignore chapters not present in the audio book
+      --epub-ignore-chapters[=EPUB-IGNORE-CHAPTERS]          Chapter indexes that are present in the epub file but not in the audiobook (0 for the first, -1 for the last - e.g. --epub-ignore-chapters=0,1,-1 would remove the first, second and last epub chapter) [default: ""]
+      --epub-append-introduction                             If chapter names are numbered, keep original chapter name followed by the first words of the chapter, if available
+  -m, --musicbrainz-id=MUSICBRAINZ-ID                        musicbrainz id so load chapters from
+  -s, --merge-similar                                        merge similar chapter names
+  -o, --output-file[=OUTPUT-FILE]                            write chapters to this output file [default: ""]
+      --adjust-by-silence                                    will try to adjust chapters of a file by silence detection and existing chapter marks
+      --normalize                                            normalizes chapters (remove unwanted chars and numbering, tries to optimize chapter representation)
+      --shift[=SHIFT]                                        shifts chapters by milliseconds (e.g. 3000 or 3000:0,1,4,5)
+      --find-misplaced-chapters[=FIND-MISPLACED-CHAPTERS]    mark silence around chapter numbers that where not detected correctly, e.g. 8,15,18 [default: ""]
+      --find-misplaced-offset[=FIND-MISPLACED-OFFSET]        mark silence around chapter numbers with this offset seconds maximum [default: 120]
+      --find-misplaced-tolerance[=FIND-MISPLACED-TOLERANCE]  mark another chapter with this offset before each silence to compensate ffmpeg mismatches [default: -4000]
+      --no-chapter-numbering                                 do not append chapter number after name, e.g. My Chapter (1)
+      --no-chapter-import                                    do not import chapters into m4b-file, just create chapters.txt
+      --chapter-pattern[=CHAPTER-PATTERN]                    regular expression for matching chapter name [default: "/^[^:]+[1-9][0-9]*:[\s]*(.*),.*[1-9][0-9]*[\s]*$/i"]
+      --chapter-replacement[=CHAPTER-REPLACEMENT]            regular expression replacement for matching chapter name [default: "$1"]
+      --chapter-remove-chars[=CHAPTER-REMOVE-CHARS]          remove these chars from chapter name [default: "„“”"]
+      --first-chapter-offset[=FIRST-CHAPTER-OFFSET]          milliseconds to add after silence on chapter start [default: 0]
+      --last-chapter-offset[=LAST-CHAPTER-OFFSET]            milliseconds to add after silence on chapter start [default: 0]
+  -h, --help                                                 Display help for the given command. When no command is given display help for the list command
+  -q, --quiet                                                Do not output any message
+  -V, --version                                              Display this application version
+      --ansi|--no-ansi                                       Force (or disable --no-ansi) ANSI output
+  -n, --no-interaction                                       Do not ask any interactive question
+  -v|vv|vvv, --verbose                                       Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+Help:
+  Can add Chapters to m4b files via different types of inputs

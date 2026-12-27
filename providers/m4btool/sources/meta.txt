@@ -1,0 +1,71 @@
+Description:
+  View and change metadata for a single file
+
+Usage:
+  meta [options] [--] <input>
+
+Arguments:
+  input                                          Input file or folder
+
+Options:
+      --logfile[=LOGFILE]                        file to log all output [default: ""]
+      --debug                                    enable debug mode - sets verbosity to debug, logfile to m4b-tool.log and temporary encoded files are not deleted
+  -f, --force                                    force overwrite of existing files
+      --tmp-dir[=TMP-DIR]                        use this directory for creating temporary files
+      --no-cleanup                               do not cleanup generated metadata files (e.g. <filename>.chapters.txt)
+      --no-cache                                 clear cache completely before doing anything
+      --ffmpeg-threads[=FFMPEG-THREADS]          specify -threads parameter for ffmpeg - you should also consider --jobs when merge is used [default: ""]
+      --platform-charset[=PLATFORM-CHARSET]      Convert from this filesystem charset to utf-8, when tagging files (e.g. Windows-1252, mainly used on Windows Systems) [default: ""]
+      --ffmpeg-param[=FFMPEG-PARAM]              Add argument to every ffmpeg call, append after all other ffmpeg parameters (e.g. --ffmpeg-param="-max_muxing_queue_size" --ffmpeg-param="1000" for ffmpeg [...] -max_muxing_queue_size 1000) (multiple values allowed)
+  -a, --silence-min-length[=SILENCE-MIN-LENGTH]  silence minimum length in milliseconds [default: 1750]
+  -b, --silence-max-length[=SILENCE-MAX-LENGTH]  silence maximum length in milliseconds [default: 0]
+      --min-chapter-length[=MIN-CHAPTER-LENGTH]  minimum chapter length in seconds - its also possible to provide chapter indexes to keep although they are shorter, e.g. --min-chapter-length=2.5[0,1,-1] to limit chapter length to 2.5 seconds and keep first, second and last chapter, even when shorter [default: "1"]
+      --max-chapter-length[=MAX-CHAPTER-LENGTH]  maximum chapter length in seconds - its also possible to provide a desired chapter length in form of 300,900 where 300 is desired and 900 is max - if the max chapter length is exceeded, the chapter is placed on the first silence between desired and max chapter length [default: "0"]
+      --enable-improvers[=ENABLE-IMPROVERS]      Enable ONLY the provided improvers / metadata loaders (whitelist, e.g. --enable-improvers=ChaptersFromTxt to ONLY load chapters from txt) [default: ""]
+      --disable-improvers[=DISABLE-IMPROVERS]    Disable the provided improvers / metadata loaders (blacklist, e.g. --disable-improvers=ChaptersFromTxt to not load chapters from txt) [default: ""]
+  -p, --filename-template[=FILENAME-TEMPLATE]    filename twig-template for output file naming
+      --name[=NAME]                              custom name, otherwise the existing metadata will be used
+      --sortname[=SORTNAME]                      custom sortname, that is used only for sorting
+      --album[=ALBUM]                            custom album, otherwise the existing metadata for name will be used
+      --sortalbum[=SORTALBUM]                    custom sortalbum, that is used only for sorting
+      --artist[=ARTIST]                          custom artist, otherwise the existing metadata will be used
+      --sortartist[=SORTARTIST]                  custom sortartist, that is used only for sorting
+      --genre[=GENRE]                            custom genre, otherwise the existing metadata will be used
+      --writer[=WRITER]                          custom writer, otherwise the existing metadata will be used
+      --albumartist[=ALBUMARTIST]                custom albumartist, otherwise the existing metadata will be used
+      --year[=YEAR]                              custom year, otherwise the existing metadata will be used
+      --description[=DESCRIPTION]                custom short description, otherwise the existing metadata will be used
+      --longdesc[=LONGDESC]                      custom long description, otherwise the existing metadata will be used
+      --comment[=COMMENT]                        custom comment, otherwise the existing metadata will be used
+      --copyright[=COPYRIGHT]                    custom copyright, otherwise the existing metadata will be used
+      --encoded-by[=ENCODED-BY]                  custom encoded-by, otherwise the existing metadata will be used
+      --grouping[=GROUPING]                      custom grouping, otherwise existing metadata will be used
+      --purchase-date[=PURCHASE-DATE]            custom purchase date
+      --encoder[=ENCODER]                        custom encoder, otherwise m4b-tool will be used
+      --cover[=COVER]                            custom cover, otherwise the existing metadata will be used
+      --skip-cover-if-exists                     skip cover extraction only if a file exists, but still embed the existing cover
+      --skip-cover                               skip extracting and embedding covers
+      --series[=SERIES]                          custom series, this pseudo tag will be used to auto create sort order (e.g. Thrawn or The Kingkiller Chronicles)
+      --series-part[=SERIES-PART]                custom series part, this pseudo tag will be used to auto create sort order (e.g. 1 or 2.5)
+      --remove[=REMOVE]                          remove these tags (either comma separated --remove='title,album' or multiple usage '--remove=title --remove=album' (multiple values allowed)
+      --ignore-source-tags                       ignore all tags from source files
+      --prefer-metadata-tags                     prefer tags from metadata files over input parameters (e.g. ffmetadata.txt) 
+      --import-all                               use all existing default tag sources to import metadata (e.g. cover.jpg, description.txt, chapters.txt, etc.)
+      --import-cover[=IMPORT-COVER]              import cover cover file (e.g. cover.jpg) [default: false]
+      --import-description[=IMPORT-DESCRIPTION]  import description from plaintext file (e.g. description.txt) [default: false]
+      --import-ffmetadata[=IMPORT-FFMETADATA]    import metadata in ffmetadata1 format (e.g. ffmetadata.txt) [default: false]
+      --import-opf[=IMPORT-OPF]                  import metadata from opf format (e.g. metadata.opf) [default: false]
+      --import-chapters[=IMPORT-CHAPTERS]        import chapters from mp4v2 format (e.g. chapters.txt) [default: false]
+      --import-cue-sheet[=IMPORT-CUE-SHEET]      import cue sheet [default: false]
+      --export-all                               export all default tag sources as files (e.g. cover.jpg, description.txt, chapters.txt, etc.)
+      --export-cover[=EXPORT-COVER]              export cover cover file (e.g. cover.jpg) [default: false]
+      --export-description[=EXPORT-DESCRIPTION]  export description from plaintext file (e.g. description.txt) [default: false]
+      --export-ffmetadata[=EXPORT-FFMETADATA]    export metadata in ffmetadata1 format (e.g. ffmetadata.txt) [default: false]
+      --export-chapters[=EXPORT-CHAPTERS]        export chapters from mp4v2 format (e.g. chapters.txt) [default: false]
+      --export-cue-sheet[=EXPORT-CUE-SHEET]      export cue sheet [default: false]
+  -h, --help                                     Display help for the given command. When no command is given display help for the list command
+  -q, --quiet                                    Do not output any message
+  -V, --version                                  Display this application version
+      --ansi|--no-ansi                           Force (or disable --no-ansi) ANSI output
+  -n, --no-interaction                           Do not ask any interactive question
+  -v|vv|vvv, --verbose                           Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug

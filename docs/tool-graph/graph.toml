@@ -1518,7 +1518,8 @@ access = "open"
 kind = "cli"
 collections = ["ebook"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "m4btool"
 access = "open"
 
 [tool.m4b-tool.install.macos]
