@@ -105,6 +105,11 @@ func (m stageMoves) moveNew(from, to string) error {
 			}
 			return nil
 		}
+		if errors.Is(err, unix.ENOTSUP) || errors.Is(err, unix.EOPNOTSUPP) || errors.Is(err, unix.ENOSYS) {
+			if err = m.moveReserved(from, to); err == nil {
+				return nil
+			}
+		}
 	}
 	if errors.Is(err, fs.ErrExist) {
 		err = errors.Join(err, ErrOutputChanged)

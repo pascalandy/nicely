@@ -1,8 +1,8 @@
 # Publication declaration
 
-This part says how `spec.md` declares each command that creates or replaces a user file, and what the test kit requires of it.
+Declare each command that creates or replaces a user file in `spec.md`.
 It applies [Generic cases](generic-cases.md) to the publication of the output, as COR-104-T6 of [D068](../../explanation/decisions/D068-verification-map.md) decides.
-The provider keeps its publication code. The kit checks the declaration and the runs.
+The kit checks declarations and runs.
 
 ## The form
 
@@ -79,21 +79,21 @@ Pass the selected path unchanged. Only set `Replace` after explicit authorizatio
 `Check` inspects the destination without writing. It cannot promise that a later link or rename will succeed.
 `Publish` supplies an unused name inside a private sibling directory to the producer.
 The producer must finish all writes before returning. A missing, empty or nonregular result fails.
-The SDK copies the bytes privately and passes a reader over that copy to the provider's verifier.
+The SDK gives the verifier a reader over a private copy.
 Allow space for both files during verification. The verifier must consume every byte and check the result against the request.
 Validate any remaining bytes after decoding, including permitted whitespace. A signature alone cannot prove valid content.
-On success the SDK links the copy into place without replacement, or renames it for an authorized replacement.
+`FileOutput` renames authorized replacements. New files still require a hard link and fail on exFAT.
 A new file takes its permissions from the process umask. Replacement preserves the old file's permission bits.
 The SDK rejects a nonregular destination with `fs.ErrInvalid`. A competing create without permission to replace returns `fs.ErrExist`.
 With permission, a detected conflict returns `platform.ErrOutputChanged`. Do not request confirmation again.
-Use `platform.Unchanged` on file information from before and after processing to extend the same comparison to work before `Publish`.
-When a command replaces several files, call `platform.AfterReplace` for each later file. Two outputs can be hard links to one file, and replacing the first changes the change time of the second.
+Use `platform.Unchanged` to cover work before `Publish`.
+Call `platform.AfterReplace` for later outputs. Replacing one hard link changes the change time of the others.
 Before the rename, the SDK compares the old file with its state at the start of `Publish`: inode, mode, size, modification time, and change time.
 A write in place is thus a conflict. So is a `touch`, a new hard link, or a new extended attribute, because the SDK cannot tell them from a write. A read is none.
 Another writer can still change that path between the check and rename. A program that keeps the old file open can also write to it later.
 Some writes can stay invisible to the check: through a memory map, or from another machine on a network file system.
 So can a write of the same size where the file system has coarse times or no change time, such as FAT.
-A failure before publication leaves the destination untouched. The SDK removes its own staging directory.
+Before publication, failure leaves the destination untouched. The SDK removes its stage.
 
 ## Existing stages
 
@@ -103,9 +103,11 @@ Before any child starts, even a version probe, record destinations or directory 
 Pass the resulting context to `PublishStaged`.
 In each `StagedFile`, set `Stage` to the private file and `Path` to its destination.
 Set `Before` to the original file information, or nil for an absent destination even with `--force`.
-A new file needs an exclusive rename or a hard link. Without either, publication fails.
+For new files, backups and restores, try exclusive rename, then a hard link.
+If neither operation is supported, reserve the name with `O_CREATE|O_EXCL`.
+Replace or clean up only an unchanged empty reservation. An earlier creator wins.
+A kill can leave an empty file. A writer can still intervene between the final check and rename.
 A replacement requires the same file and unchanged metadata including change time.
-A writer can still change the file between the last check and rename.
 Refresh hard links immediately after moving an original.
 An edit preserving size and modification time between that move and the refresh can escape detection.
 
