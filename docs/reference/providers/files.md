@@ -22,5 +22,6 @@ This page is part of [First-party providers](../providers.md).
 | `rmlint` | external | `rmlint` | none | none | Report duplicate and empty files, compare copies, and replay saved reports | Distilled; verified with `just distill verify` |
 | `rsync` | external | `rsync` | none | none | Copy, sync, compare, snapshot, and list local files and folders, and make batch updates | Distilled; verified with `just distill verify` |
 | `testdisk` | external | `testdisk` | none | none | List the partitions of a raw disk image file with TestDisk, and save its log | Distilled; verified with `just distill verify` |
+| `tmsu` | external | `tmsu` | none | none | Tag files, find matches and duplicates, and repair tag records | Distilled; verified with `just distill verify` |
 | `trashcli` | external | `trash-put` | none | none | Move local files and folders to the trash instead of deleting them | Distilled; verified with `just distill verify` |
 | `unison` | external | `unison` | none | none | Synchronize two local folders, resolve conflicts or limit updates to one path | Distilled; verified with `just distill verify` |
