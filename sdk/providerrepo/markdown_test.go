@@ -27,3 +27,10 @@ func TestMarkdownSpec(t *testing.T) {
 		t.Fatal(lines)
 	}
 }
+
+func TestMarkdownRules(t *testing.T) {
+	const table = "| Enforced by |\n|---|\n| Prose only |\n"
+	if n, p, _ := countRules("~~~\n" + table + "~~~\n" + table); n != 1 || p != 1 {
+		t.Fatal(n, p)
+	}
+}

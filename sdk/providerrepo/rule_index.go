@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 // ruleIndexFile is the rule index of a provider repository, and
@@ -48,16 +50,13 @@ func printRuleIndex() error {
 // those whose enforcer starts with "Prose only" or "Prose on purpose".
 func countRules(text string) (rules, proseOnly, onPurpose int) {
 	var header []string
-	for line := range strings.Lines(text) {
-		line = strings.TrimSpace(line)
-		if !strings.HasPrefix(line, "|") {
+	for l := range markdown.Lines(text) {
+		line := strings.TrimSpace(l.Raw)
+		if l.Kind != markdown.Prose || !strings.HasPrefix(line, "|") {
 			header = nil
 			continue
 		}
-		cells := strings.Split(strings.Trim(line, "|"), "|")
-		for i := range cells {
-			cells[i] = strings.TrimSpace(cells[i])
-		}
+		cells := markdown.Cells(line)
 		column := slices.Index(header, "Enforced by")
 		switch {
 		case header == nil:
