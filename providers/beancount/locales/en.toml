@@ -20,7 +20,7 @@ other = "Link starting with ^, tag starting with # or positive line number"
 
 ["beancount.range"]
 description = "Beancount range message"
-other = "First and last lines as start:end"
+other = "Inclusive transaction header lines as start:end within the file"
 
 ["beancount.seed"]
 description = "Beancount seed message"
@@ -44,7 +44,7 @@ other = "Invalid ledger path or command argument for {{.Path}}"
 
 ["beancount.hint"]
 description = "Beancount hint message"
-other = "Use a readable trusted file, a positive line, a link or tag, an ordered line range or an integer seed with increasing ISO dates."
+other = "Use a readable trusted file, a line within the file, a link or tag, an ordered line range or an integer seed with increasing ISO dates."
 
 ["beancount.destination"]
 description = "Beancount destination message"
@@ -105,3 +105,11 @@ other = "Compute balances for transactions in a range of lines"
 ["beancount.missing-open"]
 description = "Beancount missing-open message"
 other = "List missing account opening directives"
+
+["beancount.incomplete"]
+description = "Report refused after ledger diagnostics"
+other = "Cannot confirm that the entire ledger was read at {{.Path}}"
+
+["beancount.inspect"]
+description = "How to inspect a ledger before retrying a report"
+other = "Run ncly beancount check on the ledger and resolve the reported errors."
