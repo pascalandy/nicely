@@ -10,7 +10,9 @@ flags = ["--auto-detect"]
 class = "command"
 wave = 1
 command = "gphoto2 camera detect"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = ["--list-cameras"]
 class = "command"
 wave = 1
 command = "gphoto2 camera list"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["--list-ports"]
 class = "command"
 wave = 1
 command = "gphoto2 port list"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = ["--list-folders"]
 class = "command"
 wave = 1
 command = "gphoto2 folder list"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = ["--list-files"]
 class = "command"
 wave = 1
 command = "gphoto2 file list"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = ["--num-files"]
 class = "command"
 wave = 1
 command = "gphoto2 file count"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = ["--show-info"]
 class = "command"
 wave = 1
 command = "gphoto2 file info"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = ["--get-file"]
 class = "command"
 wave = 1
 command = "gphoto2 file download"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -90,7 +106,9 @@ flags = ["--get-all-files"]
 class = "command"
 wave = 1
 command = "gphoto2 file import"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -100,7 +118,9 @@ flags = ["--upload-file"]
 class = "command"
 wave = 1
 command = "gphoto2 file upload"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -110,7 +130,9 @@ flags = ["--mkdir"]
 class = "command"
 wave = 1
 command = "gphoto2 folder create"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -120,7 +142,9 @@ flags = ["--rmdir"]
 class = "command"
 wave = 1
 command = "gphoto2 folder delete"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -130,7 +154,9 @@ flags = ["--delete-file"]
 class = "command"
 wave = 1
 command = "gphoto2 file delete"
-status = "implemented"
+status = "tested"
+tool_version = "2.5.32"
+evidence = "providers/gphoto2/live.json"
 owner = "codex"
 
 [[jobs]]
