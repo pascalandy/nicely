@@ -19,6 +19,15 @@ func TestMarkdownReader(t *testing.T) {
  _=regexp.MustCompile("^(#{1,6}) ") // want "sdk/markdown"
  _=line=="` + "```" + `" // want "sdk/markdown"
  _=s.HasPrefix(line,"#")
+ _=s.HasPrefix(line,"# ")
+ _=s.HasPrefix(line,"##") // want "sdk/markdown"
+ _=s.HasPrefix(line,"~~~sh") // want "sdk/markdown"
+ _=regexp.MustCompile("^## (.+)$") // want "sdk/markdown"
+ _=regexp.MustCompile("^##? (.+)$") // want "sdk/markdown"
+ _=s.TrimPrefix(line,"### ") // want "sdk/markdown"
+ _=line!="~~~" // want "sdk/markdown"
+ _=line=="~~~" // markdownreader: a literal sentinel in a different format
+ _=line=="~~~" // markdownreader: // want "sdk/markdown"
  _=s.HasPrefix(line,"## Title")
  _=s.TrimSuffix(line,"#")
  _=regexp.MustCompile("^#[0-9]+")

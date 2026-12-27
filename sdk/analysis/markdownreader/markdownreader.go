@@ -5,6 +5,7 @@ import (
 	"go/ast"
 	"go/constant"
 	"go/token"
+	"regexp"
 	"strings"
 
 	"golang.org/x/tools/go/analysis"
@@ -23,6 +24,26 @@ func run(pass *analysis.Pass) (any, error) {
 		if strings.HasSuffix(pass.Fset.PositionFor(file.Pos(), false).Filename, "_test.go") {
 			continue
 		}
+		allowed := map[int]bool{}
+		for _, group := range file.Comments {
+			for _, comment := range group.List {
+				if reason, ok := strings.CutPrefix(comment.Text, "// markdownreader:"); ok {
+					reason, _, _ = strings.Cut(reason, "//")
+					if strings.TrimSpace(reason) != "" {
+						allowed[pass.Fset.PositionFor(comment.Pos(), false).Line] = true
+					}
+				}
+			}
+		}
+		marker := func(expr ast.Expr, op string) {
+			if allowed[pass.Fset.PositionFor(expr.Pos(), false).Line] {
+				return
+			}
+			value := pass.TypesInfo.Types[expr].Value
+			if value != nil && value.Kind() == constant.String && isMarker(constant.StringVal(value), op) {
+				pass.Reportf(expr.Pos(), "read headings and fences with sdk/markdown")
+			}
+		}
 		ast.Inspect(file, func(n ast.Node) bool {
 			switch e := n.(type) {
 			case *ast.CallExpr:
@@ -33,15 +54,15 @@ func run(pass *analysis.Pass) (any, error) {
 				switch fn.FullName() {
 				case "strings.HasPrefix", "strings.CutPrefix", "strings.TrimPrefix", "strings.TrimLeft":
 					if len(e.Args) == 2 {
-						marker(pass, e.Args[1], fn.Name())
+						marker(e.Args[1], fn.Name())
 					}
 				case "regexp.MustCompile", "regexp.Compile", "regexp.MatchString":
-					marker(pass, e.Args[0], "regexp")
+					marker(e.Args[0], "regexp")
 				}
 			case *ast.BinaryExpr:
 				if e.Op == token.EQL || e.Op == token.NEQ {
-					marker(pass, e.X, "equal")
-					marker(pass, e.Y, "equal")
+					marker(e.X, "equal")
+					marker(e.Y, "equal")
 				}
 			}
 			return true
@@ -50,23 +71,14 @@ func run(pass *analysis.Pass) (any, error) {
 	return nil, nil
 }
 
-func marker(pass *analysis.Pass, expr ast.Expr, op string) {
-	value := pass.TypesInfo.Types[expr].Value
-	if value == nil || value.Kind() != constant.String {
-		return
-	}
-	text := constant.StringVal(value)
+var headingPattern = regexp.MustCompile(`^\^\(?(?:#{2,6}\??|#\{[1-6],?[1-6]?\}|#\+)(?:\)|[ \t]|\\[st]|\[|\$|$)`)
+
+func isMarker(text, op string) bool {
 	if op == "regexp" {
-		text = strings.TrimPrefix(strings.TrimPrefix(text, "^"), "(")
-		if strings.HasPrefix(text, "#{1,6}") || strings.HasPrefix(text, "##? ") {
-			pass.Reportf(expr.Pos(), "read headings with sdk/markdown")
-		}
-		return
+		return headingPattern.MatchString(text)
 	}
 	prefix := strings.TrimRight(text, " \t")
-	heading := len(prefix) > 0 && len(prefix) <= 6 && prefix != text && strings.Trim(prefix, "#") == ""
-	fence := len(text) >= 3 && (strings.Trim(text, "`") == "" || strings.Trim(text, "~") == "")
-	if heading || fence || op == "TrimLeft" && text == "#" {
-		pass.Reportf(expr.Pos(), "read headings and fences with sdk/markdown")
-	}
+	heading := len(prefix) >= 2 && len(prefix) <= 6 && strings.Trim(prefix, "#") == ""
+	fence := strings.HasPrefix(text, "```") || strings.HasPrefix(text, "~~~")
+	return heading || fence || op == "TrimLeft" && text == "#"
 }
