@@ -8,6 +8,7 @@
 | `duckdb` | Run SQL on CSV, JSON, or Parquet files. Convert data files or query and change DuckDB databases. |
 | `hledger` | Check accounting journals, list accounts, compare balances, calculate returns, rewrite postings, close books and import transactions into a copy. |
 | `jq` | Query, transform, build, and check local JSON files with jq filters. |
+| `khard` | Find contacts, birthdays, email addresses, phone numbers and postal addresses. Read, create, copy or export vCards. Move or remove a contact in new copies of address books. |
 | `miller` | Convert CSV, TSV, JSON, YAML, and other record files. Filter, sort, join, reshape, deduplicate, split, or summarize records. Compute statistics. |
 | `numbat` | Evaluate scientific expressions, convert units, run Numbat scripts, and inspect default settings. |
 | `qalculate` | Evaluate expressions, solve equations, or find constants. Convert units, currencies, dates, and time zones. |
