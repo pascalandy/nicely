@@ -75,14 +75,14 @@ id = "play"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Nicely, 90% et plus, full-send — Audible playback needs a connected audio device. ALSA found no card. See sources/probes.txt and rule 3 (connected device)."
+quote = "espeak-ng ; oui, livrer sans la lecture dans les haut-parleurs ni les voix MBROLA, et garder ces deux fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "mbrola"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "Nicely, 90% et plus, full-send — The installed build has no MBROLA voices. --pho produced zero bytes and Arch lists no MBROLA package. See sources/probes.txt and rule 2 (absent functionality)."
+quote = "espeak-ng ; oui, livrer sans la lecture dans les haut-parleurs ni les voix MBROLA, et garder ces deux fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "help"

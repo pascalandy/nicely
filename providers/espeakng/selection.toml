@@ -1,9 +1,9 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "627512271afc08668607325759414242ab0e18cb98f02867dd6ad3d92c0b18a3"
+inventory_sha256 = "9e2a912fc2411ca68bab57b284c74e92cb11f14e7d5be485f8ab11e66d8cfd3b"
 request = "all"
-previous_sha256 = "e616971e1465c536848e8efd843945d535736970c88258ecee7d081bda7cc601"
-approval = "Pascal « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » « nicely ; oui, ajouter à la liste toute option oubliée si elle est déjà prouvée et si aucun contrôle ne change ». Alfred v7 rule 1 permits additive inventory corrections without removing functions. Neon high R1 approves adding sources, stdout duplication, voice coverage and precise reasons, pending R2 before delivery."
+previous_sha256 = "e17b3e0fe3ae3f15a9cbe0fd2e56ba7cd5f2ed57d2663fce7235718cc9bdb77e"
+approval = "espeak-ng ; oui, livrer sans la lecture dans les haut-parleurs ni les voix MBROLA, et garder ces deux fonctions pour plus tard (90 %)"
 
 [[waves]]
 id = 1

@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "e17b3e0fe3ae3f15a9cbe0fd2e56ba7cd5f2ed57d2663fce7235718cc9bdb77e"
+selection_sha256 = "d4031823b492a9c5a753755fda37fa6dee0f85d3bd38f86784588d9f81ee07f1"
 
 [[jobs]]
 id = "voices"
@@ -141,7 +141,7 @@ source = "espeak-ng"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Nicely, 90% et plus, full-send — Audible playback needs a connected audio device. ALSA found no card. See sources/probes.txt and rule 3 (connected device)."
+quote = "espeak-ng ; oui, livrer sans la lecture dans les haut-parleurs ni les voix MBROLA, et garder ces deux fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "mbrola"
@@ -149,7 +149,7 @@ source = "espeak-ng"
 flags = ["--pho"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "Nicely, 90% et plus, full-send — The installed build has no MBROLA voices. --pho produced zero bytes and Arch lists no MBROLA package. See sources/probes.txt and rule 2 (absent functionality)."
+quote = "espeak-ng ; oui, livrer sans la lecture dans les haut-parleurs ni les voix MBROLA, et garder ces deux fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "help"
