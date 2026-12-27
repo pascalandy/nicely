@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "894ab336c5f1fcf8b357532c259ea73f47d1d0e0cfc9f76b8df10b37107cd8e8"
+request = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[waves]]
+id = 1
+chosen = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+selected = ["html", "pdf", "annotated", "pptx", "image", "images", "notes", "theme"]

@@ -1,0 +1,265 @@
+format_version = 1
+contract_version = 1
+domain = "marpcli"
+
+[programs.marp]
+version = "4.5.1"
+probe = ["--version"]
+install = { brew = ["brew", "install", "marp-cli"] }
+
+[programs.chromium]
+version = "159.0.8154.112"
+probe = ["--version"]
+install = { pacman = ["sudo", "pacman", "-S", "chromium"] }
+
+[[commands]]
+path = "marpcli"
+summary = "marpcli.summary"
+
+[[commands]]
+path = "marpcli html"
+summary = "marpcli.html"
+examples = ["ncly marpcli html deck.md deck.html --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["marp"] }
+args = [{ name = "input", required = true, summary = "marpcli.input" }, { name = "output", required = true, summary = "marpcli.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "marpcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "files"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+files = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "marpcli pdf"
+summary = "marpcli.pdf"
+examples = ["ncly marpcli pdf deck.md deck.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["marp", "chromium"] }
+args = [{ name = "input", required = true, summary = "marpcli.input" }, { name = "output", required = true, summary = "marpcli.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "marpcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "files"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+files = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "marpcli annotated"
+summary = "marpcli.annotated"
+examples = ["ncly marpcli annotated deck.md deck.pdf --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["marp", "chromium"] }
+args = [{ name = "input", required = true, summary = "marpcli.input" }, { name = "output", required = true, summary = "marpcli.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "marpcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "files"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+files = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "marpcli pptx"
+summary = "marpcli.pptx"
+examples = ["ncly marpcli pptx deck.md deck.pptx --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["marp", "chromium"] }
+args = [{ name = "input", required = true, summary = "marpcli.input" }, { name = "output", required = true, summary = "marpcli.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "marpcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "files"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+files = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "marpcli image"
+summary = "marpcli.image"
+examples = ["ncly marpcli image deck.md deck.png png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["marp", "chromium"] }
+args = [{ name = "input", required = true, summary = "marpcli.input" }, { name = "output", required = true, summary = "marpcli.output" }, { name = "kind", required = true, summary = "marpcli.kind" }]
+flags = [{ name = "force", shorthand = "f", summary = "marpcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "files"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+files = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "marpcli images"
+summary = "marpcli.images"
+examples = ["ncly marpcli images deck.md deck.zip png --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["marp", "chromium"] }
+args = [{ name = "input", required = true, summary = "marpcli.input" }, { name = "output", required = true, summary = "marpcli.output" }, { name = "kind", required = true, summary = "marpcli.kind" }]
+flags = [{ name = "force", shorthand = "f", summary = "marpcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "files"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+files = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "marpcli notes"
+summary = "marpcli.notes"
+examples = ["ncly marpcli notes deck.md deck.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["marp", "chromium"] }
+args = [{ name = "input", required = true, summary = "marpcli.input" }, { name = "output", required = true, summary = "marpcli.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "marpcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "files"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+files = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "marpcli theme"
+summary = "marpcli.theme"
+examples = ["ncly marpcli theme deck.md deck.html gaia --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["marp"] }
+args = [{ name = "input", required = true, summary = "marpcli.input" }, { name = "output", required = true, summary = "marpcli.output" }, { name = "style", required = true, summary = "marpcli.style" }]
+flags = [{ name = "force", shorthand = "f", summary = "marpcli.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "files"]
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+files = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["output", "dry_run", "overwrite", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+dry_run = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

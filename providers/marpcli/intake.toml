@@ -1,0 +1,14 @@
+[[facts]]
+kind = "sourced"
+statement = "Marp converts a single Markdown deck to HTML, PDF with optional notes and outlines, slide-image PPTX, first or numbered PNG/JPEG images, or presenter text. Theme names and CSS files select HTML styling. Only these operations are exposed. Browser, parallelism, metadata, raw HTML, local file access and low-level rendering controls stay at defaults. Disable stdin and config discovery. Reject external resources. Check staged files instead of parsing human logs."
+source = "sources/help.txt"
+revision = "4.5.1"
+read = "marp --help"
+
+[[experiments]]
+command = "marp --no-stdin --no-config-file deck.md --images png -o out.png"
+result = "Exit 0 with out.001.png and out.002.png for two slides using Chromium 159.0.8154.112 via CHROME_PATH."
+
+[[experiments]]
+command = "marp --no-stdin --no-config-file deck.md -o out.html"
+result = "Exit 0 with an HTML deck."

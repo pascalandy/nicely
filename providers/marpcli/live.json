@@ -1,0 +1,859 @@
+{
+  "Limits": {
+    "AssertionSeconds": 120,
+    "RunSeconds": 400
+  },
+  "Fixtures": {
+    "deck.md": "IyBGaXJzdAoKPCEtLSBTcGVhayAtLT4KCi0tLQoKIyBTZWNvbmQK",
+    "old": "a2VwdA==",
+    "remote.md": "IVtleHRlcm5hbF0oaHR0cHM6Ly9leGFtcGxlLmNvbS94LnBuZyk=",
+    "blue.css": "LyogQHRoZW1lIGJsdWUgKi8Kc2VjdGlvbiB7IGJhY2tncm91bmQ6ICMzMzY2OTk7IH0K",
+    "code.md": "IyBFeGFtcGxlIC8vIGh0dHBzOiAmIwoKYHVybCh4KWAKCmBgYGdvCi8vIGNvbW1lbnQKIVtpbWddKGxvY2FsLnBuZykKYGBgCg==",
+    "local.md": "IyBTbGlkZQoKIVtwaWN0dXJlXShsb2NhbC5wbmcpCg==",
+    "plain.md": "IyBQbGFpbgo="
+  },
+  "Cases": [
+    {
+      "ID": "html",
+      "Assertions": [
+        {
+          "Job": "html",
+          "ID": "html",
+          "Args": [
+            "html",
+            "deck.md",
+            "deck.html",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "deck.html": {
+                "Exists": true,
+                "Prefix": "3c21444f43"
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-dry",
+          "Args": [
+            "html",
+            "deck.md",
+            "deck.html",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "deck.html": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-occupied",
+          "Args": [
+            "html",
+            "deck.md",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-remote",
+          "Args": [
+            "html",
+            "remote.md",
+            "deck.html",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-force",
+          "Args": [
+            "html",
+            "deck.md",
+            "old",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Prefix": "3c21444f43"
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-code",
+          "Args": [
+            "html",
+            "code.md",
+            "deck.html",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "deck.html": {
+                "Exists": true,
+                "Prefix": "3c21444f43"
+              }
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html-code-dry",
+          "Args": [
+            "html",
+            "code.md",
+            "deck.html",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "deck.html": {
+                "Exists": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pdf",
+      "Assertions": [
+        {
+          "Job": "pdf",
+          "ID": "pdf",
+          "Args": [
+            "pdf",
+            "deck.md",
+            "deck.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "deck.pdf": {
+                "Exists": true,
+                "Prefix": "25504446"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-dry",
+          "Args": [
+            "pdf",
+            "deck.md",
+            "deck.pdf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "deck.pdf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-occupied",
+          "Args": [
+            "pdf",
+            "deck.md",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-remote",
+          "Args": [
+            "pdf",
+            "remote.md",
+            "deck.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-local",
+          "Args": [
+            "pdf",
+            "local.md",
+            "deck.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "pdf",
+          "ID": "pdf-local-dry",
+          "Args": [
+            "pdf",
+            "local.md",
+            "deck.pdf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "annotated",
+      "Assertions": [
+        {
+          "Job": "annotated",
+          "ID": "annotated",
+          "Args": [
+            "annotated",
+            "deck.md",
+            "deck.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "deck.pdf": {
+                "Exists": true,
+                "Prefix": "25504446"
+              }
+            }
+          }
+        },
+        {
+          "Job": "annotated",
+          "ID": "annotated-dry",
+          "Args": [
+            "annotated",
+            "deck.md",
+            "deck.pdf",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "deck.pdf": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "annotated",
+          "ID": "annotated-occupied",
+          "Args": [
+            "annotated",
+            "deck.md",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "annotated",
+          "ID": "annotated-remote",
+          "Args": [
+            "annotated",
+            "remote.md",
+            "deck.pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "pptx",
+      "Assertions": [
+        {
+          "Job": "pptx",
+          "ID": "pptx",
+          "Args": [
+            "pptx",
+            "deck.md",
+            "deck.pptx",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "deck.pptx": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pptx",
+          "ID": "pptx-dry",
+          "Args": [
+            "pptx",
+            "deck.md",
+            "deck.pptx",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "deck.pptx": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pptx",
+          "ID": "pptx-occupied",
+          "Args": [
+            "pptx",
+            "deck.md",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pptx",
+          "ID": "pptx-remote",
+          "Args": [
+            "pptx",
+            "remote.md",
+            "deck.pptx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "image",
+      "Assertions": [
+        {
+          "Job": "image",
+          "ID": "image",
+          "Args": [
+            "image",
+            "deck.md",
+            "deck.png",
+            "png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "deck.png": {
+                "Exists": true,
+                "Prefix": "89504e47"
+              }
+            }
+          }
+        },
+        {
+          "Job": "image",
+          "ID": "image-dry",
+          "Args": [
+            "image",
+            "deck.md",
+            "deck.png",
+            "png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "deck.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "image",
+          "ID": "image-occupied",
+          "Args": [
+            "image",
+            "deck.md",
+            "old",
+            "png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "image",
+          "ID": "image-remote",
+          "Args": [
+            "image",
+            "remote.md",
+            "deck.png",
+            "png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "image",
+          "ID": "image-jpeg",
+          "Args": [
+            "image",
+            "deck.md",
+            "deck.png",
+            "jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "deck.png": {
+                "Exists": true,
+                "Prefix": "ffd8"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "images",
+      "Assertions": [
+        {
+          "Job": "images",
+          "ID": "images",
+          "Args": [
+            "images",
+            "deck.md",
+            "deck.zip",
+            "png",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2
+            },
+            "Files": {
+              "deck.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "images",
+          "ID": "images-dry",
+          "Args": [
+            "images",
+            "deck.md",
+            "deck.zip",
+            "png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "deck.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "images",
+          "ID": "images-occupied",
+          "Args": [
+            "images",
+            "deck.md",
+            "old",
+            "png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "images",
+          "ID": "images-remote",
+          "Args": [
+            "images",
+            "remote.md",
+            "deck.zip",
+            "png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "images",
+          "ID": "images-jpeg",
+          "Args": [
+            "images",
+            "deck.md",
+            "deck.zip",
+            "jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 2
+            },
+            "Files": {
+              "deck.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "notes",
+      "Assertions": [
+        {
+          "Job": "notes",
+          "ID": "notes",
+          "Args": [
+            "notes",
+            "deck.md",
+            "deck.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "deck.txt": {
+                "Exists": true,
+                "Prefix": "537065616b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "notes",
+          "ID": "notes-dry",
+          "Args": [
+            "notes",
+            "deck.md",
+            "deck.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "deck.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "notes",
+          "ID": "notes-occupied",
+          "Args": [
+            "notes",
+            "deck.md",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "notes",
+          "ID": "notes-remote",
+          "Args": [
+            "notes",
+            "remote.md",
+            "deck.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "notes",
+          "ID": "notes-plain",
+          "Args": [
+            "notes",
+            "plain.md",
+            "deck.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "notes",
+          "ID": "notes-plain-dry",
+          "Args": [
+            "notes",
+            "plain.md",
+            "deck.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "theme",
+      "Assertions": [
+        {
+          "Job": "theme",
+          "ID": "theme",
+          "Args": [
+            "theme",
+            "deck.md",
+            "deck.html",
+            "gaia",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "files": 1
+            },
+            "Files": {
+              "deck.html": {
+                "Exists": true,
+                "Prefix": "3c21444f43"
+              }
+            }
+          }
+        },
+        {
+          "Job": "theme",
+          "ID": "theme-dry",
+          "Args": [
+            "theme",
+            "deck.md",
+            "deck.html",
+            "gaia",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "deck.html": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "theme",
+          "ID": "theme-occupied",
+          "Args": [
+            "theme",
+            "deck.md",
+            "old",
+            "gaia",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "theme",
+          "ID": "theme-remote",
+          "Args": [
+            "theme",
+            "remote.md",
+            "deck.html",
+            "gaia",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "theme",
+          "ID": "theme-css",
+          "Args": [
+            "theme",
+            "deck.md",
+            "styled.html",
+            "blue.css",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "styled.html": {
+                "Exists": true,
+                "Prefix": "3c21444f43"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

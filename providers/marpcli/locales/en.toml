@@ -1,0 +1,87 @@
+["marpcli.summary"]
+description = "Marp summary message"
+other = "Convert one Markdown slide deck with Marp"
+
+["marpcli.input"]
+description = "Marp input message"
+other = "Local Markdown deck"
+
+["marpcli.output"]
+description = "Marp output message"
+other = "Destination file"
+
+["marpcli.style"]
+description = "Marp style message"
+other = "Theme name or CSS file"
+
+["marpcli.kind"]
+description = "Marp kind message"
+other = "Image format, png or jpeg"
+
+["marpcli.invalid"]
+description = "Marp invalid message"
+other = "Invalid deck, option or destination"
+
+["marpcli.hint"]
+description = "Marp hint message"
+other = "Use a local UTF-8 deck with embedded images and no local or remote dependencies and a separate writable destination. Choose a built-in theme or a local CSS file and use png or jpeg for images."
+
+["marpcli.runtime"]
+description = "Marp runtime message"
+other = "Marp did not produce a valid file"
+
+["marpcli.retry"]
+description = "Marp retry message"
+other = "Check the deck, theme and available disk space."
+
+["marpcli.done"]
+description = "Marp done message"
+other = "Wrote {{.Output}}"
+
+["marpcli.plan"]
+description = "Marp plan message"
+other = "Would write {{.Output}}"
+
+["marpcli.html"]
+description = "Marp html message"
+other = "Make an HTML slide deck"
+
+["marpcli.pdf"]
+description = "Marp pdf message"
+other = "Print slides to PDF"
+
+["marpcli.annotated"]
+description = "Marp annotated message"
+other = "Make a PDF with presenter notes and bookmarks"
+
+["marpcli.pptx"]
+description = "Marp pptx message"
+other = "Make a PowerPoint file with one image per slide"
+
+["marpcli.image"]
+description = "Marp image message"
+other = "Save the first slide as PNG or JPEG"
+
+["marpcli.images"]
+description = "Marp images message"
+other = "Save numbered PNG or JPEG slides in a ZIP file"
+
+["marpcli.notes"]
+description = "Marp notes message"
+other = "Extract presenter notes as text"
+
+["marpcli.theme"]
+description = "Marp theme message"
+other = "Style HTML slides with a built-in theme or local CSS"
+
+["marpcli.force"]
+description = "Confirm replacement of a regular file"
+other = "Replace an existing destination file"
+
+["marpcli.empty"]
+description = "A deck has no presenter notes"
+other = "The deck has no presenter notes"
+
+["marpcli.addnotes"]
+description = "How to add notes to the deck"
+other = "Add a presenter note in an HTML comment before extracting notes."

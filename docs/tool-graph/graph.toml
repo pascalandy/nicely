@@ -1432,7 +1432,8 @@ kind = "cli"
 executable = "marp"
 collections = ["document"]
 evidence = "brew 9,000"
-status = "candidate"
+status = "distilled"
+provider = "marpcli"
 access = "open"
 
 [tool.marp-cli.install.macos]

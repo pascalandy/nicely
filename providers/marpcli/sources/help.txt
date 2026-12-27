@@ -1,0 +1,83 @@
+Usage:
+  marp [options] <files...>
+  marp [options] -I <dir>
+
+Basic Options:
+  -v, --version                      Show versions                     [boolean]
+  -h, --help                         Show help                         [boolean]
+  -d, --debug                        Show debug logs (bool or filter pattern)
+                                                       [string] [default: false]
+  -o, --output                       Output file path (or directory when
+                                     input-dir is passed)               [string]
+  -I, --input-dir                    The base directory to find markdown and
+                                     theme CSS                          [string]
+  -c, --config-file, --config        Specify path to a configuration file
+                                                                        [string]
+      --no-config-file, --no-config  Prevent looking up for a configuration file
+                                                                       [boolean]
+  -P, --parallel                     Number of max parallel processes for
+                                     multiple conversions  [number] [default: 5]
+      --no-parallel                  Disable parallel processing       [boolean]
+  -w, --watch                        Watch input markdowns for changes [boolean]
+  -s, --server                       Enable server mode                [boolean]
+  -p, --preview                      Open preview window               [boolean]
+
+Converter Options:
+      --pdf                Convert slide deck into PDF                 [boolean]
+      --pptx               Convert slide deck into PowerPoint document [boolean]
+      --pptx-editable      [EXPERIMENTAL] Generate editable PPTX when converting
+                           to PPTX                                     [boolean]
+      --notes              Convert slide deck notes into a text file   [boolean]
+      --image              Convert the first slide page into an image file
+                                               [string] [choices: "png", "jpeg"]
+      --images             Convert slide deck into multiple image files
+                                               [string] [choices: "png", "jpeg"]
+      --image-scale        The scale factor for rendered images
+                                           [number] [default: 1 (or 2 for PPTX)]
+      --jpeg-quality       Set JPEG image quality         [number] [default: 85]
+      --allow-local-files  Allow to access local files from Markdown while
+                           converting PDF, PPTX, or image (NOT SECURE) [boolean]
+
+Template Options:
+      --template            Choose template
+                      [string] [choices: "bare", "bespoke"] [default: "bespoke"]
+      --bespoke.osc         [Bespoke] Use on-screen controller
+                                                       [boolean] [default: true]
+      --bespoke.progress    [Bespoke] Use progress bar[boolean] [default: false]
+      --bespoke.transition  [Bespoke] Use transitions (Only in browsers
+                            supported View Transition API)
+                                                       [boolean] [default: true]
+
+Browser Options:
+      --browser           The kind of browser to use for PDF, PPTX, and image
+                          conversion
+       [string] [choices: "auto", "chrome", "edge", "firefox"] [default: "auto"]
+      --browser-path      Path to the browser executable (Find automatically if
+                          not set)                                      [string]
+      --browser-protocol  Preferred protocol to use for browser connection
+                    [string] [choices: "cdp", "webdriver-bidi"] [default: "cdp"]
+      --browser-timeout   Timeout for each browser operation in seconds (0 to
+                          disable)                                 [default: 30]
+
+PDF Options:
+      --pdf-notes              Add presenter notes to PDF as annotations
+                                                                       [boolean]
+      --pdf-outlines           Add outlines (bookmarks) to PDF         [boolean]
+      --pdf-outlines.pages     Make outlines from slide pages
+                                                       [boolean] [default: true]
+      --pdf-outlines.headings  Make outlines from Markdown headings
+                                                       [boolean] [default: true]
+
+Metadata Options:
+      --title        Define title of the slide deck                     [string]
+      --description  Define description of the slide deck               [string]
+      --author       Define author of the slide deck                    [string]
+      --keywords     Define comma-separated keywords for the slide deck [string]
+      --url          Define canonical URL                               [string]
+      --og-image     Define Open Graph image URL                        [string]
+
+Marp / Marpit Options:
+      --engine     Select Marpit based engine by module name or path    [string]
+      --html       Enable or disable HTML tags                         [boolean]
+      --theme      Override theme by name or CSS file                   [string]
+      --theme-set  Path to additional theme CSS files                    [array]

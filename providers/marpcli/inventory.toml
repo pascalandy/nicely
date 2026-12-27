@@ -1,0 +1,288 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "marp-cli"
+executable = "marp"
+public_name = "marpcli"
+version = "4.5.1"
+
+[[programs]]
+executable = "chromium"
+version = "159.0.8154.112"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "4.5.1"
+location = "sources/help.txt"
+sha256 = "f4b393c676b91e744b50f687f07ad412a81efc84e463613828d7aefb2c137368"
+items = ["html", "pdf", "annotated", "pptx", "image", "images", "notes", "theme", "server", "watch", "preview", "pptx-editable", "engine", "input-dir", "version", "help", "debug", "remote-resources"]
+
+[[jobs]]
+id = "html"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pdf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "annotated"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pptx"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "image"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "images"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "notes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "theme"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "watch"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "preview"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "pptx-editable"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "engine"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "input-dir"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "remote-resources"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "html"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = []
+target = "result"
+job = "html"
+
+[[coverage]]
+id = "pdf"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--pdf"]
+target = "result"
+job = "pdf"
+
+[[coverage]]
+id = "annotated"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--pdf", "--pdf-notes", "--pdf-outlines"]
+target = "result"
+job = "annotated"
+
+[[coverage]]
+id = "pptx"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--pptx"]
+target = "result"
+job = "pptx"
+
+[[coverage]]
+id = "image"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--image"]
+target = "result"
+job = "image"
+
+[[coverage]]
+id = "images"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--images"]
+target = "result"
+job = "images"
+
+[[coverage]]
+id = "notes"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--notes"]
+target = "result"
+job = "notes"
+
+[[coverage]]
+id = "theme"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--theme"]
+target = "result"
+job = "theme"
+
+[[coverage]]
+id = "server"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--server"]
+target = "exclusion"
+job = "server"
+
+[[coverage]]
+id = "watch"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--watch"]
+target = "exclusion"
+job = "watch"
+
+[[coverage]]
+id = "preview"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--preview"]
+target = "exclusion"
+job = "preview"
+
+[[coverage]]
+id = "pptx-editable"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--pptx-editable"]
+target = "exclusion"
+job = "pptx-editable"
+
+[[coverage]]
+id = "engine"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--engine"]
+target = "exclusion"
+job = "engine"
+
+[[coverage]]
+id = "input-dir"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--input-dir"]
+target = "exclusion"
+job = "input-dir"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "debug"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--debug"]
+target = "exclusion"
+job = "debug"
+
+[[coverage]]
+id = "remote-resources"
+source_id = "help"
+kind = "operation"
+source = "marp"
+flags = ["--browser", "chrome"]
+target = "exclusion"
+job = "remote-resources"

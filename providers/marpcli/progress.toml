@@ -1,0 +1,176 @@
+format_version = 1
+contract_version = 1
+skill = "be1b9ed170d296f8d0e4df858f3bb81bcaf35095"
+selection_sha256 = "eb08c46cf5823d867e9d7a60ecdf97436595953d2a7dd6dc1a2c84bb54384173"
+
+[[jobs]]
+id = "html"
+source = "marp"
+flags = []
+class = "command"
+wave = 1
+command = "marpcli html"
+status = "tested"
+owner = "gpt-6.3-astra"
+tool_version = "4.5.1"
+evidence = "providers/marpcli/live.json"
+
+[[jobs]]
+id = "pdf"
+source = "marp"
+flags = ["--pdf"]
+class = "command"
+wave = 1
+command = "marpcli pdf"
+status = "tested"
+owner = "gpt-6.3-astra"
+tool_version = "4.5.1"
+evidence = "providers/marpcli/live.json"
+
+[[jobs]]
+id = "annotated"
+source = "marp"
+flags = ["--pdf", "--pdf-notes", "--pdf-outlines"]
+class = "command"
+wave = 1
+command = "marpcli annotated"
+status = "tested"
+owner = "gpt-6.3-astra"
+tool_version = "4.5.1"
+evidence = "providers/marpcli/live.json"
+
+[[jobs]]
+id = "pptx"
+source = "marp"
+flags = ["--pptx"]
+class = "command"
+wave = 1
+command = "marpcli pptx"
+status = "tested"
+owner = "gpt-6.3-astra"
+tool_version = "4.5.1"
+evidence = "providers/marpcli/live.json"
+
+[[jobs]]
+id = "image"
+source = "marp"
+flags = ["--image"]
+class = "command"
+wave = 1
+command = "marpcli image"
+status = "tested"
+owner = "gpt-6.3-astra"
+tool_version = "4.5.1"
+evidence = "providers/marpcli/live.json"
+
+[[jobs]]
+id = "images"
+source = "marp"
+flags = ["--images"]
+class = "command"
+wave = 1
+command = "marpcli images"
+status = "tested"
+owner = "gpt-6.3-astra"
+tool_version = "4.5.1"
+evidence = "providers/marpcli/live.json"
+
+[[jobs]]
+id = "notes"
+source = "marp"
+flags = ["--notes"]
+class = "command"
+wave = 1
+command = "marpcli notes"
+status = "tested"
+owner = "gpt-6.3-astra"
+tool_version = "4.5.1"
+evidence = "providers/marpcli/live.json"
+
+[[jobs]]
+id = "theme"
+source = "marp"
+flags = ["--theme"]
+class = "command"
+wave = 1
+command = "marpcli theme"
+status = "tested"
+owner = "gpt-6.3-astra"
+tool_version = "4.5.1"
+evidence = "providers/marpcli/live.json"
+
+[[jobs]]
+id = "server"
+source = "marp"
+flags = ["--server"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "watch"
+source = "marp"
+flags = ["--watch"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "preview"
+source = "marp"
+flags = ["--preview"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "pptx-editable"
+source = "marp"
+flags = ["--pptx-editable"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "engine"
+source = "marp"
+flags = ["--engine"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+
+[[jobs]]
+id = "input-dir"
+source = "marp"
+flags = ["--input-dir"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "version"
+source = "marp"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "marp"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug"
+source = "marp"
+flags = ["--debug"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "remote-resources"
+source = "marp"
+flags = ["--browser", "chrome"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
