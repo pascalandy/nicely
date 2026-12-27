@@ -5,6 +5,7 @@
 | `hunspell` | Check or correct spelling. Find word stems or use a personal dictionary. |
 | `jrnl` | Write, search, count, export, and import the entries of plain-text jrnl journals. |
 | `kepubify` | Convert EPUB to Kobo EPUB (KEPUB). Change punctuation, add CSS, set hyphenation, or replace text. |
+| `libreoffice` | Convert local documents, spreadsheets and slides to PDF or other formats. Read text or inspect embedded scripts without running them. |
 | `markitdown` | Convert local Word, PowerPoint, Excel, PDF, HTML, EPUB, Outlook, CSV, JSON, XML, or ZIP files to Markdown. |
 | `pandoc` | Convert documents, export books or PDFs, save reference files, extract embedded media, inspect formats and highlighting, and evaluate Lua arithmetic. |
 | `scanimage` | Scan pages from a scanner of this machine into image files, and list scanners and their options. |
