@@ -25,7 +25,7 @@ A card that adds a check moves its rule up, as D068 says.
 | [documentation.md](documentation.md) | S65: pinned documentation. S75: fenced examples |
 | [models.md](models.md) | S56 to S58: the TLC runner |
 | [acceptance.md](acceptance.md) | S59: acceptance cases of the kit |
-| [runtime.md](runtime.md) | S27 to S51: platform, record, runner, tui, wrap, the fake child, and analysis. S68: handler cleanup reservation. S69: shared child streams. S70: the phases of a run |
+| [runtime.md](runtime.md) | S27 to S51: platform, record, runner, tui, wrap, the fake child, and analysis. S68: handler cleanup reservation. S69: shared child streams. S70: the phases of a run. S73: child environments and path lookups |
 | [verification.md](verification.md) | V01: private Linux keyring runs. V03 and V04: the provider review searches. V05: full proof for epic closure. V07: the reuse of a proof in CI. V08: the jobs of CI. V09: shared code in the affected tier. V10: check coverage and module tidiness |
 | [check-tiers.md](check-tiers.md) | No rule: what each check command runs |
 | [publication.md](publication.md) | S60 to S64: the guard, `without`, `keeps`, and `holds` |

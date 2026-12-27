@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/pascalandy/nicely/sdk/analysis/boundary"
 	"github.com/pascalandy/nicely/sdk/analysis/callerenv"
 	"github.com/pascalandy/nicely/sdk/analysis/sharedstream"
 	goanalysis "golang.org/x/tools/go/analysis"
@@ -23,6 +24,7 @@ import (
 
 // Analyzers are the rules that nicelyvet runs.
 var Analyzers = []*goanalysis.Analyzer{
+	boundary.Analyzer,
 	callerenv.Analyzer,
 	sharedstream.Analyzer,
 }

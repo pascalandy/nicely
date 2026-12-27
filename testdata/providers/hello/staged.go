@@ -67,7 +67,7 @@ func staged(ctx context.Context, call provider.Call) contract.Outcome {
 		}
 	}
 	_, err = runner.Run(ctx, runner.Program{
-		Path: "/bin/sh", Args: []string{call.Args[0], stage}, Env: os.Environ(),
+		Path: "/bin/sh", Args: []string{call.Args[0], stage}, Env: runner.Environ(os.Environ(), nil),
 	})
 	if err != nil {
 		return stageFailure(call)
