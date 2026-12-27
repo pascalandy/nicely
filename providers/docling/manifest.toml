@@ -31,7 +31,7 @@ args = [
  { name = "input", required = true, summary = "docling.input" },
  { name = "output", required = true, summary = "docling.output" },
 ]
-flags = [{ name = "to", value = "format", summary = "docling.to" }]
+flags = [{ name = "to", value = "format", summary = "docling.to" }, { name = "chunks-type", value = "type", summary = "docling.chunks" }, { name = "html-image-fetch", value = "mode", summary = "docling.fetch" }]
 
 [commands.result.schema]
 type = "object"

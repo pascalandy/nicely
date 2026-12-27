@@ -8,7 +8,7 @@ other = "Convert a local document to a new file"
 
 ["docling.input"]
 description = "Docling input message"
-other = "Local DOCX, PPTX, XLSX, HTML, EPUB or CSV file"
+other = "Local DOCX, PPTX, XLSX, HTML, EPUB, CSV or text PDF file"
 
 ["docling.output"]
 description = "Docling output message"
@@ -16,7 +16,7 @@ other = "Unused destination file"
 
 ["docling.to"]
 description = "Docling to message"
-other = "Output format (md by default, json, yaml, html, text, doctags or latex)"
+other = "Output format (md by default, json, yaml, html, text, doctags, latex or chunks)"
 
 ["docling.models"]
 description = "Docling models message"
@@ -72,7 +72,7 @@ other = "The input is unavailable or unsupported."
 
 ["docling.hint.invalid"]
 description = "Docling hint invalid message"
-other = "Choose a readable local DOCX, PPTX, XLSX, HTML, EPUB or CSV file."
+other = "Choose a readable local DOCX, PPTX, XLSX, HTML, EPUB, CSV or text PDF file."
 
 ["docling.error.exists"]
 description = "Docling error exists message"
@@ -89,3 +89,11 @@ other = "The arguments are invalid."
 ["docling.hint.usage"]
 description = "Docling hint usage message"
 other = "Check the format, stage and output directory with ncly describe docling."
+
+["docling.chunks"]
+description = "Chunking strategy for local HTML"
+other = "Use hierarchical with HTML and --to chunks"
+
+["docling.fetch"]
+description = "Opt in to embedding sibling PNG files"
+other = "Use local with simple HTML and --to json"

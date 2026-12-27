@@ -11,4 +11,4 @@ Docling 2.159.2 runs locally without an account or payment. Allow time for PyTor
 - Use `ncly docling models` to inspect preset metadata without downloading weights
 - Use `ncly docling options` to discover engines for ocr, layout or table-structure. Supply an engine name to see its option table
 
-Conversion uses placeholders for images. It never requests remote images or loads external plugins. Use trusted local documents.
+Conversion uses placeholders by default. For simple HTML with sibling PNG files, choose `--html-image-fetch local --to json`. Only plain text markup and img tags with a single src attribute are supported. Use `--to chunks --chunks-type hierarchical` for HTML to JSON Lines. Convert text PDFs to Markdown with the native pipeline, without OCR. It never requests remote images or loads external plugins. Use trusted local documents.

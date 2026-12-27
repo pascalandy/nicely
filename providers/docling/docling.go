@@ -62,7 +62,7 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		if len(call.Args) != 2 {
 			return failure(ctx, call, client.ErrUsage)
 		}
-		j := client.Conversion{Input: call.Args[0], Output: call.Args[1], Format: call.Flags["to"]}
+		j := client.Conversion{Input: call.Args[0], Output: call.Args[1], Format: call.Flags["to"], Fetch: call.Flags["html-image-fetch"], Chunks: call.Flags["chunks-type"]}
 		if j.Format == "" {
 			j.Format = "md"
 		}
