@@ -1855,7 +1855,9 @@ command = "sudo pacman -S libqalculate"
 kind = "cli"
 collections = ["calc"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "numbat"
+access = "open"
 
 [tool.numbat.install.linux]
 with = "pacman"

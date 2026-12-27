@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "5f450fed2c0fb422737c3d9f43f5a2ac4c18404f86ac1ce9b504bbfa8f193591"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["evaluate", "run", "defaults"]

@@ -1,0 +1,35 @@
+[[facts]]
+kind = "sourced"
+statement = "Numbat evaluates expressions in sequence, runs files with script arguments and generates a default configuration. The REPL and inspection require interaction. Help and version maintain the tool."
+source = "sources/help.txt"
+revision = "1.24.0"
+read = "numbat --version and --help"
+
+[[facts]]
+kind = "sourced"
+statement = "Bounded tuning: disable init, color and pretty printing. Use an isolated config instead of --no-config. Keep the prelude for units and omit banner controls outside the REPL."
+source = "sources/help.txt"
+revision = "1.24.0"
+read = "Options"
+
+[[facts]]
+kind = "sourced"
+statement = "The default exchange rate policy is on-startup. Return generated TOML from a temporary home and disable fetching for calculations."
+source = "sources/defaults.txt"
+revision = "1.24.0"
+read = "Generated config.toml"
+
+[[facts]]
+kind = "sourced"
+statement = "No machine output. Preserve complete UTF-8 lines and parse finite scalar readings. Exit 1 with interpreter diagnostics identifies invalid code. Other failures are runtime errors."
+source = "sources/probes.txt"
+revision = "1.24.0"
+read = "Evaluation with fetching-policy set to never"
+
+[[experiments]]
+command = "numbat --no-init -e '2 km -> m'"
+result = "2000 m, exit 0"
+
+[[experiments]]
+command = "numbat --no-init -e '1 m + 2 s'"
+result = "error: while type checking, exit 1"

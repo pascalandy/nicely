@@ -1,0 +1,118 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "numbat"
+executable = "numbat"
+public_name = "numbat"
+version = "1.24.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.24.0"
+location = "sources/help.txt"
+sha256 = "72353eba0d92db85d660414e4a10babf569d73e09f59083937e0c3a1bc818418"
+items = ["evaluate", "run", "defaults", "repl", "inspect", "help", "version"]
+
+[[jobs]]
+id = "evaluate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "run"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "defaults"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "repl"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "inspect"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "evaluate"
+source_id = "help"
+kind = "operation"
+source = "numbat"
+flags = ["--expression"]
+target = "result"
+job = "evaluate"
+
+[[coverage]]
+id = "run"
+source_id = "help"
+kind = "operation"
+source = "numbat"
+flags = []
+target = "result"
+job = "run"
+
+[[coverage]]
+id = "defaults"
+source_id = "help"
+kind = "operation"
+source = "numbat"
+flags = ["--generate-config"]
+target = "result"
+job = "defaults"
+
+[[coverage]]
+id = "repl"
+source_id = "help"
+kind = "operation"
+source = "numbat (REPL)"
+flags = []
+target = "exclusion"
+job = "repl"
+
+[[coverage]]
+id = "inspect"
+source_id = "help"
+kind = "operation"
+source = "numbat"
+flags = ["--inspect-interactively"]
+target = "exclusion"
+job = "inspect"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "numbat"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "numbat"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

@@ -1,0 +1,51 @@
+["numbat.summary"]
+description = "Numbat summary message"
+other = "Evaluate scientific expressions, convert units, run Numbat scripts, and inspect default settings"
+
+["numbat.evaluate"]
+description = "Numbat evaluate message"
+other = "Evaluate expressions in order with shared definitions"
+
+["numbat.run"]
+description = "Numbat run message"
+other = "Run a local Numbat script"
+
+["numbat.defaults"]
+description = "Numbat defaults message"
+other = "Show the default Numbat configuration as TOML"
+
+["numbat.expression"]
+description = "Numbat expression message"
+other = "Numbat expression or definition"
+
+["numbat.file"]
+description = "Numbat file message"
+other = "Path to a readable Numbat script"
+
+["numbat.then"]
+description = "Numbat then message"
+other = "Evaluate another expression in the same session"
+
+["numbat.arg"]
+description = "Numbat arg message"
+other = "Pass an argument to the script"
+
+["numbat.input"]
+description = "Numbat input message"
+other = "The expression is empty or the script is unreadable."
+
+["numbat.fix"]
+description = "Numbat fix message"
+other = "Check the expression, dimensions, and script path."
+
+["numbat.invalid"]
+description = "Numbat invalid message"
+other = "Numbat rejected the code. {{.Detail}}"
+
+["numbat.scratch"]
+description = "Numbat scratch message"
+other = "Cannot prepare private Numbat settings."
+
+["numbat.space"]
+description = "Numbat space message"
+other = "Check permissions and space in the temporary directory."

@@ -1,0 +1,69 @@
+format_version = 1
+contract_version = 1
+domain = "numbat"
+
+[programs.numbat]
+version = "1.24.0"
+probe = ["--version"]
+install = { pacman = ["sudo", "pacman", "-S", "numbat"] }
+
+[[errors]]
+code = "NUMBAT_INVALID_CODE"
+exit = 2
+commands = ["numbat evaluate", "numbat run"]
+
+[[commands]]
+path = "numbat"
+summary = "numbat.summary"
+examples = ["ncly numbat evaluate '2 km -> m'", "ncly numbat run trip.nbt", "ncly numbat defaults"]
+
+[[commands]]
+path = "numbat evaluate"
+summary = "numbat.evaluate"
+examples = ["ncly numbat evaluate '2 km -> m'", "ncly numbat evaluate '2 km -> m' --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["numbat"] }
+args = [{ name = "expression", required = true, summary = "numbat.expression" }]
+flags = [{ name = "then", value = "text", variadic = true, summary = "numbat.then" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+number = { type = "number" }
+
+[[commands]]
+path = "numbat run"
+summary = "numbat.run"
+examples = ["ncly numbat run trip.nbt", "ncly numbat run trip.nbt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["numbat"] }
+args = [{ name = "file", required = true, summary = "numbat.file" }]
+flags = [{ name = "arg", value = "text", variadic = true, summary = "numbat.arg" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "lines"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+lines = { type = "integer", minimum = 0 }
+number = { type = "number" }
+
+[[commands]]
+path = "numbat defaults"
+summary = "numbat.defaults"
+examples = ["ncly numbat defaults", "ncly numbat defaults --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["numbat"] }
+
+[commands.result.schema]
+type = "object"
+required = ["output", "significant_digits"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+significant_digits = { type = "integer", minimum = 0 }

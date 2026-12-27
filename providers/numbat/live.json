@@ -1,0 +1,129 @@
+{
+  "Fixtures": {
+    "trip.nbt": "bGV0IHNwZWVkID0gMyBtL3MKc3BlZWQgKiA0IHMgLyBtCg==",
+    "args.nbt": "bGVuKGFyZ3MoKSkK",
+    "bad.nbt": "MisK"
+  },
+  "Cases": [
+    {
+      "ID": "numbat",
+      "Assertions": [
+        {
+          "Job": "evaluate",
+          "ID": "evaluate",
+          "Args": [
+            "evaluate",
+            "(2 km -> m) / m",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 2000,
+              "lines": 1
+            }
+          }
+        },
+        {
+          "Job": "evaluate",
+          "ID": "sequence",
+          "Args": [
+            "evaluate",
+            "let x = 3",
+            "--then",
+            "x^2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 9
+            }
+          }
+        },
+        {
+          "Job": "evaluate",
+          "ID": "dimensions",
+          "Args": [
+            "evaluate",
+            "1 m + 2 s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NUMBAT_INVALID_CODE"
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run",
+          "Args": [
+            "run",
+            "trip.nbt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 12
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "arguments",
+          "Args": [
+            "run",
+            "args.nbt",
+            "--arg",
+            "a",
+            "--arg",
+            "b",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "number": 9
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "missing",
+          "Args": [
+            "run",
+            "missing.nbt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "syntax",
+          "Args": [
+            "run",
+            "bad.nbt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NUMBAT_INVALID_CODE"
+          }
+        },
+        {
+          "Job": "defaults",
+          "ID": "defaults",
+          "Args": [
+            "defaults",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "significant_digits": 6
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

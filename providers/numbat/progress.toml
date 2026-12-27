@@ -1,0 +1,62 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "cf7348fa1efcbc2e97b99ed9fb9aa2db9bb32c7868b2aca30ca31f12f58d730a"
+
+[[jobs]]
+id = "evaluate"
+source = "numbat"
+flags = ["--expression"]
+class = "command"
+wave = 1
+command = "numbat evaluate"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "run"
+source = "numbat"
+flags = []
+class = "command"
+wave = 1
+command = "numbat run"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "defaults"
+source = "numbat"
+flags = ["--generate-config"]
+class = "command"
+wave = 1
+command = "numbat defaults"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "repl"
+source = "numbat (REPL)"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "inspect"
+source = "numbat"
+flags = ["--inspect-interactively"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+source = "numbat"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "numbat"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
