@@ -10,7 +10,9 @@ flags = ["--expression"]
 class = "command"
 wave = 1
 command = "numbat evaluate"
-status = "implemented"
+status = "tested"
+tool_version = "1.24.0"
+evidence = "providers/numbat/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "numbat run"
-status = "implemented"
+status = "tested"
+tool_version = "1.24.0"
+evidence = "providers/numbat/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["--generate-config"]
 class = "command"
 wave = 1
 command = "numbat defaults"
-status = "implemented"
+status = "tested"
+tool_version = "1.24.0"
+evidence = "providers/numbat/live.json"
 owner = "codex"
 
 [[jobs]]
