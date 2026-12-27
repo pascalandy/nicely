@@ -1,7 +1,9 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "6f160d5a77b97bc26fd3facb297649f74365edcf66d9e5a8a1e143bed3ef7643"
+inventory_sha256 = "64551d5567504ad2f7416a1e04e7b4781057be5d0a42a45d31c70e43a6749f38"
 request = "convert a local HTML file to PDF, to a PNG screenshot, or to its final DOM. Leave out every remote URL, --remote-debugging-port, --remote-debugging-pipe, --proxy-server and --proxy-pac-url"
+previous_sha256 = "a5733a4c3d727e7597c2f1796629c96232db930cc6d59693f8657c32e96dc3d6"
+approval = "chromium ; oui, livrer sans le pilotage par un autre programme ni la configuration automatique de proxy, et garder ces deux fonctions pour plus tard (90 %)"
 
 [[waves]]
 id = 1

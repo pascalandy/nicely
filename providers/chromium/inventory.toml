@@ -55,7 +55,7 @@ id = "debug-pipe"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+quote = "chromium ; oui, livrer sans le pilotage par un autre programme ni la configuration automatique de proxy, et garder ces deux fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "proxy"
@@ -69,7 +69,7 @@ id = "pac"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+quote = "chromium ; oui, livrer sans le pilotage par un autre programme ni la configuration automatique de proxy, et garder ces deux fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "driver"
