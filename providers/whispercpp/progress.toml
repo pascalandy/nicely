@@ -10,8 +10,10 @@ flags = ["-otxt"]
 class = "command"
 wave = 1
 command = "whispercpp text"
-status = "implemented"
+status = "tested"
 owner = "astra"
+tool_version = "1.9.5-dev"
+evidence = "providers/whispercpp/live.json"
 
 [[jobs]]
 id = "srt"
@@ -20,8 +22,10 @@ flags = ["-osrt"]
 class = "command"
 wave = 1
 command = "whispercpp srt"
-status = "implemented"
+status = "tested"
 owner = "astra"
+tool_version = "1.9.5-dev"
+evidence = "providers/whispercpp/live.json"
 
 [[jobs]]
 id = "vtt"
@@ -30,8 +34,10 @@ flags = ["-ovtt"]
 class = "command"
 wave = 1
 command = "whispercpp vtt"
-status = "implemented"
+status = "tested"
 owner = "astra"
+tool_version = "1.9.5-dev"
+evidence = "providers/whispercpp/live.json"
 
 [[jobs]]
 id = "lrc"
@@ -40,8 +46,10 @@ flags = ["-olrc"]
 class = "command"
 wave = 1
 command = "whispercpp lrc"
-status = "implemented"
+status = "tested"
 owner = "astra"
+tool_version = "1.9.5-dev"
+evidence = "providers/whispercpp/live.json"
 
 [[jobs]]
 id = "json"
@@ -50,8 +58,10 @@ flags = ["-oj"]
 class = "command"
 wave = 1
 command = "whispercpp json"
-status = "implemented"
+status = "tested"
 owner = "astra"
+tool_version = "1.9.5-dev"
+evidence = "providers/whispercpp/live.json"
 
 [[jobs]]
 id = "csv"
@@ -60,8 +70,10 @@ flags = ["-ocsv"]
 class = "command"
 wave = 1
 command = "whispercpp csv"
-status = "implemented"
+status = "tested"
 owner = "astra"
+tool_version = "1.9.5-dev"
+evidence = "providers/whispercpp/live.json"
 
 [[jobs]]
 id = "translate"
@@ -70,8 +82,10 @@ flags = ["-tr"]
 class = "command"
 wave = 1
 command = "whispercpp translate"
-status = "implemented"
+status = "tested"
 owner = "astra"
+tool_version = "1.9.5-dev"
+evidence = "providers/whispercpp/live.json"
 
 [[jobs]]
 id = "detect"
@@ -80,8 +94,10 @@ flags = ["-dl"]
 class = "command"
 wave = 1
 command = "whispercpp detect"
-status = "implemented"
+status = "tested"
 owner = "astra"
+tool_version = "1.9.5-dev"
+evidence = "providers/whispercpp/live.json"
 
 [[jobs]]
 id = "download"
