@@ -1,7 +1,9 @@
 package main
 
 import (
+	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -32,5 +34,23 @@ func TestLimitsRefuseNewFileGaps(t *testing.T) {
 			assertLimits(t, root, want)
 			assertLimits(t, root, want, "--base", "HEAD")
 		})
+	}
+}
+
+// A base that Git cannot read must fail, since an unread guard looks like a missing one.
+func TestLimitsStopOnUnreadableBase(t *testing.T) {
+	const guard = "providers/demo/damage_guard_test.go"
+	root := limitsRepository(t, map[string]string{guard: "package demo\n", "providers/demo/manifest.toml": "[[commands]]\npath = \"demo run\"\n"})
+	id, err := limitsGit(root, "rev-parse", "HEAD:"+guard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	hash := strings.TrimSpace(string(id))
+	if err := os.Remove(filepath.Join(root, ".git/objects", hash[:2], hash[2:])); err != nil {
+		t.Fatal(err)
+	}
+	changes := []change{{path: "tools/cmd/plan/file_gaps_inputs_test.go", new: []byte("package main\n\nvar missingInputs = map[string]string{\"demo\": \"run\"}\n")}}
+	if _, err := gapProblems(root, "HEAD", changes); err == nil {
+		t.Fatal("expected the Git failure")
 	}
 }

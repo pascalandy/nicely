@@ -58,3 +58,21 @@ func TestDamagedFileAllowsWhatTheFormatPermits(t *testing.T) {
 		return FileCase{Call: provider.Call{Path: "demo run"}, Protected: []string{t.TempDir()}, AllowEmpty: reason, AllowCuts: reason, AllowTrailing: reason}
 	})
 }
+
+func TestDamagedFileExecutesDespiteDryRunFixture(t *testing.T) {
+	handler := func(_ context.Context, c provider.Call) contract.Outcome {
+		if c.Flags["dry-run"] == "true" {
+			return contract.Outcome{Errors: []contract.Problem{{Code: "DEMO_INVALID"}}}
+		}
+		return contract.Outcome{}
+	}
+	p := provider.Provider{Manifest: []byte(refusalManifest), Handlers: map[string]provider.Handler{"demo run": handler}}
+	flags := map[string]string{"dry-run": "true"}
+	c := FileCase{Call: provider.Call{Path: "demo run", Flags: flags}, Protected: []string{t.TempDir()}}
+	if err := checkDamage(t, p, "demo run", c, false); err == nil || !strings.Contains(err.Error(), "file acceptance") {
+		t.Fatalf("expected the accepted damage, got %v", err)
+	}
+	if flags["dry-run"] != "true" {
+		t.Fatal("the case changed the flags of its caller")
+	}
+}

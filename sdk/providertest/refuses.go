@@ -96,6 +96,8 @@ func machineCall(call provider.Call, dry bool) provider.Call {
 	c.Args = slices.Clone(call.Args)
 	c.Flags = map[string]string{}
 	maps.Copy(c.Flags, call.Flags)
+	// A reused preparation fixture may set the flag. Execution must still run.
+	delete(c.Flags, "dry-run")
 	if dry {
 		c.Flags["dry-run"] = "true"
 	}

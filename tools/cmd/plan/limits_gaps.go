@@ -42,18 +42,26 @@ func gapProblems(root, base string, changes []change) ([]string, error) {
 		}
 	}
 	var problems []string
-	var err error
 	for provider, commands := range added {
-		// A file that the base lacks reads as empty.
-		atBase := func(name string) string {
-			data, err := limitsGit(root, "show", base+":./"+path.Join("providers", provider, name))
-			if err != nil {
-				return ""
+		folder := path.Join("providers", provider)
+		listed, err := limitsGit(root, "ls-tree", "--name-only", base, "--", folder+"/")
+		if err != nil {
+			return nil, err
+		}
+		names := strings.Fields(string(listed))
+		// A file that the base lacks reads as empty. Any other failure stops the check.
+		atBase := func(name string) ([]byte, error) {
+			if !slices.Contains(names, folder+"/"+name) {
+				return nil, nil
 			}
-			return string(data)
+			return limitsGit(root, "show", base+":./"+folder+"/"+name)
+		}
+		data, err := atBase("manifest.toml")
+		if err != nil {
+			return nil, err
 		}
 		var manifest struct{ Commands []struct{ Path string } }
-		if _, err := toml.Decode(atBase("manifest.toml"), &manifest); err != nil {
+		if err := toml.Unmarshal(data, &manifest); err != nil {
 			return nil, fmt.Errorf("manifest of %s at %s: %w", provider, base, err)
 		}
 		known := map[string]bool{}
@@ -62,11 +70,14 @@ func gapProblems(root, base string, changes []change) ([]string, error) {
 		}
 		guards := map[string][]string{}
 		for kind := range guardHelpers {
-			src := atBase(kind + "_guard_test.go")
-			if src == "" {
+			src, err := atBase(kind + "_guard_test.go")
+			if err != nil {
+				return nil, err
+			}
+			if src == nil {
 				continue
 			}
-			if guards[kind], err = guardCommands(kind, []byte(src)); err != nil {
+			if guards[kind], err = guardCommands(kind, src); err != nil {
 				return nil, fmt.Errorf("%s guard of %s at %s: %w", kind, provider, base, err)
 			}
 		}
