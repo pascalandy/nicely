@@ -17,6 +17,7 @@ Use `ncly qpdf json create` to build a PDF from qpdf JSON and `ncly qpdf json up
 
 Use `ncly qpdf page select` to extract, reorder, or merge pages.
 Use `ncly qpdf page split` to put pages or groups of pages in separate files.
+Split pages and external JSON streams need temporary space for the complete set. Concurrent changes stop publication.
 Use `ncly qpdf page rotate` to correct page orientation.
 Use the overlay and underlay commands under `ncly qpdf page` for stamps or backgrounds.
 Use the page label commands when a document needs displayed numbers that differ from physical page positions.

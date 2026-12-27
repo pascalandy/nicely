@@ -159,6 +159,7 @@ func (c *Client) write(ctx context.Context, req SimpleWriteReq, flags ...string)
 }
 
 type writeOptions struct {
+	streams        *generatedSet
 	pass1          *stagedOutput
 	empty, replace bool
 	jsonInputArg   string
@@ -211,7 +212,12 @@ func (c *Client) atomicWrite(ctx context.Context, req SimpleWriteReq, opts write
 			return WriteResult{}, err
 		}
 	}
-	if err := staged.publish(ctx, opts.pass1); err != nil {
+	if opts.streams != nil {
+		if err := opts.streams.streams(path); err != nil {
+			return WriteResult{}, err
+		}
+	}
+	if err := staged.publish(ctx, opts); err != nil {
 		return WriteResult{}, err
 	}
 	return result, nil

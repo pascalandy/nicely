@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 type PageSource struct {
@@ -130,11 +132,17 @@ func (c *Client) PageSplit(ctx context.Context, req PageSplitReq) (SplitResult, 
 	}
 	common := req.Common
 	common.Verbose = true
-	raw, warnings, err := c.invoke(ctx, common, req.Input, exitRules{}, largeOutput, fileArg(req.Input), split, fileArg(req.Output))
+	set, err := newGeneratedSet(req.Output)
 	if err != nil {
 		return SplitResult{}, err
 	}
-	files, err := splitFiles(string(raw.stdout), req.Output)
+	defer platform.CleanupStage(ctx, set.dir)
+	template := filepath.Join(set.dir, "page-%d.pdf")
+	raw, warnings, err := c.invoke(ctx, common, req.Input, exitRules{}, largeOutput, fileArg(req.Input), split, fileArg(template))
+	if err != nil {
+		return SplitResult{}, err
+	}
+	files, err := set.publishPages(ctx, string(raw.stdout), template)
 	if err != nil {
 		return SplitResult{}, err
 	}

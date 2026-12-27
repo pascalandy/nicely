@@ -109,7 +109,14 @@ func handler(plan prepare, writes bool) provider.Handler {
 				}
 				files = append(files, resolved+".~qpdf-orig")
 			}
-			ctx, err = platform.PrepareOutputs(ctx, files)
+			var dirs []string
+			if r.split {
+				dirs = append(dirs, outputDir(r.output))
+			}
+			if r.streams != "" {
+				dirs = append(dirs, outputDir(r.streams))
+			}
+			ctx, err = platform.PrepareOutputs(ctx, files, dirs...)
 			if err != nil {
 				return r.failure(err)
 			}

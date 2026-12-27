@@ -4,8 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"os"
+	"path/filepath"
 	"slices"
 	"strconv"
+
+	"github.com/pascalandy/nicely/sdk/platform"
 )
 
 type JSONExportReq struct {
@@ -133,16 +136,22 @@ func (c *Client) JSONWrite(ctx context.Context, req JSONWriteReq) (WriteResult, 
 	if req.StreamPrefix != "" && req.StreamData != "file" {
 		return WriteResult{}, &UsageError{Name: "json-stream-prefix", Reason: "a stream prefix requires json-stream-data=file"}
 	}
+	var streams *generatedSet
 	if req.StreamData == "file" {
 		prefix := req.StreamPrefix
 		if prefix == "" {
 			prefix = req.Output
 		}
-		args = valueArg(args, "json-stream-prefix", prefix)
+		streams, err = newGeneratedSet(prefix)
+		if err != nil {
+			return WriteResult{}, err
+		}
+		defer platform.CleanupStage(ctx, streams.dir)
+		args = valueArg(args, "json-stream-prefix", filepath.Join(streams.dir, "stream"))
 	}
 	write := SimpleWriteReq{Input: req.Input, Output: req.Output, Common: req.Common}
 	// qpdf 12.4.2 emits only the qpdf key by default in JSON output files.
-	return c.writePDF(ctx, write, writeOptions{scrubJSON: slices.Contains(req.Keys, "encrypt")}, args)
+	return c.writePDF(ctx, write, writeOptions{streams: streams, scrubJSON: slices.Contains(req.Keys, "encrypt")}, args)
 }
 
 func (c *Client) JSONCreate(ctx context.Context, req JSONCreateReq) (WriteResult, error) {
