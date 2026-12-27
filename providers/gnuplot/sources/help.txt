@@ -1,0 +1,9 @@
+Usage: gnuplot [OPTION] ... [FILE]
+  -V, --version
+  -h, --help
+  -p  --persist
+  -s  --slow
+  -d  --default-settings
+  -c  scriptfile ARG1 ARG2 ...
+  -e  "command1; command2; ..."
+gnuplot 6.0 patchlevel 6

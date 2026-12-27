@@ -1,0 +1,40 @@
+[[facts]]
+kind = "sourced"
+statement = "gnuplot runs files in order, executes inline commands with -e, and binds arguments with -c. With no input on a terminal it prompts. Help and version report tool information."
+source = "sources/manual.txt"
+revision = "6.0 patchlevel 6"
+read = "Description and options"
+
+[[facts]]
+kind = "sourced"
+statement = "Scripts support shell escapes. Use -d to skip startup files. Window persistence, X11 settings and slow font initialization are display tuning outside the text terminal."
+source = "sources/manual.txt"
+revision = "6.0 patchlevel 6"
+read = "Features and options"
+
+[[facts]]
+kind = "inference"
+statement = "Accept bounded definitions, arithmetic and numeric data only. Never run shell escapes, substitutions, flow control, plugins or arbitrary command files. Load only regenerated plots and save only validated definitions and plots. No human exclusions added."
+
+[[experiments]]
+command = "gnuplot --version"
+result = "gnuplot 6.0 patchlevel 6, exit 0. The live version probe reads 6.0."
+
+[[experiments]]
+command = "GNUTERM='dumb 79 25' gnuplot -d -e 'plot sin(x)'"
+result = "Text chart with 135 asterisks including its key."
+
+[[experiments]]
+command = "gnuplot -d -e plot_sin"
+result = "Invalid command on stderr. Reject unsupported syntax before execution."
+
+[[facts]]
+kind = "sourced"
+statement = "Use all file and byte stream drivers including printers without spooling. qt, x11 and wxt require an interactive display. unknown is not a device. Use lua with the installed tikz driver, caca with ANSI export and TeX pairs in ZIP files."
+source = "sources/terminals.txt"
+revision = "6.0 patchlevel 6"
+read = "set terminal"
+
+[[facts]]
+kind = "inference"
+statement = "Always pass -d (--default-settings). Display tuning -p (--persist), -s (--slow), X11 geometry, fonts and background belong to interactive sessions. Treat set, unset, reset, local, function, print, replot, refresh, update and control statements as language primitives, not additional CLI flags. Offer stats, fit, splot and local plot data directly. Fixed styles and geometry bound the renderer."

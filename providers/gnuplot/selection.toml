@@ -1,0 +1,11 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "aa7ecd7dbf60ab65b91d374d16a3ca8f5006584687b0c77d84a0efde8ec6bced"
+request = "all"
+previous_sha256 = "071e6eb68fca7597f4cc5ba7d1b4b3ba1cd01d2861fb6b7785652438f9426a89"
+approval = "Pascal « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » Rule 1 proposed by Alfred applies to completing the frozen selection without removing any function. Neon medium approved the additive correction in review R2. No delivery grants."
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["plot", "script", "call", "data", "surface", "fit", "load", "save", "render", "stats"]

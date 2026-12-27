@@ -1682,7 +1682,8 @@ command = "uv tool install daff"
 kind = "cli"
 collections = ["spreadsheet"]
 evidence = "brew 23,734 (#583)"
-status = "candidate"
+status = "distilled"
+provider = "gnuplot"
 
 [tool.gnuplot.install.macos]
 with = "brew"
