@@ -155,8 +155,8 @@
             "json",
             "--html-image-fetch",
             "local",
-            "--json",
-            "--dry-run"
+            "--dry-run",
+            "--json"
           ],
           "Expected": {
             "Fields": {
@@ -202,8 +202,8 @@
             "chunks",
             "--chunks-type",
             "hierarchical",
-            "--json",
-            "--dry-run"
+            "--dry-run",
+            "--json"
           ],
           "Expected": {
             "Fields": {
@@ -245,8 +245,8 @@
             "convert",
             "a.pdf",
             "native.md",
-            "--json",
-            "--dry-run"
+            "--dry-run",
+            "--json"
           ],
           "Expected": {
             "Fields": {
