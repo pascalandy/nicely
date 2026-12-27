@@ -1,0 +1,58 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "3ea580bc9bd45cedae15fe0669cc3934e6c505d1844e1baca7230ffa558f2d49"
+
+[[jobs]]
+id = "rename"
+command = "detox rename"
+source = "detox"
+flags = []
+class = "command"
+wave = 1
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "clean"
+command = "detox clean"
+source = "detox"
+flags = ["--inline"]
+class = "command"
+wave = 1
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "list"
+command = "detox list"
+source = "detox"
+flags = ["-L"]
+class = "command"
+wave = 1
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "inspect"
+command = "detox inspect"
+source = "detox"
+flags = ["-L", "-v"]
+class = "command"
+wave = 1
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "show-help"
+source = "detox"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "detox"
+flags = ["-V"]
+status = "out-of-scope"
+reason = "tool-upkeep"

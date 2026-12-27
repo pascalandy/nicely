@@ -1974,7 +1974,9 @@ command = "sudo pacman -S perl-rename"
 kind = "cli"
 collections = ["file"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+access = "open"
+provider = "detox"
 
 [tool.detox.install.linux]
 with = "pacman"

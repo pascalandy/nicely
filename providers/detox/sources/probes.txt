@@ -1,0 +1,121 @@
+-L
+available sequences:
+	default (*)
+	iso8859_1
+	iso8859_1-legacy
+	utf_8
+	uncgi
+	lower
+	iso8859_1-only
+	cp1252-only
+	utf_8-only
+	uncgi-only
+	lower-only
+
+files to ignore:
+	{arch}
+exit=0
+-Lv
+sequence name: default (*)
+	source file: /etc/detox/detoxrc
+	cleaner: safe
+		builtin table: safe
+	cleaner: wipeup
+		remove trailing: yes
+
+sequence name: iso8859_1
+	source file: /etc/detox/detoxrc
+	cleaner: iso8859_1
+		builtin table: iso8859_1
+	cleaner: safe
+		builtin table: safe
+	cleaner: wipeup
+		remove trailing: yes
+
+sequence name: iso8859_1-legacy
+	source file: /etc/detox/detoxrc
+	cleaner: iso8859_1
+		builtin table: cp1252
+	cleaner: iso8859_1
+		builtin table: iso8859_1
+	cleaner: safe
+		builtin table: safe
+	cleaner: wipeup
+		remove trailing: yes
+
+sequence name: utf_8
+	source file: /etc/detox/detoxrc
+	cleaner: utf_8
+		builtin table: unicode
+	cleaner: safe
+		builtin table: safe
+	cleaner: wipeup
+		remove trailing: yes
+
+sequence name: uncgi
+	source file: /etc/detox/detoxrc
+	cleaner: uncgi
+	cleaner: safe
+		builtin table: safe
+	cleaner: wipeup
+		remove trailing: yes
+
+sequence name: lower
+	source file: /etc/detox/detoxrc
+	cleaner: safe
+		builtin table: safe
+	cleaner: lower
+	cleaner: wipeup
+		remove trailing: yes
+
+sequence name: iso8859_1-only
+	source file: /etc/detox/detoxrc
+	cleaner: iso8859_1
+		builtin table: iso8859_1
+
+sequence name: cp1252-only
+	source file: /etc/detox/detoxrc
+	cleaner: iso8859_1
+		builtin table: cp1252
+
+sequence name: utf_8-only
+	source file: /etc/detox/detoxrc
+	cleaner: utf_8
+		builtin table: unicode
+
+sequence name: uncgi-only
+	source file: /etc/detox/detoxrc
+	cleaner: uncgi
+
+sequence name: lower-only
+	source file: /etc/detox/detoxrc
+	cleaner: lower
+
+files to ignore:
+	{arch}
+exit=0
+-f /dev/null -L
+available sequences:
+exit=0
+-f /dev/null -Lv
+exit=0
+a b.txt -> a_b.txt
+exit=0
+-f /dev/null -n
+detox: no sequence to work with
+exit=1
+-n -s bad
+detox: no sequence to work with
+exit=1
+-n -v
+Scanning: a b.txt
+a b.txt -> a_b.txt
+exit=0
+a_b.txt
+exit=0
+missing: No such file or directory
+exit=0
+exit=0
+A_B.txt
+exit=0
+Cannot rename a b.txt to a_b.txt: file already exists

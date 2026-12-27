@@ -1,0 +1,67 @@
+["detox.summary"]
+description = "Detox summary text"
+other = "Clean filenames with Detox"
+
+["detox.rename"]
+description = "Detox rename text"
+other = "Rename one regular file without replacing another"
+
+["detox.clean"]
+description = "Detox clean text"
+other = "Clean names from a text file without renaming files"
+
+["detox.list"]
+description = "Detox list text"
+other = "List available cleaning sequences"
+
+["detox.inspect"]
+description = "Detox inspect text"
+other = "Show the filters and settings of each sequence"
+
+["detox.rules"]
+description = "Detox rules text"
+other = "Read sequences from this Detox configuration file"
+
+["detox.sequence"]
+description = "Detox sequence text"
+other = "Choose a cleaning sequence"
+
+["detox.file"]
+description = "Detox file text"
+other = "Regular file to rename"
+
+["detox.names"]
+description = "Detox names text"
+other = "Text file with one filename per line"
+
+["detox.invalid"]
+description = "Detox invalid text"
+other = "Detox cannot use this file or sequence."
+
+["detox.fix"]
+description = "Detox fix text"
+other = "Use a readable regular file and a sequence shown by ncly detox list."
+
+["detox.occupied"]
+description = "Detox occupied text"
+other = "The cleaned filename is already taken."
+
+["detox.move"]
+description = "Detox move text"
+other = "Move the existing entry or choose another sequence."
+
+["detox.runtime"]
+description = "Detox runtime text"
+other = "Detox could not finish the rename."
+
+["detox.check"]
+description = "Detox check text"
+other = "Inspect both names and check directory permissions before retrying."
+
+["detox.line"]
+description = "Detox line text"
+other = "{{.Value}}"
+
+["detox.change"]
+description = "Detox change text"
+other = "{{.From}} → {{.To}}"

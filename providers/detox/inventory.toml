@@ -1,0 +1,135 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "detox"
+executable = "detox"
+public_name = "detox"
+version = "3.0.1"
+
+[[sources]]
+id = "manual"
+kind = "manual"
+revision = "3.0.1"
+location = "sources/manual.txt"
+sha256 = "5c62336615317589edf13f1e1ec4801a19e5f03efa7e9d1607771524444392b0"
+items = ["rename", "clean", "list", "inspect", "show-help", "show-version", "rules", "sequence", "preview"]
+
+[[jobs]]
+id = "rename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "inspect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "rename"
+source_id = "manual"
+kind = "operation"
+source = "detox"
+flags = []
+target = "result"
+job = "rename"
+
+[[coverage]]
+id = "clean"
+source_id = "manual"
+kind = "operation"
+source = "detox"
+flags = ["--inline"]
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "list"
+source_id = "manual"
+kind = "operation"
+source = "detox"
+flags = ["-L"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "inspect"
+source_id = "manual"
+kind = "operation"
+source = "detox"
+flags = ["-L", "-v"]
+target = "result"
+job = "inspect"
+
+[[coverage]]
+id = "show-help"
+source_id = "manual"
+kind = "operation"
+source = "detox"
+flags = ["-h"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "manual"
+kind = "operation"
+source = "detox"
+flags = ["-V"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "rules"
+source_id = "manual"
+kind = "flag"
+source = "detox"
+flags = ["-f"]
+target = "parameter"
+job = "list"
+name = "rules"
+assertion = "rules"
+
+[[coverage]]
+id = "sequence"
+source_id = "manual"
+kind = "flag"
+source = "detox"
+flags = ["-s"]
+target = "parameter"
+job = "clean"
+name = "sequence"
+assertion = "sequence"
+
+[[coverage]]
+id = "preview"
+source_id = "manual"
+kind = "flag"
+source = "detox"
+flags = ["-n"]
+target = "parameter"
+job = "rename"
+name = "preview"
+assertion = "preview"

@@ -1,0 +1,180 @@
+{
+  "Fixtures": {
+    "rules": "c2VxdWVuY2UgZGVmYXVsdCB7IHNhZmU7IHdpcGV1cDsgfTsKc2VxdWVuY2UgImxvd2VyIiB7IGxvd2VyOyB9Owo=",
+    "short": "c2VxdWVuY2UgZGVmYXVsdCB7IHNhZmU7IH07Cg==",
+    "names": "VHJpcF9ub3Rlcy50eHQKQUJDCg==",
+    "Trip notes.txt": "aGVsbG8=",
+    "Old name": "b2xk",
+    "Old_name": "dGFrZW4="
+  },
+  "Cases": [
+    {
+      "ID": "detox",
+      "Assertions": [
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "--rules",
+            "rules",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "inspect",
+          "ID": "inspect",
+          "Args": [
+            "inspect",
+            "--rules",
+            "rules",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "clean",
+          "Args": [
+            "clean",
+            "--rules",
+            "rules",
+            "names",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "changed": 0
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "rules",
+          "Args": [
+            "list",
+            "--rules",
+            "short",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "sequence",
+          "Args": [
+            "clean",
+            "--rules",
+            "rules",
+            "--sequence",
+            "lower",
+            "names",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "changed": 2
+            }
+          }
+        },
+        {
+          "Job": "rename",
+          "ID": "rename",
+          "Args": [
+            "rename",
+            "--rules",
+            "rules",
+            "Trip notes.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true
+            },
+            "Files": {
+              "Trip notes.txt": {
+                "Exists": false
+              },
+              "Trip_notes.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rename",
+          "ID": "preview",
+          "Args": [
+            "rename",
+            "--rules",
+            "rules",
+            "Trip notes.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "changed": true,
+              "dry_run": true
+            },
+            "Files": {
+              "Trip notes.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "Trip_notes.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "rename",
+          "ID": "occupied",
+          "Args": [
+            "rename",
+            "--rules",
+            "rules",
+            "Old name",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DETOX_OCCUPIED"
+          }
+        },
+        {
+          "Job": "rename",
+          "ID": "missing",
+          "Args": [
+            "rename",
+            "--rules",
+            "rules",
+            "absent",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

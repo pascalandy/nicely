@@ -1,0 +1,115 @@
+format_version = 1
+contract_version = 1
+domain = "detox"
+
+[programs.detox]
+version = "3.0.1"
+probe = ["-V"]
+install = { pacman = ["sudo", "pacman", "-S", "detox"] }
+
+[[errors]]
+code = "DETOX_OCCUPIED"
+exit = 2
+commands = ["detox rename"]
+
+[[commands]]
+path = "detox"
+summary = "detox.summary"
+examples = ["ncly detox list", "ncly detox rename 'Trip notes.txt' --dry-run"]
+
+[[commands]]
+path = "detox rename"
+summary = "detox.rename"
+examples = ["ncly detox rename 'Trip notes.txt' --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["detox"] }
+modes = { dry_run = true }
+args = [{ name = "file", required = true, summary = "detox.file" }]
+flags = [
+  { name = "rules", value = "file", summary = "detox.rules" },
+  { name = "sequence", value = "name", summary = "detox.sequence" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["from", "to", "changed"]
+
+[commands.result.schema.properties]
+from = { type = "string" }
+to = { type = "string" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["from", "to", "changed", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+from = { type = "string" }
+to = { type = "string" }
+changed = { type = "boolean" }
+
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "detox clean"
+summary = "detox.clean"
+examples = ["ncly detox clean names.txt"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["detox"] }
+args = [{ name = "names", required = true, summary = "detox.names" }]
+flags = [
+  { name = "rules", value = "file", summary = "detox.rules" },
+  { name = "sequence", value = "name", summary = "detox.sequence" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "lines", "changed"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changed = { type = "integer", minimum = 0 }
+lines = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "detox list"
+summary = "detox.list"
+examples = ["ncly detox list"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["detox"] }
+flags = [
+  { name = "rules", value = "file", summary = "detox.rules" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "lines"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+lines = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "detox inspect"
+summary = "detox.inspect"
+examples = ["ncly detox inspect"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["detox"] }
+flags = [
+  { name = "rules", value = "file", summary = "detox.rules" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "lines"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+lines = { type = "array", items = { type = "string" } }

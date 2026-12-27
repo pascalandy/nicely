@@ -1,0 +1,25 @@
+[[facts]]
+kind = "sourced"
+statement = "Detox cleans filenames, previews a rename with -n, filters lines of a file with --inline, lists sequences with -L and describes their filters with -Lv. -f selects a rules file and -s a sequence. Help and version maintain the tool."
+source = "sources/manual.txt"
+revision = "3.0.1"
+read = "Help, version, detox manual and inline mode description"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps exit-lies and no-machine-output apply. A missing file or collision can yield exit zero. Check stderr, parse one rename mapping or a sequence listing, and verify the file identity after moving it."
+source = "sources/probes.txt"
+revision = "3.0.1"
+read = "Isolated default, unavailable sequence, occupied name and missing input probes"
+
+[[facts]]
+kind = "inference"
+statement = "Bound rename to one regular file per call to avoid partial batches. Leave traversal (-r), special files (--special) and extra scan diagnostics (-v outside -L) to the CLI. Inline accepts a file of names. Local execution needs no key, server, payment or download."
+
+[[experiments]]
+command = "detox -n missing"
+result = "Exit 0 with a missing file diagnostic"
+
+[[experiments]]
+command = "detox -n -s bad 'a b.txt'"
+result = "Exit 1 with detox: no sequence to work with"

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "baa923ff86a25945843602690b44d059fa381bfcc9bafd9b11d1cb4507c7c31f"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["rename", "clean", "list", "inspect"]
