@@ -12,5 +12,5 @@ Unison 2.54.0 runs locally for free without an account.
 - Use `unison path` to limit updates to one relative file or subtree
 
 Start with a dry run. It checks the inputs, but only a real run compares content.
-Both folders can change. Confirm only after reviewing them. Deletions are disabled on both sides.
+Both folders can change. Confirm only after reviewing them. Deletions are disabled on both sides. Unison checks file contents even when size and modification time match. It does not synchronize permission bits.
 Unison keeps synchronization history in ~/.ncly-unison. A transfer failure can leave partial changes. Inspect both folders before retrying.

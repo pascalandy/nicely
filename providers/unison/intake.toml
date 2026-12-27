@@ -19,3 +19,7 @@ result = "Distinct files copied both ways with exit 0. Changing the same file on
 [[experiments]]
 command = "unison a b -ui text -batch -prefer a -path x"
 result = "Exit 0 and the left version replaced the right."
+
+[[experiments]]
+command = "unison a b -ui text -batch -fastcheck false -perms 0 -dontchmod"
+result = "A same-size edit with the original timestamp propagated only with fastcheck disabled. Under umask 077 a source directory and file with modes 0755 and 0644 produced modes 0700 and 0600 in the other root."

@@ -114,3 +114,74 @@ func TestFolderArguments(t *testing.T) {
 		}
 	}
 }
+
+func TestInvalidRootsAndSelectors(t *testing.T) {
+	c := setup(t)
+	fake(t, "exit 3")
+	a, b := c.Args[0], c.Args[1]
+	file := filepath.Join(a, "file")
+	if err := os.WriteFile(file, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	invalid := contract.Verdict{Lead: "UNISON_INVALID_INPUT", Exit: 2}
+	for _, arg := range []string{file, filepath.Join(a, "missing"), os.Getenv("HOME")} {
+		c.Args = []string{arg, b}
+		providertest.Refuses(t, Provider, c, invalid, a, b)
+	}
+	c.Path = "unison path"
+	for _, arg := range []string{".", "/tmp/x", "a/./x", "ssh://host/x"} {
+		c.Args = []string{a, b, arg}
+		providertest.Refuses(t, Provider, c, invalid, a, b)
+	}
+	c.Path = "unison prefer"
+	c.Args = []string{a, b, "other"}
+	providertest.Refuses(t, Provider, c, invalid, a, b)
+}
+
+func TestPreferences(t *testing.T) {
+	c := setup(t)
+	c.Path = "unison prefer"
+	c.Flags["force"] = "true"
+	for i, side := range []string{"left", "right"} {
+		fake(t, `case "$*" in
+ *"-fastcheck false -perms 0 -dontchmod -prefer "* ) ;;
+ *) exit 3 ;;
+esac
+for last do :; done
+test "$last" = "$`+[]string{"1", "2"}[i]+`" || exit 3`)
+		c.Args = append(c.Args[:2], side)
+		if out := handle(t.Context(), c); len(out.Errors) > 0 {
+			t.Fatal(out)
+		}
+	}
+}
+
+func TestHistoryFailures(t *testing.T) {
+	c := setup(t)
+	fake(t, "exit 0")
+	history := filepath.Join(os.Getenv("HOME"), ".ncly-unison")
+	if err := os.WriteFile(history, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	want := contract.Verdict{Lead: contract.Runtime, Exit: 1}
+	providertest.Refuses(t, Provider, c, want, c.Args...)
+	t.Setenv("HOME", "")
+	providertest.Refuses(t, Provider, c, want, c.Args...)
+}
+
+func TestSkippedItems(t *testing.T) {
+	c := setup(t)
+	fake(t, "printf '  skipped: note (conflict)\\n' >&2; exit 1")
+	var buf bytes.Buffer
+	c.Stdout = &buf
+	c.JSON = false
+	c.Flags["force"] = "true"
+	out := handle(t.Context(), c)
+	if len(out.Errors) > 0 || !bytes.Contains(buf.Bytes(), []byte(`Skipped "note (conflict)"`)) {
+		t.Fatalf("%+v %q", out, buf.String())
+	}
+	data := out.Data.(map[string]any)
+	if data["skipped"] != 1 || data["items"].([]string)[0] != "note (conflict)" {
+		t.Fatal(data)
+	}
+}

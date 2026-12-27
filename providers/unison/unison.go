@@ -4,6 +4,9 @@ package unison
 import (
 	"context"
 	"embed"
+	"os"
+
+	"github.com/pascalandy/nicely/sdk/tui"
 
 	"github.com/pascalandy/nicely/providers/unison/client"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -46,8 +49,8 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		}}
 	}
 	if call.Flags["force"] != "true" {
-		if ok, out := provider.ConfirmOverwrite(ctx, call, a+" ↔ "+b); !ok {
-			return out
+		if refusal := confirm(ctx, call, a, b); refusal != nil {
+			return *refusal
 		}
 	}
 	items, bad := plan.Run(ctx, call)
@@ -59,4 +62,24 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		provider.PrintLine(call, call.Printer.T("unison.item", map[string]any{"Item": provider.Display(s)}))
 	}
 	return contract.Outcome{Data: map[string]any{"skipped": len(items), "items": items}}
+}
+
+func confirm(ctx context.Context, call provider.Call, a, b string) *contract.Outcome {
+	p := call.Printer
+	if call.Mode == contract.Interactive {
+		yes, err := tui.Confirm(ctx, call.Stdin, call.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
+			Question: p.T("unison.ask"),
+			Facts:    []tui.Fact{{Label: p.T("unison.left"), Value: provider.Display(a)}, {Label: p.T("unison.right"), Value: provider.Display(b)}},
+			Choices:  p.T("confirm.choices"), Yes: p.T("confirm.yes"),
+		})
+		if err != nil {
+			out := provider.Fail(call, contract.Runtime, "unison.prompt-error", "unison.inspect", nil)
+			return &out
+		}
+		if yes {
+			return nil
+		}
+	}
+	out := provider.Fail(call, contract.ConfirmationRequired, "unison.consent", "unison.authorize", map[string]any{"Left": provider.Display(a), "Right": provider.Display(b)})
+	return &out
 }

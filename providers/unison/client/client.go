@@ -46,6 +46,11 @@ func invalid(call provider.Call) *contract.Outcome {
 	return &out
 }
 
+func stateFailure(call provider.Call) *contract.Outcome {
+	out := provider.Fail(call, contract.Runtime, "unison.state", "unison.state-hint", nil)
+	return &out
+}
+
 func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Plan, *contract.Outcome) {
 	p := wrap.Program{Name: "unison", Manifest: manifest, DiscardStdout: true}
 	if _, bad := wrap.Check(ctx, call, p); bad != nil {
@@ -53,12 +58,25 @@ func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Plan, *c
 	}
 	a, b := root(call.Args[0]), root(call.Args[1])
 	home, err := os.UserHomeDir()
+	if err != nil || !filepath.IsAbs(home) {
+		return Plan{}, stateFailure(call)
+	}
+	home, err = filepath.EvalSymlinks(home)
+	if err != nil {
+		return Plan{}, stateFailure(call)
+	}
 	state := filepath.Join(home, ".ncly-unison")
-	if err != nil || a == "" || b == "" || overlaps(a, b) || overlaps(a, state) || overlaps(b, state) || platform.CheckDistinctPaths(a, b) != nil {
+	if info, err := os.Lstat(state); err == nil && !info.IsDir() || err != nil && !os.IsNotExist(err) {
+		return Plan{}, stateFailure(call)
+	}
+	if a == "" || b == "" || overlaps(a, b) || overlaps(a, state) || overlaps(b, state) || platform.CheckDistinctPaths(a, b) != nil {
 		return Plan{}, invalid(call)
 	}
 	p.Env = map[string]string{"UNISON": state, "LC_ALL": "C"}
-	p.Args = []string{a, b, "-ui", "text", "-batch", "-terse", "-log=false", "-confirmbigdel=true", "-nodeletion", a, "-nodeletion", b}
+	p.Args = []string{
+		a, b, "-ui", "text", "-batch", "-terse", "-log=false", "-confirmbigdel=true", "-nodeletion", a, "-nodeletion", b,
+		"-fastcheck", "false", "-perms", "0", "-dontchmod",
+	}
 	switch call.Path {
 	case "unison prefer":
 		side := map[string]string{"left": a, "right": b}[call.Args[2]]
@@ -80,7 +98,7 @@ func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Plan, *c
 // observed in intake.toml. A skipped conflict is not a failed transfer.
 func (p Plan) Run(ctx context.Context, call provider.Call) ([]string, *contract.Outcome) {
 	if err := os.MkdirAll(p.state, 0o700); err != nil {
-		return nil, invalid(call)
+		return nil, stateFailure(call)
 	}
 	e, bad := wrap.Exec(ctx, call, p.program)
 	if bad != nil {

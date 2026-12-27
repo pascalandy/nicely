@@ -62,3 +62,27 @@ other = "Resolve conflicts in favor of one folder"
 ["unison.path"]
 description = "Unison path message"
 other = "Synchronize one relative path"
+
+["unison.state"]
+description = "The local synchronization history cannot be used"
+other = "Unison cannot access its history folder."
+
+["unison.state-hint"]
+description = "Help locate the synchronization history"
+other = "Check that HOME is an absolute path and ~/.ncly-unison is a writable directory."
+
+["unison.ask"]
+description = "Ask before changing either folder"
+other = "Synchronize both folders and allow files to be replaced?"
+
+["unison.consent"]
+description = "A synchronization needs permission"
+other = "Synchronization can replace files in {{.Left}} and {{.Right}}."
+
+["unison.authorize"]
+description = "How to authorize synchronization"
+other = "Review both folders and pass --force to confirm."
+
+["unison.prompt-error"]
+description = "Failed to read the confirmation"
+other = "Could not read the synchronization confirmation."
