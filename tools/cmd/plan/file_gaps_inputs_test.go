@@ -30,6 +30,7 @@ var missingInputs = map[string]string{
 	"gifsicle":        "info",
 	"glances":         "summary",
 	"gnuplot":         "call, data, fit, load, script, stats, surface",
+	"go":              "build-dry, doc, doc-source, fmt-preview, generate-preview, list, list-dependencies, list-exported, list-modules, mod-edit-print, mod-edit-show, mod-graph, mod-tidy-diff, mod-verify, mod-why, mod-why-module, version-metadata, work-edit-print, work-edit-show",
 	"gpsbabel":        "show",
 	"graphicsmagick":  "benchmark, compare, identify, time",
 	"gzip":            "list, test",

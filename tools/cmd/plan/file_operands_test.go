@@ -15,7 +15,7 @@ var fileWords = strings.Fields(`
 `)
 
 // A name in fileNames marks a file only as the whole name, since --first-page counts pages.
-var fileNames = strings.Fields("card compared first left local other reference right second target")
+var fileNames = strings.Fields("binary card compared first left local other project reference right second target")
 
 var plainNames = strings.Fields(`
 	a account action amount argument attribute b backend base bytes camera case cells choice chunks code codec
@@ -41,7 +41,6 @@ var ownOperands = map[string]bool{
 	"pandoc filename":       false,
 	"taskwarrior reference": false,
 	"todoman task":          true,
-	"uv project":            true,
 	"uv state":              true,
 }
 

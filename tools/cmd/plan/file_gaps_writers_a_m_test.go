@@ -37,6 +37,7 @@ var missingWritersAM = map[string]string{
 	"gifski":          "animate",
 	"glances":         "export-csv, export-json",
 	"gnuplot":         "render, save",
+	"go":              "build, clean, clean-build-cache, clean-fuzz-cache, clean-installed, clean-module-cache, clean-test-cache, env-set, env-unset, fix, fmt, generate, get, get-tool, get-upgrade, install, mod-download, mod-edit, mod-edit-dropexclude, mod-edit-dropgodebug, mod-edit-dropignore, mod-edit-dropreplace, mod-edit-droprequire, mod-edit-dropretract, mod-edit-droptool, mod-edit-exclude, mod-edit-format, mod-edit-go, mod-edit-godebug, mod-edit-ignore, mod-edit-module, mod-edit-replace, mod-edit-require, mod-edit-retract, mod-edit-tool, mod-edit-toolchain, mod-init, mod-tidy, mod-vendor, run, telemetry-local, telemetry-off, telemetry-on, test, test-benchmark, test-compile, test-coverage, test-fuzz, test-list, vet, work-edit, work-edit-dropgodebug, work-edit-dropreplace, work-edit-dropuse, work-edit-format, work-edit-go, work-edit-godebug, work-edit-replace, work-edit-toolchain, work-edit-use, work-init, work-sync, work-use, work-vendor",
 	"gphoto2":         "file delete, file download, file import, file upload, folder create, folder delete",
 	"gpsbabel":        "filter, last-position, merge, tag-photo",
 	"graphicsmagick":  "batch, combine, composite, conjure, convert, difference, mogrify, montage",
