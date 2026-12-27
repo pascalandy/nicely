@@ -112,9 +112,13 @@ func publish(ctx context.Context, c provider.Call, stage string) (Result, *contr
 		return Result{}, refusal(c, Occupied)
 	}
 	defer func() { _ = root.Close() }()
-	for _, file := range files {
+	for i, file := range files {
 		if ctx.Err() != nil || file.write(root) != nil {
 			return Result{}, refusal(c, contract.Runtime)
+		}
+		for j := i + 1; j < len(files); j++ {
+			next := &files[j]
+			next.before = platform.AfterReplace(folder+"/"+next.name, next.before, file.before)
 		}
 	}
 	for _, dir := range containers {

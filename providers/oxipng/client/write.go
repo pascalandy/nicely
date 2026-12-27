@@ -85,6 +85,12 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) ([]Fil
 			continue
 		}
 		files[i].Err = files[i].publish(s.path("out", i))
+		if files[i].Err == nil && files[i].was != nil {
+			for j := i + 1; j < len(files); j++ {
+				next := &files[j]
+				next.was = platform.AfterReplace(next.Output, next.was, files[i].was)
+			}
+		}
 	}
 	return files, nil
 }

@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -147,6 +148,12 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	for i := range res.Files {
 		if err := res.Files[i].publish(); err != nil {
 			return res, err
+		}
+		if res.Files[i].was != nil {
+			for j := i + 1; j < len(res.Files); j++ {
+				next := &res.Files[j]
+				next.was = platform.AfterReplace(next.Path, next.was, res.Files[i].was)
+			}
 		}
 		res.Published++
 	}

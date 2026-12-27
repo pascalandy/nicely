@@ -268,6 +268,11 @@ func (c Client) Batch(ctx context.Context, call provider.Call, r Request) (Resul
 			}
 			continue
 		}
+		if before[i] != nil {
+			for j := i + 1; j < len(before); j++ {
+				before[j] = platform.AfterReplace(paths[j], before[j], before[i])
+			}
+		}
 		res.Pages = append(res.Pages, page)
 	}
 	done := len(res.Pages)

@@ -189,10 +189,14 @@ func save(ctx context.Context, call provider.Call, p wrap.Program, temp string, 
 
 func publishAll(call provider.Call, plans []destination) (Result, *contract.Outcome) {
 	var r Result
-	for _, d := range plans {
+	for i, d := range plans {
 		if call.Flags["dry-run"] != "true" {
 			if problem := d.publish(call); problem != nil {
 				return r, problem
+			}
+			for j := i + 1; j < len(plans); j++ {
+				next := &plans[j]
+				next.old.info = platform.AfterReplace(next.out.Path, next.old.info, d.old.info)
 			}
 		}
 		r.Outputs = append(r.Outputs, d.out.Path)

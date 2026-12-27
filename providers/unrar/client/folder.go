@@ -180,7 +180,11 @@ func (p *publication) run() (string, error) {
 			}
 		}
 	}
-	for name, was := range p.got.was {
+	for _, name := range p.got.names {
+		was := p.got.was[name]
+		if was == nil {
+			continue
+		}
 		now, err := p.root.Lstat(name)
 		if err != nil || !platform.Unchanged(was, now) {
 			return name, platform.ErrOutputChanged
@@ -190,6 +194,10 @@ func (p *publication) run() (string, error) {
 		}
 		if err := p.root.Rename(p.stage+name, name); err != nil {
 			return name, err
+		}
+		delete(p.got.was, name)
+		for next, before := range p.got.was {
+			p.got.was[next] = platform.AfterReplace(p.root.Name()+"/"+next, before, was)
 		}
 	}
 	// A folder gets its mode and its time last, children first, because it may refuse writes.

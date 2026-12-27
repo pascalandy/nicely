@@ -102,6 +102,7 @@ func kept(name, path string, made os.FileInfo) error {
 		return fmt.Errorf("appears: the run removed %s: %w", name, err)
 	case !info.Mode().IsRegular():
 		return fmt.Errorf("appears: %s is no longer the regular file that the kit created", name)
+	// fileidentity: The kit records this inode before it writes the bytes checked below.
 	case !os.SameFile(made, info):
 		return fmt.Errorf("appears: the run replaced %s", name)
 	}

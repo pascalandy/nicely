@@ -81,4 +81,31 @@ func fromCall(a file, read func() file) bool {
 	b := read()
 	return disk.SameFile(a, b) && a.Mode() == b.Mode() // want "platform.Unchanged"
 }
+
+func nano(a,b file)bool{
+ return disk.SameFile(a,b)&&a.ModTime().UnixNano()==b.ModTime().UnixNano() // want "platform.Unchanged"
+}
+func permissions(a,b file)bool{
+ return !disk.SameFile(a,b)||a.Mode().Perm()!=b.Mode().Perm() // want "platform.Unchanged"
+}
+func assigned(a,b file)bool{
+ var original file
+ original=a
+ return disk.SameFile(original,b)&&a.Size()==b.Size() // want "platform.Unchanged"
+}
+func functionValue(a,b file)bool{
+ var same func(file,file)bool
+ same=disk.SameFile
+ return same(a,b)&&a.Size()==b.Size() // want "platform.Unchanged"
+}
+func reassigned(a,b,c file)bool{
+ original:=a
+ original=c
+ return disk.SameFile(original,b)&&a.Size()==b.Size()
+}
+func circular(a,b file)bool{
+ saved:=a
+ a=saved
+ return disk.SameFile(a,b)
+}
 `

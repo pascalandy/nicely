@@ -33,10 +33,10 @@ func run(pass *analysis.Pass) (any, error) {
 			switch fn := n.(type) {
 			case *ast.FuncDecl:
 				if fn.Body != nil {
-					check(pass, fn.Body, reasons, fn.Name.Name == "kept" && pass.Pkg.Path() == "github.com/pascalandy/nicely/sdk/providertest")
+					check(pass, fn.Body, reasons)
 				}
 			case *ast.FuncLit:
-				check(pass, fn.Body, reasons, false)
+				check(pass, fn.Body, reasons)
 			}
 			return true
 		})
@@ -62,7 +62,7 @@ type scope struct {
 	pairs   map[pair]*checks
 }
 
-func check(pass *analysis.Pass, body *ast.BlockStmt, reasons map[int]bool, beforeWrite bool) {
+func check(pass *analysis.Pass, body *ast.BlockStmt, reasons map[int]bool) {
 	s := scope{pass.TypesInfo, map[types.Object]ast.Expr{}, map[pair]*checks{}}
 	ast.Inspect(body, func(n ast.Node) bool {
 		switch x := n.(type) {
@@ -73,7 +73,7 @@ func check(pass *analysis.Pass, body *ast.BlockStmt, reasons map[int]bool, befor
 				if id, ok := lhs.(*ast.Ident); ok {
 					obj := s.info.ObjectOf(id)
 					delete(s.aliases, obj)
-					if s.info.Defs[id] != nil && len(x.Lhs) == len(x.Rhs) {
+					if len(x.Lhs) == len(x.Rhs) {
 						s.aliases[obj] = x.Rhs[i]
 					}
 				}
@@ -100,10 +100,6 @@ func check(pass *analysis.Pass, body *ast.BlockStmt, reasons map[int]bool, befor
 		return true
 	})
 	for _, c := range s.pairs {
-		// kept records the inode before the kit writes its own content. Only identity and mode should match.
-		if beforeWrite && c.identity && c.mode && !c.size && !c.modified {
-			continue
-		}
 		if c.identity && (c.size || c.mode || c.modified) || c.size && c.modified {
 			if !reasons[pass.Fset.Position(c.first).Line] {
 				pass.Reportf(c.first, "use platform.Unchanged to detect edits that preserve size and modification time")
@@ -113,7 +109,8 @@ func check(pass *analysis.Pass, body *ast.BlockStmt, reasons map[int]bool, befor
 }
 
 func (s scope) resolve(e ast.Expr) ast.Expr {
-	for {
+	// Reassignment can create a cycle among the recorded expressions.
+	for range len(s.aliases) {
 		e = ast.Unparen(e)
 		id, ok := e.(*ast.Ident)
 		if !ok {
@@ -125,6 +122,7 @@ func (s scope) resolve(e ast.Expr) ast.Expr {
 		}
 		e = next
 	}
+	return ast.Unparen(e)
 }
 
 func (s scope) function(e ast.Expr, pkg, name string) bool {
@@ -141,13 +139,24 @@ func (s scope) function(e ast.Expr, pkg, name string) bool {
 	return ok && fn.Pkg() != nil && fn.Pkg().Path() == pkg && fn.Name() == name
 }
 
-func (s scope) field(e ast.Expr) (ast.Expr, string) {
+func (s scope) method(e ast.Expr) *ast.SelectorExpr {
 	call, ok := s.resolve(e).(*ast.CallExpr)
 	if !ok || len(call.Args) != 0 {
+		return nil
+	}
+	sel, _ := s.resolve(call.Fun).(*ast.SelectorExpr)
+	return sel
+}
+
+func (s scope) field(e ast.Expr) (ast.Expr, string) {
+	sel := s.method(e)
+	if sel == nil {
 		return nil, ""
 	}
-	sel, ok := s.resolve(call.Fun).(*ast.SelectorExpr)
-	if !ok || !s.function(sel, "io/fs", sel.Sel.Name) {
+	if s.function(sel, "io/fs", "Perm") || s.function(sel, "time", "UnixNano") || s.function(sel, "time", "UnixMicro") || s.function(sel, "time", "UnixMilli") || s.function(sel, "time", "Unix") {
+		sel = s.method(sel.X)
+	}
+	if sel == nil || !s.function(sel, "io/fs", sel.Sel.Name) {
 		return nil, ""
 	}
 	switch sel.Sel.Name {
@@ -167,22 +176,22 @@ func (s scope) metadata(pos token.Pos, x, y ast.Expr) {
 	}
 }
 
-func (s scope) key(e ast.Expr) observation {
+func (s scope) key(e ast.Expr, depth int) observation {
 	switch x := ast.Unparen(e).(type) {
 	case *ast.Ident:
 		obj := s.info.ObjectOf(x)
-		if rhs := s.aliases[obj]; rhs != nil {
-			if k := s.key(rhs); k.base != nil {
+		if rhs := s.aliases[obj]; rhs != nil && depth > 0 {
+			if k := s.key(rhs, depth-1); k.base != nil {
 				return k
 			}
 		}
 		return observation{base: obj}
 	case *ast.SelectorExpr:
-		k := s.key(x.X)
+		k := s.key(x.X, depth)
 		k.path += "." + x.Sel.Name
 		return k
 	case *ast.IndexExpr:
-		k := s.key(x.X)
+		k := s.key(x.X, depth)
 		k.path += "[" + types.ExprString(x.Index) + "]"
 		return k
 	}
@@ -190,7 +199,7 @@ func (s scope) key(e ast.Expr) observation {
 }
 
 func (s scope) record(pos token.Pos, x, y ast.Expr, kind string) {
-	a, b := s.key(x), s.key(y)
+	a, b := s.key(x, len(s.aliases)), s.key(y, len(s.aliases))
 	if a.base == nil || b.base == nil || a == b {
 		return
 	}
