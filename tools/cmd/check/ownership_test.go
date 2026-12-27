@@ -10,13 +10,14 @@ import (
 )
 
 func TestDocumentationUnionAndScope(t *testing.T) {
-	tools := []string{"tools/cmd/plan", "tools/cmd/read", "tools/cmd/toolgraph"}
+	tools := []string{"tools/cmd/distill", "tools/cmd/plan", "tools/cmd/read", "tools/cmd/toolgraph"}
 	for _, tc := range []struct {
-		name          string
-		paths, owners []string
-		leaf, skill   bool
+		name                  string
+		paths, owners         []string
+		leaf, skill, testOnly bool
 	}{
 		{name: "pure qpdf leaf", leaf: true},
+		{name: "qpdf test only", testOnly: true},
 		{name: "docs", paths: []string{"docs/reference/ideas.md"}},
 		{name: "plan Markdown", paths: []string{"plan/01-project.md"}},
 		{name: "plan JSON", paths: []string{"plan/waves/graph.json"}},
@@ -47,9 +48,16 @@ func TestDocumentationUnionAndScope(t *testing.T) {
 			if len(tc.paths) > 0 {
 				want = append(slices.Clone(tools), tc.owners...)
 			}
+			if tc.testOnly {
+				put(t, root, "providers/qpdf/warnings_test.go", "package qpdf\n")
+				want = append(want, "providers/qpdf", "providers/qpdf/cmd/ncly-qpdf")
+			}
 			if tc.leaf {
 				put(t, root, "providers/qpdf/warnings.go", "package qpdf\nconst Value = 2\n")
 				want = append(want, "providers/qpdf", "providers/qpdf/cmd/ncly-qpdf")
+				if len(tc.paths) == 0 {
+					want = append(want, "tools/cmd/distill")
+				}
 			}
 			if tc.skill {
 				put(t, root, "providers/skill/skill.go", "package skill\nconst Value = 2\n")
@@ -59,7 +67,7 @@ func TestDocumentationUnionAndScope(t *testing.T) {
 				t.Fatal(err)
 			}
 			p := planned(t, root, "--github-output", out)
-			integration := len(tc.paths) > 0
+			integration := len(tc.paths) > 0 || tc.leaf
 			if p.Tier != "affected" || p.Integration != integration {
 				t.Fatalf("unexpected tier or prerequisites: %+v", p)
 			}

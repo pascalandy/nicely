@@ -7,7 +7,7 @@ These repository records do not change the public `ncly` protocol.
 ## Versions and files
 
 Each file is TOML with integer `format_version = 1` and `contract_version = 1`.
-The format version identifies the shape. The contract version identifies its rules.
+The format version identifies the shape and the contract version its rules.
 A prose correction changes neither version. An incompatible change requires an explicit migration.
 Unknown versions, unknown keys, wrong types, and duplicate table identities are errors.
 Identifiers match `[a-z][a-z0-9]*(-[a-z0-9]+)*` unless a field specifies another grammar.
@@ -28,14 +28,16 @@ Historical records without versions retain their legacy format until explicitly 
 
 ## Offline validation
 
+Tests match Go program literals to manifest programs, required bins and inventories.
+Blocked jobs name planned commands. Implemented and tested command jobs name executable commands.
+
 Run `just distill verify --offline qpdf` for one provider or `just distill verify --offline --all` for the catalog.
-The checker reads provider directories without installing or executing a provider.
-It prints one JSON object per provider. An invalid record gives field diagnostics and a nonzero exit.
+The checker reads providers without installing or running them.
+It prints one JSON object per provider. Invalid records give field diagnostics and a nonzero exit.
 Once a provider has a manifest, register it in the tool graph and the `use-nicely` task catalog.
 Each provider slug has one row with its tasks in `skills/use-nicely/references/<domain>.md`.
 Link each page once from the skill body. Keep the general description stable when you add a provider.
-A diagnostic names the file to fix.
-An unknown provider also fails.
+Diagnostics name the file. Unknown providers fail.
 
 For a versioned record, save the frozen selection's lowercase SHA-256 in `selection.sha256` beside `selection.toml`.
 Copy this value from `records/selection.sha256` written by `just distill start`.

@@ -95,6 +95,9 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		}
 		// The coverage test in tools/cmd/plan reads the guard files of every provider.
 		docs = docs || parts[0] == "providers" && strings.HasSuffix(name, "_guard_test.go")
+		if parts[0] == "providers" && !strings.HasSuffix(name, "_test.go") {
+			distill = true
+		}
 		if strings.HasPrefix(name, "tools/cmd/check/") {
 			return fallback(fmt.Sprintf("checker input: %q", name))
 		}

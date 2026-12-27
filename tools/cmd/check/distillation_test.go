@@ -11,6 +11,8 @@ import (
 func TestDistillationRecords(t *testing.T) {
 	root := fixture(t)
 	// Use the real decoder in a disposable repository with a single provider record.
+	// The real tools module has no dependency on the fixture module.
+	put(t, root, "tools/cmd/read/main.go", "package main\nfunc main() {}\n")
 	for _, name := range []string{"go.mod", "go.sum"} {
 		data, err := os.ReadFile(filepath.Join("../..", name))
 		if err != nil {

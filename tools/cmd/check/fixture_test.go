@@ -65,6 +65,7 @@ func fixture(t *testing.T) string {
 		"testdata/providers/sample/sample.go":  "package sample\nconst Value = 4\n",
 		"tools/go.mod":                         "module example.com/check-tools\n\ngo 1.27.0\n\nrequire example.com/check-fixture v0.0.0\n\nreplace example.com/check-fixture => ..\n",
 		"tools/cmd/read/main.go":               "package main\nimport _ \"example.com/check-fixture\"\nfunc main() {}\n",
+		"tools/cmd/distill/main.go":            "package main\nfunc main() {}\n",
 		"tools/cmd/plan/main.go":               "package main\nfunc main() {}\n",
 		"tools/cmd/toolgraph/main.go":          "package main\nfunc main() {}\n",
 		"scripts/test.sh":                      "[[ \"$*\" == 'packages race' ]] && go list ./sdk/... ./internal/...\n",

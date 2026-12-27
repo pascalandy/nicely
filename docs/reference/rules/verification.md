@@ -13,6 +13,8 @@ This part of the [core rule index](README.md) holds the verification rules for c
 | V08 | The CI job `check` passes only when each job that the plan chose passed, and each other job was skipped. The parts of the full tier hold each check once | [D016](../../explanation/decisions/D016-local-ci.md#split-the-full-tier-into-jobs) | [check-verdict.sh](../../../scripts/check-verdict.sh), [its test](../../../scripts/check-jobs-test.sh) |
 | V09 | Shared code that changed gets the race detector, the script tests, and the template test in the affected tier too, because `just signoff` uses it | [Check tiers](check-tiers.md#shared-code) | [select.go](../../../tools/cmd/check/select.go), [its test](../../../tools/cmd/check/shared_test.go) |
 | V10 | Each full check maps to an affected phase or an explicit full-only check. Both affected code paths check module tidiness | [Check tiers](check-tiers.md#affected-tier) | [Dispatcher](../../../tools/cmd/check/execute.go), [phase tests](../../../tools/cmd/check/phase_test.go), [tier comparison](../../../tools/cmd/check/parts_test.go) |
+| V11 | Provider program names agree across Go literals, the manifest and proof inventory | [Offline validation](../contract/distillation-records.md#offline-validation) | [Program tests](../../../tools/cmd/distill/programs_test.go), partial: computed names and indirect children need review |
+| V12 | Blocked command jobs name a planned command. Implemented and tested jobs name executable manifest commands | [Progress](../contract/distillation-records.md#offline-validation) | [Command jobs](../../../tools/cmd/distill/command_jobs_test.go) |
 
 [verify]: ../../../.agents/skills/verify-nicely/SKILL.md
 [test]: ../../../cmd/ncly/keyring_linux_test.go

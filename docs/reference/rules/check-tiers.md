@@ -30,6 +30,7 @@ Contract Markdown also selects uncached assertions in `internal/cli`, `sdk/contr
 Exact architecture and core-spec Markdown select uncached `internal/cli` assertions.
 Documentation assertions skip separate build, format, lint, and vet phases. A Go demand restores those phases.
 Plan JSON admission preserves existing policy. It adds no syntax or semantic validator, and limits skips `plan/`.
+A change to provider production Go files also selects the uncached distillation tests, which read program names.
 Changes to provider progress, inventory, selection or the selection digest run the [offline record tests](../contract/distillation-records.md#offline-validation) without caching.
 Full checks run the same tests for the complete catalog.
 Go impact on shared packages, providers with scenarios, or standalone fixtures selects every covered Go package within the affected phases.
@@ -83,4 +84,4 @@ Ordinary PR CI selects the affected tier, with full fallback when ownership is u
 CI reuses the proof of a commit as [D016](../../explanation/decisions/D016-local-ci.md#reuse-the-proof-of-a-commit) says, so `main` skips a commit that a pull request proved in the full tier.
 CI checks the immutable PR head against the immutable event base. Benchmark base overrides never enter CI.
 Scope reports integration prerequisites separately from the check tier.
-Broad Go and documentation consumers retain the full tool setup. Only the proven qpdf leaf graph skips that setup.
+Broad Go and documentation consumers retain the full tool setup. Only the qpdf leaf graph without production changes skips that setup.
