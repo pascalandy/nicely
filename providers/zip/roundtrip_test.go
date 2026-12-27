@@ -97,3 +97,56 @@ esac`)
 		}
 	}
 }
+
+func TestFirstUTF8Member(t *testing.T) {
+	path := os.Getenv("PATH")
+	m, err := contract.ParseManifest(manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, item := range []string{"étoile.txt", "docs"} {
+		test := func(t *testing.T, live bool) {
+			c := setup(t, `[ "$1" = -UN=N ] && [ "$3" = -r ] && /bin/cp result.zip "$5"`)
+			if live {
+				t.Setenv("PATH", path)
+			}
+			want := map[string]string{"b.txt": "keep\x00"}
+			write := func(name string, b []byte) {
+				t.Helper()
+				if err := os.WriteFile(name, b, 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			write("in.zip", memberArchive(t, want, false))
+			name := item
+			if item == "docs" {
+				if err := os.Mkdir(item, 0o700); err != nil {
+					t.Fatal(err)
+				}
+				want["docs/"] = ""
+				name = "docs/étoile.txt"
+			}
+			want[name] = "new\x00"
+			write(name, []byte(want[name]))
+			if !live {
+				write("result.zip", memberArchive(t, want, true))
+			}
+			c.Path, c.Args = "zip change", []string{"in.zip", "out.zip", item}
+			if v := m.Registry().Decide(handle(t.Context(), c)); v.Exit != 0 {
+				t.Fatal(v)
+			}
+			checkMembers(t, want)
+		}
+		t.Run("offline/"+item, func(t *testing.T) { test(t, false) })
+		if os.Getenv("NCLY_DISTILL_LIVE") == "1" {
+			t.Run("live/"+item, func(t *testing.T) {
+				target := os.Getenv("NCLY_TEST_TARGET")
+				if !filepath.IsAbs(target) {
+					t.Fatal("set an absolute NCLY_TEST_TARGET")
+				}
+				t.Setenv("TMPDIR", target)
+				test(t, true)
+			})
+		}
+	}
+}

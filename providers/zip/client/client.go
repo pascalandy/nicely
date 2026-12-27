@@ -33,6 +33,7 @@ type Job struct {
 	Replace                   bool
 	Manifest                  []byte
 	members                   map[string]*zip.File
+	addsUTF8                  bool
 }
 
 func (j Job) program(name string, args ...string) wrap.Program {
@@ -138,6 +139,9 @@ func (j *Job) Prepare(ctx context.Context, c provider.Call) (*contract.Outcome, 
 			if e != nil || !literal(path) || d.Type()&os.ModeSymlink != 0 {
 				return ErrInvalidInput
 			}
+			if j.Op == "change" && len(path) != utf8.RuneCountInString(path) {
+				j.addsUTF8 = true
+			}
 			if d.IsDir() {
 				return nil
 			}
@@ -215,7 +219,7 @@ func (j Job) Write(ctx context.Context, c provider.Call) (int, *contract.Outcome
 		return nil
 	}
 	produce := func(stage string) error {
-		utf8Names := j.hasUTF8Names()
+		utf8Names := j.addsUTF8 || j.hasUTF8Names()
 		args := []string{"-q", "-r", "-MM", platform.FileArg(stage), j.Item}
 		if j.Op == "remove" {
 			args = []string{"-q", "-d", platform.FileArg(stage), j.Item}
