@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "resvg render"
-status = "implemented"
+status = "tested"
+tool_version = "0.51.0"
+evidence = "providers/resvg/live.json"
 owner = "author"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = ["--export-area-drawing"]
 class = "command"
 wave = 1
 command = "resvg drawing"
-status = "implemented"
+status = "tested"
+tool_version = "0.51.0"
+evidence = "providers/resvg/live.json"
 owner = "author"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["--export-id"]
 class = "command"
 wave = 1
 command = "resvg object"
-status = "implemented"
+status = "tested"
+tool_version = "0.51.0"
+evidence = "providers/resvg/live.json"
 owner = "author"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = ["--export-id", "--export-area-page"]
 class = "command"
 wave = 1
 command = "resvg page"
-status = "implemented"
+status = "tested"
+tool_version = "0.51.0"
+evidence = "providers/resvg/live.json"
 owner = "author"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = ["--perf"]
 class = "command"
 wave = 1
 command = "resvg profile"
-status = "implemented"
+status = "tested"
+tool_version = "0.51.0"
+evidence = "providers/resvg/live.json"
 owner = "author"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = ["--query-bbox"]
 class = "command"
 wave = 1
 command = "resvg bounds"
-status = "implemented"
+status = "tested"
+tool_version = "0.51.0"
+evidence = "providers/resvg/live.json"
 owner = "author"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = ["--query-all"]
 class = "command"
 wave = 1
 command = "resvg objects"
-status = "implemented"
+status = "tested"
+tool_version = "0.51.0"
+evidence = "providers/resvg/live.json"
 owner = "author"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = ["--list-fonts"]
 class = "command"
 wave = 1
 command = "resvg fonts"
-status = "implemented"
+status = "tested"
+tool_version = "0.51.0"
+evidence = "providers/resvg/live.json"
 owner = "author"
 
 [[jobs]]
