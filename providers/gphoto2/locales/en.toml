@@ -1,0 +1,143 @@
+["gphoto2.summary"]
+description = "Camera summary"
+other = "List, transfer and delete files in a Directory Browse camera, manage folders and discover cameras and ports"
+
+["gphoto2.flag.force"]
+description = "Camera flag force"
+other = "Allow deletion or replacement of the named file"
+
+["gphoto2.invalid"]
+description = "Camera invalid"
+other = "The camera path, file number or destination is invalid."
+
+["gphoto2.hint"]
+description = "Camera hint"
+other = "Use an existing directory, a listed positive file number and a valid destination."
+
+["gphoto2.runtime"]
+description = "Camera runtime"
+other = "The camera operation failed or returned incomplete data."
+
+["gphoto2.recover"]
+description = "Camera recover"
+other = "Check the camera listing and destination before retrying."
+
+["gphoto2.plan"]
+description = "Camera plan"
+other = "Planned {{.Action}} for {{.Target}}"
+
+["gphoto2.done"]
+description = "Camera done"
+other = "{{.Action}} ({{.Total}})"
+
+["gphoto2.occupied"]
+description = "Camera occupied"
+other = "The destination already exists."
+
+["gphoto2.choose"]
+description = "Camera choose"
+other = "Choose a new name or move the existing entry."
+
+["gphoto2.arg.camera"]
+description = "Camera arg camera"
+other = "Local directory to open with Directory Browse"
+
+["gphoto2.arg.number"]
+description = "Camera arg number"
+other = "File number from the current listing"
+
+["gphoto2.arg.output"]
+description = "Camera arg output"
+other = "Destination file"
+
+["gphoto2.arg.directory"]
+description = "Camera arg directory"
+other = "Existing destination directory"
+
+["gphoto2.arg.input"]
+description = "Camera arg input"
+other = "Local file to upload"
+
+["gphoto2.arg.name"]
+description = "Camera arg name"
+other = "Single folder name"
+
+["gphoto2.command.auto-detect"]
+description = "Camera command auto-detect"
+other = "Detect connected cameras"
+
+["gphoto2.command.list-cameras"]
+description = "Camera command list-cameras"
+other = "List supported camera models"
+
+["gphoto2.command.list-ports"]
+description = "Camera command list-ports"
+other = "List available ports"
+
+["gphoto2.command.list-folders"]
+description = "Camera command list-folders"
+other = "List camera folders"
+
+["gphoto2.command.list-files"]
+description = "Camera command list-files"
+other = "List numbered files"
+
+["gphoto2.command.num-files"]
+description = "Camera command num-files"
+other = "Count camera files"
+
+["gphoto2.command.show-info"]
+description = "Camera command show-info"
+other = "Inspect one numbered file"
+
+["gphoto2.command.get-file"]
+description = "Camera command get-file"
+other = "Download one numbered file"
+
+["gphoto2.command.get-all-files"]
+description = "Camera command get-all-files"
+other = "Download all files and skip existing names"
+
+["gphoto2.command.upload-file"]
+description = "Camera command upload-file"
+other = "Upload one file under its original name"
+
+["gphoto2.command.mkdir"]
+description = "Camera command mkdir"
+other = "Create a camera folder"
+
+["gphoto2.command.rmdir"]
+description = "Camera command rmdir"
+other = "Remove an empty camera folder"
+
+["gphoto2.command.delete-file"]
+description = "Camera command delete-file"
+other = "Delete one numbered camera file"
+
+["gphoto2.pending"]
+description = "Checks deferred to the camera write"
+other = "The camera must accept the change and the result must match the request."
+
+["gphoto2.delete"]
+description = "Deletion refusal"
+other = "Deletion of {{.Path}} requires confirmation."
+
+["gphoto2.force"]
+description = "How to confirm a deletion"
+other = "Verify the current listing and add --force to delete the entry."
+
+["gphoto2.camera"]
+description = "Summary of the camera group"
+other = "Discover cameras"
+
+["gphoto2.port"]
+description = "Summary of the port group"
+other = "Inspect connection ports"
+
+["gphoto2.folder"]
+description = "Summary of the folder group"
+other = "Manage camera folders"
+
+["gphoto2.file"]
+description = "Summary of the file group"
+other = "Inspect and transfer camera files"

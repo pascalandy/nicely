@@ -1,0 +1,477 @@
+{
+  "Fixtures": {
+    "cam/a.jpg": "YWJj",
+    "cam/old/": "",
+    "new.jpg": "ZGVm",
+    "album/": "",
+    "taken.jpg": "eHl6",
+    "existing/a.jpg": "eHl6"
+  },
+  "Cases": [
+    {
+      "ID": "directory",
+      "Assertions": [
+        {
+          "Job": "auto-detect",
+          "ID": "auto-detect",
+          "Args": [
+            "camera",
+            "detect",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "Job": "list-cameras",
+          "ID": "list-cameras",
+          "Args": [
+            "camera",
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "available": true
+            }
+          }
+        },
+        {
+          "Job": "list-ports",
+          "ID": "list-ports",
+          "Args": [
+            "port",
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "available": true
+            }
+          }
+        },
+        {
+          "Job": "list-folders",
+          "ID": "list-folders",
+          "Args": [
+            "folder",
+            "list",
+            "cam",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "list-files",
+          "ID": "list-files",
+          "Args": [
+            "file",
+            "list",
+            "cam",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "num-files",
+          "ID": "num-files",
+          "Args": [
+            "file",
+            "count",
+            "cam",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "show-info",
+          "ID": "show-info",
+          "Args": [
+            "file",
+            "info",
+            "cam",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "get-file",
+          "ID": "get-file-plan",
+          "Args": [
+            "file",
+            "download",
+            "cam",
+            "1",
+            "out.jpg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "get-file",
+          "ID": "get-file",
+          "Args": [
+            "file",
+            "download",
+            "cam",
+            "1",
+            "out.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out.jpg": {
+                "Exists": true,
+                "Prefix": "616263"
+              }
+            }
+          }
+        },
+        {
+          "Job": "get-all-files",
+          "ID": "get-all-files-plan",
+          "Args": [
+            "file",
+            "import",
+            "cam",
+            "album",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "album/a.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "get-all-files",
+          "ID": "get-all-files",
+          "Args": [
+            "file",
+            "import",
+            "cam",
+            "album",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "album/a.jpg": {
+                "Exists": true,
+                "Prefix": "616263"
+              }
+            }
+          }
+        },
+        {
+          "Job": "upload-file",
+          "ID": "upload-file-plan",
+          "Args": [
+            "file",
+            "upload",
+            "cam",
+            "new.jpg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "cam/new.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "upload-file",
+          "ID": "upload-file",
+          "Args": [
+            "file",
+            "upload",
+            "cam",
+            "new.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "cam/new.jpg": {
+                "Exists": true,
+                "Prefix": "646566"
+              }
+            }
+          }
+        },
+        {
+          "Job": "mkdir",
+          "ID": "mkdir-plan",
+          "Args": [
+            "folder",
+            "create",
+            "cam",
+            "new",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "cam/new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "mkdir",
+          "ID": "mkdir",
+          "Args": [
+            "folder",
+            "create",
+            "cam",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "cam/new/": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "rmdir",
+          "ID": "rmdir-plan",
+          "Args": [
+            "folder",
+            "delete",
+            "cam",
+            "old",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "cam/old/": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "rmdir",
+          "ID": "rmdir-refuse",
+          "Args": [
+            "folder",
+            "delete",
+            "cam",
+            "old",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "rmdir",
+          "ID": "rmdir",
+          "Args": [
+            "folder",
+            "delete",
+            "cam",
+            "old",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "cam/old/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "delete-file",
+          "ID": "delete-file-plan",
+          "Args": [
+            "file",
+            "delete",
+            "cam",
+            "1",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "cam/a.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "delete-file",
+          "ID": "delete-file-refuse",
+          "Args": [
+            "file",
+            "delete",
+            "cam",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "delete-file",
+          "ID": "delete-file",
+          "Args": [
+            "file",
+            "delete",
+            "cam",
+            "1",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "cam/a.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "get-file",
+          "ID": "get-file-occupied",
+          "Args": [
+            "file",
+            "download",
+            "cam",
+            "1",
+            "taken.jpg",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "show-info",
+          "ID": "show-info-invalid",
+          "Args": [
+            "file",
+            "info",
+            "cam",
+            "99",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "get-all-files",
+          "ID": "import-skip",
+          "Args": [
+            "file",
+            "import",
+            "cam",
+            "existing",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 0
+            },
+            "Files": {
+              "existing/a.jpg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

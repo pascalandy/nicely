@@ -1,0 +1,31 @@
+--list-files
+There is 1 file in folder '/'.
+#1     b.jpg                      rd     1 KB image/jpeg 1798362635
+exit 0
+--list-folders
+There is 1 folder in folder '/'.
+ - new
+exit 0
+--num-files
+Number of files in folder '/': 1
+exit 0
+--show-info 1
+Information on file 'b.jpg' (folder '/'):
+File:
+  Mime type:   'image/jpeg'
+  Size:        3 byte(s)
+  Permissions: read/delete
+exit 0
+--get-file 9
+
+*** Error ***
+Bad file number. You specified 9, but there is only 1 file available in '/'.
+*** Error (-2: 'Bad parameters') ***
+
+exit 1
+--mkdir test
+exit 0
+--rmdir test
+exit 0
+--upload-file b.jpg
+exit 0

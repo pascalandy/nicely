@@ -1,0 +1,363 @@
+format_version = 1
+contract_version = 1
+domain = "gphoto2"
+
+[programs.gphoto2]
+version = "2.5.32"
+install = { brew = ["brew", "install", "gphoto2"], pacman = ["sudo", "pacman", "-S", "gphoto2"] }
+
+[[commands]]
+path = "gphoto2"
+summary = "gphoto2.summary"
+
+[[commands]]
+path = "gphoto2 camera"
+summary = "gphoto2.camera"
+
+[[commands]]
+path = "gphoto2 port"
+summary = "gphoto2.port"
+
+[[commands]]
+path = "gphoto2 folder"
+summary = "gphoto2.folder"
+
+[[commands]]
+path = "gphoto2 file"
+summary = "gphoto2.file"
+
+[[commands]]
+path = "gphoto2 camera detect"
+summary = "gphoto2.command.auto-detect"
+examples = ["ncly gphoto2 camera detect --json"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["gphoto2"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report", "available"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+available = { type = "boolean" }
+
+[[commands]]
+path = "gphoto2 camera list"
+summary = "gphoto2.command.list-cameras"
+examples = ["ncly gphoto2 camera list --json"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["gphoto2"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report", "available"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+available = { type = "boolean" }
+
+[[commands]]
+path = "gphoto2 port list"
+summary = "gphoto2.command.list-ports"
+examples = ["ncly gphoto2 port list --json"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["gphoto2"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report", "available"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+available = { type = "boolean" }
+
+[[commands]]
+path = "gphoto2 folder list"
+summary = "gphoto2.command.list-folders"
+examples = ["ncly gphoto2 folder list cam --json"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[[commands]]
+path = "gphoto2 file list"
+summary = "gphoto2.command.list-files"
+examples = ["ncly gphoto2 file list cam --json"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[[commands]]
+path = "gphoto2 file count"
+summary = "gphoto2.command.num-files"
+examples = ["ncly gphoto2 file count cam --json"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[[commands]]
+path = "gphoto2 file info"
+summary = "gphoto2.command.show-info"
+examples = ["ncly gphoto2 file info cam 1 --json"]
+effects = { user_writes = false, network = false, paid = false }
+modes = { dry_run = false }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+  { name = "number", required = true, summary = "gphoto2.arg.number" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[[commands]]
+path = "gphoto2 file download"
+summary = "gphoto2.command.get-file"
+examples = ["ncly gphoto2 file download cam 1 out.jpg --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+  { name = "number", required = true, summary = "gphoto2.arg.number" },
+  { name = "output", required = true, summary = "gphoto2.arg.output" },
+]
+flags = [{ name = "force", summary = "gphoto2.flag.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "target", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+target = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "gphoto2 file import"
+summary = "gphoto2.command.get-all-files"
+examples = ["ncly gphoto2 file import cam album --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+  { name = "directory", required = true, summary = "gphoto2.arg.directory" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "target", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+target = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "gphoto2 file upload"
+summary = "gphoto2.command.upload-file"
+examples = ["ncly gphoto2 file upload cam new.jpg --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+  { name = "input", required = true, summary = "gphoto2.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "target", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+target = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "gphoto2 folder create"
+summary = "gphoto2.command.mkdir"
+examples = ["ncly gphoto2 folder create cam new --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+  { name = "name", required = true, summary = "gphoto2.arg.name" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "target", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+target = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "gphoto2 folder delete"
+summary = "gphoto2.command.rmdir"
+examples = ["ncly gphoto2 folder delete cam old --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+  { name = "name", required = true, summary = "gphoto2.arg.name" },
+]
+flags = [{ name = "force", summary = "gphoto2.flag.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "target", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+target = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "gphoto2 file delete"
+summary = "gphoto2.command.delete-file"
+examples = ["ncly gphoto2 file delete cam 1 --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["gphoto2"] }
+args = [
+  { name = "camera", required = true, summary = "gphoto2.arg.camera" },
+  { name = "number", required = true, summary = "gphoto2.arg.number" },
+]
+flags = [{ name = "force", summary = "gphoto2.flag.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "report"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+report = { type = "string" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "target", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+target = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

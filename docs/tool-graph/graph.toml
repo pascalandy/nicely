@@ -728,7 +728,8 @@ command = "npm i -g @immich/cli"
 kind = "cli"
 collections = ["photo"]
 evidence = "brew 4,397"
-status = "candidate"
+status = "distilled"
+provider = "gphoto2"
 access = "open"
 
 [tool.gphoto2.install.macos]

@@ -1,0 +1,17 @@
+[[facts]]
+kind = "sourced"
+statement = "gphoto2 selects operations by flag. This scope covers camera discovery and regular file and folder operations. Use a Directory Browse disk port with an absolute path. Camera selection, non-recursion, skip-existing and stdout are fixed internally. Omit unexposed tuning flags and specialized camera streams."
+source = "sources/help.txt"
+revision = "2.5.32"
+read = "gphoto2 --help"
+
+[[facts]]
+kind = "sourced"
+statement = "The disk driver supports uploads, deletion and folder changes. Use C locale and check report headers. An invalid file number exits 1 with Bad file number. Unknown failures are runtime errors. Stage downloads without prompting and verify bytes before publication."
+source = "sources/trial.txt"
+revision = "2.5.32"
+read = "Synthetic disk camera trial"
+
+[[experiments]]
+command = "gphoto2 --camera 'Directory Browse' --port disk:<absolute-folder> --get-file 1 --stdout"
+result = "Exit 0 and the original three bytes"

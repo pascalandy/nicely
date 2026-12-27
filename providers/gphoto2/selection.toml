@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "6ea9830ab84f4d8103d429579d3d94d58c396ecb504dcb2d0b9b9fb3a2c916e6"
+request = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[waves]]
+id = 1
+chosen = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+selected = ["auto-detect", "list-cameras", "list-ports", "list-folders", "list-files", "num-files", "show-info", "get-file", "get-all-files", "upload-file", "mkdir", "rmdir", "delete-file"]

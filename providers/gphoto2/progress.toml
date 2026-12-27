@@ -1,0 +1,441 @@
+format_version = 1
+contract_version = 1
+skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
+selection_sha256 = "b1b22ade437c84e61a8f26fe4e561767bccd7227b3f9c832cebce7d423241185"
+
+[[jobs]]
+id = "auto-detect"
+source = "gphoto2"
+flags = ["--auto-detect"]
+class = "command"
+wave = 1
+command = "gphoto2 camera detect"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "list-cameras"
+source = "gphoto2"
+flags = ["--list-cameras"]
+class = "command"
+wave = 1
+command = "gphoto2 camera list"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "list-ports"
+source = "gphoto2"
+flags = ["--list-ports"]
+class = "command"
+wave = 1
+command = "gphoto2 port list"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "list-folders"
+source = "gphoto2"
+flags = ["--list-folders"]
+class = "command"
+wave = 1
+command = "gphoto2 folder list"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "list-files"
+source = "gphoto2"
+flags = ["--list-files"]
+class = "command"
+wave = 1
+command = "gphoto2 file list"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "num-files"
+source = "gphoto2"
+flags = ["--num-files"]
+class = "command"
+wave = 1
+command = "gphoto2 file count"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "show-info"
+source = "gphoto2"
+flags = ["--show-info"]
+class = "command"
+wave = 1
+command = "gphoto2 file info"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "get-file"
+source = "gphoto2"
+flags = ["--get-file"]
+class = "command"
+wave = 1
+command = "gphoto2 file download"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "get-all-files"
+source = "gphoto2"
+flags = ["--get-all-files"]
+class = "command"
+wave = 1
+command = "gphoto2 file import"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "upload-file"
+source = "gphoto2"
+flags = ["--upload-file"]
+class = "command"
+wave = 1
+command = "gphoto2 file upload"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "mkdir"
+source = "gphoto2"
+flags = ["--mkdir"]
+class = "command"
+wave = 1
+command = "gphoto2 folder create"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "rmdir"
+source = "gphoto2"
+flags = ["--rmdir"]
+class = "command"
+wave = 1
+command = "gphoto2 folder delete"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "delete-file"
+source = "gphoto2"
+flags = ["--delete-file"]
+class = "command"
+wave = 1
+command = "gphoto2 file delete"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "help"
+source = "gphoto2"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "usage"
+source = "gphoto2"
+flags = ["--usage"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "gphoto2"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "shell"
+source = "gphoto2"
+flags = ["--shell"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "delete-all-files"
+source = "gphoto2"
+flags = ["--delete-all-files"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "show-exif"
+source = "gphoto2"
+flags = ["--show-exif"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "summary"
+source = "gphoto2"
+flags = ["--summary"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "manual"
+source = "gphoto2"
+flags = ["--manual"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "about"
+source = "gphoto2"
+flags = ["--about"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "storage-info"
+source = "gphoto2"
+flags = ["--storage-info"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "abilities"
+source = "gphoto2"
+flags = ["--abilities"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "list-config"
+source = "gphoto2"
+flags = ["--list-config"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "list-all-config"
+source = "gphoto2"
+flags = ["--list-all-config"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-config"
+source = "gphoto2"
+flags = ["--get-config"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "set-config"
+source = "gphoto2"
+flags = ["--set-config"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "set-config-index"
+source = "gphoto2"
+flags = ["--set-config-index"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "set-config-value"
+source = "gphoto2"
+flags = ["--set-config-value"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "reset"
+source = "gphoto2"
+flags = ["--reset"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "wait-event"
+source = "gphoto2"
+flags = ["--wait-event"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "wait-event-and-download"
+source = "gphoto2"
+flags = ["--wait-event-and-download"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-preview"
+source = "gphoto2"
+flags = ["--capture-preview"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "show-preview"
+source = "gphoto2"
+flags = ["--show-preview"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-image"
+source = "gphoto2"
+flags = ["--capture-image"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "trigger-capture"
+source = "gphoto2"
+flags = ["--trigger-capture"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-image-and-download"
+source = "gphoto2"
+flags = ["--capture-image-and-download"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-movie"
+source = "gphoto2"
+flags = ["--capture-movie"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-sound"
+source = "gphoto2"
+flags = ["--capture-sound"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-tethered"
+source = "gphoto2"
+flags = ["--capture-tethered"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-thumbnail"
+source = "gphoto2"
+flags = ["--get-thumbnail"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-thumbnails"
+source = "gphoto2"
+flags = ["--get-all-thumbnails"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-metadata"
+source = "gphoto2"
+flags = ["--get-metadata"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-metadata"
+source = "gphoto2"
+flags = ["--get-all-metadata"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "upload-metadata"
+source = "gphoto2"
+flags = ["--upload-metadata"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-raw-data"
+source = "gphoto2"
+flags = ["--get-raw-data"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-raw-data"
+source = "gphoto2"
+flags = ["--get-all-raw-data"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-audio-data"
+source = "gphoto2"
+flags = ["--get-audio-data"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-audio-data"
+source = "gphoto2"
+flags = ["--get-all-audio-data"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-exif"
+source = "gphoto2"
+flags = ["--get-exif"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-exif"
+source = "gphoto2"
+flags = ["--get-all-exif"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"

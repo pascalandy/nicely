@@ -1,0 +1,870 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "gphoto2"
+executable = "gphoto2"
+public_name = "gphoto2"
+version = "2.5.32"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "2.5.32"
+location = "sources/help.txt"
+sha256 = "6ad88b5bd86d6fad72bd50debd2fd037e1604dbdd009dbd525b1292fede5468c"
+items = [
+  "auto-detect",
+  "list-cameras",
+  "list-ports",
+  "list-folders",
+  "list-files",
+  "num-files",
+  "show-info",
+  "get-file",
+  "get-all-files",
+  "upload-file",
+  "mkdir",
+  "rmdir",
+  "delete-file",
+  "help",
+  "usage",
+  "version",
+  "shell",
+  "delete-all-files",
+  "show-exif",
+  "summary",
+  "manual",
+  "about",
+  "storage-info",
+  "abilities",
+  "list-config",
+  "list-all-config",
+  "get-config",
+  "set-config",
+  "set-config-index",
+  "set-config-value",
+  "reset",
+  "wait-event",
+  "wait-event-and-download",
+  "capture-preview",
+  "show-preview",
+  "capture-image",
+  "trigger-capture",
+  "capture-image-and-download",
+  "capture-movie",
+  "capture-sound",
+  "capture-tethered",
+  "get-thumbnail",
+  "get-all-thumbnails",
+  "get-metadata",
+  "get-all-metadata",
+  "upload-metadata",
+  "get-raw-data",
+  "get-all-raw-data",
+  "get-audio-data",
+  "get-all-audio-data",
+  "get-exif",
+  "get-all-exif",
+]
+
+[[jobs]]
+id = "auto-detect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-cameras"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-ports"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-folders"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "num-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "get-file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "get-all-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "upload-file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mkdir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rmdir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete-file"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "usage"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "shell"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "delete-all-files"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "show-exif"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "summary"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "manual"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "about"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "storage-info"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "abilities"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "list-config"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "list-all-config"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-config"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "set-config"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "set-config-index"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "set-config-value"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "reset"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "wait-event"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "wait-event-and-download"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-preview"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "show-preview"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-image"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "trigger-capture"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-image-and-download"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-movie"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-sound"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "capture-tethered"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-thumbnail"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-thumbnails"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-metadata"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-metadata"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "upload-metadata"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-raw-data"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-raw-data"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-audio-data"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-audio-data"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-exif"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[jobs]]
+id = "get-all-exif"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+
+[[coverage]]
+id = "auto-detect"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--auto-detect"]
+target = "result"
+job = "auto-detect"
+
+[[coverage]]
+id = "list-cameras"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--list-cameras"]
+target = "result"
+job = "list-cameras"
+
+[[coverage]]
+id = "list-ports"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--list-ports"]
+target = "result"
+job = "list-ports"
+
+[[coverage]]
+id = "list-folders"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--list-folders"]
+target = "result"
+job = "list-folders"
+
+[[coverage]]
+id = "list-files"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--list-files"]
+target = "result"
+job = "list-files"
+
+[[coverage]]
+id = "num-files"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--num-files"]
+target = "result"
+job = "num-files"
+
+[[coverage]]
+id = "show-info"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--show-info"]
+target = "result"
+job = "show-info"
+
+[[coverage]]
+id = "get-file"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-file"]
+target = "result"
+job = "get-file"
+
+[[coverage]]
+id = "get-all-files"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-all-files"]
+target = "result"
+job = "get-all-files"
+
+[[coverage]]
+id = "upload-file"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--upload-file"]
+target = "result"
+job = "upload-file"
+
+[[coverage]]
+id = "mkdir"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--mkdir"]
+target = "result"
+job = "mkdir"
+
+[[coverage]]
+id = "rmdir"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--rmdir"]
+target = "result"
+job = "rmdir"
+
+[[coverage]]
+id = "delete-file"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--delete-file"]
+target = "result"
+job = "delete-file"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "usage"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--usage"]
+target = "exclusion"
+job = "usage"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "shell"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--shell"]
+target = "exclusion"
+job = "shell"
+
+[[coverage]]
+id = "delete-all-files"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--delete-all-files"]
+target = "exclusion"
+job = "delete-all-files"
+
+[[coverage]]
+id = "show-exif"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--show-exif"]
+target = "exclusion"
+job = "show-exif"
+
+[[coverage]]
+id = "summary"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--summary"]
+target = "exclusion"
+job = "summary"
+
+[[coverage]]
+id = "manual"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--manual"]
+target = "exclusion"
+job = "manual"
+
+[[coverage]]
+id = "about"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--about"]
+target = "exclusion"
+job = "about"
+
+[[coverage]]
+id = "storage-info"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--storage-info"]
+target = "exclusion"
+job = "storage-info"
+
+[[coverage]]
+id = "abilities"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--abilities"]
+target = "exclusion"
+job = "abilities"
+
+[[coverage]]
+id = "list-config"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--list-config"]
+target = "exclusion"
+job = "list-config"
+
+[[coverage]]
+id = "list-all-config"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--list-all-config"]
+target = "exclusion"
+job = "list-all-config"
+
+[[coverage]]
+id = "get-config"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-config"]
+target = "exclusion"
+job = "get-config"
+
+[[coverage]]
+id = "set-config"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--set-config"]
+target = "exclusion"
+job = "set-config"
+
+[[coverage]]
+id = "set-config-index"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--set-config-index"]
+target = "exclusion"
+job = "set-config-index"
+
+[[coverage]]
+id = "set-config-value"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--set-config-value"]
+target = "exclusion"
+job = "set-config-value"
+
+[[coverage]]
+id = "reset"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--reset"]
+target = "exclusion"
+job = "reset"
+
+[[coverage]]
+id = "wait-event"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--wait-event"]
+target = "exclusion"
+job = "wait-event"
+
+[[coverage]]
+id = "wait-event-and-download"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--wait-event-and-download"]
+target = "exclusion"
+job = "wait-event-and-download"
+
+[[coverage]]
+id = "capture-preview"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--capture-preview"]
+target = "exclusion"
+job = "capture-preview"
+
+[[coverage]]
+id = "show-preview"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--show-preview"]
+target = "exclusion"
+job = "show-preview"
+
+[[coverage]]
+id = "capture-image"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--capture-image"]
+target = "exclusion"
+job = "capture-image"
+
+[[coverage]]
+id = "trigger-capture"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--trigger-capture"]
+target = "exclusion"
+job = "trigger-capture"
+
+[[coverage]]
+id = "capture-image-and-download"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--capture-image-and-download"]
+target = "exclusion"
+job = "capture-image-and-download"
+
+[[coverage]]
+id = "capture-movie"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--capture-movie"]
+target = "exclusion"
+job = "capture-movie"
+
+[[coverage]]
+id = "capture-sound"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--capture-sound"]
+target = "exclusion"
+job = "capture-sound"
+
+[[coverage]]
+id = "capture-tethered"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--capture-tethered"]
+target = "exclusion"
+job = "capture-tethered"
+
+[[coverage]]
+id = "get-thumbnail"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-thumbnail"]
+target = "exclusion"
+job = "get-thumbnail"
+
+[[coverage]]
+id = "get-all-thumbnails"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-all-thumbnails"]
+target = "exclusion"
+job = "get-all-thumbnails"
+
+[[coverage]]
+id = "get-metadata"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-metadata"]
+target = "exclusion"
+job = "get-metadata"
+
+[[coverage]]
+id = "get-all-metadata"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-all-metadata"]
+target = "exclusion"
+job = "get-all-metadata"
+
+[[coverage]]
+id = "upload-metadata"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--upload-metadata"]
+target = "exclusion"
+job = "upload-metadata"
+
+[[coverage]]
+id = "get-raw-data"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-raw-data"]
+target = "exclusion"
+job = "get-raw-data"
+
+[[coverage]]
+id = "get-all-raw-data"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-all-raw-data"]
+target = "exclusion"
+job = "get-all-raw-data"
+
+[[coverage]]
+id = "get-audio-data"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-audio-data"]
+target = "exclusion"
+job = "get-audio-data"
+
+[[coverage]]
+id = "get-all-audio-data"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-all-audio-data"]
+target = "exclusion"
+job = "get-all-audio-data"
+
+[[coverage]]
+id = "get-exif"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-exif"]
+target = "exclusion"
+job = "get-exif"
+
+[[coverage]]
+id = "get-all-exif"
+source_id = "help"
+kind = "operation"
+source = "gphoto2"
+flags = ["--get-all-exif"]
+target = "exclusion"
+job = "get-all-exif"
