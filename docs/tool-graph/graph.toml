@@ -1940,7 +1940,20 @@ evidence = "unverified; raycast 21,559 (Currency Exchange)"
 status = "candidate"
 access = "open"
 
+# macOS ships BSD units. GNU Units is installed separately as gunits
+# and Homebrew also provides units under libexec/gnubin.
 [tool.units]
+kind = "cli"
+collections = ["calc"]
+evidence = "GNU Units 2.27, offline conversion on Linux"
+status = "candidate"
+access = "open"
+
+[tool.units.install.macos]
+with = "brew"
+command = "brew install gnu-units"
+
+[tool.bsd-units]
 kind = "os"
 collections = ["calc"]
 evidence = "unverified"
