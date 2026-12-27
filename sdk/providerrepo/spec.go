@@ -145,10 +145,10 @@ func SpecLines(spec string) []SpecLine {
 		line := reader.Next(text)
 		row := strings.TrimSpace(text)
 		switch {
-		case line.Kind != markdown.Prose:
-			l.Kind = SpecText
 		case row == "":
 			l.Kind = SpecBlank
+		case line.Kind != markdown.Prose:
+			l.Kind = SpecText
 		case line.Level > 0:
 			part = line.Title
 			l.Kind = SpecHeading
