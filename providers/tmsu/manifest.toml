@@ -1,0 +1,409 @@
+format_version = 1
+contract_version = 1
+domain = "tmsu"
+
+[programs.tmsu]
+version = "0.7.5"
+probe = ["--version"]
+
+[[errors]]
+code = "TMSU_INVALID"
+exit = 2
+
+[[errors]]
+code = "TMSU_EXISTS"
+exit = 2
+commands = ["tmsu init", "tmsu copy", "tmsu rename"]
+
+[[commands]]
+path = "tmsu"
+summary = "tmsu.summary"
+examples = ["ncly tmsu files fruit"]
+
+[[commands]]
+path = "tmsu init"
+summary = "tmsu.init"
+examples = ["ncly tmsu init new --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "folder", required = true, summary = "tmsu.arg.folder" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "completed"]
+[commands.result.schema.properties]
+database = { type = "string" }
+completed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tmsu tag"
+summary = "tmsu.tag"
+examples = ["ncly tmsu tag a blue --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "file", required = true, summary = "tmsu.arg.file" },
+  { name = "tag", required = true, summary = "tmsu.arg.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "completed"]
+[commands.result.schema.properties]
+database = { type = "string" }
+completed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tmsu untag"
+summary = "tmsu.untag"
+examples = ["ncly tmsu untag a fruit --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "file", required = true, summary = "tmsu.arg.file" },
+  { name = "tag", required = true, summary = "tmsu.arg.tag" },
+]
+flags = [{ name = "force", summary = "tmsu.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "completed"]
+[commands.result.schema.properties]
+database = { type = "string" }
+completed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tmsu files"
+summary = "tmsu.files"
+examples = ["ncly tmsu files fruit"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "query", required = true, summary = "tmsu.arg.query" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+items = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "tmsu tags"
+summary = "tmsu.tags"
+examples = ["ncly tmsu tags a"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "file", required = true, summary = "tmsu.arg.file" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+items = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "tmsu values"
+summary = "tmsu.values"
+examples = ["ncly tmsu values year"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "tag", required = true, summary = "tmsu.arg.tag" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+items = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "tmsu untagged"
+summary = "tmsu.untagged"
+examples = ["ncly tmsu untagged inbox"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "folder", required = true, summary = "tmsu.arg.folder" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+items = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "tmsu dupes"
+summary = "tmsu.dupes"
+examples = ["ncly tmsu dupes"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tmsu"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+items = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "tmsu rename"
+summary = "tmsu.rename"
+examples = ["ncly tmsu rename fruit food --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "old", required = true, summary = "tmsu.arg.old" },
+  { name = "new", required = true, summary = "tmsu.arg.new" },
+]
+flags = [{ name = "force", summary = "tmsu.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "completed"]
+[commands.result.schema.properties]
+database = { type = "string" }
+completed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tmsu merge"
+summary = "tmsu.merge"
+examples = ["ncly tmsu merge fruit year --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "old", required = true, summary = "tmsu.arg.old" },
+  { name = "destination", required = true, summary = "tmsu.arg.destination" },
+]
+flags = [{ name = "force", summary = "tmsu.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "completed"]
+[commands.result.schema.properties]
+database = { type = "string" }
+completed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tmsu copy"
+summary = "tmsu.copy"
+examples = ["ncly tmsu copy fruit food --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "old", required = true, summary = "tmsu.arg.old" },
+  { name = "new", required = true, summary = "tmsu.arg.new" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "completed"]
+[commands.result.schema.properties]
+database = { type = "string" }
+completed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tmsu delete"
+summary = "tmsu.delete"
+examples = ["ncly tmsu delete fruit --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "tag", required = true, summary = "tmsu.arg.tag" },
+]
+flags = [{ name = "force", summary = "tmsu.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "completed"]
+[commands.result.schema.properties]
+database = { type = "string" }
+completed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tmsu imply"
+summary = "tmsu.imply"
+examples = ["ncly tmsu imply fruit year --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tmsu"] }
+args = [
+  { name = "tag", required = true, summary = "tmsu.arg.tag" },
+  { name = "implied", required = true, summary = "tmsu.arg.implied" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "completed"]
+[commands.result.schema.properties]
+database = { type = "string" }
+completed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tmsu status"
+summary = "tmsu.status"
+examples = ["ncly tmsu status"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tmsu"] }
+
+[commands.result.schema]
+type = "object"
+required = ["count", "items"]
+[commands.result.schema.properties]
+count = { type = "integer" }
+items = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "tmsu repair"
+summary = "tmsu.repair"
+examples = ["ncly tmsu repair --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["tmsu"] }
+flags = [{ name = "force", summary = "tmsu.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["database", "completed"]
+[commands.result.schema.properties]
+database = { type = "string" }
+completed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "database", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+database = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "tmsu info"
+summary = "tmsu.info"
+examples = ["ncly tmsu info"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["tmsu"] }
+
+[commands.result.schema]
+type = "object"
+required = ["database", "bytes"]
+[commands.result.schema.properties]
+database = { type = "string" }
+bytes = { type = "integer" }

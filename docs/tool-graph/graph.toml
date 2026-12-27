@@ -2129,7 +2129,8 @@ command = "sudo pacman -S mat2"
 kind = "cli"
 collections = ["file"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "tmsu"
 access = "open"
 
 [tool.croc]

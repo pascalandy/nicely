@@ -1,0 +1,333 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "tmsu"
+executable = "tmsu"
+public_name = "tmsu"
+version = "0.7.5"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.7.5"
+location = "sources/help.txt"
+sha256 = "d7a3f7f6210648cb66a33d853ec85ca9c2ca89895d6a4a8a9c896d2a2998ef50"
+items = ["init","tag","untag","files","tags","values","untagged","dupes","rename","merge","copy","delete","imply","status","repair","info","mount","unmount","vfs","config","help","version"]
+
+[[jobs]]
+id = "init"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "untag"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "values"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "untagged"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dupes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "imply"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "status"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "repair"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mount"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all tag commands. Leave out mount, unmount and vfs"
+
+[[jobs]]
+id = "unmount"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all tag commands. Leave out mount, unmount and vfs"
+
+[[jobs]]
+id = "vfs"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all tag commands. Leave out mount, unmount and vfs"
+
+[[jobs]]
+id = "config"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "init"
+source_id = "help"
+kind = "operation"
+source = "init"
+flags = []
+target = "result"
+job = "init"
+
+[[coverage]]
+id = "tag"
+source_id = "help"
+kind = "operation"
+source = "tag"
+flags = []
+target = "result"
+job = "tag"
+
+[[coverage]]
+id = "untag"
+source_id = "help"
+kind = "operation"
+source = "untag"
+flags = []
+target = "result"
+job = "untag"
+
+[[coverage]]
+id = "files"
+source_id = "help"
+kind = "operation"
+source = "files"
+flags = []
+target = "result"
+job = "files"
+
+[[coverage]]
+id = "tags"
+source_id = "help"
+kind = "operation"
+source = "tags"
+flags = []
+target = "result"
+job = "tags"
+
+[[coverage]]
+id = "values"
+source_id = "help"
+kind = "operation"
+source = "values"
+flags = []
+target = "result"
+job = "values"
+
+[[coverage]]
+id = "untagged"
+source_id = "help"
+kind = "operation"
+source = "untagged"
+flags = []
+target = "result"
+job = "untagged"
+
+[[coverage]]
+id = "dupes"
+source_id = "help"
+kind = "operation"
+source = "dupes"
+flags = []
+target = "result"
+job = "dupes"
+
+[[coverage]]
+id = "rename"
+source_id = "help"
+kind = "operation"
+source = "rename"
+flags = []
+target = "result"
+job = "rename"
+
+[[coverage]]
+id = "merge"
+source_id = "help"
+kind = "operation"
+source = "merge"
+flags = []
+target = "result"
+job = "merge"
+
+[[coverage]]
+id = "copy"
+source_id = "help"
+kind = "operation"
+source = "copy"
+flags = []
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "delete"
+source_id = "help"
+kind = "operation"
+source = "delete"
+flags = []
+target = "result"
+job = "delete"
+
+[[coverage]]
+id = "imply"
+source_id = "help"
+kind = "operation"
+source = "imply"
+flags = []
+target = "result"
+job = "imply"
+
+[[coverage]]
+id = "status"
+source_id = "help"
+kind = "operation"
+source = "status"
+flags = []
+target = "result"
+job = "status"
+
+[[coverage]]
+id = "repair"
+source_id = "help"
+kind = "operation"
+source = "repair"
+flags = []
+target = "result"
+job = "repair"
+
+[[coverage]]
+id = "info"
+source_id = "help"
+kind = "operation"
+source = "info"
+flags = []
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "mount"
+source_id = "help"
+kind = "operation"
+source = "mount"
+flags = []
+target = "exclusion"
+job = "mount"
+
+[[coverage]]
+id = "unmount"
+source_id = "help"
+kind = "operation"
+source = "unmount"
+flags = []
+target = "exclusion"
+job = "unmount"
+
+[[coverage]]
+id = "vfs"
+source_id = "help"
+kind = "operation"
+source = "vfs"
+flags = []
+target = "exclusion"
+job = "vfs"
+
+[[coverage]]
+id = "config"
+source_id = "help"
+kind = "operation"
+source = "config"
+flags = []
+target = "exclusion"
+job = "config"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "tmsu"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

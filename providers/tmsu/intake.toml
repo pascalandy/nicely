@@ -1,0 +1,30 @@
+# Upstream example home paths use placeholders. Trailing whitespace removed.
+[[facts]]
+kind = "sourced"
+statement = "TMSU works locally. Init creates .tmsu/db. Pin the current folder database explicitly to override TMSU_DB. Mount and unmount are outside the requested scope, as is the virtual filesystem they expose. Config, help and version are upkeep."
+source = "sources/help.txt"
+revision = "0.7.5"
+read = "Global options, commands and init help"
+
+[[facts]]
+kind = "sourced"
+statement = "Use single-file tagging and removal, one tag or assignment per call, tag queries, tag edits, implications, duplicate detection and database reports and repair. Keep batch, recursive, value editing, formatting, alternate repair and other upstream options private. Use NUL-separated paths and one tag or value per line to compensate for no-machine-output."
+source = "sources/help.txt"
+revision = "0.7.5"
+read = "Subcommand syntax and options"
+
+[[experiments]]
+command = "tmsu -D .tmsu/db files nope"
+result = "Exit 1, tmsu: no such tag 'nope'"
+
+[[experiments]]
+command = "tmsu -D .tmsu/db rename fruit year"
+result = "Exit 1, tmsu: tag 'year' already exists"
+
+[[experiments]]
+command = "tmsu -D .tmsu/db untag b year"
+result = "Exit 1, stderr contains file is not tagged 'year'."
+
+[[experiments]]
+command = "tmsu -D .tmsu/db info"
+result = "Exit 0, Database, Root path and Size lines. Size is 26624 bytes for the two-file fixture."

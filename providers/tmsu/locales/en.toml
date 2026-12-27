@@ -1,0 +1,148 @@
+["tmsu.summary"]
+description = "TMSU summary message"
+other = "Tag local files and find them by tag"
+
+["tmsu.force"]
+description = "TMSU force message"
+other = "Confirm changes to existing tag data"
+
+["tmsu.invalid"]
+description = "TMSU invalid message"
+other = "Invalid path, tag or query"
+
+["tmsu.hint"]
+description = "TMSU hint message"
+other = "Run from an initialized folder and check the paths and tag names"
+
+["tmsu.exists"]
+description = "TMSU exists message"
+other = "The database folder or tag already exists"
+
+["tmsu.choose"]
+description = "TMSU choose message"
+other = "Choose a new folder or an unused tag name"
+
+["tmsu.runtime"]
+description = "TMSU runtime message"
+other = "Unexpected TMSU response"
+
+["tmsu.inspect"]
+description = "TMSU inspect message"
+other = "Check the database with tmsu info"
+
+["tmsu.plan"]
+description = "TMSU plan message"
+other = "Would run {{.Action}} on {{.Database}}"
+
+["tmsu.done"]
+description = "TMSU done message"
+other = "Completed {{.Action}} on {{.Database}}"
+
+["tmsu.rows"]
+description = "TMSU rows message"
+one = "{{.Count}} result"
+other = "{{.Count}} results"
+
+["tmsu.size"]
+description = "TMSU size message"
+other = "Database size in bytes {{.Bytes}}"
+
+["tmsu.arg.folder"]
+description = "Meaning of folder"
+other = "Existing folder"
+
+["tmsu.arg.file"]
+description = "Meaning of file"
+other = "Local regular file"
+
+["tmsu.arg.tag"]
+description = "Meaning of tag"
+other = "Tag name or assignment"
+
+["tmsu.arg.query"]
+description = "Meaning of query"
+other = "TMSU tag query"
+
+["tmsu.arg.old"]
+description = "Meaning of old"
+other = "Existing tag name"
+
+["tmsu.arg.new"]
+description = "Meaning of new"
+other = "Unused tag name"
+
+["tmsu.arg.destination"]
+description = "Meaning of destination"
+other = "Destination tag"
+
+["tmsu.arg.implied"]
+description = "Meaning of implied"
+other = "Tag to imply"
+
+["tmsu.init"]
+description = "Summary of tmsu init"
+other = "Initialize a local tag database"
+
+["tmsu.tag"]
+description = "Summary of tmsu tag"
+other = "Apply a tag or tag=value to a file"
+
+["tmsu.untag"]
+description = "Summary of tmsu untag"
+other = "Remove a tag from a file"
+
+["tmsu.files"]
+description = "Summary of tmsu files"
+other = "Find files by tag expression"
+
+["tmsu.tags"]
+description = "Summary of tmsu tags"
+other = "List tags on a file"
+
+["tmsu.values"]
+description = "Summary of tmsu values"
+other = "List values for a tag"
+
+["tmsu.untagged"]
+description = "Summary of tmsu untagged"
+other = "Find paths without tags"
+
+["tmsu.dupes"]
+description = "Summary of tmsu dupes"
+other = "Group tagged files with equal content"
+
+["tmsu.rename"]
+description = "Summary of tmsu rename"
+other = "Rename a tag"
+
+["tmsu.merge"]
+description = "Summary of tmsu merge"
+other = "Merge a tag into another tag"
+
+["tmsu.copy"]
+description = "Summary of tmsu copy"
+other = "Copy a tag and its file associations"
+
+["tmsu.delete"]
+description = "Summary of tmsu delete"
+other = "Delete a tag and its associations"
+
+["tmsu.imply"]
+description = "Summary of tmsu imply"
+other = "Make one tag imply another"
+
+["tmsu.status"]
+description = "Summary of tmsu status"
+other = "Show tagged, modified and missing paths"
+
+["tmsu.repair"]
+description = "Summary of tmsu repair"
+other = "Repair stale fingerprints and moved paths"
+
+["tmsu.info"]
+description = "Summary of tmsu info"
+other = "Show the database location and size in bytes"
+
+["tmsu.pending"]
+description = "Database checks deferred until execution"
+other = "TMSU must validate the tag relationships and apply the database change"

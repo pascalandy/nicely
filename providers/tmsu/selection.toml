@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "ef6b55e8a96ce9afa51457de7de90a0b2143039c1e505e4162eb135229a2c7bf"
+request = "all tag commands. Leave out mount, unmount and vfs"
+
+[[waves]]
+id = 1
+chosen = "all tag commands. Leave out mount, unmount and vfs"
+selected = ["init","tag","untag","files","tags","values","untagged","dupes","rename","merge","copy","delete","imply","status","repair","info"]

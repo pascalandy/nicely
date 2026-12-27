@@ -1,0 +1,209 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "d94fd5103787216a66a8b0f1432bea57e6d7fddd22f5d65ee7469b0e799b9dc3"
+
+[[jobs]]
+id = "init"
+source = "init"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu init"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "tag"
+source = "tag"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu tag"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "untag"
+source = "untag"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu untag"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "files"
+source = "files"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu files"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "tags"
+source = "tags"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu tags"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "values"
+source = "values"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu values"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "untagged"
+source = "untagged"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu untagged"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "dupes"
+source = "dupes"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu dupes"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "rename"
+source = "rename"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu rename"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "merge"
+source = "merge"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu merge"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "copy"
+source = "copy"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu copy"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "delete"
+source = "delete"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu delete"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "imply"
+source = "imply"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu imply"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "status"
+source = "status"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu status"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "repair"
+source = "repair"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu repair"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "info"
+source = "info"
+flags = []
+class = "command"
+wave = 1
+command = "tmsu info"
+status = "implemented"
+owner = "provider-author"
+
+[[jobs]]
+id = "mount"
+source = "mount"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all tag commands. Leave out mount, unmount and vfs"
+
+[[jobs]]
+id = "unmount"
+source = "unmount"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all tag commands. Leave out mount, unmount and vfs"
+
+[[jobs]]
+id = "vfs"
+source = "vfs"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all tag commands. Leave out mount, unmount and vfs"
+
+[[jobs]]
+id = "config"
+source = "config"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "tmsu"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

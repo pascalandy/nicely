@@ -1,0 +1,366 @@
+TMSU 0.7.5
+
+Copyright © 2011-2018 Paul Ruane.
+
+This program comes with ABSOLUTELY NO WARRANTY. This is free software, and you are welcome to redistribute it under certain conditions. See the accompanying COPYING file for further details.
+TMSU
+
+  config     Views or amends database settings
+  copy       Create a copy of a tag
+  delete     Delete one or more tags
+  dupes      Identify duplicate files
+  files      List files with particular tags
+  help       List subcommands or show help for a particular subcommand
+  imply      Creates a tag implication
+  info       Show database information
+  init       Initializes a new database
+  merge      Merge tags
+  mount      Mount the virtual filesystem
+  rename     Rename a tag or value
+  repair     Repair the database
+  status     List the file tagging status
+  tag        Apply tags to files
+  tags       List tags
+  unmount    Unmount the virtual filesystem
+  untag      Remove tags from files
+  untagged   List untagged files
+  values     List values
+
+Global options:
+
+  -v --verbose    show verbose messages
+  -h --help       show help and exit
+  -V --version    show version information and exit
+  -D --database   use the specified database
+     --color      colorize the output (auto/always/never)
+
+Specify subcommand name for detailed help on a particular subcommand, e.g. tmsu help files
+tmsu init [PATH]
+
+Initializes a new local database.
+
+Creates a .tmsu directory under PATH and initialises a new empty database within it.
+
+If no PATH is specified then the current working directory is assumed.
+
+The new database is used automatically whenever TMSU is invoked from a directory under PATH (unless overridden by the global --database option or the TMSU_DB environment variable.
+tmsu tag [OPTION]... FILE TAG[=VALUE]...
+tmsu tag [OPTION]... --tags="TAG[=VALUE]..." FILE...
+tmsu tag [OPTION]... --from=SOURCE FILE...
+tmsu tag [OPTION]... --where=QUERY TAG[=VALUE]...
+tmsu tag [OPTION]... --create {TAG|=VALUE}...
+tmsu tag [OPTION[... -
+
+Tags the file FILE with the TAGs and VALUEs specified.
+
+Optionally tags applied to files may be attributed with a VALUE using the TAG=VALUE syntax.
+
+Tag and value names may consist of one or more letter, number, punctuation and symbol characters (from the corresponding Unicode categories). Tag names cannot contain the slash / or backslash \ characters.
+
+Tags will not be applied if they are already implied by tag implications. This behaviour can be overridden with the --explicit option. See the imply subcommand for more information.
+
+If a single argument of - is passed, TMSU will read lines from standard input in the format 'FILE TAG[=VALUE]...'.
+
+Note: The equals = and whitespace characters must be escaped with a backslash \ when used within a tag or value name. However, your shell may use the backslash for its own purposes: this can normally be avoided by enclosing the argument in single quotation marks or by escaping the backslash with an additional backslash \\.
+
+Examples:
+
+  $ tmsu tag mountain1.jpg photo landscape holiday good country=france
+  $ tmsu tag --from=mountain1.jpg mountain2.jpg
+  $ tmsu tag --tags="landscape" field1.jpg field2.jpg
+  $ tmsu tag --create bad rubbish awful =2017
+  $ tmsu tag --where="bad and good" confused
+  $ tmsu tag sheep.jpg '<tag>'
+
+Options:
+
+  -t --tags             the set of tags to apply
+  -r --recursive        recursively apply tags to directory contents
+  -f --from             copy tags from the SOURCE file
+  -w --where            tags files matching QUERY
+  -c --create           create tags or values without tagging any files
+  -e --explicit         explicitly apply tags even if they are already implied
+  -F --force            apply tags to non-existent or non-permissioned paths
+  -P --no-dereference   do not follow symbolic links (tag the link itself)
+tmsu untag [OPTION]... FILE TAG[=VALUE]...
+tmsu untag [OPTION]... --all FILE...
+tmsu untag [OPTION]... --tags="TAG[=VALUE]..." FILE...
+
+Disassociates FILE with the TAGs specified.
+
+Examples:
+
+  $ tmsu untag mountain.jpg hill county=germany
+  $ tmsu untag --all mountain-copy.jpg
+  $ tmsu untag --tags="river underwater year=2017" forest.jpg desert.jpg
+
+Options:
+
+  -a --all              strip each file of all tags
+  -t --tags             the set of tags to remove
+  -r --recursive        recursively remove tags from directory contents
+  -P --no-dereference   do not follow symbolic links (untag the link itself)
+tmsu files [OPTION]... [QUERY]
+
+Lists the files in the database that match the QUERY specified. If no query is specified, all files in the database are listed.
+
+QUERY may contain tag names to match, operators and parentheses. Operators are: and or not == != < > <= >= eq ne lt gt le ge.
+
+Queries are run against the database so the results may not reflect the current state of the filesystem. Only tagged files are matched: to identify untagged files use the untagged subcommand.
+
+Note: If your tag or value name contains whitespace, operators (e.g. <) or parentheses (( or )), these must be escaped with a backslash \, e.g. \<tag\> matches the tag name <tag>. Your shell, however, may use some punctuation for its own purposes: this can normally be avoided by enclosing the query in single quotation marks or by escaping the problem characters with a backslash.
+
+Examples:
+
+  $ tmsu files music mp3  # files with both 'music' and 'mp3'
+  $ tmsu files music and mp3  # same query but with explicit 'and'
+  $ tmsu files music and not mp3
+  $ tmsu files "music and (mp3 or flac)"
+  $ tmsu files "year == 2017"
+  $ tmsu files "year < 2017"
+  $ tmsu files year lt 2017
+  $ tmsu files year
+  $ tmsu files --path=/home/me music
+  $ tmsu files 'contains\=equals'
+  $ tmsu files '\<tag\>'
+
+Aliases: query
+
+Options:
+
+  -d --directory     list only items that are directories
+  -f --file          list only items that are files
+  -0 --print0        delimit files with a NUL character rather than newline.
+  -c --count         lists the number of files rather than their names
+  -p --path          list only items under PATH
+  -e --explicit      list only explicitly tagged files
+  -s --sort          sort output: id, none, name, size, time
+  -i --ignore-case   ignore the case of tag and value names
+tmsu tags [OPTION]... [FILE]...
+
+Lists the tags applied to FILEs. If no FILE is specified then all tags in the database are listed.
+
+When color is turned on, tags are shown in the following colors:
+
+  Normal  An explicitly applied (regular) tag
+  Cyan    Tag implied by other tags
+  Yellow  Tag is both explicitly applied and implied by other tags
+
+See the imply subcommand for more information on implied tags.
+
+Examples:
+
+  $ tmsu tags
+  mp3  music  opera
+  $ tmsu tags tralala.mp3
+  mp3  music  opera
+  $ tmsu tags tralala.mp3 boom.mp3
+  ./tralala.mp3: mp3 music opera
+  ./boom.mp3: mp3 music drum-n-bass
+  $ tmsu tags --count tralala.mp3
+  $ tmsu tags --value 2009 red
+
+Options:
+
+  -c --count            lists the number of tags rather than their names
+  -1                    list one tag per line
+  -e --explicit         do not show implied tags
+  -n --name             when to print the file/value name: auto, always, never
+  -P --no-dereference   do not follow symlinks (show tags for symlink itself)
+  -u --value            show tags which utilise values
+tmsu values [OPTION]... [TAG]...
+
+Lists the values for TAGs. If no TAG is specified then all tags are listed.
+
+Examples:
+
+  $ tmsu values year
+  2000
+  2001
+  2017
+  $ tmsu values
+  2000
+  2001
+  2017
+  cheese
+  opera
+  $ tmsu values --count year
+  3
+
+Options:
+
+  -c --count   lists the number of values rather than their names
+  -1           list one value per line
+tmsu untagged [OPTION]... [PATH]...
+
+Identify untagged files in the filesystem.
+
+Where PATHs are not specified, untagged items under the current working directory are shown.
+
+Examples:
+
+  $ tmsu untagged
+  $ tmsu untagged /home/me/destination/drawings
+
+Options:
+
+  -d --directory        do not examine directory contents (non-recursive)
+  -c --count            list the number of files rather than their names
+  -P --no-dereference   do not dereference symbolic links
+tmsu dupes [FILE]...
+
+Identifies all files in the database that are exact duplicates of FILE. If no FILE is specified then identifies duplicates between files in the database.
+
+Examples:
+
+  $ tmsu dupes
+  Set of 2 duplicates:
+    /tmp/song.mp3
+    /tmp/copy of song.mp3a
+  $ tmsu dupes /tmp/song.mp3
+  /tmp/copy of song.mp3
+
+Options:
+
+  -r --recursive   recursively check directory contents
+tmsu rename [OPTION]... OLD NEW
+
+Renames a tag or value from OLD to NEW.
+
+Attempting to rename a tag or value with a name that already exists will result in an error. To merge tags or values use the merge subcommand instead.
+
+Examples:
+
+  $ tmsu rename montain mountain
+  $ tmsu rename --value MMXVII 2017
+
+Aliases: mv
+
+Options:
+
+     --value   rename a value
+tmsu merge TAG... DEST
+
+Merges TAGs into tag DEST resulting in a single tag of name DEST.
+
+Examples:
+
+  $ tmsu merge cehese cheese
+  $ tmsu merge outdoors outdoor outside
+
+Options:
+
+     --value   merge values
+tmsu copy TAG NEW...
+
+Creates a new tag NEW applied to the same set of files as TAG.
+
+Examples:
+
+  $ tmsu copy cheese wine
+  $ tmsu copy report document text
+
+Aliases: cp
+tmsu delete TAG...
+
+Permanently deletes the TAGs specified.
+
+Examples:
+
+  $ tmsu delete pineapple
+  $ tmsu delete red green blue
+
+Aliases: del rm
+
+Options:
+
+     --value   delete a value
+tmsu imply [OPTION] TAG[=VALUE] IMPL[=VALUE]...
+tmsu imply
+
+Creates a tag implication such that any file tagged TAG will be implicitly tagged IMPL.
+
+When run without arguments lists the set of tag implications.
+
+Tag implications are applied at time of file query (not at time of tag application) therefore any changes to the implication rules will affect all further queries.
+
+By default the tag subcommand will not explicitly apply tags that are already implied by the implication rules.
+
+The tags subcommand can be used to identify which tags applied to a file are implied.
+
+Examples:
+
+  $ tmsu imply mp3 music
+  $ tmsu imply
+  mp3 -> music
+  $ tmsu imply aubergine aka=eggplant
+  $ tmsu imply --delete mp3 music
+
+Options:
+
+  -d --delete   deletes the tag implication
+tmsu status [PATH]...
+
+Shows the status of PATHs.
+
+Where PATHs are not specified the status of the database is shown.
+
+  T - Tagged
+  M - Modified
+  ! - Missing
+  U - Untagged
+
+Status codes of T, M and ! mean that the file has been tagged (and thus is in the TMSU database). Modified files are those with a different modification time or size to that in the database. Missing files are those in the database but that no longer exist in the file-system.
+
+Note: The repair subcommand can be used to fix problems caused by files that have been modified or moved on disk.
+
+Examples:
+
+  $ tmsu status
+  $ tmsu status .
+  $ tmsu status --directory *
+
+Options:
+
+  -d --directory        do not examine directory contents (non-recursive)
+  -P --no-dereference   do not follow symbolic links
+tmsu repair [OPTION]... [PATH]...
+tmsu repair [OPTION]... repair --manual OLD NEW
+
+Fixes broken paths and stale fingerprints in the database caused by file modifications and moves.
+
+Modified files are identified by a change to the file's modification time or file size. These files are repaired by updating the details in the database.
+
+An attempt is made to find missing files under PATHs specified. If a file with the same fingerprint is found then the database is updated with the new file's details. If no PATHs are specified, or no match can be found, then the file is instead reported as missing.
+
+Files that have been both moved and modified cannot be repaired and must be manually relocated.
+
+When run with the --manual option, any paths that begin with OLD are updated to begin with NEW. Any affected files' fingerprints are updated providing the file exists at the new location. No further repairs are attempted in this mode.
+
+Examples:
+
+  $ tmsu repair
+  $ tmsu repair /new/path  # look for missing files here
+  $ tmsu repair --path=/home/me  # repair subset of database
+  $ tmsu repair --manual /home/me /home/me/destination  # manually repair paths
+
+Aliases: fix
+
+Options:
+
+  -p --path          limit repair to files in database under path
+  -P --pretend       do not make any changes
+  -R --remove        remove missing files from the database
+  -m --manual        manually relocate files
+  -u --unmodified    recalculate fingerprints for unmodified files
+     --rationalize   remove explicit taggings where an implicit tagging exists
+tmsu info
+
+Shows the database information.
+
+Aliases: stats
+
+Options:
+
+  -s --stats   show statistics
+  -u --usage   show tag usage breakdown
