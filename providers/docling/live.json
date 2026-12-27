@@ -1,11 +1,15 @@
 {
   "Limits": {
     "AssertionSeconds": 180,
-    "RunSeconds": 900
+    "RunSeconds": 1800
   },
   "Fixtures": {
     "page.html": "PGgxPkZpeHR1cmU8L2gxPjxwPkJvZHk8L3A+Cg==",
-    "kept.md": "a2VlcA=="
+    "kept.md": "a2VlcA==",
+    "a.pdf": "JVBERi0xLjQKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmogPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmogPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MDAgNjAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiA+PiA+PiAvQ29udGVudHMgNSAwIFIgPj4KZW5kb2JqCjQgMCBvYmogPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqIDw8IC9MZW5ndGggNDAgPj4Kc3RyZWFtCkJUIC9GMSAxOCBUZiA0MCA1MDAgVGQgKFF1YXJ0eiAzNykgVGogRVQKZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDMxMSAwMDAwMCBuIAp0cmFpbGVyIDw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjQwMQolJUVPRgo=",
+    "test.png": "iVBORw0KGgoAAAANSUhEUgAAASwAAADICAIAAADdvUsCAAACRElEQVR4nO3TQQ0AIADEsNOCf48gYw+aVMA+290BQssL4HMmhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkhZkKImRBiJoSYCSFmQoiZEGImhJgJIWZCiJkQYiaEmAkh9gC3faXZ2fJ0GwAAAABJRU5ErkJggg==",
+    "a.html": "PGgxPlF1YXJ0ejwvaDE+PHA+QW1iZXIgMzc8L3A+PGltZyBzcmM9InRlc3QucG5nIj4=",
+    "unsafe.html": "PGltZyBzcmM9Ii4uL3Rlc3QucG5nIj4="
   },
   "Cases": [
     {
@@ -138,6 +142,157 @@
             "Fields": {
               "details": true
             }
+          }
+        },
+        {
+          "Job": "local-png",
+          "ID": "local-png-plan",
+          "Args": [
+            "convert",
+            "a.html",
+            "embedded.json",
+            "--to",
+            "json",
+            "--html-image-fetch",
+            "local",
+            "--json",
+            "--dry-run"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "embedded.json": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "local-png",
+          "ID": "local-png",
+          "Args": [
+            "convert",
+            "a.html",
+            "embedded.json",
+            "--to",
+            "json",
+            "--html-image-fetch",
+            "local",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "embedded.json": {
+                "Exists": true,
+                "Prefix": "7b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "hierarchical-chunks",
+          "ID": "hierarchical-chunks-plan",
+          "Args": [
+            "convert",
+            "page.html",
+            "hier.jsonl",
+            "--to",
+            "chunks",
+            "--chunks-type",
+            "hierarchical",
+            "--json",
+            "--dry-run"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "hier.jsonl": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "hierarchical-chunks",
+          "ID": "hierarchical-chunks",
+          "Args": [
+            "convert",
+            "page.html",
+            "hier.jsonl",
+            "--to",
+            "chunks",
+            "--chunks-type",
+            "hierarchical",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "hier.jsonl": {
+                "Exists": true,
+                "Prefix": "7b2266696c656e616d6522"
+              }
+            }
+          }
+        },
+        {
+          "Job": "native-pdf",
+          "ID": "native-pdf-plan",
+          "Args": [
+            "convert",
+            "a.pdf",
+            "native.md",
+            "--json",
+            "--dry-run"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "native.md": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "native-pdf",
+          "ID": "native-pdf",
+          "Args": [
+            "convert",
+            "a.pdf",
+            "native.md",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "native.md": {
+                "Exists": true,
+                "Prefix": "51756172747a203337"
+              }
+            }
+          }
+        },
+        {
+          "Job": "local-png",
+          "ID": "unsafe-image",
+          "Args": [
+            "convert",
+            "unsafe.html",
+            "unsafe.json",
+            "--to",
+            "json",
+            "--html-image-fetch",
+            "local",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DOCLING_INVALID_INPUT"
           }
         }
       ]

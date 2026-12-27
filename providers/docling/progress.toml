@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
-selection_sha256 = "bf2fa8b1bf4e9179540d57f5660147658c56aca9adf782dc164e80077615f8b1"
+selection_sha256 = "b048003c230e7c55344e8e60fb3b43e0c376ece58beb491cfec8911eaed88fce"
 
 [[jobs]]
 id = "convert"
@@ -82,7 +82,7 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 [[jobs]]
 id = "model-input"
 source = "docling convert"
-flags = ["pdf", "image", "audio", "video"]
+flags = ["pdf", "standard", "image", "audio", "video"]
 status = "out-of-scope"
 reason = "excluded-by-human"
 quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
@@ -90,7 +90,7 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 [[jobs]]
 id = "chunks"
 source = "docling convert"
-flags = ["--to", "chunks"]
+flags = ["--to", "chunks", "--chunks-type", "hybrid"]
 status = "out-of-scope"
 reason = "excluded-by-human"
 quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
@@ -106,7 +106,7 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 [[jobs]]
 id = "fetch"
 source = "docling convert"
-flags = ["--html-image-fetch", "--html-image-headers"]
+flags = ["--html-image-fetch", "remote", "all", "--html-image-headers"]
 status = "out-of-scope"
 reason = "excluded-by-human"
 quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
@@ -152,3 +152,33 @@ source = "docling convert"
 flags = ["--debug-visualize-*"]
 status = "out-of-scope"
 reason = "tool-upkeep"
+
+[[jobs]]
+id = "local-png"
+source = "docling convert"
+flags = ["--html-image-fetch", "local", "--image-export-mode", "embedded"]
+class = "command"
+wave = 2
+command = "docling convert"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "hierarchical-chunks"
+source = "docling convert"
+flags = ["--to", "chunks", "--chunks-type", "hierarchical"]
+class = "command"
+wave = 2
+command = "docling convert"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "native-pdf"
+source = "docling convert"
+flags = ["--from", "pdf", "--pipeline", "native"]
+class = "command"
+wave = 2
+command = "docling convert"
+owner = "codex"
+status = "implemented"

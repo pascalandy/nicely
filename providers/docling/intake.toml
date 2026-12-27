@@ -1,6 +1,6 @@
 [[facts]]
 kind = "sourced"
-statement = "Docling converts local documents with --from, --to and --output-file. Use --fail-on partial to reject incomplete conversions. Restrict input to DOCX, PPTX, XLSX, HTML, EPUB and CSV, disable image fetching and use placeholders. Leave tuning, batch handling, plugins and remote execution outside this interface."
+statement = "Docling converts local documents with --from, --to and --output-file. Use --fail-on partial to reject incomplete conversions. Use placeholders and disable image fetching by default for DOCX, PPTX, XLSX, HTML, EPUB and CSV. Leave tuning, batch handling, plugins and remote execution outside this interface."
 source = "sources/help.txt"
 revision = "2.159.2"
 read = "Root and convert help, with trailing spaces removed"
@@ -27,3 +27,14 @@ result = "55 presets with kind and name."
 [[experiments]]
 command = "docling options ocr"
 result = "Eight engine names, one per line."
+
+[[facts]]
+kind = "sourced"
+statement = "Use --pipeline native for PDF text to Markdown and --chunks-type hierarchical for HTML to JSON Lines. Use --html-image-fetch local and --image-export-mode embedded for HTML to JSON."
+source = "sources/help.txt"
+revision = "2.159.2"
+read = "convert pipeline, chunk and image options"
+
+[[facts]]
+kind = "inference"
+statement = "Rebuild simple HTML with inline PNGs from regular sibling files before enabling local image processing. Keep remote sources, standard PDF models, hybrid tokenizers and model enrichment outside the local variants."

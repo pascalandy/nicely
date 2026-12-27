@@ -35,7 +35,7 @@ func (j Conversion) Convert(ctx context.Context, c Client, dry bool) (int64, err
 		}
 		var magic [5]byte
 		_, err = io.ReadFull(f, magic[:])
-		f.Close()
+		_ = f.Close()
 		if err != nil || string(magic[:]) != "%PDF-" {
 			return 0, ErrInput
 		}
@@ -78,9 +78,9 @@ func (j Conversion) Convert(ctx context.Context, c Client, dry bool) (int64, err
 		if err != nil {
 			return 0, ErrRun
 		}
-		defer os.RemoveAll(dir)
+		defer func() { _ = os.RemoveAll(dir) }()
 		j.Input = filepath.Join(dir, "page.html")
-		if os.WriteFile(j.Input, page, 0600) != nil {
+		if os.WriteFile(j.Input, page, 0o600) != nil {
 			return 0, ErrRun
 		}
 	}
@@ -143,7 +143,7 @@ func (j Conversion) verify(r io.Reader, images int) error {
 				return ErrRun
 			}
 			for _, pic := range doc.Pictures {
-				if !strings.HasPrefix(pic.Image.URI, "data:image/png;base64,iVBORw0KGgo") {
+				if !embeddedPNG(pic.Image.URI) {
 					return ErrRun
 				}
 			}

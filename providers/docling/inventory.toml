@@ -13,7 +13,7 @@ kind = "help"
 revision = "2.159.2"
 location = "sources/help.txt"
 sha256 = "2d524b452ab7412d5c3b3a8ba4bcc5e7fc9d6a2b9f1f359ed0727c320bd5893d"
-items = ["convert", "models", "options", "remote", "url", "services", "download", "download-repo", "model-input", "chunks", "enrich", "fetch", "plugins", "help", "version", "logo", "show-plugins", "debug"]
+items = ["convert", "models", "options", "remote", "url", "services", "download", "download-repo", "model-input", "chunks", "enrich", "fetch", "plugins", "help", "version", "logo", "show-plugins", "debug", "local-png", "hierarchical-chunks", "native-pdf"]
 
 [[jobs]]
 id = "convert"
@@ -205,7 +205,7 @@ id = "model-input"
 source_id = "help"
 kind = "operation"
 source = "docling convert"
-flags = ["pdf", "image", "audio", "video"]
+flags = ["pdf", "standard", "image", "audio", "video"]
 target = "exclusion"
 job = "model-input"
 
@@ -214,7 +214,7 @@ id = "chunks"
 source_id = "help"
 kind = "operation"
 source = "docling convert"
-flags = ["--to", "chunks"]
+flags = ["--to", "chunks", "--chunks-type", "hybrid"]
 target = "exclusion"
 job = "chunks"
 
@@ -232,7 +232,7 @@ id = "fetch"
 source_id = "help"
 kind = "operation"
 source = "docling convert"
-flags = ["--html-image-fetch", "--html-image-headers"]
+flags = ["--html-image-fetch", "remote", "all", "--html-image-headers"]
 target = "exclusion"
 job = "fetch"
 
@@ -289,3 +289,45 @@ source = "docling convert"
 flags = ["--debug-visualize-*"]
 target = "exclusion"
 job = "debug"
+
+[[jobs]]
+id = "local-png"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "local-png"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--html-image-fetch", "local", "--image-export-mode", "embedded"]
+target = "result"
+job = "local-png"
+
+[[jobs]]
+id = "hierarchical-chunks"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "hierarchical-chunks"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--to", "chunks", "--chunks-type", "hierarchical"]
+target = "result"
+job = "hierarchical-chunks"
+
+[[jobs]]
+id = "native-pdf"
+class = "command"
+depends_on = ["convert"]
+
+[[coverage]]
+id = "native-pdf"
+source_id = "help"
+kind = "operation"
+source = "docling convert"
+flags = ["--from", "pdf", "--pipeline", "native"]
+target = "result"
+job = "native-pdf"

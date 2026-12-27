@@ -3,12 +3,14 @@ package client
 import (
 	"bytes"
 	"encoding/base64"
+	"errors"
 	"html"
 	"image/png"
 	"io"
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 
 	parser "golang.org/x/net/html"
 )
@@ -26,19 +28,23 @@ func inlineImages(input string) ([]byte, error) {
 	if err != nil {
 		return nil, ErrInput
 	}
-	defer root.Close()
+	defer func() { _ = root.Close() }()
 	f, err := root.Open(name)
 	if err != nil {
 		return nil, ErrInput
 	}
-	defer f.Close()
-	z := parser.NewTokenizer(f)
+	defer func() { _ = f.Close() }()
+	limited := &io.LimitedReader{R: f, N: (4 << 20) + 1}
+	z := parser.NewTokenizer(limited)
 	var out bytes.Buffer
 	count := 0
 	for {
 		kind := z.Next()
+		if limited.N == 0 || out.Len() > 32<<20 {
+			return nil, ErrInput
+		}
 		if kind == parser.ErrorToken {
-			if z.Err() != io.EOF || count == 0 {
+			if !errors.Is(z.Err(), io.EOF) || count == 0 {
 				return nil, ErrInput
 			}
 			return out.Bytes(), nil
@@ -65,14 +71,19 @@ func inlineImages(input string) ([]byte, error) {
 					return nil, ErrInput
 				}
 				info, err := root.Lstat(src)
-				if err != nil || !info.Mode().IsRegular() {
+				if err != nil || !info.Mode().IsRegular() || info.Size() > 8<<20 {
 					return nil, ErrInput
 				}
-				data, err := root.ReadFile(src)
+				file, err := root.Open(src)
 				if err != nil {
 					return nil, ErrInput
 				}
-				if _, err = png.DecodeConfig(bytes.NewReader(data)); err != nil {
+				data, err := io.ReadAll(io.LimitReader(file, (8<<20)+1))
+				_ = file.Close()
+				if err != nil {
+					return nil, ErrInput
+				}
+				if !validPNG(data) {
 					return nil, ErrInput
 				}
 				out.WriteString(`<img src="data:image/png;base64,` + base64.StdEncoding.EncodeToString(data) + `">`)
@@ -82,4 +93,26 @@ func inlineImages(input string) ([]byte, error) {
 			}
 		}
 	}
+}
+
+func validPNG(data []byte) bool {
+	if len(data) > 8<<20 {
+		return false
+	}
+	cfg, err := png.DecodeConfig(bytes.NewReader(data))
+	if err != nil || int64(cfg.Width)*int64(cfg.Height) > 16000000 {
+		return false
+	}
+	r := bytes.NewReader(data)
+	_, err = png.Decode(r)
+	return err == nil && r.Len() == 0
+}
+
+func embeddedPNG(uri string) bool {
+	encoded, ok := strings.CutPrefix(uri, "data:image/png;base64,")
+	if !ok || len(encoded) > base64.StdEncoding.EncodedLen(8<<20) {
+		return false
+	}
+	data, err := base64.StdEncoding.DecodeString(encoded)
+	return err == nil && validPNG(data)
 }
