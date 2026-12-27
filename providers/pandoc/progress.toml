@@ -11,7 +11,9 @@ class = "command"
 wave = 1
 command = "pandoc convert"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "inputs"
@@ -21,7 +23,9 @@ class = "command"
 wave = 1
 command = "pandoc inputs"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "outputs"
@@ -31,7 +35,9 @@ class = "command"
 wave = 1
 command = "pandoc outputs"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "extensions"
@@ -41,7 +47,9 @@ class = "command"
 wave = 1
 command = "pandoc extensions"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "languages"
@@ -51,7 +59,9 @@ class = "command"
 wave = 1
 command = "pandoc languages"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "styles"
@@ -61,7 +71,9 @@ class = "command"
 wave = 1
 command = "pandoc styles"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "template"
@@ -71,7 +83,9 @@ class = "command"
 wave = 1
 command = "pandoc template"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "data"
@@ -81,7 +95,9 @@ class = "command"
 wave = 1
 command = "pandoc data"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "style"
@@ -91,7 +107,9 @@ class = "command"
 wave = 1
 command = "pandoc style"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "arguments"
@@ -101,7 +119,9 @@ class = "command"
 wave = 1
 command = "pandoc arguments"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "media"
@@ -111,7 +131,9 @@ class = "command"
 wave = 1
 command = "pandoc media"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "lua"
@@ -121,7 +143,9 @@ class = "command"
 wave = 1
 command = "pandoc lua"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "3.11"
+evidence = "providers/pandoc/live.json"
 
 [[jobs]]
 id = "server"
