@@ -39,14 +39,25 @@ func Read(ctx context.Context, c provider.Call, manifest []byte) (Result, *contr
 	if !prepare(&p, op, arg, c.Flags) {
 		return invalid(c)
 	}
+	from := cmp.Or(c.Flags["from"], "markdown")
 	if op == "media" {
+		from = cmp.Or(c.Flags["from"], "docx")
+	}
+	if op == "media" || op == "convert" && archiveReader(from) {
 		dir, err := os.MkdirTemp("", "ncly-pandoc-")
 		if err != nil {
 			out := provider.Fail(c, contract.Runtime, "pandoc.failure", "pandoc.hint", nil)
 			return Result{}, &out
 		}
 		defer func() { _ = os.RemoveAll(dir) }()
-		if err = mediaWriter(&p, dir); err != nil {
+		source, err := snapshot(dir, arg, from)
+		if err != nil {
+			return invalid(c)
+		}
+		if source != arg {
+			p.Args[len(p.Args)-1] = source
+		}
+		if op == "media" && mediaWriter(&p, dir) != nil {
 			out := provider.Fail(c, contract.Runtime, "pandoc.failure", "pandoc.hint", nil)
 			return Result{}, &out
 		}

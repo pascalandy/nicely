@@ -1,6 +1,7 @@
 package pandoc
 
 import (
+	"archive/zip"
 	"bytes"
 	"hash/crc32"
 	"os"
@@ -48,6 +49,26 @@ func TestCommands(t *testing.T) {
 				}
 				script += `read -r name < "${PANDOC_DOCUMENT:-$5}" || :
 [ "$name" = '` + want + `' ] || exit 42
+`
+			}
+			if tt.op == "media" {
+				var buf bytes.Buffer
+				z := zip.NewWriter(&buf)
+				if _, err := z.Create("doc"); err != nil {
+					t.Fatal(err)
+				}
+				if err := z.SetComment("\n" + tt.arg + "\n"); err != nil {
+					t.Fatal(err)
+				}
+				if err := z.Close(); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(tt.arg, buf.Bytes(), 0o600); err != nil {
+					t.Fatal(err)
+				}
+				script = `[ "$1" = --sandbox ] || exit 42
+while read -r line; do name=$line; done < "$5"
+[ "$name" = '` + tt.arg + `' ] || exit 42
 `
 			}
 			c, _ := setup(t, script+"printf '%s\\n' '"+tt.text+"'")

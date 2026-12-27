@@ -9,7 +9,6 @@ import (
 	"io"
 	"io/fs"
 	"os"
-	"path/filepath"
 	"strings"
 	"syscall"
 	"time"
@@ -23,6 +22,8 @@ import (
 const limit = 64 << 20
 
 type Job struct {
+	content                   []byte
+	entries                   int
 	Exists                    bool
 	old                       fs.FileInfo
 	program                   wrap.Program
@@ -96,18 +97,45 @@ func base(s string) string {
 	return strings.FieldsFunc(s, func(r rune) bool { return r == '+' || r == '-' })[0]
 }
 
-func (j Job) Publish(ctx context.Context, c provider.Call) (map[string]any, *contract.Outcome, error) {
+// Prepare renders once in private scratch space in both modes.
+func (j *Job) Prepare(ctx context.Context, c provider.Call) *contract.Outcome {
+	fail := func() *contract.Outcome {
+		o := provider.Fail(c, contract.Runtime, "pandoc.failure", "pandoc.hint", nil)
+		return &o
+	}
+	dir, err := os.MkdirTemp("", "ncly-pandoc-")
+	if err != nil {
+		return fail()
+	}
+	defer func() { _ = os.RemoveAll(dir) }()
+	if j.op != "reference" {
+		j.input, err = snapshot(dir, j.input, j.from)
+		if err != nil {
+			_, o := invalid(c)
+			return o
+		}
+	}
+	content, o := j.render(ctx, c, dir+"/")
+	if o != nil {
+		return o
+	}
+	entries, err := validate(base(j.to), content)
+	if err != nil || len(content) > limit {
+		return fail()
+	}
+	j.content, j.entries = content, entries
+	return nil
+}
+
+func (j Job) Publish(ctx context.Context, c provider.Call) (map[string]any, error) {
 	out := platform.FileOutput{Path: j.path, Replace: j.Exists}
-	var problem *contract.Outcome
-	var content []byte
-	var entries int
+	content := j.content
 	produce := func(path string) error {
 		current, err := os.Lstat(j.path)
 		if j.Exists && (err != nil || !os.SameFile(j.old, current) || j.old.Size() != current.Size() || j.old.ModTime() != current.ModTime() || j.old.Mode() != current.Mode()) || !j.Exists && !errors.Is(err, fs.ErrNotExist) {
 			return platform.ErrOutputChanged
 		}
-		content, problem = j.render(ctx, c, directory(path))
-		if problem != nil || len(content) == 0 || ctx.Err() != nil {
+		if len(content) == 0 || ctx.Err() != nil {
 			return fs.ErrInvalid
 		}
 		return os.WriteFile(path, content, 0o600)
@@ -117,17 +145,11 @@ func (j Job) Publish(ctx context.Context, c provider.Call) (map[string]any, *con
 		if err != nil || !bytes.Equal(b, content) || len(b) > limit {
 			return fs.ErrInvalid
 		}
-		entries, err = validate(base(j.to), b)
-		if err != nil {
-			return err
-		}
 		return ctx.Err()
 	}
 	size, err := out.Publish(produce, verify)
-	return map[string]any{"output": j.path, "bytes": size, "entries": entries, "crc32": int64(crc32.ChecksumIEEE(content))}, problem, err
+	return map[string]any{"output": j.path, "bytes": size, "entries": j.entries, "crc32": int64(crc32.ChecksumIEEE(content))}, err
 }
-
-func directory(path string) string { dir, _ := filepath.Split(path); return dir }
 
 // PrivateOutputs runs once at provider startup, before starting workers.
 // Preserve any stricter owner restrictions from the invoking process.

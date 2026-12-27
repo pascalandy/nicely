@@ -6,7 +6,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"encoding/xml"
-	"io"
 	"io/fs"
 	"strings"
 	"unicode/utf8"
@@ -73,54 +72,40 @@ func validate(format string, b []byte) (int, error) {
 		}
 		return 0, nil
 	}
-	if len(b) < 22 || !bytes.HasPrefix(b, []byte("PK\x03\x04")) || !bytes.Equal(b[len(b)-22:len(b)-18], []byte("PK\x05\x06")) {
-		return 0, fs.ErrInvalid
-	}
-	z, err := zip.NewReader(bytes.NewReader(b), int64(len(b)))
-	if err != nil || len(z.File) == 0 || len(z.File) > 10000 {
-		return 0, fs.ErrInvalid
-	}
 	seen := map[string]bool{}
-	remaining := int64(limit)
-	for _, f := range z.File {
-		if !safeName(f.Name) || seen[f.Name] || !f.Mode().IsRegular() {
-			return 0, fs.ErrInvalid
+	_, err := checkZIP(b, func(name string, data []byte) error {
+		if !safeName(name) || seen[name] {
+			return fs.ErrInvalid
 		}
-		seen[f.Name] = true
-		r, err := f.Open()
-		if err != nil {
-			return 0, err
-		}
-		data, err := io.ReadAll(io.LimitReader(r, remaining+1))
-		closeErr := r.Close()
-		remaining -= int64(len(data))
-		if remaining < 0 || err != nil || closeErr != nil {
-			return 0, fs.ErrInvalid
-		}
+		seen[name] = true
 		if format == "media" {
-			continue
+			return nil
 		}
-		if strings.HasSuffix(f.Name, ".xml") || strings.HasSuffix(f.Name, ".rels") || strings.HasSuffix(f.Name, ".opf") {
+		if strings.HasSuffix(name, ".xml") || strings.HasSuffix(name, ".rels") || strings.HasSuffix(name, ".opf") {
 			var root struct{ XMLName xml.Name }
 			if xml.Unmarshal(data, &root) != nil {
-				return 0, fs.ErrInvalid
+				return fs.ErrInvalid
 			}
 		}
-		if f.Name == "mimetype" {
+		if name == "mimetype" {
 			want := "application/epub+zip"
 			if format == "odt" {
 				want = "application/vnd.oasis.opendocument.text"
 			}
 			if string(data) != want {
-				return 0, fs.ErrInvalid
+				return fs.ErrInvalid
 			}
 		}
-		if f.Name == "sitemap.json" && !json.Valid(data) {
-			return 0, fs.ErrInvalid
+		if name == "sitemap.json" && !json.Valid(data) {
+			return fs.ErrInvalid
 		}
-		if f.Name == "index.html" && !bytes.Contains(data, []byte("</html>")) {
-			return 0, fs.ErrInvalid
+		if name == "index.html" && !bytes.Contains(data, []byte("</html>")) {
+			return fs.ErrInvalid
 		}
+		return nil
+	})
+	if err != nil {
+		return 0, err
 	}
 	for _, name := range required {
 		if !seen[name] {

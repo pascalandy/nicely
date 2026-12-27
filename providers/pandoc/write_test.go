@@ -63,3 +63,43 @@ func TestWriteChecks(t *testing.T) {
 		}
 	}
 }
+
+func TestPreparationParity(t *testing.T) {
+	t.Chdir(t.TempDir())
+	for _, name := range []string{"input", "occupied"} {
+		if err := os.WriteFile(name, []byte("prior"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tc := range []struct {
+		op, from, to, dest string
+		code               contract.Code
+	}{
+		{"export", "markdown", "html", "occupied", contract.ConfirmationRequired},
+		{"export", "markdown", "bogus", "new", contract.UsageInvalid},
+		{"export", "docx", "html", "new", contract.UsageInvalid},
+		{"extract", "docx", "", "new", contract.UsageInvalid},
+		{"export", "markdown", "json", "new", contract.Runtime},
+	} {
+		c, r := setup(t, `if [ "$3" = --to=bogus ]; then echo 'Unknown output format' >&2; exit 6; fi
+echo invalid`)
+		c.Path = "pandoc " + tc.op
+		c.Args = []string{"input"}
+		for _, json := range []bool{true, false} {
+			c.JSON = json
+			for _, dry := range []string{"true", "false"} {
+				c.Flags = map[string]string{"from": tc.from, "to": tc.to, "output": tc.dest, "dry-run": dry}
+				v := r.Decide(write(t.Context(), c))
+				if v.Lead != tc.code || v.Exit != map[contract.Code]contract.ExitCode{contract.Runtime: 1, contract.UsageInvalid: 2, contract.ConfirmationRequired: 2}[tc.code] {
+					t.Fatal(tc, json, dry, v)
+				}
+				if b, err := os.ReadFile("occupied"); err != nil || string(b) != "prior" {
+					t.Fatal(string(b), err)
+				}
+				if _, err := os.Stat("new"); !os.IsNotExist(err) {
+					t.Fatal("unexpected publication", err)
+				}
+			}
+		}
+	}
+}

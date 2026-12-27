@@ -18,19 +18,19 @@ func write(ctx context.Context, c provider.Call) contract.Outcome {
 	}
 	path := c.Flags["output"]
 	data := map[string]any{"Path": provider.Display(path)}
-	if c.Flags["dry-run"] == "true" {
-		provider.PrintLine(c, c.Printer.T("pandoc.plan", data))
-		return contract.Outcome{Data: map[string]any{"dry_run": true, "output": path, "overwrite": job.Exists, "pending_checks": provider.PendingWrite(c.Printer, job.Exists)}}
-	}
 	if job.Exists && c.Flags["force"] != "true" {
 		if ok, out := provider.ConfirmOverwrite(ctx, c, path); !ok {
 			return out
 		}
 	}
-	result, problem, err := job.Publish(ctx, c)
-	if problem != nil {
+	if problem := job.Prepare(ctx, c); problem != nil {
 		return *problem
 	}
+	if c.Flags["dry-run"] == "true" {
+		provider.PrintLine(c, c.Printer.T("pandoc.plan", data))
+		return contract.Outcome{Data: map[string]any{"dry_run": true, "output": path, "overwrite": job.Exists, "pending_checks": provider.PendingWrite(c.Printer, job.Exists)}}
+	}
+	result, err := job.Publish(ctx, c)
 	if errors.Is(err, fs.ErrExist) || errors.Is(err, platform.ErrOutputChanged) {
 		return provider.Fail(c, "PANDOC_OUTPUT_CONFLICT", "pandoc.conflict", "pandoc.retry", nil)
 	}

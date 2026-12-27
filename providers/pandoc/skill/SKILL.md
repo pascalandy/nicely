@@ -17,11 +17,11 @@ Use Pandoc 3.11 with Lua locally without an account or payment. Read commands re
 
 ## Local files
 
-Use --output with each command below. Try --dry-run first. It checks paths and programs. Rendering, content validation and publication can still fail. Choose a new path or use --force after inspecting the existing file. Each success reports output, bytes, IEEE crc32 of the file and the number of ZIP entries (zero for other files).
+Use --output with each command below. Try --dry-run first. It checks paths, programs and overwrite consent, then renders and validates in private temporary storage. Publication stays pending. Choose a new path or use --force after inspecting the existing file. Each success reports output, bytes, IEEE crc32 of the file and the number of ZIP entries (zero for other files).
 
 - Use `export note.md --to html --standalone --output page.html` for a whole page. Use --from for the reader (default markdown). Other writers include plain, docx, odt, pptx, epub, epub2, epub3 and chunkedhtml (ZIP)
 - Use `pdf note.md --output note.pdf` for PDF. Only this command needs Typst 0.15.1. Set --from for other input formats
 - Use `reference reference.docx --output base.docx` for Pandoc's built-in document. Also accepts reference.odt and reference.pptx
 - Use `extract slides.pptx --from pptx --output images.zip` for all embedded assets together. Readers match media. Inspect assets before opening them
 
-File output and intermediate buffers are limited to 64 MiB, including expanded ZIP content and media JSON. Binary writers accept a conservative subset of the sandboxed document tree. Use ordinary headings, paragraphs, emphasis and lists. Raw markup, resource references, custom attributes and unsupported nodes or metadata can be refused. No user filters or external resources are loaded. Treat generated markup as untrusted.
+ZIP inputs (DOCX, ODT, PPTX, EPUB and XLSX), file output and intermediate buffers are limited to 64 MiB, including expanded ZIP content and media JSON. Binary writers accept a conservative subset of the sandboxed document tree. Use ordinary headings, paragraphs, emphasis and lists. Raw markup, resource references, custom attributes and unsupported nodes or metadata can be refused. No user filters or external resources are loaded. Treat generated markup as untrusted.
