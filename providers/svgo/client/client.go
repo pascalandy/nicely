@@ -43,6 +43,11 @@ func (c Client) program() wrap.Program {
 }
 
 func (c Client) Check(ctx context.Context, call provider.Call) error {
+	node := c.program()
+	node.Name = "node"
+	if _, p := wrap.Check(ctx, call, node); p != nil {
+		return &Failure{*p}
+	}
 	if _, p := wrap.Check(ctx, call, c.program()); p != nil {
 		return &Failure{*p}
 	}
@@ -189,7 +194,7 @@ func (c Client) Folder(ctx context.Context, call provider.Call, path string) ([]
 		}
 		for _, entry := range entries {
 			name := entry.Name()
-			file := dir + "/" + name
+			file := strings.TrimRight(dir, "/") + "/" + name
 			if entry.IsDir() && call.Flags["recursive"] == "true" {
 				if err := visit(file); err != nil {
 					return err
@@ -242,7 +247,7 @@ func (c Client) Optimize(ctx context.Context, call provider.Call, force bool) (R
 		return Result{}, ErrUsage
 	}
 	if exists && !force {
-		return Result{}, fs.ErrExist
+		return Result{Overwrite: true}, fs.ErrExist
 	}
 	out.Replace = exists
 	var b []byte
@@ -270,7 +275,7 @@ func (c Client) Optimize(ctx context.Context, call provider.Call, force bool) (R
 		}
 		return nil
 	})
-	if errors.Is(err, fs.ErrExist) {
+	if force && errors.Is(err, fs.ErrExist) {
 		err = platform.ErrOutputChanged
 	}
 	return Result{Bytes: size}, err

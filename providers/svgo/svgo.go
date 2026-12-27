@@ -42,6 +42,9 @@ func failure(c provider.Call, err error) contract.Outcome {
 
 func read(ctx context.Context, c provider.Call) contract.Outcome {
 	api := client.Client{Manifest: manifest}
+	if err := api.Check(ctx, c); err != nil {
+		return failure(c, err)
+	}
 	switch c.Path {
 	case "svgo plugins":
 		names, err := api.Plugins(ctx, c)
@@ -53,9 +56,6 @@ func read(ctx context.Context, c provider.Call) contract.Outcome {
 		}
 		return contract.Outcome{Data: fields{"count": len(names), "plugins": names}}
 	case "svgo folder":
-		if err := api.Check(ctx, c); err != nil {
-			return failure(c, err)
-		}
 		drawings, err := api.Folder(ctx, c, c.Args[0])
 		if err != nil {
 			return failure(c, err)
@@ -83,7 +83,8 @@ func write(ctx context.Context, c provider.Call) contract.Outcome {
 	dry := c.Flags["dry-run"] == "true"
 	res, err := api.Optimize(ctx, c, c.Flags["force"] == "true")
 	if errors.Is(err, fs.ErrExist) {
-		if dry {
+		// Only an existing file identified before publication can be confirmed here.
+		if dry || !res.Overwrite {
 			return provider.Fail(c, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": provider.Display(path)})
 		}
 		if ok, denied := provider.ConfirmOverwrite(ctx, c, path); !ok {

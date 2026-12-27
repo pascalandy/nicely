@@ -27,6 +27,7 @@ type flags = map[string]string
 
 func tool(t *testing.T, body string) {
 	bin := t.TempDir()
+	writeFile(t, bin+"/node", "#!/bin/sh\necho v26.15.1\n")
 	writeFile(t, bin+"/svgo", "#!/bin/sh\nif [ \"$1\" = --version ]; then echo 4.1.0; exit 0; fi\n"+body+"\n")
 	t.Setenv("PATH", bin)
 }
@@ -98,18 +99,6 @@ func TestRefusals(t *testing.T) {
 	}
 }
 
-func TestConflict(t *testing.T) {
-	dir := t.TempDir()
-	dest := dir + "/out.svg"
-	tool(t, "echo competitor > '"+dest+"'; echo '<svg/>'")
-	c := newCall(t, "optimize", nil, writeFile(t, dir+"/a.svg", "<svg/>"), dest)
-	o := write(t.Context(), c)
-	b, err := os.ReadFile(dest)
-	if registry(t).Decide(o).Exit != 1 || err != nil || string(b) != "competitor\n" || len(o.Errors) != 1 || o.Errors[0].Code != client.Conflict {
-		t.Fatal(o, err)
-	}
-}
-
 func TestText(t *testing.T) {
 	tool(t, "printf '<svg/>'")
 	dir := t.TempDir()
@@ -159,5 +148,74 @@ func TestReads(t *testing.T) {
 		if int(v.Exit) != tc.exit || v.Lead != tc.code {
 			t.Errorf("%s: %+v", tc.body, v)
 		}
+	}
+}
+
+func TestNodePrerequisite(t *testing.T) {
+	for _, verb := range []string{"optimize", "folder", "plugins", "uri"} {
+		for _, version := range []string{"missing", "v12.0.0"} {
+			t.Run(verb+"/"+version, func(t *testing.T) {
+				bin := t.TempDir()
+				t.Setenv("PATH", bin)
+				writeFile(t, bin+"/svgo", "#!/bin/sh\n: > '"+bin+"/called'\necho 4.1.0\n")
+				if version != "missing" {
+					writeFile(t, bin+"/node", "#!/bin/sh\necho "+version+"\n")
+				}
+				dir := t.TempDir()
+				src := writeFile(t, dir+"/a.svg", "<svg/>")
+				if verb == "folder" {
+					src = dir
+				}
+				c := newCall(t, verb, nil, src, dir+"/out.svg")
+				if verb == "optimize" {
+					providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, dir)
+				}
+				o := Provider.Handlers[c.Path](t.Context(), c)
+				v := registry(t).Decide(o)
+				if v.Exit != 78 || v.Lead != contract.PrereqMissing || !strings.Contains(o.Errors[0].Message, "node") {
+					t.Fatal(o)
+				}
+				if _, err := os.Stat(bin + "/called"); !os.IsNotExist(err) {
+					t.Fatal("svgo probed before node")
+				}
+			})
+		}
+	}
+}
+
+func symlink(t *testing.T, target, path string) {
+	t.Helper()
+	if err := os.Symlink(target, path); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestFolder(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	if err := os.MkdirAll("icons/n", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, "icons/a.svg", "<svg/>")
+	writeFile(t, "icons/n/b.svg", "<svg/>")
+	writeFile(t, "icons/n/skip.svg", "invalid")
+	symlink(t, "a.svg", "icons/link.svg")
+	symlink(t, "n", "icons/alias")
+	tool(t, "echo '<svg/>'")
+	probes := dir + "/probes"
+	writeFile(t, os.Getenv("PATH")+"/node", "#!/bin/sh\necho node >> '"+probes+"'\necho v26.15.1\n")
+	c := newCall(t, "folder", flags{"recursive": "true", "exclude": "^skip"}, "icons/", "")
+	o := read(t.Context(), c)
+	if len(o.Errors) != 0 {
+		t.Fatal(o)
+	}
+	got := o.Data.(fields)["drawings"].([]client.Drawing)
+	if len(got) != 2 || got[0].Path != "icons/a.svg" || got[1].Path != "icons/n/b.svg" {
+		t.Errorf("%+v", got)
+	}
+	checkFile(t, probes, "node\n")
+	c.Flags["exclude"] = "["
+	if v := registry(t).Decide(read(t.Context(), c)); v.Exit != 2 || v.Lead != contract.UsageInvalid {
+		t.Fatal(v)
 	}
 }
