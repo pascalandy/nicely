@@ -1,0 +1,330 @@
+format_version = 1
+contract_version = 1
+domain = "f2"
+
+[programs.f2]
+version = "2.3.1"
+probe = ["--version"]
+install = { brew = ["brew", "install", "f2"], go = ["go", "install", "-ldflags=-X=github.com/ayoisaiah/f2/v2/app.VersionString=v2.3.1", "github.com/ayoisaiah/f2/v2/cmd/f2@v2.3.1"] }
+
+[[errors]]
+code = "F2_OCCUPIED"
+exit = 2
+commands = ["f2 preview", "f2 rename", "f2 directories", "f2 csv", "f2 pair", "f2 move", "f2 clean", "f2 undo", "f2 resolve"]
+
+[[commands]]
+path = "f2"
+summary = "f2.summary"
+examples = ["ncly f2 preview photos IMG Trip", "ncly f2 rename photos IMG Trip --dry-run"]
+
+[[commands]]
+path = "f2 preview"
+summary = "f2.preview"
+examples = ["ncly f2 preview photos IMG Trip"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["f2"] }
+args = [
+  { name = "folder", required = true, summary = "f2.folder" },
+  { name = "find", required = true, summary = "f2.find" },
+  { name = "replacement", required = true, summary = "f2.replacement" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "changes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+
+[[commands]]
+path = "f2 rename"
+summary = "f2.rename"
+examples = ["ncly f2 rename photos IMG Trip --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["f2"] }
+modes = { dry_run = true }
+args = [
+  { name = "folder", required = true, summary = "f2.folder" },
+  { name = "find", required = true, summary = "f2.find" },
+  { name = "replacement", required = true, summary = "f2.replacement" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "changes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["count", "changes", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "f2 directories"
+summary = "f2.directories"
+examples = ["ncly f2 directories photos IMG Trip --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["f2"] }
+modes = { dry_run = true }
+args = [
+  { name = "folder", required = true, summary = "f2.folder" },
+  { name = "find", required = true, summary = "f2.find" },
+  { name = "replacement", required = true, summary = "f2.replacement" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "changes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["count", "changes", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "f2 csv"
+summary = "f2.csv"
+examples = ["ncly f2 csv names.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["f2"] }
+modes = { dry_run = true }
+args = [
+  { name = "mapping", required = true, summary = "f2.mapping" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "changes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["count", "changes", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "f2 pair"
+summary = "f2.pair"
+examples = ["ncly f2 pair photos IMG Trip --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["f2"] }
+modes = { dry_run = true }
+args = [
+  { name = "folder", required = true, summary = "f2.folder" },
+  { name = "find", required = true, summary = "f2.find" },
+  { name = "replacement", required = true, summary = "f2.replacement" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "changes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["count", "changes", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "f2 move"
+summary = "f2.move"
+examples = ["ncly f2 move photos IMG Trip archive --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["f2"] }
+modes = { dry_run = true }
+args = [
+  { name = "folder", required = true, summary = "f2.folder" },
+  { name = "find", required = true, summary = "f2.find" },
+  { name = "replacement", required = true, summary = "f2.replacement" },
+  { name = "destination", required = true, summary = "f2.destination" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "changes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["count", "changes", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "f2 clean"
+summary = "f2.clean"
+examples = ["ncly f2 clean photos archive --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["f2"] }
+modes = { dry_run = true }
+args = [
+  { name = "folder", required = true, summary = "f2.folder" },
+  { name = "destination", required = true, summary = "f2.destination" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "changes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["count", "changes", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "f2 undo"
+summary = "f2.undo"
+examples = ["ncly f2 undo changes.json --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["f2"] }
+modes = { dry_run = true }
+args = [
+  { name = "receipt", required = true, summary = "f2.receipt" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "changes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["count", "changes", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "f2 resolve"
+summary = "f2.resolve"
+examples = ["ncly f2 resolve photos IMG Trip --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["f2"] }
+modes = { dry_run = true }
+args = [
+  { name = "folder", required = true, summary = "f2.folder" },
+  { name = "find", required = true, summary = "f2.find" },
+  { name = "replacement", required = true, summary = "f2.replacement" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "changes"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["count", "changes", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+count = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { type = "object", required = ["from", "to", "sha256", "identity"], properties = { from = { type = "string" }, to = { type = "string" }, sha256 = { type = "string" }, identity = { type = "string" } } } }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

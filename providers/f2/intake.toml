@@ -1,0 +1,18 @@
+[[facts]]
+kind = "sourced"
+statement = "F2 by Ayooluwa Isaiah previews batch renames as JSON. Execution, CSV mapping, directory and pair modes, conflict resolution, moves, cleanup and undo change names. F2_DEFAULT_OPTS can enable execution."
+source = "sources/help.txt"
+revision = "2.3.1"
+read = "NO_COLOR=1 f2 --help, trailing spaces trimmed"
+
+[[facts]]
+kind = "inference"
+statement = "Use f2 only to plan. Apply with exclusive same-device renames and verify identities. Move empty directories to recovery instead of deleting them. Reverse an explicit digest-checked list instead of trusting working-directory history. Bound tuning to one folder, RE2 and safe replacement text. Do not forward overwrite, traversal, filters, metadata, sorting, formatting, output or environment options."
+
+[[experiments]]
+command = "f2 --json -f old -r new -- batch"
+result = "A JSON array contains source, target, base_dir, target_dir, is_dir and status ok. No match prints the search criteria didn't match any files. An occupied target exits 1 with conflict: resolve manually or use -F/--fix-conflicts."
+
+[[experiments]]
+command = "f2 --undo --exec --json"
+result = "Restores names even after edits through a hard link. Execution prints paths instead of a JSON plan. A symlink moves as a link. Refuse links and recheck before and after each exclusive move."

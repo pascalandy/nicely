@@ -2003,7 +2003,8 @@ command = "sudo pacman -S ripgrep-all"
 kind = "cli"
 collections = ["file"]
 evidence = "brew 261; list"
-status = "candidate"
+status = "distilled"
+provider = "f2"
 access = "open"
 
 [tool.f2.install.macos]
@@ -2012,7 +2013,7 @@ command = "brew install f2"
 
 [tool.f2.install.linux]
 with = "go"
-command = "go install github.com/ayoisaiah/f2/v2/cmd/f2@latest"
+command = "go install -ldflags=-X=github.com/ayoisaiah/f2/v2/app.VersionString=v2.3.1 github.com/ayoisaiah/f2/v2/cmd/f2@v2.3.1"
 
 [tool.rename]
 kind = "cli"

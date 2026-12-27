@@ -1,0 +1,172 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "f2"
+public_name = "f2"
+executable = "f2"
+version = "2.3.1"
+
+[[sources]]
+id = "f2-help"
+kind = "help"
+revision = "2.3.1"
+location = "sources/help.txt"
+sha256 = "b7d4ff3e8683282f3b9ff52f2fca64af1abab72e234a5ca6abd3c06ef2b70f16"
+items = ["preview", "rename", "csv", "directories", "pair", "move", "clean", "undo", "resolve", "help", "version"]
+
+[[jobs]]
+id = "preview"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rename"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "csv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "directories"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pair"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "clean"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "undo"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "resolve"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "preview"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = []
+target = "result"
+job = "preview"
+
+[[coverage]]
+id = "rename"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--exec"]
+target = "result"
+job = "rename"
+
+[[coverage]]
+id = "csv"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--csv"]
+target = "result"
+job = "csv"
+
+[[coverage]]
+id = "directories"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--only-dir"]
+target = "result"
+job = "directories"
+
+[[coverage]]
+id = "pair"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--pair"]
+target = "result"
+job = "pair"
+
+[[coverage]]
+id = "move"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--target-dir"]
+target = "result"
+job = "move"
+
+[[coverage]]
+id = "clean"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--clean"]
+target = "result"
+job = "clean"
+
+[[coverage]]
+id = "undo"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--undo"]
+target = "result"
+job = "undo"
+
+[[coverage]]
+id = "resolve"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--fix-conflicts"]
+target = "result"
+job = "resolve"
+
+[[coverage]]
+id = "help"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "f2-help"
+kind = "operation"
+source = "f2"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

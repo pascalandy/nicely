@@ -1,0 +1,95 @@
+["f2.summary"]
+description = "F2 summary text"
+other = "Preview and apply batch renames with f2"
+
+["f2.preview"]
+description = "F2 preview text"
+other = "Preview matching filenames without changing them"
+
+["f2.rename"]
+description = "F2 rename text"
+other = "Rename matching files in one folder"
+
+["f2.directories"]
+description = "F2 directories text"
+other = "Rename matching directories"
+
+["f2.csv"]
+description = "F2 csv text"
+other = "Rename paths from a two-column CSV file"
+
+["f2.pair"]
+description = "F2 pair text"
+other = "Rename files with matching stems together"
+
+["f2.move"]
+description = "F2 move text"
+other = "Rename files into another folder"
+
+["f2.clean"]
+description = "F2 clean text"
+other = "Move empty folders into a recovery folder"
+
+["f2.undo"]
+description = "F2 undo text"
+other = "Reverse a saved list of changes after checking contents"
+
+["f2.resolve"]
+description = "F2 resolve text"
+other = "Rename files and number conflicting names"
+
+["f2.folder"]
+description = "F2 folder text"
+other = "Folder to search"
+
+["f2.find"]
+description = "F2 find text"
+other = "RE2 expression to match"
+
+["f2.replacement"]
+description = "F2 replacement text"
+other = "Replacement text or capture reference"
+
+["f2.destination"]
+description = "F2 destination text"
+other = "Existing destination folder"
+
+["f2.mapping"]
+description = "F2 mapping text"
+other = "CSV file of original and new relative paths"
+
+["f2.receipt"]
+description = "F2 receipt text"
+other = "JSON file containing the changes array from a previous result"
+
+["f2.occupied"]
+description = "F2 occupied text"
+other = "A target name is already taken"
+
+["f2.free"]
+description = "F2 free text"
+other = "Choose distinct unused names or try f2 resolve for files"
+
+["f2.invalid"]
+description = "F2 invalid text"
+other = "Invalid path, pattern, mapping or changed input"
+
+["f2.fix"]
+description = "F2 fix text"
+other = "Use relative paths without links or parent steps and check the saved names and contents"
+
+["f2.failed"]
+description = "F2 failed text"
+other = "Could not verify the batch"
+
+["f2.inspect"]
+description = "F2 inspect text"
+other = "Inspect both names of each item before retrying because some may have moved"
+
+["f2.change"]
+description = "F2 change text"
+other = "{{.From}} → {{.To}}"
+
+["f2.count"]
+description = "F2 count text"
+other = "Changes: {{.Total}}"

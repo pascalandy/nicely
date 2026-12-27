@@ -1,0 +1,108 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "5aada9982b748961c846c0742c7f4bd1363554ecfb1b87c9e8d925a3639933c7"
+
+[[jobs]]
+id = "preview"
+source = "f2"
+flags = []
+class = "command"
+status = "implemented"
+wave = 1
+command = "f2 preview"
+owner = "codex"
+
+[[jobs]]
+id = "rename"
+source = "f2"
+flags = ["--exec"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "f2 rename"
+owner = "codex"
+
+[[jobs]]
+id = "csv"
+source = "f2"
+flags = ["--csv"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "f2 csv"
+owner = "codex"
+
+[[jobs]]
+id = "directories"
+source = "f2"
+flags = ["--only-dir"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "f2 directories"
+owner = "codex"
+
+[[jobs]]
+id = "pair"
+source = "f2"
+flags = ["--pair"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "f2 pair"
+owner = "codex"
+
+[[jobs]]
+id = "move"
+source = "f2"
+flags = ["--target-dir"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "f2 move"
+owner = "codex"
+
+[[jobs]]
+id = "clean"
+source = "f2"
+flags = ["--clean"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "f2 clean"
+owner = "codex"
+
+[[jobs]]
+id = "undo"
+source = "f2"
+flags = ["--undo"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "f2 undo"
+owner = "codex"
+
+[[jobs]]
+id = "resolve"
+source = "f2"
+flags = ["--fix-conflicts"]
+class = "command"
+status = "implemented"
+wave = 1
+command = "f2 resolve"
+owner = "codex"
+
+[[jobs]]
+id = "help"
+source = "f2"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "f2"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

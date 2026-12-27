@@ -1,0 +1,535 @@
+{
+  "Fixtures": {
+    "batch/old.txt": "YWxwaGE=",
+    "batch/old.jpg": "YmV0YQ==",
+    "conflict/old.txt": "YWxwaGE=",
+    "conflict/new.txt": "a2VwdA==",
+    "folders/old/": "",
+    "archive/": "",
+    "map.csv": "YmF0Y2gvb2xkLnR4dCxiYXRjaC9tYXBwZWQudHh0Cg==",
+    "undo.json": "W3sidG8iOiAiYmF0Y2gvb2xkLnR4dCIsICJmcm9tIjogImJhdGNoL29yaWdpbmFsLnR4dCIsICJzaGEyNTYiOiAiOGVkM2Y2YWQ2ODViOTU5ZWFkNzAyMjUxOGUxYWY3NmNkODE2ZjhlOGVjN2NjZGRhMWVkNDAxOGU4ZjIyMjNmOCJ9XQ=="
+  },
+  "Cases": [
+    {
+      "ID": "f2",
+      "Assertions": [
+        {
+          "Job": "preview",
+          "ID": "preview",
+          "Args": [
+            "preview",
+            "batch",
+            "old",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "batch/new.txt": {
+                "Exists": false
+              },
+              "batch/old.jpg": {
+                "Exists": true,
+                "Same": true
+              },
+              "batch/new.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "rename",
+          "ID": "rename",
+          "Args": [
+            "rename",
+            "batch",
+            "old",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": false
+              },
+              "batch/new.txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              },
+              "batch/old.jpg": {
+                "Exists": false
+              },
+              "batch/new.jpg": {
+                "Exists": true,
+                "Prefix": "62657461"
+              }
+            }
+          }
+        },
+        {
+          "Job": "rename",
+          "ID": "rename-dry",
+          "Args": [
+            "rename",
+            "batch",
+            "old",
+            "new",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "batch/new.txt": {
+                "Exists": false
+              },
+              "batch/old.jpg": {
+                "Exists": true,
+                "Same": true
+              },
+              "batch/new.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pair",
+          "ID": "pair",
+          "Args": [
+            "pair",
+            "batch",
+            "old",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": false
+              },
+              "batch/new.txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              },
+              "batch/old.jpg": {
+                "Exists": false
+              },
+              "batch/new.jpg": {
+                "Exists": true,
+                "Prefix": "62657461"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pair",
+          "ID": "pair-dry",
+          "Args": [
+            "pair",
+            "batch",
+            "old",
+            "new",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "batch/new.txt": {
+                "Exists": false
+              },
+              "batch/old.jpg": {
+                "Exists": true,
+                "Same": true
+              },
+              "batch/new.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move",
+          "Args": [
+            "move",
+            "batch",
+            "old",
+            "new",
+            "archive",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": false
+              },
+              "archive/new.txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              },
+              "batch/old.jpg": {
+                "Exists": false
+              },
+              "archive/new.jpg": {
+                "Exists": true,
+                "Prefix": "62657461"
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-dry",
+          "Args": [
+            "move",
+            "batch",
+            "old",
+            "new",
+            "archive",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "archive/new.txt": {
+                "Exists": false
+              },
+              "batch/old.jpg": {
+                "Exists": true,
+                "Same": true
+              },
+              "archive/new.jpg": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "directories",
+          "ID": "directories",
+          "Args": [
+            "directories",
+            "folders",
+            "old",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "folders/old/": {
+                "Exists": false
+              },
+              "folders/new/": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "directories",
+          "ID": "directories-dry",
+          "Args": [
+            "directories",
+            "folders",
+            "old",
+            "new",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "folders/old/": {
+                "Exists": true
+              },
+              "folders/new/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "clean",
+          "Args": [
+            "clean",
+            "folders",
+            "archive",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "folders/old/": {
+                "Exists": false
+              },
+              "archive/old/": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "clean-dry",
+          "Args": [
+            "clean",
+            "folders",
+            "archive",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "folders/old/": {
+                "Exists": true
+              },
+              "archive/old/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "csv",
+          "ID": "csv",
+          "Args": [
+            "csv",
+            "map.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": false
+              },
+              "batch/mapped.txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              }
+            }
+          }
+        },
+        {
+          "Job": "csv",
+          "ID": "csv-dry",
+          "Args": [
+            "csv",
+            "map.csv",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "batch/mapped.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "undo",
+          "ID": "undo",
+          "Args": [
+            "undo",
+            "undo.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": false
+              },
+              "batch/original.txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              }
+            }
+          }
+        },
+        {
+          "Job": "undo",
+          "ID": "undo-dry",
+          "Args": [
+            "undo",
+            "undo.json",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "batch/old.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "batch/original.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "resolve",
+          "ID": "resolve",
+          "Args": [
+            "resolve",
+            "conflict",
+            "old",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "conflict/old.txt": {
+                "Exists": false
+              },
+              "conflict/new(1).txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              }
+            }
+          }
+        },
+        {
+          "Job": "resolve",
+          "ID": "resolve-dry",
+          "Args": [
+            "resolve",
+            "conflict",
+            "old",
+            "new",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "conflict/old.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "conflict/new(1).txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "rename",
+          "ID": "occupied",
+          "Args": [
+            "rename",
+            "conflict",
+            "old",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "F2_OCCUPIED"
+          }
+        },
+        {
+          "Job": "rename",
+          "ID": "missing",
+          "Args": [
+            "rename",
+            "absent",
+            "old",
+            "new",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}
