@@ -1,0 +1,11 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "70d6eb928248066099a6114d118057f241a032c5e73336d0549b679bf00df40a"
+request = "all"
+previous_sha256 = "9954e5dd7df611583cc46eff1ad1707cd2c37be6465d34ee238f75b7a7e3777e"
+approval = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["columns", "cut", "drop", "trim", "format", "asv", "filter", "regex", "match-file", "exclude", "join", "left", "right", "outer", "stack", "group", "sort", "reverse", "look", "json", "keyed", "stream", "geojson", "convert", "sheets", "sheet", "workbook", "check", "length", "empty", "normalize", "fill", "merge", "omit", "stats", "report", "count", "type", "nulls", "non-nulls", "unique", "min", "max", "sum", "mean", "median", "stdev", "len", "max-precision", "freq", "schema", "query", "create", "insert", "export", "ndjson", "from-geojson", "fixed", "from-key", "parallel", "dialect", "groups", "delimit", "number", "any", "headerless", "bom"]

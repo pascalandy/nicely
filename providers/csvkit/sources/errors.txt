@@ -1,0 +1,25 @@
+ColumnIdentifierError: Column 'missing' is invalid. It is neither an integer nor a column name. Column names are: 'city', 'n', 'lat', 'lon'
+line_number,msg,a,b
+1,"Expected 2 columns, found 1 columns",1
+csvgrep -c city -r [ a.csv 1 PatternError: unterminated character set at position 0
+csvjson -k a dup.csv 1 ValueError: Value x is not unique in the key column.
+csvsql --query SELECT * FROM nope a.csv 1 OperationalError: (sqlite3.OperationalError) no such table: nope
+[SQL: SELECT * FROM nope]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+csvsql --query SELECT bogus FROM a a.csv 1 OperationalError: (sqlite3.OperationalError) no such column: bogus
+[SQL: SELECT bogus FROM a]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+in2csv missing.json 1 JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+in2csv bad.xlsx 1 BadZipFile: File is not a zip file
+in2csv --sheet absent book.xlsx 1 KeyError: 'Worksheet absent does not exist.'
+csvcut latin.csv 1 Your file is not "utf-8-sig" encoded. Please specify the correct encoding with the --encoding flag. Use the -v flag to see the complete error.
+csvcut short.csv 0 a,b
+1,
+2,3
+csvcut empty.csv 0 
+csvcut -C 1-4 a.csv 0 
+csvclean --empty-columns short.csv 0 a,b
+OperationalError: (sqlite3.OperationalError) near "FROM": syntax error
+[SQL: SELECT FROM a]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+csvsql --query "SELECT FROM a" a.csv

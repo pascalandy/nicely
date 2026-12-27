@@ -1,0 +1,1706 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "csvkit"
+executable = "csvcut"
+public_name = "csvkit"
+version = "2.2.0"
+
+[[programs]]
+executable = "csvclean"
+version = "2.2.0"
+
+[[sources]]
+id = "csvclean"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvclean.txt"
+sha256 = "56918b4f999abe08ad81cbd4be11057a710dafddd2587dd56df0a4bebd8b80d3"
+items = ["check", "length", "empty", "normalize", "fill", "merge", "omit", "csvclean-help", "csvclean-version"]
+
+[[sources]]
+id = "csvcut"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvcut.txt"
+sha256 = "a6678de409efbe08bf2e7f7fc841c50b4c83ce97ff948f74024486fabb28e531"
+items = ["columns", "cut", "drop", "trim", "csvcut-help", "csvcut-version", "number"]
+
+[[programs]]
+executable = "csvformat"
+version = "2.2.0"
+
+[[sources]]
+id = "csvformat"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvformat.txt"
+sha256 = "522fe104ae0d3b783348b2e2057ae7c2b6dcb386ebcb3ea4521fdf128ef137b2"
+items = ["format", "asv", "csvformat-help", "csvformat-version", "delimit", "headerless", "bom", "delimit-quote", "delimit-quoting", "delimit-escape", "delimit-no-doublequote", "delimit-terminator"]
+
+[[programs]]
+executable = "csvgrep"
+version = "2.2.0"
+
+[[sources]]
+id = "csvgrep"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvgrep.txt"
+sha256 = "87f3d6f0190839bf726ee5d9fd3b67270bdaf773ffb9dc92156504a8bb052a3d"
+items = ["filter", "regex", "match-file", "exclude", "csvgrep-names", "csvgrep-help", "csvgrep-version", "any"]
+
+[[programs]]
+executable = "csvjoin"
+version = "2.2.0"
+
+[[sources]]
+id = "csvjoin"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvjoin.txt"
+sha256 = "786ae13459c360e5716681a0da4f50d4efd272bb09a19bc1d9776bf2d1d14fca"
+items = ["join", "left", "right", "outer", "csvjoin-help", "csvjoin-version", "parallel"]
+
+[[programs]]
+executable = "csvjson"
+version = "2.2.0"
+
+[[sources]]
+id = "csvjson"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvjson.txt"
+sha256 = "bfa591147ff79d5ce68c1f6571be5dd0d14471a1ba6ec95814511730e41cb18d"
+items = ["json", "keyed", "stream", "geojson", "csvjson-help", "csvjson-version", "json-infer"]
+
+[[programs]]
+executable = "csvlook"
+version = "2.2.0"
+
+[[sources]]
+id = "csvlook"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvlook.txt"
+sha256 = "f8c552ddd2dae10b69870adfb124fcfca6425cf6b6ceeaa77fdefebfde13b55c"
+items = ["look", "csvlook-help", "csvlook-version"]
+
+[[sources]]
+id = "csvpy"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvpy.txt"
+sha256 = "60e695f137c5628e90fee515fb8dd26666afd2bed01b4f7677f9dc8c07a0d684"
+items = ["shell", "csvpy-help", "csvpy-version"]
+
+[[programs]]
+executable = "csvsort"
+version = "2.2.0"
+
+[[sources]]
+id = "csvsort"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvsort.txt"
+sha256 = "10b5dc242f1769d1cfaabea180a0d1f5875f79eabd52cf6da7231c8374363868"
+items = ["sort", "reverse", "csvsort-names", "csvsort-help", "csvsort-version"]
+
+[[programs]]
+executable = "csvsql"
+version = "2.2.0"
+
+[[sources]]
+id = "csvsql"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvsql.txt"
+sha256 = "43f9024519986c3d9f3f803198fe5cc23e5bfa6c8878bf0a2cb0309b1aa77200"
+items = ["schema", "query", "create", "insert", "csvsql-server", "csvsql-help", "csvsql-version", "dialect", "query-infer", "insert-infer"]
+
+[[programs]]
+executable = "csvstack"
+version = "2.2.0"
+
+[[sources]]
+id = "csvstack"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvstack.txt"
+sha256 = "0073fc8290f638445aa23bf60c55338c4ee7cc121cf09a5cd4f051e284a0d2a4"
+items = ["stack", "group", "csvstack-help", "csvstack-version", "groups"]
+
+[[programs]]
+executable = "csvstat"
+version = "2.2.0"
+
+[[sources]]
+id = "csvstat"
+kind = "help"
+revision = "2.2.0"
+location = "sources/csvstat.txt"
+sha256 = "7cd6d879338b5ca6f7810ec2942be88f6f66a24d9cbe705886aee0f2afd031a6"
+items = ["stats", "report", "count", "type", "nulls", "non-nulls", "unique", "min", "max", "sum", "mean", "median", "stdev", "len", "max-precision", "freq", "csvstat-names", "csvstat-help", "csvstat-version"]
+
+[[programs]]
+executable = "in2csv"
+version = "2.2.0"
+
+[[sources]]
+id = "in2csv"
+kind = "help"
+revision = "2.2.0"
+location = "sources/in2csv.txt"
+sha256 = "b9cbdf5a501f2c1f681291e0c02575c08b993d0b28268ea326f5a960d5c2ea0e"
+items = ["convert", "sheets", "sheet", "workbook", "in2csv-help", "in2csv-version", "ndjson", "from-geojson", "fixed", "from-key"]
+
+[[programs]]
+executable = "sql2csv"
+version = "2.2.0"
+
+[[sources]]
+id = "sql2csv"
+kind = "help"
+revision = "2.2.0"
+location = "sources/sql2csv.txt"
+sha256 = "5e620dd8752b7953bdb6ae9fcefc7b51cad1a3c6f06cef095ef5dd0c761cbbda"
+items = ["export", "sql2csv-server", "sql2csv-help", "sql2csv-version"]
+
+[[jobs]]
+id = "columns"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "columns"
+source_id = "csvcut"
+kind = "operation"
+source = "csvcut"
+flags = ["--names"]
+target = "result"
+job = "columns"
+
+[[jobs]]
+id = "cut"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "cut"
+source_id = "csvcut"
+kind = "operation"
+source = "csvcut"
+flags = ["--columns"]
+target = "result"
+job = "cut"
+
+[[jobs]]
+id = "drop"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "drop"
+source_id = "csvcut"
+kind = "operation"
+source = "csvcut"
+flags = ["--not-columns"]
+target = "result"
+job = "drop"
+
+[[jobs]]
+id = "trim"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "trim"
+source_id = "csvcut"
+kind = "operation"
+source = "csvcut"
+flags = ["--delete-empty-rows"]
+target = "result"
+job = "trim"
+
+[[jobs]]
+id = "format"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "format"
+source_id = "csvformat"
+kind = "operation"
+source = "csvformat"
+flags = ["--out-tabs"]
+target = "result"
+job = "format"
+
+[[jobs]]
+id = "asv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "asv"
+source_id = "csvformat"
+kind = "operation"
+source = "csvformat"
+flags = ["--out-asv"]
+target = "result"
+job = "asv"
+
+[[jobs]]
+id = "filter"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "filter"
+source_id = "csvgrep"
+kind = "operation"
+source = "csvgrep"
+flags = ["--columns", "--match"]
+target = "result"
+job = "filter"
+
+[[jobs]]
+id = "regex"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "regex"
+source_id = "csvgrep"
+kind = "operation"
+source = "csvgrep"
+flags = ["--columns", "--regex"]
+target = "result"
+job = "regex"
+
+[[jobs]]
+id = "match-file"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "match-file"
+source_id = "csvgrep"
+kind = "operation"
+source = "csvgrep"
+flags = ["--columns", "--file"]
+target = "result"
+job = "match-file"
+
+[[jobs]]
+id = "exclude"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "exclude"
+source_id = "csvgrep"
+kind = "operation"
+source = "csvgrep"
+flags = ["--columns", "--match", "--invert-match"]
+target = "result"
+job = "exclude"
+
+[[jobs]]
+id = "join"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "join"
+source_id = "csvjoin"
+kind = "operation"
+source = "csvjoin"
+flags = ["--columns"]
+target = "result"
+job = "join"
+
+[[jobs]]
+id = "left"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "left"
+source_id = "csvjoin"
+kind = "operation"
+source = "csvjoin"
+flags = ["--left", "--columns"]
+target = "result"
+job = "left"
+
+[[jobs]]
+id = "right"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "right"
+source_id = "csvjoin"
+kind = "operation"
+source = "csvjoin"
+flags = ["--right", "--columns"]
+target = "result"
+job = "right"
+
+[[jobs]]
+id = "outer"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "outer"
+source_id = "csvjoin"
+kind = "operation"
+source = "csvjoin"
+flags = ["--outer", "--columns"]
+target = "result"
+job = "outer"
+
+[[jobs]]
+id = "stack"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "stack"
+source_id = "csvstack"
+kind = "operation"
+source = "csvstack"
+flags = []
+target = "result"
+job = "stack"
+
+[[jobs]]
+id = "group"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "group"
+source_id = "csvstack"
+kind = "operation"
+source = "csvstack"
+flags = ["--filenames"]
+target = "result"
+job = "group"
+
+[[jobs]]
+id = "sort"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "sort"
+source_id = "csvsort"
+kind = "operation"
+source = "csvsort"
+flags = ["--columns"]
+target = "result"
+job = "sort"
+
+[[jobs]]
+id = "reverse"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "reverse"
+source_id = "csvsort"
+kind = "operation"
+source = "csvsort"
+flags = ["--columns", "--reverse"]
+target = "result"
+job = "reverse"
+
+[[jobs]]
+id = "look"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "look"
+source_id = "csvlook"
+kind = "operation"
+source = "csvlook"
+flags = []
+target = "result"
+job = "look"
+
+[[jobs]]
+id = "json"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "json"
+source_id = "csvjson"
+kind = "operation"
+source = "csvjson"
+flags = []
+target = "result"
+job = "json"
+
+[[coverage]]
+id = "json-infer"
+source_id = "csvjson"
+kind = "flag"
+source = "csvjson"
+flags = ["--no-inference"]
+target = "parameter"
+job = "json"
+name = "infer"
+assertion = "json-infer"
+
+[[jobs]]
+id = "keyed"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "keyed"
+source_id = "csvjson"
+kind = "operation"
+source = "csvjson"
+flags = ["--key"]
+target = "result"
+job = "keyed"
+
+[[jobs]]
+id = "stream"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "stream"
+source_id = "csvjson"
+kind = "operation"
+source = "csvjson"
+flags = ["--stream"]
+target = "result"
+job = "stream"
+
+[[jobs]]
+id = "geojson"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "geojson"
+source_id = "csvjson"
+kind = "operation"
+source = "csvjson"
+flags = ["--lat", "--lon"]
+target = "result"
+job = "geojson"
+
+[[jobs]]
+id = "convert"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "convert"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = []
+target = "result"
+job = "convert"
+
+[[jobs]]
+id = "sheets"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "sheets"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = ["--names"]
+target = "result"
+job = "sheets"
+
+[[jobs]]
+id = "sheet"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "sheet"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = ["--sheet"]
+target = "result"
+job = "sheet"
+
+[[jobs]]
+id = "workbook"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "workbook"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = ["--write-sheets"]
+target = "result"
+job = "workbook"
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "check"
+source_id = "csvclean"
+kind = "operation"
+source = "csvclean"
+flags = ["--enable-all-checks"]
+target = "result"
+job = "check"
+
+[[jobs]]
+id = "length"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "length"
+source_id = "csvclean"
+kind = "operation"
+source = "csvclean"
+flags = ["--length-mismatch"]
+target = "result"
+job = "length"
+
+[[jobs]]
+id = "empty"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "empty"
+source_id = "csvclean"
+kind = "operation"
+source = "csvclean"
+flags = ["--empty-columns"]
+target = "result"
+job = "empty"
+
+[[jobs]]
+id = "normalize"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "normalize"
+source_id = "csvclean"
+kind = "operation"
+source = "csvclean"
+flags = ["--header-normalize-space"]
+target = "result"
+job = "normalize"
+
+[[jobs]]
+id = "fill"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "fill"
+source_id = "csvclean"
+kind = "operation"
+source = "csvclean"
+flags = ["--fill-short-rows"]
+target = "result"
+job = "fill"
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "merge"
+source_id = "csvclean"
+kind = "operation"
+source = "csvclean"
+flags = ["--join-short-rows"]
+target = "result"
+job = "merge"
+
+[[jobs]]
+id = "omit"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "omit"
+source_id = "csvclean"
+kind = "operation"
+source = "csvclean"
+flags = ["--length-mismatch", "--omit-error-rows"]
+target = "result"
+job = "omit"
+
+[[jobs]]
+id = "stats"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "stats"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--json"]
+target = "result"
+job = "stats"
+
+[[jobs]]
+id = "report"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "report"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--csv"]
+target = "result"
+job = "report"
+
+[[jobs]]
+id = "count"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "count"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--count"]
+target = "result"
+job = "count"
+
+[[jobs]]
+id = "type"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "type"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--type", "--columns"]
+target = "result"
+job = "type"
+
+[[jobs]]
+id = "nulls"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "nulls"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--nulls", "--columns"]
+target = "result"
+job = "nulls"
+
+[[jobs]]
+id = "non-nulls"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "non-nulls"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--non-nulls", "--columns"]
+target = "result"
+job = "non-nulls"
+
+[[jobs]]
+id = "unique"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "unique"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--unique", "--columns"]
+target = "result"
+job = "unique"
+
+[[jobs]]
+id = "min"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "min"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--min", "--columns"]
+target = "result"
+job = "min"
+
+[[jobs]]
+id = "max"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "max"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--max", "--columns"]
+target = "result"
+job = "max"
+
+[[jobs]]
+id = "sum"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "sum"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--sum", "--columns"]
+target = "result"
+job = "sum"
+
+[[jobs]]
+id = "mean"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "mean"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--mean", "--columns"]
+target = "result"
+job = "mean"
+
+[[jobs]]
+id = "median"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "median"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--median", "--columns"]
+target = "result"
+job = "median"
+
+[[jobs]]
+id = "stdev"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "stdev"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--stdev", "--columns"]
+target = "result"
+job = "stdev"
+
+[[jobs]]
+id = "len"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "len"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--len", "--columns"]
+target = "result"
+job = "len"
+
+[[jobs]]
+id = "max-precision"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "max-precision"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--max-precision", "--columns"]
+target = "result"
+job = "max-precision"
+
+[[jobs]]
+id = "freq"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "freq"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--freq", "--columns"]
+target = "result"
+job = "freq"
+
+[[jobs]]
+id = "schema"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "schema"
+source_id = "csvsql"
+kind = "operation"
+source = "csvsql"
+flags = []
+target = "result"
+job = "schema"
+
+[[jobs]]
+id = "query"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "query"
+source_id = "csvsql"
+kind = "operation"
+source = "csvsql"
+flags = ["--tables", "--query"]
+target = "result"
+job = "query"
+
+[[coverage]]
+id = "query-infer"
+source_id = "csvsql"
+kind = "flag"
+source = "csvsql"
+flags = ["--tables", "--query", "--no-inference"]
+target = "parameter"
+job = "query"
+name = "infer"
+assertion = "query-infer"
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "create"
+source_id = "csvsql"
+kind = "operation"
+source = "csvsql"
+flags = ["--db", "--tables"]
+target = "result"
+job = "create"
+
+[[jobs]]
+id = "insert"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "insert"
+source_id = "csvsql"
+kind = "operation"
+source = "csvsql"
+flags = ["--db", "--tables", "--insert"]
+target = "result"
+job = "insert"
+
+[[coverage]]
+id = "insert-infer"
+source_id = "csvsql"
+kind = "flag"
+source = "csvsql"
+flags = ["--db", "--tables", "--insert", "--no-inference"]
+target = "parameter"
+job = "insert"
+name = "infer"
+assertion = "insert-infer"
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "export"
+source_id = "sql2csv"
+kind = "operation"
+source = "sql2csv"
+flags = ["--db", "--query"]
+target = "result"
+job = "export"
+
+[[jobs]]
+id = "csvsql-server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "csvsql-server"
+source_id = "csvsql"
+kind = "operation"
+source = "csvsql"
+flags = ["--db"]
+target = "exclusion"
+job = "csvsql-server"
+
+[[jobs]]
+id = "sql2csv-server"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "sql2csv-server"
+source_id = "sql2csv"
+kind = "operation"
+source = "sql2csv"
+flags = ["--db"]
+target = "exclusion"
+job = "sql2csv-server"
+
+[[jobs]]
+id = "shell"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "shell"
+source_id = "csvpy"
+kind = "operation"
+source = "csvpy"
+flags = []
+target = "exclusion"
+job = "shell"
+
+[[jobs]]
+id = "csvgrep-names"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "csvgrep-names"
+source_id = "csvgrep"
+kind = "operation"
+source = "csvgrep"
+flags = ["--names"]
+target = "exclusion"
+job = "csvgrep-names"
+
+[[jobs]]
+id = "csvsort-names"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "csvsort-names"
+source_id = "csvsort"
+kind = "operation"
+source = "csvsort"
+flags = ["--names"]
+target = "exclusion"
+job = "csvsort-names"
+
+[[jobs]]
+id = "csvstat-names"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "csvstat-names"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--names"]
+target = "exclusion"
+job = "csvstat-names"
+
+[[jobs]]
+id = "csvclean-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvclean-help"
+source_id = "csvclean"
+kind = "operation"
+source = "csvclean"
+flags = ["--help"]
+target = "exclusion"
+job = "csvclean-help"
+
+[[jobs]]
+id = "csvclean-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvclean-version"
+source_id = "csvclean"
+kind = "operation"
+source = "csvclean"
+flags = ["--version"]
+target = "exclusion"
+job = "csvclean-version"
+
+[[jobs]]
+id = "csvcut-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvcut-help"
+source_id = "csvcut"
+kind = "operation"
+source = "csvcut"
+flags = ["--help"]
+target = "exclusion"
+job = "csvcut-help"
+
+[[jobs]]
+id = "csvcut-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvcut-version"
+source_id = "csvcut"
+kind = "operation"
+source = "csvcut"
+flags = ["--version"]
+target = "exclusion"
+job = "csvcut-version"
+
+[[jobs]]
+id = "csvformat-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvformat-help"
+source_id = "csvformat"
+kind = "operation"
+source = "csvformat"
+flags = ["--help"]
+target = "exclusion"
+job = "csvformat-help"
+
+[[jobs]]
+id = "csvformat-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvformat-version"
+source_id = "csvformat"
+kind = "operation"
+source = "csvformat"
+flags = ["--version"]
+target = "exclusion"
+job = "csvformat-version"
+
+[[jobs]]
+id = "csvgrep-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvgrep-help"
+source_id = "csvgrep"
+kind = "operation"
+source = "csvgrep"
+flags = ["--help"]
+target = "exclusion"
+job = "csvgrep-help"
+
+[[jobs]]
+id = "csvgrep-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvgrep-version"
+source_id = "csvgrep"
+kind = "operation"
+source = "csvgrep"
+flags = ["--version"]
+target = "exclusion"
+job = "csvgrep-version"
+
+[[jobs]]
+id = "csvjoin-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvjoin-help"
+source_id = "csvjoin"
+kind = "operation"
+source = "csvjoin"
+flags = ["--help"]
+target = "exclusion"
+job = "csvjoin-help"
+
+[[jobs]]
+id = "csvjoin-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvjoin-version"
+source_id = "csvjoin"
+kind = "operation"
+source = "csvjoin"
+flags = ["--version"]
+target = "exclusion"
+job = "csvjoin-version"
+
+[[jobs]]
+id = "csvjson-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvjson-help"
+source_id = "csvjson"
+kind = "operation"
+source = "csvjson"
+flags = ["--help"]
+target = "exclusion"
+job = "csvjson-help"
+
+[[jobs]]
+id = "csvjson-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvjson-version"
+source_id = "csvjson"
+kind = "operation"
+source = "csvjson"
+flags = ["--version"]
+target = "exclusion"
+job = "csvjson-version"
+
+[[jobs]]
+id = "csvlook-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvlook-help"
+source_id = "csvlook"
+kind = "operation"
+source = "csvlook"
+flags = ["--help"]
+target = "exclusion"
+job = "csvlook-help"
+
+[[jobs]]
+id = "csvlook-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvlook-version"
+source_id = "csvlook"
+kind = "operation"
+source = "csvlook"
+flags = ["--version"]
+target = "exclusion"
+job = "csvlook-version"
+
+[[jobs]]
+id = "csvpy-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvpy-help"
+source_id = "csvpy"
+kind = "operation"
+source = "csvpy"
+flags = ["--help"]
+target = "exclusion"
+job = "csvpy-help"
+
+[[jobs]]
+id = "csvpy-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvpy-version"
+source_id = "csvpy"
+kind = "operation"
+source = "csvpy"
+flags = ["--version"]
+target = "exclusion"
+job = "csvpy-version"
+
+[[jobs]]
+id = "csvsort-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvsort-help"
+source_id = "csvsort"
+kind = "operation"
+source = "csvsort"
+flags = ["--help"]
+target = "exclusion"
+job = "csvsort-help"
+
+[[jobs]]
+id = "csvsort-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvsort-version"
+source_id = "csvsort"
+kind = "operation"
+source = "csvsort"
+flags = ["--version"]
+target = "exclusion"
+job = "csvsort-version"
+
+[[jobs]]
+id = "csvsql-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvsql-help"
+source_id = "csvsql"
+kind = "operation"
+source = "csvsql"
+flags = ["--help"]
+target = "exclusion"
+job = "csvsql-help"
+
+[[jobs]]
+id = "csvsql-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvsql-version"
+source_id = "csvsql"
+kind = "operation"
+source = "csvsql"
+flags = ["--version"]
+target = "exclusion"
+job = "csvsql-version"
+
+[[jobs]]
+id = "csvstack-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvstack-help"
+source_id = "csvstack"
+kind = "operation"
+source = "csvstack"
+flags = ["--help"]
+target = "exclusion"
+job = "csvstack-help"
+
+[[jobs]]
+id = "csvstack-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvstack-version"
+source_id = "csvstack"
+kind = "operation"
+source = "csvstack"
+flags = ["--version"]
+target = "exclusion"
+job = "csvstack-version"
+
+[[jobs]]
+id = "csvstat-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvstat-help"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--help"]
+target = "exclusion"
+job = "csvstat-help"
+
+[[jobs]]
+id = "csvstat-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "csvstat-version"
+source_id = "csvstat"
+kind = "operation"
+source = "csvstat"
+flags = ["--version"]
+target = "exclusion"
+job = "csvstat-version"
+
+[[jobs]]
+id = "in2csv-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "in2csv-help"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = ["--help"]
+target = "exclusion"
+job = "in2csv-help"
+
+[[jobs]]
+id = "in2csv-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "in2csv-version"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = ["--version"]
+target = "exclusion"
+job = "in2csv-version"
+
+[[jobs]]
+id = "sql2csv-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "sql2csv-help"
+source_id = "sql2csv"
+kind = "operation"
+source = "sql2csv"
+flags = ["--help"]
+target = "exclusion"
+job = "sql2csv-help"
+
+[[jobs]]
+id = "sql2csv-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "sql2csv-version"
+source_id = "sql2csv"
+kind = "operation"
+source = "sql2csv"
+flags = ["--version"]
+target = "exclusion"
+job = "sql2csv-version"
+
+[[jobs]]
+id = "ndjson"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "ndjson"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = ["--format=ndjson"]
+target = "result"
+job = "ndjson"
+
+[[jobs]]
+id = "from-geojson"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "from-geojson"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = ["--format=geojson"]
+target = "result"
+job = "from-geojson"
+
+[[jobs]]
+id = "fixed"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "fixed"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = ["--format=fixed", "--schema"]
+target = "result"
+job = "fixed"
+
+[[jobs]]
+id = "from-key"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "from-key"
+source_id = "in2csv"
+kind = "operation"
+source = "in2csv"
+flags = ["--format=json", "--key"]
+target = "result"
+job = "from-key"
+
+[[jobs]]
+id = "parallel"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "parallel"
+source_id = "csvjoin"
+kind = "operation"
+source = "csvjoin"
+flags = []
+target = "result"
+job = "parallel"
+
+[[jobs]]
+id = "dialect"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "dialect"
+source_id = "csvsql"
+kind = "operation"
+source = "csvsql"
+flags = ["--dialect"]
+target = "result"
+job = "dialect"
+
+[[jobs]]
+id = "groups"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "groups"
+source_id = "csvstack"
+kind = "operation"
+source = "csvstack"
+flags = ["--groups"]
+target = "result"
+job = "groups"
+
+[[jobs]]
+id = "delimit"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "delimit"
+source_id = "csvformat"
+kind = "operation"
+source = "csvformat"
+flags = ["--out-delimiter"]
+target = "result"
+job = "delimit"
+
+[[coverage]]
+id = "delimit-quote"
+source_id = "csvformat"
+kind = "flag"
+source = "csvformat"
+flags = ["--out-delimiter", "--out-quotechar"]
+target = "parameter"
+job = "delimit"
+name = "quote"
+assertion = "delimit-quote"
+
+[[coverage]]
+id = "delimit-quoting"
+source_id = "csvformat"
+kind = "flag"
+source = "csvformat"
+flags = ["--out-delimiter", "--out-quoting"]
+target = "parameter"
+job = "delimit"
+name = "quoting"
+assertion = "delimit-quoting"
+
+[[coverage]]
+id = "delimit-escape"
+source_id = "csvformat"
+kind = "flag"
+source = "csvformat"
+flags = ["--out-delimiter", "--out-escapechar"]
+target = "parameter"
+job = "delimit"
+name = "escape"
+assertion = "delimit-escape"
+
+[[coverage]]
+id = "delimit-no-doublequote"
+source_id = "csvformat"
+kind = "flag"
+source = "csvformat"
+flags = ["--out-delimiter", "--out-no-doublequote"]
+target = "parameter"
+job = "delimit"
+name = "no-doublequote"
+assertion = "delimit-no-doublequote"
+
+[[coverage]]
+id = "delimit-terminator"
+source_id = "csvformat"
+kind = "flag"
+source = "csvformat"
+flags = ["--out-delimiter", "--out-lineterminator"]
+target = "parameter"
+job = "delimit"
+name = "terminator"
+assertion = "delimit-terminator"
+
+[[jobs]]
+id = "number"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "number"
+source_id = "csvcut"
+kind = "operation"
+source = "csvcut"
+flags = ["--linenumbers"]
+target = "result"
+job = "number"
+
+[[jobs]]
+id = "any"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "any"
+source_id = "csvgrep"
+kind = "operation"
+source = "csvgrep"
+flags = ["--columns", "--match", "--any-match"]
+target = "result"
+job = "any"
+
+[[jobs]]
+id = "headerless"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "headerless"
+source_id = "csvformat"
+kind = "operation"
+source = "csvformat"
+flags = ["--skip-header"]
+target = "result"
+job = "headerless"
+
+[[jobs]]
+id = "bom"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "bom"
+source_id = "csvformat"
+kind = "operation"
+source = "csvformat"
+flags = ["--add-bom"]
+target = "result"
+job = "bom"

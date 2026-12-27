@@ -1,0 +1,475 @@
+["csvkit.summary"]
+description = "CSVKit summary"
+other = "Clean, join, convert and analyze local tabular data"
+
+["csvkit.error"]
+description = "CSVKit error"
+other = "The input or column selection is invalid."
+
+["csvkit.hint"]
+description = "CSVKit hint"
+other = "Use a regular local file, valid column names and a single SELECT for queries."
+
+["csvkit.runtime"]
+description = "CSVKit runtime"
+other = "csvkit could not produce the requested result."
+
+["csvkit.retry"]
+description = "CSVKit retry"
+other = "Check the file format and the installed csvkit version."
+
+["csvkit.plan"]
+description = "CSVKit plan"
+other = "Would write {{.Path}}"
+
+["csvkit.done"]
+description = "CSVKit done"
+other = "Wrote {{.Path}}"
+
+["csvkit.result"]
+description = "CSVKit result"
+other = "{{.Result}}"
+
+["csvkit.force"]
+description = "CSVKit force"
+other = "Replace an existing regular file"
+
+["csvkit.arg.input"]
+description = "CSVKit arg input"
+other = "Local input file"
+
+["csvkit.arg.output"]
+description = "CSVKit arg output"
+other = "Destination SQLite file"
+
+["csvkit.arg.other"]
+description = "CSVKit arg other"
+other = "Second CSV file"
+
+["csvkit.arg.columns"]
+description = "CSVKit arg columns"
+other = "Column name or index"
+
+["csvkit.arg.text"]
+description = "CSVKit arg text"
+other = "Literal text"
+
+["csvkit.arg.pattern"]
+description = "CSVKit arg pattern"
+other = "Regular expression"
+
+["csvkit.arg.list"]
+description = "CSVKit arg list"
+other = "Local file of match values"
+
+["csvkit.arg.latitude"]
+description = "CSVKit arg latitude"
+other = "Latitude column"
+
+["csvkit.arg.longitude"]
+description = "CSVKit arg longitude"
+other = "Longitude column"
+
+["csvkit.arg.sheet"]
+description = "CSVKit arg sheet"
+other = "Sheet name"
+
+["csvkit.arg.query"]
+description = "CSVKit arg query"
+other = "Single SELECT statement, using data for the loaded CSV"
+
+["csvkit.command.columns"]
+description = "CSVKit command columns"
+other = "List column names and indices"
+
+["csvkit.command.cut"]
+description = "CSVKit command cut"
+other = "Keep columns in the given order"
+
+["csvkit.command.drop"]
+description = "CSVKit command drop"
+other = "Remove selected columns"
+
+["csvkit.command.trim"]
+description = "CSVKit command trim"
+other = "Delete empty rows"
+
+["csvkit.command.format"]
+description = "CSVKit command format"
+other = "Convert CSV to tab-separated text"
+
+["csvkit.command.asv"]
+description = "CSVKit command asv"
+other = "Separate records and fields with ASCII separators"
+
+["csvkit.command.filter"]
+description = "CSVKit command filter"
+other = "Find rows containing a literal in a column"
+
+["csvkit.command.regex"]
+description = "CSVKit command regex"
+other = "Find rows by regular expression"
+
+["csvkit.command.match_file"]
+description = "CSVKit command match_file"
+other = "Match values from a local list"
+
+["csvkit.command.exclude"]
+description = "CSVKit command exclude"
+other = "Keep rows without a literal match"
+
+["csvkit.command.join"]
+description = "CSVKit command join"
+other = "Join two tables by column using inner join"
+
+["csvkit.command.left"]
+description = "CSVKit command left"
+other = "Join two tables by column using left join"
+
+["csvkit.command.right"]
+description = "CSVKit command right"
+other = "Join two tables by column using right join"
+
+["csvkit.command.outer"]
+description = "CSVKit command outer"
+other = "Join two tables by column using outer join"
+
+["csvkit.command.stack"]
+description = "CSVKit command stack"
+other = "Append rows from another table"
+
+["csvkit.command.group"]
+description = "CSVKit command group"
+other = "Append rows with source filenames"
+
+["csvkit.command.sort"]
+description = "CSVKit command sort"
+other = "Sort rows in ascending order"
+
+["csvkit.command.reverse"]
+description = "CSVKit command reverse"
+other = "Sort rows in descending order"
+
+["csvkit.command.look"]
+description = "CSVKit command look"
+other = "Render a Markdown table"
+
+["csvkit.command.json"]
+description = "CSVKit command json"
+other = "Convert rows to a JSON array"
+
+["csvkit.command.keyed"]
+description = "CSVKit command keyed"
+other = "Index JSON records by a column"
+
+["csvkit.command.stream"]
+description = "CSVKit command stream"
+other = "Convert rows to newline-delimited JSON"
+
+["csvkit.command.geojson"]
+description = "CSVKit command geojson"
+other = "Make GeoJSON points from coordinate columns"
+
+["csvkit.command.convert"]
+description = "CSVKit command convert"
+other = "Convert a local spreadsheet or data file to CSV"
+
+["csvkit.command.sheets"]
+description = "CSVKit command sheets"
+other = "List workbook sheet names"
+
+["csvkit.command.sheet"]
+description = "CSVKit command sheet"
+other = "Extract a named sheet"
+
+["csvkit.command.workbook"]
+description = "CSVKit command workbook"
+other = "Extract all sheets as named CSV documents"
+
+["csvkit.command.check"]
+description = "CSVKit command check"
+other = "Check row widths and empty columns"
+
+["csvkit.command.length"]
+description = "CSVKit command length"
+other = "Check row widths"
+
+["csvkit.command.empty"]
+description = "CSVKit command empty"
+other = "Check for empty columns"
+
+["csvkit.command.normalize"]
+description = "CSVKit command normalize"
+other = "Normalize header whitespace"
+
+["csvkit.command.fill"]
+description = "CSVKit command fill"
+other = "Pad short rows"
+
+["csvkit.command.merge"]
+description = "CSVKit command merge"
+other = "Combine short rows"
+
+["csvkit.command.omit"]
+description = "CSVKit command omit"
+other = "Discard rows of the wrong width"
+
+["csvkit.command.stats"]
+description = "CSVKit command stats"
+other = "Summarize columns as JSON"
+
+["csvkit.command.report"]
+description = "CSVKit command report"
+other = "Summarize columns as CSV"
+
+["csvkit.command.count"]
+description = "CSVKit command count"
+other = "Count rows"
+
+["csvkit.command.type"]
+description = "CSVKit command type"
+other = "Report type for one column"
+
+["csvkit.command.nulls"]
+description = "CSVKit command nulls"
+other = "Report whether nulls occur for one column"
+
+["csvkit.command.non_nulls"]
+description = "CSVKit command non_nulls"
+other = "Report non nulls for one column"
+
+["csvkit.command.unique"]
+description = "CSVKit command unique"
+other = "Report distinct count for one column"
+
+["csvkit.command.min"]
+description = "CSVKit command min"
+other = "Report min for one column"
+
+["csvkit.command.max"]
+description = "CSVKit command max"
+other = "Report max for one column"
+
+["csvkit.command.sum"]
+description = "CSVKit command sum"
+other = "Report sum for one column"
+
+["csvkit.command.mean"]
+description = "CSVKit command mean"
+other = "Report mean for one column"
+
+["csvkit.command.median"]
+description = "CSVKit command median"
+other = "Report median for one column"
+
+["csvkit.command.stdev"]
+description = "CSVKit command stdev"
+other = "Report standard deviation for one column"
+
+["csvkit.command.len"]
+description = "CSVKit command len"
+other = "Report maximum length for one column"
+
+["csvkit.command.max_precision"]
+description = "CSVKit command max_precision"
+other = "Report max precision for one column"
+
+["csvkit.command.freq"]
+description = "CSVKit command freq"
+other = "Report frequent values for one column"
+
+["csvkit.command.schema"]
+description = "CSVKit command schema"
+other = "Generate SQL table definitions"
+
+["csvkit.command.query"]
+description = "CSVKit command query"
+other = "Select rows from the in-memory data table"
+
+["csvkit.command.create"]
+description = "CSVKit command create"
+other = "Build an empty SQLite database from CSV schema"
+
+["csvkit.command.insert"]
+description = "CSVKit command insert"
+other = "Build a populated SQLite database from CSV"
+
+["csvkit.command.export"]
+description = "CSVKit command export"
+other = "Export a local SQLite query as CSV"
+
+["csvkit.hint.regex"]
+description = "CSVKit hint regex"
+other = "Correct the regular expression."
+
+["csvkit.hint.key"]
+description = "CSVKit hint key"
+other = "Choose a column with unique values."
+
+["csvkit.hint.sql"]
+description = "CSVKit hint sql"
+other = "Check the SQL syntax and the table and column names."
+
+["csvkit.hint.json"]
+description = "CSVKit hint json"
+other = "Supply valid JSON records."
+
+["csvkit.hint.workbook"]
+description = "CSVKit hint workbook"
+other = "Supply an intact Excel workbook."
+
+["csvkit.hint.sheet"]
+description = "CSVKit hint sheet"
+other = "Choose a sheet listed by sheets."
+
+["csvkit.hint.encoding"]
+description = "CSVKit hint encoding"
+other = "Convert the input to UTF-8."
+
+["csvkit.hint.rows"]
+description = "CSVKit hint rows"
+other = "Correct the quoted fields or row widths with check and fill."
+
+["csvkit.hint.empty"]
+description = "CSVKit hint empty"
+other = "Supply a nonempty file with a header."
+
+["csvkit.hint.columns"]
+description = "CSVKit hint columns"
+other = "Keep at least one column."
+
+["csvkit.hint.database"]
+description = "CSVKit hint database"
+other = "Provide a complete SQLite file after closing the writer and checkpointing its journal."
+
+["csvkit.hint.output_conflict"]
+description = "CSVKit hint output_conflict"
+other = "Inspect the destination before replacing it again."
+
+["csvkit.hint.limit"]
+description = "CSVKit hint limit"
+other = "Use --output to save a document larger than 8 MiB."
+
+["csvkit.failed"]
+description = "CSVKit failed"
+other = "The requested operation could not be completed."
+
+["csvkit.flag.output"]
+description = "CSVKit flag output"
+other = "Save the complete result to a file"
+
+["csvkit.flag.infer"]
+description = "CSVKit flag infer"
+other = "Infer numbers, booleans, dates and nulls"
+
+["csvkit.flag.quote"]
+description = "CSVKit flag quote"
+other = "Output quote character"
+
+["csvkit.flag.quoting"]
+description = "CSVKit flag quoting"
+other = "Output quoting mode from 0 to 5"
+
+["csvkit.flag.escape"]
+description = "CSVKit flag escape"
+other = "Output escape character"
+
+["csvkit.flag.terminator"]
+description = "CSVKit flag terminator"
+other = "Output record terminator"
+
+["csvkit.flag.no_doublequote"]
+description = "CSVKit flag no_doublequote"
+other = "Escape embedded quote characters instead of doubling"
+
+["csvkit.arg.schema"]
+description = "CSVKit arg schema"
+other = "Fixed-width CSV schema"
+
+["csvkit.arg.key"]
+description = "CSVKit arg key"
+other = "Top-level JSON key"
+
+["csvkit.arg.groups"]
+description = "CSVKit arg groups"
+other = "Two comma-separated group labels"
+
+["csvkit.arg.delimiter"]
+description = "CSVKit arg delimiter"
+other = "Single output delimiter"
+
+["csvkit.arg.dialect"]
+description = "CSVKit arg dialect"
+other = "SQL dialect, one of sqlite, mysql, postgresql, oracle or mssql"
+
+["csvkit.command.ndjson"]
+description = "CSVKit command ndjson"
+other = "Convert newline-delimited JSON records"
+
+["csvkit.command.from_geojson"]
+description = "CSVKit command from_geojson"
+other = "Convert GeoJSON features"
+
+["csvkit.command.fixed"]
+description = "CSVKit command fixed"
+other = "Parse fixed-width records with a schema"
+
+["csvkit.command.from_key"]
+description = "CSVKit command from_key"
+other = "Convert the array at a JSON key"
+
+["csvkit.command.parallel"]
+description = "CSVKit command parallel"
+other = "Combine files by row position"
+
+["csvkit.command.dialect"]
+description = "CSVKit command dialect"
+other = "Generate SQL for a chosen dialect"
+
+["csvkit.command.groups"]
+description = "CSVKit command groups"
+other = "Stack files with two comma-separated group labels"
+
+["csvkit.command.delimit"]
+description = "CSVKit command delimit"
+other = "Convert CSV to a chosen delimiter"
+
+["csvkit.command.number"]
+description = "CSVKit command number"
+other = "Add row numbers"
+
+["csvkit.command.any"]
+description = "CSVKit command any"
+other = "Match a literal in any selected column"
+
+["csvkit.command.headerless"]
+description = "CSVKit command headerless"
+other = "Remove the header"
+
+["csvkit.command.bom"]
+description = "CSVKit command bom"
+other = "Add a UTF-8 byte order mark"
+
+["csvkit.unclosed"]
+description = "CSVKit unclosed"
+other = "A quoted field ends before its closing quote."
+
+["csvkit.occupied"]
+description = "CSVKit occupied"
+other = "A competing writer created the destination."
+
+["csvkit.replace"]
+description = "CSVKit replace"
+other = "Inspect it before retrying with --force."
+
+["csvkit.issue"]
+description = "CSVKit issue"
+other = "Line {{.Line}} \u2014 {{.Message}}"
+
+["csvkit.passed"]
+description = "CSVKit passed"
+other = "No issues found."
+
+["csvkit.inline_plan"]
+description = "Human dry run without a destination file"
+other = "Would return the result on standard output."

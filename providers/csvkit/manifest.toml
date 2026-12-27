@@ -1,0 +1,2502 @@
+format_version = 1
+contract_version = 1
+domain = "csvkit"
+
+[programs.csvclean]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvcut]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvformat]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvgrep]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvjoin]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvjson]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvlook]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvsort]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvsql]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvstack]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.csvstat]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.in2csv]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[programs.sql2csv]
+version = "2.2.0"
+install = { brew = ["brew", "install", "csvkit"], pacman = ["sudo", "pacman", "-S", "csvkit"] }
+
+[[errors]]
+code = "CSVKIT_INPUT"
+exit = 2
+
+
+[[errors]]
+code = "CSVKIT_REGEX"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_KEY"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_SQL"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_JSON"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_WORKBOOK"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_SHEET"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_ENCODING"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_ROWS"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_EMPTY"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_COLUMNS"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_DATABASE"
+exit = 2
+
+[[errors]]
+code = "CSVKIT_OUTPUT_CONFLICT"
+exit = 1
+
+[[errors]]
+code = "CSVKIT_LIMIT"
+exit = 2
+
+[[commands]]
+path = "csvkit"
+summary = "csvkit.summary"
+examples = ["ncly csvkit columns cities.csv", "ncly csvkit count cities.csv"]
+
+[[commands]]
+path = "csvkit columns"
+summary = "csvkit.command.columns"
+examples = ["ncly csvkit columns a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvcut"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit cut"
+summary = "csvkit.command.cut"
+examples = ["ncly csvkit cut a.csv city"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvcut"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit drop"
+summary = "csvkit.command.drop"
+examples = ["ncly csvkit drop a.csv city"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvcut"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit trim"
+summary = "csvkit.command.trim"
+examples = ["ncly csvkit trim a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvcut"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit format"
+summary = "csvkit.command.format"
+examples = ["ncly csvkit format a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvformat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit asv"
+summary = "csvkit.command.asv"
+examples = ["ncly csvkit asv a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvformat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit filter"
+summary = "csvkit.command.filter"
+examples = ["ncly csvkit filter a.csv city Rome"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvgrep"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+  { name = "text", required = true, summary = "csvkit.arg.text" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit regex"
+summary = "csvkit.command.regex"
+examples = ["ncly csvkit regex a.csv city ^Ro"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvgrep"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+  { name = "pattern", required = true, summary = "csvkit.arg.pattern" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit match-file"
+summary = "csvkit.command.match_file"
+examples = ["ncly csvkit match-file a.csv city list.txt"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvgrep"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+  { name = "list", required = true, summary = "csvkit.arg.list" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit exclude"
+summary = "csvkit.command.exclude"
+examples = ["ncly csvkit exclude a.csv city Rome"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvgrep"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+  { name = "text", required = true, summary = "csvkit.arg.text" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit join"
+summary = "csvkit.command.join"
+examples = ["ncly csvkit join a.csv b.csv city"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvjoin"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "other", required = true, summary = "csvkit.arg.other" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit left"
+summary = "csvkit.command.left"
+examples = ["ncly csvkit left a.csv b.csv city"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvjoin"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "other", required = true, summary = "csvkit.arg.other" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit right"
+summary = "csvkit.command.right"
+examples = ["ncly csvkit right a.csv b.csv city"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvjoin"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "other", required = true, summary = "csvkit.arg.other" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit outer"
+summary = "csvkit.command.outer"
+examples = ["ncly csvkit outer a.csv b.csv city"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvjoin"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "other", required = true, summary = "csvkit.arg.other" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit stack"
+summary = "csvkit.command.stack"
+examples = ["ncly csvkit stack a.csv b.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvstack"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "other", required = true, summary = "csvkit.arg.other" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit group"
+summary = "csvkit.command.group"
+examples = ["ncly csvkit group a.csv b.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvstack"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "other", required = true, summary = "csvkit.arg.other" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit sort"
+summary = "csvkit.command.sort"
+examples = ["ncly csvkit sort a.csv n"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvsort"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit reverse"
+summary = "csvkit.command.reverse"
+examples = ["ncly csvkit reverse a.csv n"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvsort"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit look"
+summary = "csvkit.command.look"
+examples = ["ncly csvkit look a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvlook"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit json"
+summary = "csvkit.command.json"
+examples = ["ncly csvkit json a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvjson"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+  { name = "infer", summary = "csvkit.flag.infer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit keyed"
+summary = "csvkit.command.keyed"
+examples = ["ncly csvkit keyed a.csv city"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvjson"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit stream"
+summary = "csvkit.command.stream"
+examples = ["ncly csvkit stream a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvjson"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit geojson"
+summary = "csvkit.command.geojson"
+examples = ["ncly csvkit geojson a.csv lat lon"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvjson"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "latitude", required = true, summary = "csvkit.arg.latitude" },
+  { name = "longitude", required = true, summary = "csvkit.arg.longitude" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit convert"
+summary = "csvkit.command.convert"
+examples = ["ncly csvkit convert book.xlsx"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["in2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit sheets"
+summary = "csvkit.command.sheets"
+examples = ["ncly csvkit sheets book.xlsx"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["in2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit sheet"
+summary = "csvkit.command.sheet"
+examples = ["ncly csvkit sheet book.xlsx Sheet"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["in2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "sheet", required = true, summary = "csvkit.arg.sheet" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit workbook"
+summary = "csvkit.command.workbook"
+examples = ["ncly csvkit workbook book.xlsx"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["in2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32", "sheets"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+sheets = { type = "array", items = { type = "object", required = ["index", "name", "csv"], properties = { index = { type = "integer" }, name = { type = "string" }, csv = { type = "string" } } } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit check"
+summary = "csvkit.command.check"
+examples = ["ncly csvkit check a.csv"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvclean"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["passed", "issues", "diagnostics"]
+
+[commands.result.schema.properties]
+passed = { type = "boolean" }
+issues = { type = "integer" }
+diagnostics = { type = "array", items = { type = "object", required = ["line", "message"], properties = { line = { type = "integer" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "csvkit length"
+summary = "csvkit.command.length"
+examples = ["ncly csvkit length a.csv"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvclean"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["passed", "issues", "diagnostics"]
+
+[commands.result.schema.properties]
+passed = { type = "boolean" }
+issues = { type = "integer" }
+diagnostics = { type = "array", items = { type = "object", required = ["line", "message"], properties = { line = { type = "integer" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "csvkit empty"
+summary = "csvkit.command.empty"
+examples = ["ncly csvkit empty a.csv"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvclean"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["passed", "issues", "diagnostics"]
+
+[commands.result.schema.properties]
+passed = { type = "boolean" }
+issues = { type = "integer" }
+diagnostics = { type = "array", items = { type = "object", required = ["line", "message"], properties = { line = { type = "integer" }, message = { type = "string" } } } }
+
+[[commands]]
+path = "csvkit normalize"
+summary = "csvkit.command.normalize"
+examples = ["ncly csvkit normalize a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvclean"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit fill"
+summary = "csvkit.command.fill"
+examples = ["ncly csvkit fill a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvclean"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit merge"
+summary = "csvkit.command.merge"
+examples = ["ncly csvkit merge a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvclean"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit omit"
+summary = "csvkit.command.omit"
+examples = ["ncly csvkit omit a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvclean"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit stats"
+summary = "csvkit.command.stats"
+examples = ["ncly csvkit stats a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit report"
+summary = "csvkit.command.report"
+examples = ["ncly csvkit report a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit count"
+summary = "csvkit.command.count"
+examples = ["ncly csvkit count a.csv"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit type"
+summary = "csvkit.command.type"
+examples = ["ncly csvkit type a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit nulls"
+summary = "csvkit.command.nulls"
+examples = ["ncly csvkit nulls a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit non-nulls"
+summary = "csvkit.command.non_nulls"
+examples = ["ncly csvkit non-nulls a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit unique"
+summary = "csvkit.command.unique"
+examples = ["ncly csvkit unique a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit min"
+summary = "csvkit.command.min"
+examples = ["ncly csvkit min a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit max"
+summary = "csvkit.command.max"
+examples = ["ncly csvkit max a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit sum"
+summary = "csvkit.command.sum"
+examples = ["ncly csvkit sum a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit mean"
+summary = "csvkit.command.mean"
+examples = ["ncly csvkit mean a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit median"
+summary = "csvkit.command.median"
+examples = ["ncly csvkit median a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit stdev"
+summary = "csvkit.command.stdev"
+examples = ["ncly csvkit stdev a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit len"
+summary = "csvkit.command.len"
+examples = ["ncly csvkit len a.csv city"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit max-precision"
+summary = "csvkit.command.max_precision"
+examples = ["ncly csvkit max-precision a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit freq"
+summary = "csvkit.command.freq"
+examples = ["ncly csvkit freq a.csv n"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["csvstat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[[commands]]
+path = "csvkit schema"
+summary = "csvkit.command.schema"
+examples = ["ncly csvkit schema a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvsql"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit query"
+summary = "csvkit.command.query"
+examples = ["ncly csvkit query a.csv \"SELECT city FROM data ORDER BY city\""]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvsql"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "query", required = true, summary = "csvkit.arg.query" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+  { name = "infer", summary = "csvkit.flag.infer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit create"
+summary = "csvkit.command.create"
+examples = ["ncly csvkit create a.csv out.db --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvsql", "sql2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "output", required = true, summary = "csvkit.arg.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables", "rows", "text_columns"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+rows = { type = "integer" }
+text_columns = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit insert"
+summary = "csvkit.command.insert"
+examples = ["ncly csvkit insert a.csv out.db --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvsql", "sql2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "output", required = true, summary = "csvkit.arg.output" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "infer", summary = "csvkit.flag.infer" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "tables", "rows", "text_columns"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+tables = { type = "integer" }
+rows = { type = "integer" }
+text_columns = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit export"
+summary = "csvkit.command.export"
+examples = ["ncly csvkit export data.db \"SELECT city FROM data ORDER BY city\""]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["sql2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "query", required = true, summary = "csvkit.arg.query" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit ndjson"
+summary = "csvkit.command.ndjson"
+examples = ["ncly csvkit ndjson records.ndjson"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["in2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit from-geojson"
+summary = "csvkit.command.from_geojson"
+examples = ["ncly csvkit from-geojson points.geojson"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["in2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit fixed"
+summary = "csvkit.command.fixed"
+examples = ["ncly csvkit fixed fixed.txt width.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["in2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "schema", required = true, summary = "csvkit.arg.schema" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit from-key"
+summary = "csvkit.command.from_key"
+examples = ["ncly csvkit from-key nested.json rows"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["in2csv"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "key", required = true, summary = "csvkit.arg.key" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit parallel"
+summary = "csvkit.command.parallel"
+examples = ["ncly csvkit parallel a.csv b.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvjoin"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "other", required = true, summary = "csvkit.arg.other" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit dialect"
+summary = "csvkit.command.dialect"
+examples = ["ncly csvkit dialect a.csv sqlite"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvsql"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "dialect", required = true, summary = "csvkit.arg.dialect" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit groups"
+summary = "csvkit.command.groups"
+examples = ["ncly csvkit groups a.csv one,two b.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvstack"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "groups", required = true, summary = "csvkit.arg.groups" },
+  { name = "other", required = true, summary = "csvkit.arg.other" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit delimit"
+summary = "csvkit.command.delimit"
+examples = ["ncly csvkit delimit a.csv ;"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvformat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "delimiter", required = true, summary = "csvkit.arg.delimiter" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+  { name = "quote", value = "value", summary = "csvkit.flag.quote" },
+  { name = "quoting", value = "value", summary = "csvkit.flag.quoting" },
+  { name = "escape", value = "value", summary = "csvkit.flag.escape" },
+  { name = "no-doublequote", summary = "csvkit.flag.no_doublequote" },
+  { name = "terminator", value = "value", summary = "csvkit.flag.terminator" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit number"
+summary = "csvkit.command.number"
+examples = ["ncly csvkit number a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvcut"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit any"
+summary = "csvkit.command.any"
+examples = ["ncly csvkit any a.csv city Rome"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvgrep"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+  { name = "columns", required = true, summary = "csvkit.arg.columns" },
+  { name = "text", required = true, summary = "csvkit.arg.text" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit headerless"
+summary = "csvkit.command.headerless"
+examples = ["ncly csvkit headerless a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvformat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+
+[[commands]]
+path = "csvkit bom"
+summary = "csvkit.command.bom"
+examples = ["ncly csvkit bom a.csv"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["csvformat"] }
+args = [
+  { name = "input", required = true, summary = "csvkit.arg.input" },
+]
+modes = { dry_run = true }
+flags = [
+  { name = "force", summary = "csvkit.force" },
+  { name = "output", value = "value", summary = "csvkit.flag.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes", "crc32"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes = { type = "integer" }
+crc32 = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

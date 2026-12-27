@@ -1,0 +1,1048 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "d63ddeed90162dc47482b7610515d1d950fec3319535fab87cc01c9027ab07c7"
+
+[[jobs]]
+id = "columns"
+source = "csvcut"
+flags = ["--names"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit columns"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "cut"
+source = "csvcut"
+flags = ["--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit cut"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "drop"
+source = "csvcut"
+flags = ["--not-columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit drop"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "trim"
+source = "csvcut"
+flags = ["--delete-empty-rows"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit trim"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "format"
+source = "csvformat"
+flags = ["--out-tabs"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit format"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "asv"
+source = "csvformat"
+flags = ["--out-asv"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit asv"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "filter"
+source = "csvgrep"
+flags = ["--columns", "--match"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit filter"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "regex"
+source = "csvgrep"
+flags = ["--columns", "--regex"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit regex"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "match-file"
+source = "csvgrep"
+flags = ["--columns", "--file"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit match-file"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "exclude"
+source = "csvgrep"
+flags = ["--columns", "--match", "--invert-match"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit exclude"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "join"
+source = "csvjoin"
+flags = ["--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit join"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "left"
+source = "csvjoin"
+flags = ["--left", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit left"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "right"
+source = "csvjoin"
+flags = ["--right", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit right"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "outer"
+source = "csvjoin"
+flags = ["--outer", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit outer"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "stack"
+source = "csvstack"
+flags = []
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit stack"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "group"
+source = "csvstack"
+flags = ["--filenames"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit group"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "sort"
+source = "csvsort"
+flags = ["--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit sort"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "reverse"
+source = "csvsort"
+flags = ["--columns", "--reverse"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit reverse"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "look"
+source = "csvlook"
+flags = []
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit look"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "json"
+source = "csvjson"
+flags = []
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit json"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "keyed"
+source = "csvjson"
+flags = ["--key"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit keyed"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "stream"
+source = "csvjson"
+flags = ["--stream"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit stream"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "geojson"
+source = "csvjson"
+flags = ["--lat", "--lon"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit geojson"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "convert"
+source = "in2csv"
+flags = []
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit convert"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "sheets"
+source = "in2csv"
+flags = ["--names"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit sheets"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "sheet"
+source = "in2csv"
+flags = ["--sheet"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit sheet"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "workbook"
+source = "in2csv"
+flags = ["--write-sheets"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit workbook"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "check"
+source = "csvclean"
+flags = ["--enable-all-checks"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit check"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "length"
+source = "csvclean"
+flags = ["--length-mismatch"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit length"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "empty"
+source = "csvclean"
+flags = ["--empty-columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit empty"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "normalize"
+source = "csvclean"
+flags = ["--header-normalize-space"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit normalize"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "fill"
+source = "csvclean"
+flags = ["--fill-short-rows"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit fill"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "merge"
+source = "csvclean"
+flags = ["--join-short-rows"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit merge"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "omit"
+source = "csvclean"
+flags = ["--length-mismatch", "--omit-error-rows"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit omit"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "stats"
+source = "csvstat"
+flags = ["--json"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit stats"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "report"
+source = "csvstat"
+flags = ["--csv"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit report"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "count"
+source = "csvstat"
+flags = ["--count"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit count"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "type"
+source = "csvstat"
+flags = ["--type", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit type"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "nulls"
+source = "csvstat"
+flags = ["--nulls", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit nulls"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "non-nulls"
+source = "csvstat"
+flags = ["--non-nulls", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit non-nulls"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "unique"
+source = "csvstat"
+flags = ["--unique", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit unique"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "min"
+source = "csvstat"
+flags = ["--min", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit min"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "max"
+source = "csvstat"
+flags = ["--max", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit max"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "sum"
+source = "csvstat"
+flags = ["--sum", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit sum"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "mean"
+source = "csvstat"
+flags = ["--mean", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit mean"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "median"
+source = "csvstat"
+flags = ["--median", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit median"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "stdev"
+source = "csvstat"
+flags = ["--stdev", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit stdev"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "len"
+source = "csvstat"
+flags = ["--len", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit len"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "max-precision"
+source = "csvstat"
+flags = ["--max-precision", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit max-precision"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "freq"
+source = "csvstat"
+flags = ["--freq", "--columns"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit freq"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "schema"
+source = "csvsql"
+flags = []
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit schema"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "query"
+source = "csvsql"
+flags = ["--tables", "--query"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit query"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "create"
+source = "csvsql"
+flags = ["--db", "--tables"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit create"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "insert"
+source = "csvsql"
+flags = ["--db", "--tables", "--insert"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit insert"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "export"
+source = "sql2csv"
+flags = ["--db", "--query"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit export"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "csvsql-server"
+source = "csvsql"
+flags = ["--db"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sql2csv-server"
+source = "sql2csv"
+flags = ["--db"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "shell"
+source = "csvpy"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "csvgrep-names"
+source = "csvgrep"
+flags = ["--names"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "csvsort-names"
+source = "csvsort"
+flags = ["--names"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "csvstat-names"
+source = "csvstat"
+flags = ["--names"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "csvclean-help"
+source = "csvclean"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvclean-version"
+source = "csvclean"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvcut-help"
+source = "csvcut"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvcut-version"
+source = "csvcut"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvformat-help"
+source = "csvformat"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvformat-version"
+source = "csvformat"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvgrep-help"
+source = "csvgrep"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvgrep-version"
+source = "csvgrep"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvjoin-help"
+source = "csvjoin"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvjoin-version"
+source = "csvjoin"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvjson-help"
+source = "csvjson"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvjson-version"
+source = "csvjson"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvlook-help"
+source = "csvlook"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvlook-version"
+source = "csvlook"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvpy-help"
+source = "csvpy"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvpy-version"
+source = "csvpy"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvsort-help"
+source = "csvsort"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvsort-version"
+source = "csvsort"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvsql-help"
+source = "csvsql"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvsql-version"
+source = "csvsql"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvstack-help"
+source = "csvstack"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvstack-version"
+source = "csvstack"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvstat-help"
+source = "csvstat"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "csvstat-version"
+source = "csvstat"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "in2csv-help"
+source = "in2csv"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "in2csv-version"
+source = "in2csv"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sql2csv-help"
+source = "sql2csv"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sql2csv-version"
+source = "sql2csv"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "ndjson"
+source = "in2csv"
+flags = ["--format=ndjson"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit ndjson"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "from-geojson"
+source = "in2csv"
+flags = ["--format=geojson"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit from-geojson"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "fixed"
+source = "in2csv"
+flags = ["--format=fixed", "--schema"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit fixed"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "from-key"
+source = "in2csv"
+flags = ["--format=json", "--key"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit from-key"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "parallel"
+source = "csvjoin"
+flags = []
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit parallel"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "dialect"
+source = "csvsql"
+flags = ["--dialect"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit dialect"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "groups"
+source = "csvstack"
+flags = ["--groups"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit groups"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "delimit"
+source = "csvformat"
+flags = ["--out-delimiter"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit delimit"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "number"
+source = "csvcut"
+flags = ["--linenumbers"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit number"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "any"
+source = "csvgrep"
+flags = ["--columns", "--match", "--any-match"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit any"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "headerless"
+source = "csvformat"
+flags = ["--skip-header"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit headerless"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"
+
+[[jobs]]
+id = "bom"
+source = "csvformat"
+flags = ["--add-bom"]
+status = "tested"
+class = "command"
+wave = 1
+command = "csvkit bom"
+owner = "codex"
+tool_version = "2.2.0"
+evidence = "providers/csvkit/live.json"

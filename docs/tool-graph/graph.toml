@@ -1625,10 +1625,13 @@ with = "pacman"
 command = "sudo pacman -S qsv"
 
 [tool.csvkit]
+executable = "csvcut"
 kind = "cli"
 collections = ["spreadsheet"]
 evidence = "brew 5,874"
-status = "candidate"
+status = "distilled"
+provider = "csvkit"
+access = "open"
 
 [tool.csvkit.install.macos]
 with = "brew"

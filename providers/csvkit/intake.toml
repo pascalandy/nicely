@@ -1,0 +1,170 @@
+
+[[facts]]
+kind = "inference"
+statement = "Scope covers local operations with bounded input dialect, formatting, inference and tuning choices. Positional values supply required operands. csvpy requires a prompt. Server database targets are separate from embedded SQLite. No download is needed for the installed formats."
+
+[[facts]]
+kind = "sourced"
+statement = "csvclean operations: check, length, empty, normalize, fill, merge, omit, csvclean-help, csvclean-version."
+source = "sources/csvclean.txt"
+revision = "2.2.0"
+read = "csvclean --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvcut operations: columns, cut, drop, trim, csvcut-help, csvcut-version."
+source = "sources/csvcut.txt"
+revision = "2.2.0"
+read = "csvcut --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvformat operations: format, asv, csvformat-help, csvformat-version."
+source = "sources/csvformat.txt"
+revision = "2.2.0"
+read = "csvformat --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvgrep operations: filter, regex, match-file, exclude, csvgrep-names, csvgrep-help, csvgrep-version."
+source = "sources/csvgrep.txt"
+revision = "2.2.0"
+read = "csvgrep --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvjoin operations: join, left, right, outer, csvjoin-help, csvjoin-version."
+source = "sources/csvjoin.txt"
+revision = "2.2.0"
+read = "csvjoin --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvjson operations: json, keyed, stream, geojson, csvjson-help, csvjson-version."
+source = "sources/csvjson.txt"
+revision = "2.2.0"
+read = "csvjson --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvlook operations: look, csvlook-help, csvlook-version."
+source = "sources/csvlook.txt"
+revision = "2.2.0"
+read = "csvlook --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvpy operations: shell, csvpy-help, csvpy-version."
+source = "sources/csvpy.txt"
+revision = "2.2.0"
+read = "csvpy --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvsort operations: sort, reverse, csvsort-names, csvsort-help, csvsort-version."
+source = "sources/csvsort.txt"
+revision = "2.2.0"
+read = "csvsort --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvsql operations: schema, query, create, insert, csvsql-server, csvsql-help, csvsql-version."
+source = "sources/csvsql.txt"
+revision = "2.2.0"
+read = "csvsql --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvstack operations: stack, group, csvstack-help, csvstack-version."
+source = "sources/csvstack.txt"
+revision = "2.2.0"
+read = "csvstack --help"
+
+[[facts]]
+kind = "sourced"
+statement = "csvstat operations: stats, report, count, type, nulls, non-nulls, unique, min, max, sum, mean, median, stdev, len, max-precision, freq, csvstat-names, csvstat-help, csvstat-version."
+source = "sources/csvstat.txt"
+revision = "2.2.0"
+read = "csvstat --help"
+
+[[facts]]
+kind = "sourced"
+statement = "in2csv operations: convert, sheets, sheet, workbook, in2csv-help, in2csv-version."
+source = "sources/in2csv.txt"
+revision = "2.2.0"
+read = "in2csv --help"
+
+[[facts]]
+kind = "sourced"
+statement = "sql2csv operations: export, sql2csv-server, sql2csv-help, sql2csv-version."
+source = "sources/sql2csv.txt"
+revision = "2.2.0"
+read = "sql2csv --help"
+
+[[experiments]]
+command = "csvcut -c missing a.csv"
+result = "Exit 1 with ColumnIdentifierError on stderr, saved in sources/errors.txt."
+
+[[experiments]]
+command = "sql2csv --db sqlite:// --query \"select 1\""
+result = "Exit 0, CSV header and value 1 without a server."
+
+[[facts]]
+kind = "sourced"
+statement = "Exit 1 with ColumnIdentifierError identifies a bad column. A row-width diagnostic is CSV beginning with line_number,msg,. The omit operation keeps the valid stdout rows when this diagnostic accompanies exit 1."
+source = "sources/errors.txt"
+revision = "2.2.0"
+read = "csvcut -c missing a.csv and csvclean --length-mismatch short.csv"
+
+[[experiments]]
+command = "csvclean --length-mismatch --omit-error-rows short.csv"
+result = "Exit 1 with row diagnostics on stderr and the header and complete rows on stdout."
+
+[[facts]]
+kind = "inference"
+statement = "The extended selection uses UTF-8 CSV with a header. Input dialect, field limits, locale, null and date parsing, skip counts and sniffing are bounded to avoid different interpretations between validation and execution. Inference is opt-in for JSON, queries and inserts. Sort consumes the inferred permutation only. Statistics and SQL schema generation infer by design."
+
+[[facts]]
+kind = "inference"
+statement = "Bounded tuning by program: csvclean uses default fill, label and merge separators. csvcut and csvgrep use one-based columns. csvsort uses case-sensitive ordering. csvjoin and csvstack accept two files and default group headers. csvjson uses standard indentation, coordinate points, bounds and CRS. csvlook and csvstat use default display, precision and frequency limits. csvformat exposes output dialect through delimit. in2csv infers DBF, XLS, XLSX, JSON and CSV by extension and uses default sheet dimensions, numeric output names and workbook encoding. These choices bound presentation, metadata and parsing while keeping each operation."
+
+[[facts]]
+kind = "inference"
+statement = "csvsql and sql2csv use one SELECT and a fresh SQLite destination. Existing-table changes, pre/post statements, engine options, schemas, constraints and insert batching are bounded to prevent arbitrary mutations outside the staged file. csvpy reader modes all open the interactive prompt. Verbose logging and shared input switches remain bounded for predictable diagnostics."
+
+[[experiments]]
+command = "csvjson -I --blanks values.csv"
+result = "Preserved 0 and 1, leading zeroes, grouping commas, percentage and currency marks, n/a and date spelling as strings. csvsort used row identifiers to preserve spelling after numeric sorting."
+
+[[facts]]
+kind = "sourced"
+statement = "in2csv accepts NDJSON, GeoJSON, fixed-width input with a CSV schema, and nested JSON under a key. Spreadsheet extraction uses numeric sheet indexes and the names listing."
+source = "sources/in2csv.txt"
+revision = "2.2.0"
+read = "in2csv --help format, schema, key, names and write-sheets"
+
+[[facts]]
+kind = "sourced"
+statement = "csvformat supports delimiter, quote character, quoting policy, escaping, double-quote handling, line terminator, header removal and BOM output."
+source = "sources/csvformat.txt"
+revision = "2.2.0"
+read = "csvformat --help output options"
+
+[[facts]]
+kind = "sourced"
+statement = "Invalid patterns, duplicate JSON keys, unknown SQL identifiers, malformed JSON and workbooks, missing sheets and non-UTF-8 input have distinct diagnostics. Empty or uneven data and fully dropped columns can still exit zero."
+source = "sources/errors.txt"
+revision = "2.2.0"
+read = "Recorded stderr and exit probes with deliberately malformed local fixtures"
+
+[[experiments]]
+command = "csvcut -C 1-4 a.csv"
+result = "Exit zero, three newline bytes and no fields. The provider refuses this result."
+
+[[experiments]]
+command = "csvjoin -I --blanks a.csv b.csv"
+result = "Combined the two files in input row order without matching keys. Other extended jobs use csvcut --linenumbers, csvgrep --any-match, csvstack --groups and csvsql --dialect, as recorded in their help snapshots."
+
+[[experiments]]
+command = "csvjson --snifflimit 0 --no-inference --blanks names.csv"
+result = "A single full name column stays intact. Without the sniff limit csvjson split the header and values on spaces. csvjoin, csvlook, csvsort, csvsql, csvstat and in2csv also support disabling sniffing. csvclean, csvcut, csvformat, csvgrep and csvstack use the default comma. A .tsv suffix selects tabs in the reader and validation. Both files of a pair must use the same delimiter. csvpy is interactive and sql2csv reads SQL."
