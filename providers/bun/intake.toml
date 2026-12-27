@@ -1,0 +1,26 @@
+[[facts]]
+kind = "sourced"
+statement = "Bun bundles JS and TS, compiles for the host, lists installed packages and packs a project. Use --ignore-scripts to suppress package hooks and --no-macros for builds. Registry operations, cross-target downloads and servers are excluded. Other commands remain outside this wave."
+source = "sources/help.txt"
+revision = "1.4.5"
+read = "bun --help, build --help, pm --help and pm pack --help"
+
+[[facts]]
+kind = "inference"
+statement = "The original four results and isolated local package checks are exposed. The provider fixes destination handling and safety options internally. Tuning, filters, other targets and global options are not exposed. The no-machine-output gap for pm ls requires a strict tree parser. Reject malformed results and unmatched failures as RUNTIME."
+
+[[experiments]]
+command = "bun pm ls"
+result = "Without a lockfile, exit 1 with missing lockfile. With a synthetic lockfile, exit 0 with node_modules (1 installed) and a tree line ending in demo@1.0.0."
+
+[[experiments]]
+command = "bun build ./index.ts --outfile out.js"
+result = "Exit 0, JavaScript beginning with // index.ts. Adding --compile produced a native ELF on Linux."
+
+[[experiments]]
+command = "bun pm pack --ignore-scripts --filename ./test.tgz --quiet"
+result = "Exit 0, gzip archive and the output path on stdout."
+
+[[experiments]]
+command = "bun pm ls --no-env-file --config=/dev/null"
+result = "Bun 1.4.5 returned an empty stream for a project with no dependencies. The tree still listed demo@1.0.0 after removing node_modules or changing the installed manifest to version 2.0.0. Read the installed versions separately."

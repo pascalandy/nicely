@@ -1,0 +1,476 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "7c53ef30b6f913c2f28290b836c8588edc7237b425b7678cc785624c9d9eaab4"
+
+[[jobs]]
+id = "build"
+source = "build"
+flags = []
+class = "command"
+wave = 1
+command = "bun build"
+owner = "provider author"
+status = "tested"
+tool_version = "1.4.5"
+evidence = "providers/bun/live.json"
+
+[[jobs]]
+id = "compile"
+source = "build"
+flags = ["--compile"]
+class = "command"
+wave = 1
+command = "bun compile"
+owner = "provider author"
+status = "tested"
+tool_version = "1.4.5"
+evidence = "providers/bun/live.json"
+
+[[jobs]]
+id = "list"
+source = "pm ls"
+flags = []
+class = "command"
+wave = 1
+command = "bun list"
+owner = "provider author"
+status = "tested"
+tool_version = "1.4.5"
+evidence = "providers/bun/live.json"
+
+[[jobs]]
+id = "pack"
+source = "pm pack"
+flags = []
+class = "command"
+wave = 1
+command = "bun pack"
+owner = "provider author"
+status = "tested"
+tool_version = "1.4.5"
+evidence = "providers/bun/live.json"
+
+[[jobs]]
+id = "install"
+source = "install"
+flags = []
+class = "command"
+wave = 2
+command = "bun install"
+owner = "provider author"
+status = "tested"
+tool_version = "1.4.5"
+evidence = "providers/bun/live.json"
+
+[[jobs]]
+id = "add"
+source = "add"
+flags = []
+class = "command"
+wave = 2
+command = "bun add"
+owner = "provider author"
+status = "tested"
+tool_version = "1.4.5"
+evidence = "providers/bun/live.json"
+
+[[jobs]]
+id = "remove"
+source = "remove"
+flags = []
+class = "command"
+wave = 2
+command = "bun remove"
+owner = "provider author"
+status = "tested"
+tool_version = "1.4.5"
+evidence = "providers/bun/live.json"
+
+[[jobs]]
+id = "update"
+source = "update"
+flags = []
+class = "command"
+wave = 2
+command = "bun update"
+owner = "provider author"
+status = "tested"
+tool_version = "1.4.5"
+evidence = "providers/bun/live.json"
+
+[[jobs]]
+id = "outdated"
+source = "outdated"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "audit"
+source = "audit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "publish"
+source = "publish"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "cross-build"
+source = "build"
+flags = ["--compile", "--target"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "serve"
+source = "./index.html"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "hot"
+source = "bun"
+flags = ["--hot"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "upgrade"
+source = "upgrade"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "completions"
+source = "completions"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "bun"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "bun"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "revision"
+source = "bun"
+flags = ["--revision"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "run"
+source = "run"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "x"
+source = "x"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "test"
+source = "test"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "repl"
+source = "repl"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "exec"
+source = "exec"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "global-add"
+source = "add"
+flags = ["--global"]
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "check"
+source = "check"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "fmt"
+source = "fmt"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "dedupe"
+source = "dedupe"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "prune"
+source = "prune"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "link"
+source = "link"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "unlink"
+source = "unlink"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "patch"
+source = "patch"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "info"
+source = "info"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "why"
+source = "why"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "init"
+source = "init"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "create"
+source = "create"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-bin"
+source = "pm bin"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-why"
+source = "pm why"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-diff"
+source = "pm diff"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-licenses"
+source = "pm licenses"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-whoami"
+source = "pm whoami"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-view"
+source = "pm view"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-version"
+source = "pm version"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-pkg-get"
+source = "pm pkg get"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-pkg-set"
+source = "pm pkg set"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-pkg-delete"
+source = "pm pkg delete"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-pkg-fix"
+source = "pm pkg fix"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-hash"
+source = "pm hash"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-hash-string"
+source = "pm hash string"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-hash-print"
+source = "pm hash print"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-cache"
+source = "pm cache"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-cache-rm"
+source = "pm cache rm"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-cache-prune"
+source = "pm cache prune"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-cache-pack"
+source = "pm cache pack"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-cache-unpack"
+source = "pm cache unpack"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-fetch"
+source = "pm fetch"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-migrate"
+source = "pm migrate"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-untrusted"
+source = "pm untrusted"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-trust"
+source = "pm trust"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-default-trusted"
+source = "pm default-trusted"
+flags = []
+class = "command"
+status = "missing"
+
+[[jobs]]
+id = "pm-scan"
+source = "pm scan"
+flags = []
+class = "command"
+status = "missing"

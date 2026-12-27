@@ -1,0 +1,885 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "bun"
+executable = "bun"
+public_name = "bun"
+version = "1.4.5"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.4.5"
+location = "sources/help.txt"
+sha256 = "c20df891111e44150db03d768c9fbe2a9a50dafea5ace236c215d7ce1c90715b"
+items = ["build", "compile", "list", "pack", "install", "add", "remove", "update", "outdated", "audit", "publish", "cross-build", "serve", "hot", "upgrade", "completions", "help", "version", "revision", "run", "x", "test", "repl", "exec", "global-add", "check", "fmt", "dedupe", "prune", "link", "unlink", "patch", "info", "why", "init", "create", "pm-bin", "pm-why", "pm-diff", "pm-licenses", "pm-whoami", "pm-view", "pm-version", "pm-pkg-get", "pm-pkg-set", "pm-pkg-delete", "pm-pkg-fix", "pm-hash", "pm-hash-string", "pm-hash-print", "pm-cache", "pm-cache-rm", "pm-cache-prune", "pm-cache-pack", "pm-cache-unpack", "pm-fetch", "pm-migrate", "pm-untrusted", "pm-trust", "pm-default-trusted", "pm-scan"]
+
+[[jobs]]
+id = "build"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pack"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "install"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "update"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "outdated"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "audit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "publish"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "cross-build"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "serve"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "hot"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "upgrade"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "completions"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "revision"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "run"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "x"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "repl"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "exec"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "global-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fmt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dedupe"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "prune"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "link"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "unlink"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "patch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "why"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "init"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-bin"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-why"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-diff"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-licenses"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-whoami"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-view"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-version"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-pkg-get"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-pkg-set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-pkg-delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-pkg-fix"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-hash"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-hash-string"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-hash-print"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-cache"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-cache-rm"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-cache-prune"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-cache-pack"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-cache-unpack"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-fetch"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-migrate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-untrusted"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-trust"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-default-trusted"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pm-scan"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "build"
+source_id = "help"
+kind = "operation"
+source = "build"
+flags = []
+target = "result"
+job = "build"
+
+[[coverage]]
+id = "compile"
+source_id = "help"
+kind = "operation"
+source = "build"
+flags = ["--compile"]
+target = "result"
+job = "compile"
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+source = "pm ls"
+flags = []
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "pack"
+source_id = "help"
+kind = "operation"
+source = "pm pack"
+flags = []
+target = "result"
+job = "pack"
+
+[[coverage]]
+id = "install"
+source_id = "help"
+kind = "operation"
+source = "install"
+flags = []
+target = "result"
+job = "install"
+
+[[coverage]]
+id = "add"
+source_id = "help"
+kind = "operation"
+source = "add"
+flags = []
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "remove"
+source_id = "help"
+kind = "operation"
+source = "remove"
+flags = []
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "update"
+source_id = "help"
+kind = "operation"
+source = "update"
+flags = []
+target = "result"
+job = "update"
+
+[[coverage]]
+id = "outdated"
+source_id = "help"
+kind = "operation"
+source = "outdated"
+flags = []
+target = "exclusion"
+job = "outdated"
+
+[[coverage]]
+id = "audit"
+source_id = "help"
+kind = "operation"
+source = "audit"
+flags = []
+target = "exclusion"
+job = "audit"
+
+[[coverage]]
+id = "publish"
+source_id = "help"
+kind = "operation"
+source = "publish"
+flags = []
+target = "exclusion"
+job = "publish"
+
+[[coverage]]
+id = "cross-build"
+source_id = "help"
+kind = "operation"
+source = "build"
+flags = ["--compile", "--target"]
+target = "exclusion"
+job = "cross-build"
+
+[[coverage]]
+id = "serve"
+source_id = "help"
+kind = "operation"
+source = "./index.html"
+flags = []
+target = "exclusion"
+job = "serve"
+
+[[coverage]]
+id = "hot"
+source_id = "help"
+kind = "operation"
+source = "bun"
+flags = ["--hot"]
+target = "result"
+job = "hot"
+
+[[coverage]]
+id = "upgrade"
+source_id = "help"
+kind = "operation"
+source = "upgrade"
+flags = []
+target = "exclusion"
+job = "upgrade"
+
+[[coverage]]
+id = "completions"
+source_id = "help"
+kind = "operation"
+source = "completions"
+flags = []
+target = "exclusion"
+job = "completions"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "bun"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "bun"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "revision"
+source_id = "help"
+kind = "operation"
+source = "bun"
+flags = ["--revision"]
+target = "exclusion"
+job = "revision"
+
+[[coverage]]
+id = "run"
+source_id = "help"
+kind = "operation"
+source = "run"
+flags = []
+target = "result"
+job = "run"
+
+[[coverage]]
+id = "x"
+source_id = "help"
+kind = "operation"
+source = "x"
+flags = []
+target = "result"
+job = "x"
+
+[[coverage]]
+id = "test"
+source_id = "help"
+kind = "operation"
+source = "test"
+flags = []
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "repl"
+source_id = "help"
+kind = "operation"
+source = "repl"
+flags = []
+target = "result"
+job = "repl"
+
+[[coverage]]
+id = "exec"
+source_id = "help"
+kind = "operation"
+source = "exec"
+flags = []
+target = "result"
+job = "exec"
+
+[[coverage]]
+id = "global-add"
+source_id = "help"
+kind = "operation"
+source = "add"
+flags = ["--global"]
+target = "result"
+job = "global-add"
+
+[[coverage]]
+id = "check"
+source_id = "help"
+kind = "operation"
+source = "check"
+flags = []
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "fmt"
+source_id = "help"
+kind = "operation"
+source = "fmt"
+flags = []
+target = "result"
+job = "fmt"
+
+[[coverage]]
+id = "dedupe"
+source_id = "help"
+kind = "operation"
+source = "dedupe"
+flags = []
+target = "result"
+job = "dedupe"
+
+[[coverage]]
+id = "prune"
+source_id = "help"
+kind = "operation"
+source = "prune"
+flags = []
+target = "result"
+job = "prune"
+
+[[coverage]]
+id = "link"
+source_id = "help"
+kind = "operation"
+source = "link"
+flags = []
+target = "result"
+job = "link"
+
+[[coverage]]
+id = "unlink"
+source_id = "help"
+kind = "operation"
+source = "unlink"
+flags = []
+target = "result"
+job = "unlink"
+
+[[coverage]]
+id = "patch"
+source_id = "help"
+kind = "operation"
+source = "patch"
+flags = []
+target = "result"
+job = "patch"
+
+[[coverage]]
+id = "info"
+source_id = "help"
+kind = "operation"
+source = "info"
+flags = []
+target = "result"
+job = "info"
+
+[[coverage]]
+id = "why"
+source_id = "help"
+kind = "operation"
+source = "why"
+flags = []
+target = "result"
+job = "why"
+
+[[coverage]]
+id = "init"
+source_id = "help"
+kind = "operation"
+source = "init"
+flags = []
+target = "result"
+job = "init"
+
+[[coverage]]
+id = "create"
+source_id = "help"
+kind = "operation"
+source = "create"
+flags = []
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "pm-bin"
+source_id = "help"
+kind = "operation"
+source = "pm bin"
+flags = []
+target = "result"
+job = "pm-bin"
+
+[[coverage]]
+id = "pm-why"
+source_id = "help"
+kind = "operation"
+source = "pm why"
+flags = []
+target = "result"
+job = "pm-why"
+
+[[coverage]]
+id = "pm-diff"
+source_id = "help"
+kind = "operation"
+source = "pm diff"
+flags = []
+target = "result"
+job = "pm-diff"
+
+[[coverage]]
+id = "pm-licenses"
+source_id = "help"
+kind = "operation"
+source = "pm licenses"
+flags = []
+target = "result"
+job = "pm-licenses"
+
+[[coverage]]
+id = "pm-whoami"
+source_id = "help"
+kind = "operation"
+source = "pm whoami"
+flags = []
+target = "result"
+job = "pm-whoami"
+
+[[coverage]]
+id = "pm-view"
+source_id = "help"
+kind = "operation"
+source = "pm view"
+flags = []
+target = "result"
+job = "pm-view"
+
+[[coverage]]
+id = "pm-version"
+source_id = "help"
+kind = "operation"
+source = "pm version"
+flags = []
+target = "result"
+job = "pm-version"
+
+[[coverage]]
+id = "pm-pkg-get"
+source_id = "help"
+kind = "operation"
+source = "pm pkg get"
+flags = []
+target = "result"
+job = "pm-pkg-get"
+
+[[coverage]]
+id = "pm-pkg-set"
+source_id = "help"
+kind = "operation"
+source = "pm pkg set"
+flags = []
+target = "result"
+job = "pm-pkg-set"
+
+[[coverage]]
+id = "pm-pkg-delete"
+source_id = "help"
+kind = "operation"
+source = "pm pkg delete"
+flags = []
+target = "result"
+job = "pm-pkg-delete"
+
+[[coverage]]
+id = "pm-pkg-fix"
+source_id = "help"
+kind = "operation"
+source = "pm pkg fix"
+flags = []
+target = "result"
+job = "pm-pkg-fix"
+
+[[coverage]]
+id = "pm-hash"
+source_id = "help"
+kind = "operation"
+source = "pm hash"
+flags = []
+target = "result"
+job = "pm-hash"
+
+[[coverage]]
+id = "pm-hash-string"
+source_id = "help"
+kind = "operation"
+source = "pm hash string"
+flags = []
+target = "result"
+job = "pm-hash-string"
+
+[[coverage]]
+id = "pm-hash-print"
+source_id = "help"
+kind = "operation"
+source = "pm hash print"
+flags = []
+target = "result"
+job = "pm-hash-print"
+
+[[coverage]]
+id = "pm-cache"
+source_id = "help"
+kind = "operation"
+source = "pm cache"
+flags = []
+target = "result"
+job = "pm-cache"
+
+[[coverage]]
+id = "pm-cache-rm"
+source_id = "help"
+kind = "operation"
+source = "pm cache rm"
+flags = []
+target = "result"
+job = "pm-cache-rm"
+
+[[coverage]]
+id = "pm-cache-prune"
+source_id = "help"
+kind = "operation"
+source = "pm cache prune"
+flags = []
+target = "result"
+job = "pm-cache-prune"
+
+[[coverage]]
+id = "pm-cache-pack"
+source_id = "help"
+kind = "operation"
+source = "pm cache pack"
+flags = []
+target = "result"
+job = "pm-cache-pack"
+
+[[coverage]]
+id = "pm-cache-unpack"
+source_id = "help"
+kind = "operation"
+source = "pm cache unpack"
+flags = []
+target = "result"
+job = "pm-cache-unpack"
+
+[[coverage]]
+id = "pm-fetch"
+source_id = "help"
+kind = "operation"
+source = "pm fetch"
+flags = []
+target = "result"
+job = "pm-fetch"
+
+[[coverage]]
+id = "pm-migrate"
+source_id = "help"
+kind = "operation"
+source = "pm migrate"
+flags = []
+target = "result"
+job = "pm-migrate"
+
+[[coverage]]
+id = "pm-untrusted"
+source_id = "help"
+kind = "operation"
+source = "pm untrusted"
+flags = []
+target = "result"
+job = "pm-untrusted"
+
+[[coverage]]
+id = "pm-trust"
+source_id = "help"
+kind = "operation"
+source = "pm trust"
+flags = []
+target = "result"
+job = "pm-trust"
+
+[[coverage]]
+id = "pm-default-trusted"
+source_id = "help"
+kind = "operation"
+source = "pm default-trusted"
+flags = []
+target = "result"
+job = "pm-default-trusted"
+
+[[coverage]]
+id = "pm-scan"
+source_id = "help"
+kind = "operation"
+source = "pm scan"
+flags = []
+target = "result"
+job = "pm-scan"

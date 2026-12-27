@@ -46,4 +46,4 @@ description: Use when asked for Nicely, ncly, or a task that a Nicely provider c
 - [Local mail, drafts, and attachments](references/mail.md)
 - [System information and resource usage](references/system.md)
 - [Maps, GPS tracks, and web map tiles](references/web.md)
-- [Python projects, builds, and packages](references/packages.md)
+- [Python and JavaScript projects, builds, and packages](references/packages.md)

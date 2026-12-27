@@ -1,0 +1,103 @@
+["bun.summary"]
+description = "Bun summary message"
+other = "Bundle JS or TS, compile native programs, list installed packages, pack projects, or check install, add, remove and update in a temporary local project"
+
+["bun.build"]
+description = "Bun build message"
+other = "Bundle one JavaScript or TypeScript entry point"
+
+["bun.compile"]
+description = "Bun compile message"
+other = "Compile a standalone program for this machine"
+
+["bun.pack"]
+description = "Bun pack message"
+other = "Pack the current project without running scripts"
+
+["bun.list"]
+description = "Bun list message"
+other = "List direct installed packages in the current project"
+
+["bun.input"]
+description = "Bun input message"
+other = "JavaScript or TypeScript entry point"
+
+["bun.output"]
+description = "Bun output message"
+other = "New destination file"
+
+["bun.invalid"]
+description = "Bun invalid message"
+other = "The input or destination is invalid."
+
+["bun.fix"]
+description = "Bun fix message"
+other = "Check the entry point or current project, the lockfile for list, and the destination folder."
+
+["bun.failed"]
+description = "Bun failed message"
+other = "Bun did not produce a complete file."
+
+["bun.retry"]
+description = "Bun retry message"
+other = "Check the source and available space before trying again."
+
+["bun.occupied"]
+description = "Bun occupied message"
+other = "The destination already exists."
+
+["bun.new"]
+description = "Bun new message"
+other = "Choose an unused output path."
+
+["bun.saved"]
+description = "Bun saved message"
+other = "Saved {{.Path}}"
+
+["bun.plan"]
+description = "Bun plan message"
+other = "Would write {{.Path}}"
+
+["bun.count"]
+description = "Bun count message"
+other = "Direct packages reported by Bun: {{.Total}}"
+
+["bun.manifest"]
+description = "An installed package has no usable version"
+other = "Could not read an installed package version from node_modules."
+
+["bun.install"]
+description = "Local install summary"
+other = "Check bun install with local package metadata in a temporary project"
+
+["bun.add"]
+description = "Local add summary"
+other = "Check bun add with local package metadata in a temporary project"
+
+["bun.remove"]
+description = "Local remove summary"
+other = "Check bun remove with local package metadata in a temporary project"
+
+["bun.update"]
+description = "Local update summary"
+other = "Check bun update with local package metadata in a temporary project"
+
+["bun.source"]
+description = "Local package input"
+other = "Local JSON file containing only name and version"
+
+["bun.replacement"]
+description = "Update target"
+other = "Second local JSON file with the same name and a different version"
+
+["bun.transition"]
+description = "Installed package versions in a temporary project"
+other = "{{.Name}} in temporary project (empty means absent): [{{.Before}}] → [{{.After}}]"
+
+["bun.localInvalid"]
+description = "Rejected package metadata"
+other = "Expected local package metadata."
+
+["bun.localFix"]
+description = "Allowed package metadata"
+other = "Use a local JSON file with only a lowercase unscoped name and a numeric major.minor.patch version. For update, use the same name and a different version."

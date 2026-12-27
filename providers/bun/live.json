@@ -1,0 +1,455 @@
+{
+  "Fixtures": {
+    "index.ts": "ZXhwb3J0IGNvbnN0IG4gPSA0MjsK",
+    "package.json": "eyJuYW1lIjoidGlueSIsInZlcnNpb24iOiIxLjAuMCJ9Cg==",
+    "bun.lock": "eyJsb2NrZmlsZVZlcnNpb24iOjEsIndvcmtzcGFjZXMiOnsiIjp7Im5hbWUiOiJ0aW55IiwiZGVwZW5kZW5jaWVzIjp7ImRlbW8iOiIxLjAuMCJ9fX0sInBhY2thZ2VzIjp7ImRlbW8iOlsiZGVtb0AxLjAuMCIsIiIse30sIiJdfX0K",
+    "node_modules/demo/package.json": "eyJuYW1lIjoiZGVtbyIsInZlcnNpb24iOiIxLjAuMCJ9Cg==",
+    "taken": "a2VlcA==",
+    "old.json": "eyJuYW1lIjogInFhLWRlcCIsICJ2ZXJzaW9uIjogIjEuMC4wIn0=",
+    "new.json": "eyJuYW1lIjogInFhLWRlcCIsICJ2ZXJzaW9uIjogIjEuMS4wIn0="
+  },
+  "Cases": [
+    {
+      "ID": "bun",
+      "Assertions": [
+        {
+          "Job": "build",
+          "ID": "build-dry-run",
+          "Args": [
+            "build",
+            "index.ts",
+            "bundle.js",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "bundle.js": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build",
+          "Args": [
+            "build",
+            "index.ts",
+            "bundle.js",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "bundle.js": {
+                "Exists": true,
+                "Prefix": "2f2f20696e6465782e7473"
+              }
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-occupied",
+          "Args": [
+            "build",
+            "index.ts",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "BUN_OUTPUT_EXISTS",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "compile",
+          "ID": "compile-dry-run",
+          "Args": [
+            "compile",
+            "index.ts",
+            "app",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "app": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "compile",
+          "ID": "compile",
+          "Args": [
+            "compile",
+            "index.ts",
+            "app",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "app": {
+                "Exists": true,
+                "Prefix": "7f454c46"
+              }
+            }
+          }
+        },
+        {
+          "Job": "compile",
+          "ID": "compile-occupied",
+          "Args": [
+            "compile",
+            "index.ts",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "BUN_OUTPUT_EXISTS",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "pack",
+          "ID": "pack-dry-run",
+          "Args": [
+            "pack",
+            "tiny.tgz",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "tiny.tgz": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "pack",
+          "ID": "pack",
+          "Args": [
+            "pack",
+            "tiny.tgz",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "tiny.tgz": {
+                "Exists": true,
+                "Prefix": "1f8b08"
+              }
+            }
+          }
+        },
+        {
+          "Job": "pack",
+          "ID": "pack-occupied",
+          "Args": [
+            "pack",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "BUN_OUTPUT_EXISTS",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "build",
+          "ID": "build-missing",
+          "Args": [
+            "build",
+            "missing.ts",
+            "bundle.js",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "bundle.js": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "install",
+          "ID": "install",
+          "Args": [
+            "install",
+            "old.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "installed_before": false,
+              "installed_after": true,
+              "version_changed": true
+            },
+            "Files": {
+              "package.json": {
+                "Exists": true,
+                "Same": true
+              },
+              "bun.lock": {
+                "Exists": true,
+                "Same": true
+              },
+              "old.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "install",
+          "ID": "install-remote",
+          "Args": [
+            "install",
+            "https://example.com/a",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "install",
+          "ID": "install-server",
+          "Args": [
+            "install",
+            "http://localhost:8080/a",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add",
+          "Args": [
+            "add",
+            "old.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "installed_before": false,
+              "installed_after": true,
+              "version_changed": true
+            },
+            "Files": {
+              "package.json": {
+                "Exists": true,
+                "Same": true
+              },
+              "bun.lock": {
+                "Exists": true,
+                "Same": true
+              },
+              "old.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-remote",
+          "Args": [
+            "add",
+            "https://example.com/a",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "add",
+          "ID": "add-server",
+          "Args": [
+            "add",
+            "http://localhost:8080/a",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove",
+          "Args": [
+            "remove",
+            "old.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "installed_before": true,
+              "installed_after": false,
+              "version_changed": true
+            },
+            "Files": {
+              "package.json": {
+                "Exists": true,
+                "Same": true
+              },
+              "bun.lock": {
+                "Exists": true,
+                "Same": true
+              },
+              "old.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-remote",
+          "Args": [
+            "remove",
+            "https://example.com/a",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-server",
+          "Args": [
+            "remove",
+            "http://localhost:8080/a",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "update",
+          "ID": "update",
+          "Args": [
+            "update",
+            "old.json",
+            "new.json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "installed_before": true,
+              "installed_after": true,
+              "version_changed": true
+            },
+            "Files": {
+              "package.json": {
+                "Exists": true,
+                "Same": true
+              },
+              "bun.lock": {
+                "Exists": true,
+                "Same": true
+              },
+              "old.json": {
+                "Exists": true,
+                "Same": true
+              },
+              "new.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "update",
+          "ID": "update-remote",
+          "Args": [
+            "update",
+            "old.json",
+            "https://example.com/a",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "update",
+          "ID": "update-server",
+          "Args": [
+            "update",
+            "old.json",
+            "http://localhost:8080/a",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        }
+      ]
+    }
+  ]
+}

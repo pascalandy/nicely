@@ -3633,7 +3633,8 @@ command = "sudo pacman -S npm"
 kind = "cli"
 collections = ["install"]
 evidence = "brew 134,904 (#146)"
-status = "candidate"
+status = "distilled"
+provider = "bun"
 access = "open"
 
 [tool.bun.install.macos]
