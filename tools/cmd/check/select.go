@@ -133,6 +133,11 @@ func selectPlan(ctx context.Context, root string, c changes, full bool, load fun
 		if !require(dir) {
 			return fallback("provider files without a Go package: " + dir)
 		}
+		for sub := range byDir {
+			if strings.HasPrefix(sub, dir+"/") {
+				extraReaders[sub] = true
+			}
+		}
 	}
 	for _, name := range c.Paths {
 		if filepath.Ext(name) != ".go" {

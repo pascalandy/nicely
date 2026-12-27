@@ -72,14 +72,18 @@ func TestExternalReaders(t *testing.T) {
 		put(t, root, dir+"/read_test.go", "package main\nimport \"testing\"\nfunc TestRead(t *testing.T){}\n")
 	}
 	put(t, root, "providers/qpdf/change_test.go", "package qpdf\n")
+	put(t, root, "providers/qpdf/client/read_test.go", "package client\n")
+	put(t, root, "sdk/i18n/catalog.go", "package i18n\n")
 	choose := newPlanner(t.Context(), root)
 	for name, want := range map[string][]string{
-		"providers/qpdf/warnings.go":     {finish, docs},
-		"providers/qpdf/change_test.go":  {migration, docs},
-		"providers/qpdf/selection.toml":  {finish},
-		"providers/qpdf/progress.toml":   {docs},
-		"tools/cmd/distill/read_test.go": {docs},
-		"docs/reference/providers.md":    {"providers/skill"},
+		"providers/qpdf/manifest.toml":      {"providers/qpdf/client"},
+		"providers/qpdf/testdata/image.jpg": {"providers/qpdf/client"},
+		"providers/qpdf/warnings.go":        {finish, docs},
+		"providers/qpdf/change_test.go":     {migration, docs},
+		"providers/qpdf/selection.toml":     {finish},
+		"providers/qpdf/progress.toml":      {docs},
+		"tools/cmd/distill/read_test.go":    {docs},
+		"docs/reference/providers.md":       {"providers/skill"},
 	} {
 		p, err := choose(changes{Paths: []string{name}}, false)
 		if err != nil {
