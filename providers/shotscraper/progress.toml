@@ -11,7 +11,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper shot"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:12"
 
 [[jobs]]
 id = "crop"
@@ -21,7 +23,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper crop"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:91"
 
 [[jobs]]
 id = "javascript"
@@ -31,7 +35,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper javascript"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:174"
 
 [[jobs]]
 id = "html"
@@ -41,7 +47,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper html"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:257"
 
 [[jobs]]
 id = "accessibility"
@@ -51,7 +59,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper accessibility"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:336"
 
 [[jobs]]
 id = "pdf"
@@ -61,7 +71,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper pdf"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:415"
 
 [[jobs]]
 id = "har"
@@ -71,7 +83,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper har"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:494"
 
 [[jobs]]
 id = "extract"
@@ -81,7 +95,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper extract"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:573"
 
 [[jobs]]
 id = "requests"
@@ -91,7 +107,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper requests"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:652"
 
 [[jobs]]
 id = "multi"
@@ -101,7 +119,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper multi"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:731"
 
 [[jobs]]
 id = "video"
@@ -111,7 +131,9 @@ class = "command"
 wave = 1
 owner = "codex"
 command = "shotscraper video"
-status = "implemented"
+status = "tested"
+tool_version = "1.12"
+evidence = "providers/shotscraper/live.json:810"
 
 [[jobs]]
 id = "mp4"
