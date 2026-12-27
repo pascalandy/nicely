@@ -1,0 +1,235 @@
+format_version = 1
+contract_version = 1
+domain = "zip"
+
+[programs.zip]
+version = "3.0"
+probe = ["-v"]
+install = { pacman = ["sudo", "pacman", "-S", "zip", "unzip"] }
+
+[programs.unzip]
+version = "6.00"
+probe = ["-v"]
+install = { pacman = ["sudo", "pacman", "-S", "zip", "unzip"] }
+
+[[errors]]
+code = "ZIP_INVALID_INPUT"
+exit = 2
+
+[[errors]]
+code = "ZIP_OUTPUT_EXISTS"
+exit = 2
+
+[[commands]]
+path = "zip"
+summary = "zip.summary"
+examples = ["ncly zip list a.zip"]
+
+[[commands]]
+path = "zip create"
+summary = "zip.create"
+examples = ["ncly zip create out.zip notes --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zip"] }
+args = [
+  { name = "output", required = true, summary = "zip.output" },
+  { name = "path", required = true, summary = "zip.path" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "zip.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "zip change"
+summary = "zip.change"
+examples = ["ncly zip change a.zip out.zip notes --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zip"] }
+args = [
+  { name = "archive", required = true, summary = "zip.archive" },
+  { name = "output", required = true, summary = "zip.output" },
+  { name = "path", required = true, summary = "zip.path" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "zip.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "zip remove"
+summary = "zip.remove"
+examples = ["ncly zip remove a.zip out.zip a.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["zip"] }
+args = [
+  { name = "archive", required = true, summary = "zip.archive" },
+  { name = "output", required = true, summary = "zip.output" },
+  { name = "member", required = true, summary = "zip.member" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "zip.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "zip check"
+summary = "zip.check"
+examples = ["ncly zip check a.zip"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["zip", "unzip"] }
+args = [
+  { name = "archive", required = true, summary = "zip.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "zip list"
+summary = "zip.list"
+examples = ["ncly zip list a.zip"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["unzip"] }
+args = [
+  { name = "archive", required = true, summary = "zip.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+entries = { type = "array", items = { type = "string" } }
+
+[[commands]]
+path = "zip test"
+summary = "zip.test"
+examples = ["ncly zip test a.zip"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["unzip"] }
+args = [
+  { name = "archive", required = true, summary = "zip.archive" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "zip entry"
+summary = "zip.entry"
+examples = ["ncly zip entry a.zip a.txt"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["unzip"] }
+args = [
+  { name = "archive", required = true, summary = "zip.archive" },
+  { name = "member", required = true, summary = "zip.member" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+base64 = { type = "string" }
+bytes = { type = "integer" }
+
+[[commands]]
+path = "zip extract"
+summary = "zip.extract"
+examples = ["ncly zip extract a.zip out --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["unzip"] }
+args = [
+  { name = "archive", required = true, summary = "zip.archive" },
+  { name = "folder", required = true, summary = "zip.folder" },
+]
+modes = { dry_run = true }
+
+[commands.result.schema]
+type = "object"
+required = ["count"]
+
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

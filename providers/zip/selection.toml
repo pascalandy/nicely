@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "ef00692f07c40c50645709f3b668663dd33eb4c7f49185cbbd91298f381c52dc"
+request = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+
+[[waves]]
+id = 1
+chosen = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+selected = ["create", "change", "remove", "check", "list", "test", "extract", "entry"]

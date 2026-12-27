@@ -1,0 +1,14 @@
+[[facts]]
+kind = "sourced"
+statement = "Info-ZIP zip writes, updates, deletes members and tests archives. UnZip lists, tests, extracts without replacement or streams a member. Scope excludes tuning, password prompts, command-line passwords and source removal. Handle the prompt gap with -n, reject encrypted entries and compare line-based listings against the central directory."
+source = "sources/help.txt"
+revision = "Zip 3.0 and UnZip 6.00"
+read = "zip -h, unzip -h, unzip -Z -h and both -v probes"
+
+[[experiments]]
+command = "zip -q a.zip a.txt b.txt && zip -T a.zip && unzip -Z1 a.zip && unzip -p a.zip a.txt"
+result = "Exit 0, test OK, a.txt and b.txt listed, hello returned."
+
+[[experiments]]
+command = "unzip -t a.txt"
+result = "Exit 9, End-of-central-directory signature not found. Validate the directory before running either tool."

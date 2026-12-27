@@ -1,0 +1,359 @@
+{
+  "Fixtures": {
+    "a.zip": "UEsDBAoAAAAAAC8Qm10gMDo2BgAAAAYAAAAFABwAYS50eHRVVAkAA3pxMGt6cTBrdXgLAAEE6AMAAAToAwAAaGVsbG8KUEsDBAoAAAAAAC8Qm12oYTjdBgAAAAYAAAAFABwAYi50eHRVVAkAA3pxMGt6cTBrdXgLAAEE6AMAAAToAwAAd29ybGQKUEsBAh4DCgAAAAAALxCbXSAwOjYGAAAABgAAAAUAGAAAAAAAAQAAAKSBAAAAAGEudHh0VVQFAAN6cTBrdXgLAAEE6AMAAAToAwAAUEsBAh4DCgAAAAAALxCbXahhON0GAAAABgAAAAUAGAAAAAAAAQAAAKSBRQAAAGIudHh0VVQFAAN6cTBrdXgLAAEE6AMAAAToAwAAUEsFBgAAAAACAAIAlgAAAIoAAAAAAA==",
+    "notes": "bm90ZXMK",
+    "busy.zip": "YnVzeQ=="
+  },
+  "Cases": [
+    {
+      "ID": "zip",
+      "Assertions": [
+        {
+          "Job": "create",
+          "ID": "create-plan",
+          "Args": [
+            "create",
+            "out.zip",
+            "notes",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "create",
+          "ID": "create-occupied",
+          "Args": [
+            "create",
+            "busy.zip",
+            "notes",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "create",
+          "ID": "create",
+          "Args": [
+            "create",
+            "out.zip",
+            "notes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "change",
+          "ID": "change-plan",
+          "Args": [
+            "change",
+            "a.zip",
+            "out.zip",
+            "notes",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "change",
+          "ID": "change-occupied",
+          "Args": [
+            "change",
+            "a.zip",
+            "busy.zip",
+            "notes",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "change",
+          "ID": "change",
+          "Args": [
+            "change",
+            "a.zip",
+            "out.zip",
+            "notes",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            },
+            "Files": {
+              "out.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-plan",
+          "Args": [
+            "remove",
+            "a.zip",
+            "out.zip",
+            "a.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-occupied",
+          "Args": [
+            "remove",
+            "a.zip",
+            "busy.zip",
+            "a.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove",
+          "Args": [
+            "remove",
+            "a.zip",
+            "out.zip",
+            "a.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-invalid",
+          "Args": [
+            "check",
+            "notes",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZIP_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "a.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-invalid",
+          "Args": [
+            "list",
+            "notes",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZIP_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list",
+          "Args": [
+            "list",
+            "a.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test-invalid",
+          "Args": [
+            "test",
+            "notes",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZIP_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "test",
+          "ID": "test",
+          "Args": [
+            "test",
+            "a.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "entry",
+          "ID": "entry-invalid",
+          "Args": [
+            "entry",
+            "notes",
+            "a.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZIP_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "entry",
+          "ID": "entry",
+          "Args": [
+            "entry",
+            "a.zip",
+            "a.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2,
+              "bytes": 6
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-plan",
+          "Args": [
+            "extract",
+            "a.zip",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "out": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-occupied",
+          "Args": [
+            "extract",
+            "a.zip",
+            "notes",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "ZIP_OUTPUT_EXISTS"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract",
+          "Args": [
+            "extract",
+            "a.zip",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "out/a.txt": {
+                "Exists": true,
+                "Prefix": "68656c6c6f0a"
+              },
+              "out/b.txt": {
+                "Exists": true,
+                "Prefix": "776f726c640a"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

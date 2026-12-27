@@ -1,0 +1,175 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "4d5b0882a9173f4137bdbb4678bdae2a4c993e7eaf9f628a1889d3e9a5024dbe"
+
+[[jobs]]
+id = "create"
+class = "command"
+source = "zip"
+flags = ["-r"]
+wave = 1
+command = "zip create"
+status = "tested"
+tool_version = "3.0"
+evidence = "providers/zip/live.json:48"
+owner = "Codex"
+
+[[jobs]]
+id = "change"
+class = "command"
+source = "zip"
+flags = ["-r", "-MM"]
+wave = 1
+command = "zip change"
+status = "tested"
+tool_version = "3.0"
+evidence = "providers/zip/live.json:106"
+owner = "Codex"
+
+[[jobs]]
+id = "remove"
+class = "command"
+source = "zip"
+flags = ["-d"]
+wave = 1
+command = "zip remove"
+status = "tested"
+tool_version = "3.0"
+evidence = "providers/zip/live.json:165"
+owner = "Codex"
+
+[[jobs]]
+id = "check"
+class = "command"
+source = "zip"
+flags = ["-T"]
+wave = 1
+command = "zip check"
+status = "tested"
+tool_version = "3.0"
+evidence = "providers/zip/live.json:200"
+owner = "Codex"
+
+[[jobs]]
+id = "list"
+class = "command"
+source = "unzip"
+flags = ["-Z1"]
+wave = 1
+command = "zip list"
+status = "tested"
+tool_version = "3.0"
+evidence = "providers/zip/live.json:227"
+owner = "Codex"
+
+[[jobs]]
+id = "test"
+class = "command"
+source = "unzip"
+flags = ["-t"]
+wave = 1
+command = "zip test"
+status = "tested"
+tool_version = "3.0"
+evidence = "providers/zip/live.json:254"
+owner = "Codex"
+
+[[jobs]]
+id = "extract"
+class = "command"
+source = "unzip"
+flags = ["-n", "-d"]
+wave = 1
+command = "zip extract"
+status = "tested"
+tool_version = "3.0"
+evidence = "providers/zip/live.json:333"
+owner = "Codex"
+
+[[jobs]]
+id = "entry"
+class = "command"
+source = "unzip"
+flags = ["-p"]
+wave = 1
+command = "zip entry"
+status = "tested"
+tool_version = "3.0"
+evidence = "providers/zip/live.json:282"
+owner = "Codex"
+
+[[jobs]]
+id = "encrypt"
+class = "command"
+source = "zip"
+flags = ["-e"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "move"
+class = "command"
+source = "zip"
+flags = ["-m"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+
+[[jobs]]
+id = "prompt"
+class = "command"
+source = "unzip"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "zip-password"
+class = "command"
+source = "zip"
+flags = ["-P"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+
+[[jobs]]
+id = "unzip-password"
+class = "command"
+source = "unzip"
+flags = ["-P"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+
+[[jobs]]
+id = "zip-help"
+class = "command"
+source = "zip"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "unzip-help"
+class = "command"
+source = "unzip"
+flags = ["-h"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "zip-version"
+class = "command"
+source = "zip"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "unzip-version"
+class = "command"
+source = "unzip"
+flags = ["-v"]
+status = "out-of-scope"
+reason = "tool-upkeep"

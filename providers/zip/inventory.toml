@@ -1,0 +1,270 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "zip and unzip"
+executable = "zip"
+public_name = "zip"
+version = "3.0"
+
+[[programs]]
+executable = "unzip"
+version = "6.00"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "Zip 3.0 and UnZip 6.00"
+location = "sources/help.txt"
+sha256 = "639c5f89c96ea69d11708278baa5074645323b591a31e6b5d7c0bebaabfcdbf2"
+items = ["create", "change", "remove", "check", "list", "test", "extract", "entry", "encrypt", "move", "prompt", "zip-password", "unzip-password", "zip-help", "unzip-help", "zip-version", "unzip-version"]
+
+[[jobs]]
+id = "create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "change"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "entry"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encrypt"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "move"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+
+[[jobs]]
+id = "prompt"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "zip-password"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+
+[[jobs]]
+id = "unzip-password"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "create, change, list, test and extract without encryption. Leave out zip -m and passwords"
+
+[[jobs]]
+id = "zip-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "unzip-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "zip-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "unzip-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "create"
+source_id = "help"
+kind = "operation"
+source = "zip"
+flags = ["-r"]
+target = "result"
+job = "create"
+
+[[coverage]]
+id = "change"
+source_id = "help"
+kind = "operation"
+source = "zip"
+flags = ["-r", "-MM"]
+target = "result"
+job = "change"
+
+[[coverage]]
+id = "remove"
+source_id = "help"
+kind = "operation"
+source = "zip"
+flags = ["-d"]
+target = "result"
+job = "remove"
+
+[[coverage]]
+id = "check"
+source_id = "help"
+kind = "operation"
+source = "zip"
+flags = ["-T"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+source = "unzip"
+flags = ["-Z1"]
+target = "result"
+job = "list"
+
+[[coverage]]
+id = "test"
+source_id = "help"
+kind = "operation"
+source = "unzip"
+flags = ["-t"]
+target = "result"
+job = "test"
+
+[[coverage]]
+id = "extract"
+source_id = "help"
+kind = "operation"
+source = "unzip"
+flags = ["-n", "-d"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "entry"
+source_id = "help"
+kind = "operation"
+source = "unzip"
+flags = ["-p"]
+target = "result"
+job = "entry"
+
+[[coverage]]
+id = "encrypt"
+source_id = "help"
+kind = "operation"
+source = "zip"
+flags = ["-e"]
+target = "exclusion"
+job = "encrypt"
+
+[[coverage]]
+id = "move"
+source_id = "help"
+kind = "operation"
+source = "zip"
+flags = ["-m"]
+target = "exclusion"
+job = "move"
+
+[[coverage]]
+id = "prompt"
+source_id = "help"
+kind = "operation"
+source = "unzip"
+flags = []
+target = "exclusion"
+job = "prompt"
+
+[[coverage]]
+id = "zip-password"
+source_id = "help"
+kind = "operation"
+source = "zip"
+flags = ["-P"]
+target = "exclusion"
+job = "zip-password"
+
+[[coverage]]
+id = "unzip-password"
+source_id = "help"
+kind = "operation"
+source = "unzip"
+flags = ["-P"]
+target = "exclusion"
+job = "unzip-password"
+
+[[coverage]]
+id = "zip-help"
+source_id = "help"
+kind = "operation"
+source = "zip"
+flags = ["-h"]
+target = "exclusion"
+job = "zip-help"
+
+[[coverage]]
+id = "unzip-help"
+source_id = "help"
+kind = "operation"
+source = "unzip"
+flags = ["-h"]
+target = "exclusion"
+job = "unzip-help"
+
+[[coverage]]
+id = "zip-version"
+source_id = "help"
+kind = "operation"
+source = "zip"
+flags = ["-v"]
+target = "exclusion"
+job = "zip-version"
+
+[[coverage]]
+id = "unzip-version"
+source_id = "help"
+kind = "operation"
+source = "unzip"
+flags = ["-v"]
+target = "exclusion"
+job = "unzip-version"

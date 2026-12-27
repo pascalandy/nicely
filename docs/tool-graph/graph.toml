@@ -2247,7 +2247,8 @@ kind = "cli"
 executable = "zip"
 collections = ["archive"]
 evidence = "brew 41,642 (#399, `unzip`)"
-status = "candidate"
+status = "distilled"
+provider = "zip"
 access = "open"
 
 [tool."zip and unzip".install.linux]

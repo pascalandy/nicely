@@ -1,0 +1,96 @@
+["zip.summary"]
+description = "ZIP summary message"
+other = "Create, change, list, test and extract unencrypted ZIP archives"
+
+["zip.archive"]
+description = "ZIP archive message"
+other = "Existing ZIP archive"
+
+["zip.output"]
+description = "ZIP output message"
+other = "Destination ZIP file"
+
+["zip.member"]
+description = "ZIP member message"
+other = "Exact file name in the archive"
+
+["zip.folder"]
+description = "ZIP folder message"
+other = "New destination directory"
+
+["zip.path"]
+description = "ZIP path message"
+other = "Relative file or directory to include"
+
+["zip.force"]
+description = "ZIP force message"
+other = "Allow replacement of the destination archive"
+
+["zip.invalid"]
+description = "ZIP invalid message"
+other = "Check the input paths and archive entries."
+
+["zip.invalid_hint"]
+description = "ZIP invalid_hint message"
+other = "Use a readable unencrypted ZIP and safe literal names without links or wildcards."
+
+["zip.occupied"]
+description = "ZIP occupied message"
+other = "The destination is occupied."
+
+["zip.occupied_hint"]
+description = "ZIP occupied_hint message"
+other = "Choose a new destination or confirm archive replacement."
+
+["zip.failed"]
+description = "ZIP failed message"
+other = "The ZIP operation failed."
+
+["zip.retry"]
+description = "ZIP retry message"
+other = "Check the archive integrity and destination permissions."
+
+["zip.done"]
+description = "ZIP done message"
+one = "{{.Action}} completed (one entry)."
+other = "{{.Action}} completed ({{.Count}} entries)."
+
+["zip.plan"]
+description = "ZIP plan message"
+other = "Would write {{.Path}}."
+
+["zip.value"]
+description = "ZIP value message"
+other = "{{.Value}}"
+
+["zip.create"]
+description = "ZIP create message"
+other = "Pack a local file or directory recursively"
+
+["zip.change"]
+description = "ZIP change message"
+other = "Add or replace files in a copy of an archive"
+
+["zip.remove"]
+description = "ZIP remove message"
+other = "Remove one exact entry from a copy"
+
+["zip.check"]
+description = "ZIP check message"
+other = "Check integrity with zip -T and unzip"
+
+["zip.list"]
+description = "ZIP list message"
+other = "List exact entry names"
+
+["zip.test"]
+description = "ZIP test message"
+other = "Test compressed data with UnZip"
+
+["zip.entry"]
+description = "ZIP entry message"
+other = "Read one entry as base64"
+
+["zip.extract"]
+description = "ZIP extract message"
+other = "Extract into a new folder without replacing files"
