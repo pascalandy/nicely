@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
-selection_sha256 = "b1b22ade437c84e61a8f26fe4e561767bccd7227b3f9c832cebce7d423241185"
+selection_sha256 = "6a1c3f5834f7cb3ee8b8f7d3ff629a8bc5a32ee53ad27498cc225b5a4b63e7c4"
 
 [[jobs]]
 id = "auto-detect"
@@ -200,7 +200,7 @@ source = "gphoto2"
 flags = ["--show-exif"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "summary"
@@ -208,7 +208,7 @@ source = "gphoto2"
 flags = ["--summary"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "manual"
@@ -216,7 +216,7 @@ source = "gphoto2"
 flags = ["--manual"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "about"
@@ -224,7 +224,7 @@ source = "gphoto2"
 flags = ["--about"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "storage-info"
@@ -232,7 +232,7 @@ source = "gphoto2"
 flags = ["--storage-info"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "abilities"
@@ -240,7 +240,7 @@ source = "gphoto2"
 flags = ["--abilities"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "list-config"
@@ -248,7 +248,7 @@ source = "gphoto2"
 flags = ["--list-config"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "list-all-config"
@@ -256,7 +256,7 @@ source = "gphoto2"
 flags = ["--list-all-config"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-config"
@@ -264,7 +264,7 @@ source = "gphoto2"
 flags = ["--get-config"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "set-config"
@@ -272,7 +272,7 @@ source = "gphoto2"
 flags = ["--set-config"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "set-config-index"
@@ -280,7 +280,7 @@ source = "gphoto2"
 flags = ["--set-config-index"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "set-config-value"
@@ -288,7 +288,7 @@ source = "gphoto2"
 flags = ["--set-config-value"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "reset"
@@ -296,7 +296,7 @@ source = "gphoto2"
 flags = ["--reset"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "wait-event"
@@ -304,7 +304,7 @@ source = "gphoto2"
 flags = ["--wait-event"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "wait-event-and-download"
@@ -312,7 +312,7 @@ source = "gphoto2"
 flags = ["--wait-event-and-download"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-preview"
@@ -320,7 +320,7 @@ source = "gphoto2"
 flags = ["--capture-preview"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "show-preview"
@@ -328,7 +328,7 @@ source = "gphoto2"
 flags = ["--show-preview"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-image"
@@ -336,7 +336,7 @@ source = "gphoto2"
 flags = ["--capture-image"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "trigger-capture"
@@ -344,7 +344,7 @@ source = "gphoto2"
 flags = ["--trigger-capture"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-image-and-download"
@@ -352,7 +352,7 @@ source = "gphoto2"
 flags = ["--capture-image-and-download"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-movie"
@@ -360,7 +360,7 @@ source = "gphoto2"
 flags = ["--capture-movie"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-sound"
@@ -368,7 +368,7 @@ source = "gphoto2"
 flags = ["--capture-sound"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-tethered"
@@ -376,7 +376,7 @@ source = "gphoto2"
 flags = ["--capture-tethered"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-thumbnail"
@@ -384,7 +384,7 @@ source = "gphoto2"
 flags = ["--get-thumbnail"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-thumbnails"
@@ -392,7 +392,7 @@ source = "gphoto2"
 flags = ["--get-all-thumbnails"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-metadata"
@@ -400,7 +400,7 @@ source = "gphoto2"
 flags = ["--get-metadata"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-metadata"
@@ -408,7 +408,7 @@ source = "gphoto2"
 flags = ["--get-all-metadata"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "upload-metadata"
@@ -416,7 +416,7 @@ source = "gphoto2"
 flags = ["--upload-metadata"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-raw-data"
@@ -424,7 +424,7 @@ source = "gphoto2"
 flags = ["--get-raw-data"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-raw-data"
@@ -432,7 +432,7 @@ source = "gphoto2"
 flags = ["--get-all-raw-data"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-audio-data"
@@ -440,7 +440,7 @@ source = "gphoto2"
 flags = ["--get-audio-data"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-audio-data"
@@ -448,7 +448,7 @@ source = "gphoto2"
 flags = ["--get-all-audio-data"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-exif"
@@ -456,7 +456,7 @@ source = "gphoto2"
 flags = ["--get-exif"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-exif"
@@ -464,4 +464,4 @@ source = "gphoto2"
 flags = ["--get-all-exif"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"

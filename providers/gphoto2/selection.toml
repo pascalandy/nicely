@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "6ea9830ab84f4d8103d429579d3d94d58c396ecb504dcb2d0b9b9fb3a2c916e6"
-request = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+inventory_sha256 = "8f83ad6adc809db8fb0c982a11c499411337da78615eb383d472ea63d5cc6a0a"
+previous_sha256 = "b1b22ade437c84e61a8f26fe4e561767bccd7227b3f9c832cebce7d423241185"
+approval = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
+request = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[waves]]
 id = 1
-chosen = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+chosen = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 selected = ["auto-detect", "list-cameras", "list-ports", "list-folders", "list-files", "num-files", "show-info", "get-file", "get-all-files", "upload-file", "mkdir", "rmdir", "delete-file"]

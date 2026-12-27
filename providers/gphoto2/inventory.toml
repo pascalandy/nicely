@@ -168,238 +168,238 @@ id = "show-exif"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "summary"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "manual"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "about"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "storage-info"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "abilities"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "list-config"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "list-all-config"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-config"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "set-config"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "set-config-index"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "set-config-value"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "reset"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "wait-event"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "wait-event-and-download"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-preview"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "show-preview"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-image"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "trigger-capture"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-image-and-download"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-movie"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-sound"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "capture-tethered"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-thumbnail"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-thumbnails"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-metadata"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-metadata"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "upload-metadata"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-raw-data"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-raw-data"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-audio-data"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-audio-data"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-exif"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "get-all-exif"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "list, download, upload and delete files, make and remove folders, list supported cameras and ports. Leave out capture, camera settings, thumbnails, camera metadata and reset"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[coverage]]
 id = "auto-detect"
