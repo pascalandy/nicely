@@ -52,7 +52,7 @@ func Run(ctx context.Context, call provider.Call, manifest []byte) (Result, *con
 		}
 		p.Args = []string{"-f", platform.FileArg(rules)}
 	}
-	var original []string
+	var original string
 	var info os.FileInfo
 	switch call.Path {
 	case "detox list":
@@ -90,7 +90,7 @@ func Run(ctx context.Context, call provider.Call, manifest []byte) (Result, *con
 		// sources/probes.txt: collisions can exit zero, unknown sequences exit one.
 		diagnostic := strings.TrimSuffix(string(ended.Stderr), "\n")
 		switch {
-		case diagnostic == "detox: no sequence to work with":
+		case diagnostic == "detox: no sequence to work with", strings.HasPrefix(diagnostic, "detox: error parsing config file "):
 			return r, failure(call, contract.UsageInvalid)
 		case r.From != "" && strings.HasPrefix(diagnostic, "Cannot rename "+platform.FileArg(r.From)+" to ") && strings.HasSuffix(diagnostic, ": file already exists"):
 			return r, failure(call, Occupied)
@@ -113,23 +113,24 @@ func valid(s string) bool {
 	return s != "" && utf8.ValidString(s) && !strings.ContainsAny(s, "\x00\r\n")
 }
 
-func readNames(path string) []string {
+func readNames(path string) string {
 	f, err := os.Open(path)
 	if err != nil {
-		return nil
+		return ""
 	}
 	const limit = 1 << 20
 	b, err := io.ReadAll(io.LimitReader(f, limit+1))
 	if closeErr := f.Close(); err != nil || closeErr != nil || len(b) > limit {
-		return nil
+		return ""
 	}
-	lines := strings.Split(strings.TrimSuffix(string(b), "\n"), "\n")
+	text := string(b)
+	lines := strings.Split(strings.TrimSuffix(text, "\n"), "\n")
 	for _, line := range lines {
 		if !valid(line) || len(line) > 255 {
-			return nil
+			return ""
 		}
 	}
-	return lines
+	return text
 }
 
 func rename(ctx context.Context, call provider.Call, r Result, info os.FileInfo, text string, ended wrap.Ended) (Result, *contract.Outcome) {

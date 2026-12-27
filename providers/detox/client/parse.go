@@ -2,21 +2,30 @@ package client
 
 import "strings"
 
-func parse(r *Result, path, text string, original []string) bool {
+func parse(r *Result, path, text string, original string) bool {
 	body, ok := strings.CutSuffix(text, "\n")
-	if !ok {
+	if path == "detox inspect" && text == "" {
+		r.Lines = []string{}
+		return true
+	}
+	if path == "detox clean" {
+		if ok != strings.HasSuffix(original, "\n") {
+			return false
+		}
+	} else if !ok {
 		return false
 	}
 	lines := strings.Split(body, "\n")
 	if path == "detox clean" {
-		if len(lines) != len(original) {
+		names := strings.Split(strings.TrimSuffix(original, "\n"), "\n")
+		if len(lines) != len(names) {
 			return false
 		}
 		for i, line := range lines {
 			if !valid(line) {
 				return false
 			}
-			if line != original[i] {
+			if line != names[i] {
 				r.Changed++
 			}
 		}
@@ -71,5 +80,5 @@ func parse(r *Result, path, text string, original []string) bool {
 			r.Lines = append(r.Lines, line)
 		}
 	}
-	return path == "detox list" || source && filter
+	return path == "detox list" || source && filter || r.Count == 0 && ignore
 }

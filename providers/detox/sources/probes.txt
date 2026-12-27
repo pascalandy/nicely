@@ -119,3 +119,8 @@ exit=0
 A_B.txt
 exit=0
 Cannot rename a b.txt to a_b.txt: file already exists
+$ printf 'not valid detoxrc {\n' > broken.rc
+$ detox -f broken.rc -Lv
+detox: error parsing config file broken.rc: syntax error
+	line 1: not
+exit=1

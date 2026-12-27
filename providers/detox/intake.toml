@@ -23,3 +23,7 @@ result = "Exit 0 with a missing file diagnostic"
 [[experiments]]
 command = "detox -n -s bad 'a b.txt'"
 result = "Exit 1 with detox: no sequence to work with"
+
+[[experiments]]
+command = "detox -f broken.rc -Lv"
+result = "Exit 1 with detox: error parsing config file broken.rc: syntax error. See sources/probes.txt."
