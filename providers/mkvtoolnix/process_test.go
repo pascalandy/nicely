@@ -119,3 +119,17 @@ func TestFewerParts(t *testing.T) {
 		}
 	}
 }
+
+// TestSplitOverHardLinks replaces two parts that were one file. The first replacement changes the metadata of the second.
+func TestSplitOverHardLinks(t *testing.T) {
+	s := tool(t, "")
+	put(t, s.dir+"/x-001.mkv", "old")
+	if err := os.Link(s.dir+"/x-001.mkv", s.dir+"/x-002.mkv"); err != nil {
+		t.Fatal(err)
+	}
+	v, data := run(t, newCall(t, "split", flags{"size": "1k", "force": "true"}, s.dir+"/a.mkv", s.dir+"/x.mkv"))
+	last, _ := os.ReadFile(s.dir + "/x-002.mkv")
+	if v.Exit != 0 || data["part_count"] != 2 || string(last) == "old" {
+		t.Errorf("%+v %v %s", v, data, names(t, s.dir))
+	}
+}

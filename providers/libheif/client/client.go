@@ -138,6 +138,10 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		if err := f.publish(); err != nil {
 			return res, mapOutput(f.Path, err, i > 0 || r.Force)
 		}
+		for k := i + 1; k < len(res.Files); k++ {
+			next := &res.Files[k]
+			next.was = platform.AfterReplace(next.Path, next.was, f.was)
+		}
 	}
 	return res, nil
 }

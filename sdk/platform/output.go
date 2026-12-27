@@ -118,6 +118,22 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 	return size, nil
 }
 
+// AfterReplace gives the information to compare path with, once the caller replaced another file.
+// Pass the earlier information of both files. They can be two names of one file, and replacing one
+// name changes the change time that the other shows. Unchanged would then take the caller's own write
+// for another program's. AfterReplace returns the current information of path when both were one file
+// and only the change time differs. Otherwise it returns was.
+func AfterReplace(path string, was, replaced fs.FileInfo) fs.FileInfo {
+	if was == nil || replaced == nil || !os.SameFile(was, replaced) {
+		return was
+	}
+	now, err := os.Stat(path)
+	if err != nil || !os.SameFile(was, now) || was.Mode() != now.Mode() || was.Size() != now.Size() || !was.ModTime().Equal(now.ModTime()) {
+		return was
+	}
+	return now
+}
+
 // Unchanged reports whether a file is still as it was at an earlier look. The inode alone misses a
 // write in place, and a new file that got the inode of the old one. The change time alone catches both,
 // even with the same size and modification time. The other fields serve a file system without it.

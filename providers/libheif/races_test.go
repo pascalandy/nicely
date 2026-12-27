@@ -121,3 +121,19 @@ func TestForcedConflict(t *testing.T) {
 		}
 	}
 }
+
+// TestForceOverHardLinks replaces two outputs that were one file. The first replacement changes the metadata of the second.
+func TestForceOverHardLinks(t *testing.T) {
+	tool(t, two)
+	dir := t.TempDir()
+	input := writeFile(t, filepath.Join(t.TempDir(), "a.heic"), "x")
+	if err := os.Link(writeFile(t, dir+"/x-1.png", "old"), dir+"/x-2.png"); err != nil {
+		t.Fatal(err)
+	}
+	if v, _ := run(t, newCall(t, "convert", flags{"force": "true"}, input, dir+"/x.png")); v.Exit != 0 {
+		t.Errorf("%+v", v)
+	}
+	if raw, _ := os.ReadFile(dir + "/x-2.png"); string(raw) == "old" {
+		t.Error("the second output kept the old file")
+	}
+}
