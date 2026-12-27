@@ -56,8 +56,14 @@ func TestFileCoverage(t *testing.T) {
 			}
 			if cmd.Effects == nil || cmd.Effects.UserWrites {
 				gaps[cmd.Path] = "writer"
-			} else if fileOperand(cmd) {
+				continue
+			}
+			file, unknown := fileOperand(dir.Name(), cmd)
+			if file {
 				gaps[cmd.Path] = "input"
+			}
+			for _, name := range unknown {
+				t.Errorf("%s: say in file_operands_test.go whether operand %q names a file", cmd.Path, name)
 			}
 		}
 	}
@@ -79,29 +85,6 @@ func TestFileCoverage(t *testing.T) {
 	for path, reason := range gaps {
 		t.Errorf("missing %s case for %s", reason, path)
 	}
-}
-
-func fileOperand(c fileCommand) bool {
-	file := func(name string) bool {
-		for part := range strings.SplitSeq(name, "-") {
-			switch part {
-			case "path", "paths", "file", "files", "input", "inputs", "source", "sources", "directory", "dir", "folder", "archive", "database", "image", "photo", "video", "audio", "document", "pdf", "model", "logo", "config":
-				return true
-			}
-		}
-		return false
-	}
-	for _, a := range c.Args {
-		if file(a.Name) {
-			return true
-		}
-	}
-	for _, f := range c.Flags {
-		if f.Value != "" && (file(f.Value) || file(f.Name)) {
-			return true
-		}
-	}
-	return false
 }
 
 func fileCases(t *testing.T, folder string) map[string]bool {
@@ -128,6 +111,9 @@ func fileCases(t *testing.T, folder string) map[string]bool {
 		}) {
 			continue
 		}
+		if skips(file) {
+			continue
+		}
 		for _, d := range file.Decls {
 			fn, ok := d.(*ast.FuncDecl)
 			if !ok || fn.Recv != nil || fn.Body == nil || fn.Name.Name != "Test"+strings.ToUpper(kind[:1])+kind[1:]+"Guard" {
@@ -145,6 +131,18 @@ func fileCases(t *testing.T, folder string) map[string]bool {
 		}
 	}
 	return covered
+}
+
+// skips reports a skip anywhere in a guard file. A skipped guard passes without checking anything.
+func skips(file *ast.File) bool {
+	found := false
+	ast.Inspect(file, func(n ast.Node) bool {
+		if sel, ok := n.(*ast.SelectorExpr); ok && (sel.Sel.Name == "Skip" || sel.Sel.Name == "Skipf" || sel.Sel.Name == "SkipNow") {
+			found = true
+		}
+		return !found
+	})
+	return found
 }
 
 func guardCommand(stmt ast.Stmt, helper string) string {
@@ -186,5 +184,11 @@ func example() { providertest.CompetingWriter(t, Provider, "demo unused", "out",
 	got := fileCases(t, folder)
 	if len(got) != 1 || !got["demo run"] {
 		t.Fatalf("credited commands: %v", got)
+	}
+	for _, skip := range []string{`t.Skip("broken")`, `t.Skipf("broken")`, "t.SkipNow()"} {
+		write(t, filepath.Join(folder, "writer_guard_test.go"), strings.Replace(source, " if false", " "+skip+"\n if false", 1))
+		if got := fileCases(t, folder); len(got) != 0 {
+			t.Errorf("%s: credited skipped commands: %v", skip, got)
+		}
 	}
 }

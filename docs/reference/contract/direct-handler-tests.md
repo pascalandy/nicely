@@ -48,10 +48,13 @@ The corresponding variant must then succeed.
 Use `writer_guard_test.go`, `damage_guard_test.go` or `linked_guard_test.go`.
 Declare cases directly in `TestWriterGuard`, `TestDamageGuard` or `TestLinkedGuard` with the literal command path.
 The repository checks runnable commands with user writes, undeclared effects, or file operands.
-The manifest has no file type, so the check recognizes common file names in arguments and flags.
-Review other names for file semantics.
+A guard file that contains a skip covers nothing.
+The manifest has no file type, so `tools/cmd/plan/file_operands_test.go` lists reviewed operand names.
+A name that is missing from its lists fails the test until you say whether it names a file.
 The baseline lists exact commands that still need fixtures.
-New gaps and obsolete entries fail the test.
+Missing and obsolete entries fail the test.
+`just limits` compares the baseline with the base revision.
+It refuses a new command, and a command whose case the change removed.
 In the baseline, `writer` needs an isolated destination and fake tool.
 An `input` needs a complete fixture and a decision about which variants its format permits.
 

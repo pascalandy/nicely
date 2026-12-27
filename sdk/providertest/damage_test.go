@@ -2,6 +2,9 @@ package providertest
 
 import (
 	"context"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -20,6 +23,29 @@ func TestDamagedFile(t *testing.T) {
 		c := FileCase{Call: provider.Call{Path: "demo run"}, Protected: []string{t.TempDir()}}
 		if err := checkDamage(t, p, "demo run", c, false); (err != nil) != accept {
 			t.Fatalf("accept=%t: %v", accept, err)
+		}
+	}
+}
+
+func TestDamagedFileDetectsMutation(t *testing.T) {
+	for _, change := range []bool{false, true} {
+		path := filepath.Join(t.TempDir(), "keep")
+		if err := os.WriteFile(path, []byte("old"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		handler := func(context.Context, provider.Call) contract.Outcome {
+			if change {
+				if err := os.WriteFile(path, []byte("new"), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			return contract.Outcome{Errors: []contract.Problem{{Code: "DEMO_INVALID"}}}
+		}
+		p := provider.Provider{Manifest: []byte(refusalManifest), Handlers: map[string]provider.Handler{"demo run": handler}}
+		c := FileCase{Call: provider.Call{Path: "demo run"}, Protected: []string{path}}
+		err := checkDamage(t, p, "demo run", c, false)
+		if change && (err == nil || !strings.Contains(err.Error(), "refusal changed protected paths")) || !change && err != nil {
+			t.Fatalf("change=%t: %v", change, err)
 		}
 	}
 }

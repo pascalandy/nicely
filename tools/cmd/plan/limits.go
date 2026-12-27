@@ -168,7 +168,10 @@ func runLimits(args []string) error {
 	if err != nil {
 		return err
 	}
-	var problems []string
+	problems, err := gapProblems(args[0], old, changes)
+	if err != nil {
+		return err
+	}
 	var size, agents, sentences bool
 	previous := map[string]bool{}
 	skipped := append(slices.Clone(skipped), savedSource(args[0], worktree))

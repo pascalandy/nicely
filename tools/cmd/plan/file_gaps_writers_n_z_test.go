@@ -43,6 +43,7 @@ var missingWritersNZ = map[string]string{
 	"unison":      "path, prefer, sync",
 	"unrar":       "entry, extract",
 	"veracrypt":   "keyfile create, volume create",
+	"visidata":    "export, profile",
 	"watson":      "add, cancel, merge, remove, rename, restart, start, stop",
 	"whispercpp":  "csv, json, lrc, srt, translate, vtt",
 	"wireguard":   "genkey, genpsk, pubkey",
