@@ -12,6 +12,9 @@ func TestMarkdownReader(t *testing.T) {
 		base + "tools/cmd/newcheck/read.go": `package newcheck
  import (s "strings"; "regexp")
  const marker="~~"+"~"
+ const title="## "+"Setup"
+ const page=title+"\n\nRun setup.\n"
+ func current(saved []byte)bool{return string(saved)==page}
  func read(line string){
  _=s.HasPrefix(line,marker) // want "sdk/markdown"
  _,_=s.CutPrefix(line,"## ") // want "sdk/markdown"
@@ -44,6 +47,13 @@ func TestMarkdownReader(t *testing.T) {
  _=s.HasPrefix(line,"## Title") // want "sdk/markdown"
  const install = "## " + "Install"
  _=line==install // want "sdk/markdown"
+ _=line=="## Install\n" // want "sdk/markdown"
+ _=s.HasPrefix(line,install+"\r\n") // want "sdk/markdown"
+ _=s.HasPrefix(line,page)
+ _=line!=title+"\n\n"
+ _=s.TrimPrefix(line,title+"\r\nbody")
+ _,_=s.CutPrefix(line,title+"\n\r\n")
+ switch line {case page:}
  _="### Section"!=line // want "sdk/markdown"
  _=s.TrimPrefix(line,"#### Section") // want "sdk/markdown"
  _,_=s.CutPrefix(line,"##### Section") // want "sdk/markdown"

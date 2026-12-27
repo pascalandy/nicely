@@ -78,8 +78,13 @@ func isMarker(text, op string) bool {
 	if op == "regexp" {
 		return matchesMarker(text)
 	}
-	level := len(text) - len(strings.TrimLeft(text, "#"))
-	heading := level >= 2 && level <= 6 && (level == len(text) || text[level] == ' ' || text[level] == '\t')
+	line := text
+	if before, ok := strings.CutSuffix(text, "\n"); ok {
+		line = strings.TrimSuffix(before, "\r")
+	}
+	level := len(line) - len(strings.TrimLeft(line, "#"))
+	heading := level >= 2 && level <= 6 && !strings.ContainsAny(line, "\r\n") &&
+		(level == len(line) || line[level] == ' ' || line[level] == '\t')
 	fence := strings.HasPrefix(text, "```") || strings.HasPrefix(text, "~~~")
 	return heading || fence || op == "TrimLeft" && text == "#"
 }

@@ -61,7 +61,7 @@ A heading needs a blank after the hashes. A fence needs at least three identical
 The check recognizes repeated marker characters. It skips computed patterns, repeated groups, and character classes that merely allow a marker.
 It reports fence prefixes and heading patterns. A single hash followed by a space can introduce a shell comment.
 The rule also checks titled headings with two to six hashes in string operations, equality comparisons, and switch cases.
-Writing those headings remains valid.
+The constant may end with one LF or CRLF. Writing headings and comparing multiline documents remain valid.
 For a marker in another format, add `// markdownreader: reason` on the line that uses it.
 
 **callerenv.** Each check that copies the environment of its caller filters it in its own way.
