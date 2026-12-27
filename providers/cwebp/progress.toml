@@ -10,8 +10,10 @@ flags = []
 class = "command"
 wave = 1
 command = "cwebp encode"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "1.6.0"
+evidence = "providers/cwebp/live.json:27"
 
 [[jobs]]
 id = "estimate"
@@ -20,8 +22,10 @@ flags = ["-short"]
 class = "command"
 wave = 1
 command = "cwebp estimate"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "1.6.0"
+evidence = "providers/cwebp/live.json:629"
 
 [[jobs]]
 id = "dump"
@@ -30,8 +34,10 @@ flags = ["-d"]
 class = "command"
 wave = 1
 command = "cwebp dump"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "1.6.0"
+evidence = "providers/cwebp/live.json:662"
 
 [[jobs]]
 id = "map"
@@ -40,8 +46,10 @@ flags = ["-map"]
 class = "command"
 wave = 1
 command = "cwebp map"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "1.6.0"
+evidence = "providers/cwebp/live.json:743"
 
 [[jobs]]
 id = "psnr"
@@ -50,8 +58,10 @@ flags = ["-print_psnr"]
 class = "command"
 wave = 1
 command = "cwebp psnr"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "1.6.0"
+evidence = "providers/cwebp/live.json:777"
 
 [[jobs]]
 id = "ssim"
@@ -60,8 +70,10 @@ flags = ["-print_ssim"]
 class = "command"
 wave = 1
 command = "cwebp ssim"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "1.6.0"
+evidence = "providers/cwebp/live.json:809"
 
 [[jobs]]
 id = "lsim"
@@ -70,8 +82,10 @@ flags = ["-print_lsim"]
 class = "command"
 wave = 1
 command = "cwebp lsim"
-status = "implemented"
+status = "tested"
 owner = "codex"
+tool_version = "1.6.0"
+evidence = "providers/cwebp/live.json:841"
 
 [[jobs]]
 id = "show-help"
