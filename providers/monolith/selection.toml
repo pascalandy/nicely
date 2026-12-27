@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "b518be71730d967dfccea5b6f785cac62e85063ee8879c9fae0b0feef088b1fa"
+request = "save a local HTML file and its local assets as one HTML file, with or without each kind of asset. Leave out every URL input and every real domain for -d and -B"
+
+[[waves]]
+id = 1
+chosen = "save a local HTML file and its local assets as one HTML file, with or without each kind of asset. Leave out every URL input and every real domain for -d and -B"
+selected = ["save-page", "save-without-assets", "save-isolated"]

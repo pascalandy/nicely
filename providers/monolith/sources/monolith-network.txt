@@ -1,0 +1,63 @@
+Experiments with monolith 2.10.1 on Linux. Every call is local and free.
+Base64 data longer than 40 characters is cut to ... A line that repeats many times is shown twice. A byte that is not UTF-8 is shown as \xNN.
+
+== network, with a loopback server on port 8765
+blocked.html: <img src="http://127.0.0.1:8765/red.png">
+
+$ monolith http://127.0.0.1:8765/frame.html
+http://127.0.0.1:8765/frame.html
+http://127.0.0.1:8765/favicon.ico (404 Not Found)
+<!-- Saved from http://127.0.0.1:8765/frame.html at TIME using monolith v2.10.1 -->
+<!DOCTYPE html><html><head><meta name="robots" content="none"></meta></head><body><p>frame-mark</p>
+</body></html>
+exit 0
+requests: 2
+
+$ monolith -d blocked.invalid -o - blocked.html
+file:///tmp/work/blocked.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body><img src="http://127.0.0.1:8765/red.png">
+</body></html>
+exit 0
+requests: 0
+
+$ monolith -d 127.0.0.1 -o - blocked.html
+file:///tmp/work/blocked.html
+http://127.0.0.1:8765/red.png
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL...">
+</body></html>
+exit 0
+requests: 1
+
+$ monolith -B -d blocked.invalid -o - blocked.html
+file:///tmp/work/blocked.html
+http://127.0.0.1:8765/red.png
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL...">
+</body></html>
+exit 0
+requests: 1
+
+== options that stay out
+
+$ monolith -d blocked.invalid -o - -b http://127.0.0.1:9/ star.html
+file:///tmp/work/star.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><style>@font-face{font-family:F;src:url("http://127.0.0.1:9/f.woff2")} *{color:red} .a{color:blue}</style>
+<base href="http://127.0.0.1:9/"></base><meta name="robots" content="none"></meta></head><body></body></html>
+exit 0
+
+$ monolith -d blocked.invalid -o - ns.html
+file:///tmp/work/ns.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><noscript><p>n</p></noscript>
+<meta name="robots" content="none"></meta></head><body></body></html>
+exit 0
+
+$ monolith -d blocked.invalid -o - -n ns.html
+file:///tmp/work/ns.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><!--noscript--><p>n</p><!--/noscript-->
+<meta name="robots" content="none"></meta></head><body></body></html>
+exit 0

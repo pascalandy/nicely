@@ -1,0 +1,97 @@
+Experiments with monolith 2.10.1 on Linux. Every call is local and free.
+Base64 data longer than 40 characters is cut to ... A line that repeats many times is shown twice. A byte that is not UTF-8 is shown as \xNN.
+
+utf16.html: <html><head><meta charset="utf-16"></head><body>hello</body></html>
+
+$ monolith -d blocked.invalid -o - utf16.html
+file:///tmp/work/utf16.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body>格浴㹬格慥㹤洼瑥⁡档牡敳㵴產晴ㄭ∶㰾栯慥㹤戼摯㹹敨汬㱯戯摯㹹⼼瑨汭ਾ</body></html>
+exit 0
+
+svg.html: <svg xmlns="http://www.w3.org/2000/svg"/>
+
+$ monolith -d blocked.invalid -o - svg.html
+file:///tmp/work/svg.html
+<svg xmlns="http://www.w3.org/2000/svg"/>
+exit 0
+
+noperm.html: <img src="secret.png">
+
+$ monolith -d blocked.invalid -o - noperm.html
+file:///tmp/work/noperm.html
+file:///tmp/work/secret.png
+
+thread 'main' panicked at src/core.rs:616:57:
+unable to read file: Os { code: 13, kind: PermissionDenied, message: "Permission denied" }
+exit 101
+
+outside.html: <iframe src="/usr/share/licenses/monolith/LICENSE"></iframe>
+
+$ monolith -d blocked.invalid -o - outside.html
+file:///tmp/work/outside.html
+file:///usr/share/licenses/monolith/LICENSE
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body><iframe src="data:;base64,PGh0bWw+PGhlYWQ+PC9oZWFkPjxib2R5PkNyZWF0..."></iframe>
+</body></html>
+exit 0
+
+latin.html: <html><body>caf\xe9</body></html>
+
+$ monolith -d blocked.invalid -o - latin.html
+file:///tmp/work/latin.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body>caf�
+</body></html>
+exit 0
+
+bom.html: \xff\xfe<p>hi
+
+$ monolith -d blocked.invalid -o - bom.html
+file:///tmp/work/bom.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta name="robots" content="none"></meta></head><body>��&lt;p&gt;hi</body></html>
+exit 0
+
+star.html: <style>@font-face{font-family:F;src:url(f.woff2)} *{color:red} .a{color:blue}</style>
+
+$ monolith -d blocked.invalid -o - star.html
+file:///tmp/work/star.html
+file:///tmp/work/f.woff2
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><style>@font-face{font-family:F;src:url("data:font/woff2;base64,d09GMmZvbnRkYXRh")} *{color:red} .a{color:blue}</style>
+<meta name="robots" content="none"></meta></head><body></body></html>
+exit 0
+
+$ monolith -d blocked.invalid -o - --no-fonts star.html
+file:///tmp/work/star.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<html><head><meta http-equiv="Content-Security-Policy" content="font-src 'none';"></meta><style> * .a{color:blue}</style>
+<meta name="robots" content="none"></meta></head><body></body></html>
+exit 0
+
+$ monolith -d blocked.invalid -o - none.html
+Error: could not retrieve target document
+exit 1
+
+$ monolith -d blocked.invalid -o - sub
+Error: local target "sub" is not a file
+exit 1
+
+$ monolith -d blocked.invalid -o - page.php
+file:///tmp/work/page.php
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>T</title><link rel="stylesheet" href="style.css"><link rel="icon" href="red.png"><script src="app.js"></script></head>
+<body><h1>Hi</h1><img src="red.png"><audio src="a.mp3"></audio><video src="v.mp4" poster="red.png"></video><iframe src="frame.html"></iframe></body></html>
+exit 0
+
+$ monolith -d blocked.invalid -o x:y?.html star.html
+file:///tmp/work/star.html
+file:///tmp/work/f.woff2
+exit 0
+files after the run: x - y.html
+
+$ monolith -d blocked.invalid -o kept.html latin.html
+file:///tmp/work/latin.html
+exit 0
+kept.html starts with: <!-- Saved from local source

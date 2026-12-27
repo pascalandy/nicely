@@ -1,0 +1,97 @@
+Experiments with monolith 2.10.1 on Linux. Every call is local and free.
+Base64 data longer than 40 characters is cut to ... A line that repeats many times is shown twice. A byte that is not UTF-8 is shown as \xNN.
+
+page.html: <!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>T</title><link rel="stylesheet" href="style.css"><link rel="icon" href="red.png"><script src="app.js"></script></head>
+<body><h1>Hi</h1><img src="red.png"><audio src="a.mp3"></audio><video src="v.mp4" poster="red.png"></video><iframe src="frame.html"></iframe></body></html>
+style.css: @font-face{font-family:F;src:url(f.woff2)}
+body{background:url("red.png");color:red}
+
+$ monolith -d blocked.invalid -o - page.html
+file:///tmp/work/page.html
+file:///tmp/work/style.css
+file:///tmp/work/f.woff2
+file:///tmp/work/red.png
+file:///tmp/work/red.png
+file:///tmp/work/app.js
+file:///tmp/work/red.png
+file:///tmp/work/a.mp3
+file:///tmp/work/v.mp4
+file:///tmp/work/red.png
+file:///tmp/work/frame.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>T</title><link rel="stylesheet" href="data:text/css;base64,QGZvbnQtZmFjZXtmb250LWZhbWlseTpGO3NyYzp1..."><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><script>var app="js-mark";
+</script><meta name="robots" content="none"></meta></head>
+<body><h1>Hi</h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><audio src="data:audio/mpeg;base64,SUQzYXVkaW8="></audio><video src="data:video/mp4;base64,AAAAGGZ0eXBtcDQydmlkZW8=" poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."></video><iframe src="data:text/html;base64,PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PC9o..."></iframe>
+</body></html>
+exit 0
+
+$ monolith -d blocked.invalid -o - --no-audio page.html
+file:///tmp/work/page.html
+file:///tmp/work/style.css
+file:///tmp/work/f.woff2
+file:///tmp/work/red.png
+file:///tmp/work/red.png
+file:///tmp/work/app.js
+file:///tmp/work/red.png
+file:///tmp/work/v.mp4
+file:///tmp/work/red.png
+file:///tmp/work/frame.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>T</title><link rel="stylesheet" href="data:text/css;base64,QGZvbnQtZmFjZXtmb250LWZhbWlseTpGO3NyYzp1..."><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><script>var app="js-mark";
+</script><meta name="robots" content="none"></meta></head>
+<body><h1>Hi</h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><audio></audio><video src="data:video/mp4;base64,AAAAGGZ0eXBtcDQydmlkZW8=" poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."></video><iframe src="data:text/html;base64,PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PC9o..."></iframe>
+</body></html>
+exit 0
+
+$ monolith -d blocked.invalid -o - --no-css page.html
+file:///tmp/work/page.html
+file:///tmp/work/red.png
+file:///tmp/work/app.js
+file:///tmp/work/red.png
+file:///tmp/work/a.mp3
+file:///tmp/work/v.mp4
+file:///tmp/work/red.png
+file:///tmp/work/frame.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="style-src 'none';"></meta><meta charset="utf-8"><title>T</title><link rel="stylesheet"><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><script>var app="js-mark";
+</script><meta name="robots" content="none"></meta></head>
+<body><h1>Hi</h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><audio src="data:audio/mpeg;base64,SUQzYXVkaW8="></audio><video src="data:video/mp4;base64,AAAAGGZ0eXBtcDQydmlkZW8=" poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."></video><iframe src="data:text/html;base64,PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PC9o..."></iframe>
+</body></html>
+exit 0
+
+$ monolith -d blocked.invalid -o - --no-frames page.html
+file:///tmp/work/page.html
+file:///tmp/work/style.css
+file:///tmp/work/f.woff2
+file:///tmp/work/red.png
+file:///tmp/work/red.png
+file:///tmp/work/app.js
+file:///tmp/work/red.png
+file:///tmp/work/a.mp3
+file:///tmp/work/v.mp4
+file:///tmp/work/red.png
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="frame-src 'none'; child-src 'none';"></meta><meta charset="utf-8"><title>T</title><link rel="stylesheet" href="data:text/css;base64,QGZvbnQtZmFjZXtmb250LWZhbWlseTpGO3NyYzp1..."><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><script>var app="js-mark";
+</script><meta name="robots" content="none"></meta></head>
+<body><h1>Hi</h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><audio src="data:audio/mpeg;base64,SUQzYXVkaW8="></audio><video src="data:video/mp4;base64,AAAAGGZ0eXBtcDQydmlkZW8=" poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."></video><iframe src=""></iframe>
+</body></html>
+exit 0
+
+$ monolith -d blocked.invalid -o - --no-fonts page.html
+file:///tmp/work/page.html
+file:///tmp/work/style.css
+file:///tmp/work/red.png
+file:///tmp/work/red.png
+file:///tmp/work/app.js
+file:///tmp/work/red.png
+file:///tmp/work/a.mp3
+file:///tmp/work/v.mp4
+file:///tmp/work/red.png
+file:///tmp/work/frame.html
+<!-- Saved from local source at TIME using monolith v2.10.1 -->
+<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="font-src 'none';"></meta><meta charset="utf-8"><title>T</title><link rel="stylesheet" href="data:text/css;base64,CmJvZHl7YmFja2dyb3VuZDp1cmwoImRhdGE6aW1h..."><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><script>var app="js-mark";
+</script><meta name="robots" content="none"></meta></head>
+<body><h1>Hi</h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."><audio src="data:audio/mpeg;base64,SUQzYXVkaW8="></audio><video src="data:video/mp4;base64,AAAAGGZ0eXBtcDQydmlkZW8=" poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABL..."></video><iframe src="data:text/html;base64,PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PC9o..."></iframe>
+</body></html>
+exit 0
