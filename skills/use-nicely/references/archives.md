@@ -11,4 +11,5 @@
 | `unrar` | List, test, or extract RAR archives. Recover files from damaged archives. |
 | `xorriso` | Create a bootable ISO image. Extract, change, or check an ISO image. |
 | `xz` | Compress, decompress, verify, and inspect local XZ archives. |
+| `zip` | Create or update an unencrypted ZIP archive. Remove a member from a copy. List or test the archive. Read one entry or extract files to a new folder. |
 | `zstd` | Compress, decompress, verify, inspect, train dictionaries, and benchmark local Zstandard data. |
