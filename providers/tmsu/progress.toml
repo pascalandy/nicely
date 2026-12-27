@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu init"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu tag"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu untag"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu files"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu tags"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu values"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu untagged"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu dupes"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -90,7 +106,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu rename"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -100,7 +118,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu merge"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -110,7 +130,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu copy"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -120,7 +142,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu delete"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -130,7 +154,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu imply"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -140,7 +166,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu status"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -150,7 +178,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu repair"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
@@ -160,7 +190,9 @@ flags = []
 class = "command"
 wave = 1
 command = "tmsu info"
-status = "implemented"
+status = "tested"
+tool_version = "0.7.5"
+evidence = "providers/tmsu/live.json"
 owner = "provider-author"
 
 [[jobs]]
