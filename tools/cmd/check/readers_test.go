@@ -80,7 +80,7 @@ func TestExternalReaders(t *testing.T) {
 	for name, want := range map[string][]string{
 		"providers/qpdf/manifest.toml":      {"providers/qpdf/client"},
 		"providers/qpdf/testdata/image.jpg": {"providers/qpdf/client"},
-		"providers/qpdf/warnings.go":        {finish, docs},
+		"providers/qpdf/warnings.go":        {finish, docs, "tools/cmd/distill"},
 		"providers/qpdf/change_test.go":     {migration, docs},
 		"providers/qpdf/selection.toml":     {finish},
 		"providers/qpdf/progress.toml":      {docs},
@@ -91,7 +91,8 @@ func TestExternalReaders(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if (name == "providers/qpdf/warnings.go" || name == "providers/qpdf/change_test.go") && p.Integration {
+		// Production Go also selects the distillation tests, which need the full setup.
+		if name == "providers/qpdf/change_test.go" && p.Integration {
 			t.Errorf("%s selected integration for offline readers", name)
 		}
 		for _, dir := range want {

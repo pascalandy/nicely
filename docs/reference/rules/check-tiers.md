@@ -36,6 +36,13 @@ Review names that depend on control flow, indirect calls, reassignment or a diff
 Each inventory exception names the exact provider and program. A provider with no programs can lack an inventory only by explicit exception.
 Changes to provider progress, inventory, selection or the selection digest run the [offline record tests](../contract/distillation-records.md#offline-validation) without caching.
 Full checks run the same tests for the complete catalog.
+Go changes in tools and providers select the plan tests for links. Provider records select those tests too.
+Provider Go files and selection records select the finish tests. Provider Go tests also select migration checks.
+The provider index selects the bundled skill tests.
+Go impact on shared packages, providers with scenarios, or standalone fixtures selects every covered Go package within the affected phases.
+Deleted Go paths with surviving package ownership also select documentation readers for link checks.
+A provider's manifest, intake, live plan, catalogs, skill and saved sources select its package, the catalog rules and the tools tests.
+Tests in subpackages also read those inputs and test data from their parent directory.
 Go impact on shared packages, providers with scenarios, or standalone fixtures selects every covered Go package within the affected phases.
 Deleted Go paths with surviving package ownership also select documentation readers for link checks.
 A provider's manifest, intake, live plan, catalogs, skill and saved sources select its package, the catalog rules and the tools tests.
@@ -87,4 +94,12 @@ Ordinary PR CI selects the affected tier, with full fallback when ownership is u
 CI reuses the proof of a commit as [D016](../../explanation/decisions/D016-local-ci.md#reuse-the-proof-of-a-commit) says, so `main` skips a commit that a pull request proved in the full tier.
 CI checks the immutable PR head against the immutable event base. Benchmark base overrides never enter CI.
 Scope reports integration prerequisites separately from the check tier.
-Broad Go and documentation consumers retain the full tool setup. Only the qpdf leaf graph without production changes skips that setup.
+Broad Go and documentation consumers retain the full tool setup. Only the qpdf leaf graph without production changes skips that setup, when its extra readers run only offline tests.
+
+## Test readers
+
+In the full tier, each Go test binary logs files that it opens or checks with stat.
+For each tracked input outside that package directory, the affected plan must select the reader or fall back to full checks.
+The audit shares Go package discovery across single-file plans.
+Go omits child processes and reads before testing starts from this log.
+Keep explicit owners for those inputs, directory listings, and files absent on the test host.
