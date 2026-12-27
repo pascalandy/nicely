@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "cdc193e4b082ff143843cd08a274f44003c8dde27fef9baad1c732a0f508329a"
+request = "extract the text and metadata of a local HTML file given on standard input, in every output format. Leave out the URL inputs -u and -i, --crawl, --explore, --sitemap, --feed, --probe, --archived, --input-dir, --output-dir and --target-language"
+
+[[waves]]
+id = 1
+chosen = "extract the text and metadata of a local HTML file given on standard input, in every output format. Leave out the URL inputs -u and -i, --crawl, --explore, --sitemap, --feed, --probe, --archived, --input-dir, --output-dir and --target-language"
+selected = ["text", "markdown", "json", "xml", "xmltei", "csv", "html"]

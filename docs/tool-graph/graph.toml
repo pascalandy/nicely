@@ -2816,7 +2816,8 @@ command = "sudo pacman -S chromium"
 kind = "cli"
 collections = ["web"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "trafilatura"
 access = "open"
 
 [tool.trafilatura.install.macos]

@@ -1,0 +1,229 @@
+{
+  "Fixtures": {
+    "page.html": "PGh0bWw+PGhlYWQ+PHRpdGxlPldpbnRlciBnYXJkZW48L3RpdGxlPjxtZXRhIG5hbWU9ImF1dGhvciIgY29udGVudD0iVGVzdCBXcml0ZXIiPjxtZXRhIHByb3BlcnR5PSJhcnRpY2xlOnB1Ymxpc2hlZF90aW1lIiBjb250ZW50PSIyMDI0LTAxLTE0Ij48L2hlYWQ+PGJvZHk+PG5hdj5NZW51Tm9pc2U8L25hdj48YXJ0aWNsZT48aDE+V2ludGVyIGdhcmRlbjwvaDE+PHA+VGhlIDxzdHJvbmc+c2lsdmVyPC9zdHJvbmc+IGxlYXZlcyBzaGVsdGVyIGEgPGEgaHJlZj0iaHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoIj5zbWFsbCBnYXJkZW48L2E+IGluIHRoZSBmcm9zdC4gVGhlIHNub3cgbGllcyB0aGljayBhY3Jvc3MgdGhlIGdhcmRlbiB3YWxsIGFuZCB0aGUgcGF0aCBpcyBzdGlsbCBjbGVhci48L3A+PGltZyBzcmM9Imh0dHBzOi8vZXhhbXBsZS5jb20vdHJlZS5qcGciIGFsdD0iVHJlZSI+PHA+RWFjaCBtb3JuaW5nIHdlIGNvdW50IHRoZSBiaXJkcyBhbmQgbWFyayB0aGUgY2hhbmdlcyBpbiB0aGUgd2VhdGhlci4gU2V2ZXJhbCBmaW5jaGVzIGdhdGhlciBuZWFyIHRoZSBvbGQgY2VkYXIgdHJlZSBhbmQgc2VhcmNoIGZvciBzZWVkcyBiZW5lYXRoIHRoZSBicmFuY2hlcy48L3A+PC9hcnRpY2xlPjwvYm9keT48L2h0bWw+Cg==",
+    "focus.html": "PGh0bWw+PGhlYWQ+PHRpdGxlPldpbnRlciBnYXJkZW48L3RpdGxlPjxtZXRhIG5hbWU9ImF1dGhvciIgY29udGVudD0iVGVzdCBXcml0ZXIiPjxtZXRhIHByb3BlcnR5PSJhcnRpY2xlOnB1Ymxpc2hlZF90aW1lIiBjb250ZW50PSIyMDI0LTAxLTE0Ij48L2hlYWQ+PGJvZHk+PG5hdj5NZW51Tm9pc2U8L25hdj48YXJ0aWNsZT48aDE+V2ludGVyIGdhcmRlbjwvaDE+PHA+VGhlIDxzdHJvbmc+c2lsdmVyPC9zdHJvbmc+IGxlYXZlcyBzaGVsdGVyIGEgPGEgaHJlZj0iaHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoIj5zbWFsbCBnYXJkZW48L2E+IGluIHRoZSBmcm9zdC4gVGhlIHNub3cgbGllcyB0aGljayBhY3Jvc3MgdGhlIGdhcmRlbiB3YWxsIGFuZCB0aGUgcGF0aCBpcyBzdGlsbCBjbGVhci48L3A+PGltZyBzcmM9Imh0dHBzOi8vZXhhbXBsZS5jb20vdHJlZS5qcGciIGFsdD0iVHJlZSI+PHA+RWFjaCBtb3JuaW5nIHdlIGNvdW50IHRoZSBiaXJkcyBhbmQgbWFyayB0aGUgY2hhbmdlcyBpbiB0aGUgd2VhdGhlci4gU2V2ZXJhbCBmaW5jaGVzIGdhdGhlciBuZWFyIHRoZSBvbGQgY2VkYXIgdHJlZSBhbmQgc2VhcmNoIGZvciBzZWVkcyBiZW5lYXRoIHRoZSBicmFuY2hlcy48L3A+PGRpdj5BIHNwYXJlIHBhcmFncmFwaCB3aXRob3V0IG1hcmt1cCBmb3IgdGhlIHdpbnRlciBnYXJkZW4gYW5kIGl0cyBzZWFzb25hbCBjaGFuZ2VzLjwvZGl2PjxoMj48YSBocmVmPSIvbW9yZSI+RXhwbG9yZSBtb3JlIGdhcmRlbiBzdG9yaWVzPC9hPjwvaDI+PHVsPjxsaT5TZWVkczwvbGk+PGxpPldpbnRlcjwvbGk+PC91bD48L2FydGljbGU+PC9ib2R5PjwvaHRtbD4K",
+    "empty.html": "PGh0bWw+PC9odG1sPg=="
+  },
+  "Cases": [
+    {
+      "ID": "extract",
+      "Assertions": [
+        {
+          "Job": "text",
+          "ID": "text",
+          "Args": [
+            "extract",
+            "page.html",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 300
+            }
+          }
+        },
+        {
+          "Job": "markdown",
+          "ID": "markdown",
+          "Args": [
+            "extract",
+            "page.html",
+            "--format",
+            "markdown",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 308
+            }
+          }
+        },
+        {
+          "Job": "json",
+          "ID": "json",
+          "Args": [
+            "extract",
+            "page.html",
+            "--format",
+            "json",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 330
+            }
+          }
+        },
+        {
+          "Job": "xml",
+          "ID": "xml",
+          "Args": [
+            "extract",
+            "page.html",
+            "--format",
+            "xml",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 426
+            }
+          }
+        },
+        {
+          "Job": "xmltei",
+          "ID": "xmltei",
+          "Args": [
+            "extract",
+            "page.html",
+            "--format",
+            "xmltei",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 1730
+            }
+          }
+        },
+        {
+          "Job": "csv",
+          "ID": "csv",
+          "Args": [
+            "extract",
+            "page.html",
+            "--format",
+            "csv",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 400
+            }
+          }
+        },
+        {
+          "Job": "html",
+          "ID": "html",
+          "Args": [
+            "extract",
+            "page.html",
+            "--format",
+            "html",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 369
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "links",
+          "Args": [
+            "extract",
+            "page.html",
+            "--links",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 328
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "images",
+          "Args": [
+            "extract",
+            "page.html",
+            "--images",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 338
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "formatting",
+          "Args": [
+            "extract",
+            "page.html",
+            "--formatting",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 308
+            }
+          }
+        },
+        {
+          "Job": "json",
+          "ID": "with-metadata",
+          "Args": [
+            "extract",
+            "page.html",
+            "--format",
+            "json",
+            "--with-metadata",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 650
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "precision",
+          "Args": [
+            "extract",
+            "focus.html",
+            "--precision",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 345
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "recall",
+          "Args": [
+            "extract",
+            "focus.html",
+            "--recall",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes": 426
+            }
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "empty",
+          "Args": [
+            "extract",
+            "empty.html",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TRAFILATURA_EMPTY"
+          }
+        }
+      ]
+    }
+  ]
+}

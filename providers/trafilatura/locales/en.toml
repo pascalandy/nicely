@@ -1,0 +1,71 @@
+["trafilatura.summary"]
+description = "Trafilatura extraction: summary"
+other = "Extract articles and metadata from local HTML with Trafilatura"
+
+["trafilatura.extract"]
+description = "Trafilatura extraction: extract"
+other = "Read the main text of a saved web page"
+
+["trafilatura.input"]
+description = "Trafilatura extraction: input"
+other = "Local HTML file or - for standard input"
+
+["trafilatura.format"]
+description = "Trafilatura extraction: format"
+other = "Output format (default text)"
+
+["trafilatura.links"]
+description = "Trafilatura extraction: links"
+other = "Keep links and their targets"
+
+["trafilatura.images"]
+description = "Trafilatura extraction: images"
+other = "Include image references"
+
+["trafilatura.formatting"]
+description = "Trafilatura extraction: formatting"
+other = "Keep text emphasis and headings"
+
+["trafilatura.with_metadata"]
+description = "Trafilatura extraction: with_metadata"
+other = "Include available page metadata"
+
+["trafilatura.precision"]
+description = "Trafilatura extraction: precision"
+other = "Favor less noise even if some text is lost"
+
+["trafilatura.recall"]
+description = "Trafilatura extraction: recall"
+other = "Keep more text even if some noise remains"
+
+["trafilatura.bad"]
+description = "Trafilatura extraction: bad"
+other = "Cannot read the HTML input"
+
+["trafilatura.bad_hint"]
+description = "Trafilatura extraction: bad_hint"
+other = "Supply a readable regular file or use - for standard input"
+
+["trafilatura.empty"]
+description = "Trafilatura extraction: empty"
+other = "Trafilatura found no article text"
+
+["trafilatura.empty_hint"]
+description = "Trafilatura extraction: empty_hint"
+other = "Supply HTML with a nonempty article"
+
+["trafilatura.failed"]
+description = "Trafilatura extraction: failed"
+other = "Trafilatura failed or returned an invalid document"
+
+["trafilatura.failed_hint"]
+description = "Trafilatura extraction: failed_hint"
+other = "Check the installed Trafilatura version and the input size"
+
+["trafilatura.conflict"]
+description = "Trafilatura extraction: conflict"
+other = "Precision and recall cannot both be selected"
+
+["trafilatura.conflict_hint"]
+description = "Trafilatura extraction: conflict_hint"
+other = "Choose either --precision or --recall"

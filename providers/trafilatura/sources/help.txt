@@ -1,0 +1,101 @@
+usage: trafilatura [-h] [-i INPUT_FILE | --input-dir INPUT_DIR | -u URL]
+                   [--parallel PARALLEL] [--progress] [-b BLACKLIST] [--list]
+                   [-o OUTPUT_DIR] [--backup-dir BACKUP_DIR] [--keep-dirs]
+                   [--name-from-url] [--feed [FEED] | --sitemap [SITEMAP] |
+                   --crawl [CRAWL] | --explore [EXPLORE] | --probe [PROBE]]
+                   [--archived] [--url-filter URL_FILTER [URL_FILTER ...]]
+                   [-f] [--formatting] [--links] [--images] [--no-comments]
+                   [--no-tables] [--only-with-metadata] [--with-metadata]
+                   [--target-language TARGET_LANGUAGE] [--deduplicate]
+                   [--config-file CONFIG_FILE] [--precision] [--recall]
+                   [--output-format {csv,json,html,markdown,txt,xml,xmltei} |
+                   --csv | --html | --json | --markdown | --xml | --xmltei]
+                   [--validate-tei] [-v] [--version]
+
+Command-line interface for Trafilatura
+
+options:
+  -h, --help            show this help message and exit
+  -v, --verbose         increase logging verbosity (-v or -vv)
+  --version             show version information and exit
+
+Input:
+  URLs, files or directories to process
+
+  -i, --input-file INPUT_FILE
+                        name of input file for batch processing
+  --input-dir INPUT_DIR
+                        read files from a specified directory (relative path)
+  -u, --URL URL         custom URL download
+  --parallel PARALLEL   specify a number of cores/threads for downloads and/or
+                        processing
+  --progress            show a progress bar when processing URL lists or input
+                        directories (requires tqdm)
+  -b, --blacklist BLACKLIST
+                        file containing unwanted URLs to discard during
+                        processing
+
+Output:
+  Determines if and how files will be written
+
+  --list                display a list of URLs without downloading them
+  -o, --output-dir OUTPUT_DIR
+                        write results in a specified directory (relative path)
+  --backup-dir BACKUP_DIR
+                        preserve a copy of downloaded files in a backup
+                        directory
+  --keep-dirs           keep input directory structure and file names
+  --name-from-url       name downloaded output files using their source URLs
+
+Navigation:
+  Link discovery and web crawling
+
+  --feed [FEED]         look for feeds and/or pass a feed URL as input
+  --sitemap [SITEMAP]   look for sitemaps for the given website and/or enter a
+                        sitemap URL
+  --crawl [CRAWL]       crawl a fixed number of pages within a website
+                        starting from the given URL
+  --explore [EXPLORE]   explore the given websites (combination of sitemap and
+                        crawl)
+  --probe [PROBE]       probe for extractable content (works best with target
+                        language)
+  --archived            try to fetch URLs from the Internet Archive if
+                        downloads fail
+  --url-filter URL_FILTER [URL_FILTER ...]
+                        only process input URLs containing these patterns
+                        (space-separated strings)
+
+Extraction:
+  Customization of text and metadata processing
+
+  -f, --fast            fast (without fallback detection)
+  --formatting          include text formatting (bold, italic, etc.)
+  --links               include links along with their targets
+  --images              include image sources in output
+  --no-comments         don't output any comments
+  --no-tables           don't output any table elements
+  --only-with-metadata  only output those documents with title, URL and date
+  --with-metadata       extract and add metadata to the output
+  --target-language TARGET_LANGUAGE
+                        select a target language (ISO 639-1 codes)
+  --deduplicate         filter out duplicate documents and sections
+  --config-file CONFIG_FILE
+                        override standard extraction parameters with a custom
+                        config file
+  --precision           favor extraction precision (less noise, possibly less
+                        text)
+  --recall              favor extraction recall (more text, possibly more
+                        noise)
+
+Format:
+  Selection of the output format
+
+  --output-format {csv,json,html,markdown,txt,xml,xmltei}
+                        determine output format
+  --csv                 shorthand for CSV output
+  --html                shorthand for HTML output
+  --json                shorthand for JSON output
+  --markdown            shorthand for MD output
+  --xml                 shorthand for XML output
+  --xmltei              shorthand for XML TEI output
+  --validate-tei        validate XML TEI output

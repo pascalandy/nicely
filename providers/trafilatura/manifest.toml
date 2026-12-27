@@ -1,0 +1,47 @@
+format_version = 1
+contract_version = 1
+domain = "trafilatura"
+
+[programs.trafilatura]
+version = "2.4.0"
+probe = ["--version"]
+install = { brew = ["brew", "install", "trafilatura"], uv = ["uv", "tool", "install", "trafilatura"] }
+
+[[errors]]
+code = "TRAFILATURA_INPUT"
+exit = 2
+
+[[errors]]
+code = "TRAFILATURA_EMPTY"
+exit = 2
+
+[[commands]]
+path = "trafilatura"
+summary = "trafilatura.summary"
+examples = ["ncly trafilatura extract page.html"]
+
+[[commands]]
+path = "trafilatura extract"
+summary = "trafilatura.extract"
+examples = ["ncly trafilatura extract page.html --format json --with-metadata", "ncly trafilatura extract - --format markdown < page.html"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["trafilatura"] }
+args = [{ name = "input", required = true, summary = "trafilatura.input" }]
+flags = [
+  { name = "format", value = "format", values = ["text", "markdown", "json", "xml", "xmltei", "csv", "html"], summary = "trafilatura.format" },
+  { name = "links", summary = "trafilatura.links" },
+  { name = "images", summary = "trafilatura.images" },
+  { name = "formatting", summary = "trafilatura.formatting" },
+  { name = "with-metadata", summary = "trafilatura.with_metadata" },
+  { name = "precision", summary = "trafilatura.precision" },
+  { name = "recall", summary = "trafilatura.recall" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["content", "bytes", "format"]
+
+[commands.result.schema.properties]
+content = { type = "string" }
+bytes = { type = "integer", minimum = 1 }
+format = { type = "string" }

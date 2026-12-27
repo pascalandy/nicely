@@ -1,0 +1,193 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "4992fda2ef41092886ef8013dcd58681c8934959e22e4443add22d81c5b69a84"
+
+[[jobs]]
+id = "text"
+class = "command"
+source = "trafilatura"
+flags = []
+wave = 1
+command = "trafilatura extract"
+owner = "Codex"
+status = "implemented"
+
+[[jobs]]
+id = "markdown"
+class = "command"
+source = "trafilatura"
+flags = ["--markdown"]
+wave = 1
+command = "trafilatura extract"
+owner = "Codex"
+status = "implemented"
+
+[[jobs]]
+id = "json"
+class = "command"
+source = "trafilatura"
+flags = ["--json"]
+wave = 1
+command = "trafilatura extract"
+owner = "Codex"
+status = "implemented"
+
+[[jobs]]
+id = "xml"
+class = "command"
+source = "trafilatura"
+flags = ["--xml"]
+wave = 1
+command = "trafilatura extract"
+owner = "Codex"
+status = "implemented"
+
+[[jobs]]
+id = "xmltei"
+class = "command"
+source = "trafilatura"
+flags = ["--xmltei"]
+wave = 1
+command = "trafilatura extract"
+owner = "Codex"
+status = "implemented"
+
+[[jobs]]
+id = "csv"
+class = "command"
+source = "trafilatura"
+flags = ["--csv"]
+wave = 1
+command = "trafilatura extract"
+owner = "Codex"
+status = "implemented"
+
+[[jobs]]
+id = "html"
+class = "command"
+source = "trafilatura"
+flags = ["--html"]
+wave = 1
+command = "trafilatura extract"
+owner = "Codex"
+status = "implemented"
+
+[[jobs]]
+id = "url"
+class = "command"
+source = "trafilatura"
+flags = ["-u"]
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+status = "out-of-scope"
+
+[[jobs]]
+id = "input-file"
+class = "command"
+source = "trafilatura"
+flags = ["-i"]
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+status = "out-of-scope"
+
+[[jobs]]
+id = "crawl"
+class = "command"
+source = "trafilatura"
+flags = ["--crawl"]
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+status = "out-of-scope"
+
+[[jobs]]
+id = "explore"
+class = "command"
+source = "trafilatura"
+flags = ["--explore"]
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+status = "out-of-scope"
+
+[[jobs]]
+id = "sitemap"
+class = "command"
+source = "trafilatura"
+flags = ["--sitemap"]
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+status = "out-of-scope"
+
+[[jobs]]
+id = "feed"
+class = "command"
+source = "trafilatura"
+flags = ["--feed"]
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+status = "out-of-scope"
+
+[[jobs]]
+id = "probe"
+class = "command"
+source = "trafilatura"
+flags = ["--probe"]
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+status = "out-of-scope"
+
+[[jobs]]
+id = "archived"
+class = "command"
+source = "trafilatura"
+flags = ["--archived"]
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+status = "out-of-scope"
+
+[[jobs]]
+id = "input-dir"
+class = "command"
+source = "trafilatura"
+flags = ["--input-dir"]
+reason = "duplicate"
+status = "out-of-scope"
+
+[[jobs]]
+id = "output-dir"
+class = "command"
+source = "trafilatura"
+flags = ["--output-dir"]
+reason = "duplicate"
+status = "out-of-scope"
+
+[[jobs]]
+id = "list"
+class = "command"
+source = "trafilatura"
+flags = ["--list"]
+reason = "tool-upkeep"
+status = "out-of-scope"
+
+[[jobs]]
+id = "help"
+class = "command"
+source = "trafilatura"
+flags = ["--help"]
+reason = "tool-upkeep"
+status = "out-of-scope"
+
+[[jobs]]
+id = "version"
+class = "command"
+source = "trafilatura"
+flags = ["--version"]
+reason = "tool-upkeep"
+status = "out-of-scope"
+
+[[jobs]]
+id = "target-language"
+class = "command"
+source = "trafilatura"
+flags = ["--target-language"]
+status = "missing"

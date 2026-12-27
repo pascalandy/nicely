@@ -1,0 +1,21 @@
+[[facts]]
+kind = "sourced"
+statement = "Trafilatura reads one local HTML document on stdin. The default is text. Markdown, JSON, XML, TEI, CSV and HTML are alternative results. Links, images, formatting, metadata, precision and recall tune extraction."
+source = "sources/help.txt"
+revision = "2.4.0"
+read = "Extraction and Format"
+
+[[facts]]
+kind = "sourced"
+statement = "URL and URL-list downloads, archive fallback and site discovery need network access. Directory processing duplicates extraction in batches. URL list maintenance, help and version are upkeep. Language filtering is deferred outside the requested wave. Unexposed tuning includes parallelism, progress, blacklist, URL filtering, backup and naming, directory layout, fast mode, comments, tables, metadata filtering, deduplication, configuration, TEI validation, verbosity and the output-format alias."
+source = "sources/help.txt"
+revision = "2.4.0"
+read = "Input, Output, Navigation, Extraction and Format"
+
+[[experiments]]
+command = "trafilatura --version"
+result = "Trafilatura 2.4.0 on stdout. An optional PySocks warning on stderr also occurs on successful extractions."
+
+[[experiments]]
+command = "echo '<html></html>' | trafilatura --json"
+result = "exit-lies: exit 0 and empty stdout. Reject blank results independently of stderr. Unmatched nonzero exits are runtime failures."

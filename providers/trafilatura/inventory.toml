@@ -1,0 +1,397 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "trafilatura"
+executable = "trafilatura"
+public_name = "trafilatura"
+version = "2.4.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "2.4.0"
+location = "sources/help.txt"
+sha256 = "c3d7cd90adbee26bde250782743b23f6054cb795c0f9e302b11f77150074141b"
+items = ["text", "markdown", "json", "xml", "xmltei", "csv", "html", "url", "input-file", "crawl", "explore", "sitemap", "feed", "probe", "archived", "input-dir", "output-dir", "list", "help", "version", "target-language", "links", "images", "formatting", "with-metadata", "precision", "recall"]
+
+[[jobs]]
+id = "text"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "markdown"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "json"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "xml"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "xmltei"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "csv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "html"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "url"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "input-file"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "crawl"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "explore"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sitemap"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "feed"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "probe"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "archived"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "input-dir"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "output-dir"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "list"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "target-language"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "text"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = []
+target = "result"
+job = "text"
+
+[[coverage]]
+id = "markdown"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--markdown"]
+target = "result"
+job = "markdown"
+
+[[coverage]]
+id = "json"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--json"]
+target = "result"
+job = "json"
+
+[[coverage]]
+id = "xml"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--xml"]
+target = "result"
+job = "xml"
+
+[[coverage]]
+id = "xmltei"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--xmltei"]
+target = "result"
+job = "xmltei"
+
+[[coverage]]
+id = "csv"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--csv"]
+target = "result"
+job = "csv"
+
+[[coverage]]
+id = "html"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--html"]
+target = "result"
+job = "html"
+
+[[coverage]]
+id = "url"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["-u"]
+target = "exclusion"
+job = "url"
+
+[[coverage]]
+id = "input-file"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["-i"]
+target = "exclusion"
+job = "input-file"
+
+[[coverage]]
+id = "crawl"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--crawl"]
+target = "exclusion"
+job = "crawl"
+
+[[coverage]]
+id = "explore"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--explore"]
+target = "exclusion"
+job = "explore"
+
+[[coverage]]
+id = "sitemap"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--sitemap"]
+target = "exclusion"
+job = "sitemap"
+
+[[coverage]]
+id = "feed"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--feed"]
+target = "exclusion"
+job = "feed"
+
+[[coverage]]
+id = "probe"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--probe"]
+target = "exclusion"
+job = "probe"
+
+[[coverage]]
+id = "archived"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--archived"]
+target = "exclusion"
+job = "archived"
+
+[[coverage]]
+id = "input-dir"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--input-dir"]
+target = "exclusion"
+job = "input-dir"
+
+[[coverage]]
+id = "output-dir"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--output-dir"]
+target = "exclusion"
+job = "output-dir"
+
+[[coverage]]
+id = "list"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--list"]
+target = "exclusion"
+job = "list"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "target-language"
+source_id = "help"
+kind = "operation"
+source = "trafilatura"
+flags = ["--target-language"]
+target = "result"
+job = "target-language"
+
+[[coverage]]
+id = "links"
+source_id = "help"
+kind = "flag"
+source = "trafilatura"
+flags = ["--links"]
+target = "parameter"
+job = "text"
+name = "links"
+assertion = "links"
+
+[[coverage]]
+id = "images"
+source_id = "help"
+kind = "flag"
+source = "trafilatura"
+flags = ["--images"]
+target = "parameter"
+job = "text"
+name = "images"
+assertion = "images"
+
+[[coverage]]
+id = "formatting"
+source_id = "help"
+kind = "flag"
+source = "trafilatura"
+flags = ["--formatting"]
+target = "parameter"
+job = "text"
+name = "formatting"
+assertion = "formatting"
+
+[[coverage]]
+id = "with-metadata"
+source_id = "help"
+kind = "flag"
+source = "trafilatura"
+flags = ["--with-metadata"]
+target = "parameter"
+job = "json"
+name = "with-metadata"
+assertion = "with-metadata"
+
+[[coverage]]
+id = "precision"
+source_id = "help"
+kind = "flag"
+source = "trafilatura"
+flags = ["--precision"]
+target = "parameter"
+job = "text"
+name = "precision"
+assertion = "precision"
+
+[[coverage]]
+id = "recall"
+source_id = "help"
+kind = "flag"
+source = "trafilatura"
+flags = ["--recall"]
+target = "parameter"
+job = "text"
+name = "recall"
+assertion = "recall"
