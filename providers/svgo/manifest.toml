@@ -31,7 +31,7 @@ path = "svgo optimize"
 summary = "svgo.optimize"
 examples = ["ncly svgo optimize logo.svg small.svg", "ncly svgo optimize logo.svg small.svg --json"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["svgo"] }
+requires = { bins = ["svgo", "node"] }
 modes = { dry_run = true }
 args = [{ name = "input", required = true, summary = "svgo.input" }, { name = "output", required = true, summary = "svgo.output" }]
 flags = [
@@ -68,7 +68,7 @@ path = "svgo uri"
 summary = "svgo.uri"
 examples = ["ncly svgo uri logo.svg", "ncly svgo uri logo.svg --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["svgo"] }
+requires = { bins = ["svgo", "node"] }
 args = [{ name = "input", required = true, summary = "svgo.input" }]
 
 [commands.result.schema]
@@ -84,7 +84,7 @@ path = "svgo folder"
 summary = "svgo.folder"
 examples = ["ncly svgo folder icons", "ncly svgo folder icons --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["svgo"] }
+requires = { bins = ["svgo", "node"] }
 args = [{ name = "directory", required = true, summary = "svgo.directory" }]
 flags = [
   { name = "recursive", summary = "svgo.recursive" },
@@ -104,7 +104,7 @@ path = "svgo plugins"
 summary = "svgo.plugins"
 examples = ["ncly svgo plugins", "ncly svgo plugins --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["svgo"] }
+requires = { bins = ["svgo", "node"] }
 
 [commands.result.schema]
 type = "object"
