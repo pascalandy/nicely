@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "ce9f2f748bcfa200f0b23861c207f9221dc7866ac34168f68b46be5969dc47b1"
-request = "save a local HTML file, as Chromium shows it, in one HTML file or on standard output. Leave out every URL input, --urls-file, --crawl-links and every other --crawl option, --add-proof, --proof-calendar-url, --browser-server, --browser-remote-debugging-url, --http-proxy-server, --http-proxy-username, --http-proxy-password and the browser profiles"
+inventory_sha256 = "e7229a2712ad827201d4dfae86493466cc3b8701fa302dfc47ef6535ed66cab1"
+previous_sha256 = "d41a8d23da10b4cc0a81f61d33da57623fd2999fbfb798c8b1db2751f238d419"
+approval = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
+request = "all"
 
 [[waves]]
 id = 1
-chosen = "save a local HTML file, as Chromium shows it, in one HTML file or on standard output. Leave out every URL input, --urls-file, --crawl-links and every other --crawl option, --add-proof, --proof-calendar-url, --browser-server, --browser-remote-debugging-url, --http-proxy-server, --http-proxy-username, --http-proxy-password and the browser profiles"
-selected = ["save", "dump"]
+chosen = "all"
+selected = ["save", "dump", "batch", "crawl"]

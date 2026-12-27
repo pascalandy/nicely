@@ -12,3 +12,14 @@ result = "2.39.0"
 [[experiments]]
 command = "single-file page.html --dump-content '--blocked-url-pattern=^(?!file:|data:|blob:|about:)' '--browser-arg=--host-resolver-rules=MAP * ~NOTFOUND' --compress-html=false --insert-single-file-comment=false"
 result = "Exit 0 with Chromium 159.0.8154.112. The script changed before to Rendered. The saved document and stdout matched after trimming the final newline. The file had 450 bytes. No stderr pattern is used. Nonzero exits and incomplete documents are runtime failures."
+
+[[facts]]
+kind = "sourced"
+statement = "Local lists and local link traversal are separate operations. Remote downloads require network access. Crawl sessions, archive presentation, rewrite rules and depth tuning stay upstream. The provider fixes depth and generates private filenames. Never forward user-supplied list options."
+source = "sources/help.txt"
+revision = "2.39.0"
+read = "single-file --help"
+
+[[experiments]]
+command = "single-file --urls-file=paths --output-directory=out --filename-template={url-last-segment}"
+result = "On loopback only, three local paths and three file URLs each produced three pages. A cyclic three-page site also produced three pages with --crawl-links --crawl-max-depth=3."

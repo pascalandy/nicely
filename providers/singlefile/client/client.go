@@ -91,7 +91,7 @@ func (c Client) Capture(ctx context.Context, call provider.Call, dest string) ([
 	} else {
 		p.Args = append(p.Args, dest)
 	}
-	p.Args = append(p.Args, "--blocked-url-pattern=^(?!file:|data:|blob:|about:)", "--browser-arg=--host-resolver-rules=MAP * ~NOTFOUND", "--browser-executable-path="+c.browser, "--compress-html=false", "--insert-single-file-comment=false")
+	p.Args = append(p.Args, c.options()...)
 	end, problem := wrap.Exec(ctx, call, p)
 	if problem != nil {
 		return nil, &Failure{*problem}
@@ -114,13 +114,21 @@ func (c Client) Capture(ctx context.Context, call provider.Call, dest string) ([
 }
 
 type Result struct {
+	Pages     int
 	Bytes     int64
 	Overwrite bool
 }
 
 func (c Client) Save(ctx context.Context, call provider.Call, force bool) (Result, error) {
 	input, output := call.Args[0], call.Args[1]
-	if !local(input) {
+	var pages []page
+	if call.Path != "singlefile save" {
+		var err error
+		pages, err = plan(call)
+		if err != nil {
+			return Result{}, ErrUsage
+		}
+	} else if !local(input) {
 		return Result{}, ErrUsage
 	}
 	if output == "-" || platform.CheckDistinctPaths(input, output) != nil {
@@ -146,7 +154,11 @@ func (c Client) Save(ctx context.Context, call provider.Call, force bool) (Resul
 			return err
 		}
 		defer func() { _ = os.RemoveAll(dir) }()
-		b, err = c.Capture(ctx, call, filepath.Join(dir, "page.html"))
+		if len(pages) > 0 {
+			b, err = c.archive(ctx, call, dir, pages)
+		} else {
+			b, err = c.Capture(ctx, call, filepath.Join(dir, "page.html"))
+		}
 		if err != nil {
 			return err
 		}
@@ -162,5 +174,9 @@ func (c Client) Save(ctx context.Context, call provider.Call, force bool) (Resul
 	if errors.Is(err, fs.ErrExist) {
 		err = platform.ErrOutputChanged
 	}
-	return Result{Bytes: size}, err
+	return Result{Bytes: size, Pages: len(pages)}, err
+}
+
+func (c Client) options() []string {
+	return []string{"--blocked-url-pattern=^(?!file:|data:|blob:|about:)", "--browser-arg=--host-resolver-rules=MAP * ~NOTFOUND", "--browser-executable-path=" + c.browser, "--compress-html=false", "--insert-single-file-comment=false"}
 }

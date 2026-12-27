@@ -57,3 +57,23 @@ other = "Saved {{.Path}}"
 ["singlefile.line"]
 description = "SingleFile line message"
 other = "{{.Value}}"
+
+["singlefile.batch"]
+description = "SingleFile batch help"
+other = "Capture a list of local pages in a ZIP file"
+
+["singlefile.crawl"]
+description = "SingleFile crawl help"
+other = "Follow static local links into a ZIP file"
+
+["singlefile.batchinput"]
+description = "SingleFile batchinput help"
+other = "Text file with one local HTML path or file URL per line"
+
+["singlefile.crawlinput"]
+description = "SingleFile crawlinput help"
+other = "Local HTML path or file URL to start from"
+
+["singlefile.zip"]
+description = "SingleFile zip help"
+other = "Destination ZIP file"

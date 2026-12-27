@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
-selection_sha256 = "d41a8d23da10b4cc0a81f61d33da57623fd2999fbfb798c8b1db2751f238d419"
+selection_sha256 = "f791e2081974d31242a79f231dd0ce9040ded8c55c464742872810383a2d94b5"
 
 [[jobs]]
 id = "save"
@@ -35,12 +35,16 @@ status = "out-of-scope"
 reason = "interactive"
 
 [[jobs]]
-id = "download"
+id = "batch"
 source = "single-file"
 flags = ["--urls-file"]
-status = "out-of-scope"
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+class = "command"
+wave = 1
+command = "singlefile batch"
+status = "tested"
+tool_version = "2.39.0"
+evidence = "providers/singlefile/live.json"
+owner = "gpt-6.3-astra"
 
 [[jobs]]
 id = "proof"
@@ -53,10 +57,14 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 [[jobs]]
 id = "crawl"
 source = "single-file"
-flags = ["--crawl-links", "--crawl-inner-links-only", "--crawl-no-parent", "--crawl-load-session", "--crawl-remove-url-fragment", "--crawl-save-session", "--crawl-sync-session", "--crawl-max-depth", "--crawl-external-links-max-depth", "--crawl-replace-urls", "--crawl-rewrite-rule", "--crawl-save-archive", "--crawl-save-archive-dedup", "--crawl-save-archive-mark-unarchived-links", "--crawl-save-archive-page-transitions", "--crawl-save-archive-page-list", "--crawl-save-archive-toc"]
-status = "out-of-scope"
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+flags = ["--crawl-links"]
+class = "command"
+wave = 1
+command = "singlefile crawl"
+status = "tested"
+tool_version = "2.39.0"
+evidence = "providers/singlefile/live.json"
+owner = "gpt-6.3-astra"
 
 [[jobs]]
 id = "browser-server"

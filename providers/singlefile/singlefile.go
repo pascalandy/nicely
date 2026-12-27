@@ -21,7 +21,7 @@ var locales embed.FS
 
 //go:embed skill
 var skill embed.FS
-var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: skill, Handlers: map[string]provider.Handler{"singlefile save": write, "singlefile dump": read}}
+var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: skill, Handlers: map[string]provider.Handler{"singlefile batch": write, "singlefile crawl": write, "singlefile save": write, "singlefile dump": read}}
 
 type fields = map[string]any
 
@@ -79,6 +79,9 @@ func write(ctx context.Context, c provider.Call) contract.Outcome {
 		data["dry_run"], data["overwrite"], data["pending_checks"] = true, res.Overwrite, provider.PendingWrite(c.Printer, res.Overwrite)
 	} else {
 		data["bytes_written"] = res.Bytes
+		if res.Pages > 0 {
+			data["pages"] = res.Pages
+		}
 	}
 	provider.PrintLine(c, c.Printer.T(key, fields{"Path": provider.Display(path)}))
 	return contract.Outcome{Data: data}

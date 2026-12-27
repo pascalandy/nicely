@@ -25,7 +25,7 @@ install = { brew = ["brew", "install", "coreutils"], pacman = ["sudo", "pacman",
 [[errors]]
 code = "SINGLEFILE_OUTPUT_CONFLICT"
 exit = 1
-commands = ["singlefile save"]
+commands = ["singlefile save", "singlefile batch", "singlefile crawl"]
 modes = ["run"]
 
 [[commands]]
@@ -82,3 +82,75 @@ required = ["html", "bytes"]
 [commands.result.schema.properties]
 html = { type = "string" }
 bytes = { type = "integer" }
+
+[[commands]]
+path = "singlefile batch"
+summary = "singlefile.batch"
+examples = ["ncly singlefile batch list.txt pages.zip", "ncly singlefile batch list.txt pages.zip --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["single-file", "node", "chromium", "sleep"] }
+modes = { dry_run = true }
+args = [{ name = "input", required = true, summary = "singlefile.batchinput" }, { name = "output", required = true, summary = "singlefile.zip" }]
+flags = [
+  { name = "force", summary = "singlefile.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "pages"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "singlefile crawl"
+summary = "singlefile.crawl"
+examples = ["ncly singlefile crawl page.html pages.zip", "ncly singlefile crawl page.html pages.zip --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["single-file", "node", "chromium", "sleep"] }
+modes = { dry_run = true }
+args = [{ name = "input", required = true, summary = "singlefile.crawlinput" }, { name = "output", required = true, summary = "singlefile.zip" }]
+flags = [
+  { name = "force", summary = "singlefile.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "pages"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+pages = { type = "integer" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

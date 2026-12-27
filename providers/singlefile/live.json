@@ -8,7 +8,11 @@
     "old.html": "b2xk",
     "assets.html": "PCFkb2N0eXBlIGh0bWw+PGxpbmsgcmVsPXN0eWxlc2hlZXQgaHJlZj1sb2NhbC5jc3M+PHA+TG9jYWw8L3A+PGltZyBzcmM9cGl4ZWwucG5nPgo=",
     "local.css": "cCB7IGNvbG9yOiByZ2IoMTIsIDM0LCA1NikgfQo=",
-    "pixel.png": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aLxoAAAAASUVORK5CYII="
+    "pixel.png": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aLxoAAAAASUVORK5CYII=",
+    "list.txt": "YS5odG1sCmIuaHRtbAo=",
+    "a.html": "PGh0bWw+PGJvZHk+RklSU1Q8YSBocmVmPSJiLmh0bWwiPm5leHQ8L2E+PC9ib2R5PjwvaHRtbD4=",
+    "b.html": "PGh0bWw+PGJvZHk+U0VDT05EPGEgaHJlZj0iYS5odG1sIj5iYWNrPC9hPjwvYm9keT48L2h0bWw+",
+    "bad.txt": "YS5odG1sCmh0dHBzOi8vZXhhbXBsZS5jb20vYi5odG1sCg=="
   },
   "Cases": [
     {
@@ -136,6 +140,170 @@
           "Expected": {
             "Fields": {
               "bytes": 586
+            }
+          }
+        },
+        {
+          "Job": "batch",
+          "ID": "batch",
+          "Args": [
+            "batch",
+            "list.txt",
+            "pages.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2
+            },
+            "Files": {
+              "pages.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch",
+          "ID": "batch-plan",
+          "Args": [
+            "batch",
+            "list.txt",
+            "pages.zip",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "pages.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "crawl",
+          "ID": "crawl",
+          "Args": [
+            "crawl",
+            "a.html",
+            "pages.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "pages": 2
+            },
+            "Files": {
+              "pages.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "crawl",
+          "ID": "crawl-plan",
+          "Args": [
+            "crawl",
+            "a.html",
+            "pages.zip",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": false
+            },
+            "Files": {
+              "pages.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch",
+          "ID": "remote",
+          "Args": [
+            "batch",
+            "bad.txt",
+            "pages.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "pages.zip": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "batch",
+          "ID": "batch-occupied",
+          "Args": [
+            "batch",
+            "list.txt",
+            "old.html",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.html": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "crawl",
+          "ID": "crawl-occupied",
+          "Args": [
+            "crawl",
+            "a.html",
+            "old.html",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.html": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "crawl",
+          "ID": "remote-seed",
+          "Args": [
+            "crawl",
+            "https://example.com/a.html",
+            "pages.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "pages.zip": {
+                "Exists": false
+              }
             }
           }
         }

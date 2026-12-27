@@ -25,7 +25,7 @@ kind = "help"
 revision = "2.39.0"
 location = "sources/help.txt"
 sha256 = "813b3f929a179dd22d4b1f7b6863c2477039f5c168c657f9e75006f0241a1cd3"
-items = ["save", "dump", "profile", "download", "proof", "crawl", "browser-server", "proxy", "firefox", "manifest", "help", "version"]
+items = ["save", "dump", "profile", "batch", "proof", "crawl", "browser-server", "proxy", "firefox", "manifest", "help", "version"]
 
 [[jobs]]
 id = "save"
@@ -44,11 +44,9 @@ depends_on = []
 reason = "interactive"
 
 [[jobs]]
-id = "download"
+id = "batch"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[jobs]]
 id = "proof"
@@ -61,8 +59,6 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 id = "crawl"
 class = "command"
 depends_on = []
-reason = "excluded-by-human"
-quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[jobs]]
 id = "browser-server"
@@ -130,13 +126,13 @@ target = "exclusion"
 job = "profile"
 
 [[coverage]]
-id = "download"
+id = "batch"
 source_id = "help"
 kind = "operation"
 source = "single-file"
 flags = ["--urls-file"]
-target = "exclusion"
-job = "download"
+target = "result"
+job = "batch"
 
 [[coverage]]
 id = "proof"
@@ -152,8 +148,8 @@ id = "crawl"
 source_id = "help"
 kind = "operation"
 source = "single-file"
-flags = ["--crawl-links", "--crawl-inner-links-only", "--crawl-no-parent", "--crawl-load-session", "--crawl-remove-url-fragment", "--crawl-save-session", "--crawl-sync-session", "--crawl-max-depth", "--crawl-external-links-max-depth", "--crawl-replace-urls", "--crawl-rewrite-rule", "--crawl-save-archive", "--crawl-save-archive-dedup", "--crawl-save-archive-mark-unarchived-links", "--crawl-save-archive-page-transitions", "--crawl-save-archive-page-list", "--crawl-save-archive-toc"]
-target = "exclusion"
+flags = ["--crawl-links"]
+target = "result"
 job = "crawl"
 
 [[coverage]]
