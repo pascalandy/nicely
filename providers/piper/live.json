@@ -17,7 +17,7 @@
       "Assertions": [
         {
           "Job": "text",
-          "ID": "text-run",
+          "ID": "text",
           "Args": [
             "text",
             "models/en_US-lessac-low.onnx",
@@ -98,7 +98,7 @@
         },
         {
           "Job": "file",
-          "ID": "file-run",
+          "ID": "file",
           "Args": [
             "file",
             "models/en_US-lessac-low.onnx",
@@ -179,7 +179,7 @@
         },
         {
           "Job": "lines",
-          "ID": "lines-run",
+          "ID": "lines",
           "Args": [
             "lines",
             "models/en_US-lessac-low.onnx",

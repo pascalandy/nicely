@@ -10,7 +10,9 @@ flags = ["-m", "-f"]
 class = "command"
 wave = 1
 command = "piper text"
-status = "implemented"
+status = "tested"
+tool_version = "1.9.2"
+evidence = "providers/piper/live.json"
 owner = "gpt-6.3-astra"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = ["-i"]
 class = "command"
 wave = 1
 command = "piper file"
-status = "implemented"
+status = "tested"
+tool_version = "1.9.2"
+evidence = "providers/piper/live.json"
 owner = "gpt-6.3-astra"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["-d"]
 class = "command"
 wave = 1
 command = "piper lines"
-status = "implemented"
+status = "tested"
+tool_version = "1.9.2"
+evidence = "providers/piper/live.json"
 owner = "gpt-6.3-astra"
 
 [[jobs]]
