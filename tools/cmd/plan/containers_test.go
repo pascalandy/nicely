@@ -32,3 +32,17 @@ func TestFrontmatterFence(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestIndentedEnvelope(t *testing.T) {
+	const input = "Example\n\n    {\"errors\":[{\"code\":\"INDENTED_UNKNOWN_CODE\"}]}\n    \u2014 [link](missing)\n"
+	got := checkProse("page.md", input, nil)
+	if len(got) != 1 || !strings.Contains(got[0], "page.md:3:") || !strings.Contains(got[0], "INDENTED_UNKNOWN_CODE") {
+		t.Fatal(got)
+	}
+	if got := links(input); len(got) != 0 {
+		t.Fatal(got)
+	}
+	if got := checkProse("page.md", input, map[string]bool{"INDENTED_UNKNOWN_CODE": true}); len(got) != 0 {
+		t.Fatal(got)
+	}
+}

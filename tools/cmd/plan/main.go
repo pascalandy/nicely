@@ -169,13 +169,14 @@ func checkProse(file, text string, codes map[string]bool) []string {
 	var first int
 	for l := range markdown.Lines(pageDocument(text), markdown.Code) {
 		line, n := l.Content(), l.Number
-		if l.Fence != markdown.Body && len(block) > 0 {
+		body := l.Kind == markdown.Code && (l.Fence == markdown.Body || l.Fence == markdown.Unfenced)
+		if !body && len(block) > 0 {
 			envelopeCodes(strings.Join(block, "\n"), first, code)
 			block = nil
 		}
 		if !l.Visible() {
 			header = nil
-			if l.Fence == markdown.Body {
+			if body {
 				if len(block) == 0 {
 					first = n
 				}
