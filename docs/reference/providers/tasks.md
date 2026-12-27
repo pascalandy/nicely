@@ -8,5 +8,6 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
+| `khal` | external | `khal` | none | none | Find, preview, create, and import local calendar events | Distilled; verified with `just distill verify` |
 | `taskwarrior` | external | `task` | `git` | none | Add, change, list, count, import, and synchronize the tasks of a local Taskwarrior list | Distilled; verified with `just distill verify` |
 | `watson` | external | `watson` | none | none | Track the time spent on projects with a timer, and report, correct, or merge it with Watson | Distilled; verified with `just distill verify` |
