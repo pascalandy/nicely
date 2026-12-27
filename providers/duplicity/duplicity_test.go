@@ -1,0 +1,140 @@
+package duplicity
+
+import (
+	"bytes"
+	"context"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"syscall"
+	"testing"
+
+	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/providertest"
+)
+
+func TestProvider(t *testing.T) {
+	if err := provider.Check(Provider); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func fixture(t *testing.T, script string) (provider.Call, string) {
+	t.Helper()
+	sub, err := fs.Sub(locales, "locales")
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := i18n.Load(i18n.Locales(), sub)
+	if err != nil {
+		t.Fatal(err)
+	}
+	bin := t.TempDir()
+	fake := "#!/bin/sh\nif [ \"$1\" = --version ]; then echo 'duplicity 3.2.2'; exit 0; fi\n" + script
+	if err = os.WriteFile(filepath.Join(bin, "duplicity"), []byte(fake), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+	dir := t.TempDir()
+	repo := filepath.Join(dir, "-repo")
+	if err = os.Mkdir(repo, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(repo, "duplicity-test"), []byte("fixture"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return provider.Call{Path: "duplicity restore", Args: []string{repo, filepath.Join(dir, "new")}, Printer: b.Printer("en"), Flags: map[string]string{}}, dir
+}
+
+func TestRefusals(t *testing.T) {
+	c, dir := fixture(t, "exit 1")
+	c.Args[1] = c.Args[0]
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "DUPLICITY_OCCUPIED", Exit: 2}, dir)
+	c.Args[1] = filepath.Join(dir, "new")
+	c.Flags["path"] = "../escape"
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "DUPLICITY_INVALID", Exit: 2}, dir)
+	delete(c.Flags, "path")
+	t.Setenv("PATH", "")
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, dir)
+}
+
+func TestFailure(t *testing.T) {
+	for _, script := range []string{"echo truncated", "echo unknown >&2; exit 1"} {
+		c, _ := fixture(t, script)
+		out := handle(t.Context(), c)
+		if len(out.Errors) != 1 || out.Errors[0].Code != contract.Runtime {
+			t.Fatal(out)
+		}
+		if _, err := os.Stat(c.Args[1]); !os.IsNotExist(err) {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestReport(t *testing.T) {
+	c, _ := fixture(t, `if [ "$1" = restore ]; then
+ for last in "$@"; do :; done
+ /bin/mkdir "$last"
+ printf fixture > "$last/duplicity-test"
+fi
+echo 'Verify complete: 2 file(s) compared, 0 difference(s) found.'
+echo 'Duplicity backup complete.'`)
+	c.Path = "duplicity verify"
+	c.Args[1] = c.Args[0]
+	var buf bytes.Buffer
+	c.Stdout = &buf
+	out := handle(t.Context(), c)
+	if len(out.Errors) > 0 || out.Data.(fields)["count"] != 2 || buf.Len() == 0 {
+		t.Fatal(out)
+	}
+}
+
+func TestCancellation(t *testing.T) {
+	m, err := contract.ParseManifest(manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for sig, want := range map[syscall.Signal]contract.Verdict{
+		syscall.SIGINT:  {Lead: contract.Interrupted, Exit: contract.ExitInterrupted},
+		syscall.SIGTERM: {Lead: contract.Terminated, Exit: contract.ExitTerminated},
+	} {
+		marker := filepath.Join(t.TempDir(), "started")
+		c, _ := fixture(t, `: >"`+marker+`"; exec /bin/sleep 10`)
+		providertest.Cancels(t, m.Registry(), providertest.CancelCase{Marker: marker, Signal: sig, Want: want, Paths: []string{c.Args[0]}}, func(ctx context.Context) contract.Outcome { return handle(ctx, c) })
+	}
+}
+
+func TestProtectInputs(t *testing.T) {
+	c, dir := fixture(t, "exit 1")
+	alias := filepath.Join(dir, "alias")
+	if err := os.Symlink(c.Args[0], alias); err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range []string{alias + "/new", dir + "/missing/../out", alias + "/../-repo/new"} {
+		c.Args[1] = s
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "DUPLICITY_INVALID", Exit: 2}, dir)
+	}
+}
+
+func TestRetention(t *testing.T) {
+	for _, verb := range []string{"prune", "trim", "expire", "cleanup"} {
+		c, dir := fixture(t, "exit 1")
+		c.Path = "duplicity " + verb
+		if verb != "cleanup" {
+			c.Args = []string{c.Args[0], "1", c.Args[1]}
+		}
+		out := handle(t.Context(), c)
+		if len(out.Errors) != 1 || out.Errors[0].Code != contract.ConfirmationRequired {
+			t.Fatal(out)
+		}
+		c.Flags["dry-run"] = "true"
+		if out = handle(t.Context(), c); len(out.Errors) > 0 {
+			t.Fatal(out)
+		}
+		if _, err := os.Stat(filepath.Join(dir, "new")); !os.IsNotExist(err) {
+			t.Fatal(err)
+		}
+	}
+}

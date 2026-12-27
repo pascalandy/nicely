@@ -1,0 +1,233 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "duplicity"
+executable = "duplicity"
+public_name = "duplicity"
+version = "3.2.2"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "3.2.2"
+location = "sources/help.txt"
+sha256 = "79f29ccb453b6312a2225fb4a8ad1a1e28096310b2ab67868046bda28b9ff3fb"
+items = ["backup", "full", "incremental", "collection-status", "list-current-files", "restore", "verify", "cleanup", "remove-all-but-n-full", "remove-all-inc-of-but-n-full", "remove-older-than", "show-help", "show-version", "backup-exclude", "restore-path", "restore-time"]
+
+[[jobs]]
+id = "backup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "full"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "incremental"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "collection-status"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "list-current-files"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "restore"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "verify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cleanup"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove-all-but-n-full"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove-all-inc-of-but-n-full"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "remove-older-than"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "backup"
+source_id = "help"
+kind = "operation"
+source = "backup"
+flags = []
+target = "result"
+job = "backup"
+
+[[coverage]]
+id = "full"
+source_id = "help"
+kind = "operation"
+source = "full"
+flags = []
+target = "result"
+job = "full"
+
+[[coverage]]
+id = "incremental"
+source_id = "help"
+kind = "operation"
+source = "incremental"
+flags = []
+target = "result"
+job = "incremental"
+
+[[coverage]]
+id = "collection-status"
+source_id = "help"
+kind = "operation"
+source = "collection-status"
+flags = []
+target = "result"
+job = "collection-status"
+
+[[coverage]]
+id = "list-current-files"
+source_id = "help"
+kind = "operation"
+source = "list-current-files"
+flags = []
+target = "result"
+job = "list-current-files"
+
+[[coverage]]
+id = "restore"
+source_id = "help"
+kind = "operation"
+source = "restore"
+flags = []
+target = "result"
+job = "restore"
+
+[[coverage]]
+id = "verify"
+source_id = "help"
+kind = "operation"
+source = "verify"
+flags = []
+target = "result"
+job = "verify"
+
+[[coverage]]
+id = "cleanup"
+source_id = "help"
+kind = "operation"
+source = "cleanup"
+flags = []
+target = "result"
+job = "cleanup"
+
+[[coverage]]
+id = "remove-all-but-n-full"
+source_id = "help"
+kind = "operation"
+source = "remove-all-but-n-full"
+flags = []
+target = "result"
+job = "remove-all-but-n-full"
+
+[[coverage]]
+id = "remove-all-inc-of-but-n-full"
+source_id = "help"
+kind = "operation"
+source = "remove-all-inc-of-but-n-full"
+flags = []
+target = "result"
+job = "remove-all-inc-of-but-n-full"
+
+[[coverage]]
+id = "remove-older-than"
+source_id = "help"
+kind = "operation"
+source = "remove-older-than"
+flags = []
+target = "result"
+job = "remove-older-than"
+
+[[coverage]]
+id = "show-help"
+source_id = "help"
+kind = "operation"
+source = "duplicity"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "help"
+kind = "operation"
+source = "duplicity"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"
+
+[[coverage]]
+id = "backup-exclude"
+source_id = "help"
+kind = "flag"
+source = "backup"
+flags = ["--exclude"]
+target = "parameter"
+job = "backup"
+name = "exclude"
+assertion = "backup-exclude"
+
+[[coverage]]
+id = "restore-path"
+source_id = "help"
+kind = "flag"
+source = "restore"
+flags = ["--path-to-restore"]
+target = "parameter"
+job = "restore"
+name = "path-to-restore"
+assertion = "restore-path"
+
+[[coverage]]
+id = "restore-time"
+source_id = "help"
+kind = "flag"
+source = "restore"
+flags = ["--restore-time"]
+target = "parameter"
+job = "restore"
+name = "restore-time"
+assertion = "restore-time"

@@ -1,0 +1,128 @@
+format_version = 1
+contract_version = 1
+skill = "0acc2475e202e3db7cfa7049985ecb7fbf20a358"
+selection_sha256 = "c1eec5f0b230d8cac1c3b6339819fd96b8c5cbef0932353f06093169bd64844e"
+
+[[jobs]]
+id = "backup"
+source = "backup"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity backup"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "full"
+source = "full"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity full"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "incremental"
+source = "incremental"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity incremental"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "collection-status"
+source = "collection-status"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity status"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "list-current-files"
+source = "list-current-files"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity list"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "restore"
+source = "restore"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity restore"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "verify"
+source = "verify"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity verify"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "cleanup"
+source = "cleanup"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity cleanup"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "remove-all-but-n-full"
+source = "remove-all-but-n-full"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity prune"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "remove-all-inc-of-but-n-full"
+source = "remove-all-inc-of-but-n-full"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity trim"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "remove-older-than"
+source = "remove-older-than"
+flags = []
+class = "command"
+wave = 1
+command = "duplicity expire"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "show-help"
+source = "duplicity"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "duplicity"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

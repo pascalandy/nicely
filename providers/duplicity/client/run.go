@@ -1,0 +1,202 @@
+package client
+
+import (
+	"context"
+	"errors"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strconv"
+	"strings"
+
+	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/wrap"
+	"golang.org/x/sys/unix"
+)
+
+type (
+	Client struct{ Manifest []byte }
+	Result struct {
+		Count, SourceEntries int
+		Report               string
+	}
+)
+
+func (c Client) program() wrap.Program {
+	return wrap.Program{Name: "duplicity", Manifest: c.Manifest, Env: map[string]string{"LC_ALL": "C", "TZ": "UTC0", "PASSPHRASE": "", "SIGN_PASSPHRASE": ""}, OutputLimit: 16 << 20}
+}
+
+func (c Client) Check(ctx context.Context, call provider.Call) *contract.Outcome {
+	_, failure := wrap.Check(ctx, call, c.program())
+	return failure
+}
+
+func (p Plan) arguments(cache, stage string) []string {
+	args := []string{p.Operation, "--no-encryption", "--archive-dir", cache}
+	repo := "file://" + p.Repository
+	switch {
+	case p.Retention:
+		args = append(args, "--force")
+		if p.Value != "" {
+			args = append(args, p.Value)
+		}
+		return append(args, "file://"+stage)
+	case p.Operation == "restore":
+		if p.Time != "" {
+			args = append(args, "--restore-time", p.Time)
+		}
+		if p.Path != "" {
+			args = append(args, "--path-to-restore="+p.Path)
+			stage = filepath.Join(stage, filepath.Base(p.Path))
+		}
+		return append(args, repo, stage)
+	case p.Operation == "verify":
+		return append(args, repo, p.Source)
+	case p.Source != "":
+		if p.Pattern != "" {
+			args = append(args, "--exclude="+p.Pattern)
+		}
+		return append(args, "--current-time", p.Value, "--allow-source-mismatch", p.Source, "file://"+stage)
+	default:
+		return append(args, repo)
+	}
+}
+
+// A retention command may unlink only files in the private copy.
+func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *contract.Outcome, error) {
+	var result Result
+	parent := ""
+	if p.Output != "" {
+		parent = filepath.Dir(p.Output)
+	}
+	work, err := os.MkdirTemp(parent, ".ncly-duplicity-")
+	if err != nil {
+		return result, nil, err
+	}
+	defer func() { _ = os.RemoveAll(work) }()
+	stage := filepath.Join(work, "result")
+	if p.Output != "" {
+		err = os.Mkdir(stage, 0o700)
+		if err == nil && p.Operation != "restore" {
+			err = os.CopyFS(stage, os.DirFS(p.Repository))
+		}
+		if err != nil {
+			return result, nil, err
+		}
+	}
+	program := c.program()
+	program.Env["HOME"] = work
+	program.Env["TMPDIR"] = work
+	program.Args = p.arguments(filepath.Join(work, "cache"), stage)
+	ended, failure := wrap.Exec(ctx, call, program)
+	if failure != nil {
+		return result, failure, nil
+	}
+	if ended.Exit != 0 {
+		return result, nil, errFailed
+	}
+	text := strings.TrimSpace(string(ended.Stdout))
+	const end = "Duplicity backup complete."
+	if !strings.HasSuffix(text, end) {
+		return result, nil, errFailed
+	}
+	if p.Output == "" {
+		result, err = report(p.Operation, strings.TrimSuffix(text, end))
+		if err == nil && p.Operation == "verify" {
+			failure, err = checkContents(ctx, call, program, work, p.Repository, p.Source)
+			return result, failure, err
+		}
+		return result, nil, err
+	}
+	entries, err := os.ReadDir(stage)
+	if err != nil {
+		return result, nil, err
+	}
+	result.Count = len(entries)
+	if p.Source != "" {
+		match := sourceCount.FindStringSubmatch(text)
+		if len(match) != 2 || !strings.Contains(text, "\nErrors 0\n") || result.Count == 0 {
+			return result, nil, errFailed
+		}
+		result.SourceEntries, err = strconv.Atoi(match[1])
+		if err != nil {
+			return result, nil, errFailed
+		}
+	}
+	if p.Source != "" && p.Pattern == "" {
+		bad, err := checkContents(ctx, call, program, work, stage, p.Source)
+		if bad != nil || err != nil {
+			return result, bad, err
+		}
+	}
+	if p.Operation == "restore" && p.Path != "" && result.Count != 1 {
+		return result, nil, errFailed
+	}
+	if err = os.Mkdir(p.Output, 0o700); errors.Is(err, fs.ErrExist) {
+		return result, nil, ErrOccupied
+	}
+	if err != nil {
+		return result, nil, err
+	}
+	if err = unix.Rename(stage, p.Output); err != nil {
+		_ = os.Remove(p.Output)
+		return result, nil, err
+	}
+	return result, nil, nil
+}
+
+var (
+	sourceCount = regexp.MustCompile(`(?m)^SourceFiles ([0-9]+)$`)
+	sets        = regexp.MustCompile(`(?m)^Number of contained backup sets: ([0-9]+)$`)
+	compared    = regexp.MustCompile(`(?m)^Verify complete: ([0-9]+) file\(s\) compared, 0 difference\(s\) found\.$`)
+	entry       = regexp.MustCompile(`(?m)^[A-Z][a-z]{2} [A-Z][a-z]{2} [ 0-9][0-9] [0-9]{2}:[0-9]{2}:[0-9]{2} [0-9]{4} (.+)$`)
+)
+
+func report(op, text string) (Result, error) {
+	var r Result
+	if op == "list-current-files" {
+		var paths []string
+		for _, m := range entry.FindAllStringSubmatch(text, -1) {
+			paths = append(paths, m[1])
+		}
+		if len(paths) == 0 {
+			return r, errFailed
+		}
+		return Result{Count: len(paths), Report: strings.Join(paths, "\n")}, nil
+	}
+	pattern := sets
+	if op == "verify" {
+		pattern = compared
+	}
+	matches := pattern.FindAllStringSubmatch(text, -1)
+	if len(matches) == 0 {
+		return r, errFailed
+	}
+	for _, m := range matches {
+		n, err := strconv.Atoi(m[1])
+		if err != nil {
+			return r, errFailed
+		}
+		r.Count += n
+	}
+	r.Report = strings.TrimSpace(text)
+	return r, nil
+}
+
+// Check the bytes before publishing a backup. An incremental run can
+// otherwise miss a change within the previous modification second.
+func checkContents(ctx context.Context, call provider.Call, program wrap.Program, work, repo, source string) (*contract.Outcome, error) {
+	restore := Plan{Operation: "restore", Repository: repo}
+	target := filepath.Join(work, "recovered")
+	program.Args = restore.arguments(filepath.Join(work, "cache"), target)
+	recovered, bad := wrap.Exec(ctx, call, program)
+	if bad != nil {
+		return bad, nil
+	}
+	if recovered.Exit != 0 || !strings.HasSuffix(strings.TrimSpace(string(recovered.Stdout)), "Duplicity backup complete.") {
+		return nil, errFailed
+	}
+	return nil, compare(ctx, target, source)
+}

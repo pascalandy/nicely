@@ -1,0 +1,776 @@
+{
+  "Fixtures": {
+    "empty/": "",
+    "ignored/a.tmp": "aWdub3Jl",
+    "ignored/item": "aGVsbG8K",
+    "bad/item": "YmFk",
+    "bad/keep": "c3RhYmxlCg==",
+    "chain/duplicity-full-signatures.20231114T221320Z.sigtar.gz": "H4sIAK5LMWsA/+3TTWoCMRjG8dRuikJ7BW9gkkkyd9AjCIUgg5VaHSYz0IWHcedN3Lou3fQAHkJn4VdBWgpRiv/f5g0kkAdenjDxeXiZlh0Rj9xKra2nSq08njtC2UQZbayzTkiltZOibSNm2qtC6YttlNyHgR+ff/fT/T8VRsOJL6si64zK7C3OH/WCnTHn959833+iUyPaMk6cUze+/yLcOSEa9fGh9dRYzz78+6L5Nb9yLFzIof+vWZbH+eMv/Xea/l/Ccf8fl/fP1eeq21/31LVzAQAAAAAAAAAAAACA39sAguPhigAoAAA=",
+    "chain/duplicity-full-signatures.20231114T221640Z.sigtar.gz": "H4sIAK9LMWsA/+3TQUoDMRiG4ehsXLlw5bI3mCSTZHY9gF27EoQggxZtHSYzV+hBvERv0FXBA3gEXXgEZxZqFYYWIVOk77P5Awnkg58vzH0Z7h7rVMQjW7m13VS5lZvzk1A2U0Yb66wTUmntpBjZiJm+NKH2VRul9OHGP/S/23b/T4Xp7dzXTVWk07qYxfmjW7Azpn//2e/9Zzo3YiTjxPnpwPdfhSMnxHF3PDm7TNZP6fJ8/L543XcuDOO7//dFUcb54y/9d5r+D2Gz/6er5Lp5eb64epuofecCAAAAAAAAAAAAAAC7+wC2xuWOACgAAA==",
+    "chain/duplicity-full.20231114T221320Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICBrZWVwICAKICAgIEhhc2ggU0hBMSBjZTY1OTM3ZjgyYzU4MGU1MDE4Mjc1Y2I4OTE5MTJiMTI4OTc3NDZiCkZpbGVsaXN0IDIKICAgIG5ldyAgICAgIGl0ZW0KICAgIG5ldyAgICAgIGtlZXAK",
+    "chain/duplicity-full.20231114T221320Z.vol1.difftar.gz": "H4sIAK5LMWsA/+3UQQ7CIBCFYdaewhNYaIGeBw3GxqpNwftLFzVVo11hY/y/zSwgmSEvQzi7LhwusdgUIheZ1MYMVdVGTutIKFMpXWpjjRVSlVoZsTbZJpq4huj6NErnws617+/Nnf+oMObfRH/K1GMI2Gr9IX/7lH+lqpS/zDTPgz/Pf9/0Ia6WngJLue//0fsuU4/5/a9f9r/U7P83pNdvW88HAAAAAAAAAAAAAADAL7sBQFpVEwAoAAA=",
+    "chain/duplicity-full.20231114T221640Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICBrZWVwICAKICAgIEhhc2ggU0hBMSA4NjhkZWUxZWNlNDkyOWI3NGY1YTUwYjhiY2FiZDI1NjFmMTM3OWI1CkZpbGVsaXN0IDIKICAgIG5ldyAgICAgIGl0ZW0KICAgIG5ldyAgICAgIGtlZXAK",
+    "chain/duplicity-full.20231114T221640Z.vol1.difftar.gz": "H4sIAK9LMWsA/+3TQQ6CMBCF4a49BSeQFjpwnoqNGBGJxfsLCwxqiKtqiP+3mUWbdJqXF1rXhfrSp9tUxaIHpcg4TSl6PifKSG5sZqWQQmmTWSMqkWgbzdxC767DKp0LlWuW7306X6kw5X/s/TnSG2PAhbXL+ZvX/HOTa5XoSPs8+fP8q9q1B7/f/HoP/Maj/yfvu0hvfOy/Lt/6n1n6/w3D73eNp/4AAAAAAAAAAAAAAKzZHUvcTqMAKAAA",
+    "chain/duplicity-inc.20231114T221320Z.to.20231114T221500Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICAuICAKICAgIEhhc2ggU0hBMSBjZTZmNjFkNzRmMTIwZjI3YmNmYmE4YWYwMTU3ZTA4ZjMxNjA1NDQ2CkZpbGVsaXN0IDAK",
+    "chain/duplicity-inc.20231114T221320Z.to.20231114T221500Z.vol1.difftar.gz": "H4sIAK5LMWsA/+3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAIA3A5reHScAKAAA",
+    "chain/duplicity-new-signatures.20231114T221320Z.to.20231114T221500Z.sigtar.gz": "H4sIAK5LMWsA/+3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAIA3A5reHScAKAAA",
+    "history/duplicity-full-signatures.20231114T221320Z.sigtar.gz": "H4sIAK5LMWsA/+3TTWoCMRjG8dRuikJ7BW9gkkkyd9AjCIUgg5VaHSYz0IWHcedN3Lou3fQAHkJn4VdBWgpRiv/f5g0kkAdenjDxeXiZlh0Rj9xKra2nSq08njtC2UQZbayzTkiltZOibSNm2qtC6YttlNyHgR+ff/fT/T8VRsOJL6si64zK7C3OH/WCnTHn959833+iUyPaMk6cUze+/yLcOSEa9fGh9dRYzz78+6L5Nb9yLFzIof+vWZbH+eMv/Xea/l/Ccf8fl/fP1eeq21/31LVzAQAAAAAAAAAAAACA39sAguPhigAoAAA=",
+    "history/duplicity-full.20231114T221320Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICBrZWVwICAKICAgIEhhc2ggU0hBMSBjZTY1OTM3ZjgyYzU4MGU1MDE4Mjc1Y2I4OTE5MTJiMTI4OTc3NDZiCkZpbGVsaXN0IDIKICAgIG5ldyAgICAgIGl0ZW0KICAgIG5ldyAgICAgIGtlZXAK",
+    "history/duplicity-full.20231114T221320Z.vol1.difftar.gz": "H4sIAK5LMWsA/+3UQQ7CIBCFYdaewhNYaIGeBw3GxqpNwftLFzVVo11hY/y/zSwgmSEvQzi7LhwusdgUIheZ1MYMVdVGTutIKFMpXWpjjRVSlVoZsTbZJpq4huj6NErnws617+/Nnf+oMObfRH/K1GMI2Gr9IX/7lH+lqpS/zDTPgz/Pf9/0Ia6WngJLue//0fsuU4/5/a9f9r/U7P83pNdvW88HAAAAAAAAAAAAAADAL7sBQFpVEwAoAAA=",
+    "history/duplicity-inc.20231114T221320Z.to.20231114T221500Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICAuICAKICAgIEhhc2ggU0hBMSBjZTZmNjFkNzRmMTIwZjI3YmNmYmE4YWYwMTU3ZTA4ZjMxNjA1NDQ2CkZpbGVsaXN0IDAK",
+    "history/duplicity-inc.20231114T221320Z.to.20231114T221500Z.vol1.difftar.gz": "H4sIAK5LMWsA/+3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAIA3A5reHScAKAAA",
+    "history/duplicity-new-signatures.20231114T221320Z.to.20231114T221500Z.sigtar.gz": "H4sIAK5LMWsA/+3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAIA3A5reHScAKAAA",
+    "src/item": "Y2hhbmdlZAo=",
+    "src/keep": "c3RhYmxlCg==",
+    "chain/duplicity-full.20200101T000000Z.vol1.difftar.gz": "b3JwaGFu",
+    "clean/duplicity-full-signatures.20231114T221320Z.sigtar.gz": "H4sIAK5LMWsA/+3TTWoCMRjG8dRuikJ7BW9gkkkyd9AjCIUgg5VaHSYz0IWHcedN3Lou3fQAHkJn4VdBWgpRiv/f5g0kkAdenjDxeXiZlh0Rj9xKra2nSq08njtC2UQZbayzTkiltZOibSNm2qtC6YttlNyHgR+ff/fT/T8VRsOJL6si64zK7C3OH/WCnTHn959833+iUyPaMk6cUze+/yLcOSEa9fGh9dRYzz78+6L5Nb9yLFzIof+vWZbH+eMv/Xea/l/Ccf8fl/fP1eeq21/31LVzAQAAAAAAAAAAAACA39sAguPhigAoAAA=",
+    "clean/duplicity-full-signatures.20231114T221640Z.sigtar.gz": "H4sIAK9LMWsA/+3TQUoDMRiG4ehsXLlw5bI3mCSTZHY9gF27EoQggxZtHSYzV+hBvERv0FXBA3gEXXgEZxZqFYYWIVOk77P5Awnkg58vzH0Z7h7rVMQjW7m13VS5lZvzk1A2U0Yb66wTUmntpBjZiJm+NKH2VRul9OHGP/S/23b/T4Xp7dzXTVWk07qYxfmjW7Azpn//2e/9Zzo3YiTjxPnpwPdfhSMnxHF3PDm7TNZP6fJ8/L543XcuDOO7//dFUcb54y/9d5r+D2Gz/6er5Lp5eb64epuofecCAAAAAAAAAAAAAAC7+wC2xuWOACgAAA==",
+    "clean/duplicity-full.20231114T221320Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICBrZWVwICAKICAgIEhhc2ggU0hBMSBjZTY1OTM3ZjgyYzU4MGU1MDE4Mjc1Y2I4OTE5MTJiMTI4OTc3NDZiCkZpbGVsaXN0IDIKICAgIG5ldyAgICAgIGl0ZW0KICAgIG5ldyAgICAgIGtlZXAK",
+    "clean/duplicity-full.20231114T221320Z.vol1.difftar.gz": "H4sIAK5LMWsA/+3UQQ7CIBCFYdaewhNYaIGeBw3GxqpNwftLFzVVo11hY/y/zSwgmSEvQzi7LhwusdgUIheZ1MYMVdVGTutIKFMpXWpjjRVSlVoZsTbZJpq4huj6NErnws617+/Nnf+oMObfRH/K1GMI2Gr9IX/7lH+lqpS/zDTPgz/Pf9/0Ia6WngJLue//0fsuU4/5/a9f9r/U7P83pNdvW88HAAAAAAAAAAAAAADAL7sBQFpVEwAoAAA=",
+    "clean/duplicity-full.20231114T221640Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICBrZWVwICAKICAgIEhhc2ggU0hBMSA4NjhkZWUxZWNlNDkyOWI3NGY1YTUwYjhiY2FiZDI1NjFmMTM3OWI1CkZpbGVsaXN0IDIKICAgIG5ldyAgICAgIGl0ZW0KICAgIG5ldyAgICAgIGtlZXAK",
+    "clean/duplicity-full.20231114T221640Z.vol1.difftar.gz": "H4sIAK9LMWsA/+3TQQ6CMBCF4a49BSeQFjpwnoqNGBGJxfsLCwxqiKtqiP+3mUWbdJqXF1rXhfrSp9tUxaIHpcg4TSl6PifKSG5sZqWQQmmTWSMqkWgbzdxC767DKp0LlWuW7306X6kw5X/s/TnSG2PAhbXL+ZvX/HOTa5XoSPs8+fP8q9q1B7/f/HoP/Maj/yfvu0hvfOy/Lt/6n1n6/w3D73eNp/4AAAAAAAAAAAAAAKzZHUvcTqMAKAAA",
+    "clean/duplicity-inc.20231114T221320Z.to.20231114T221500Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICAuICAKICAgIEhhc2ggU0hBMSBjZTZmNjFkNzRmMTIwZjI3YmNmYmE4YWYwMTU3ZTA4ZjMxNjA1NDQ2CkZpbGVsaXN0IDAK",
+    "clean/duplicity-inc.20231114T221320Z.to.20231114T221500Z.vol1.difftar.gz": "H4sIAK5LMWsA/+3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAIA3A5reHScAKAAA",
+    "clean/duplicity-new-signatures.20231114T221320Z.to.20231114T221500Z.sigtar.gz": "H4sIAK5LMWsA/+3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAIA3A5reHScAKAAA"
+  },
+  "Limits": {
+    "RunSeconds": 600
+  },
+  "Cases": [
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "backup",
+          "ID": "backup",
+          "Args": [
+            "backup",
+            "empty",
+            "src",
+            "1700000000",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "source_entries": 3
+            },
+            "Files": {
+              "out/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221320Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "backup",
+          "ID": "backup-dry",
+          "Args": [
+            "backup",
+            "empty",
+            "src",
+            "1700000000",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "backup",
+          "ID": "backup-exclude",
+          "Args": [
+            "backup",
+            "empty",
+            "ignored",
+            "1700000000",
+            "out",
+            "--exclude",
+            "**.tmp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "source_entries": 2
+            },
+            "Files": {
+              "out/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221320Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "full",
+          "ID": "full",
+          "Args": [
+            "full",
+            "empty",
+            "src",
+            "1700000000",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3,
+              "source_entries": 3
+            },
+            "Files": {
+              "out/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221320Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "full",
+          "ID": "full-dry",
+          "Args": [
+            "full",
+            "empty",
+            "src",
+            "1700000000",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "incremental",
+          "ID": "incremental",
+          "Args": [
+            "incremental",
+            "history",
+            "src",
+            "1700000200",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 9,
+              "source_entries": 3
+            },
+            "Files": {
+              "out/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221320Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-inc.20231114T221320Z.to.20231114T221500Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-inc.20231114T221320Z.to.20231114T221500Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-new-signatures.20231114T221320Z.to.20231114T221500Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-inc.20231114T221500Z.to.20231114T221640Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-inc.20231114T221500Z.to.20231114T221640Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-new-signatures.20231114T221500Z.to.20231114T221640Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "incremental",
+          "ID": "incremental-dry",
+          "Args": [
+            "incremental",
+            "history",
+            "src",
+            "1700000200",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "restore",
+          "ID": "restore",
+          "Args": [
+            "restore",
+            "clean",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "out/item": {
+                "Exists": true,
+                "Prefix": "6368616e6765640a"
+              },
+              "out/keep": {
+                "Exists": true,
+                "Prefix": "737461626c650a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "restore",
+          "ID": "restore-dry",
+          "Args": [
+            "restore",
+            "clean",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "cleanup",
+          "ID": "cleanup",
+          "Args": [
+            "cleanup",
+            "chain",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 9
+            },
+            "Files": {
+              "out/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221320Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221640Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-inc.20231114T221320Z.to.20231114T221500Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-inc.20231114T221320Z.to.20231114T221500Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-new-signatures.20231114T221320Z.to.20231114T221500Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "cleanup",
+          "ID": "cleanup-dry",
+          "Args": [
+            "cleanup",
+            "chain",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "cleanup",
+          "ID": "cleanup-refuse",
+          "Args": [
+            "cleanup",
+            "chain",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "remove-all-but-n-full",
+          "ID": "remove-all-but-n-full",
+          "Args": [
+            "prune",
+            "clean",
+            "1",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            },
+            "Files": {
+              "out/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221640Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove-all-but-n-full",
+          "ID": "remove-all-but-n-full-dry",
+          "Args": [
+            "prune",
+            "clean",
+            "1",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "remove-all-but-n-full",
+          "ID": "remove-all-but-n-full-refuse",
+          "Args": [
+            "prune",
+            "clean",
+            "1",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "remove-all-inc-of-but-n-full",
+          "ID": "remove-all-inc-of-but-n-full",
+          "Args": [
+            "trim",
+            "clean",
+            "1",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 6
+            },
+            "Files": {
+              "out/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221320Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221640Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove-all-inc-of-but-n-full",
+          "ID": "remove-all-inc-of-but-n-full-dry",
+          "Args": [
+            "trim",
+            "clean",
+            "1",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "remove-all-inc-of-but-n-full",
+          "ID": "remove-all-inc-of-but-n-full-refuse",
+          "Args": [
+            "trim",
+            "clean",
+            "1",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "remove-older-than",
+          "ID": "remove-older-than",
+          "Args": [
+            "expire",
+            "clean",
+            "1700000150",
+            "out",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            },
+            "Files": {
+              "out/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              },
+              "out/duplicity-full.20231114T221640Z.manifest": {
+                "Exists": true,
+                "Prefix": "486f7374"
+              },
+              "out/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
+                "Exists": true,
+                "Prefix": "1f8b"
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove-older-than",
+          "ID": "remove-older-than-dry",
+          "Args": [
+            "expire",
+            "clean",
+            "1700000150",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "remove-older-than",
+          "ID": "remove-older-than-refuse",
+          "Args": [
+            "expire",
+            "clean",
+            "1700000150",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "collection-status",
+          "ID": "collection-status",
+          "Args": [
+            "status",
+            "history",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            }
+          }
+        },
+        {
+          "Job": "list-current-files",
+          "ID": "list-current-files",
+          "Args": [
+            "list",
+            "history",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "restore",
+          "ID": "restore-path",
+          "Args": [
+            "restore",
+            "clean",
+            "out",
+            "--path",
+            "item",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "out/item": {
+                "Exists": true,
+                "Prefix": "6368616e6765640a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "restore",
+          "ID": "restore-time",
+          "Args": [
+            "restore",
+            "clean",
+            "out",
+            "--time",
+            "1700000000",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "out/item": {
+                "Exists": true,
+                "Prefix": "66697273740a"
+              },
+              "out/keep": {
+                "Exists": true,
+                "Prefix": "737461626c650a"
+              }
+            }
+          }
+        },
+        {
+          "Job": "restore",
+          "ID": "restore-occupied",
+          "Args": [
+            "restore",
+            "clean",
+            "src",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "DUPLICITY_OCCUPIED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "verify",
+          "ID": "verify",
+          "Args": [
+            "verify",
+            "clean",
+            "src",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            }
+          }
+        },
+        {
+          "Job": "verify",
+          "ID": "verify-mismatch",
+          "Args": [
+            "verify",
+            "clean",
+            "bad",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "RUNTIME",
+            "Exit": 1
+          }
+        },
+        {
+          "Job": "remove-all-but-n-full",
+          "ID": "remove-all-but-n-full-zero",
+          "Args": [
+            "prune",
+            "clean",
+            "0",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "DUPLICITY_INVALID",
+            "Exit": 2
+          }
+        }
+      ]
+    }
+  ]
+}

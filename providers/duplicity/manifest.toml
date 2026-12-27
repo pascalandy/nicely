@@ -1,0 +1,378 @@
+format_version = 1
+contract_version = 1
+domain = "duplicity"
+
+[programs.duplicity]
+version = "3.2.2"
+install = { brew = ["brew", "install", "duplicity"], pacman = ["sudo", "pacman", "-S", "duplicity"] }
+
+[[errors]]
+code = "DUPLICITY_INVALID"
+exit = 2
+
+[[errors]]
+code = "DUPLICITY_OCCUPIED"
+exit = 2
+
+[[commands]]
+path = "duplicity"
+summary = "duplicity.summary"
+examples = ["ncly duplicity list store", "ncly duplicity restore store recovered --dry-run"]
+
+[[commands]]
+path = "duplicity backup"
+summary = "duplicity.command.backup"
+examples = ["ncly duplicity backup store photos 1730000000 saved --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+modes = { dry_run = true }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+  { name = "source", required = true, summary = "duplicity.arg.source" },
+  { name = "epoch", required = true, summary = "duplicity.arg.epoch" },
+  { name = "output", required = true, summary = "duplicity.arg.output" },
+]
+flags = [
+  { name = "exclude", value = "exclude", summary = "duplicity.flag.exclude" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "count", "source_entries"]
+
+[commands.result.schema.properties]
+source_entries = { type = "integer", minimum = 0 }
+output = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "duplicity full"
+summary = "duplicity.command.full"
+examples = ["ncly duplicity full store photos 1730000000 saved --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+modes = { dry_run = true }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+  { name = "source", required = true, summary = "duplicity.arg.source" },
+  { name = "epoch", required = true, summary = "duplicity.arg.epoch" },
+  { name = "output", required = true, summary = "duplicity.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "count", "source_entries"]
+
+[commands.result.schema.properties]
+source_entries = { type = "integer", minimum = 0 }
+output = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "duplicity incremental"
+summary = "duplicity.command.incremental"
+examples = ["ncly duplicity incremental store photos 1730000000 saved --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+modes = { dry_run = true }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+  { name = "source", required = true, summary = "duplicity.arg.source" },
+  { name = "epoch", required = true, summary = "duplicity.arg.epoch" },
+  { name = "output", required = true, summary = "duplicity.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "count", "source_entries"]
+
+[commands.result.schema.properties]
+source_entries = { type = "integer", minimum = 0 }
+output = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "duplicity status"
+summary = "duplicity.command.status"
+examples = ["ncly duplicity status store --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "duplicity list"
+summary = "duplicity.command.list"
+examples = ["ncly duplicity list store --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "duplicity restore"
+summary = "duplicity.command.restore"
+examples = ["ncly duplicity restore store saved --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+modes = { dry_run = true }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+  { name = "output", required = true, summary = "duplicity.arg.output" },
+]
+flags = [
+  { name = "path", value = "path", summary = "duplicity.flag.path" },
+  { name = "time", value = "time", summary = "duplicity.flag.time" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "duplicity verify"
+summary = "duplicity.command.verify"
+examples = ["ncly duplicity verify store photos --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+  { name = "source", required = true, summary = "duplicity.arg.source" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["report", "count"]
+
+[commands.result.schema.properties]
+report = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[[commands]]
+path = "duplicity cleanup"
+summary = "duplicity.command.cleanup"
+examples = ["ncly duplicity cleanup store saved --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+modes = { dry_run = true }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+  { name = "output", required = true, summary = "duplicity.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "duplicity.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "duplicity prune"
+summary = "duplicity.command.prune"
+examples = ["ncly duplicity prune store 2 saved --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+modes = { dry_run = true }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+  { name = "count", required = true, summary = "duplicity.arg.count" },
+  { name = "output", required = true, summary = "duplicity.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "duplicity.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "duplicity trim"
+summary = "duplicity.command.trim"
+examples = ["ncly duplicity trim store 2 saved --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+modes = { dry_run = true }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+  { name = "count", required = true, summary = "duplicity.arg.count" },
+  { name = "output", required = true, summary = "duplicity.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "duplicity.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "duplicity expire"
+summary = "duplicity.command.expire"
+examples = ["ncly duplicity expire store 1700000000 saved --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["duplicity"] }
+modes = { dry_run = true }
+args = [
+  { name = "repository", required = true, summary = "duplicity.arg.repository" },
+  { name = "cutoff", required = true, summary = "duplicity.arg.cutoff" },
+  { name = "output", required = true, summary = "duplicity.arg.output" },
+]
+flags = [
+  { name = "force", shorthand = "f", summary = "duplicity.flag.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "count"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+count = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

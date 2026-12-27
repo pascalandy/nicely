@@ -1,0 +1,26 @@
+duplicity 3.2.2 October 14, 2026
+
+usage: duplicity backup [options] source_path target_url
+       duplicity cleanup [options] target_url
+       duplicity collection-status [options] target_url
+       duplicity full [options] source_path target_url
+       duplicity incremental [options] source_path target_url
+       duplicity list-current-files [options] target_url
+       duplicity remove-all-but-n-full [options] count target_url
+       duplicity remove-all-inc-of-but-n-full [options] count target_url
+       duplicity remove-older-than [options] remove_time target_url
+       duplicity restore [options] source_url target_path
+       duplicity verify [options] source_url target_path
+  --archive-dir path                         Path to store metadata archives (default: /tmp/home/.cache/duplicity)
+  --archive-dir path                       Path to store metadata archives (default: /tmp/home/.cache/duplicity)
+  --compare-data                           Compare data on verify not only signatures (default: False)
+  --exclude shell_pattern                    Exclude globbing pattern (default: None)
+  --exclude shell_pattern                  Exclude globbing pattern (default: None)
+  --force                                  Force duplicity to actually delete during cleanup (default: None)
+  --no-encryption                            If supplied do not perform encryption (default: True)
+  --no-encryption                          If supplied do not perform encryption (default: True)
+  --path-to-restore path, -r path            File or directory path to restore (default: None)
+  --restore-time time, -t time, --time time  Restores will try to bring back the state as of the following time
+  --version, -V                              Display version and exit
+  --version, -V                            Display version and exit
+  file:///some_dir

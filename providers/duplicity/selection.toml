@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "97d3ce371798a6be825d4bb7d0cd91399a48ddc115870f204442e2b6eaf354fe"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["backup", "full", "incremental", "collection-status", "list-current-files", "restore", "verify", "cleanup", "remove-all-but-n-full", "remove-all-inc-of-but-n-full", "remove-older-than"]

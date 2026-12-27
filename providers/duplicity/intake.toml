@@ -1,0 +1,25 @@
+[[facts]]
+kind = "sourced"
+statement = "Duplicity exposes eleven commands. Limit repositories to local file URLs generated from plain directories. Use unencrypted volumes and private metadata caches. Transport, key management, filters other than backup exclusion, logging, compression and performance tuning stay upstream. Help and version are upkeep."
+source = "sources/help.txt"
+revision = "3.2.2"
+read = "Command synopsis and selected options from duplicity help and per-command help"
+
+[[facts]]
+kind = "sourced"
+statement = "Restore accepts a relative path and a time. Verify can compare contents. Require explicit confirmation for cleanup and retention, operating on a separate copy. Compensate for no-machine-output with C locale, completion checks and typed counts."
+source = "sources/help.txt"
+revision = "3.2.2"
+read = "Restore, verify and cleanup option descriptions"
+
+[[experiments]]
+command = "duplicity verify --no-encryption --compare-data file:///tmp/store /tmp/src"
+result = "Exit 0, Verify complete with two files compared and zero differences, followed by Duplicity backup complete."
+
+[[experiments]]
+command = "duplicity full --current-time 1700000000 --no-encryption src file:///tmp/store"
+result = "Duplicity 3.2.2 accepts an explicit timestamp and emits a manifest, a signature archive and a volume dated 20231114T221320Z. Backup statistics include SourceFiles and Errors."
+
+[[experiments]]
+command = "duplicity incremental --no-encryption src file:///tmp/store"
+result = "An edit in the same modification second yielded an empty increment. For unfiltered backups, restore and compare before publication. Verification also compares a private restore because native data comparison checks metadata first."

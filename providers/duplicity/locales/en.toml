@@ -1,0 +1,135 @@
+["duplicity.summary"]
+description = "Duplicity summary message"
+other = "Back up and restore folders using local unencrypted Duplicity repositories"
+
+["duplicity.arg.repository"]
+description = "Duplicity arg repository message"
+other = "Local repository folder, empty for a first backup"
+
+["duplicity.arg.source"]
+description = "Duplicity arg source message"
+other = "Local folder to back up or compare"
+
+["duplicity.arg.output"]
+description = "Duplicity arg output message"
+other = "New folder outside the inputs"
+
+["duplicity.arg.epoch"]
+description = "Duplicity arg epoch message"
+other = "Snapshot time in positive Unix seconds after the last backup"
+
+["duplicity.arg.count"]
+description = "Duplicity arg count message"
+other = "Number of recent full backups to retain (at least one)"
+
+["duplicity.arg.cutoff"]
+description = "Duplicity arg cutoff message"
+other = "Remove chains older than this Unix time in seconds"
+
+["duplicity.flag.force"]
+description = "Duplicity flag force message"
+other = "Authorize removal from the new repository copy"
+
+["duplicity.flag.exclude"]
+description = "Duplicity flag exclude message"
+other = "Skip files matching this shell pattern"
+
+["duplicity.flag.path"]
+description = "Duplicity flag path message"
+other = "Restore only this relative path into the new folder"
+
+["duplicity.flag.time"]
+description = "Duplicity flag time message"
+other = "Recover the state at this Unix time in seconds"
+
+["duplicity.invalid"]
+description = "Duplicity invalid message"
+other = "The input, repository or destination is invalid"
+
+["duplicity.fix"]
+description = "Duplicity fix message"
+other = "Use local folders with distinct outputs, plain backup files and positive times or counts"
+
+["duplicity.occupied"]
+description = "Duplicity occupied message"
+other = "The destination already exists"
+
+["duplicity.new"]
+description = "Duplicity new message"
+other = "Choose an unused folder name"
+
+["duplicity.failed"]
+description = "Duplicity failed message"
+other = "Duplicity could not complete or validate the operation"
+
+["duplicity.inspect"]
+description = "Duplicity inspect message"
+other = "Check the backup chain, permissions, available space and source contents"
+
+["duplicity.plan"]
+description = "Duplicity plan message"
+other = "Would create {{.Output}}"
+
+["duplicity.pending"]
+description = "Duplicity pending message"
+other = "Run Duplicity, validate the result and publish the new folder"
+
+["duplicity.done"]
+description = "Duplicity done message"
+other = "Created {{.Output}}"
+
+["duplicity.report"]
+description = "Duplicity report message"
+other = "{{.Report}}"
+
+["duplicity.confirm"]
+description = "Duplicity confirm message"
+other = "Removing backups from the new copy requires confirmation"
+
+["duplicity.authorize"]
+description = "Duplicity authorize message"
+other = "Review the dry run and add --force to authorize removal from the copy"
+
+["duplicity.command.backup"]
+description = "Duplicity command backup message"
+other = "Back up a folder, continuing a chain when available"
+
+["duplicity.command.full"]
+description = "Duplicity command full message"
+other = "Start a full backup chain"
+
+["duplicity.command.incremental"]
+description = "Duplicity command incremental message"
+other = "Append changes to an existing backup chain"
+
+["duplicity.command.status"]
+description = "Duplicity command status message"
+other = "Show backup chains and volume counts"
+
+["duplicity.command.list"]
+description = "Duplicity command list message"
+other = "List paths in the latest backup"
+
+["duplicity.command.restore"]
+description = "Duplicity command restore message"
+other = "Recover a backup or one saved path"
+
+["duplicity.command.verify"]
+description = "Duplicity command verify message"
+other = "Compare backed-up data with a folder"
+
+["duplicity.command.cleanup"]
+description = "Duplicity command cleanup message"
+other = "Remove orphaned volumes from a copy"
+
+["duplicity.command.prune"]
+description = "Duplicity command prune message"
+other = "Keep only the latest full chains in a copy"
+
+["duplicity.command.trim"]
+description = "Duplicity command trim message"
+other = "Drop increments from older chains in a copy"
+
+["duplicity.command.expire"]
+description = "Duplicity command expire message"
+other = "Remove chains older than a cutoff from a copy"

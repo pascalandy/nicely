@@ -2596,7 +2596,8 @@ command = "mise use -g kopia"
 kind = "cli"
 collections = ["backup"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "duplicity"
 access = "open"
 
 [tool.duplicity.install.macos]
