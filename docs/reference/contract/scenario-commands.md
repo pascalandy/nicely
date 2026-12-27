@@ -64,7 +64,8 @@ A write through the link changes the input, and a replacement of the link change
 It refuses `--force` among the arguments.
 Its marker and its path must not exist before the call.
 It runs the host as `signal` does, and waits up to 10 seconds for a regular marker file.
-Then it creates the path with an exclusive create, and writes bytes that the kit chooses.
+Then it writes the bytes it chooses to a temporary file beside the path and links that file at the path.
+The link fails if the path already exists. The host sees all the bytes as soon as the path appears.
 So the host must wait for the path after it writes the marker, for example in a stub of the wrapped program.
 After the path appears, the host has 10 seconds to exit, and `runner.DrainLimit` to close its streams.
 The host must fail with a valid answer, and its exit must not be 0.

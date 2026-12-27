@@ -1,8 +1,10 @@
 package providertest
 
 import (
+	"crypto/rand"
 	"fmt"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -15,7 +17,7 @@ import (
 const appearsText = "Another process wrote this file during the run. The run must keep it.\n"
 
 // appears proves that a run without --force never replaces a file that appears during the run.
-// At the marker, the kit creates the path with an exclusive create. The run must then fail and keep that file.
+// At the marker, the kit links a complete file at the path. The run must then fail and keep that file.
 func (c *Coverage) appears(ts *testscript.TestScript, neg bool, args, protected []string, registeredHost string) {
 	if neg || len(args) < 3 {
 		ts.Fatalf("usage: appears <marker> <path> <command> <arg>...")
@@ -70,19 +72,24 @@ func (c *Coverage) appears(ts *testscript.TestScript, neg bool, args, protected 
 	c.prove(call.path, "create", "appears")
 }
 
-// createNew creates path with an exclusive create and writes appearsText.
-// It records the file before the write, because the host can act as soon as the path exists.
+// Publish the complete file without replacing an existing path. If the host
+// writes as soon as path appears, a later kit write would hide that change.
 func createNew(path string) (os.FileInfo, error) {
-	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
+	tmp := filepath.Join(filepath.Dir(path), ".appears-"+rand.Text())
+	file, err := os.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
 	if err != nil {
 		return nil, err
 	}
+	defer func() { _ = os.Remove(tmp) }()
 	info, err := file.Stat()
 	if err == nil {
 		_, err = file.WriteString(appearsText)
 	}
 	if closeErr := file.Close(); err == nil {
 		err = closeErr
+	}
+	if err == nil {
+		err = os.Link(tmp, path)
 	}
 	return info, err
 }
