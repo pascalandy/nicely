@@ -1,0 +1,571 @@
+format_version = 1
+contract_version = 1
+
+domain = "himalaya"
+
+[programs.himalaya]
+version = "2.2.1"
+probe = ["--version"]
+install = { brew = ["brew", "install", "himalaya"], pacman = ["sudo", "pacman", "-S", "himalaya"] }
+
+[[errors]]
+code = "HIMALAYA_OCCUPIED"
+exit = 2
+commands = ["himalaya attachment download"]
+
+[[commands]]
+path = "himalaya"
+summary = "himalaya.summary"
+
+[[commands]]
+path = "himalaya account"
+summary = "himalaya.account"
+
+[[commands]]
+path = "himalaya attachment"
+summary = "himalaya.attachment"
+
+[[commands]]
+path = "himalaya envelope"
+summary = "himalaya.envelope"
+
+[[commands]]
+path = "himalaya flag"
+summary = "himalaya.flag"
+
+[[commands]]
+path = "himalaya mailbox"
+summary = "himalaya.mailbox"
+
+[[commands]]
+path = "himalaya message"
+summary = "himalaya.message"
+
+[[commands]]
+path = "himalaya account list"
+summary = "himalaya.account-list"
+examples = ["ncly himalaya account list mbox boxes"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[[commands]]
+path = "himalaya account check"
+summary = "himalaya.account-check"
+examples = ["ncly himalaya account check mbox boxes"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[[commands]]
+path = "himalaya mailbox list"
+summary = "himalaya.mailbox-list"
+examples = ["ncly himalaya mailbox list mbox boxes"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[[commands]]
+path = "himalaya envelope list"
+summary = "himalaya.envelope-list"
+examples = ["ncly himalaya envelope list mbox boxes inbox"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[[commands]]
+path = "himalaya envelope search"
+summary = "himalaya.envelope-search"
+examples = ["ncly himalaya envelope search mbox boxes inbox 'subject Sample'"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "query", required = true, summary = "himalaya.query" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[[commands]]
+path = "himalaya message read"
+summary = "himalaya.message-read"
+examples = ["ncly himalaya message read mbox boxes inbox w2dwf5o4gj75yaaz"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+]
+flags = [
+  { name = "raw", summary = "himalaya.raw" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[[commands]]
+path = "himalaya message add"
+summary = "himalaya.message-add"
+examples = ["ncly himalaya message add mbox boxes inbox letter.eml --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "input", required = true, summary = "himalaya.input" },
+]
+flags = [
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya message copy"
+summary = "himalaya.message-copy"
+examples = ["ncly himalaya message copy mbox boxes inbox w2dwf5o4gj75yaaz Archive --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+  { name = "destination", required = true, summary = "himalaya.destination" },
+]
+flags = [
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya message move"
+summary = "himalaya.message-move"
+examples = ["ncly himalaya message move mbox boxes inbox w2dwf5o4gj75yaaz Archive --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+  { name = "destination", required = true, summary = "himalaya.destination" },
+]
+flags = [
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya message delete"
+summary = "himalaya.message-delete"
+examples = ["ncly himalaya message delete mbox boxes inbox w2dwf5o4gj75yaaz --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+]
+flags = [
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya message compose"
+summary = "himalaya.message-compose"
+examples = ["ncly himalaya message compose mbox boxes a@example.com Sample Hello --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "recipient", required = true, summary = "himalaya.recipient" },
+  { name = "subject", required = true, summary = "himalaya.subject" },
+  { name = "body", required = true, summary = "himalaya.body" },
+]
+flags = [
+  { name = "save", value = "mailbox", summary = "himalaya.save" },
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya message reply"
+summary = "himalaya.message-reply"
+examples = ["ncly himalaya message reply mbox boxes inbox w2dwf5o4gj75yaaz --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+]
+flags = [
+  { name = "save", value = "mailbox", summary = "himalaya.save" },
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya message forward"
+summary = "himalaya.message-forward"
+examples = ["ncly himalaya message forward mbox boxes inbox w2dwf5o4gj75yaaz --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+]
+flags = [
+  { name = "save", value = "mailbox", summary = "himalaya.save" },
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya flag add"
+summary = "himalaya.flag-add"
+examples = ["ncly himalaya flag add mbox boxes inbox w2dwf5o4gj75yaaz answered --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+  { name = "flag", required = true, summary = "himalaya.flag" },
+]
+flags = [
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya flag set"
+summary = "himalaya.flag-set"
+examples = ["ncly himalaya flag set mbox boxes inbox w2dwf5o4gj75yaaz flagged --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+  { name = "flag", required = true, summary = "himalaya.flag" },
+]
+flags = [
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya flag remove"
+summary = "himalaya.flag-remove"
+examples = ["ncly himalaya flag remove mbox boxes inbox w2dwf5o4gj75yaaz seen --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+  { name = "flag", required = true, summary = "himalaya.flag" },
+]
+flags = [
+  { name = "force", summary = "himalaya.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "himalaya attachment list"
+summary = "himalaya.attachment-list"
+examples = ["ncly himalaya attachment list mbox boxes inbox w2dwf5o4gj75yaaz"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[[commands]]
+path = "himalaya attachment download"
+summary = "himalaya.attachment-download"
+examples = ["ncly himalaya attachment download mbox boxes inbox w2dwf5o4gj75yaaz 3 out.txt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["himalaya"] }
+modes = { dry_run = true }
+args = [
+  { name = "backend", required = true, summary = "himalaya.backend" },
+  { name = "root", required = true, summary = "himalaya.root" },
+  { name = "mailbox", required = true, summary = "himalaya.mailbox" },
+  { name = "id", required = true, summary = "himalaya.id" },
+  { name = "part", required = true, summary = "himalaya.part" },
+  { name = "output", required = true, summary = "himalaya.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["count", "result"]
+[commands.result.schema.properties]
+count = { type = "integer", minimum = 0 }
+result = { type = "object" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "pending_checks"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

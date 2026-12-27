@@ -4329,7 +4329,8 @@ command = "brew install gogcli"
 kind = "cli"
 collections = ["mail"]
 evidence = "brew 117,298 (#160)"
-status = "candidate"
+status = "distilled"
+provider = "himalaya"
 access = "open"
 
 [tool.himalaya.install.macos]

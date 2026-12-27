@@ -1,0 +1,845 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "himalaya"
+public_name = "himalaya"
+executable = "himalaya"
+version = "2.2.1"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "2.2.1"
+location = "sources/help.txt"
+sha256 = "c1eb1e111872941ad7009b5f6bc0ed4efabc7c962e8dfbcdade080ca38cc6b77"
+items = ["account-list", "account-check", "mailbox-list", "envelope-list", "envelope-search", "message-read", "message-add", "message-copy", "message-move", "message-delete", "message-compose", "message-reply", "message-forward", "flag-add", "flag-set", "flag-remove", "attachment-list", "attachment-download", "maildir", "mbox", "pimdir", "message-send", "imap", "smtp", "sieve", "jmap", "gmail", "msgraph", "completion", "manual", "json-schema", "help", "version", "configure", "message-read-raw", "message-compose-save", "message-reply-save", "message-forward-save", "maildir-store", "message-to", "message-subject", "message-body", "envelope-list-mailbox", "envelope-search-mailbox", "message-read-mailbox", "message-add-mailbox", "message-copy-from", "message-copy-to", "message-move-from", "message-move-to", "message-delete-mailbox", "message-reply-mailbox", "message-forward-mailbox", "flag-add-value", "flag-add-mailbox", "flag-set-value", "flag-set-mailbox", "flag-remove-value", "flag-remove-mailbox", "attachment-list-mailbox", "attachment-download-mailbox", "send-compose", "send-reply", "send-forward", "send-add"]
+
+[[jobs]]
+id = "account-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "account-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mailbox-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "envelope-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "envelope-search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "message-read"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "message-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "message-copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "message-move"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "message-delete"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "message-compose"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "message-reply"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "message-forward"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flag-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flag-set"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flag-remove"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachment-list"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachment-download"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "maildir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mbox"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pimdir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "message-send"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "imap"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "smtp"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "sieve"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "jmap"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "gmail"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "msgraph"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "completion"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "manual"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "json-schema"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "configure"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "account-list"
+source_id = "help"
+kind = "operation"
+source = "account list"
+flags = []
+target = "result"
+job = "account-list"
+
+[[coverage]]
+id = "account-check"
+source_id = "help"
+kind = "operation"
+source = "account check"
+flags = []
+target = "result"
+job = "account-check"
+
+[[coverage]]
+id = "mailbox-list"
+source_id = "help"
+kind = "operation"
+source = "mailbox list"
+flags = []
+target = "result"
+job = "mailbox-list"
+
+[[coverage]]
+id = "envelope-list"
+source_id = "help"
+kind = "operation"
+source = "envelope list"
+flags = []
+target = "result"
+job = "envelope-list"
+
+[[coverage]]
+id = "envelope-search"
+source_id = "help"
+kind = "operation"
+source = "envelope search"
+flags = []
+target = "result"
+job = "envelope-search"
+
+[[coverage]]
+id = "message-read"
+source_id = "help"
+kind = "operation"
+source = "message read"
+flags = []
+target = "result"
+job = "message-read"
+
+[[coverage]]
+id = "message-add"
+source_id = "help"
+kind = "operation"
+source = "message add"
+flags = []
+target = "result"
+job = "message-add"
+
+[[coverage]]
+id = "message-copy"
+source_id = "help"
+kind = "operation"
+source = "message copy"
+flags = []
+target = "result"
+job = "message-copy"
+
+[[coverage]]
+id = "message-move"
+source_id = "help"
+kind = "operation"
+source = "message move"
+flags = []
+target = "result"
+job = "message-move"
+
+[[coverage]]
+id = "message-delete"
+source_id = "help"
+kind = "operation"
+source = "message delete"
+flags = []
+target = "result"
+job = "message-delete"
+
+[[coverage]]
+id = "message-compose"
+source_id = "help"
+kind = "operation"
+source = "message compose"
+flags = []
+target = "result"
+job = "message-compose"
+
+[[coverage]]
+id = "message-reply"
+source_id = "help"
+kind = "operation"
+source = "message reply"
+flags = []
+target = "result"
+job = "message-reply"
+
+[[coverage]]
+id = "message-forward"
+source_id = "help"
+kind = "operation"
+source = "message forward"
+flags = []
+target = "result"
+job = "message-forward"
+
+[[coverage]]
+id = "flag-add"
+source_id = "help"
+kind = "operation"
+source = "flag add"
+flags = []
+target = "result"
+job = "flag-add"
+
+[[coverage]]
+id = "flag-set"
+source_id = "help"
+kind = "operation"
+source = "flag set"
+flags = []
+target = "result"
+job = "flag-set"
+
+[[coverage]]
+id = "flag-remove"
+source_id = "help"
+kind = "operation"
+source = "flag remove"
+flags = []
+target = "result"
+job = "flag-remove"
+
+[[coverage]]
+id = "attachment-list"
+source_id = "help"
+kind = "operation"
+source = "attachment list"
+flags = []
+target = "result"
+job = "attachment-list"
+
+[[coverage]]
+id = "attachment-download"
+source_id = "help"
+kind = "operation"
+source = "attachment download"
+flags = []
+target = "result"
+job = "attachment-download"
+
+[[coverage]]
+id = "maildir"
+source_id = "help"
+kind = "operation"
+source = "maildir"
+flags = []
+target = "result"
+job = "maildir"
+
+[[coverage]]
+id = "mbox"
+source_id = "help"
+kind = "operation"
+source = "mbox"
+flags = []
+target = "result"
+job = "mbox"
+
+[[coverage]]
+id = "pimdir"
+source_id = "help"
+kind = "operation"
+source = "pimdir"
+flags = []
+target = "result"
+job = "pimdir"
+
+[[coverage]]
+id = "message-send"
+source_id = "help"
+kind = "operation"
+source = "message send"
+flags = []
+target = "exclusion"
+job = "message-send"
+
+[[coverage]]
+id = "imap"
+source_id = "help"
+kind = "operation"
+source = "imap"
+flags = []
+target = "exclusion"
+job = "imap"
+
+[[coverage]]
+id = "smtp"
+source_id = "help"
+kind = "operation"
+source = "smtp"
+flags = []
+target = "exclusion"
+job = "smtp"
+
+[[coverage]]
+id = "sieve"
+source_id = "help"
+kind = "operation"
+source = "sieve"
+flags = []
+target = "exclusion"
+job = "sieve"
+
+[[coverage]]
+id = "jmap"
+source_id = "help"
+kind = "operation"
+source = "jmap"
+flags = []
+target = "exclusion"
+job = "jmap"
+
+[[coverage]]
+id = "gmail"
+source_id = "help"
+kind = "operation"
+source = "gmail"
+flags = []
+target = "exclusion"
+job = "gmail"
+
+[[coverage]]
+id = "msgraph"
+source_id = "help"
+kind = "operation"
+source = "msgraph"
+flags = []
+target = "exclusion"
+job = "msgraph"
+
+[[coverage]]
+id = "completion"
+source_id = "help"
+kind = "operation"
+source = "completion"
+flags = []
+target = "exclusion"
+job = "completion"
+
+[[coverage]]
+id = "manual"
+source_id = "help"
+kind = "operation"
+source = "manual"
+flags = []
+target = "exclusion"
+job = "manual"
+
+[[coverage]]
+id = "json-schema"
+source_id = "help"
+kind = "operation"
+source = "json-schema"
+flags = []
+target = "exclusion"
+job = "json-schema"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "himalaya"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "configure"
+source_id = "help"
+kind = "operation"
+source = "configure"
+flags = []
+target = "exclusion"
+job = "configure"
+
+[[coverage]]
+id = "message-read-raw"
+source_id = "help"
+kind = "operation"
+source = "message read"
+flags = ["--raw"]
+target = "variant"
+job = "message-read"
+name = "message-read-raw"
+assertion = "message-read-raw"
+
+[[coverage]]
+id = "message-compose-save"
+source_id = "help"
+kind = "operation"
+source = "message compose"
+flags = ["--save"]
+target = "variant"
+job = "message-compose"
+name = "message-compose-save"
+assertion = "message-compose-save"
+
+[[coverage]]
+id = "message-reply-save"
+source_id = "help"
+kind = "operation"
+source = "message reply"
+flags = ["--save"]
+target = "variant"
+job = "message-reply"
+name = "message-reply-save"
+assertion = "message-reply-save"
+
+[[coverage]]
+id = "message-forward-save"
+source_id = "help"
+kind = "operation"
+source = "message forward"
+flags = ["--save"]
+target = "variant"
+job = "message-forward"
+name = "message-forward-save"
+assertion = "message-forward-save"
+
+[[coverage]]
+id = "maildir-store"
+source_id = "help"
+kind = "flag"
+source = "envelope list"
+flags = ["--backend"]
+target = "parameter"
+job = "envelope-list"
+name = "maildir-store"
+assertion = "maildir-store"
+
+[[coverage]]
+id = "message-to"
+source_id = "help"
+kind = "flag"
+source = "message compose"
+flags = ["--to"]
+target = "parameter"
+job = "message-compose"
+name = "message-to"
+assertion = "message-to"
+
+[[coverage]]
+id = "message-subject"
+source_id = "help"
+kind = "flag"
+source = "message compose"
+flags = ["--subject"]
+target = "parameter"
+job = "message-compose"
+name = "message-subject"
+assertion = "message-subject"
+
+[[coverage]]
+id = "message-body"
+source_id = "help"
+kind = "flag"
+source = "message compose"
+flags = ["--body"]
+target = "parameter"
+job = "message-compose"
+name = "message-body"
+assertion = "message-body"
+
+[[coverage]]
+id = "envelope-list-mailbox"
+source_id = "help"
+kind = "flag"
+source = "envelope list"
+flags = ["--mailbox"]
+target = "parameter"
+job = "envelope-list"
+name = "envelope-list-mailbox"
+assertion = "envelope-list-mailbox"
+
+[[coverage]]
+id = "envelope-search-mailbox"
+source_id = "help"
+kind = "flag"
+source = "envelope search"
+flags = ["--mailbox"]
+target = "parameter"
+job = "envelope-search"
+name = "envelope-search-mailbox"
+assertion = "envelope-search-mailbox"
+
+[[coverage]]
+id = "message-read-mailbox"
+source_id = "help"
+kind = "flag"
+source = "message read"
+flags = ["--mailbox"]
+target = "parameter"
+job = "message-read"
+name = "message-read-mailbox"
+assertion = "message-read-mailbox"
+
+[[coverage]]
+id = "message-add-mailbox"
+source_id = "help"
+kind = "flag"
+source = "message add"
+flags = ["--mailbox"]
+target = "parameter"
+job = "message-add"
+name = "message-add-mailbox"
+assertion = "message-add-mailbox"
+
+[[coverage]]
+id = "message-copy-from"
+source_id = "help"
+kind = "flag"
+source = "message copy"
+flags = ["--from"]
+target = "parameter"
+job = "message-copy"
+name = "message-copy-from"
+assertion = "message-copy-from"
+
+[[coverage]]
+id = "message-copy-to"
+source_id = "help"
+kind = "flag"
+source = "message copy"
+flags = ["--to"]
+target = "parameter"
+job = "message-copy"
+name = "message-copy-to"
+assertion = "message-copy-to"
+
+[[coverage]]
+id = "message-move-from"
+source_id = "help"
+kind = "flag"
+source = "message move"
+flags = ["--from"]
+target = "parameter"
+job = "message-move"
+name = "message-move-from"
+assertion = "message-move-from"
+
+[[coverage]]
+id = "message-move-to"
+source_id = "help"
+kind = "flag"
+source = "message move"
+flags = ["--to"]
+target = "parameter"
+job = "message-move"
+name = "message-move-to"
+assertion = "message-move-to"
+
+[[coverage]]
+id = "message-delete-mailbox"
+source_id = "help"
+kind = "flag"
+source = "message delete"
+flags = ["--mailbox"]
+target = "parameter"
+job = "message-delete"
+name = "message-delete-mailbox"
+assertion = "message-delete-mailbox"
+
+[[coverage]]
+id = "message-reply-mailbox"
+source_id = "help"
+kind = "flag"
+source = "message reply"
+flags = ["--mailbox"]
+target = "parameter"
+job = "message-reply"
+name = "message-reply-mailbox"
+assertion = "message-reply-mailbox"
+
+[[coverage]]
+id = "message-forward-mailbox"
+source_id = "help"
+kind = "flag"
+source = "message forward"
+flags = ["--mailbox"]
+target = "parameter"
+job = "message-forward"
+name = "message-forward-mailbox"
+assertion = "message-forward-mailbox"
+
+[[coverage]]
+id = "flag-add-value"
+source_id = "help"
+kind = "flag"
+source = "flag add"
+flags = ["--flag"]
+target = "parameter"
+job = "flag-add"
+name = "flag-add-value"
+assertion = "flag-add-value"
+
+[[coverage]]
+id = "flag-add-mailbox"
+source_id = "help"
+kind = "flag"
+source = "flag add"
+flags = ["--mailbox"]
+target = "parameter"
+job = "flag-add"
+name = "flag-add-mailbox"
+assertion = "flag-add-mailbox"
+
+[[coverage]]
+id = "flag-set-value"
+source_id = "help"
+kind = "flag"
+source = "flag set"
+flags = ["--flag"]
+target = "parameter"
+job = "flag-set"
+name = "flag-set-value"
+assertion = "flag-set-value"
+
+[[coverage]]
+id = "flag-set-mailbox"
+source_id = "help"
+kind = "flag"
+source = "flag set"
+flags = ["--mailbox"]
+target = "parameter"
+job = "flag-set"
+name = "flag-set-mailbox"
+assertion = "flag-set-mailbox"
+
+[[coverage]]
+id = "flag-remove-value"
+source_id = "help"
+kind = "flag"
+source = "flag remove"
+flags = ["--flag"]
+target = "parameter"
+job = "flag-remove"
+name = "flag-remove-value"
+assertion = "flag-remove-value"
+
+[[coverage]]
+id = "flag-remove-mailbox"
+source_id = "help"
+kind = "flag"
+source = "flag remove"
+flags = ["--mailbox"]
+target = "parameter"
+job = "flag-remove"
+name = "flag-remove-mailbox"
+assertion = "flag-remove-mailbox"
+
+[[coverage]]
+id = "attachment-list-mailbox"
+source_id = "help"
+kind = "flag"
+source = "attachment list"
+flags = ["--mailbox"]
+target = "parameter"
+job = "attachment-list"
+name = "attachment-list-mailbox"
+assertion = "attachment-list-mailbox"
+
+[[coverage]]
+id = "attachment-download-mailbox"
+source_id = "help"
+kind = "flag"
+source = "attachment download"
+flags = ["--mailbox"]
+target = "parameter"
+job = "attachment-download"
+name = "attachment-download-mailbox"
+assertion = "attachment-download-mailbox"
+
+[[coverage]]
+id = "send-compose"
+source_id = "help"
+kind = "operation"
+source = "message compose"
+flags = ["--send"]
+target = "exclusion"
+job = "message-send"
+
+[[coverage]]
+id = "send-reply"
+source_id = "help"
+kind = "operation"
+source = "message reply"
+flags = ["--send"]
+target = "exclusion"
+job = "message-send"
+
+[[coverage]]
+id = "send-forward"
+source_id = "help"
+kind = "operation"
+source = "message forward"
+flags = ["--send"]
+target = "exclusion"
+job = "message-send"
+
+[[coverage]]
+id = "send-add"
+source_id = "help"
+kind = "operation"
+source = "message add"
+flags = ["--send"]
+target = "exclusion"
+job = "message-send"

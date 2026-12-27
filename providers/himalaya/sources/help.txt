@@ -1,0 +1,3318 @@
+himalaya v2.2.1 +vendored +gmail +jmap +msgraph +rustls-ring +maildir +mbox +pimdir +imap +sieve +smtp
+build: linux gnu x86_64
+git: unknown, rev unknown
+CLI to manage emails.
+
+First time here? Run `himalaya` with no command: it offers to generate an account discovered from
+your email address, which `himalaya configure` does again later. Everything discovery does not cover
+is written by hand.
+
+Usage: himalaya [OPTIONS] [COMMAND]
+
+Commands:
+  mailbox      Manage mailboxes using the shared API
+  envelope     Manage envelopes using the shared API
+  flag         Manage flags using the shared API
+  message      Manage messages using the shared API [alias: msg]
+  attachment   Manage attachments using the shared API
+  imap         IMAP-specific API
+  jmap         JMAP-specific API
+  gmail        Gmail-specific API
+  msgraph      Microsoft Graph-specific API
+  maildir      Maildir-specific API
+  mbox         mbox-specific API
+  pimdir       pimdir-specific API
+  smtp         SMTP-specific API
+  sieve        ManageSieve-specific API
+  configure    Configure an account interactively [alias: wizard]
+  account      Manage accounts defined in the TOML configuration file
+  completion   Generate completion script for the given shell(s)
+  manual       Generate manual page for the given command(s)
+  json-schema  Generate JSON Schema of the given command(s) JSON output
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Report bugs to:
+  https://github.com/pimalaya/himalaya/issues/
+
+Sponsoring:
+  https://pimalaya.org/sponsor/
+
+This program is part of Pimalaya, free software funded entirely by grants and donations.
+If you find it useful, consider sponsoring its development.
+Manage mailboxes using the shared API.
+
+A mailbox is a message container.
+
+Usage: himalaya mailbox [OPTIONS] <COMMAND>
+
+Commands:
+  list  List the mailboxes of the active account [alias: ls]
+  help  Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Manage envelopes using the shared API.
+
+An envelope is a small subset of a message's headers, enough to say what the message is about
+without fetching it.
+
+Usage: himalaya envelope [OPTIONS] <COMMAND>
+
+Commands:
+  list    List the envelopes of a mailbox, most recent first [alias: ls]
+  search  Search the envelopes of a mailbox with the shared query language [alias: sr]
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Manage flags using the shared API.
+
+A flag acts like a tag, saying what state or kind a message is in.
+
+Usage: himalaya flag [OPTIONS] <COMMAND>
+
+Commands:
+  add     Add flags to messages, keeping the ones already set
+  set     Replace the flags of messages, dropping the ones not named
+  remove  Remove flags from messages, keeping the ones not named [alias: rm]
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Manage messages using the shared API.
+
+A message is headers plus a body of MIME parts. The `compose`, `reply`, `forward` and `read`
+subcommands cover the simple cases through flags.
+
+Richer composition belongs to a standalone tool such as mml, piped into `message send` or `message
+add`.
+
+Usage: himalaya message [OPTIONS] <COMMAND>
+
+Commands:
+  add      Add a raw RFC 5322 message to a mailbox [alias: save]
+  compose  Compose a new message from flags [alias: write]
+  copy     Copy messages from one mailbox to another within the active account [alias: cp]
+  delete   Delete messages, trash first [alias: rm]
+  forward  Forward a message from flags [alias: fwd]
+  move     Move messages from one mailbox to another within the active account [alias: mv]
+  read     Read a message
+  reply    Reply to a message from flags
+  send     Send a message through the active account
+  help     Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Manage attachments using the shared API.
+
+An attachment is a binary part of a message.
+
+Usage: himalaya attachment [OPTIONS] <COMMAND>
+
+Commands:
+  list      List the attachments of one message [alias: ls]
+  download  Download the attachments of one message to disk [alias: dl]
+  help      Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Manage accounts defined in the TOML configuration file.
+
+An account is a named group of backend settings. These subcommands inspect them and validate their
+connection; creating one is bare `himalaya`.
+
+Usage: himalaya account [OPTIONS] <COMMAND>
+
+Commands:
+  list   List all accounts declared in the configuration [alias: ls]
+  check  Validate the account configuration
+  help   Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+IMAP-specific API.
+
+Each subcommand carries the name of its RFC 3501 counterpart, laid out as the flat command list the
+protocol itself is.
+
+Usage: himalaya imap [OPTIONS] <COMMAND>
+
+Commands:
+  id           Exchange identification parameters with the server (ID, RFC 2971)
+  select       Select the given mailbox (SELECT, RFC 3501)
+  create       Create the given mailbox (CREATE, RFC 3501)
+  delete       Delete the given mailbox (DELETE, RFC 3501)
+  rename       Rename the given mailbox (RENAME, RFC 3501)
+  subscribe    Subscribe to the given mailbox (SUBSCRIBE, RFC 3501)
+  unsubscribe  Unsubscribe from the given mailbox (UNSUBSCRIBE, RFC 3501)
+  list         List mailboxes (LIST and LSUB, RFC 3501)
+  status       Get the status of the given mailbox (STATUS, RFC 3501)
+  close        Close the selected mailbox (CLOSE, RFC 3501)
+  unselect     Unselect the selected mailbox (UNSELECT, RFC 3691)
+  expunge      Expunge the given mailbox (EXPUNGE, RFC 3501)
+  search       Search messages (SEARCH, RFC 3501)
+  sort         Sort messages (SORT, RFC 5256)
+  thread       Thread messages (THREAD, RFC 5256)
+  store        Store flags on messages (STORE, RFC 3501)
+  flag         List the flags a mailbox allows (SELECT response, RFC 3501)
+  fetch        Fetch message data items (FETCH, RFC 3501)
+  append       Append a message to a mailbox (APPEND, RFC 3501)
+  copy         Copy messages to the given mailbox (COPY, RFC 3501)
+  move         Move messages to the given mailbox (MOVE, RFC 6851)
+  raw          Send raw IMAP commands and print the verbatim server response
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+SMTP-specific API.
+
+Gives access to the raw SMTP API. Every CLI command matches the name of its SMTP counterpart.
+
+Usage: himalaya smtp [OPTIONS] <COMMAND>
+
+Commands:
+  send  Send a raw RFC 5322 message (MAIL FROM / RCPT TO / DATA)
+  raw   Send a raw SMTP command and print the verbatim reply
+  help  Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+ManageSieve-specific API.
+
+Gives access to the raw ManageSieve API, always against the account's `[sieve]` block whatever
+`--backend` says.
+
+Usage: himalaya sieve [OPTIONS] <COMMAND>
+
+Commands:
+  capability  Query server capabilities
+  list        List installed scripts
+  get         Download one script
+  put         Validate capacity and upload one script
+  check       Validate a script without storing it
+  rename      Rename one script
+  delete      Delete one script
+  activate    Activate one script
+  deactivate  Disable the active script
+  raw         Send one raw command line
+  help        Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+JMAP-specific API.
+
+Each subcommand carries the name of its JMAP counterpart, grouped by data type.
+
+Usage: himalaya jmap [OPTIONS] <COMMAND>
+
+Commands:
+  query              Send a raw JMAP method-calls array and print the response
+  mailbox            Manage JMAP mailboxes [alias: mbox]
+  email              Manage JMAP emails
+  thread             Manage JMAP threads
+  identity           Manage JMAP sender identities
+  submission         Manage JMAP email submissions
+  vacation-response  Manage JMAP vacation response [alias: vacation]
+  help               Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Gmail-specific API.
+
+Each subcommand group tracks one Gmail REST resource one to one.
+
+Usage: himalaya gmail [OPTIONS] <COMMAND>
+
+Commands:
+  profile      Manage the Gmail user profile (users.getProfile)
+  labels       Manage Gmail labels (users.labels)
+  messages     Manage Gmail messages (users.messages) [alias: msg]
+  attachments  Manage Gmail message attachments (messages.attachments)
+  drafts       Manage Gmail drafts (users.drafts)
+  threads      Manage Gmail threads (users.threads)
+  history      Manage the Gmail mailbox history (users.history)
+  settings     Manage Gmail settings (users.settings), organized by sub-resource
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Microsoft Graph-specific API.
+
+Each subcommand group tracks one Graph mail resource one to one.
+
+Usage: himalaya msgraph [OPTIONS] <COMMAND>
+
+Commands:
+  profile       Manage the Microsoft Graph signed-in user (`GET /me`)
+  mail-folders  Manage Microsoft Graph mail folders (`me.mailFolders`) [alias: folders]
+  messages      Manage Microsoft Graph messages (`me.messages`) [alias: msg]
+  attachments   Manage Microsoft Graph message attachments (`me.messages.attachments`)
+  help          Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Maildir-specific API.
+
+This command gives you access to the raw Maildir API.
+
+Usage: himalaya maildir [OPTIONS] <COMMAND>
+
+Commands:
+  create   Create a Maildir folder
+  rename   Rename a Maildir folder
+  delete   Delete a Maildir folder
+  list     List Maildir folders
+  message  Manage Maildir messages [alias: msg]
+  flag     Manage MAILDIR flags
+  help     Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+mbox-specific API.
+
+This command gives you access to the raw mbox API: one file per mailbox, flags stored in the
+`Status`, `X-Status` and `X-Keywords` headers.
+
+Usage: himalaya mbox [OPTIONS] <COMMAND>
+
+Commands:
+  create   Create an mbox
+  rename   Rename an mbox
+  delete   Delete an mbox
+  list     List mbox files
+  message  Manage mbox messages [alias: msg]
+  flag     Manage mbox flags
+  help     Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+pimdir-specific API.
+
+Reaches what the store holds beside the mail a mailbox lists: the queue of writes the sync engine
+has not applied yet.
+
+Usage: himalaya pimdir [OPTIONS] <COMMAND>
+
+Commands:
+  queue  Read and retract the writes Himalaya staged
+  help   Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+List the mailboxes of the active account
+
+Usage: himalaya mailbox list [OPTIONS]
+
+Options:
+      --counts
+          Fill the TOTAL and UNREAD columns.
+
+          JMAP returns the counts in the same response, but IMAP issues one extra `STATUS` per
+          mailbox, which is slow on an account with many. Maildir does not implement counts at all.
+
+  -w, --max-width <COLUMNS>
+          Maximum width of the rendered table, in terminal columns.
+
+          Overrides the auto-detected width, columns shrinking with an ellipsis as needed, which is
+          what piping through `less -S` wants.
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+List all accounts declared in the configuration.
+
+Each row shows the account name, the backends with a config block, and whether it is the default
+account.
+
+Usage: himalaya account list [OPTIONS]
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Validate the account configuration.
+
+Every backend `--backend` allows is opened, which exercises the same handshake and authentication
+paths a real command takes. The report names each backend and whether it answered.
+
+Usage: himalaya account check [OPTIONS]
+
+Options:
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+List the envelopes of a mailbox, most recent first.
+
+`envelope search` is the same listing with a filter and a sort.
+
+Usage: himalaya envelope list [OPTIONS]
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+  -p, --page <N>
+          Page number, starting at 1, which holds the most recent envelopes
+
+          [default: 1]
+
+  -s, --page-size <N>
+          Maximum number of envelopes per page.
+
+          Omitted, the configured `envelope.list.page-size` answers, and 25 is the hard fallback.
+
+  -w, --max-width <COLUMNS>
+          Maximum width of the rendered table, in terminal columns.
+
+          Overrides the auto-detected width, columns shrinking with an ellipsis as needed.
+
+  -r, --recipient
+          Render recipients instead of senders, which is what a sent mailbox wants
+
+      --has-attachment
+          Fill the ATT column, which on some backends costs one extra lookup per envelope
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Search the envelopes of a mailbox with the shared query language.
+
+A date clause reads the `Date:` header, the sent-at, and a text clause matches a case-insensitive
+substring.
+
+Usage: himalaya envelope search [OPTIONS] [QUERY]...
+
+Arguments:
+  [QUERY]...
+          Filter and sort query.
+
+          Conditions: `date <yyyy-mm-dd>`, `after <yyyy-mm-dd>`, `from <pattern>`, `to <pattern>`,
+          `subject <pattern>`, `body <pattern>`, `flag <seen|answered|flagged|draft>`. Combine with
+          `and`, `or`, `not`, group with parentheses. Sort with `order by <date|from|to|subject>
+          [asc|desc]…`.
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+  -p, --page <N>
+          Page number, starting at 1
+
+          [default: 1]
+
+  -s, --page-size <N>
+          Maximum number of envelopes per page.
+
+          Omitted, the configured `envelope.list.page-size` answers, and 25 is the hard fallback.
+
+  -w, --max-width <COLUMNS>
+          Maximum width of the rendered table, in terminal columns
+
+  -r, --recipient
+          Render recipients instead of senders
+
+      --has-attachment
+          Fill the ATT column
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+List the attachments of one message.
+
+The ID of a row is the 1-based position of the MIME part in the whole message, the same id `message
+read` prints. Only attachment parts are listed, so the ids are sparse, and they stay the same
+whether or not `--inline` is passed.
+
+Usage: himalaya attachment list [OPTIONS] <MESSAGE-ID>
+
+Arguments:
+  <MESSAGE-ID>
+          Identifier of the message
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+  -i, --inline
+          Also list the parts carrying `Content-Disposition: inline`, typically the images an HTML
+          body references through `cid:`
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Download the attachments of one message to disk.
+
+An attachment id is the MIME part position `attachment list` and `message read` report, inline parts
+included. A name colliding with an existing file is suffixed rather than overwriting it.
+
+Usage: himalaya attachment download [OPTIONS] <MESSAGE-ID> [ATTACHMENT-ID]...
+
+Arguments:
+  <MESSAGE-ID>
+          Identifier of the message
+
+  [ATTACHMENT-ID]...
+          Identifiers of the attachments to download, all of them when none is given
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+  -d, --dir <PATH>
+          Destination directory, overriding the configured `downloads-dir`
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Read a message.
+
+A minimal header block comes first, then one summary line per MIME part with its `Content-*` headers
+and, for a plain-text part, its decoded contents. An HTML part stays a summary unless it is the sole
+text part, where its markup is printed instead.
+
+The `[ID]` prefixing a summary is the part's position in the message, the same id `attachment list`
+reports and `attachment download` takes.
+
+`--raw` dumps the original RFC 5322 bytes instead and `--json` the whole parsed message, either of
+which pipes into an HTML renderer or a pretty-printer of your own.
+
+Usage: himalaya message read [OPTIONS] <ID>
+
+Arguments:
+  <ID>
+          Identifier of the message
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+      --raw
+          Write the raw RFC 5322 bytes to stdout.
+
+          With the global `--json` flag the bytes come out as a JSON string instead, so the output
+          stays valid JSON.
+
+      --seen
+          Mark the message as seen, the read leaving its flags alone otherwise
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Add a raw RFC 5322 message to a mailbox.
+
+The message comes from a file path, an inline string or piped standard input, and the mailbox is
+resolved through the account's aliases.
+
+Usage: himalaya message add [OPTIONS] --mailbox <NAME> [-- <MESSAGE>...]
+
+Arguments:
+  [MESSAGE]...
+          A path to a file, the message itself, or the standard input when piped
+
+Options:
+  -m, --mailbox <NAME>
+          Destination mailbox name or alias
+
+  -f, --flag [<FLAG>...]
+          Flags to set on the new message
+
+          Possible values:
+          - seen:     The message has been read
+          - answered: The message has been replied to
+          - flagged:  The message is marked for attention
+          - draft:    The message is an unsent draft
+
+      --send
+          Send the message too, before appending it, as `message send --save` does
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Compose a new message from flags.
+
+The RFC 5322 bytes go to stdout, unless `--save` appends a copy to a mailbox, `--send` pushes the
+message out, or both. With `--json` and neither, the decoded fields come out instead, without the
+signature that sending appends.
+
+Multipart MIME, MML directives, signing and editor-driven workflows belong to a standalone composer
+such as mml, piped into `message send` or `message add`.
+
+Usage: himalaya message compose [OPTIONS]
+
+Options:
+      --from <ADDR>
+          Sender address, defaulting to the account's `email` under its `display-name`
+
+  -t, --to <ADDR>
+          Recipient addresses, the flag repeating or taking a comma-separated list
+
+      --cc <ADDR>
+          Carbon-copy recipients
+
+      --bcc <ADDR>
+          Blind carbon-copy recipients
+
+  -s, --subject <TEXT>
+          Subject line
+
+      --body <TEXT>
+          Inline body, the standard input answering when neither this nor `--body-file` is given
+
+      --body-file <PATH>
+          Read the body from a file, exclusive with `--body` and the standard input
+
+      --attach <PATH>
+          Files to attach
+
+      --signature <TEXT>
+          Signature appended after the body, defaulting to the account's `signature`.
+
+          The account's `signature-delim` introduces it, the RFC 3676 section 4.3 `-- ` by default.
+
+      --signature-file <PATH>
+          Read the signature from a file, exclusive with `--signature`
+
+      --save <MAILBOX>
+          Append a copy of the composed message to this mailbox name, alias or role, overriding
+          `message.send.save-copy` when sending
+
+      --no-save
+          Skip the copy `message.send.save-copy` configures
+
+      --send
+          Send the composed message, which combines with `--save` to keep a copy too
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Reply to a message from flags.
+
+The source is fetched to pre-fill `In-Reply-To`, `References` and the `Re:` subject, derive the
+recipients from `Reply-To` or `From`, and quote the text body. The result goes to stdout, `--save`
+or `--send`. With `--json` and neither, the decoded fields come out instead, without the signature
+that sending appends.
+
+Richer composition is `message read <id>` piped into a standalone composer, whose output feeds
+`message send` or `message add`.
+
+Usage: himalaya message reply [OPTIONS] <ID>
+
+Arguments:
+  <ID>
+          Identifier of the source message
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+      --from <ADDR>
+          Sender address, defaulting to the account's `email` under its `display-name`
+
+  -t, --to <ADDR>
+          Recipient addresses, the flag repeating or taking a comma-separated list
+
+      --cc <ADDR>
+          Carbon-copy recipients
+
+      --bcc <ADDR>
+          Blind carbon-copy recipients
+
+  -s, --subject <TEXT>
+          Subject line
+
+      --body <TEXT>
+          Inline body, the standard input answering when neither this nor `--body-file` is given
+
+      --body-file <PATH>
+          Read the body from a file, exclusive with `--body` and the standard input
+
+      --attach <PATH>
+          Files to attach
+
+      --signature <TEXT>
+          Signature appended after the body, defaulting to the account's `signature`.
+
+          The account's `signature-delim` introduces it, the RFC 3676 section 4.3 `-- ` by default.
+
+      --signature-file <PATH>
+          Read the signature from a file, exclusive with `--signature`
+
+  -P, --posting-style <STYLE>
+          Where the quoted source body sits relative to the written one.
+
+          Interleaved posting is left to the writer: put the reply inside the quoted block.
+
+          Possible values:
+          - top:    The written body above the quoted source body
+          - bottom: The quoted source body above the written body
+          - none:   The written body alone, the source left unquoted, for a writer who already laid
+            the quote out
+
+          [default: top]
+
+  -Q, --quote-headline <TEXT>
+          Plain-text headline placed before the quoted source body.
+
+          Nothing is substituted in it, so pass the literal string wanted.
+
+      --save <MAILBOX>
+          Append a copy of the composed message to this mailbox name, alias or role, overriding
+          `message.send.save-copy` when sending
+
+      --no-save
+          Skip the copy `message.send.save-copy` configures
+
+      --send
+          Send the composed message, which combines with `--save` to keep a copy too
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Forward a message from flags.
+
+The source is fetched to pre-fill the `Fwd:` subject and the `References` header, and to quote the
+body. The result goes to stdout, `--save` or `--send`. With `--json` and neither, the decoded fields
+come out instead, without the signature that sending appends.
+
+Richer composition is `message read <id>` piped into a standalone composer, whose output feeds
+`message send` or `message add`.
+
+Usage: himalaya message forward [OPTIONS] <ID>
+
+Arguments:
+  <ID>
+          Identifier of the source message
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+      --from <ADDR>
+          Sender address, defaulting to the account's `email` under its `display-name`
+
+  -t, --to <ADDR>
+          Recipient addresses, the flag repeating or taking a comma-separated list
+
+      --cc <ADDR>
+          Carbon-copy recipients
+
+      --bcc <ADDR>
+          Blind carbon-copy recipients
+
+  -s, --subject <TEXT>
+          Subject line
+
+      --body <TEXT>
+          Inline body, the standard input answering when neither this nor `--body-file` is given
+
+      --body-file <PATH>
+          Read the body from a file, exclusive with `--body` and the standard input
+
+      --attach <PATH>
+          Files to attach
+
+      --signature <TEXT>
+          Signature appended after the body, defaulting to the account's `signature`.
+
+          The account's `signature-delim` introduces it, the RFC 3676 section 4.3 `-- ` by default.
+
+      --signature-file <PATH>
+          Read the signature from a file, exclusive with `--signature`
+
+  -P, --posting-style <STYLE>
+          Where the quoted source body sits relative to the written one.
+
+          Interleaved posting is left to the writer: put the message inside the quoted block.
+
+          Possible values:
+          - top:    The written body above the quoted source body
+          - bottom: The quoted source body above the written body
+          - none:   The written body alone, the source left unquoted, for a writer who already laid
+            the quote out
+
+          [default: top]
+
+  -Q, --quote-headline <TEXT>
+          Plain-text headline placed before the quoted source body.
+
+          Nothing is substituted in it, so pass the literal string wanted.
+
+      --save <MAILBOX>
+          Append a copy of the composed message to this mailbox name, alias or role, overriding
+          `message.send.save-copy` when sending
+
+      --no-save
+          Skip the copy `message.send.save-copy` configures
+
+      --send
+          Send the composed message, which combines with `--save` to keep a copy too
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Copy messages from one mailbox to another within the active account.
+
+Both mailboxes are resolved through the account's aliases. Copying across accounts or backends is
+out of scope.
+
+Usage: himalaya message copy [OPTIONS] --to <NAME> [MESSAGE-IDS]...
+
+Arguments:
+  [MESSAGE-IDS]...
+          The identifiers of the messages to act on
+
+Options:
+  -f, --from <NAME>
+          Source mailbox name or alias, the `inbox` alias when omitted.
+
+          The command errors when neither is given, the shared layer having no way to guess a
+          backend's inbox id.
+
+  -t, --to <NAME>
+          Destination mailbox name or alias
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Move messages from one mailbox to another within the active account.
+
+Both mailboxes are resolved through the account's aliases. Moving across accounts or backends is out
+of scope.
+
+Usage: himalaya message move [OPTIONS] --to <NAME> [MESSAGE-IDS]...
+
+Arguments:
+  [MESSAGE-IDS]...
+          The identifiers of the messages to act on
+
+Options:
+  -f, --from <NAME>
+          Source mailbox name or alias, the `inbox` alias when omitted.
+
+          The command errors when neither is given, the shared layer having no way to guess a
+          backend's inbox id.
+
+  -t, --to <NAME>
+          Destination mailbox name or alias
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Delete messages, trash first.
+
+The messages are moved to the trash, or removed for good when they are already there. The trash
+comes from `mailbox.alias.trash` when set, and from the backend's trash role otherwise.
+
+On an IMAP server without UIDPLUS, removing from the trash only flags the messages `\Deleted`, and a
+later expunge reclaims them.
+
+Usage: himalaya message delete [OPTIONS] [MESSAGE-IDS]...
+
+Arguments:
+  [MESSAGE-IDS]...
+          The identifiers of the messages to act on
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Add flags to messages, keeping the ones already set
+
+Usage: himalaya flag add [OPTIONS] --flag <FLAG> [MESSAGE-IDS]...
+
+Arguments:
+  [MESSAGE-IDS]...
+          The identifiers of the messages to act on
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+  -f, --flag <FLAG>
+          The flags to apply, the option repeating for several
+
+          Possible values:
+          - seen:     The message has been read
+          - answered: The message has been replied to
+          - flagged:  The message is marked for attention
+          - draft:    The message is an unsent draft
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Replace the flags of messages, dropping the ones not named
+
+Usage: himalaya flag set [OPTIONS] --flag <FLAG> [MESSAGE-IDS]...
+
+Arguments:
+  [MESSAGE-IDS]...
+          The identifiers of the messages to act on
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+  -f, --flag <FLAG>
+          The flags to apply, the option repeating for several
+
+          Possible values:
+          - seen:     The message has been read
+          - answered: The message has been replied to
+          - flagged:  The message is marked for attention
+          - draft:    The message is an unsent draft
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+Remove flags from messages, keeping the ones not named
+
+Usage: himalaya flag remove [OPTIONS] --flag <FLAG> [MESSAGE-IDS]...
+
+Arguments:
+  [MESSAGE-IDS]...
+          The identifiers of the messages to act on
+
+Options:
+  -m, --mailbox <NAME>
+          Mailbox name, alias, role or backend-native id.
+
+          The value is looked up against `mailbox.alias` case-insensitively, then against the
+          mailbox roles the backend knows (inbox, sent, drafts, trash...), and passed through
+          verbatim when nothing matches. Omitted, the inbox is used.
+
+  -f, --flag <FLAG>
+          The flags to apply, the option repeating for several
+
+          Possible values:
+          - seen:     The message has been read
+          - answered: The message has been replied to
+          - flagged:  The message is marked for attention
+          - draft:    The message is an unsent draft
+
+  -c, --config <PATH>
+          Override the default configuration file path.
+
+          Paths are shell-expanded then canonicalized, and several may be given at once, delimited
+          by `:` like `$PATH`. The first is the base and the rest are merged on top, which is how a
+          public configuration stays separate from the private ones.
+
+          [env: HIMALAYA_CONFIG=]
+
+  -a, --account <NAME>
+          Override the default account.
+
+          An account name corresponds to an entry in the table at the root level of your TOML
+          configuration file.
+
+  -b, --backend <BACKEND>
+          Force a specific backend for cross-protocol commands.
+
+          Only the shared commands read it, the protocol-specific ones always using their own
+          backend. `auto`, the default, picks the first configured backend the command supports; an
+          explicit value bails when the account has no such block, or the command no such
+          implementation.
+
+          Possible values:
+          - auto:    Let the command pick the first backend it is configured for
+          - imap:    Pin the command to the account's IMAP backend
+          - jmap:    Pin the command to the account's JMAP backend
+          - gmail:   Pin the command to the account's Gmail backend
+          - msgraph: Pin the command to the account's Microsoft Graph backend
+          - maildir: Pin the command to the account's Maildir backend
+          - m2dir:   Pin the command to the account's m2dir backend
+          - mbox:    Pin the command to the account's mbox backend
+          - pimdir:  Pin the command to the account's pimdir backend
+          - smtp:    Pin the command to the account's SMTP backend
+          - sieve:   Pin the command to the account's ManageSieve backend
+
+          [default: auto]
+
+      --json
+          Enable JSON output.
+
+          When set, command output (data or errors) is displayed as JSON string.
+
+      --log-level <LEVEL>
+          Filter log output by level.
+
+          When omitted, the `RUST_LOG` environment variable is consulted (it supports per-target
+          filters — see the `env_logger` documentation). When present, this flag overrides
+          `RUST_LOG` entirely.
+
+          Possible values:
+          - off:   No logging
+          - error: Errors only
+          - warn:  Warnings and errors
+          - info:  Informational messages and above
+          - debug: Debug messages and above
+          - trace: Trace messages and above (most verbose)
+
+          [alias: --log]
+
+      --log-file <PATH>
+          Append log output to the given file instead of stderr.
+
+          Useful when interactive prompts (which always write to stderr) would otherwise be
+          intermixed with log lines. The file is opened in append mode and created if it does not
+          exist.
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version

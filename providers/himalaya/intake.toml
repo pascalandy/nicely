@@ -1,0 +1,21 @@
+[[facts]]
+kind = "sourced"
+statement = "Himalaya 2.2.1 exposes shared JSON mail commands. A generated local account uses mbox or Maildir exclusively. Sending and remote protocols need servers. Protocol-specific local commands are deferred. The installed build has no m2dir command. Configuration is interactive. Documentation and completion are upkeep."
+source = "sources/help.txt"
+revision = "2.2.1"
+read = "Version, root, backend and shared commands"
+
+[[facts]]
+kind = "sourced"
+statement = "One message, one flag or one attachment per call. File input for add, explicit extraction directory, raw read and local draft saving. Logging, paging, extra headers, batch and other tuning switches stay upstream. No send option is forwarded."
+source = "sources/help.txt"
+revision = "2.2.1"
+read = "Message, envelope, flag and attachment options"
+
+[[experiments]]
+command = "himalaya -c config.toml --json envelope list"
+result = "Local mbox and Maildir both yielded envelopes with string identifiers. A missing inbox returned a JSON error."
+
+[[experiments]]
+command = "himalaya -c config.toml --json message delete w2dwf5o4gj75yaaz"
+result = "The synthetic mbox returned action moved-to-trash and count 1."

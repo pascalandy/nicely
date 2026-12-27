@@ -43,5 +43,6 @@ description: Use when asked for Nicely, ncly, or a task that a Nicely provider c
 - [Files, backups, and disk space](references/files.md)
 - [Encryption, passwords, VPNs, and malware scans](references/security.md)
 - [Tasks, calendars, and time tracking](references/tasks.md)
+- [Local mail, drafts, and attachments](references/mail.md)
 - [System information and resource usage](references/system.md)
 - [Maps, GPS tracks, and web map tiles](references/web.md)
