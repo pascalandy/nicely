@@ -9,9 +9,11 @@ source = "unar"
 flags = ["-D"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "Codex"
 command = "unar extract"
+tool_version = "1.10.7"
+evidence = "providers/unar/live.json"
 
 [[jobs]]
 id = "read"
@@ -19,9 +21,11 @@ source = "unar"
 flags = ["-o", "-"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "Codex"
 command = "unar read"
+tool_version = "1.10.7"
+evidence = "providers/unar/live.json"
 
 [[jobs]]
 id = "encodings"
@@ -29,9 +33,11 @@ source = "unar"
 flags = ["-e", "list"]
 class = "command"
 wave = 1
-status = "implemented"
+status = "tested"
 owner = "Codex"
 command = "unar encodings"
+tool_version = "1.10.7"
+evidence = "providers/unar/live.json"
 
 [[jobs]]
 id = "interactive"
