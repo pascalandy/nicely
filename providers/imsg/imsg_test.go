@@ -151,7 +151,8 @@ search) [ "$6 $7" = "--limit 2147483647" ] || exit 1 ;;
 esac`)
 			src := call.Flags["db"]
 			write(t, src+"-shm", "original")
-			write(t, src+"-wal", strings.Repeat("x", 32))
+			write(t, src, walBase)
+			write(t, src+"-wal", testWAL(t, false))
 			write(t, os.Getenv("PATH")+"/sqlite3", `#!/bin/sh
 if [ "$1" = --version ]; then echo 3.55.0; exit; fi
 if [ "$2" = -safe ]; then
@@ -160,7 +161,7 @@ if [ "$2" = -safe ]; then
   echo delete
 else
   [ "${6##*/}" = chat.db ] || exit 1
-  echo ok; echo 8
+  echo ok; echo 20
 fi
 `)
 			call.Path = "imsg " + job

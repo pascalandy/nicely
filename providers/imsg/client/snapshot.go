@@ -88,7 +88,16 @@ func (c Client) snapshot(ctx context.Context, call provider.Call, src, dir strin
 	}
 	_, readErr := io.ReadFull(file, header[:])
 	file.Close()
-	if before[1] != nil && before[1].Size() > 0 || readErr == nil && header[18] == 2 && header[19] == 2 {
+	walMode := readErr == nil && header[18] == 2 && header[19] == 2
+	if before[1] != nil && before[1].Size() > 0 {
+		if !walMode {
+			return "", failure("IMSG_CORRUPT")
+		}
+		if f := validateWAL(dst+"-wal", before[1].Size(), header); f != nil {
+			return "", f
+		}
+	}
+	if walMode {
 		// Apply committed frames before comparing logical and physical sizes.
 		raw, f := c.run(ctx, call, "sqlite3", "-batch", "-safe", "-init", "/dev/null", dst, "pragma wal_checkpoint(truncate); pragma journal_mode=delete")
 		if f != nil {
