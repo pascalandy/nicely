@@ -6,6 +6,7 @@ import (
 	"image/color"
 	"image/gif"
 	"image/jpeg"
+	"image/png"
 	"os"
 	"path/filepath"
 	"syscall"
@@ -36,10 +37,25 @@ func TestStillImages(t *testing.T) {
 			checkPublication(t, c)
 			refuseImage(t, data[:len(data)-1])
 			refuseImage(t, data[:10])
+			if name == "png" || name == "gif" {
+				refuseImage(t, append(data, 0))
+			}
 		})
 	}
 	refuseImage(t, animated.Bytes())
 	refuseImage(t, animated.Bytes()[:animated.Len()-4])
+}
+
+func TestAnimatedPNG(t *testing.T) {
+	data, err := os.ReadFile("testdata/animated.png")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// A regular PNG decoder accepts the first frame of this two-frame image.
+	if _, err := png.Decode(bytes.NewReader(data)); err != nil {
+		t.Fatal(err)
+	}
+	refuseImage(t, data)
 }
 
 func refuseImage(t *testing.T, data []byte) {
