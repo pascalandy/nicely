@@ -10,8 +10,9 @@ flags = ["--input"]
 class = "command"
 command = "svgo optimize"
 wave = 1
-status = "implemented"
-owner = "Codex"
+status = "blocked"
+owner = "scope approver"
+last_failure = "svgo --version exited with 127, so its version is unknown. The frozen inventory omits the Node.js interpreter required by the SVGO launcher."
 
 [[jobs]]
 id = "uri"
@@ -20,8 +21,9 @@ flags = ["--datauri"]
 class = "command"
 command = "svgo uri"
 wave = 1
-status = "implemented"
-owner = "Codex"
+status = "blocked"
+owner = "scope approver"
+last_failure = "svgo --version exited with 127, so its version is unknown. The frozen inventory omits the Node.js interpreter required by the SVGO launcher."
 
 [[jobs]]
 id = "folder"
@@ -30,8 +32,9 @@ flags = ["--folder"]
 class = "command"
 command = "svgo folder"
 wave = 1
-status = "implemented"
-owner = "Codex"
+status = "blocked"
+owner = "scope approver"
+last_failure = "svgo --version exited with 127, so its version is unknown. The frozen inventory omits the Node.js interpreter required by the SVGO launcher."
 
 [[jobs]]
 id = "plugins"
@@ -40,8 +43,9 @@ flags = ["--show-plugins"]
 class = "command"
 command = "svgo plugins"
 wave = 1
-status = "implemented"
-owner = "Codex"
+status = "blocked"
+owner = "scope approver"
+last_failure = "svgo --version exited with 127, so its version is unknown. The frozen inventory omits the Node.js interpreter required by the SVGO launcher."
 
 [[jobs]]
 id = "show-help"
