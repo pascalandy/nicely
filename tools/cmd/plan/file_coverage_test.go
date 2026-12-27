@@ -126,7 +126,7 @@ func example() { providertest.CompetingWriter(t, Provider, "demo unused", "out",
 	if len(got) != 1 || !got["demo run"] {
 		t.Fatalf("credited commands: %v", got)
 	}
-	for _, skip := range []string{`t.Skip("broken")`, `t.Skipf("broken")`, "t.SkipNow()", "return", "if t != nil { return }", "for { return }", "runtime.Goexit()", "os.Exit(0)"} {
+	for _, skip := range []string{`t.Skip("broken")`, `t.Skipf("broken")`, "t.SkipNow()", "return", "if t != nil { return }", "for { return }", "runtime.Goexit()", "os.Exit(0)", "requireTool(t.Skipf)", "defer os.Exit(0)"} {
 		write(t, filepath.Join(folder, "writer_guard_test.go"), strings.Replace(source, " if false", " "+skip+"\n if false", 1))
 		if got := fileCases(t, folder); len(got) != 0 {
 			t.Errorf("%s: credited skipped commands: %v", skip, got)

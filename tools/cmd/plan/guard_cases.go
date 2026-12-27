@@ -51,10 +51,11 @@ func stopsEarly(node ast.Node, returns bool) bool {
 			return !returns
 		case *ast.ReturnStmt, *ast.BranchStmt:
 			found = found || returns
-		case *ast.CallExpr:
-			// A verdict has an Exit field too, so only a call ends the guard.
-			call, ok := n.Fun.(*ast.SelectorExpr)
-			found = found || ok && slices.Contains([]string{"Skip", "Skipf", "SkipNow", "Goexit", "Exit"}, call.Sel.Name)
+		case *ast.SelectorExpr:
+			// A helper can take t.Skip as a value, so any use counts. A verdict has an Exit field, so only os.Exit does.
+			pkg, _ := n.X.(*ast.Ident)
+			found = found || slices.Contains([]string{"Skip", "Skipf", "SkipNow", "Goexit"}, n.Sel.Name) ||
+				n.Sel.Name == "Exit" && pkg != nil && pkg.Name == "os"
 		}
 		return !found
 	})
