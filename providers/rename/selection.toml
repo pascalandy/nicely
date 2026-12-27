@@ -1,9 +1,16 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "b8a5f39fe12328027390b91d19097046a1b38615f53d1d5c25fe5957d36a7f5e"
+inventory_sha256 = "82ffc0535357a9733824db43b163580038619adbc7fa1dfa6c0de90fea6632be"
+previous_sha256 = "ea1d8f33de773c48086f7af5b7763870294192b118b0787a6f5357c925edd811"
+approval = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
 request = "all operations on files. Leave out -g (--git) and -C (--command)"
 
 [[waves]]
 id = 1
 chosen = "all operations on files. Leave out -g (--git) and -C (--command)"
 selected = ["preview", "apply", "copy", "link", "replace"]
+
+[[waves]]
+id = 2
+chosen = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
+selected = ["git"]

@@ -13,7 +13,7 @@
 | `jdupes` | Group duplicate files or list unique files. Share extents, link or split copies, or maintain hash databases. |
 | `ncdu` | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export. |
 | `organize` | Check, show and list rules. Preview file changes or apply rules by tag. |
-| `rename` | Rename, copy, or link many files by one rule for their names. Linux only. |
+| `rename` | Rename, copy, or link many files by one rule for their names. Move one tracked file with Git. Linux only. |
 | `ripgrepall` | Search the text inside PDF, Word, EPUB, HTML, archive, SQLite, and media files. Count or list the matches, and show the extractors, file types, and configuration schema. |
 | `rmlint` | Find empty or duplicate files and folders, compare or hash files, prefer originals, filter reports, or save cleanup text for inspection only. |
 | `rsync` | Back up a local folder or compare folders by content. Keep dated snapshots that share unchanged files. Create a small batch for a large file or folder update. |

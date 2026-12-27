@@ -130,3 +130,19 @@ func TestPatternMessages(t *testing.T) {
 		providertest.Refuses(t, Provider, newCall(t, "apply", jpg(), "a.jpeg"), contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}, dir)
 	}
 }
+
+func TestGitIndexCollision(t *testing.T) {
+	useFake(t, "", "")
+	dir := inFolder(t, map[string]string{"a.jpeg": "working tree"})
+	bin := t.TempDir()
+	const git = `#!/bin/sh
+if [ "$1" = --version ]; then echo 'git version 2.98.0'; exit 0; fi
+[ "$1" = --literal-pathspecs ] || exit 1
+printf '100644 4a58007052a65fbc2fc3f910f2855f45a4058e74 0\ta.jpeg\000100644 65b2df87f7df3aeedef04be96703e55ac19c2cfb 0\ta.jpg\000'
+`
+	if err := os.WriteFile(bin+"/git", []byte(git), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+":"+os.Getenv("PATH"))
+	providertest.Refuses(t, Provider, newCall(t, "git", jpg(), "a.jpeg"), contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}, dir)
+}

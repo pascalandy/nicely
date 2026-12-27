@@ -197,3 +197,16 @@ other = "Linked {{.Count}} files, {{.Unchanged}} unchanged."
 description = "Last line of rename replace"
 one = "Renamed {{.Count}} file with a backup of each replaced one, {{.Unchanged}} unchanged."
 other = "Renamed {{.Count}} files with a backup of each replaced one, {{.Unchanged}} unchanged."
+
+["rename.command.git"]
+description = "Summary of rename git"
+other = "Rename one tracked file and move its index entry with git mv"
+
+["rename.text.git"]
+description = "Last line after a Git move"
+one = "Moved {{.Count}} tracked file."
+other = "Moved {{.Count}} tracked files."
+
+["rename.hint.git"]
+description = "Hint for a Git index conflict"
+other = "Use one tracked file in a trusted working tree and a new name absent from the index."

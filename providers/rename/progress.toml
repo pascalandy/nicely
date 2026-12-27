@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
-skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
-selection_sha256 = "ea1d8f33de773c48086f7af5b7763870294192b118b0787a6f5357c925edd811"
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "c4d7303ef5f267b71712ff0da46d3d4520b0ee5052f7b18a87971b12046022e1"
 
 [[jobs]]
 id = "preview"
@@ -75,7 +75,12 @@ id = "git"
 source = "perl-rename"
 flags = ["-g"]
 class = "command"
-status = "missing"
+wave = 2
+command = "rename git"
+status = "tested"
+owner = "codex"
+tool_version = "1.16.3"
+evidence = "providers/rename/live.json:766"
 
 [[jobs]]
 id = "interactive"

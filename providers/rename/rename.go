@@ -28,6 +28,7 @@ var Provider = provider.Provider{
 	Skill:    skill,
 	Handlers: map[string]provider.Handler{
 		"rename preview": handlePreview,
+		"rename git":     writer(client.Git, "rename.text.git"),
 		"rename apply":   writer(client.Rename, "rename.text.apply"),
 		"rename copy":    writer(client.Copy, "rename.text.copy"),
 		"rename link":    writer(client.Link, "rename.text.link"),
@@ -123,7 +124,9 @@ func writer(mode client.Mode, text string) provider.Handler {
 			p.Accept()
 			err = nil
 		}
-		if err == nil && !dryRun {
+		if err == nil && mode == client.Git {
+			err = c.GitMove(ctx, call, p, dryRun)
+		} else if err == nil && !dryRun {
 			err = c.Apply(ctx, call, p)
 		}
 		if err != nil {

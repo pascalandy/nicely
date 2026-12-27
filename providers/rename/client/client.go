@@ -22,6 +22,7 @@ const (
 	Copy
 	Link
 	Replace
+	Git
 )
 
 const (

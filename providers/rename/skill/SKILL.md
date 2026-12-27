@@ -12,6 +12,7 @@ perl-rename is another program than `rename` of util-linux and `rename` of Homeb
 
 - `ncly rename preview`: see the new names first, and which ones are taken
 - `ncly rename apply`: rename the files. It refuses the whole call when a new name is taken
+- `ncly rename git`: move one tracked file in a trusted local working tree with perl-rename and Git. Use a normal relative path without a leading `./`. The destination must be absent from disk and the index. The dry run checks Git without staging a change. Inspect both paths and the index after a failed move
 - `ncly rename copy`: keep the originals and add copies under the new names
 - `ncly rename link`: keep the old names and add the new ones as hard links, without more disk space
 - `ncly rename replace`: rename over existing files. Each replaced file stays as a backup. It needs `--force` or a typed yes

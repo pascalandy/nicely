@@ -6,6 +6,10 @@ domain = "rename"
 version = "1.16.3"
 install = { pacman = ["sudo", "pacman", "-S", "perl-rename"] }
 
+[programs.git]
+version = "2.98.0"
+install = { pacman = ["sudo", "pacman", "-S", "git"] }
+
 [[errors]]
 code = "RENAME_FILE_NOT_FOUND"
 exit = 2
@@ -38,7 +42,7 @@ commands = ["rename replace"]
 [[errors]]
 code = "RENAME_OUTPUT_CONFLICT"
 exit = 1
-commands = ["rename apply", "rename copy", "rename link", "rename replace"]
+commands = ["rename git", "rename apply", "rename copy", "rename link", "rename replace"]
 
 [[commands]]
 path = "rename"
@@ -311,6 +315,64 @@ unchanged = { type = "integer", minimum = 0 }
 changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
 backups = { type = "integer", minimum = 0 }
 numbered = { type = "boolean" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "rename git"
+summary = "rename.command.git"
+examples = [
+  "ncly rename git --find .jpeg --replace .jpg a.jpeg --dry-run",
+  "ncly rename git --find ' ' --replace _ --all 'my long name.txt' --json",
+]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["perl-rename", "git"] }
+args = [
+  { name = "file", required = true, summary = "rename.arg.file" },
+]
+flags = [
+  { name = "find", shorthand = "f", value = "text", summary = "rename.flag.find" },
+  { name = "replace", shorthand = "r", value = "text", summary = "rename.flag.replace" },
+  { name = "regex", shorthand = "e", summary = "rename.flag.regex" },
+  { name = "all", shorthand = "a", summary = "rename.flag.all" },
+  { name = "ignore-case", shorthand = "i", summary = "rename.flag.ignore_case" },
+  { name = "case", shorthand = "c", value = "case", values = ["lower", "upper"], summary = "rename.flag.case" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["changed", "unchanged", "changes"]
+
+[commands.result.schema.properties]
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
+
+[commands.result.schema."$defs".change]
+type = "object"
+required = ["from", "to", "occupied"]
+properties = { from = { type = "string" }, to = { type = "string" }, occupied = { type = "boolean" }, backup = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "changed", "unchanged", "changes", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+changed = { type = "integer", minimum = 0 }
+unchanged = { type = "integer", minimum = 0 }
+changes = { type = "array", items = { "$ref" = "#/$defs/change" } }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 

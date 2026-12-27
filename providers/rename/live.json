@@ -5,7 +5,13 @@
     "c.jpeg": "bmV3Cg==",
     "c.jpg": "b2xkCg==",
     "01-intro.md": "aW50cm8K",
-    "README.TXT": "cmVhZG1lCg=="
+    "README.TXT": "cmVhZG1lCg==",
+    ".git/index": "RElSQwAAAAIAAAACazGJAggkvGVrMYkCCCS8ZQAQAC0AAAARAACBpAAAA+gAAAPoAAAABkpYAHBSpl+8L8P5EPKFX0WkBY50AAZhLmpwZWcAAAAAazGJAggkvGVrMYkCCCS8ZQAQAC0AAAASAACBpAAAA+gAAAPoAAAABWWy34f33zru3vBL6WcD5VrBnCz7AAZiLmpwZWcAAAAAm65+A769km0tVXuEdMXiHKx5k/k=",
+    ".git/HEAD": "cmVmOiByZWZzL2hlYWRzL21haW4K",
+    ".git/config": "W2NvcmVdCglyZXBvc2l0b3J5Zm9ybWF0dmVyc2lvbiA9IDAKCWZpbGVtb2RlID0gdHJ1ZQoJYmFyZSA9IGZhbHNlCglsb2dhbGxyZWZ1cGRhdGVzID0gdHJ1ZQo=",
+    ".git/objects/4a/58007052a65fbc2fc3f910f2855f45a4058e74": "eAFLyslPUjBjSMwpyEjkAgAdpgQG",
+    ".git/objects/65/b2df87f7df3aeedef04be96703e55ac19c2cfb": "eAFLyslPUjBlSEotSeQCABkpA5s=",
+    ".git/refs/": ""
   },
   "Cases": [
     {
@@ -753,6 +759,164 @@
                 "Same": true
               }
             }
+          }
+        },
+        {
+          "Job": "git",
+          "ID": "git",
+          "Args": [
+            "git",
+            "--find",
+            "a.jpeg",
+            "--replace",
+            "a.jpg",
+            "a.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "a.jpeg": {
+                "Exists": false
+              },
+              "a.jpg": {
+                "Exists": true,
+                "Prefix": "616c7068610a"
+              },
+              ".git/index": {
+                "Exists": true,
+                "Prefix": "44495243"
+              }
+            },
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0
+            }
+          }
+        },
+        {
+          "Job": "git",
+          "ID": "git-second",
+          "Args": [
+            "git",
+            "--find",
+            "b.jpeg",
+            "--replace",
+            "b.jpg",
+            "b.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "b.jpeg": {
+                "Exists": false
+              },
+              "b.jpg": {
+                "Exists": true,
+                "Prefix": "626574610a"
+              },
+              ".git/index": {
+                "Exists": true,
+                "Prefix": "44495243"
+              }
+            },
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0
+            }
+          }
+        },
+        {
+          "Job": "git",
+          "ID": "git-dry",
+          "Args": [
+            "git",
+            "--find",
+            "a.jpeg",
+            "--replace",
+            "a.jpg",
+            "a.jpeg",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "a.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "a.jpg": {
+                "Exists": false
+              },
+              ".git/index": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Fields": {
+              "changed": 1,
+              "unchanged": 0
+            }
+          }
+        },
+        {
+          "Job": "git",
+          "ID": "git-untracked",
+          "Args": [
+            "git",
+            "--find",
+            "README.TXT",
+            "--replace",
+            "README.txt",
+            "README.TXT",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "README.TXT": {
+                "Exists": true,
+                "Same": true
+              },
+              "README.txt": {
+                "Exists": false
+              },
+              ".git/index": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "git",
+          "ID": "git-occupied",
+          "Args": [
+            "git",
+            "--find",
+            "c.jpeg",
+            "--replace",
+            "c.jpg",
+            "c.jpeg",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "c.jpeg": {
+                "Exists": true,
+                "Same": true
+              },
+              "c.jpg": {
+                "Exists": true,
+                "Same": true
+              },
+              ".git/index": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "RENAME_TARGET_EXISTS"
           }
         }
       ]
