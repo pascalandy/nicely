@@ -17,3 +17,4 @@ This page is part of [First-party providers](../providers.md).
 | `rsgain` | external | `rsgain` | none | none | Measure the loudness of music, and write or remove ReplayGain tags | Distilled; verified with `just distill verify` |
 | `songsee` | external | `songsee` | none | none | Draw WAV and MP3 audio as spectrograms and eight other views | Distilled; verified with `just distill verify` |
 | `sox` | external | `sox` | none | none | Convert, edit, combine, split, measure, generate, play, and record audio with SoX | Distilled; verified with `just distill verify` |
+| `whispercpp` | external | `whisper-cli` | none | none | Transcribe speech to text, subtitles, JSON or CSV, translate to English, and detect the language with a local model | Distilled; verified with `just distill verify` |

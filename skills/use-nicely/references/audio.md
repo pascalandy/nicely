@@ -11,3 +11,4 @@
 | `rsgain` | Make songs play at the same volume. Measure loudness or write and remove ReplayGain tags. |
 | `songsee` | Draw a spectrogram or show notes and tempo as an image. |
 | `sox` | Convert, cut, join, mix, record, or play sound. Change volume, speed, or pitch. Reduce noise or draw a spectrogram. |
+| `whispercpp` | Transcribe local audio to text, SRT, WebVTT, LRC, JSON or CSV. Translate speech into English or detect its language with a model already on disk. |
