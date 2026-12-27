@@ -10,14 +10,14 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 )
 
 func command(dir string, env []string, name string, args ...string) ([]byte, error) {
 	cmd := exec.Command(name, args...)
 	cmd.Dir = dir
-	// exec keeps the last value of a duplicated key.
-	cmd.Env = append(os.Environ(), env...)
+	cmd.Env = childEnv(env)
 	out, err := cmd.Output()
 	if err != nil {
 		var failure *exec.ExitError
@@ -27,6 +27,16 @@ func command(dir string, env []string, name string, args ...string) ([]byte, err
 		return nil, fmt.Errorf("%s %v: %w", name, args, err)
 	}
 	return out, nil
+}
+
+// childEnv drops service keys, as runner.Environ does. Importing the SDK here would add its dependencies to the tools module.
+func childEnv(set []string) []string {
+	env := slices.DeleteFunc(os.Environ(), func(entry string) bool {
+		name, _, _ := strings.Cut(entry, "=")
+		return strings.HasSuffix(name, "_API_KEY")
+	})
+	// exec keeps the last value of a duplicated key.
+	return append(env, set...)
 }
 
 func hostEnv() []string {
