@@ -1,0 +1,675 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "visidata"
+public_name = "visidata"
+executable = "visidata"
+version = "3.5.1"
+
+[[sources]]
+id = "manual"
+kind = "manual"
+revision = "3.5.1"
+location = "sources/cli.txt"
+sha256 = "7e3104293e88265151d1f75f000f23e7251dc93ee7599e7b94cdccc836f40fca"
+items = ["sheet", "export", "cell", "replay", "options", "profile", "browse", "interactive", "guides", "help", "version", "serve", "socket", "remote", "motd", "read-tsv", "read-json", "read-jsonl", "read-psv", "read-usv", "read-jsonla", "read-fixed", "read-toml", "read-sqlite", "read-rec", "read-lsv", "read-xml", "read-html", "write-csv", "write-json", "write-jsonl", "write-md", "write-html", "write-fixed", "write-usv", "write-psv", "write-lsv", "write-jsonla", "write-rec", "write-sqlite", "write-jira", "write-xlsx", "write-parquet", "write-arrow", "write-npy"]
+
+[[jobs]]
+id = "sheet"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "cell"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "replay"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "options"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "profile"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "browse"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "interactive"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "guides"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "serve"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "socket"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "motd"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "sheet"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--batch"]
+target = "result"
+job = "sheet"
+
+[[coverage]]
+id = "export"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--output"]
+target = "result"
+job = "export"
+
+[[coverage]]
+id = "cell"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--output-cell"]
+target = "result"
+job = "cell"
+
+[[coverage]]
+id = "replay"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--play"]
+target = "result"
+job = "replay"
+
+[[coverage]]
+id = "options"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--preplay"]
+target = "result"
+job = "options"
+
+[[coverage]]
+id = "profile"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--profile"]
+target = "result"
+job = "profile"
+
+[[coverage]]
+id = "browse"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = []
+target = "exclusion"
+job = "browse"
+
+[[coverage]]
+id = "interactive"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--interactive"]
+target = "exclusion"
+job = "interactive"
+
+[[coverage]]
+id = "guides"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--guides"]
+target = "exclusion"
+job = "guides"
+
+[[coverage]]
+id = "help"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "serve"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--server-port"]
+target = "exclusion"
+job = "serve"
+
+[[coverage]]
+id = "socket"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--server-socket"]
+target = "exclusion"
+job = "socket"
+
+[[coverage]]
+id = "remote"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["http"]
+target = "exclusion"
+job = "remote"
+
+[[coverage]]
+id = "motd"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["--motd-url"]
+target = "exclusion"
+job = "motd"
+
+[[jobs]]
+id = "read-tsv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-tsv"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "tsv"]
+target = "result"
+job = "read-tsv"
+
+[[jobs]]
+id = "read-json"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-json"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "json"]
+target = "result"
+job = "read-json"
+
+[[jobs]]
+id = "read-jsonl"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-jsonl"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "jsonl"]
+target = "result"
+job = "read-jsonl"
+
+[[jobs]]
+id = "read-psv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-psv"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "psv"]
+target = "result"
+job = "read-psv"
+
+[[jobs]]
+id = "read-usv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-usv"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "usv"]
+target = "result"
+job = "read-usv"
+
+[[jobs]]
+id = "read-jsonla"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-jsonla"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "jsonla"]
+target = "result"
+job = "read-jsonla"
+
+[[jobs]]
+id = "read-fixed"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-fixed"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "fixed"]
+target = "result"
+job = "read-fixed"
+
+[[jobs]]
+id = "read-toml"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-toml"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "toml"]
+target = "result"
+job = "read-toml"
+
+[[jobs]]
+id = "read-sqlite"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-sqlite"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "sqlite"]
+target = "result"
+job = "read-sqlite"
+
+[[jobs]]
+id = "read-rec"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-rec"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "rec"]
+target = "result"
+job = "read-rec"
+
+[[jobs]]
+id = "read-lsv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "read-lsv"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "lsv"]
+target = "result"
+job = "read-lsv"
+
+[[jobs]]
+id = "read-xml"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "read-xml"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "xml"]
+target = "exclusion"
+job = "read-xml"
+
+[[jobs]]
+id = "read-html"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "read-html"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-f", "html"]
+target = "exclusion"
+job = "read-html"
+
+[[jobs]]
+id = "write-csv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-csv"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "csv"]
+target = "result"
+job = "write-csv"
+
+[[jobs]]
+id = "write-json"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-json"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "json"]
+target = "result"
+job = "write-json"
+
+[[jobs]]
+id = "write-jsonl"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-jsonl"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "jsonl"]
+target = "result"
+job = "write-jsonl"
+
+[[jobs]]
+id = "write-md"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-md"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "md"]
+target = "result"
+job = "write-md"
+
+[[jobs]]
+id = "write-html"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-html"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "html"]
+target = "result"
+job = "write-html"
+
+[[jobs]]
+id = "write-fixed"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-fixed"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "fixed"]
+target = "result"
+job = "write-fixed"
+
+[[jobs]]
+id = "write-usv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-usv"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "usv"]
+target = "result"
+job = "write-usv"
+
+[[jobs]]
+id = "write-psv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-psv"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "psv"]
+target = "result"
+job = "write-psv"
+
+[[jobs]]
+id = "write-lsv"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-lsv"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "lsv"]
+target = "result"
+job = "write-lsv"
+
+[[jobs]]
+id = "write-jsonla"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-jsonla"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "jsonla"]
+target = "result"
+job = "write-jsonla"
+
+[[jobs]]
+id = "write-rec"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-rec"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "rec"]
+target = "result"
+job = "write-rec"
+
+[[jobs]]
+id = "write-sqlite"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-sqlite"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "sqlite"]
+target = "result"
+job = "write-sqlite"
+
+[[jobs]]
+id = "write-jira"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "write-jira"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "jira"]
+target = "result"
+job = "write-jira"
+
+[[jobs]]
+id = "write-xlsx"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "write-xlsx"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "xlsx"]
+target = "exclusion"
+job = "write-xlsx"
+
+[[jobs]]
+id = "write-parquet"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "write-parquet"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "parquet"]
+target = "exclusion"
+job = "write-parquet"
+
+[[jobs]]
+id = "write-arrow"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "write-arrow"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "arrow"]
+target = "exclusion"
+job = "write-arrow"
+
+[[jobs]]
+id = "write-npy"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "write-npy"
+source_id = "manual"
+kind = "operation"
+source = "visidata"
+flags = ["-of", "npy"]
+target = "exclusion"
+job = "write-npy"
+
+[[programs]]
+executable = "sqlite3"
+version = "3.55.0"

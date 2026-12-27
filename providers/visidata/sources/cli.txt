@@ -1,0 +1,328 @@
+saul.pw/VisiData v3.5.1
+.Dd December 14, 2026
+.Dt vd \&1 "Quick Reference Guide"
+.Os Linux/MacOS
+.
+.\" Long option with arg: .Lo f filetype format
+.\" Long flag: .Lo f filetype
+.de Lo
+.It Cm -\\$1 Ns , Cm --\\$2 Ns = Ns Ar \\$3
+..
+.de Lf
+.It Cm -\\$1 Ns , Cm --\\$2
+..
+.Sh NAME
+.
+.Nm VisiData
+.Nd a terminal utility for exploring and arranging tabular data
+.
+.Sh SYNOPSIS
+.
+.Nm vd
+.Op Ar options
+.Op Ar input No ...
+.
+.Nm visidata
+.Op Ar options
+.Op Ar input No ...
+.
+.Nm vd
+.Op Ar options
+.Cm --play Ar cmdlog
+.Op Cm -w Ar waitsecs
+.Op Cm --batch
+.Op Cm -i
+.Op Cm -of Ar filetype
+.Op Cm -o Ar output
+.Op Ar field Ns Cm = Ns Ar value
+.
+.Nm vd
+.Op Ar options
+.Op Ar input No ...
+.Cm + Ns Ar toplevel Ns : Ns Ar subsheet Ns : Ns Ar col Ns : Ns Ar row
+.
+.Sh DESCRIPTION
+.Nm VisiData No is an easy-to-use multipurpose tool to explore, clean, edit, and restructure data.
+Rows can be selected, filtered, and grouped; columns can be rearranged, transformed, and derived via regex or Python expressions; and workflows can be saved, documented, and replayed.
+.
+.Ss REPLAY MODE
+.Bl -tag -width XXXXXXXXXXXXXXXXXXXXXX -compact
+.Lo p play cmdlog
+.No replay a saved Ar cmdlog No within the interface
+.
+.Lo w replay-wait seconds
+.No wait Ar seconds No between commands
+.
+.Lf b batch
+replay in batch mode (with no interface)
+.Lf i interactive
+launch VisiData in interactive mode after batch
+.
+.Lo o output file
+.No save final visible sheet to Ar file No as .tsv
+.
+.It Ar field Ns Cm = Ns Ar value
+.No replace \&"{ Ns Ar field Ns }\&" in Ar cmdlog No contents with Ar value
+.Sh COMMANDLINE OPTIONS
+.No Add Sy -n Ns / Ns Sy --nonglobal No to make subsequent CLI options "sheet-specific" (applying only to paths specified directly on the CLI). By default, CLI options apply to all sheets.
+.Pp
+.No Options can also be set via the Ar Options Sheet No or a Ar .visidatarc No (see Sx FILES Ns ).
+.Pp
+.Bl -tag -width XXXXXXXXXXXXXXXXXXXXXXXXXXX -compact
+.It Cm -P Ns = Ns Ar longname
+.No preplay Ar longname No before replay or regular launch; limited to Sy Base Sheet No bound commands
+.It Cm + Ns Ar toplevel Ns : Ns Ar subsheet Ns : Ns Ar col Ns : Ns Ar row
+.No launch vd with Ar subsheet No of Ar toplevel No at top-of-stack, and cursor at Ar col No and Ar row Ns ; all arguments are optional
+.It Cm --overwrite Ns = Ns Ar c
+.No Overwrite with confirmation
+.It Cm --guides
+.No open Guide Index
+.
+.Pp
+.Lo f filetype filetype
+.No "tsv               "
+set input loader to use for
+.Ar filetype
+instead of file extension (aliases
+.Sy -if Ns , Cm --input-filetype Ns ); applies to subsequent input paths on the
+CLI, not to the
+.Sy -o
+output or files opened later in the session
+.
+.Lo of output-filetype filetype
+.No "                  "
+set the saver for the
+.Sy -o
+output to
+.Ar filetype
+instead of its extension
+.
+.Lo d delimiter delimiter
+.No "\(rst                "
+field delimiter to use for tsv/usv filetype
+.
+.Lo y confirm y
+.No "y                 "
+auto-accept all confirmation prompts (including file overwrite)
+.
+.Lo ro overwrite n
+.No "n                 "
+do not overwrite existing files
+.
+.Lo N nothing T
+.No "False             "
+disable loading .visidatarc and plugin addons
+.
+.El
+.It Sy --profile No "                   False"
+enable profiling on threads
+.It Sy --motd-url Ns = Ns Ar "str              " No ""
+source of randomized startup messages
+.It Sy --play Ns = Ns Ar "str                  " No ""
+file.vdj to replay
+.It Sy --batch No "                     False"
+replay in batch mode (with no interface and all status sent to stdout)
+.It Sy --output Ns = Ns Ar "NoneType           " No "None"
+save the final visible sheet to output at the end of replay
+.It Sy --output-filetype Ns = Ns Ar "str       " No ""
+filetype for output path; overrides file extension
+.It Sy --output-cell Ns = Ns Ar "NoneType      " No "None"
+output the cursor cell display value at exit
+.It Sy --preplay Ns = Ns Ar "str               " No ""
+longnames to preplay before replay
+.It Sy --interactive No "               False"
+run interactive mode after batch replay
+.It Sy --server-addr Ns = Ns Ar "str           " No "127.0.0.1"
+IP address to listen for commands
+.It Sy --server-port Ns = Ns Ar "int           " No "0"
+port to listen for commands
+.It Sy --server-socket Ns = Ns Ar "str         " No ""
+path to Unix domain socket to listen for commands (takes precedence over server_port)
+.It Sy --server-cursor-width Ns = Ns Ar "int   " No "200"
+max display width per cell in cursor row echo
+.It Sy http No (requires Sy requests Ns ); can be used as transport for with another filetype
+.El
+visidata.main.main_vd (installed CLI excerpts)
+    if '-v' in sys.argv or '--version' in sys.argv:
+    if '-h' in sys.argv or '--help' in sys.argv:
+    while i < len(sys.argv):
+        arg = sys.argv[i]
+                    if i >= len(sys.argv)-1:
+                    optval = sys.argv[i+1]
+        print(vd.activeSheet.cursorFullDisplay, file=outfile)
+        threading.current_thread().profile.dump_stats('vd.pyprof')
+            p = vd.urlcache(options.motd_url, days=1)
+.Sh EXAMPLES
+.Dl Nm vd
+.No launch Sy DirSheet No for current directory
+.Pp
+.Dl Nm vd Cm foo.tsv
+.No open the file foo.tsv in the current directory
+.Pp
+.Dl Nm vd Cm -f ddw
+.No open blank sheet of type ddw
+.Pp
+.Dl Nm vd Cm new.tsv
+.No open new blank tsv sheet named Ar new
+.Pp
+.Dl Nm vd Cm -f sqlite bar.db
+.No open the file bar.db as a sqlite database
+.Pp
+.Dl Nm vd Cm foo.tsv -n -f sqlite bar.db
+.No open foo.tsv as tsv and bar.db as a sqlite database
+.Pp
+.Dl Nm vd Cm -f sqlite foo.tsv bar.db
+.No open both foo.tsv and bar.db as a sqlite database
+.Pp
+.Dl Nm vd Cm -b countries.fixed -o countries.tsv
+.No convert countries.fixed (in fixed width format) to countries.tsv (in tsv format)
+.Pp
+.Dl Nm vd Cm postgres:// Ns Ar username Ns Sy "\&:" Ns Ar password Ns Sy @ Ns Ar hostname Ns Sy  "\&:" Ns Ar port Ns Sy / Ns Ar database
+.No open a connection to the given postgres database
+.Pp
+.Dl Nm vd Cm --play tests/pivot.vdj --replay-wait 1 --output tests/pivot.tsv
+.No replay tests/pivot.vdj, waiting 1 second between commands, and output the final sheet to test/pivot.tsv
+.Pp
+.Dl Ic ls -l | Nm vd Cm -f fixed --skip 1 --header 0
+.No parse the output of ls -l into usable data
+.Pp
+.Dl Ic ls | vd | lpr
+.No interactively select a list of filenames to send to the printer
+.Pp
+.Dl Ic vd newfile.tsv
+.No open a blank sheet named Ar newfile No if file does not exist
+.Pp
+.Dl Ic vd -P open-plugins
+.No preplay longname Sy open-plugins No before starting the session
+.Pp
+.Dl Ic vd a.xlsx b.tsv c.tsv +0:3:1:2
+.No launch with cursor for sheet Sy 0 No (a.xlsx) at subsheet Sy 3 No in sheet Sy 0 Ns , col Sy 1 Ns , row Sy 2
+.Dl Ic vd a.xlsx b.tsv c.tsv +0:1:2
+.No launch with cursor for sheet Sy 0 No (a.xlsx) at col Sy 1 Ns , row Sy 2
+.Dl Ic vd a.tsv b.tsv c.tsv +1:2
+.No launch with cursor for last sheet (c.tsv) at col Sy 1 Ns , row Sy 2
+.Dl Ic vd a.tsv b.tsv c.tsv +1:
+.No launch with cursor for last sheet (c.tsv) at col Sy 1
+.Dl Ic vd a.tsv b.tsv c.tsv +:2
+.No launch with cursor for last sheet (c.tsv) at row Sy 2
+.Pp
+.Dl Ic vd a.xlsx b.xlsx c.xlsx +0:annual:1:2 +1:sales:monthly:3:4
+.No launch with cursor for sheet Sy 0 No (a.xlsx) in subsheet Sy annual No at col Sy 1 Ns , row Sy 2 Ns , and cursor for sheet Sy 1 No (b.xlsx), subsheet Sy sales No in subsheet monthly; col Sy 3 Ns , row Sy 4
+.Pp
+.Dl Ic vd a.tsv b.tsv c.tsv +1::
+.No launch in sheet Sy 1 No (b.tsv), with cursor at col 0, row 0
+.Dl Ic vd a.tsv b.tsv c.tsv +-2::
+.No launch in Sy 2nd No from last sheet (b.tsv), with cursor at col 0, row 0
+.Pp
+.Dl Ic vd a.tsv b.tsv c.tsv +:1:
+.No launch with cursors for all sheets at col Sy 1
+.Dl Ic vd a.tsv b.tsv c.tsv +::2
+.No launch with cursors for all sheets at row Sy 2
+.Dl Ic vd a.tsv b.tsv c.tsv +:1:2
+.No launch with cursors for all sheets at col Sy 1 Ns , row Sy 2
+.Dl Ic vd a.xlsx b.xslx c.xlsx +:a:1:2
+.No launch with cursors for all sheets at subsheet Sy a Ns , col Sy 1 Ns , row Sy 2
+.Sh FILES
+.Sh SUPPORTED SOURCES
+Core VisiData includes these sources:
+.Pp
+.Bl -inset -compact -offset xxx
+.It Sy tsv No (tab-separated value)
+.Bl -inset -compact -offset xxx
+.It Plain and simple.  Nm VisiData No writes tsv format by default.  See the Sy --tsv-delimiter No option.
+.El
+.El
+.Pp
+.Bl -inset -compact -offset xxx
+.It Sy csv No (comma-separated value)
+.Bl -inset -compact -offset xxx
+.It .csv files are a scourge upon the earth, and still regrettably common.
+.It See the Sy --csv-dialect Ns , Sy --csv-delimiter Ns , Sy --csv-quotechar Ns , and Sy --csv-skipinitialspace No options.
+.It Accepted dialects are Ic excel-tab Ns , Ic unix Ns , and Ic excel Ns .
+.El
+.El
+.Pp
+.Bl -inset -compact -offset xxx
+.It Sy fixed No (fixed width text)
+.Bl -inset -compact -offset xxx
+.It Columns are autodetected from the first 1000 rows (adjustable with Sy --fixed-rows Ns ).
+.El
+.El
+.Pp
+.Bl -inset -compact -offset xxx
+.It Sy json No (single object) and Sy jsonl Ns / Ns Sy ndjson Ns / Ns Sy ldjson No (one object per line).
+.Bl -inset -compact -offset xxx
+.It Cells containing lists (e.g. Sy [3] Ns ) or dicts ( Ns Sy {3} Ns ) can be expanded into new columns with Sy "\&(" No and unexpanded with Sy "\&)" Ns .
+.El
+.El
+.Pp
+.Bl -inset -compact -offset xxx
+.It Sy sqlite
+.Bl -inset -compact -offset xxx
+.It May include multiple tables. The initial sheet is the table directory;
+.Sy Enter No loads the entire table into memory. Sy z^S No saves modifications to source.
+.El
+.El
+.Pp
+URL schemes are also supported:
+.Bl -inset -compact -offset xxx
+.It Sy http No (requires Sy requests Ns ); can be used as transport for with another filetype
+.El
+.
+.Pp
+For a list of all remaining formats supported by VisiData, see https://visidata.org/formats.
+.Pp
+In addition,
+.Sy .zip Ns , Sy .gz Ns , Sy .bz2 Ns , Sy .xz Ns , Sy ,zstd Ns , and Sy .zst No files are decompressed on the fly.
+.Pp
+.
+.Sh AUTHOR
+json 0 b'name\tnum\nz\t2\na\t1\n' b''
+jsonl 0 b'name\tnum\nz\t2\na\t1\n' b''
+psv 0 b'name\tnum\nz\t2\na\t1\n' b''
+fixed 0 b'name\tnum\nz   \t2\na   \t1\n' b''
+toml 0 b'name\tnum\nz\t2\n' b''
+sqlite 0 b'name\tnum\nz\t2\na\t1\n' b''
+tsv 0 b'name\tnum\nz\t2\na\t1\n' b''
+html 0 b'name\trows\tcols\tkeys\tsource\tid\tclasses\ttitle\taria_label\tcaption\tsummary\theading\n' b'\rpackage `lxml` not installed; run: `pip install lxml`\n'
+xml 0 b'tag\tchildren\ttext\n' b'\rpackage `lxml` not installed; run: `pip install lxml`\n'
+usv 0 b'name\tnum\nz\t2\na\t1\n' b''
+lsv 0 b'name\tnum\nz\t2\na\t1\n\t\n' b''
+rec 0 b'name\trows\tcols\tkeys\tsource\nd\t2\t2\t\tsample\n' b''
+jsonla 0 b'name\tnum\nz\t2\na\t1\n' b''
+json 0 b'[\n{"name": "z", "num": "2"},\n{"name": "a", "num": "1"}\n]\n' b''
+jsonl 0 b'{"name": "z", "num": "2"}\n{"name": "a", "num": "1"}\n' b''
+md 0 b'|name                |num                 |\n|--------------------|--------------------|\n|z                   |2                   |\n|a                   |1                   |\n\n' b''
+html 0 b'<h2>d</h2><table id="d">\n<tr><th>name</th><th>num</th></tr>\n<tr><td>z</td><td>2</td></tr>\n<tr><td>a</td><td>1</td></tr>\n</table>' b''
+fixed 0 b'name num \nz    2   \na    1   \n' b''
+usv 0 b'name\xe2\x90\x9fnum\xe2\x90\x9ez\xe2\x90\x9f2\xe2\x90\x9ea\xe2\x90\x9f1\xe2\x90\x9e' b''
+psv 0 b'name|num\nz|2\na|1\n' b''
+lsv 0 b'name: z\nnum: 2\n\nname: a\nnum: 1\n\n' b''
+jsonla 0 b'["name", "num"]\n["z", "2"]\n["a", "1"]\n' b''
+rec 0 b'\xef\xbb\xbf%rec: d\nname: z\nnum: 2\n\nname: a\nnum: 1\n\n\n' b''
+sqlite 0 b'SQLite format 3\x00\x10\x00\x01\x01\x00@  \x00\x00\x00\x02\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00
+csv 0 b'name,num\r\nz,2\r\na,1\r\n' b''
+tsv 0 b'name\tnum\nz\t2\na\t1\n' b''
+xlsx 1 b'' b'\rpackage `openpyxl` not installed; run: `pip install openpyxl`\n'
+parquet 1 b'' b'\rpackage `pyarrow` not installed; run: `pip install pyarrow`\n'
+arrow 1 b'' b'\rpackage `pyarrow` not installed; run: `pip install pyarrow`\n'
+npy 1 b'' b'\rpackage `numpy` not installed; run: `pip install numpy`\n'
+yaml 255 b'' b'\rcannot confirm in batch mode: no `yaml` saver, save as tsv? \n'
+xml 1 b'' b'\rmust save xml from XmlSheet\n'
+json 0 b'[\n{"name": "a|b", "num": "007"},\n{"name": "a,b", "num": ""},\n{"name": "\\u017e", "num": "$3"}\n]\n'
+jsonl 0 b'{"name": "a|b", "num": "007"}\n{"name": "a,b", "num": ""}\n{"name": "\\u017e", "num": "$3"}\n'
+md 0 b'|name                |num                 |\n|--------------------|--------------------|\n|a|b                 |007                 |\n|a,b                 |                    |\n|\xc5\xbe                   |$3                  |\n\n'
+html 0 b'<h2>edge</h2><table id="edge">\n<tr><th>name</th><th>num</th></tr>\n<tr><td>a|b</td><td>007</td></tr>\n<tr><td>a,b</td><td></td></tr>\n<tr><td>&#382;</td><td>$3</td></tr>\n</table>'
+fixed 0 b'name num \na|b  007 \na,b      \n\xc5\xbe    $3  \n'
+usv 0 b'name\xe2\x90\x9fnum\xe2\x90\x9ea|b\xe2\x90\x9f007\xe2\x90\x9ea,b\xe2\x90\x9f\xe2\x90\x9e\xc5\xbe\xe2\x90\x9f$3\xe2\x90\x9e'
+psv 0 b'name|num\na|b|007\na,b|\n\xc5\xbe|$3\n'
+lsv 0 b'name: a|b\nnum: 007\n\nname: a,b\nnum: \n\nname: \xc5\xbe\nnum: $3\n\n'
+jsonla 0 b'["name", "num"]\n["a|b", "007"]\n["a,b", ""]\n["\\u017e", "$3"]\n'
+rec 0 b'\xef\xbb\xbf%rec: edge\nname: a|b\nnum: 007\n\nname: a,b\nnum: \n\nname: \xc5\xbe\nnum: $3\n\n\n'
+csv 0 b'name,num\r\na|b,007\r\n"a,b",\r\n\xc5\xbe,$3\r\n'
+tsv 0 b'name\tnum\na|b\t007\na,b\t\n\xc5\xbe\t$3\n'
+jira 0 b'||name                ||num                 ||\n|a|b                 |007                 |\n|a,b                 |                    |\n|\xc5\xbe                   |$3                  |\n\n'
+org 0 b''
+3.55.0 2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56alt1 (64-bit)
+[{"storage":"text"},
+{"storage":"blob"}]

@@ -1,0 +1,166 @@
+format_version = 1
+contract_version = 1
+domain = "visidata"
+
+[programs.sqlite3]
+version = "3.55.0"
+conditional = true
+install = { brew = ["brew", "install", "sqlite"], pacman = ["sudo", "pacman", "-S", "sqlite"] }
+
+[programs.visidata]
+version = "3.5.1"
+install = { brew = ["brew", "install", "visidata"], pacman = ["sudo", "pacman", "-S", "visidata"] }
+
+[[commands]]
+path = "visidata"
+summary = "visidata.summary"
+examples = ["ncly visidata sheet data.csv"]
+
+[[commands]]
+path = "visidata sheet"
+summary = "visidata.sheet"
+examples = ["ncly visidata sheet data.csv"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["visidata", "sqlite3"] }
+args = [
+  { name = "input", required = true, summary = "visidata.input" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "value"]
+
+[commands.result.schema.properties]
+rows = { type = "integer" }
+value = { type = "string" }
+
+[[commands]]
+path = "visidata export"
+summary = "visidata.export"
+examples = ["ncly visidata export data.csv out.tsv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["visidata", "sqlite3"] }
+args = [
+  { name = "input", required = true, summary = "visidata.input" },
+  { name = "output", required = true, summary = "visidata.output" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "visidata.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "visidata cell"
+summary = "visidata.cell"
+examples = ["ncly visidata cell data.csv 1 1"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["visidata", "sqlite3"] }
+args = [
+  { name = "input", required = true, summary = "visidata.input" },
+  { name = "column", required = true, summary = "visidata.column" },
+  { name = "row", required = true, summary = "visidata.row" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "value", "column", "row"]
+
+[commands.result.schema.properties]
+rows = { type = "integer" }
+value = { type = "string" }
+column = { type = "integer" }
+row = { type = "integer" }
+
+[[commands]]
+path = "visidata replay"
+summary = "visidata.replay"
+examples = ["ncly visidata replay data.csv sort.vdx"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["visidata", "sqlite3"] }
+args = [
+  { name = "input", required = true, summary = "visidata.input" },
+  { name = "log", required = true, summary = "visidata.log" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "value", "ascending", "first_source_row"]
+
+[commands.result.schema.properties]
+rows = { type = "integer" }
+value = { type = "string" }
+ascending = { type = "boolean" }
+first_source_row = { type = "integer" }
+
+[[commands]]
+path = "visidata options"
+summary = "visidata.options"
+examples = ["ncly visidata options"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["visidata"] }
+
+[commands.result.schema]
+type = "object"
+required = ["rows", "value", "options"]
+
+[commands.result.schema.properties]
+rows = { type = "integer" }
+value = { type = "string" }
+options = { type = "array", items = { type = "object", required = ["option", "global_value", "default", "description"], properties = { option = { type = "string" }, description = { type = "string" }, global_value = {}, default = {} } } }
+
+[[commands]]
+path = "visidata profile"
+summary = "visidata.profile"
+examples = ["ncly visidata profile data.csv out.prof --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["visidata", "sqlite3"] }
+args = [
+  { name = "input", required = true, summary = "visidata.input" },
+  { name = "output", required = true, summary = "visidata.output" },
+]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "visidata.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
