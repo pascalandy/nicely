@@ -39,15 +39,19 @@ func unchanged(a, b fs.FileInfo) bool {
 	if a == nil || b == nil {
 		return a == b
 	}
-	return os.SameFile(a, b) && a.Size() == b.Size() && a.ModTime() == b.ModTime()
+	return os.SameFile(a, b) && a.Size() == b.Size() && a.ModTime().Equal(b.ModTime())
 }
 
-func copyFile(src, dst string, expected fs.FileInfo) *Failure {
+func copyFile(src, dst string, expected fs.FileInfo) (problem *Failure) {
 	in, err := os.Open(src)
 	if err != nil {
 		return inputError(err)
 	}
-	defer in.Close()
+	defer func() {
+		if err := in.Close(); err != nil && problem == nil {
+			problem = failure(contract.Runtime)
+		}
+	}()
 	if info, err := in.Stat(); err != nil || !unchanged(expected, info) {
 		return failure("IMSG_SIDECAR")
 	}
@@ -87,7 +91,9 @@ func (c Client) snapshot(ctx context.Context, call provider.Call, src, dir strin
 		return "", failure(contract.Runtime)
 	}
 	_, readErr := io.ReadFull(file, header[:])
-	file.Close()
+	if err := file.Close(); err != nil {
+		return "", failure(contract.Runtime)
+	}
 	walMode := readErr == nil && header[18] == 2 && header[19] == 2
 	if before[1] != nil && before[1].Size() > 0 {
 		if !walMode {

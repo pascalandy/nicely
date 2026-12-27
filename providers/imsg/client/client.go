@@ -105,7 +105,7 @@ func (c Client) run(ctx context.Context, call provider.Call, name string, args .
 	return end.Stdout, nil
 }
 
-func (c Client) Read(ctx context.Context, call provider.Call) (Result, *Failure) {
+func (c Client) Read(ctx context.Context, call provider.Call) (result Result, problem *Failure) {
 	r, f := prepare(call)
 	if f != nil {
 		return Result{}, f
@@ -119,7 +119,11 @@ func (c Client) Read(ctx context.Context, call provider.Call) (Result, *Failure)
 	if err != nil {
 		return Result{}, failure(contract.Runtime)
 	}
-	defer os.RemoveAll(dir)
+	defer func() {
+		if err := os.RemoveAll(dir); err != nil && problem == nil {
+			result, problem = Result{}, failure(contract.Runtime)
+		}
+	}()
 	r.DB, f = c.snapshot(ctx, call, r.DB, dir)
 	if f != nil {
 		return Result{}, f

@@ -29,13 +29,17 @@ func (s walSum) matches(raw []byte) bool {
 
 // Recovery silently stops at an invalid frame. Validate the private copy
 // before SQLite can checkpoint a prefix and discard the rest.
-func validateWAL(path string, size int64, base [20]byte) *Failure {
+func validateWAL(path string, size int64, base [20]byte) (problem *Failure) {
 	bad := failure("IMSG_CORRUPT")
 	file, err := os.Open(path)
 	if err != nil {
 		return failure(contract.Runtime)
 	}
-	defer file.Close()
+	defer func() {
+		if err := file.Close(); err != nil && problem == nil {
+			problem = failure(contract.Runtime)
+		}
+	}()
 	var h [32]byte
 	if _, err := io.ReadFull(file, h[:]); err != nil {
 		return bad
