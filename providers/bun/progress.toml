@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
-selection_sha256 = "7c53ef30b6f913c2f28290b836c8588edc7237b425b7678cc785624c9d9eaab4"
+selection_sha256 = "47dd1945e7b22ef5d03e29c1ade4be194591160e918fce750c4ec2561f663d27"
 
 [[jobs]]
 id = "build"
@@ -151,7 +151,8 @@ id = "upgrade"
 source = "upgrade"
 flags = []
 status = "out-of-scope"
-reason = "tool-upkeep"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[jobs]]
 id = "completions"

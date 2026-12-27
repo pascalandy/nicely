@@ -99,7 +99,8 @@ depends_on = []
 id = "upgrade"
 class = "command"
 depends_on = []
-reason = "tool-upkeep"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 
 [[jobs]]
 id = "completions"

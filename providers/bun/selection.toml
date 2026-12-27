@@ -1,8 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "25adf124a9d38802af51f7986329f6f2d04615fc9107c78b45368c3a47752ca5"
-previous_sha256 = "5dc3399bafeb7a3b59c916fea8430c2c0cc12c647800f0447e4b742a37b8e24c"
-approval = "nicely ; oui, ajouter toute fonction écartée à tort qui marche avec une source locale, si elle est prouvée et approuvée par Neon (95 %)"
+inventory_sha256 = "f9d57c5740f1e51f7a5f65b20e545028b43ffb50af99fda0953b16d7fd6cb85b"
+previous_sha256 = "7c53ef30b6f913c2f28290b836c8588edc7237b425b7678cc785624c9d9eaab4"
+approval = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
 request = "bun build for this machine, pm ls and pm pack. Leave out install, add, remove, update, outdated, audit, publishing, global installs, servers, builds for another system, running code and upgrade"
 
 [[waves]]
