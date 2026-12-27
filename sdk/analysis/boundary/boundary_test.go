@@ -2,6 +2,7 @@ package boundary
 
 import (
 	"go/types"
+	"io/fs"
 	"maps"
 	"path/filepath"
 	"testing"
@@ -16,7 +17,13 @@ func TestBoundary(t *testing.T) {
 
 // A string slice can carry a whole environment, regardless of the parameter name.
 func TestSDKEnvironmentInputs(t *testing.T) {
-	pkgs, err := packages.Load(&packages.Config{Mode: packages.LoadAllSyntax, Dir: filepath.Join("..", "..", "..")}, "./sdk/...")
+	root := filepath.Join("..", "..", "..")
+	// packages.Load reads the SDK in another process, which the Go test cache cannot see.
+	// Reading each folder here makes a new or changed file run this test again.
+	if err := filepath.WalkDir(filepath.Join(root, "sdk"), func(_ string, _ fs.DirEntry, err error) error { return err }); err != nil {
+		t.Fatal(err)
+	}
+	pkgs, err := packages.Load(&packages.Config{Mode: packages.LoadAllSyntax, Dir: root}, "./sdk/...")
 	if err != nil {
 		t.Fatal(err)
 	}
