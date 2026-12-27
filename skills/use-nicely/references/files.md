@@ -7,6 +7,7 @@
 | `duf` | Show free disk space, inodes, and mounts. |
 | `dust` | Find what takes disk space, the largest files and folders, file types, file counts, and newest times. |
 | `fd` | Find files by name, type, size, or date. |
+| `file` | Identify file types, encodings, extensions and Apple codes, inspect trusted compressed files, or calculate and verify SHA-256 checksums. |
 | `jdupes` | Group duplicate files or list unique files. Share extents, link or split copies, or maintain hash databases. |
 | `ncdu` | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export. |
 | `rename` | Rename, copy, or link many files by one rule for their names. Linux only. |

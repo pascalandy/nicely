@@ -1,0 +1,270 @@
+{
+  "Fixtures": {
+    "sample": "aGVsbG8K",
+    "sample.gz": "H4sIAAAAAAAAA8tIzcnJ5wIAIDA6NgYAAAA=",
+    "sums": "NTg5MWI1YjUyMmQ1ZGYwODZkMGZmMGIxMTBmYmQ5ZDIxYmI0ZmM3MTYzYWYzNGQwODI4NmEyZTg0NmY2YmUwMyAgc2FtcGxlCg==",
+    "changed": "amVsbG8K",
+    "wrong": "NTg5MWI1YjUyMmQ1ZGYwODZkMGZmMGIxMTBmYmQ5ZDIxYmI0ZmM3MTYzYWYzNGQwODI4NmEyZTg0NmY2YmUwMyAgY2hhbmdlZAo=",
+    "invalid": "YmFkCg==",
+    "pair": "NTg5MWI1YjUyMmQ1ZGYwODZkMGZmMGIxMTBmYmQ5ZDIxYmI0ZmM3MTYzYWYzNGQwODI4NmEyZTg0NmY2YmUwMyAgc2FtcGxlCjU4OTFiNWI1MjJkNWRmMDg2ZDBmZjBiMTEwZmJkOWQyMWJiNGZjNzE2M2FmMzRkMDgyODZhMmU4NDZmNmJlMDMgIHNhbXBsZQo=",
+    "tiny.gif": "R0lGODlhAQABAAAAADs=",
+    "ok.bz2": "QlpoOTFBWSZTWZPCqjsAA2XRgAAQQAAvp9xgMACwFMmJkGRgmqpMTQMaIUyYmQZGbUOKG1DFDeh3QyobUNaHihlQ0qGdDOh8ob0NKHVDWhioc0i4oZUOaHFDFDWodUOqHuhiod0PtQzoZ0MUP4u5IpwoSEnhVR2A",
+    "ok.xz": "/Td6WFoAAATm1rRGAgAhARYAAAB0L+Wj4AoTAD5dADeciKwvO3PgXlbjDia4+txa1pmZI+4mDQutXqNNcm7BgMuG6sC5hcF+3crlJWqaL2YiCfJwxUX0Qg7ImooAAAAAth1aqMZt1j8AAVqUFAAAAFS+vZWxxGf7AgAAAAAEWVo=",
+    "trunc_tail.gz": "H4sIAAAAAAAC/+3KsQ2AMAwEwJ4pvBoCB1lK/JHtArYPc0Rf3yFu8zM+KX1LurlKQ8iFMUMzDf5LlvlzgJWVlZWVlZWVdc+6AA8tUdo=",
+    "trunc_tail.bz2": "QlpoOTFBWSZTWZPCqjsAA2XRgAAQQAAvp9xgMACwFMmJkGRgmqpMTQMaIUyYmQZGbUOKG1DFDeh3QyobUNaHihlQ0qGdDOh8ob0NKHVDWhioc0i4oZUOaHFDFDWodUOqHuhiod0PtQzoZ0MUP4u5IpwoSEk=",
+    "trunc_tail.xz": "/Td6WFoAAATm1rRGAgAhARYAAAB0L+Wj4AoTAD5dADeciKwvO3PgXlbjDia4+txa1pmZI+4mDQutXqNNcm7BgMuG6sC5hcF+3crlJWqaL2YiCfJwxUX0Qg7ImooAAAAAth1aqMZt1j8AAVqUFAAAAFS+vZWxxGf7AgAAAA=="
+  },
+  "Cases": [
+    {
+      "ID": "file",
+      "Assertions": [
+        {
+          "Job": "identify",
+          "ID": "identify",
+          "Args": [
+            "identify",
+            "tiny.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 34
+            }
+          }
+        },
+        {
+          "Job": "mime",
+          "ID": "mime",
+          "Args": [
+            "mime",
+            "tiny.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 9
+            }
+          }
+        },
+        {
+          "Job": "encoding",
+          "ID": "encoding",
+          "Args": [
+            "encoding",
+            "tiny.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 6
+            }
+          }
+        },
+        {
+          "Job": "extensions",
+          "ID": "extensions",
+          "Args": [
+            "extensions",
+            "tiny.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 3
+            }
+          }
+        },
+        {
+          "Job": "inside",
+          "ID": "inside",
+          "Args": [
+            "inside",
+            "sample.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 73
+            }
+          }
+        },
+        {
+          "Job": "apple",
+          "ID": "apple",
+          "Args": [
+            "apple",
+            "tiny.gif",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 8
+            }
+          }
+        },
+        {
+          "Job": "sum",
+          "ID": "sum",
+          "Args": [
+            "sum",
+            "sample",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 64
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check",
+          "Args": [
+            "check",
+            "sums",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "matched": 1
+            }
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "wrong",
+          "Args": [
+            "check",
+            "wrong",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "FILE_MISMATCH"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "invalid",
+          "Args": [
+            "check",
+            "invalid",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FILE_LIST"
+          }
+        },
+        {
+          "Job": "identify",
+          "ID": "missing",
+          "Args": [
+            "identify",
+            "missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FILE_INPUT"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "pair",
+          "Args": [
+            "check",
+            "pair",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "matched": 2
+            }
+          }
+        },
+        {
+          "Job": "extensions",
+          "ID": "gzip-extensions",
+          "Args": [
+            "extensions",
+            "sample.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 60
+            }
+          }
+        },
+        {
+          "Job": "inside",
+          "ID": "damaged-gz",
+          "Args": [
+            "inside",
+            "trunc_tail.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FILE_INPUT"
+          }
+        },
+        {
+          "Job": "inside",
+          "ID": "damaged-bz2",
+          "Args": [
+            "inside",
+            "trunc_tail.bz2",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FILE_INPUT"
+          }
+        },
+        {
+          "Job": "inside",
+          "ID": "damaged-xz",
+          "Args": [
+            "inside",
+            "trunc_tail.xz",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "FILE_INPUT"
+          }
+        },
+        {
+          "Job": "inside",
+          "ID": "valid-bz2",
+          "Args": [
+            "inside",
+            "ok.bz2",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 53
+            }
+          }
+        },
+        {
+          "Job": "inside",
+          "ID": "valid-xz",
+          "Args": [
+            "inside",
+            "ok.xz",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "result_bytes": 47
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

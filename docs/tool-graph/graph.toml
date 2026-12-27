@@ -2149,10 +2149,12 @@ with = "pacman"
 command = "sudo pacman -S plocate"
 
 [tool."file and sha256sum"]
-kind = "os"
+kind = "cli"
+executable = "file"
 collections = ["file"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "file"
 access = "open"
 
 [tool."open and xdg-open"]

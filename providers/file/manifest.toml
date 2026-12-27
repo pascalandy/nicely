@@ -1,0 +1,185 @@
+format_version = 1
+contract_version = 1
+domain = "file"
+
+[programs.file]
+version = "5.41"
+probe = ["--version"]
+install = { brew = ["brew", "install", "file"], pacman = ["sudo", "pacman", "-S", "file"] }
+
+[programs.sha256sum]
+version = "9.12"
+probe = ["--version"]
+install = { brew = ["brew", "install", "coreutils"], pacman = ["sudo", "pacman", "-S", "coreutils"] }
+
+[programs.gzip]
+version = "1.15"
+probe = ["--version"]
+install = { brew = ["brew", "install", "gzip"], pacman = ["sudo", "pacman", "-S", "gzip"] }
+
+[programs.bzip2]
+version = "1.0.8"
+probe = ["--version"]
+install = { brew = ["brew", "install", "bzip2"], pacman = ["sudo", "pacman", "-S", "bzip2"] }
+
+[programs.xz]
+version = "5.8.5"
+probe = ["--version"]
+install = { brew = ["brew", "install", "xz"], pacman = ["sudo", "pacman", "-S", "xz"] }
+
+[[errors]]
+code = "FILE_INPUT"
+exit = 2
+
+[[errors]]
+code = "FILE_LIST"
+exit = 2
+commands = ["file check"]
+modes = ["run"]
+
+[[errors]]
+code = "FILE_MISMATCH"
+exit = 1
+commands = ["file check"]
+modes = ["run"]
+
+[[commands]]
+path = "file"
+summary = "file.summary"
+examples = ["ncly file mime sample", "ncly file check sums"]
+
+[[commands]]
+path = "file identify"
+summary = "file.identify"
+examples = ["ncly file identify sample"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["file"] }
+args = [{ name = "input", required = true, summary = "file.arg" }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "identify", "result_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+identify = { type = "string" }
+result_bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "file mime"
+summary = "file.mime"
+examples = ["ncly file mime sample"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["file"] }
+args = [{ name = "input", required = true, summary = "file.arg" }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "mime", "result_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+mime = { type = "string" }
+result_bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "file encoding"
+summary = "file.encoding"
+examples = ["ncly file encoding sample"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["file"] }
+args = [{ name = "input", required = true, summary = "file.arg" }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "encoding", "result_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+encoding = { type = "string" }
+result_bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "file extensions"
+summary = "file.extensions"
+examples = ["ncly file extensions sample"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["file"] }
+args = [{ name = "input", required = true, summary = "file.arg" }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "extensions", "result_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+extensions = { type = "string" }
+result_bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "file inside"
+summary = "file.inside"
+examples = ["ncly file inside sample.gz"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["file", "gzip", "bzip2", "xz"] }
+args = [{ name = "input", required = true, summary = "file.arg" }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "inside", "result_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+inside = { type = "string" }
+result_bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "file apple"
+summary = "file.apple"
+examples = ["ncly file apple sample"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["file"] }
+args = [{ name = "input", required = true, summary = "file.arg" }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "apple", "result_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+apple = { type = "string" }
+result_bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "file sum"
+summary = "file.sum"
+examples = ["ncly file sum sample"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sha256sum"] }
+args = [{ name = "input", required = true, summary = "file.arg" }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "sum", "result_bytes"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+sum = { type = "string" }
+result_bytes = { type = "integer", minimum = 1 }
+
+[[commands]]
+path = "file check"
+summary = "file.check"
+examples = ["ncly file check sums"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["sha256sum"] }
+args = [{ name = "input", required = true, summary = "file.arg" }]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "check", "matched"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+check = { type = "string" }
+matched = { type = "integer", minimum = 1 }

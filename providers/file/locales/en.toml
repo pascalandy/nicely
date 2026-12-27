@@ -1,0 +1,67 @@
+["file.summary"]
+description = "File inspection summary message"
+other = "Identify local files and verify SHA-256 checksums"
+
+["file.arg"]
+description = "File inspection arg message"
+other = "Path to a readable regular file"
+
+["file.result"]
+description = "File inspection result message"
+other = "{{.Value}}"
+
+["file.error.input"]
+description = "File inspection error.input message"
+other = "The input is unreadable or damaged."
+
+["file.hint.input"]
+description = "File inspection hint.input message"
+other = "Choose a readable regular file with intact compressed data if applicable."
+
+["file.error.list"]
+description = "File inspection error.list message"
+other = "The checksum list is malformed or a listed file is unreadable."
+
+["file.hint.list"]
+description = "File inspection hint.list message"
+other = "Check the list format and run from the directory containing the listed files."
+
+["file.error.mismatch"]
+description = "File inspection error.mismatch message"
+other = "At least one SHA-256 checksum differs."
+
+["file.hint.mismatch"]
+description = "File inspection hint.mismatch message"
+other = "Compare the files with a trusted copy before using them."
+
+["file.identify"]
+description = "File inspection identify message"
+other = "Describe a file by its contents"
+
+["file.mime"]
+description = "File inspection mime message"
+other = "Read the MIME type"
+
+["file.encoding"]
+description = "File inspection encoding message"
+other = "Read the character encoding"
+
+["file.extensions"]
+description = "File inspection extensions message"
+other = "List likely filename extensions"
+
+["file.inside"]
+description = "File inspection inside message"
+other = "Inspect trusted compressed data with the file syscall sandbox disabled"
+
+["file.apple"]
+description = "File inspection apple message"
+other = "Read Apple creator and type codes"
+
+["file.sum"]
+description = "File inspection sum message"
+other = "Compute a SHA-256 digest"
+
+["file.check"]
+description = "File inspection check message"
+other = "Verify a trusted SHA-256 list against files in the current directory"

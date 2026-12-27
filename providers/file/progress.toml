@@ -1,0 +1,149 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "bb282e34d75535a31b4af732a7fe3d7963c445cf3e55f805b2674ef8c03c27a7"
+
+[[jobs]]
+id = "identify"
+source = "file"
+flags = []
+class = "command"
+wave = 1
+command = "file identify"
+status = "tested"
+tool_version = "5.48"
+evidence = "providers/file/live.json:22"
+owner = "codex"
+
+[[jobs]]
+id = "mime"
+source = "file"
+flags = ["--mime-type"]
+class = "command"
+wave = 1
+command = "file mime"
+status = "tested"
+tool_version = "5.48"
+evidence = "providers/file/live.json:36"
+owner = "codex"
+
+[[jobs]]
+id = "encoding"
+source = "file"
+flags = ["--mime-encoding"]
+class = "command"
+wave = 1
+command = "file encoding"
+status = "tested"
+tool_version = "5.48"
+evidence = "providers/file/live.json:50"
+owner = "codex"
+
+[[jobs]]
+id = "extensions"
+source = "file"
+flags = ["--extension"]
+class = "command"
+wave = 1
+command = "file extensions"
+status = "tested"
+tool_version = "5.48"
+evidence = "providers/file/live.json:64"
+owner = "codex"
+
+[[jobs]]
+id = "inside"
+source = "file"
+flags = ["-z"]
+class = "command"
+wave = 1
+command = "file inside"
+status = "tested"
+tool_version = "5.48"
+evidence = "providers/file/live.json:78"
+owner = "codex"
+
+[[jobs]]
+id = "apple"
+source = "file"
+flags = ["--apple"]
+class = "command"
+wave = 1
+command = "file apple"
+status = "tested"
+tool_version = "5.48"
+evidence = "providers/file/live.json:92"
+owner = "codex"
+
+[[jobs]]
+id = "compile"
+source = "file"
+flags = ["-C"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug-magic"
+source = "file"
+flags = ["-c"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-magic"
+source = "file"
+flags = ["-l"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "file-help"
+source = "file"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "file-version"
+source = "file"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sum"
+source = "sha256sum"
+flags = []
+class = "command"
+wave = 1
+command = "file sum"
+status = "tested"
+tool_version = "5.48"
+evidence = "providers/file/live.json:106"
+owner = "codex"
+
+[[jobs]]
+id = "check"
+source = "sha256sum"
+flags = ["-c"]
+class = "command"
+wave = 1
+command = "file check"
+status = "tested"
+tool_version = "5.48"
+evidence = "providers/file/live.json:120"
+owner = "codex"
+
+[[jobs]]
+id = "sum-help"
+source = "sha256sum"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sum-version"
+source = "sha256sum"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

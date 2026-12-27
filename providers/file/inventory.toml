@@ -1,0 +1,257 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "file and sha256sum"
+executable = "file"
+public_name = "file"
+version = "5.48"
+
+[[programs]]
+executable = "sha256sum"
+version = "9.12"
+
+[[programs]]
+executable = "gzip"
+version = "1.15"
+
+[[programs]]
+executable = "bzip2"
+version = "1.0.8"
+
+[[programs]]
+executable = "xz"
+version = "5.8.5"
+
+[[sources]]
+id = "file-help"
+kind = "help"
+revision = "5.48"
+location = "sources/file.txt"
+sha256 = "4b1c041be0e3a3b501f394f20b4891d7a6b3781c5f5b45c43973fb250fed68e4"
+items = ["identify", "mime", "encoding", "extensions", "inside", "apple", "compile", "debug-magic", "list-magic", "file-help", "file-version"]
+
+[[sources]]
+id = "sha256sum-help"
+kind = "help"
+revision = "9.12"
+location = "sources/sum.txt"
+sha256 = "ada1e3a22a34206fa4cf9ef05c5a5cdd0433131ae38594a611ed4c9b28b26f85"
+items = ["sum", "check", "sum-help", "sum-version"]
+
+[[jobs]]
+id = "identify"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mime"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "encoding"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extensions"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "inside"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "apple"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "compile"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug-magic"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-magic"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "file-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "file-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sum"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sum-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sum-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "identify"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = []
+target = "result"
+job = "identify"
+
+[[coverage]]
+id = "mime"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["--mime-type"]
+target = "result"
+job = "mime"
+
+[[coverage]]
+id = "encoding"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["--mime-encoding"]
+target = "result"
+job = "encoding"
+
+[[coverage]]
+id = "extensions"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["--extension"]
+target = "result"
+job = "extensions"
+
+[[coverage]]
+id = "inside"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["-z"]
+target = "result"
+job = "inside"
+
+[[coverage]]
+id = "apple"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["--apple"]
+target = "result"
+job = "apple"
+
+[[coverage]]
+id = "compile"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["-C"]
+target = "exclusion"
+job = "compile"
+
+[[coverage]]
+id = "debug-magic"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["-c"]
+target = "exclusion"
+job = "debug-magic"
+
+[[coverage]]
+id = "list-magic"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["-l"]
+target = "exclusion"
+job = "list-magic"
+
+[[coverage]]
+id = "file-help"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["--help"]
+target = "exclusion"
+job = "file-help"
+
+[[coverage]]
+id = "file-version"
+source_id = "file-help"
+kind = "operation"
+source = "file"
+flags = ["--version"]
+target = "exclusion"
+job = "file-version"
+
+[[coverage]]
+id = "sum"
+source_id = "sha256sum-help"
+kind = "operation"
+source = "sha256sum"
+flags = []
+target = "result"
+job = "sum"
+
+[[coverage]]
+id = "check"
+source_id = "sha256sum-help"
+kind = "operation"
+source = "sha256sum"
+flags = ["-c"]
+target = "result"
+job = "check"
+
+[[coverage]]
+id = "sum-help"
+source_id = "sha256sum-help"
+kind = "operation"
+source = "sha256sum"
+flags = ["--help"]
+target = "exclusion"
+job = "sum-help"
+
+[[coverage]]
+id = "sum-version"
+source_id = "sha256sum-help"
+kind = "operation"
+source = "sha256sum"
+flags = ["--version"]
+target = "exclusion"
+job = "sum-version"

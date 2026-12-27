@@ -13,6 +13,7 @@ This page is part of [First-party providers](../providers.md).
 | `duf` | external | `duf` | none | none | Show the space and inodes of mounted filesystems, and list mounts with their options | Distilled; verified with `just distill verify` |
 | `dust` | external | `dust` | none | none | Find what takes disk space, the largest files and folders, file types, file counts, and newest times | Distilled; verified with `just distill verify` |
 | `fd` | external | `fd` | none | none | Find local files and folders, list their details, and print their paths through a template | Distilled; verified with `just distill verify` |
+| `file` | external | `bzip2`, `file`, `gzip`, `sha256sum`, `xz` | none | none | Identify files, inspect compressed content, and compute and verify SHA-256 checksums | Distilled; verified with `just distill verify` |
 | `jdupes` | external | `jdupes` | none | none | Find duplicates, share extents, link or split files and manage hash databases | Eleven jobs verified. Deletion needs SDK trash support (COR-629). The verifier rejects symbolic links in output trees |
 | `ncdu` | external | `ncdu` | none | none | Save the disk usage of a folder as a JSON export, and check, sum up, or compress such an export | Distilled; verified with `just distill verify` |
 | `rename` | external | `perl-rename` | none | none | Rename, copy, or link many files by one rule for their names. Linux only | Distilled; verified with `just distill verify` |

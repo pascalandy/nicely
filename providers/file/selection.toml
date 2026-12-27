@@ -1,0 +1,11 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "e8689923aa2dc4ecbd8bac663ee5254d47ea3d80e5aae021f4571f7b733a1084"
+previous_sha256 = "8cbaff12a6c9a7f0e4a0eb3c43762f0506eb0277364bc8ac3bd000d745584864"
+approval = "Pascal: « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » Alfred rule 1, subject to Neon approval: complete the frozen list with gzip, bzip2 and xz for inside without removing any job."
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["identify", "mime", "encoding", "extensions", "inside", "apple", "sum", "check"]

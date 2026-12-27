@@ -1,0 +1,45 @@
+[[facts]]
+kind = "sourced"
+statement = "Identify one file by description, MIME type, encoding, extensions, Apple codes or compressed content. Combined MIME and uncompress reporting variants use the same underlying results. Magic database debugging, listing and compilation maintain the installation. No batch, formatting, magic overrides or tuning options are exposed. Only inside disables the syscall sandbox with -S to allow decompression. Use trusted inputs."
+source = "sources/file.txt"
+revision = "5.48"
+read = "Full --help output"
+
+[[facts]]
+kind = "sourced"
+statement = "Compute SHA-256 or check a list. Text, binary, tag, delimiters and reporting switches are formatting or tuning. Require GNU coreutils on macOS. Use strict checks to reject malformed rows. No account, network or writes. Parse C locale output and reject unexpected formats."
+source = "sources/sum.txt"
+revision = "9.12"
+read = "Full --help output"
+
+[[experiments]]
+command = "file -S -zb sample.gz"
+result = "ASCII text followed by gzip metadata, exit 0"
+
+[[experiments]]
+command = "sha256sum -c sums"
+result = "sample: OK, then sample: FAILED and exit 1 with computed checksum did NOT match on stderr after changing one byte"
+
+[[experiments]]
+command = "sha256sum --strict -c LIST"
+result = "Exit 1 for a bad list (no properly formatted checksum lines found), a good row plus a bad row (improperly formatted), or an absent input (could not be read). Successful rows end in : OK."
+
+[[experiments]]
+command = "file -E -L -b -S -z -- sample.gz"
+result = "ASCII text (gzip compressed data, from Unix, original size modulo 2^32 6). Without compression the plain description remains. Free-form output is kept as text. Never infer a type from a filename."
+
+[[experiments]]
+command = "file -zb sample.gz and file -S -zb damaged-stream"
+result = "Without -S the output includes ERROR:[zlib: Fork is required to uncompress, but disabled]. With -S, damaged streams can print ERROR:[...] on stdout at exit 0 or look valid. The description samples a prefix without checking EOF or CRC. ZIP may invoke external gzip. MAGIC overrides the database, so clear it and POSIXLY_CORRECT."
+
+[[experiments]]
+command = "gzip -t -- input, bzip2 -t -- input, xz -t -- input"
+result = "Valid streams returned 0. Truncating the head, middle or tail or flipping a middle or tail byte returned 1 for gzip and xz and 2 for bzip2. Select by header and clear GZIP, BZIP, BZIP2, XZ_OPT and XZ_DEFAULTS."
+
+[[experiments]]
+command = "sha256sum --strict -c list_mismatch_and_missing"
+result = "Exit 1 with could not be read and did NOT match. Report the mismatch even when a row is unreadable or improperly formatted."
+
+[[experiments]]
+command = "gzip -t -- sample and bzip2 -t -- sample with garbage appended to a valid stream"
+result = "gzip exited 2 with decompression OK, trailing garbage ignored. bzip2 exited 0 with trailing garbage after EOF ignored. Both warnings on stderr mean the input contains unverified bytes."
