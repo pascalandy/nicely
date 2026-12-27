@@ -1,6 +1,6 @@
 [[facts]]
 kind = "sourced"
-statement = "Docling converts local documents with --from, --to and --output-file. Restrict input to DOCX, PPTX, XLSX, HTML, EPUB and CSV, disable image fetching and use placeholders. Leave tuning, batch handling, plugins and remote execution outside this interface."
+statement = "Docling converts local documents with --from, --to and --output-file. Use --fail-on partial to reject incomplete conversions. Restrict input to DOCX, PPTX, XLSX, HTML, EPUB and CSV, disable image fetching and use placeholders. Leave tuning, batch handling, plugins and remote execution outside this interface."
 source = "sources/help.txt"
 revision = "2.159.2"
 read = "Root and convert help, with trailing spaces removed"

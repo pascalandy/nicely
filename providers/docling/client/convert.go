@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"io/fs"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -26,13 +27,23 @@ func (j Conversion) Convert(ctx context.Context, c Client, dry bool) (int64, err
 		return 0, ErrUsage
 	}
 	out := platform.FileOutput{Path: j.Output}
-	if err := out.Check(); err != nil || dry {
-		return 0, err
+	if err := out.Check(); err != nil {
+		if errors.Is(err, fs.ErrExist) {
+			return 0, err
+		}
+		return 0, ErrUsage
 	}
-	return out.Publish(func(path string) error {
-		_, err := c.run(ctx, "convert", "--from", from, "--to", j.Format, "--html-image-fetch", "none", "--image-export-mode", "placeholder", "--no-enable-remote-services", "--no-allow-external-plugins", "--output-file", path, "--", platform.FileArg(j.Input))
+	if dry {
+		return 0, nil
+	}
+	size, err := out.Publish(func(path string) error {
+		_, err := c.run(ctx, "convert", "--fail-on", "partial", "--from", from, "--to", j.Format, "--html-image-fetch", "none", "--image-export-mode", "placeholder", "--no-enable-remote-services", "--no-allow-external-plugins", "--output-file", path, "--", platform.FileArg(j.Input))
 		return err
 	}, j.verify)
+	if err != nil && !errors.Is(err, fs.ErrExist) {
+		return 0, ErrRun
+	}
+	return size, err
 }
 
 func (j Conversion) verify(r io.Reader) error {

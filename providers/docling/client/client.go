@@ -33,10 +33,10 @@ type Client struct {
 func Open(ctx context.Context, req contract.Requirement) (Client, error) {
 	env := runner.Environ(os.Environ(), map[string]string{"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "NO_COLOR": "1", "COLUMNS": "160", "PYTHONPATH": "", "PYTHONUTF8": "1"})
 	check, err := runner.CheckProgram(ctx, "docling", req, env, 90*time.Second)
-	if err != nil || check.Verdict == runner.ProgramTimedOut {
+	if err != nil {
 		return Client{}, ErrRun
 	}
-	if check.Failed() {
+	if check.Failed() || check.Verdict == runner.ProgramTimedOut {
 		return Client{}, ErrMissing
 	}
 	return Client{check.Path, env}, nil

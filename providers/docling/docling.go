@@ -97,7 +97,7 @@ func failure(ctx context.Context, call provider.Call, err error) contract.Outcom
 		code, key = "DOCLING_INVALID_INPUT", "invalid"
 	case errors.Is(err, fs.ErrExist):
 		code, key = "DOCLING_OUTPUT_EXISTS", "exists"
-	case errors.Is(err, client.ErrUsage), errors.Is(err, fs.ErrNotExist), errors.Is(err, fs.ErrPermission), errors.Is(err, fs.ErrInvalid):
+	case errors.Is(err, client.ErrUsage):
 		code, key = contract.UsageInvalid, "usage"
 	}
 	return provider.Fail(call, code, "docling.error."+key, "docling.hint."+key, nil)
