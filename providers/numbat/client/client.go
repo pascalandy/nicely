@@ -26,6 +26,7 @@ type Result struct {
 	Text   string
 	Number *float64
 	Digits int
+	Lines  int
 }
 
 func arguments(call provider.Call) ([]string, bool) {
@@ -103,17 +104,25 @@ func scratch(call provider.Call) (Result, *contract.Outcome) {
 }
 
 // sources/probes.txt records the interpreter's exit 1 diagnostics.
-var diagnostics = []string{"error: while parsing", "error: while type checking", "error: runtime error", "error: while resolving imports in"}
+var diagnostics = []string{"error: while parsing", "error: while type checking", "error: runtime error", "error: while resolving imports in", "error: Assertion failed", "error: Could not solve the following constraints:"}
 
 func failure(call provider.Call, end wrap.Ended) *contract.Outcome {
-	for _, prefix := range diagnostics {
-		if end.Exit == 1 && bytes.HasPrefix(end.Stderr, []byte(prefix+"\n")) {
-			out := provider.Fail(call, Invalid, "numbat.invalid", "numbat.fix", map[string]any{"Detail": provider.Display(strings.TrimSpace(string(end.Stderr)))})
-			return &out
-		}
+	if end.Exit == 1 && invalidInput(end.Stderr) {
+		out := provider.Fail(call, Invalid, "numbat.invalid", "numbat.fix", map[string]any{"Detail": provider.Display(strings.TrimSpace(string(end.Stderr)))})
+		return &out
 	}
 	out := end.Failed()
 	return &out
+}
+
+func invalidInput(stderr []byte) bool {
+	for _, prefix := range diagnostics {
+		if bytes.HasPrefix(stderr, []byte(prefix+"\n")) {
+			return true
+		}
+	}
+	return bytes.HasPrefix(stderr, []byte("Could not load source file '")) &&
+		bytes.HasSuffix(bytes.TrimSpace(stderr), []byte("': stream did not contain valid UTF-8"))
 }
 
 func readDefaults(path string, end wrap.Ended) (Result, *contract.Outcome) {
@@ -140,7 +149,7 @@ func decode(end wrap.Ended) (Result, *contract.Outcome) {
 		out := end.Malformed()
 		return Result{}, &out
 	}
-	result := Result{Text: strings.TrimSuffix(string(data), "\n")}
+	result := Result{Lines: bytes.Count(data, []byte{'\n'}), Text: strings.TrimSuffix(string(data), "\n")}
 	if n, err := strconv.ParseFloat(result.Text, 64); err == nil && !math.IsInf(n, 0) && !math.IsNaN(n) {
 		result.Number = &n
 	}

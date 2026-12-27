@@ -13,7 +13,7 @@ kind = "help"
 revision = "1.24.0"
 location = "sources/help.txt"
 sha256 = "72353eba0d92db85d660414e4a10babf569d73e09f59083937e0c3a1bc818418"
-items = ["evaluate", "run", "defaults", "repl", "inspect", "help", "version"]
+items = ["evaluate", "run", "defaults", "repl", "inspect", "help", "version", "then", "arg"]
 
 [[jobs]]
 id = "evaluate"
@@ -116,3 +116,25 @@ source = "numbat"
 flags = ["--version"]
 target = "exclusion"
 job = "version"
+
+[[coverage]]
+id = "then"
+source_id = "help"
+kind = "flag"
+source = "numbat"
+flags = ["--expression"]
+target = "parameter"
+job = "evaluate"
+name = "then"
+assertion = "sequence"
+
+[[coverage]]
+id = "arg"
+source_id = "help"
+kind = "flag"
+source = "numbat"
+flags = []
+target = "parameter"
+job = "run"
+name = "arg"
+assertion = "arguments"

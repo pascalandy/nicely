@@ -64,3 +64,34 @@ error: while resolving imports in
 Interpreter stopped
 exit=1
 4
+error: Assertion failed
+  ┌─ <input:1>:1:8
+  │
+1 │ assert(false)
+  │        ^^^^^ assertion failed
+
+help: Backtrace:
+ = 0: assert(false)
+   	at <main> - <input:1>:1:0
+
+Interpreter stopped
+Could not load source file 'bad.nbt': stream did not contain valid UTF-8
+error: while type checking
+  ┌─ <input:1>:1:1
+  │
+1 │ "a" + "b"
+  │ ^^^ Expected dimension type, got String instead
+
+Interpreter stopped
+error: Could not solve the following constraints:
+  String: DType
+  String: DType
+
+  ┌─ <input:1>:1:1
+  │
+1 │ head(args()) + head(args())
+  │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^ type error in this statement
+  │
+  = Consider adding type annotations to get more precise error messages.
+
+Interpreter stopped

@@ -4,7 +4,6 @@ package numbat
 import (
 	"context"
 	"embed"
-	"strings"
 
 	"github.com/pascalandy/nicely/providers/numbat/client"
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -33,16 +32,12 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	if result.Digits > 0 {
 		data["significant_digits"] = result.Digits
 	} else {
-		lines := 0
-		if result.Text != "" {
-			lines = 1 + strings.Count(result.Text, "\n")
-		}
-		data["lines"] = lines
+		data["lines"] = result.Lines
 		if result.Number != nil {
 			data["number"] = *result.Number
 		}
 	}
-	if result.Text != "" {
+	if result.Lines > 0 || result.Digits > 0 {
 		provider.PrintLine(call, result.Text)
 	}
 	return contract.Outcome{Data: data}

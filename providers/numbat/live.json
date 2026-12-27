@@ -1,8 +1,9 @@
 {
   "Fixtures": {
     "trip.nbt": "bGV0IHNwZWVkID0gMyBtL3MKc3BlZWQgKiA0IHMgLyBtCg==",
-    "args.nbt": "bGVuKGFyZ3MoKSkK",
-    "bad.nbt": "MisK"
+    "args.nbt": "bGV0IHhzID0gcmV2ZXJzZShhcmdzKCkpCmFzc2VydF9lcShoZWFkKHRhaWwoeHMpKSwgImEiKQphc3NlcnRfZXEoaGVhZCh4cyksICJiIikKbGVuKGFyZ3MoKSkK",
+    "bad.nbt": "MisK",
+    "binary.nbt": "//4="
   },
   "Cases": [
     {
@@ -120,6 +121,59 @@
           "Expected": {
             "Fields": {
               "significant_digits": 6
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "invalid-utf8",
+          "Args": [
+            "run",
+            "binary.nbt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NUMBAT_INVALID_CODE"
+          }
+        },
+        {
+          "Job": "evaluate",
+          "ID": "assertion",
+          "Args": [
+            "evaluate",
+            "assert(false)",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NUMBAT_INVALID_CODE"
+          }
+        },
+        {
+          "Job": "evaluate",
+          "ID": "constraints",
+          "Args": [
+            "evaluate",
+            "head(args()) + head(args())",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "NUMBAT_INVALID_CODE"
+          }
+        },
+        {
+          "Job": "evaluate",
+          "ID": "blank-line",
+          "Args": [
+            "evaluate",
+            "print(\"\")",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "lines": 1
             }
           }
         }

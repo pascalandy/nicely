@@ -72,6 +72,8 @@ func TestRefusals(t *testing.T) {
 		{"type", "evaluate", "1 m + 2 s", "echo 'error: while type checking' >&2; exit 1", "NUMBAT_INVALID_CODE", 2},
 		{"division", "evaluate", "1/0", "echo 'error: runtime error' >&2; exit 1", "NUMBAT_INVALID_CODE", 2},
 		{"module", "evaluate", "use bad", "echo 'error: while resolving imports in' >&2; exit 1", "NUMBAT_INVALID_CODE", 2},
+		{"assertion", "evaluate", "assert(false)", "echo 'error: Assertion failed' >&2; exit 1", "NUMBAT_INVALID_CODE", 2},
+		{"constraints", "evaluate", "a+b", "echo 'error: Could not solve the following constraints:' >&2; exit 1", "NUMBAT_INVALID_CODE", 2},
 		{"unknown", "evaluate", "1", "exit 1", contract.Runtime, 1},
 		{"truncated", "evaluate", "1", "printf 1", contract.Runtime, 1},
 		{"binary", "evaluate", "1", "printf '\\377\\n'", contract.Runtime, 1},
@@ -110,12 +112,39 @@ func TestScript(t *testing.T) {
 	if err := os.WriteFile("-trip.nbt", []byte("2 km -> m"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	fake(t, `[ "$6" = -- ] && [ "$7" = ./-trip.nbt ] && [ "$8" = --generate-config ] || exit 3
-echo '2000 m'`)
-	out := handle(t.Context(), provider.Call{Path: "numbat run", Args: []string{"-trip.nbt"}, Lists: map[string][]string{"arg": {"--generate-config"}}, Printer: testPrinter(t)})
-	data, _ := out.Data.(map[string]any)
-	if data["output"] != "2000 m" || data["number"] != nil {
-		t.Fatal(out)
+	if err := os.MkdirAll("real/sub", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("real/sub", "sym"); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile("real/trip.nbt", []byte("2 km -> m"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	fake(t, `[ "$6" = -- ] && [ "$8" = --generate-config ] || exit 3
+case "$7" in ./-trip.nbt|sym/../trip.nbt) echo '2000 m';; *) exit 4;; esac`)
+	for _, path := range []string{"-trip.nbt", "sym/../trip.nbt"} {
+		for _, mode := range []bool{false, true} {
+			out := handle(t.Context(), provider.Call{Path: "numbat run", Args: []string{path}, Lists: map[string][]string{"arg": {"--generate-config"}}, Printer: testPrinter(t), JSON: mode})
+			data, _ := out.Data.(map[string]any)
+			if data["output"] != "2000 m" || data["number"] != nil {
+				t.Fatal(out)
+			}
+		}
+	}
+}
+
+func TestInvalidEncoding(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "bad.nbt")
+	if err := os.WriteFile(path, []byte{0xff}, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	fake(t, `echo "Could not load source file '$7': stream did not contain valid UTF-8" >&2; exit 1`)
+	for _, mode := range []bool{false, true} {
+		out := handle(t.Context(), provider.Call{Path: "numbat run", Args: []string{path}, Printer: testPrinter(t), JSON: mode})
+		if v := registry(t).Decide(out); v.Lead != "NUMBAT_INVALID_CODE" || v.Exit != 2 {
+			t.Fatal(v)
+		}
 	}
 }
 
