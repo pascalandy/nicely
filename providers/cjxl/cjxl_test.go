@@ -66,6 +66,19 @@ func TestRefusesInBothModes(t *testing.T) {
 	}
 }
 
+func TestDecoderOutsidePath(t *testing.T) {
+	tools(t, saves, gray)
+	bin := t.TempDir()
+	if err := os.Symlink(filepath.Join(os.Getenv("PATH"), "cjxl"), filepath.Join(bin, "cjxl")); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+	dir := t.TempDir()
+	in := writeImage(t, filepath.Join(dir, "in.png"))
+	providertest.Refuses(t, Provider, call(t, "encode", nil, in, filepath.Join(dir, "out.jxl")),
+		contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, dir)
+}
+
 func TestBenchmarkRefuses(t *testing.T) {
 	in := writeImage(t, filepath.Join(t.TempDir(), "in.png"))
 	tools(t, "", "")

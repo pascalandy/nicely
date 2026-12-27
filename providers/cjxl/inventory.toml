@@ -7,6 +7,10 @@ executable = "cjxl"
 public_name = "cjxl"
 version = "0.13.0"
 
+[[programs]]
+executable = "djxl"
+version = "0.13.0"
+
 [[sources]]
 id = "cjxl-help"
 kind = "help"

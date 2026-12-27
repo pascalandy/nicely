@@ -9,7 +9,6 @@ import (
 	"io"
 	"io/fs"
 	"os"
-	"path/filepath"
 	"strconv"
 
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -82,16 +81,9 @@ func (c Client) program(name, input string, args []string) wrap.Program {
 	return wrap.Program{Name: name, Args: args, Env: map[string]string{"LC_ALL": "C"}, Manifest: c.Manifest, Input: input}
 }
 
-// decoder finds djxl beside cjxl first, because one package installs both.
-func (c Client) decoder(input, encoder string, args []string, stdout io.Writer) wrap.Program {
+func (c Client) decoder(input string, args []string, stdout io.Writer) wrap.Program {
 	p := c.program("djxl", input, args)
 	p.Stdout = stdout
-	if real, err := filepath.EvalSymlinks(encoder); err == nil {
-		dir := filepath.Dir(real)
-		if info, err := os.Stat(filepath.Join(dir, "djxl")); err == nil && info.Mode().IsRegular() {
-			p.Env["PATH"] = dir + string(os.PathListSeparator) + os.Getenv("PATH")
-		}
-	}
 	return p
 }
 
@@ -103,12 +95,12 @@ func exec(ctx context.Context, call provider.Call, p wrap.Program) (wrap.Ended, 
 	return ended, nil
 }
 
-func (c Client) check(ctx context.Context, call provider.Call, p wrap.Program) (string, error) {
-	found, problem := wrap.Check(ctx, call, p)
+func (c Client) check(ctx context.Context, call provider.Call, p wrap.Program) error {
+	_, problem := wrap.Check(ctx, call, p)
 	if problem != nil {
-		return "", &WrapError{Outcome: *problem}
+		return &WrapError{Outcome: *problem}
 	}
-	return found.Path, nil
+	return nil
 }
 
 func checkInput(path string) (media, error) {
@@ -119,7 +111,7 @@ func checkInput(path string) (media, error) {
 }
 
 // verifier checks the staged file with djxl and completes the result.
-type verifier func(encoder, stage string, res *Result) error
+type verifier func(stage string, res *Result) error
 
 // Encode writes the pixels of one image as JPEG XL.
 func (c Client) Encode(ctx context.Context, call provider.Call, r Request) (Result, error) {
@@ -134,7 +126,7 @@ func (c Client) Encode(ctx context.Context, call provider.Call, r Request) (Resu
 	if r.Progressive {
 		args = append(args, "--progressive")
 	}
-	return c.write(ctx, call, r, args, func(encoder, stage string, res *Result) error {
+	return c.write(ctx, call, r, args, func(stage string, res *Result) error {
 		var want image.Image
 		if m.comparable && r.Tuning.lossless() {
 			// A PNG that only cjxl can read stays unverified, and the answer says so.
@@ -142,7 +134,7 @@ func (c Client) Encode(ctx context.Context, call provider.Call, r Request) (Resu
 				want = source
 			}
 		}
-		info, err := c.decode(ctx, call, r.Input, encoder, stage, want)
+		info, err := c.decode(ctx, call, r.Input, stage, want)
 		if err != nil {
 			return err
 		}
@@ -164,8 +156,8 @@ func (c Client) Transcode(ctx context.Context, call provider.Call, r Request) (R
 	if m.format != formatJPEG {
 		return Result{}, &InvalidMediaError{Path: r.Input}
 	}
-	return c.write(ctx, call, r, []string{"--lossless_jpeg=1"}, func(encoder, stage string, res *Result) error {
-		size, err := c.rebuild(ctx, call, r.Input, encoder, stage)
+	return c.write(ctx, call, r, []string{"--lossless_jpeg=1"}, func(stage string, res *Result) error {
+		size, err := c.rebuild(ctx, call, r.Input, stage)
 		if err != nil {
 			return err
 		}
@@ -206,11 +198,11 @@ func (c Client) write(ctx context.Context, call provider.Call, r Request, args [
 	if _, err := os.Lstat(r.Output); err == nil {
 		res.Overwrite = r.Force
 	}
-	encoder, err := c.check(ctx, call, c.program("cjxl", r.Input, nil))
+	err := c.check(ctx, call, c.program("cjxl", r.Input, nil))
 	if err != nil {
 		return Result{}, err
 	}
-	if _, err := c.check(ctx, call, c.decoder(r.Input, encoder, nil, nil)); err != nil {
+	if err := c.check(ctx, call, c.decoder(r.Input, nil, nil)); err != nil {
 		return Result{}, err
 	}
 	run := func(words ...string) error {
@@ -229,7 +221,7 @@ func (c Client) write(ctx context.Context, call provider.Call, r Request, args [
 		if err := run(platform.FileArg(r.Input), platform.FileArg(stage)); err != nil {
 			return err
 		}
-		return verify(encoder, stage, &res)
+		return verify(stage, &res)
 	}, checkSignature)
 	if err != nil {
 		return Result{}, mapOutput(r.Output, err)

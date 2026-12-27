@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "2f30315f5c8fb6e0b82d95b65d8fdf36a5a4c6be240c987fe28eb731ba244922"
+previous_sha256 = "ab7b87e9c5935cab281b86ce470bfb943f4bc8d1032c3c86ed1a08fad2efff63"
+approval = "Pascal: « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » Alfred proposed rule 1 (corriger une liste figée pour la rendre plus complète). Add djxl without removing any job, subject to Neon approval."
+inventory_sha256 = "c8719604a97a4cce85714363b8c2e893d300927be67bb29d69a800fdd5f3d02b"
 request = "all"
 
 [[waves]]

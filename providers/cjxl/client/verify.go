@@ -25,10 +25,10 @@ func checkSignature(r io.Reader) error {
 	return err
 }
 
-func (c Client) decode(ctx context.Context, call provider.Call, input, encoder, stage string, want image.Image) (decoded, error) {
+func (c Client) decode(ctx context.Context, call provider.Call, input, stage string, want image.Image) (decoded, error) {
 	reader := &pamReader{want: want}
 	args := []string{"--quiet", "--output_format=pam", "--output_frames", platform.FileArg(stage), "-"}
-	ended, err := exec(ctx, call, c.decoder(input, encoder, args, reader))
+	ended, err := exec(ctx, call, c.decoder(input, args, reader))
 	if err != nil {
 		return decoded{}, err
 	}
@@ -55,7 +55,7 @@ func (s *sameBytes) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
-func (c Client) rebuild(ctx context.Context, call provider.Call, input, encoder, stage string) (int64, error) {
+func (c Client) rebuild(ctx context.Context, call provider.Call, input, stage string) (int64, error) {
 	src, err := os.Open(input)
 	if err != nil {
 		return 0, err
@@ -63,7 +63,7 @@ func (c Client) rebuild(ctx context.Context, call provider.Call, input, encoder,
 	defer func() { _ = src.Close() }()
 	same := &sameBytes{src: src}
 	args := []string{"--quiet", "--output_format=jpeg", "--reconstruct_jpeg", platform.FileArg(stage), "-"}
-	ended, err := exec(ctx, call, c.decoder(input, encoder, args, same))
+	ended, err := exec(ctx, call, c.decoder(input, args, same))
 	if err != nil {
 		return 0, err
 	}
