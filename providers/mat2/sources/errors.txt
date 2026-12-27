@@ -1,0 +1,2 @@
+[-] something went wrong when processing bad.png: error while reading from input stream
+exit=0

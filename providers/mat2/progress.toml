@@ -1,0 +1,85 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "33de871851ca11b8db8989e376ab4394f235c600b9c4f34b3f6464aaec9c0f8e"
+
+[[jobs]]
+id = "clean"
+source = "mat2"
+flags = []
+class = "command"
+wave = 1
+command = "mat2 clean"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "lightweight"
+source = "mat2"
+flags = ["--lightweight"]
+class = "command"
+wave = 1
+command = "mat2 lightweight"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "inplace"
+source = "mat2"
+flags = ["--inplace"]
+class = "command"
+wave = 1
+command = "mat2 inplace"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "show"
+source = "mat2"
+flags = ["--show"]
+class = "command"
+wave = 1
+command = "mat2 show"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "formats"
+source = "mat2"
+flags = ["--list"]
+class = "command"
+wave = 1
+command = "mat2 formats"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "dependencies"
+source = "mat2"
+flags = ["--check-dependencies"]
+class = "command"
+wave = 1
+command = "mat2 dependencies"
+owner = "codex"
+status = "implemented"
+
+[[jobs]]
+id = "help"
+source = "mat2"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "mat2"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sandbox"
+source = "mat2"
+flags = ["--no-sandbox"]
+status = "out-of-scope"
+reason = "deprecated"

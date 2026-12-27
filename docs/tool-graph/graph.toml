@@ -2062,7 +2062,9 @@ command = "brew install rmlint"
 kind = "cli"
 collections = ["file"]
 evidence = "brew 1,370"
-status = "candidate"
+status = "distilled"
+provider = "mat2"
+access = "open"
 
 [tool.mat2.install.macos]
 with = "brew"

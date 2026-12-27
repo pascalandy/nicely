@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "4196297a4fb78ea25a103cc12564b0bde863a90a5a412cf7307987d72db5c106"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["clean", "lightweight", "inplace", "show", "formats", "dependencies"]

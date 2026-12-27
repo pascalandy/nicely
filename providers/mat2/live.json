@@ -1,0 +1,294 @@
+{
+  "Fixtures": {
+    "a.css": "Lyogc2VjcmV0ICovIGJvZHkgeyBjb2xvcjogcmVkOyB9",
+    "bad.png": "YmFk",
+    "dot.png": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAMAAAAoyzS7AAAAA1BMVEX/AAAZ4gk3AAAADXRFWHRBdXRob3IAc2FtcGxlRfjzwQAAAApJREFUeJxjYAAAAAIAAUivpHEAAAAASUVORK5CYII=",
+    "mixed.zip": "UEsDBBQAAAAAAAK0ml3am+f5IQAAACEAAAAFAAAAYS5jc3MvKiBzZWNyZXQgKi8gYm9keSB7IGNvbG9yOiByZWQ7IH1QSwMEFAAAAAAAArSaXcenJq0HAAAABwAAAAgAAABpdGVtLnp6enVua25vd25QSwECFAMUAAAAAAACtJpd2pvn+SEAAAAhAAAABQAAAAAAAAAAAAAAgAEAAAAAYS5jc3NQSwECFAMUAAAAAAACtJpdx6cmrQcAAAAHAAAACAAAAAAAAAAAAAAAgAFEAAAAaXRlbS56enpQSwUGAAAAAAIAAgBpAAAAcQAAAAAA"
+  },
+  "Cases": [
+    {
+      "ID": "mat2",
+      "Assertions": [
+        {
+          "Job": "clean",
+          "ID": "clean",
+          "Args": [
+            "clean",
+            "a.css",
+            "out.css",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.css": {
+                "Exists": true,
+                "Prefix": "20626f6479207b20636f6c6f723a207265643b207d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "unknown-members",
+          "Args": [
+            "clean",
+            "mixed.zip",
+            "out.zip",
+            "--unknown-members",
+            "omit",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            },
+            "Fields": {
+              "bytes_written": 129
+            }
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "keep",
+          "Args": [
+            "clean",
+            "mixed.zip",
+            "out.zip",
+            "--unknown-members",
+            "keep",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.zip": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            },
+            "Fields": {
+              "bytes_written": 228
+            }
+          }
+        },
+        {
+          "Job": "lightweight",
+          "ID": "lightweight",
+          "Args": [
+            "lightweight",
+            "dot.png",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d4948445200000001000000010803"
+              }
+            },
+            "Fields": {
+              "bytes_written": 82
+            }
+          }
+        },
+        {
+          "Job": "inplace",
+          "ID": "inplace",
+          "Args": [
+            "inplace",
+            "a.css",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "a.css": {
+                "Exists": true,
+                "Prefix": "20626f6479207b20636f6c6f723a207265643b207d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show",
+          "Args": [
+            "show",
+            "a.css",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "Job": "formats",
+          "ID": "formats",
+          "Args": [
+            "formats",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 40
+            }
+          }
+        },
+        {
+          "Job": "dependencies",
+          "ID": "dependencies",
+          "Args": [
+            "dependencies",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 8
+            }
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "clean-plan",
+          "Args": [
+            "clean",
+            "a.css",
+            "out.css",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false
+            },
+            "Files": {
+              "out.css": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "lightweight",
+          "ID": "lightweight-plan",
+          "Args": [
+            "lightweight",
+            "dot.png",
+            "out.png",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": false
+            },
+            "Files": {
+              "out.png": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "inplace",
+          "ID": "inplace-plan",
+          "Args": [
+            "inplace",
+            "a.css",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "overwrite": true
+            },
+            "Files": {
+              "a.css": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "truncated",
+          "Args": [
+            "show",
+            "bad.png",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "USAGE_INVALID",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "alias",
+          "Args": [
+            "clean",
+            "a.css",
+            "a.css",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "USAGE_INVALID",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "inplace",
+          "ID": "confirmation",
+          "Args": [
+            "inplace",
+            "a.css",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "abort",
+          "Args": [
+            "clean",
+            "mixed.zip",
+            "out.zip",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "clean",
+          "ID": "full-png",
+          "Args": [
+            "clean",
+            "dot.png",
+            "out.png",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out.png": {
+                "Exists": true,
+                "Prefix": "89504e470d0a1a0a0000000d4948445200000001000000010802"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
