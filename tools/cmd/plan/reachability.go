@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 type startupEntry struct {
@@ -139,9 +141,9 @@ func startupReadingSet(root string) ([]startupEntry, int, error) {
 		paths = append(paths, "RULES.md")
 	}
 	var header []string
-	var f fence
+	var reader markdown.Reader
 	for line := range strings.Lines(string(data)) {
-		if f.in(line) {
+		if reader.Next(line).Kind != markdown.Prose {
 			header = nil
 			continue
 		}
