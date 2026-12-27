@@ -32,7 +32,7 @@ func checkEmbedded(link string, depth int) error {
 		return refuse(Broken)
 	}
 	kind, _, _ = strings.Cut(kind, ";")
-	switch kind {
+	switch strings.ToLower(kind) {
 	case "data:image/svg+xml":
 		if depth > 3 {
 			return refuse(Unsupported)

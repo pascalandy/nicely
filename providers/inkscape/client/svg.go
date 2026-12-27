@@ -7,6 +7,7 @@ import (
 	"io"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -59,6 +60,10 @@ func checkNested(raw []byte, depth int) error {
 			}
 		case xml.StartElement:
 			name := t.Name.Local
+			// Without its own size, Inkscape leaves an embedded drawing out.
+			if depth > 0 && len(stack) == 1 && !sized(t) {
+				return refuse(Broken)
+			}
 			switch strings.ToLower(name) {
 			case "foreignobject":
 				// A switch can hold a drawing for the programs that skip this element, as Inkscape does.
@@ -71,13 +76,43 @@ func checkNested(raw []byte, depth int) error {
 					return refuse(Unsupported)
 				}
 			default:
-				top.drawn++
+				if (t.Name.Space == "" || t.Name.Space == svgSpace) && !slices.Contains(undrawn, name) {
+					top.drawn++
+				}
 			}
 			stack = append(stack, &element{name: name})
 			return checkAttributes(t, depth)
 		}
 		return nil
 	})
+}
+
+// These elements draw nothing, so none of them replaces the HTML of a switch.
+var undrawn = []string{"title", "desc", "metadata", "defs", "style", "script"}
+
+// sized reports whether a root has a viewBox, or a width and a height that do not depend on a parent.
+func sized(root xml.StartElement) bool {
+	sides := 0
+	for _, a := range root.Attr {
+		v := strings.TrimSpace(a.Value)
+		switch a.Name.Local {
+		case "viewBox":
+			box := strings.Fields(strings.ReplaceAll(v, ",", " "))
+			if len(box) == 4 && positive(box[2]) && positive(box[3]) {
+				return true
+			}
+		case "width", "height":
+			if length.MatchString(v) && !strings.HasSuffix(v, "%") && positive(strings.TrimRight(v, "ceimnptxQ")) {
+				sides++
+			}
+		}
+	}
+	return sides == 2
+}
+
+func positive(v string) bool {
+	n, err := strconv.ParseFloat(v, 64)
+	return err == nil && n > 0
 }
 
 func checkAttributes(t xml.StartElement, depth int) error {
@@ -142,16 +177,24 @@ func hidden(t xml.StartElement) bool {
 
 // checkResult reads a plain SVG that Inkscape wrote. It has no editor metadata, and an outline draws no text.
 func checkResult(raw []byte, plain, outline bool) error {
-	unseen, text := 0, 0
+	unseen, text, style, rule := 0, 0, 0, false
 	return walk(raw, func(tok xml.Token) error {
 		switch t := tok.(type) {
 		case xml.CharData:
+			rule = rule || style > 0 && bytes.Contains(t, []byte("display"))
 			if outline && text > 0 && unseen == 0 && len(bytes.TrimSpace(t)) > 0 {
+				// A style rule can hide a text, and Inkscape keeps a hidden text as it is.
+				if rule {
+					return refuse(Unsupported)
+				}
 				return ErrResult
 			}
 		case xml.EndElement:
-			unseen, text = max(unseen-1, 0), max(text-1, 0)
+			unseen, text, style = max(unseen-1, 0), max(text-1, 0), max(style-1, 0)
 		case xml.StartElement:
+			if style > 0 || t.Name.Local == "style" {
+				style++
+			}
 			if unseen > 0 || hidden(t) {
 				unseen++
 			}

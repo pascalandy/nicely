@@ -37,6 +37,7 @@ var patterns = []struct{ text, cause string }{
 	{"could not parse transform attribute", Broken},
 	{"parsing error", Broken},
 	{"parser error", Broken},
+	{"create_from_data_uri: malformed document", Broken},
 	{"No pages selected", Missing},
 	{"was not found in the document", Missing},
 	{"is not a visible item", Missing},
@@ -82,6 +83,10 @@ func diagnostics(stderr string) error {
 
 func quiet(line string) bool {
 	if strings.TrimSpace(line) == "" || strings.HasPrefix(line, "Exporting only object with id=") && strings.HasSuffix(line, "all other objects hidden.") {
+		return true
+	}
+	// An element of another vocabulary, such as editor metadata, is not part of the drawing.
+	if _, name, found := strings.Cut(line, "WARNING: unknown type: "); found && !strings.HasPrefix(name, "svg:") {
 		return true
 	}
 	for _, text := range harmless {

@@ -3,6 +3,7 @@ package client
 import (
 	"bytes"
 	"encoding/binary"
+	"errors"
 	"image/png"
 	"strconv"
 
@@ -12,8 +13,9 @@ import (
 func (r *Result) verify(data []byte, verb string, flags map[string]string) error {
 	switch r.Format {
 	case "svg":
-		if checkResult(data, verb != "", verb == "outline") == nil {
-			return nil
+		err := checkResult(data, verb != "", verb == "outline")
+		if err == nil || errors.Is(err, ErrDrawing) {
+			return err
 		}
 	case "pdf":
 		if bytes.HasPrefix(data, []byte("%PDF-1.4")) && pdf.Verify(data) == nil {

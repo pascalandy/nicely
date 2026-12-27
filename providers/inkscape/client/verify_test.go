@@ -68,6 +68,10 @@ func TestResult(t *testing.T) {
 	if r.verify([]byte(`<svg><defs/><text><tspan>a</tspan></text></svg>`), "outline", nil) == nil {
 		t.Error("accepted a visible text")
 	}
+	ruled := []byte(`<svg><style>.h{display:none}</style><text class="h">a</text></svg>`)
+	if err := r.verify(ruled, "outline", nil); !errors.Is(err, ErrDrawing) {
+		t.Error("text hidden by a rule:", err)
+	}
 }
 
 func TestRefusedDrawings(t *testing.T) {
@@ -77,13 +81,17 @@ func TestRefusedDrawings(t *testing.T) {
 		`<style>@import 'a'</style>`: External, `<style>rect{fill:url(a.svg#g)}</style>`: External, `<rect fill="url(file:///a)"/>`: External,
 		`<g xml:base="file:///"/>`: External, `<rect style="fill:\75rl(a)"/>`: Unsupported,
 		`<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk"/>`: Broken, `<image href="data:image/png"/>`: Unsupported, `<image href="data:image/png;base64,iVBOR=w0KGgo"/>`: Broken,
-		`<image href=""/>`: Broken, `<image href="#a"/>`: Broken, `<image width="-1"/>`: Broken, `<image href="DATA:image/png;base64,AAAA"/>`: Unsupported,
+		`<image href=""/>`: Broken, `<image href="#a"/>`: Broken, `<image width="-1"/>`: Broken, `<image href="DATA:image/PNG;base64,AAAA"/>`: Broken,
 		`<image href="" absref="/a.png"/>`: Broken, `<use href="#a" absref="/a.png"/>`: External, `<switch><foreignObject/></switch>`: Unsupported,
 		`<style>/* url("# */ @import '/a.css'; /* ") */</style>`: External, `<rect style="/* url('# */ fill:url(/a.svg#g); /* ') */"/>`: External,
 		`<style>a{b:"x'"}@import 'a';c{d:'"'}</style>`: External, `<style>/* open</style>`: Broken, `<style>a{fill:url("#a"</style>`: Broken,
 		`<style>@font-face{src:url(data:font/woff;base64,AA==)}</style>`: Font, `<image href="data:image/png;base64,?"/>`: Broken,
-		`<image href="data:image/svg+xml;base64,PHN2Zz48aW1hZ2UgaHJlZj0iYS5wbmciLz48L3N2Zz4="/>`: External, `<image href="data:image/svg+xml,%3Csvg/%3E"/>`: Unsupported, `<image href="data:image/webp;base64,AAAA"/>`: Unsupported,
-		`<foreignObject/>`: Unsupported, `<video/>`: Unsupported,
+		`<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIj48aW1hZ2UgaHJlZj0iYS5wbmciLz48L3N2Zz4="/>`: External, `<image href="data:image/svg+xml,%3Csvg/%3E"/>`: Unsupported, `<image href="data:image/webp;base64,AAAA"/>`: Unsupported,
+		`<foreignObject/>`: Unsupported, `<video/>`: Unsupported, `<switch><foreignObject/><title>a</title><desc/><metadata/><defs/></switch>`: Unsupported,
+		`<image href="data:image/svg+xml;base64,PHN2Zy8+"/>`:                                     Broken,
+		`<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNSIvPg=="/>`:                     Broken,
+		`<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAlIiBoZWlnaHQ9IjUwJSIvPg=="/>`: Broken,
+		`<image href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMCAwIi8+"/>`:             Broken,
 	} {
 		var got *Drawing
 		if err := checkSVG([]byte("<svg>" + s + "</svg>")); !errors.As(err, &got) || got.Cause != cause {
@@ -108,7 +116,7 @@ func TestAcceptedDrawings(t *testing.T) {
 		`<style type="text/css"><![CDATA[/* a */ .a{fill:url("#g b")} /* C:\a url("# */ .b{fill:red;content:"@import"} /* ") */]]></style>`,
 		`<image xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAf
 FcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="/>`,
-		`<image href="data:image/svg+xml;base64,PHN2Zy8+"/>`,
+		`<image href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+"/>`, `<image href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNSw1Ii8+"/>`,
 		`<a href="https://example.com/"><rect id="a"/></a><rect id="a"/>`, `<use href="#lost"/><rect fill="url(#lost)"/>`,
 		`<switch><foreignObject/><text>a</text></switch>`, `<rect rx="auto"/>`,
 		`<style>a{b:"x'}@import 'a';c{d:'"}</style>`, `<g xmlns:i="http://www.inkscape.org/namespaces/inkscape" i:export-filename="C:\a.png"/>`,
@@ -143,6 +151,12 @@ func TestDiagnostics(t *testing.T) {
 		if err := diagnostics("** " + text + ". Hint\n\n"); err != nil {
 			t.Error(text, err)
 		}
+	}
+	if err := diagnostics("WARNING: unknown type: x:xmpmeta\nWARNING: unknown type: bar\n"); err != nil {
+		t.Error("another vocabulary:", err)
+	}
+	if err := diagnostics("WARNING: unknown type: svg:foo"); !errors.Is(err, ErrDrawing) {
+		t.Error("unknown SVG element:", err)
 	}
 	if err := diagnostics("something new"); !errors.Is(err, ErrResult) {
 		t.Error(err)
