@@ -36,6 +36,9 @@ func fixture(t *testing.T, script string) (provider.Call, string) {
 	if err = os.WriteFile(filepath.Join(bin, "duplicity"), []byte(fake), 0o700); err != nil {
 		t.Fatal(err)
 	}
+	if err = os.WriteFile(filepath.Join(bin, "gpg"), []byte("#!/bin/sh\necho 'gpg (GnuPG) 2.4.9'\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
 	t.Setenv("PATH", bin)
 	dir := t.TempDir()
 	repo := filepath.Join(dir, "-repo")
@@ -56,6 +59,16 @@ func TestRefusals(t *testing.T) {
 	c.Flags["path"] = "../escape"
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "DUPLICITY_INVALID", Exit: 2}, dir)
 	delete(c.Flags, "path")
+	for _, other := range []string{"duplicity", "gpg"} {
+		original := os.Getenv("PATH")
+		only := t.TempDir()
+		if err := os.Symlink(filepath.Join(original, other), filepath.Join(only, other)); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("PATH", only)
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, dir)
+		t.Setenv("PATH", original)
+	}
 	t.Setenv("PATH", "")
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, dir)
 }

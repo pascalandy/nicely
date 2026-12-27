@@ -6,6 +6,10 @@ domain = "duplicity"
 version = "3.2.2"
 install = { brew = ["brew", "install", "duplicity"], pacman = ["sudo", "pacman", "-S", "duplicity"] }
 
+[programs.gpg]
+version = "2.4.9"
+install = { brew = ["brew", "install", "gnupg"], pacman = ["sudo", "pacman", "-S", "gnupg"] }
+
 [[errors]]
 code = "DUPLICITY_INVALID"
 exit = 2
@@ -24,7 +28,7 @@ path = "duplicity backup"
 summary = "duplicity.command.backup"
 examples = ["ncly duplicity backup store photos 1730000000 saved --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 modes = { dry_run = true }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
@@ -64,7 +68,7 @@ path = "duplicity full"
 summary = "duplicity.command.full"
 examples = ["ncly duplicity full store photos 1730000000 saved --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 modes = { dry_run = true }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
@@ -101,7 +105,7 @@ path = "duplicity incremental"
 summary = "duplicity.command.incremental"
 examples = ["ncly duplicity incremental store photos 1730000000 saved --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 modes = { dry_run = true }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
@@ -138,7 +142,7 @@ path = "duplicity status"
 summary = "duplicity.command.status"
 examples = ["ncly duplicity status store --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
 ]
@@ -156,7 +160,7 @@ path = "duplicity list"
 summary = "duplicity.command.list"
 examples = ["ncly duplicity list store --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
 ]
@@ -174,7 +178,7 @@ path = "duplicity restore"
 summary = "duplicity.command.restore"
 examples = ["ncly duplicity restore store saved --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 modes = { dry_run = true }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
@@ -212,7 +216,7 @@ path = "duplicity verify"
 summary = "duplicity.command.verify"
 examples = ["ncly duplicity verify store photos --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
   { name = "source", required = true, summary = "duplicity.arg.source" },
@@ -231,7 +235,7 @@ path = "duplicity cleanup"
 summary = "duplicity.command.cleanup"
 examples = ["ncly duplicity cleanup store saved --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 modes = { dry_run = true }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
@@ -268,7 +272,7 @@ path = "duplicity prune"
 summary = "duplicity.command.prune"
 examples = ["ncly duplicity prune store 2 saved --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 modes = { dry_run = true }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
@@ -306,7 +310,7 @@ path = "duplicity trim"
 summary = "duplicity.command.trim"
 examples = ["ncly duplicity trim store 2 saved --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 modes = { dry_run = true }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },
@@ -344,7 +348,7 @@ path = "duplicity expire"
 summary = "duplicity.command.expire"
 examples = ["ncly duplicity expire store 1700000000 saved --dry-run"]
 effects = { user_writes = true, network = false, paid = false }
-requires = { bins = ["duplicity"] }
+requires = { bins = ["duplicity", "gpg"] }
 modes = { dry_run = true }
 args = [
   { name = "repository", required = true, summary = "duplicity.arg.repository" },

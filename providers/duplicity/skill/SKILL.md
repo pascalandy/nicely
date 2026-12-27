@@ -5,7 +5,7 @@ description: Make local full and incremental backups, inspect chains, list saved
 
 # Duplicity
 
-Use Duplicity 3.2.2 or newer on trusted local folders. No account or payment is needed.
+Use Duplicity 3.2.2 or newer on trusted local folders. It checks GnuPG at startup, so gpg 2.4.9 or newer must be available. No account or payment is needed.
 Backups are **unencrypted**. Keep the repository on protected storage.
 Every write creates a new folder. Allow space for a complete repository copy and dry-run first.
 Keep the previous folder until you have verified the new one.

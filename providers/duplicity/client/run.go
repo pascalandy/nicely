@@ -29,6 +29,10 @@ func (c Client) program() wrap.Program {
 }
 
 func (c Client) Check(ctx context.Context, call provider.Call) *contract.Outcome {
+	// Duplicity probes GnuPG before it parses --no-encryption.
+	if _, bad := wrap.Check(ctx, call, wrap.Program{Name: "gpg", Manifest: c.Manifest}); bad != nil {
+		return bad
+	}
 	_, failure := wrap.Check(ctx, call, c.program())
 	return failure
 }

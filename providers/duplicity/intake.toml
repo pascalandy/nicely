@@ -23,3 +23,7 @@ result = "Duplicity 3.2.2 accepts an explicit timestamp and emits a manifest, a 
 [[experiments]]
 command = "duplicity incremental --no-encryption src file:///tmp/store"
 result = "An edit in the same modification second yielded an empty increment. For unfiltered backups, restore and compare before publication. Verification also compares a private restore because native data comparison checks metadata first."
+
+[[experiments]]
+command = "gpg --version"
+result = "gpg (GnuPG) 2.4.9. Duplicity 3.2.2 cli_main.py constructs GPGProfile before parsing options. Its gpg.py invokes gpg --version even for unencrypted repositories."
