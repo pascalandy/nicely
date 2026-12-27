@@ -58,7 +58,7 @@ func (r rule) valid() bool {
 			return false
 		}
 	}
-	for _, a := range r.Actions {
+	for i, a := range r.Actions {
 		if len(a) != 1 {
 			return false
 		}
@@ -71,7 +71,11 @@ func (r rule) valid() bool {
 				if strings.Contains(value, "/") {
 					return false
 				}
-			case "move", "copy":
+			case "copy":
+				if i != len(r.Actions)-1 {
+					return false
+				}
+			case "move":
 			default:
 				return false
 			}

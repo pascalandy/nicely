@@ -10,6 +10,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/tui"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
@@ -86,12 +87,44 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 		}
 		p.Args = append(p.Args, f.Name())
 		if r.Verb == "run" && call.Flags["force"] != "true" {
-			if yes, denied := provider.ConfirmOverwrite(ctx, call, r.Directory); !yes {
-				return Result{}, &denied
+			if denied := confirm(ctx, call, r.Directory); denied != nil {
+				return Result{}, denied
 			}
 		}
 	}
-	return invoke(ctx, call, p, r.Verb, n)
+	if r.Verb != "run" {
+		return invoke(ctx, call, p, r.Verb, n)
+	}
+	stage, err := stageCopies(data, r.Directory, f.Name())
+	if stage != "" {
+		defer func() { _ = os.RemoveAll(stage) }()
+	}
+	if err != nil {
+		return Result{}, failed(call)
+	}
+	result, problem = invoke(ctx, call, p, r.Verb, n)
+	if problem == nil && stage != "" && publishCopies(stage, result.Lines) != nil {
+		return Result{}, failed(call)
+	}
+	return result, problem
+}
+
+func confirm(ctx context.Context, c provider.Call, dir string) *contract.Outcome {
+	p := c.Printer
+	if c.Mode == contract.Interactive {
+		yes, err := tui.Confirm(ctx, c.Stdin, c.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
+			Question: p.T("organize.ask"), Facts: []tui.Fact{{Label: p.T("organize.directory"), Value: provider.Display(dir)}},
+			Choices: p.T("confirm.choices"), Yes: p.T("confirm.yes"),
+		})
+		if err != nil {
+			return failed(c)
+		}
+		if yes {
+			return nil
+		}
+	}
+	o := provider.Fail(c, contract.ConfirmationRequired, "organize.consent", "organize.authorize", map[string]any{"Directory": provider.Display(dir)})
+	return &o
 }
 
 func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string, n int) (Result, *contract.Outcome) {
@@ -109,6 +142,9 @@ func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string
 	}
 	result, ok := decode(verb, e.Stdout, n)
 	if !ok {
+		if verb == "sim" || verb == "run" {
+			return Result{}, failed(call)
+		}
 		o := e.Malformed()
 		return Result{}, &o
 	}
@@ -131,12 +167,20 @@ func decode(verb string, data []byte, n int) (Result, bool) {
 		if len(lines) < 4 || !strings.HasPrefix(text, "┏") || !strings.Contains(lines[1], "Config") || !strings.HasSuffix(text, "┘") {
 			return res, false
 		}
+		seen := map[string]bool{}
 		for _, line := range lines[3 : len(lines)-1] {
 			parts := strings.Split(line, "│")
 			if len(parts) != 4 {
 				return res, false
 			}
-			res.Lines = append(res.Lines, strings.TrimSpace(parts[2]))
+			name := strings.TrimSpace(parts[2])
+			if name == "" {
+				return res, false
+			}
+			if !seen[name] {
+				res.Lines = append(res.Lines, name)
+				seen[name] = true
+			}
 		}
 		res.Count = len(res.Lines)
 		return res, true

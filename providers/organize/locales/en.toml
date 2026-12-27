@@ -66,3 +66,15 @@ other = "Would apply the rules in {{.Directory}}"
 ["organize.pending"]
 description = "What remains to be checked when applying the rules"
 other = "Check matches, name conflicts and write permissions when applying the rules."
+
+["organize.ask"]
+description = "Ask before changing files"
+other = "Apply these rules to the files in this folder?"
+
+["organize.consent"]
+description = "The caller must authorize applying rules"
+other = "Applying rules can change files in {{.Directory}}."
+
+["organize.authorize"]
+description = "How to confirm a run"
+other = "Preview the changes with sim and pass --force to apply the rules."

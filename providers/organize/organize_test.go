@@ -1,10 +1,12 @@
 package organize
 
 import (
+	"bytes"
 	"context"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -81,5 +83,49 @@ func TestReport(t *testing.T) {
 	for _, script := range []string{"exit 1", "echo truncated"} {
 		call, _, dir := setup(t, script)
 		providertest.Refuses(t, Provider, call, contract.Verdict{Lead: contract.Runtime, Exit: 1}, dir)
+	}
+}
+
+func TestInputRefusals(t *testing.T) {
+	c, _, dir := setup(t, "exit 9")
+	want := contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}
+	for _, folder := range []string{"missing", "rules.yaml"} {
+		c.Args[1] = folder
+		providertest.Refuses(t, Provider, c, want, dir)
+	}
+	c.Args[1] = "."
+	for _, tags := range []string{"-blue", "red,*", "bad!"} {
+		c.Flags["tags"] = tags
+		providertest.Refuses(t, Provider, c, want, dir)
+	}
+	delete(c.Flags, "tags")
+	for _, s := range []string{
+		"rules: [", "rules: []", "rules: []\n---\nrules: []",
+		"rules: [{locations: [.], actions: [{rename: x}]}]\n---\nother: yes",
+		"rules: [{locations: [.], actions: [{rename: x}], unknown: 3}]",
+		"rules: [{locations: [/tmp], actions: [{rename: x}]}]",
+		"rules: [{locations: [..], actions: [{rename: x}]}]",
+		"rules: [{locations: [.], filters: [{name: foo}], actions: [{rename: x}]}]",
+		"rules: [{locations: [.], actions: [{rename: a/b}]}]",
+		"rules: [{locations: [.], actions: [{move: .}]}]",
+		"rules: [{locations: [.], actions: [{copy: dest/}]}]",
+		"rules: [{locations: [.], actions: [{copy: x.txt}, {move: b.txt}]}]",
+	} {
+		if err := os.WriteFile("rules.yaml", []byte(s), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		providertest.Refuses(t, Provider, c, want, dir)
+	}
+}
+
+func TestSingular(t *testing.T) {
+	c, _, _ := setup(t, "echo 'No problems found in rules.yaml'")
+	c.Path = "organize check"
+	c.Args = c.Args[:1]
+	c.JSON = false
+	var buf bytes.Buffer
+	c.Stdout = &buf
+	if out := handle(t.Context(), c); len(out.Errors) != 0 || !strings.HasPrefix(buf.String(), "1 result\n") {
+		t.Fatalf("%+v %q", out, buf.String())
 	}
 }

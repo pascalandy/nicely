@@ -12,7 +12,7 @@ The dry run checks inputs. Only execution can detect conflicts or partial work.
 Inspect the folder before retrying. Organize can add a number to avoid a name collision.
 
 Use simple rules with relative locations, optional tags, extension filters and
-literal rename, move or copy destinations. For example
+literal rename, move or copy destinations. Put copy last in a rule. Copies are published with private permissions after the run. Use sim without a tag filter to preview all rules. For example
 
 ```yaml
 rules:

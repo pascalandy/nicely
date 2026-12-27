@@ -24,3 +24,7 @@ result = "A table with Config and Path columns. Count its data rows and reject a
 [[experiments]]
 command = "organize show rules.yaml"
 result = "Long lines can be clipped. Render a normalized YAML snapshot with a wide terminal and check that its contents survive."
+
+[[experiments]]
+command = "umask 077 and organize run with a copy rule and a 0644 source"
+result = "Organize 3.4.0 preserves 0644 on the copy. Stage copies in a private folder and publish them with 0600 permissions."

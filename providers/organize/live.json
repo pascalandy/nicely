@@ -3,7 +3,9 @@
     "rules.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIHRhZ3M6IFtyZWRdLCBmaWx0ZXJzOiBbe2V4dGVuc2lvbjogdHh0fV0sIGFjdGlvbnM6IFt7cmVuYW1lOiBuZXcudHh0fV19LCB7bG9jYXRpb25zOiBbLl0sIHRhZ3M6IFtibHVlXSwgZmlsdGVyczogW3tleHRlbnNpb246IGNzdn1dLCBhY3Rpb25zOiBbe3JlbmFtZTogbmV3LmNzdn1dfV0K",
     "bad.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIGFjdGlvbnM6IFtkZWxldGVdfV0=",
     "inbox/a.txt": "YWxwaGE=",
-    "inbox/b.csv": "YmV0YQ=="
+    "inbox/b.csv": "YmV0YQ==",
+    "move.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIGZpbHRlcnM6IFt7ZXh0ZW5zaW9uOiB0eHR9XSwgYWN0aW9uczogW3ttb3ZlOiBkZXN0LnR4dH1dfV0=",
+    "copy.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIGZpbHRlcnM6IFt7ZXh0ZW5zaW9uOiB0eHR9XSwgYWN0aW9uczogW3tjb3B5OiBkZXN0LnR4dH1dfV0="
   },
   "Cases": [
     {
@@ -172,6 +174,53 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-move",
+          "Args": [
+            "run",
+            "move.yaml",
+            "inbox",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "inbox/dest.txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              },
+              "inbox/a.txt": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-copy",
+          "Args": [
+            "run",
+            "copy.yaml",
+            "inbox",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "inbox/dest.txt": {
+                "Exists": true,
+                "Prefix": "616c706861"
+              }
+            }
           }
         }
       ]
