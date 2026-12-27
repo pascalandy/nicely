@@ -239,8 +239,8 @@
             "--json"
           ],
           "Expected": {
-            "Exit": 78,
-            "Code": "PREREQ_MISSING",
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
             "Files": {
               "out.png": {
                 "Exists": false,
@@ -261,8 +261,8 @@
             "--json"
           ],
           "Expected": {
-            "Exit": 78,
-            "Code": "PREREQ_MISSING",
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
             "Files": {
               "out.png": {
                 "Exists": false,

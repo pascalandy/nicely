@@ -12,7 +12,7 @@ description = "rembg fine message"
 other = "Remove the background with alpha matting for fine edges"
 ["rembg.input"]
 description = "rembg input message"
-other = "Path to a JPEG, PNG or GIF image"
+other = "Path to a single still JPEG, PNG or GIF image"
 ["rembg.output"]
 description = "rembg output message"
 other = "Path for the new PNG"
@@ -30,13 +30,13 @@ description = "rembg plan message"
 other = "Would write {{.Output}}"
 ["rembg.pending"]
 description = "rembg pending message"
-other = "Run the local model and check the PNG"
+other = "Load the local U²-Net weights, run inference and check the PNG"
 ["rembg.error.input"]
 description = "rembg error.input message"
 other = "Cannot read this image: {{.Path}}"
 ["rembg.hint.input"]
 description = "rembg hint.input message"
-other = "Choose a JPEG, PNG or GIF file."
+other = "Choose a complete JPEG, PNG or GIF with one still frame."
 ["rembg.error.model"]
 description = "rembg error.model message"
 other = "A local U²-Net model is required: {{.Path}}"

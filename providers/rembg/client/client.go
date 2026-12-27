@@ -7,8 +7,6 @@ import (
 	"encoding/json"
 	"errors"
 	"image"
-	_ "image/gif"
-	_ "image/jpeg"
 	"image/png"
 	"io"
 	"io/fs"
@@ -40,22 +38,6 @@ type Failure struct {
 
 func (f *Failure) Error() string { return f.Part }
 
-func dimensions(path string) (int, int, error) {
-	if err := platform.CheckRegularInput(path); err != nil {
-		return 0, 0, err
-	}
-	f, err := os.Open(path)
-	if err != nil {
-		return 0, 0, err
-	}
-	defer func() { _ = f.Close() }()
-	im, _, err := image.Decode(f)
-	if err != nil {
-		return 0, 0, err
-	}
-	return im.Bounds().Dx(), im.Bounds().Dy(), nil
-}
-
 // Use only the custom loader. Named sessions can retrieve missing weights.
 func program(manifest []byte, r Request) wrap.Program {
 	extra, _ := json.Marshal(map[string]string{"model_path": r.Model})
@@ -66,15 +48,11 @@ func program(manifest []byte, r Request) wrap.Program {
 	if r.Fine {
 		args = append(args, "-a")
 	}
-	dir, _ := filepath.Split(r.Model)
-	if dir == "" {
-		dir = "."
-	}
 	// Cold JIT compilation can exceed the SDK version probe deadline.
 	return wrap.Program{
 		Name: "rembg", Manifest: manifest, Input: r.Input, Timeout: 175 * time.Second,
 		Args: append(args, "--", platform.FileArg(r.Input)),
-		Env:  map[string]string{"U2NET_HOME": dir, "NUMBA_CACHE_DIR": os.TempDir(), "NUMBA_DISABLE_JIT": "1", "OMP_NUM_THREADS": "2"},
+		Env:  map[string]string{"U2NET_HOME": filepath.Dir(r.Model), "NUMBA_CACHE_DIR": os.TempDir(), "NUMBA_DISABLE_JIT": "1", "OMP_NUM_THREADS": "2"},
 	}
 }
 
@@ -83,6 +61,11 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, r Request) (R
 	if filepath.Ext(r.Model) != ".onnx" || platform.CheckRegularInput(r.Model) != nil {
 		return res, &Failure{Part: "model", Path: r.Model}
 	}
+	resolved, err := filepath.EvalSymlinks(r.Model)
+	if err != nil {
+		return res, &Failure{Part: "model", Path: r.Model}
+	}
+	r.Model = resolved
 	w, h, err := dimensions(r.Input)
 	if err != nil || r.Input == "-" {
 		return res, &Failure{Part: "input", Path: r.Input}
@@ -116,6 +99,7 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, r Request) (R
 		}
 		if ended.Exit != 0 {
 			failure := ended.Failed()
+			failure.Errors[0].Hint = call.Printer.T("rembg.hint.runtime")
 			return &Failure{Outcome: &failure}
 		}
 		return nil

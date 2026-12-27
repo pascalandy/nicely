@@ -73,9 +73,6 @@ func refusal(call provider.Call, err error, path string) contract.Outcome {
 			return *failure.Outcome
 		}
 		part, path, code = failure.Part, failure.Path, contract.UsageInvalid
-		if part == "model" {
-			code = contract.PrereqMissing
-		}
 	case errors.Is(err, fs.ErrExist):
 		return provider.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": provider.Display(path)})
 	case errors.Is(err, platform.ErrOutputChanged):

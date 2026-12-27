@@ -28,18 +28,18 @@ func fixture(t *testing.T) provider.Call {
 }
 
 func TestRefusals(t *testing.T) {
-	for _, name := range []string{"missing", "withoutbg", "atlascloud", "program", "input", "alias", "model-alias", "occupied"} {
+	for _, name := range []string{"missing.onnx", "withoutbg", "atlascloud", "program", "input", "alias", "model-alias", "occupied"} {
 		t.Run(name, func(t *testing.T) {
 			c := fixture(t)
 			tool(t, "exit 92", nil)
 			want := contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}
 			switch name {
-			case "missing", "withoutbg", "atlascloud", "program":
-				if name == "program" {
-					t.Setenv("PATH", t.TempDir())
-				} else {
-					c.Flags["model"] = name
-				}
+			case "withoutbg", "atlascloud":
+				c.Flags["model"] = name
+			case "missing.onnx":
+				c.Flags["model"] = filepath.Join(filepath.Dir(c.Args[0]), name)
+			case "program":
+				t.Setenv("PATH", t.TempDir())
 				want = contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
 			case "input":
 				write(t, c.Args[0], []byte("invalid"))
