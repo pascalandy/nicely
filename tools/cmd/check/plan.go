@@ -30,6 +30,13 @@ type plan struct {
 	Foreign map[string][]string `json:"foreign,omitempty"`
 }
 
+func makePlan(ctx context.Context, root string, c changes, full bool) (plan, error) {
+	if err := checkModules(ctx, root); err != nil {
+		return plan{}, err
+	}
+	return newPlanner(ctx, root)(c, full)
+}
+
 // newPlanner shares expensive discovery across independent single-file plans for one checkout.
 func newPlanner(ctx context.Context, root string) func(changes, bool) (plan, error) {
 	load := sync.OnceValues(func() ([]pkg, error) {

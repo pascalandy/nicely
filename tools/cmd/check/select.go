@@ -9,13 +9,6 @@ import (
 	"strings"
 )
 
-func makePlan(ctx context.Context, root string, c changes, full bool) (plan, error) {
-	if err := checkModules(ctx, root); err != nil {
-		return plan{}, err
-	}
-	return newPlanner(ctx, root)(c, full)
-}
-
 func selectPlan(ctx context.Context, root string, c changes, full bool, load func() ([]pkg, error), race func() (map[string]bool, error)) (plan, error) {
 	p := plan{Tier: "affected", Base: c.Base, Head: c.Head, Paths: c.Paths, Targets: []target{}}
 	fallback := func(reason string) (plan, error) {
