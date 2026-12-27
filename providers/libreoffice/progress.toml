@@ -10,7 +10,9 @@ flags = ["--convert-to"]
 class = "command"
 wave = 1
 command = "libreoffice convert"
-status = "implemented"
+status = "tested"
+tool_version = "26.8.3.1"
+evidence = "providers/libreoffice/live.json:15"
 owner = "gpt-6.3-astra"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = ["--cat"]
 class = "command"
 wave = 1
 command = "libreoffice text"
-status = "implemented"
+status = "tested"
+tool_version = "26.8.3.1"
+evidence = "providers/libreoffice/live.json:329"
 owner = "gpt-6.3-astra"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["--script-cat"]
 class = "command"
 wave = 1
 command = "libreoffice scripts"
-status = "implemented"
+status = "tested"
+tool_version = "26.8.3.1"
+evidence = "providers/libreoffice/live.json:356"
 owner = "gpt-6.3-astra"
 
 [[jobs]]
