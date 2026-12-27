@@ -1,0 +1,98 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "24d6a84164db6e35394a6ee2ff8c892acce5057d15c838d0806932b9bdcabccf"
+
+[[jobs]]
+id = "encode"
+source = "cjpeg"
+flags = []
+class = "command"
+wave = 1
+command = "mozjpeg encode"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "optimize"
+source = "jpegtran"
+flags = ["-copy", "-optimize", "-progressive"]
+class = "command"
+wave = 1
+command = "mozjpeg optimize"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "rotate"
+source = "jpegtran"
+flags = ["-rotate", "-perfect"]
+class = "command"
+wave = 1
+command = "mozjpeg rotate"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "flip"
+source = "jpegtran"
+flags = ["-flip", "-perfect"]
+class = "command"
+wave = 1
+command = "mozjpeg flip"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "transpose"
+source = "jpegtran"
+flags = ["-transpose", "-perfect"]
+class = "command"
+wave = 1
+command = "mozjpeg transpose"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "crop"
+source = "jpegtran"
+flags = ["-crop"]
+class = "command"
+wave = 1
+command = "mozjpeg crop"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "grayscale"
+source = "jpegtran"
+flags = ["-grayscale"]
+class = "command"
+wave = 1
+command = "mozjpeg grayscale"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "wipe"
+source = "jpegtran"
+flags = ["-wipe"]
+class = "command"
+wave = 1
+command = "mozjpeg wipe"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "decode"
+source = "djpeg"
+flags = []
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "version"
+source = "cjpeg"
+flags = ["-version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

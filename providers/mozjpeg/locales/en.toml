@@ -1,0 +1,84 @@
+["mozjpeg.summary"]
+description = "MozJPEG summary"
+other = "Encode and transform local JPEG images"
+["mozjpeg.encode"]
+description = "MozJPEG encode"
+other = "Encode PPM, BMP, Targa or PNG as JPEG"
+["mozjpeg.optimize"]
+description = "MozJPEG optimize"
+other = "Keep the smaller of the original and optimized JPEG"
+["mozjpeg.rotate"]
+description = "MozJPEG rotate"
+other = "Rotate a JPEG clockwise without trimming edges"
+["mozjpeg.flip"]
+description = "MozJPEG flip"
+other = "Mirror a JPEG without trimming edges"
+["mozjpeg.transpose"]
+description = "MozJPEG transpose"
+other = "Reflect a JPEG across its main diagonal"
+["mozjpeg.crop"]
+description = "MozJPEG crop"
+other = "Keep a rectangle from a JPEG"
+["mozjpeg.wipe"]
+description = "MozJPEG wipe"
+other = "Gray out a rectangle in a JPEG"
+["mozjpeg.grayscale"]
+description = "MozJPEG grayscale"
+other = "Remove color from a JPEG"
+["mozjpeg.quality"]
+description = "MozJPEG quality"
+other = "JPEG quality from 0 to 100 (default 75)"
+["mozjpeg.input"]
+description = "MozJPEG input"
+other = "Source image path"
+["mozjpeg.output"]
+description = "MozJPEG output"
+other = "Distinct destination JPEG path"
+["mozjpeg.force"]
+description = "MozJPEG force"
+other = "Replace an existing regular file"
+["mozjpeg.direction"]
+description = "MozJPEG direction"
+other = "horizontal or vertical"
+["mozjpeg.degrees"]
+description = "MozJPEG degrees"
+other = "90, 180 or 270 clockwise"
+["mozjpeg.region"]
+description = "MozJPEG region"
+other = "WxH+X+Y in pixels with 16-pixel aligned offsets and wipe edges, except at the image boundary"
+["mozjpeg.text.done"]
+description = "MozJPEG text done"
+other = "Wrote {{.Output}} ({{.Size}})"
+["mozjpeg.text.plan"]
+description = "MozJPEG text plan"
+other = "Would write {{.Output}} from {{.Input}}"
+["mozjpeg.error.invalid"]
+description = "MozJPEG error invalid"
+other = "Invalid path or transform"
+["mozjpeg.hint.invalid"]
+description = "MozJPEG hint invalid"
+other = "Use distinct readable input and writable output paths, quality 0 to 100, rotation 90, 180 or 270, horizontal or vertical flip, or an in-bounds WxH+X+Y rectangle aligned to 16 pixels"
+["mozjpeg.error.runtime"]
+description = "MozJPEG error runtime"
+other = "MozJPEG could not complete the operation"
+["mozjpeg.hint.runtime"]
+description = "MozJPEG hint runtime"
+other = "Check the image, available space and output folder permissions"
+["mozjpeg.error.program"]
+description = "MozJPEG error program"
+other = "The selected program is not MozJPEG"
+["mozjpeg.hint.program"]
+description = "MozJPEG hint program"
+other = "Put the MozJPEG bin directory first on PATH"
+["mozjpeg.error.media"]
+description = "MozJPEG error media"
+other = "Cannot process {{.Path}}"
+["mozjpeg.hint.media"]
+description = "MozJPEG hint media"
+other = "Use a complete supported image and check the transform against its dimensions"
+["mozjpeg.error.conflict"]
+description = "MozJPEG error conflict"
+other = "Output changed during processing at {{.Path}}"
+["mozjpeg.hint.conflict"]
+description = "MozJPEG hint conflict"
+other = "Inspect the destination and choose a new path"

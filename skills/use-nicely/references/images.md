@@ -12,6 +12,7 @@
 | `imagemagick` | Make an image smaller or convert it to AVIF, HEIC, or WebP. Straighten a scan or find an image in a screenshot. Edit transparency, channels, or gradients. |
 | `jpegoptim` | Compress a JPEG photo or remove its GPS data. |
 | `libheif` | Convert HEIC and AVIF photos. Extract frames, depth maps, or Exif metadata. |
+| `mozjpeg` | Encode or optimize JPEGs, rotate, flip, transpose, crop, convert to grayscale or gray out a region. |
 | `oxipng` | Make PNG images smaller without a change to their pixels, one by one or a whole folder. |
 | `pastel` | Convert colors, build palettes and simulate color blindness. |
 | `pngquant` | Compress a PNG with fewer colors. |

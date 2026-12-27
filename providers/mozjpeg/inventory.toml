@@ -1,0 +1,173 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "mozjpeg"
+executable = "cjpeg"
+public_name = "mozjpeg"
+version = "4.1.5"
+
+[[programs]]
+executable = "jpegtran"
+version = "4.1.5"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "4.1.5"
+location = "sources/help.txt"
+sha256 = "e0b8de1dc8b298882beb748f5415ea5e4f691e67964dc42987efd1fd64d7fa6d"
+items = ["encode", "optimize", "rotate", "flip", "transpose", "crop", "grayscale", "wipe", "decode", "version", "quality"]
+
+[[jobs]]
+id = "encode"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "optimize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rotate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "flip"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "transpose"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "crop"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "grayscale"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "wipe"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "decode"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "encode"
+source_id = "help"
+kind = "operation"
+source = "cjpeg"
+flags = []
+target = "result"
+job = "encode"
+
+[[coverage]]
+id = "optimize"
+source_id = "help"
+kind = "operation"
+source = "jpegtran"
+flags = ["-copy", "-optimize", "-progressive"]
+target = "result"
+job = "optimize"
+
+[[coverage]]
+id = "rotate"
+source_id = "help"
+kind = "operation"
+source = "jpegtran"
+flags = ["-rotate", "-perfect"]
+target = "result"
+job = "rotate"
+
+[[coverage]]
+id = "flip"
+source_id = "help"
+kind = "operation"
+source = "jpegtran"
+flags = ["-flip", "-perfect"]
+target = "result"
+job = "flip"
+
+[[coverage]]
+id = "transpose"
+source_id = "help"
+kind = "operation"
+source = "jpegtran"
+flags = ["-transpose", "-perfect"]
+target = "result"
+job = "transpose"
+
+[[coverage]]
+id = "crop"
+source_id = "help"
+kind = "operation"
+source = "jpegtran"
+flags = ["-crop"]
+target = "result"
+job = "crop"
+
+[[coverage]]
+id = "grayscale"
+source_id = "help"
+kind = "operation"
+source = "jpegtran"
+flags = ["-grayscale"]
+target = "result"
+job = "grayscale"
+
+[[coverage]]
+id = "wipe"
+source_id = "help"
+kind = "operation"
+source = "jpegtran"
+flags = ["-wipe"]
+target = "result"
+job = "wipe"
+
+[[coverage]]
+id = "decode"
+source_id = "help"
+kind = "operation"
+source = "djpeg"
+flags = []
+target = "exclusion"
+job = "decode"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "cjpeg"
+flags = ["-version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "quality"
+source_id = "help"
+kind = "flag"
+source = "cjpeg"
+flags = ["-quality"]
+target = "parameter"
+job = "encode"
+name = "quality"
+assertion = "encode-quality"

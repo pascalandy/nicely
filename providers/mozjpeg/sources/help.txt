@@ -1,0 +1,103 @@
+mozjpeg version 4.1.5 (build 20261227)
+cjpeg: unknown option 'help'
+usage: cjpeg [switches] [inputfile]
+Switches (names may be abbreviated):
+  -quality N[,...]   Compression quality (0..100; 5-95 is most useful range,
+                     default is 75)
+  -grayscale     Create monochrome JPEG file
+  -rgb           Create RGB JPEG file
+  -optimize      Optimize Huffman table (smaller file, but slow compression, enabled by default)
+  -progressive   Create progressive JPEG file (enabled by default)
+  -baseline      Create baseline JPEG file (disable progressive coding)
+  -targa         Input file is Targa format (usually not needed)
+  -revert        Revert to standard defaults (instead of mozjpeg defaults)
+  -fastcrush     Disable progressive scan optimization
+  -dc-scan-opt   DC scan optimization mode
+                 - 0 One scan for all components
+                 - 1 One scan per component (default)
+                 - 2 Optimize between one scan for all components and one scan for 1st component
+                     plus one scan for remaining components
+  -notrellis     Disable trellis optimization
+  -trellis-dc    Enable trellis optimization of DC coefficients (default)
+  -notrellis-dc  Disable trellis optimization of DC coefficients
+  -tune-psnr     Tune trellis optimization for PSNR
+  -tune-hvs-psnr Tune trellis optimization for PSNR-HVS (default)
+  -tune-ssim     Tune trellis optimization for SSIM
+  -tune-ms-ssim  Tune trellis optimization for MS-SSIM
+Switches for advanced users:
+  -noovershoot   Disable black-on-white deringing via overshoot
+  -nojfif        Do not write JFIF (reduces size by 18 bytes but breaks standards; no known problems in Web browsers)
+  -dct int       Use accurate integer DCT method (default)
+  -dct fast      Use less accurate integer DCT method [legacy feature]
+  -dct float     Use floating-point DCT method [legacy feature]
+  -quant-baseline Use 8-bit quantization table entries for baseline JPEG compatibility
+  -quant-table N Use predefined quantization table N:
+                 - 0 JPEG Annex K
+                 - 1 Flat
+                 - 2 Tuned for MS-SSIM on Kodak image set
+                 - 3 ImageMagick table by N. Robidoux (default)
+                 - 4 Tuned for PSNR-HVS on Kodak image set
+                 - 5 Table from paper by Klein, Silverstein and Carney
+                 - 6 Table from paper by Watson, Taylor and Borthwick
+                 - 7 Table from paper by Ahumada, Watson, Peterson
+                 - 8 Table from paper by Peterson, Ahumada and Watson
+  -icc FILE      Embed ICC profile contained in FILE
+  -restart N     Set restart interval in rows, or in blocks with B
+  -smooth N      Smooth dithered input (N=1..100 is strength)
+  -maxmemory N   Maximum memory to use (in kbytes)
+  -outfile name  Specify name for output file
+  -memdst        Compress to memory instead of file (useful for benchmarking)
+  -report        Report compression progress
+  -strict        Treat all warnings as fatal
+  -verbose  or  -debug   Emit debug output
+  -version       Print version information and exit
+Switches for wizards:
+  -qtables FILE  Use quantization tables given in FILE
+  -qslots N[,...]    Set component quantization tables
+  -sample HxV[,...]  Set component sampling factors
+  -scans FILE    Create multi-scan JPEG per script FILE
+MozJPEG can't read the image (JPEG, PNG and old BMP and Targa are supported)
+exit=1
+mozjpeg version 4.1.5 (build 20261227)
+usage: jpegtran [switches] [inputfile]
+Switches (names may be abbreviated):
+  -copy none     Copy no extra markers from source file
+  -copy comments Copy only comment markers (default)
+  -copy icc      Copy only ICC profile markers
+  -copy all      Copy all extra markers
+  -optimize      Optimize Huffman table (smaller file, but slow compression, enabled by default)
+  -progressive   Create progressive JPEG file (enabled by default)
+  -revert        Revert to standard defaults (instead of mozjpeg defaults)
+  -fastcrush     Disable progressive scan optimization
+Switches for modifying the image:
+  -crop WxH+X+Y  Crop to a rectangular region
+  -drop +X+Y filename          Drop (insert) another image
+  -flip [horizontal|vertical]  Mirror image (left-right or top-bottom)
+  -grayscale     Reduce to grayscale (omit color data)
+  -perfect       Fail if there is non-transformable edge blocks
+  -rotate [90|180|270]         Rotate image (degrees clockwise)
+  -transpose     Transpose image
+  -transverse    Transverse transpose image
+  -trim          Drop non-transformable edge blocks
+                 with -drop: Requantize drop file to match source file
+  -wipe WxH+X+Y  Wipe (gray out) a rectangular region
+Switches for advanced users:
+  -icc FILE      Embed ICC profile contained in FILE
+  -restart N     Set restart interval in rows, or in blocks with B
+  -maxmemory N   Maximum memory to use (in kbytes)
+  -maxscans N    Maximum number of scans to allow in input file
+  -outfile name  Specify name for output file
+  -report        Report transformation progress
+  -strict        Treat all warnings as fatal
+  -verbose  or  -debug   Emit debug output
+  -version       Print version information and exit
+Switches for wizards:
+  -scans FILE    Create multi-scan JPEG per script FILE
+Not a JPEG file: starts with 0x62 0x61
+exit=1
+422 in.jpg
+422 small.jpg
+844 total
+libjpeg-turbo version 3.2.1 (build 20261028)
+Premature end of JPEG file
+Premature end of input file

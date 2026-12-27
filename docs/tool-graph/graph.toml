@@ -404,7 +404,8 @@ kind = "cli"
 executable = "cjpeg"
 collections = ["image"]
 evidence = "brew 1,674"
-status = "candidate"
+status = "distilled"
+provider = "mozjpeg"
 access = "open"
 
 [tool.mozjpeg.install.macos]
