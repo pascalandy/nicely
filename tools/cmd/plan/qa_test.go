@@ -157,12 +157,14 @@ func correctionProblems(ledger string) []string {
 }
 
 func TestQAExamples(t *testing.T) {
-	const report = "## Report\n1. Automation:\n"
-	if slices.Contains(missingAxes(report), "Report: Automation") || !slices.Contains(missingAxes("~~~\n"+report+"~~~"), "Report: Automation") {
+	const report = "## Report\n"
+	const axis = "1. Automation:\n"
+	if slices.Contains(missingAxes(report+axis), "Report: Automation") || !slices.Contains(missingAxes(report+"~~~\n"+axis+"~~~"), "Report: Automation") {
 		t.Fatal("report example supplied an axis")
 	}
-	const ledger = "## Corrections\n| Level | Owner |\n|---|---|\n| 2 | A |\n"
-	if len(correctionProblems(ledger)) != 0 || len(correctionProblems("~~~\n"+ledger+"~~~")) == 0 {
+	const ledger = "## Corrections\n"
+	const rows = "| Level | Owner |\n|---|---|\n| 2 | A |\n"
+	if len(correctionProblems(ledger+rows)) != 0 || len(correctionProblems(ledger+"~~~\n"+rows+"~~~")) == 0 {
 		t.Fatal("ledger example supplied corrections")
 	}
 }
