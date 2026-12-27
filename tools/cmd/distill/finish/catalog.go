@@ -11,11 +11,12 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/pascalandy/nicely/sdk/markdown"
+
 	"go.yaml.in/yaml/v3"
 )
 
 var (
-	codeSpan   = regexp.MustCompile("`+[^`\n]*`+")
 	guideLink  = regexp.MustCompile(`\[[^\]\n]+\]\(([^)\n]+)\)`)
 	domainPage = regexp.MustCompile(`^references/[a-z][a-z0-9-]*\.md$`)
 	taskRow    = regexp.MustCompile("^\\| `([a-z][a-z0-9-]*)` \\| ([^|]+) \\|$")
@@ -75,7 +76,15 @@ func readCatalog(repo string) (map[string]string, string, error) {
 }
 
 func readTasks(page, file string, providers map[string]string) error {
-	_, rows, ok := strings.Cut(page, "| Provider | Tasks |\n|---|---|\n")
+	var table strings.Builder
+	for l := range markdown.Lines(page) {
+		if l.Kind == markdown.Prose {
+			table.WriteString(strings.ReplaceAll(l.Raw, "\r\n", "\n"))
+		} else {
+			table.WriteByte('\n')
+		}
+	}
+	_, rows, ok := strings.Cut(table.String(), "| Provider | Tasks |\n|---|---|\n")
 	if !ok || strings.TrimSpace(rows) == "" {
 		return fmt.Errorf("restore the provider task table in %s", file)
 	}
@@ -96,20 +105,10 @@ func readTasks(page, file string, providers map[string]string) error {
 // Ignore link examples in Markdown code spans and fenced blocks.
 func guideProse(body string) string {
 	var prose strings.Builder
-	var fence string
-	for line := range strings.Lines(body) {
-		text := strings.TrimSpace(line)
-		if fence != "" {
-			if strings.HasPrefix(text, fence) && strings.Trim(text, fence[:1]) == "" {
-				fence = ""
-			}
-			continue
+	for l := range markdown.Lines(body) {
+		if l.Kind == markdown.Prose && !strings.HasPrefix(strings.TrimSpace(l.Raw), ">") {
+			prose.WriteString(markdown.CodeSpan.ReplaceAllString(l.Raw, ""))
 		}
-		if strings.HasPrefix(text, "```") || strings.HasPrefix(text, "~~~") {
-			fence = text[:len(text)-len(strings.TrimLeft(text, text[:1]))]
-			continue
-		}
-		prose.WriteString(codeSpan.ReplaceAllString(line, ""))
 	}
 	return prose.String()
 }

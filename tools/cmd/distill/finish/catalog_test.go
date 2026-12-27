@@ -113,3 +113,16 @@ func TestCatalogMatchesManifests(t *testing.T) {
 		t.Errorf("%s: unknown provider %s", file, slug)
 	}
 }
+
+func TestCatalogExamples(t *testing.T) {
+	const table = "| Provider | Tasks |\n|---|---|\n| `demo` | Read files |\n"
+	if err := readTasks("~~~\n"+table+"~~~", "example", map[string]string{}); err == nil {
+		t.Fatal("accepted an example table")
+	}
+	if err := readTasks(table, "example", map[string]string{}); err != nil {
+		t.Fatal(err)
+	}
+	if got := guideProse("> [example](bad)\n[real](ok)"); got != "[real](ok)" {
+		t.Fatal(got)
+	}
+}

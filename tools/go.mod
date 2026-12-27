@@ -13,6 +13,7 @@ tool (
 
 require (
 	github.com/BurntSushi/toml v1.6.0
+	github.com/pascalandy/nicely v0.0.0
 	go.yaml.in/yaml/v3 v3.0.5
 )
 
@@ -342,7 +343,7 @@ require (
 	github.com/mattn/go-colorable v0.1.15 // indirect
 	github.com/mattn/go-isatty v0.0.22 // indirect
 	github.com/mattn/go-mastodon v0.0.13 // indirect
-	github.com/mattn/go-runewidth v0.0.24 // indirect
+	github.com/mattn/go-runewidth v0.0.27 // indirect
 	github.com/mattn/go-shellwords v1.0.12 // indirect
 	github.com/mgechev/revive v1.17.0 // indirect
 	github.com/minio/sha256-simd v1.0.1 // indirect
@@ -521,3 +522,5 @@ require (
 	sigs.k8s.io/yaml v1.6.0 // indirect
 	software.sslmate.com/src/go-pkcs12 v0.7.3 // indirect
 )
+
+replace github.com/pascalandy/nicely => ..
