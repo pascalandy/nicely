@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/markdown"
 )
 
 // claims compares counts above lists and wait sentences targeting done
@@ -49,7 +51,7 @@ func newClaims(root string) claims {
 // check returns list-count and stale-wait contradictions in file.
 func (c claims) check(file, text string) []string {
 	var problems []string
-	var f fence
+	var reader markdown.Reader
 	var fenceIndented bool
 	var header []string
 	var cnt counter
@@ -59,12 +61,11 @@ func (c claims) check(file, text string) []string {
 		}
 	}
 	for i, line := range strings.Split(text, "\n") {
-		wasOpen := f.open != ""
-		inFence := f.in(line)
-		if inFence && !wasOpen {
+		l := reader.Next(line)
+		if l.Kind == markdown.Open {
 			fenceIndented = strings.HasPrefix(line, " ") || strings.HasPrefix(line, "\t")
 		}
-		if inFence {
+		if l.Kind != markdown.Prose {
 			kind := otherLine
 			if fenceIndented {
 				kind = indentedLine
