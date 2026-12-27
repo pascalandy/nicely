@@ -1,0 +1,66 @@
+piper 1.9.2
+usage: piper [-h] [-V] -m MODEL [-c CONFIG] [-i INPUT_FILE] [-f OUTPUT_FILE]
+             [-d OUTPUT_DIR] [--output-dir-naming {timestamp,text}]
+             [--output-raw] [-s SPEAKER] [--length-scale LENGTH_SCALE]
+             [--noise-scale NOISE_SCALE] [--noise-w-scale NOISE_W_SCALE]
+             [--cuda] [--sentence-silence SENTENCE_SILENCE] [--volume VOLUME]
+             [--no-normalize] [--data-dir DATA_DIR]
+             [--extra-models-dir EXTRA_MODELS_DIR] [--debug]
+
+options:
+  -h, --help            show this help message and exit
+  -V, --version         show program's version number and exit
+  -m, --model MODEL     Path to Onnx model file
+  -c, --config CONFIG   Path to model config file
+  -i, --input-file, --input_file INPUT_FILE
+                        Paths to input text files
+  -f, --output-file, --output_file OUTPUT_FILE
+                        Path to output WAV file, or - to write WAV to stdout.
+                        With no output option, play audio with ffplay if
+                        available or write output.wav.
+  -d, --output-dir, --output_dir OUTPUT_DIR
+                        Write one WAV file per input line to this directory
+  --output-dir-naming {timestamp,text}
+                        Naming scheme for WAV files in output directory
+                        (default: timestamp)
+  --output-raw, --output_raw
+                        Stream raw audio to stdout
+  -s, --speaker SPEAKER
+                        Id of speaker (default: 0)
+  --length-scale, --length_scale LENGTH_SCALE
+                        Phoneme length
+  --noise-scale, --noise_scale NOISE_SCALE
+                        Generator noise
+  --noise-w-scale, --noise_w_scale, --noise-w, --noise_w NOISE_W_SCALE
+                        Phoneme width noise
+  --cuda                Use GPU
+  --sentence-silence, --sentence_silence SENTENCE_SILENCE
+                        Seconds of silence after each sentence
+  --volume VOLUME       Volume multiplier (default: 1.0)
+  --no-normalize        Don't normalize audio
+  --data-dir, --data_dir DATA_DIR
+                        Data directory to check for voice models; may be
+                        repeated (default: current directory)
+  --extra-models-dir, --extra_models_dir EXTRA_MODELS_DIR
+                        Directory for extra models that voices download, like
+                        the Chinese g2pW model (default: current directory)
+  --debug               Print DEBUG messages to console
+__init__.py
+__main__.py
+audio_playback.py
+config.py
+const.py
+download_voices.py
+g2pw_onnx.py
+http_server.py
+patch_voice_with_alignment.py
+phoneme_ids.py
+phonemize_chinese.py
+phonemize_espeak.py
+phonemize_hebrew.py
+phonemize_japanese.py
+phonemize_lithuanian.py
+phonemize_rules.py
+phonemize_thai.py
+split_voice_for_streaming.py
+voice.py

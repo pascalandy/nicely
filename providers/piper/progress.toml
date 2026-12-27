@@ -1,0 +1,71 @@
+format_version = 1
+contract_version = 1
+skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
+selection_sha256 = "f5ea6082b104e6a69bd1e872177621021aff4627ce40324b916a431f37eadd14"
+
+[[jobs]]
+id = "text"
+source = "piper"
+flags = ["-m", "-f"]
+class = "command"
+wave = 1
+command = "piper text"
+status = "implemented"
+owner = "gpt-6.3-astra"
+
+[[jobs]]
+id = "file"
+source = "piper"
+flags = ["-i"]
+class = "command"
+wave = 1
+command = "piper file"
+status = "implemented"
+owner = "gpt-6.3-astra"
+
+[[jobs]]
+id = "lines"
+source = "piper"
+flags = ["-d"]
+class = "command"
+wave = 1
+command = "piper lines"
+status = "implemented"
+owner = "gpt-6.3-astra"
+
+[[jobs]]
+id = "raw"
+source = "piper"
+flags = ["--output-raw"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "play"
+source = "piper"
+flags = []
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "download"
+source = "piper"
+flags = ["-m", "piper_tts.download_voices"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "server"
+source = "piper"
+flags = ["-m", "piper_tts.http_server"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "upkeep"
+source = "piper"
+flags = ["--help", "--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

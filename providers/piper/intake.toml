@@ -1,0 +1,17 @@
+[[facts]]
+kind = "sourced"
+statement = "Piper 1.9.2 from piper-tts reads a local ONNX voice and its adjacent JSON configuration. Require the speech version banner to distinguish the mouse utility. Use uv tool install piper-tts on Linux and macOS."
+source = "sources/help.txt and https://pypi.org/project/piper-tts/"
+revision = "1.9.2"
+read = "Version, help and package metadata"
+
+[[facts]]
+kind = "sourced"
+statement = "Text and file synthesis write WAV. Directory mode risks partial batches and duplicate names. Use one file invocation per line and numbered names. Verify PCM content even on exit zero. No tuning options exposed. Raw samples duplicate WAV content, playback is interactive, download and HTTP modules require excluded effects."
+source = "sources/help.txt"
+revision = "1.9.2"
+read = "Output modes and module list"
+
+[[experiments]]
+command = "piper -m voice.onnx -i repeated.txt -d repeat --output-dir-naming text"
+result = "Two Alpha lines wrote Alpha.wav twice, leaving one file."
