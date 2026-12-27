@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "organize check"
-status = "implemented"
+status = "tested"
+tool_version = "3.4.0"
+evidence = "providers/organize/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "organize sim"
-status = "implemented"
+status = "tested"
+tool_version = "3.4.0"
+evidence = "providers/organize/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = []
 class = "command"
 wave = 1
 command = "organize run"
-status = "implemented"
+status = "tested"
+tool_version = "3.4.0"
+evidence = "providers/organize/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = []
 class = "command"
 wave = 1
 command = "organize show"
-status = "implemented"
+status = "tested"
+tool_version = "3.4.0"
+evidence = "providers/organize/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = []
 class = "command"
 wave = 1
 command = "organize list"
-status = "implemented"
+status = "tested"
+tool_version = "3.4.0"
+evidence = "providers/organize/live.json"
 owner = "codex"
 
 [[jobs]]
