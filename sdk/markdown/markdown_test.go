@@ -28,7 +28,7 @@ func TestLines(t *testing.T) {
 				if l.Number != len(kinds) {
 					t.Fatal(l)
 				}
-				if l.Section(6) {
+				if l.Level != 0 {
 					titles = append(titles, l.Title)
 				}
 			}

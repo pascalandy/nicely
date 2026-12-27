@@ -116,7 +116,7 @@ func TestCatalogMatchesManifests(t *testing.T) {
 
 func TestCatalogExamples(t *testing.T) {
 	const table = "| Provider | Tasks |\n|---|---|\n| `demo` | Read files |\n"
-	if err := readTasks("~~~\n"+table+"~~~", "example", map[string]string{}); err == nil {
+	if err := readTasks("~~~\n"+table, "example", map[string]string{}); err == nil {
 		t.Fatal("accepted an example table")
 	}
 	if err := readTasks(table, "example", map[string]string{}); err != nil {
