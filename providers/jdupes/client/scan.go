@@ -31,11 +31,15 @@ type Failure struct{ Outcome contract.Outcome }
 func (f *Failure) Error() string { return "jdupes invocation failed" }
 
 var (
-	ErrInput  = errors.New("invalid folder or database")
-	ErrEmpty  = errors.New("nothing to index")
-	ErrName   = errors.New("unsupported line break")
-	ErrAccess = errors.New("unreadable folder")
-	errResult = errors.New("invalid jdupes output")
+	ErrLinked    = errors.New("multiple links to destination")
+	ErrDevice    = errors.New("different devices")
+	ErrMinimum   = errors.New("invalid minimum size")
+	ErrExtension = errors.New("invalid extension")
+	ErrInput     = errors.New("invalid folder or database")
+	ErrEmpty     = errors.New("nothing to index")
+	ErrName      = errors.New("unsupported line break")
+	ErrAccess    = errors.New("unreadable folder")
+	errResult    = errors.New("invalid jdupes output")
 )
 
 func (c Client) program(args ...string) wrap.Program {

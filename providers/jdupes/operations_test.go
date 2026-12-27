@@ -5,6 +5,7 @@ import (
 	"strings"
 	"syscall"
 	"testing"
+	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -56,6 +57,11 @@ func TestLinks(t *testing.T) {
 	if err := os.Chmod("tree/b", 0o640); err != nil {
 		t.Fatal(err)
 	}
+	stamp := time.Unix(981173106, 123456789)
+	if err := os.Chtimes("tree/a", stamp, stamp); err != nil {
+		t.Fatal(err)
+	}
+	stamp = stat(t, "tree/a").ModTime()
 	for _, verb := range []string{"hardlink", "split"} {
 		call := invocation(t, verb, "tree")
 		call.Flags["dry-run"] = "true"
@@ -74,7 +80,7 @@ func TestLinks(t *testing.T) {
 		}
 		for _, path := range []string{"tree/a", "tree/b"} {
 			data, err := os.ReadFile(path)
-			if err != nil || string(data) != "abc" || stat(t, path).Mode().Perm() != 0o600 {
+			if err != nil || string(data) != "abc" || stat(t, path).Mode().Perm() != 0o600 || !stat(t, path).ModTime().Equal(stamp) {
 				t.Fatalf("%s changed contents or mode: %s", verb, path)
 			}
 		}
@@ -201,5 +207,62 @@ func TestDuplicateAliases(t *testing.T) {
 	call.Flags["force"] = "true"
 	if got := success(t, call)["duplicates"]; got != 2 {
 		t.Fatal(got)
+	}
+}
+
+func TestHardlinkIntactPairs(t *testing.T) {
+	fixture(t)
+	for _, path := range []string{"tree/a", "tree/b"} {
+		if err := os.Link(path, path+"2"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if os.Getenv("NCLY_DISTILL_LIVE") != "1" {
+		fake(t, matches)
+	}
+	a, b := stat(t, "tree/a"), stat(t, "tree/b")
+	call := invocation(t, "hardlink", "tree")
+	call.Flags["force"] = "true"
+	for _, dry := range []string{"true", "false"} {
+		call.Flags["dry-run"] = dry
+		got := handle(t.Context(), call)
+		if registry(t).Decide(got).Lead != contract.UsageInvalid || !strings.Contains(got.Errors[0].Hint, "links") {
+			t.Errorf("dry=%s: %v", dry, got)
+		}
+		for path, info := range map[string]os.FileInfo{"tree/a": a, "tree/a2": a, "tree/b": b, "tree/b2": b} {
+			if !os.SameFile(info, stat(t, path)) {
+				t.Fatalf("%s moved", path)
+			}
+		}
+	}
+}
+
+func TestRepeatedFolder(t *testing.T) {
+	fixture(t)
+	if err := os.Symlink("tree", "alias"); err != nil {
+		t.Fatal(err)
+	}
+	fake(t, `test "$#" = 6 && test "$6" = tree || exit 1
+ echo 'notice: hashdb is experimental.' >&2
+ printf 'jdupes hashdb:2,0,1234\n' > "$4"
+ for f in a b; do printf '2,0000000000000001,0000000000000001,0000000000000001,0000000000000003,0000000000000001,tree/%s\n' "$f" >> "$4"; done`)
+	call := invocation(t, "index", "tree", "db")
+	call.Lists = map[string][]string{"also": {"tree", "./tree", "alias"}}
+	call.Flags["dry-run"] = "true"
+	success(t, call)
+	delete(call.Flags, "dry-run")
+	success(t, call)
+}
+
+func TestFilterAdvice(t *testing.T) {
+	fixture(t)
+	fake(t, "exit 1")
+	for flag, value := range map[string]string{"min-size": "0", "extension": ".txt"} {
+		call := invocation(t, "hardlink", "tree")
+		call.Flags[flag] = value
+		out := handle(t.Context(), call)
+		if registry(t).Decide(out).Lead != contract.UsageInvalid || !strings.Contains(out.Errors[0].Hint, "--"+flag) {
+			t.Fatal(out)
+		}
 	}
 }

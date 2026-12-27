@@ -43,7 +43,10 @@ func failure(call provider.Call, err error) contract.Outcome {
 	if errors.As(err, &f) {
 		return f.Outcome
 	}
-	for cause, reason := range map[error]string{client.ErrAccess: "access", client.ErrEmpty: "empty", client.ErrName: "name"} {
+	for cause, reason := range map[error]string{
+		client.ErrLinked: "linked", client.ErrDevice: "cross_device", client.ErrMinimum: "bad_minimum", client.ErrExtension: "bad_extension",
+		client.ErrAccess: "access", client.ErrEmpty: "empty", client.ErrName: "name",
+	} {
 		if errors.Is(err, cause) {
 			return provider.Fail(call, contract.UsageInvalid, "jdupes."+reason, "jdupes."+reason+"_hint", nil)
 		}

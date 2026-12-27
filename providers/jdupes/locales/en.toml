@@ -177,3 +177,35 @@ other = "Replace duplicate copies with hard links to the first file"
 ["jdupes.command.split"]
 description = "jdupes command split message"
 other = "Make separate copies of hard links in the scan"
+
+["jdupes.linked"]
+description = "Reason for refusing a hardlink target with aliases"
+other = "A copy to replace already has multiple hard links."
+
+["jdupes.linked_hint"]
+description = "How to avoid separating existing aliases"
+other = "Choose folders where each copy to replace has only one name. Check for links outside the scan too."
+
+["jdupes.cross_device"]
+description = "Reason a hard link cannot span devices"
+other = "The matching files are on different devices."
+
+["jdupes.cross_device_hint"]
+description = "How to restrict hard links to one device"
+other = "Use --one-file-system to match files on the same device."
+
+["jdupes.bad_minimum"]
+description = "Invalid size filter"
+other = "Invalid --min-size value."
+
+["jdupes.bad_minimum_hint"]
+description = "Lower bound for the size filter"
+other = "Set --min-size to an integer of at least 1 byte."
+
+["jdupes.bad_extension"]
+description = "Invalid extension filter"
+other = "Invalid --extension value."
+
+["jdupes.bad_extension_hint"]
+description = "Example of the extension filter syntax"
+other = "Use extensions without dots, for example --extension txt,pdf."

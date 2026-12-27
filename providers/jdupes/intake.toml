@@ -75,3 +75,15 @@ result = "Both names of one inode appear in the match group. Use device and inod
 [[facts]]
 kind = "inference"
 statement = "Use jdupes to select the matching paths. Stage individual link replacements and independent copies in the client because a second unrestricted -L, -l or -K scan could change files outside the confirmed groups."
+
+[[facts]]
+kind = "inference"
+statement = """
+Keep the default order. -o, -i and -O could change which owner and mode survive hardlink replacement.
+Prioritize -p (--permissions) for future review. It excludes mismatched owners, groups or modes but would change which identical files count as duplicates.
+Without it, replacing a private copy can widen access. Review permissions before linking.
+-A would hide dotfiles from an otherwise complete scan. -I would omit duplicates within one root.
+-s follows symlinks beyond the selected tree, independently of creating symlinks. -z includes empty files with no redundant bytes.
+-X onlystr and nostr depend on path spelling. Newer and older depend on date interpretation.
+Keep the size and extension filters until path and time semantics are specified.
+"""

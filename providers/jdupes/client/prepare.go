@@ -24,20 +24,22 @@ func (c *Client) Check(ctx context.Context, call provider.Call) error {
 	if size := call.Flags["min-size"]; size != "" {
 		n, err := strconv.ParseInt(size, 10, 64)
 		if err != nil || n <= 0 {
-			return ErrInput
+			return ErrMinimum
 		}
 		c.Options = append(c.Options, "-X", "size+=:"+strconv.FormatInt(n, 10))
 	}
 	if ext := call.Flags["extension"]; ext != "" {
 		if strings.ContainsAny(ext, "./:\r\n") {
-			return ErrInput
+			return ErrExtension
 		}
 		c.Options = append(c.Options, "-X", "onlyext:"+ext)
 	}
 	if call.Flags["one-file-system"] == "true" {
 		c.Options = append(c.Options, "-1")
 	}
-	for i, folder := range c.Folders {
+	seen := map[identity]bool{}
+	folders := c.Folders[:0]
+	for _, folder := range c.Folders {
 		if folder == "" {
 			return ErrInput
 		}
@@ -45,15 +47,22 @@ func (c *Client) Check(ctx context.Context, call provider.Call) error {
 		if folder == "" {
 			folder = "/"
 		}
-		c.Folders[i] = folder
+
 		info, err := os.Stat(folder)
 		if err != nil || !info.IsDir() {
 			return ErrInput
 		}
+		id := key(info)
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		folders = append(folders, folder)
 		if err = c.collect(ctx, platform.FileArg(folder)); err != nil {
 			return err
 		}
 	}
+	c.Folders = folders
 	if db := call.Flags["database"]; db != "" {
 		data, err := c.load(db)
 		if err != nil {

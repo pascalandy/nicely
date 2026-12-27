@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -57,6 +58,18 @@ func parent(path string) string {
 	return dir
 }
 
+// jdupes can report just one name for an inode, even when other names are outside the scan.
+func singleTarget(path string, expected os.FileInfo) error {
+	info, err := os.Lstat(path)
+	if err != nil || !os.SameFile(info, expected) {
+		return errResult
+	}
+	if info.Sys().(*syscall.Stat_t).Nlink != 1 {
+		return ErrLinked
+	}
+	return nil
+}
+
 func (c Client) Plan(ctx context.Context, m Matches, action string) (Changes, error) {
 	p := Changes{Matches: m, Action: action, signatures: map[string][32]byte{}}
 	for _, group := range m.Groups {
@@ -71,7 +84,12 @@ func (c Client) Plan(ctx context.Context, m Matches, action string) (Changes, er
 				return p, ErrAccess
 			}
 			if action == "hardlink" && key(c.Files[path]).dev != key(c.Files[group[0]]).dev {
-				return p, ErrInput
+				return p, ErrDevice
+			}
+			if action == "hardlink" && i > 0 {
+				if err := singleTarget(path, c.Files[path]); err != nil {
+					return p, err
+				}
 			}
 			sum, err := c.digest(path)
 			if err != nil || i > 0 && sum != p.signatures[group[0]] {
@@ -94,6 +112,16 @@ func (c Client) validate(p Changes, paths ...string) error {
 }
 
 func (c Client) Apply(ctx context.Context, call provider.Call, p Changes) error {
+	// Confirmation can take time. Check all destinations again before the first write.
+	if p.Action == "hardlink" {
+		for _, group := range p.Groups {
+			for _, dst := range group[1:] {
+				if err := singleTarget(dst, c.Files[dst]); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	for _, group := range p.Groups {
 		if err := c.validate(p, group...); err != nil {
 			return err
@@ -127,7 +155,7 @@ func (c Client) replace(p Changes, src, dst string) error {
 	case "hardlink":
 		err = os.Link(src, tmp)
 	case "split":
-		err = clone(src, tmp, c.Files[dst].Mode().Perm(), p.signatures[src])
+		err = clone(src, tmp, c.Files[dst], p.signatures[src])
 	default:
 		return errResult
 	}
@@ -137,8 +165,13 @@ func (c Client) replace(p Changes, src, dst string) error {
 	if err = c.validate(p, src, dst); err != nil {
 		return err
 	}
-	if p.Action == "hardlink" && !same(tmp, c.Files[src]) {
-		return errResult
+	if p.Action == "hardlink" {
+		if !same(tmp, c.Files[src]) {
+			return errResult
+		}
+		if err := singleTarget(dst, c.Files[dst]); err != nil {
+			return err
+		}
 	}
 	if err = os.Rename(tmp, dst); err != nil {
 		return err
@@ -150,7 +183,7 @@ func (c Client) replace(p Changes, src, dst string) error {
 	return nil
 }
 
-func clone(src, path string, mode os.FileMode, want [32]byte) error {
+func clone(src, path string, info os.FileInfo, want [32]byte) error {
 	if err := platform.CheckRegularInput(src); err != nil {
 		return err
 	}
@@ -166,10 +199,17 @@ func clone(src, path string, mode os.FileMode, want [32]byte) error {
 	h := sha256.New()
 	_, err = io.Copy(io.MultiWriter(out, h), in)
 	if err == nil {
-		err = out.Chmod(mode)
+		err = out.Chmod(info.Mode().Perm())
+	}
+	if err == nil {
+		err = os.Chtimes(path, info.ModTime(), info.ModTime())
 	}
 	closeErr := out.Close()
 	if err != nil || closeErr != nil || string(h.Sum(nil)) != string(want[:]) {
+		return errResult
+	}
+	copyInfo, err := os.Stat(path)
+	if err != nil || copyInfo.Mode().Perm() != info.Mode().Perm() || !copyInfo.ModTime().Equal(info.ModTime()) {
 		return errResult
 	}
 	return nil
