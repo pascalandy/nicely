@@ -1,0 +1,76 @@
+format_version = 1
+contract_version = 1
+domain = "deface"
+
+[programs.deface]
+version = "1.5.0"
+install = { uv = ["uv", "tool", "install", "deface"] }
+
+[[errors]]
+code = "DEFACE_INPUT"
+exit = 2
+
+[[errors]]
+code = "DEFACE_OUTPUT"
+exit = 2
+
+[[errors]]
+code = "DEFACE_EXISTS"
+exit = 2
+
+[[commands]]
+path = "deface"
+summary = "deface.summary"
+examples = ["ncly deface mask portrait.png review.png --dry-run"]
+
+[[commands]]
+path = "deface mask"
+summary = "deface.mask"
+examples = ["ncly deface mask portrait.png review.png --style solid --dry-run", "ncly deface mask clip.mp4 review.mp4 --json"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["deface"] }
+args = [
+  { name = "input", required = true, summary = "deface.input" },
+  { name = "output", required = true, summary = "deface.output" },
+]
+flags = [
+  { name = "style", value = "filter", values = ["blur", "solid", "mosaic", "image", "none"], summary = "deface.style" },
+  { name = "replacement", value = "path", summary = "deface.replacement" },
+  { name = "threshold", value = "fraction", summary = "deface.threshold" },
+  { name = "boxes", summary = "deface.boxes" },
+  { name = "scores", summary = "deface.scores" },
+  { name = "keep-audio", summary = "deface.audio" },
+  { name = "keep-metadata", summary = "deface.metadata" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input", "output", "style", "bytes_written", "frames", "audio", "metadata", "changed_pixels"]
+
+[commands.result.schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+style = { type = "string" }
+bytes_written = { type = "integer" }
+frames = { type = "integer" }
+audio = { type = "boolean" }
+metadata = { type = "boolean" }
+changed_pixels = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input", "output", "style", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+input = { type = "string" }
+output = { type = "string" }
+style = { type = "string" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

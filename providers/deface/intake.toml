@@ -1,0 +1,26 @@
+[[facts]]
+kind = "sourced"
+statement = "Deface processes images and videos locally. Face regions support blur, black fill, mosaic, replacement images or no filter. Scores, boxes, threshold, image metadata and video audio modify the result. Preview and the camera demo need an interactive display."
+source = "sources/help.txt"
+revision = "1.5.0"
+read = "deface --help, positional arguments and options"
+
+[[facts]]
+kind = "inference"
+statement = "Process one RGB PNG or self-contained MP4 per call, with a new file of the same type. Iterate over folders and lists outside the command. Keep defaults for inference scale, mask scale, mosaic size, backend, execution provider and encoder configuration. Do not accept arbitrary encoder options. Detection can miss faces. Require human review."
+
+[[facts]]
+kind = "inference"
+statement = "No machine output: ignore progress text and verify the file independently. Treat skipped or incomplete output and unmatched failures as RUNTIME. Validate paths and formats before launch. A single new local file needs neither batch recovery nor a login."
+
+[[experiments]]
+command = "deface --version"
+result = "Exit 0, 1.5.0"
+
+[[experiments]]
+command = "deface --keep-metadata -o kept.png portrait.png"
+result = "Exit 0, synthetic portrait with eXIf in both files"
+
+[[experiments]]
+command = "deface --keep-audio -o video.mp4 clip.mp4"
+result = "Exit 0 offline, two frames and a sound track in the new MP4"

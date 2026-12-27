@@ -1,0 +1,122 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "db2b67aed39398d003915d2c83ba264194af4fc8214d86974f7d0c48053b88b7"
+
+[[jobs]]
+id = "blur"
+source = "deface"
+flags = []
+class = "command"
+wave = 1
+command = "deface mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "solid"
+source = "deface"
+flags = ["--replacewith", "solid"]
+class = "command"
+wave = 1
+command = "deface mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "mosaic"
+source = "deface"
+flags = ["--replacewith", "mosaic"]
+class = "command"
+wave = 1
+command = "deface mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "replace"
+source = "deface"
+flags = ["--replacewith", "img", "--replaceimg"]
+class = "command"
+wave = 1
+command = "deface mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "copy"
+source = "deface"
+flags = ["--replacewith", "none"]
+class = "command"
+wave = 1
+command = "deface mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "scores"
+source = "deface"
+flags = ["--draw-scores"]
+class = "command"
+wave = 1
+command = "deface mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "video"
+source = "deface"
+flags = ["--replacewith", "blur"]
+class = "command"
+wave = 1
+command = "deface mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "audio"
+source = "deface"
+flags = ["--keep-audio"]
+class = "command"
+wave = 1
+command = "deface mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "metadata"
+source = "deface"
+flags = ["--keep-metadata"]
+class = "command"
+wave = 1
+command = "deface mask"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "preview"
+source = "deface"
+flags = ["--preview"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "camera"
+source = "deface"
+flags = ["cam"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+source = "deface"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "deface"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

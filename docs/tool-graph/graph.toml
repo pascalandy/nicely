@@ -568,8 +568,9 @@ access = "open"
 [tool.deface]
 kind = "cli"
 collections = ["image"]
-evidence = "unverified; menu: blur face (iLoveIMG)"
-status = "candidate"
+evidence = "provider: `ncly deface mask`"
+status = "distilled"
+provider = "deface"
 access = "open"
 
 [tool.deface.install.macos]

@@ -1,0 +1,224 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "deface"
+executable = "deface"
+public_name = "deface"
+version = "1.5.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "1.5.0"
+location = "sources/help.txt"
+sha256 = "fd7f77f804aabd6ed6d4bd0e4b51a378344a61513747278c86531e21367a3573"
+items = ["blur", "solid", "mosaic", "replace", "copy", "scores", "video", "audio", "metadata", "preview", "camera", "help", "version", "boxes", "threshold"]
+
+[[jobs]]
+id = "blur"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "solid"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mosaic"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "replace"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "scores"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "video"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "audio"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "metadata"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "preview"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "camera"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "blur"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = []
+target = "result"
+job = "blur"
+
+[[coverage]]
+id = "solid"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--replacewith", "solid"]
+target = "result"
+job = "solid"
+
+[[coverage]]
+id = "mosaic"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--replacewith", "mosaic"]
+target = "result"
+job = "mosaic"
+
+[[coverage]]
+id = "replace"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--replacewith", "img", "--replaceimg"]
+target = "result"
+job = "replace"
+
+[[coverage]]
+id = "copy"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--replacewith", "none"]
+target = "result"
+job = "copy"
+
+[[coverage]]
+id = "scores"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--draw-scores"]
+target = "result"
+job = "scores"
+
+[[coverage]]
+id = "video"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--replacewith", "blur"]
+target = "result"
+job = "video"
+
+[[coverage]]
+id = "audio"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--keep-audio"]
+target = "result"
+job = "audio"
+
+[[coverage]]
+id = "metadata"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--keep-metadata"]
+target = "result"
+job = "metadata"
+
+[[coverage]]
+id = "preview"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--preview"]
+target = "exclusion"
+job = "preview"
+
+[[coverage]]
+id = "camera"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["cam"]
+target = "exclusion"
+job = "camera"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "deface"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "boxes"
+source_id = "help"
+kind = "flag"
+source = "deface"
+flags = ["--boxes"]
+target = "parameter"
+job = "blur"
+name = "boxes"
+assertion = "boxes"
+
+[[coverage]]
+id = "threshold"
+source_id = "help"
+kind = "flag"
+source = "deface"
+flags = ["--thresh"]
+target = "parameter"
+job = "blur"
+name = "threshold"
+assertion = "threshold"

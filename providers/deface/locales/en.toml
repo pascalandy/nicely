@@ -1,0 +1,87 @@
+["deface.summary"]
+description = "Face masking: summary"
+other = "Mask detected faces in a local image or video"
+
+["deface.mask"]
+description = "Face masking: mask"
+other = "Write a new PNG or MP4 for human review"
+
+["deface.input"]
+description = "Face masking: input"
+other = "Local RGB PNG or MP4 file"
+
+["deface.output"]
+description = "Face masking: output"
+other = "Unused path with the same extension"
+
+["deface.style"]
+description = "Face masking: style"
+other = "Face filter, or none to leave faces visible"
+
+["deface.replacement"]
+description = "Face masking: replacement"
+other = "RGB PNG to place over each detected face with the image filter"
+
+["deface.threshold"]
+description = "Face masking: threshold"
+other = "Detection threshold from 0 to 1 (default 0.2)"
+
+["deface.boxes"]
+description = "Face masking: boxes"
+other = "Use rectangular blur masks"
+
+["deface.scores"]
+description = "Face masking: scores"
+other = "Draw detection scores"
+
+["deface.audio"]
+description = "Face masking: audio"
+other = "Copy the audio track from an MP4"
+
+["deface.metadata"]
+description = "Face masking: metadata"
+other = "Copy EXIF from a PNG"
+
+["deface.plan"]
+description = "Face masking: plan"
+other = "Would write {{.Output}} after face detection"
+
+["deface.done"]
+description = "Face masking: done"
+other = "Wrote {{.Output}}. Review every frame before sharing. Faces may remain visible."
+
+["deface.pending"]
+description = "Face masking: pending"
+other = "Run face detection and verify the encoded file"
+
+["deface.invalid"]
+description = "Face masking: invalid"
+other = "The input or filter settings are invalid."
+
+["deface.fix"]
+description = "Face masking: fix"
+other = "Use an RGB PNG or H.264 MP4 up to 128 MiB and a threshold from 0 to 1. Supply a replacement PNG only with image."
+
+["deface.destination"]
+description = "Face masking: destination"
+other = "The destination is invalid."
+
+["deface.choose"]
+description = "Face masking: choose"
+other = "Choose a distinct writable path with the same extension as the source."
+
+["deface.exists"]
+description = "Face masking: exists"
+other = "The output already exists."
+
+["deface.unused"]
+description = "Face masking: unused"
+other = "Choose an unused output path."
+
+["deface.runtime"]
+description = "Face masking: runtime"
+other = "Deface did not produce a valid result."
+
+["deface.retry"]
+description = "Face masking: retry"
+other = "Check the media, model and available storage."

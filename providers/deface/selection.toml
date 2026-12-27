@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "d07c7cc0680397940e60c55870318749bb2f6c3a63ddc40b778b8c5d2cab5f4e"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["blur", "solid", "mosaic", "replace", "copy", "scores", "video", "audio", "metadata"]
