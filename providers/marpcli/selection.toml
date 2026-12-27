@@ -1,6 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "894ab336c5f1fcf8b357532c259ea73f47d1d0e0cfc9f76b8df10b37107cd8e8"
+inventory_sha256 = "0783e26a3d6d715e21d7c326162796b1450440df736df2528bc88fe2cec2998d"
+previous_sha256 = "eb08c46cf5823d867e9d7a60ecdf97436595953d2a7dd6dc1a2c84bb54384173"
+approval = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 request = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
 
 [[waves]]

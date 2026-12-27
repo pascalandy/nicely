@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "be1b9ed170d296f8d0e4df858f3bb81bcaf35095"
-selection_sha256 = "eb08c46cf5823d867e9d7a60ecdf97436595953d2a7dd6dc1a2c84bb54384173"
+selection_sha256 = "da1d94f9c5752dc19c7e8583ea2396e56b7f5d86be3514fb557e34c2b0f946aa"
 
 [[jobs]]
 id = "html"
@@ -105,7 +105,7 @@ source = "marp"
 flags = ["--server"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "watch"
@@ -113,7 +113,7 @@ source = "marp"
 flags = ["--watch"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "preview"
@@ -121,7 +121,7 @@ source = "marp"
 flags = ["--preview"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "pptx-editable"
@@ -129,7 +129,7 @@ source = "marp"
 flags = ["--pptx-editable"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "engine"
@@ -137,7 +137,7 @@ source = "marp"
 flags = ["--engine"]
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "input-dir"

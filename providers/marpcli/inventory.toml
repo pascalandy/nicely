@@ -64,35 +64,35 @@ id = "server"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "watch"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "preview"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "pptx-editable"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "engine"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "One Markdown deck to HTML, PDF, PPTX, images or notes. No server, watch or preview, no editable PPTX, no custom engine"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "input-dir"
