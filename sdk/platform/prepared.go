@@ -13,6 +13,8 @@ type outputKey struct{}
 
 type preparedOutputs struct {
 	before    map[string]fs.FileInfo
+	entries   map[string]fs.FileInfo
+	requested map[string]string
 	mu        sync.Mutex
 	leftovers []string
 }
@@ -21,20 +23,27 @@ type preparedOutputs struct {
 // List files explicitly and supply directories only for names chosen by the tool.
 // A destination missing from this snapshot must still be absent when published.
 func PrepareOutputs(ctx context.Context, files []string, dirs ...string) (context.Context, error) {
-	p := &preparedOutputs{before: make(map[string]fs.FileInfo)}
+	p := &preparedOutputs{before: make(map[string]fs.FileInfo), entries: make(map[string]fs.FileInfo), requested: map[string]string{}}
 	for _, path := range files {
 		if path == "" {
 			continue
 		}
-		resolved, err := filepath.EvalSymlinks(path)
-		if errors.Is(err, fs.ErrNotExist) {
-			continue
-		}
+		entry, err := entryPath(path)
 		if err != nil {
 			return ctx, err
 		}
-		info, err := os.Stat(resolved)
+		info, err := os.Lstat(path)
+		if err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return ctx, err
+		}
+		p.entries[entry] = info
+		resolved, err := destinationPath(path)
 		if err != nil {
+			return ctx, err
+		}
+		p.requested[path] = resolved
+		info, err = os.Stat(resolved)
+		if err != nil && !errors.Is(err, fs.ErrNotExist) {
 			return ctx, err
 		}
 		p.before[resolved] = info
@@ -44,13 +53,11 @@ func PrepareOutputs(ctx context.Context, files []string, dirs ...string) (contex
 		if err != nil {
 			return ctx, err
 		}
-		if len(entries) == 0 {
-			continue
-		}
-		resolved, err := filepath.EvalSymlinks(dir)
+		resolved, err := destinationPath(dir)
 		if err != nil {
 			return ctx, err
 		}
+		p.requested[dir] = resolved
 		for name, info := range entries {
 			p.before[filepath.Join(resolved, name)] = info
 		}
@@ -58,26 +65,63 @@ func PrepareOutputs(ctx context.Context, files []string, dirs ...string) (contex
 	return context.WithValue(ctx, outputKey{}, p), nil
 }
 
-func (p *preparedOutputs) check(f StagedFile) error {
+// Resolve the parent before cleaning "..". The final entry may not yet exist.
+func entryPath(path string) (string, error) {
+	dir, base := filepath.Split(path)
+	if dir == "" {
+		dir = "."
+	}
+	parent, err := filepath.EvalSymlinks(dir)
+	if err != nil {
+		return "", err
+	}
+	return filepath.Abs(filepath.Join(parent, base))
+}
+
+// A dangling final link still selects a destination. Follow it before comparing paths.
+func destinationPath(path string) (string, error) {
+	for range 40 {
+		info, err := os.Lstat(path)
+		if errors.Is(err, fs.ErrNotExist) || err == nil && info.Mode()&os.ModeSymlink == 0 {
+			return entryPath(path)
+		}
+		if err != nil {
+			return "", err
+		}
+		target, err := os.Readlink(path)
+		if err != nil {
+			return "", err
+		}
+		if !filepath.IsAbs(target) {
+			dir, _ := filepath.Split(path)
+			target = dir + target
+		}
+		path = target
+	}
+	return "", fs.ErrInvalid
+}
+
+func (p *preparedOutputs) checkRequests() error {
 	if p == nil {
 		return nil
 	}
-	path, err := filepath.EvalSymlinks(f.Path)
-	if errors.Is(err, fs.ErrNotExist) && f.Before == nil {
-		// A removed output must not be silently recreated.
-		dir, base := filepath.Split(f.Path)
-		if dir == "" {
-			dir = "."
+	for raw, expected := range p.requested {
+		current, err := destinationPath(raw)
+		if err != nil || current != expected {
+			return &os.PathError{Op: "publish", Path: raw, Err: ErrOutputChanged}
 		}
-		parent, e := filepath.EvalSymlinks(dir)
-		if e != nil {
-			return e
-		}
-		path = filepath.Join(parent, base)
-	} else if err != nil {
-		return err
+	}
+	return nil
+}
+
+func (p *preparedOutputs) check(f StagedFile, path string) error {
+	if p == nil {
+		return nil
 	}
 	old := p.before[path]
+	if f.Remove {
+		old = p.entries[path]
+	}
 	if old == nil && f.Before == nil {
 		return nil
 	}

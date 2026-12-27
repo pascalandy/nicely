@@ -53,7 +53,7 @@ func runWrite(plan prepareFn) provider.Handler {
 			return r.failure(r.err)
 		}
 		c := client.New(call, manifest)
-		ctx, err := platform.PrepareOutputs(ctx, []string{r.target.Resolved})
+		ctx, err := platform.PrepareOutputs(ctx, []string{r.target.Raw})
 		if err != nil {
 			return r.failure(err)
 		}

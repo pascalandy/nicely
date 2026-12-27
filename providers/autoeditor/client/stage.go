@@ -9,9 +9,10 @@ import (
 )
 
 type stagedDir struct {
-	dir    string
-	target ResolvedTarget
-	before map[string]ResolvedTarget
+	dir     string
+	target  ResolvedTarget
+	before  map[string]ResolvedTarget
+	entries map[string]os.FileInfo
 }
 
 func newStagedDir(target ResolvedTarget) (*stagedDir, error) {
@@ -29,6 +30,14 @@ func (s *stagedDir) observe(exts []string, clips bool) error {
 		existing, err := ExistingClipSequence(s.target)
 		if err != nil {
 			return err
+		}
+		s.entries = make(map[string]os.FileInfo, len(existing))
+		for _, path := range existing {
+			info, err := os.Lstat(path)
+			if err != nil {
+				return err
+			}
+			s.entries[path] = info
 		}
 		paths = append(paths, existing...)
 	}
@@ -124,11 +133,11 @@ func (s *stagedDir) publishOutputs(ctx context.Context, planned []stagedOutput, 
 		files = append(files, platform.StagedFile{Stage: item.src, Path: item.target.Resolved, Before: item.target.Info})
 	}
 	for _, path := range stale {
-		old := s.before[path]
-		if old.Info == nil {
+		old := s.entries[path]
+		if old == nil {
 			return platform.ErrOutputChanged
 		}
-		files = append(files, platform.StagedFile{Path: path, Before: old.Info, Remove: true})
+		files = append(files, platform.StagedFile{Path: path, Before: old, Remove: true})
 	}
 	return platform.PublishStaged(ctx, files...)
 }

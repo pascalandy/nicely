@@ -133,14 +133,24 @@ func (s *stagedOutput) cleanup() {
 	}
 }
 
-func (s *stagedOutput) publish(ctx context.Context) error {
-	if err := os.Chmod(s.file.Name(), s.mode); err != nil {
-		return &RuntimeError{Reason: "could not set qpdf output permissions"}
+func (s *stagedOutput) publish(ctx context.Context, pass1 *stagedOutput) error {
+	var files []platform.StagedFile
+	for _, out := range []*stagedOutput{s, pass1} {
+		if out == nil {
+			continue
+		}
+		if err := os.Chmod(out.file.Name(), out.mode); err != nil {
+			return &RuntimeError{Reason: "could not set qpdf output permissions"}
+		}
+		files = append(files, platform.StagedFile{Stage: out.file.Name(), Path: out.dest, Before: out.before})
 	}
-	if err := platform.PublishStaged(ctx, platform.StagedFile{Stage: s.file.Name(), Path: s.dest, Before: s.before}); err != nil {
+	if err := platform.PublishStaged(ctx, files...); err != nil {
 		return err
 	}
 	s.moved = true
+	if pass1 != nil {
+		pass1.moved = true
+	}
 	return nil
 }
 
@@ -154,5 +164,5 @@ func (s *stagedOutput) writeAtomicBytes(ctx context.Context, data []byte) error 
 	if err := s.file.Close(); err != nil {
 		return &RuntimeError{Reason: "could not close qpdf output"}
 	}
-	return s.publish(ctx)
+	return s.publish(ctx, nil)
 }

@@ -26,6 +26,7 @@ It relies only on `os.Stat` and timers, so it behaves the same on Linux and macO
 
 Use `providertest.CompetingWriter(t, p, command, filename, setup)` for commands that publish one file.
 Only suites supplying a final `providertest.WriterCodes{Create: ..., Force: ...}` also test the first child, including version probes.
+FFmpeg, HandBrake, MPV, QPDF, AutoEditor and Editly supply those codes. Other suites have known first-child failures pending migration.
 These fields require the expected conflict code without and with force.
 Give a base filename with the required extension.
 For each case, setup installs a successful fake and returns a fresh call for the supplied output path.

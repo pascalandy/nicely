@@ -45,7 +45,7 @@ func (f StagedFile) check() error {
 		}
 		return &os.PathError{Op: "publish", Path: f.Path, Err: errors.Join(fs.ErrExist, ErrOutputChanged)}
 	}
-	if err != nil || !now.Mode().IsRegular() || !Unchanged(f.Before, now) {
+	if err != nil || !Unchanged(f.Before, now) || !now.Mode().IsRegular() && (!f.Remove || now.Mode()&os.ModeSymlink == 0) {
 		return &os.PathError{Op: "replace", Path: f.Path, Err: ErrOutputChanged}
 	}
 	return nil
@@ -63,8 +63,14 @@ func (e *RecoveryError) Error() string {
 
 func (e *RecoveryError) Unwrap() error { return e.cause }
 
+// A successful link left both names in place.
+type linkedSourceError struct{ error }
+
+func (e *linkedSourceError) Unwrap() error { return e.error }
+
 type stageMoves struct {
 	rename, link func(string, string) error
+	replace      func(string, string) error
 	remove       func(string) error
 	prepared     *preparedOutputs
 }
@@ -92,7 +98,10 @@ func (m stageMoves) moveNew(from, to string) error {
 	}
 	if errors.Is(err, unix.ENOSYS) || errors.Is(err, unix.EINVAL) || errors.Is(err, unix.ENOTSUP) || errors.Is(err, unix.EOPNOTSUPP) {
 		if err = m.link(from, to); err == nil {
-			return m.cleanup(from)
+			if err := m.cleanup(from); err != nil {
+				return &linkedSourceError{err}
+			}
+			return nil
 		}
 	}
 	if errors.Is(err, fs.ErrExist) {
@@ -110,13 +119,35 @@ func PublishStaged(ctx context.Context, files ...StagedFile) error {
 }
 
 func (ops stageMoves) publish(ctx context.Context, files []StagedFile) error {
+	seen := make(map[string]bool, len(files))
 	for _, f := range files {
-		if err := ops.prepared.check(f); err != nil {
+		path, err := entryPath(f.Path)
+		if err != nil {
+			return err
+		}
+		if seen[path] {
+			return &os.PathError{Op: "publish", Path: f.Path, Err: fs.ErrInvalid}
+		}
+		seen[path] = true
+		if !f.Remove {
+			source, err := entryPath(f.Stage)
+			if err != nil {
+				return err
+			}
+			if seen[source] {
+				return &os.PathError{Op: "publish", Path: f.Stage, Err: fs.ErrInvalid}
+			}
+			seen[source] = true
+		}
+		if err := ops.prepared.check(f, path); err != nil {
 			return err
 		}
 		if err := f.check(); err != nil {
 			return err
 		}
+	}
+	if err := ops.prepared.checkRequests(); err != nil {
+		return err
 	}
 	if err := ctx.Err(); err != nil {
 		return err
@@ -124,7 +155,11 @@ func (ops stageMoves) publish(ctx context.Context, files []StagedFile) error {
 	if len(files) == 1 && !files[0].Remove {
 		f := files[0]
 		if f.Before != nil {
-			return os.Rename(f.Stage, f.Path)
+			replace := ops.replace
+			if replace == nil {
+				replace = os.Rename
+			}
+			return replace(f.Stage, f.Path)
 		}
 		return ops.moveNew(f.Stage, f.Path)
 	}
@@ -136,6 +171,10 @@ func (ops stageMoves) publish(ctx context.Context, files []StagedFile) error {
 	var done []move
 	rollback := func(cause error) error {
 		var saved []string
+		var recovery *RecoveryError
+		if errors.As(cause, &recovery) {
+			saved = append(saved, recovery.Backups...)
+		}
 		for _, m := range slices.Backward(done) {
 			if m.installed != nil {
 				if now, err := os.Lstat(m.path); err == nil && Unchanged(m.installed, now) {
@@ -172,11 +211,14 @@ func (ops stageMoves) publish(ctx context.Context, files []StagedFile) error {
 		}
 		if f.Before != nil {
 			dir, base := filepath.Split(f.Path)
-			m.backup = dir + ".ncly-backup-" + rand.Text() + "-" + base
+			m.backup = dir + ".ncly-backup-" + rand.Text() + "-" + base[:min(200, len(base))]
 			// Unlinking the original is part of the move, never optional cleanup.
 			backupOps := ops
 			backupOps.prepared = nil
 			if err := backupOps.moveNew(f.Path, m.backup); err != nil {
+				if errors.As(err, new(*linkedSourceError)) {
+					return rollback(&RecoveryError{Backups: []string{m.backup}, cause: err})
+				}
 				return rollback(err)
 			}
 			for j := i + 1; j < len(files); j++ {

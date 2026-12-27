@@ -151,24 +151,35 @@ func (s *stagedOutput) cleanup() {
 }
 
 func (s *stagedOutput) publish(ctx context.Context) error {
-	if s == nil {
-		return nil
+	return publishSet(ctx, nil, s)
+}
+
+func publishSet(ctx context.Context, files []platform.StagedFile, outputs ...*stagedOutput) error {
+	for _, s := range outputs {
+		if s == nil {
+			continue
+		}
+		entries, err := os.ReadDir(s.stageDir)
+		if err != nil {
+			return &RuntimeError{Reason: "could not inspect ffmpeg staging directory"}
+		}
+		want := filepath.Base(s.path)
+		if len(entries) != 1 || entries[0].Name() != want {
+			return &RuntimeError{Reason: "ffmpeg produced unexpected auxiliary files in staging directory"}
+		}
+		if err := os.Chmod(s.path, s.mode); err != nil {
+			return &RuntimeError{Reason: "could not set ffmpeg output permissions"}
+		}
+		files = append(files, platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before})
 	}
-	entries, err := os.ReadDir(s.stageDir)
-	if err != nil {
-		return &RuntimeError{Reason: "could not inspect ffmpeg staging directory"}
-	}
-	want := filepath.Base(s.path)
-	if len(entries) != 1 || entries[0].Name() != want {
-		return &RuntimeError{Reason: "ffmpeg produced unexpected auxiliary files in staging directory"}
-	}
-	if err := os.Chmod(s.path, s.mode); err != nil {
-		return &RuntimeError{Reason: "could not set ffmpeg output permissions"}
-	}
-	if err := platform.PublishStaged(ctx, platform.StagedFile{Stage: s.path, Path: s.dest, Before: s.before}); err != nil {
+	if err := platform.PublishStaged(ctx, files...); err != nil {
 		return err
 	}
-	s.moved = true
-	platform.CleanupStage(ctx, s.stageDir)
+	for _, s := range outputs {
+		if s != nil {
+			s.moved = true
+			platform.CleanupStage(ctx, s.stageDir)
+		}
+	}
 	return nil
 }

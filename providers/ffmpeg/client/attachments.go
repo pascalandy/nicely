@@ -119,10 +119,8 @@ func (c *Client) AttachmentExtract(ctx context.Context, req AttachmentExtractReq
 			return WriteResult{}, &RuntimeError{Reason: "could not set attachment permissions"}
 		}
 	}
-	if err := platform.PublishStaged(ctx, platform.StagedFile{Stage: payload, Path: resolved, Before: existingInfo}); err != nil {
-		return WriteResult{}, err
-	}
-	if err := reportStaged.publish(ctx); err != nil {
+	files := []platform.StagedFile{{Stage: payload, Path: resolved, Before: existingInfo}}
+	if err := publishSet(ctx, files, reportStaged); err != nil {
 		return WriteResult{}, err
 	}
 	return WriteResult{Output: req.Output, SizeBytes: info.Size()}, nil
@@ -198,16 +196,25 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 		}
 		name := filepath.Base(entry.Name())
 		dst := filepath.Join(physical, name)
-		files = append(files, platform.StagedFile{Stage: filepath.Join(tmpDir, name), Path: dst, Before: before[name]})
+		if err := ValidateDistinctPaths(req.Input, dst, "output"); err != nil {
+			return WriteResult{}, err
+		}
+		stage := filepath.Join(tmpDir, name)
+		if !entry.Type().IsRegular() {
+			return WriteResult{}, &RuntimeError{Reason: "attachment is not a regular file"}
+		}
+		if old := before[name]; old != nil {
+			if err := os.Chmod(stage, old.Mode().Perm()); err != nil {
+				return WriteResult{}, err
+			}
+		}
+		files = append(files, platform.StagedFile{Stage: stage, Path: dst, Before: before[name]})
 		outputs = append(outputs, strings.TrimRight(req.OutputDir, "/")+"/"+name)
-	}
-	if err := platform.PublishStaged(ctx, files...); err != nil {
-		return WriteResult{}, err
 	}
 	if len(outputs) == 0 {
 		return WriteResult{}, &StreamNotFoundError{Reason: "no attachment streams found"}
 	}
-	if err := reportStaged.publish(ctx); err != nil {
+	if err := publishSet(ctx, files, reportStaged); err != nil {
 		return WriteResult{}, err
 	}
 	return WriteResult{Output: req.OutputDir, Outputs: outputs}, nil

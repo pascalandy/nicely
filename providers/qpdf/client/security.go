@@ -199,11 +199,8 @@ func (c *Client) LinearizeWithPass1(ctx context.Context, req SimpleWriteReq, pas
 	if err := staged.closeForQPDF(false); err != nil {
 		return WriteResult{}, err
 	}
-	result, err := c.write(ctx, req, "--linearize", "--linearize-pass1="+fileArg(staged.file.Name()))
+	result, err := c.writePDF(ctx, req, writeOptions{pass1: staged}, []string{"--linearize", "--linearize-pass1=" + fileArg(staged.file.Name())})
 	if err != nil {
-		return WriteResult{}, err
-	}
-	if err := staged.publish(ctx); err != nil {
 		return WriteResult{}, err
 	}
 	result.Pass1Output = pass1

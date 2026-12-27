@@ -97,26 +97,25 @@ A failure before publication leaves the destination untouched. The SDK removes i
 
 ## Existing stages
 
-Use `platform.PublishStaged` when the program already produced and verified a staged file.
-Set `StagedFile.Before` before the first tool call that can change the destination.
-Pass nil when the destination was absent, even with `--force`.
-A new file uses an exclusive rename, with a hard link as fallback when the filesystem lacks that operation.
+Use `platform.PublishStaged` for verified files in private stages.
+The caller owns consent and stage cleanup.
+Before any child starts, even a version probe, record destinations or directory contents with `platform.PrepareOutputs`.
+Pass the resulting context to `PublishStaged`.
+In each `StagedFile`, set `Stage` to the private file and `Path` to its destination.
+Set `Before` to the original file information, or nil for an absent destination even with `--force`.
+A new file needs an exclusive rename or a hard link. Without either, publication fails.
 A replacement requires the same file and unchanged metadata including change time.
-The caller owns staging cleanup and overwrite consent.
-A comparison cannot protect against a writer between the last check and rename.
-Each `StagedFile` names the private file in `Stage` and the destination in `Path`.
-For a group, the SDK checks every file first, then checks each replacement again immediately before moving the original.
-On failure it tries to roll back earlier moves, leaving any newer edits alone.
-When neither operation works, the command fails without overwriting an existing file.
-Backups stay beside the destination, outside the private staging folder.
-If rollback cannot restore a backup, the error names the saved file so the user can recover it.
-`provider.PublicationFailure` gives a specific message and hint for an output conflict or incomplete recovery.
-It preserves the provider's error code for a conflict. Recovery errors use `RUNTIME`.
-Record the destinations before starting any child, including a version probe.
-Check cancellation immediately before the first move. Once a set starts moving, finish it or roll it back even after cancellation.
-Include the original filename in each backup name so that users can identify it after a crash.
+A writer can still change the file between the last check and rename.
 Refresh hard links immediately after moving an original.
 An edit preserving size and modification time between that move and the refresh can escape detection.
-Use `platform.PrepareOutputs` to pass the initial file list or directory contents through the request context to `PublishStaged`.
-A stale file marked `Remove` joins the same rollback set as the new files.
-Use `provider.PublicationWarnings` to report leftover stages and backups with the provider's `_CLEANUP_FAILED` warning after success.
+
+Publish a primary file and its report or first pass together.
+Include stale files with `Remove`. Remove a stale symbolic link by its directory entry, leaving its target alone.
+Reject duplicate destinations and recheck that requested paths still resolve to their prepared destinations.
+Check every file before moving any, then recheck each replacement before moving its original.
+Check cancellation before the first move. Once started, finish the set or roll it back.
+Backups stay beside the destination and include its filename, shortened if necessary.
+Rollback leaves later edits alone. If restoration fails, the error names the backups.
+`provider.PublicationFailure` preserves the provider's conflict code and reports recovery errors as `RUNTIME`.
+`provider.PublicationWarnings` reports leftover stages and backups after success with the provider's `_CLEANUP_FAILED` warning.
+Generated attachments must preserve replacement permissions and never replace their source media.
