@@ -10,3 +10,13 @@ func TestMarkdownIntake(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestMarkdownInstall(t *testing.T) {
+	got, err := releaseInstallBlock([]byte("~~~~\n## Install\n```sh\nbad\n```\n~~~~\n## Install\r\n~~~sh\r\n## comment\r\nok\r\n~~~"))
+	if err != nil || got != "## comment\nok" {
+		t.Fatal(got, err)
+	}
+	if _, err := releaseInstallBlock([]byte("## Install\n~~~sh\nincomplete")); err == nil {
+		t.Fatal("unclosed script")
+	}
+}

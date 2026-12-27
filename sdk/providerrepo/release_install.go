@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/pascalandy/nicely/sdk/markdown"
+
 	"github.com/pascalandy/nicely/sdk/contract"
 )
 
@@ -23,28 +25,29 @@ func releaseEnv() ([]string, error) {
 }
 
 func releaseInstallBlock(readme []byte) (string, error) {
-	install, fenced := false, false
+	install, shell := false, false
 	var lines []string
-	for _, line := range strings.Split(string(readme), "\n") {
-		if strings.HasPrefix(line, "## ") {
+	for l := range markdown.Lines(string(readme)) {
+		if l.Section(2) {
 			if install {
 				break
 			}
-			install = line == "## Install"
+			install = l.Level == 2 && l.Title == "Install"
 		}
 		if !install {
 			continue
 		}
-		if fenced {
-			if line == "```" {
-				if len(lines) == 0 {
-					break
-				}
-				return strings.Join(lines, "\n"), nil
+		if l.Kind == markdown.Open {
+			shell = l.Info == "sh"
+		}
+		if shell && l.Kind == markdown.Body {
+			lines = append(lines, strings.TrimRight(l.Raw, "\r\n"))
+		}
+		if shell && l.Kind == markdown.Close {
+			if len(lines) == 0 {
+				break
 			}
-			lines = append(lines, line)
-		} else if line == "```sh" {
-			fenced = true
+			return strings.Join(lines, "\n"), nil
 		}
 	}
 	return "", errors.New("README.md needs a fenced sh block under ## Install")
