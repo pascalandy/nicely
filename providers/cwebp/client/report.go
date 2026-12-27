@@ -115,21 +115,46 @@ func parse(log []byte, verb, mode string) (MeasureResult, error) {
 		blocks := lines[len(lines)-rows:]
 		for i, row := range blocks {
 			blocks[i] = strings.TrimSpace(row)
-			count := len(strings.Fields(row))
-			if mode == "1" || mode == "2" {
-				count = len(blocks[i])
-			}
-			if count != (w+15)/16 {
+			if !validRow(blocks[i], mode, (w+15)/16) {
 				return result, errMalformed
 			}
 		}
 		return MeasureResult{Rows: rows, Blocks: strings.Join(blocks, "\n")}, nil
 	}
 	line := lines[len(lines)-1]
-	m := regexp.MustCompile(`^([A-Z]+): B:[0-9.]+ G:[0-9.]+ R:[0-9.]+ A:[0-9.]+ +Total:(\d+\.\d+)$`).FindStringSubmatch(line)
+	m := regexp.MustCompile(`^([A-Z]+): B:\d+\.\d+ G:\d+\.\d+ R:\d+\.\d+ A:\d+\.\d+ +Total:(\d+\.\d+)$`).FindStringSubmatch(line)
 	if len(m) != 3 || m[1] != strings.ToUpper(verb) {
 		return result, errMalformed
 	}
 	result.Total, err = strconv.ParseFloat(m[2], 64)
 	return result, err
+}
+
+// cwebp prints one symbol per block for types 1 and 2 and spaced values otherwise.
+// Type 4 uses 0xff when the block has no intra-16 prediction mode.
+var blockValue = map[string]*regexp.Regexp{
+	"3": regexp.MustCompile(`^([0-9]{2}|1[01][0-9]|12[0-7])$`),
+	"4": regexp.MustCompile(`^0x(0[0-3]|ff)$`),
+	"5": regexp.MustCompile(`^0x0[0-3]$`),
+	"6": regexp.MustCompile(`^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$`),
+}
+
+func validRow(row, mode string, width int) bool {
+	switch mode {
+	case "1":
+		return len(row) == width && strings.Trim(row, "+.") == ""
+	case "2":
+		return len(row) == width && strings.Trim(row, ".-*X") == ""
+	}
+	pattern := blockValue[mode]
+	values := strings.Fields(row)
+	if pattern == nil || len(values) != width {
+		return false
+	}
+	for _, v := range values {
+		if !pattern.MatchString(v) {
+			return false
+		}
+	}
+	return true
 }
