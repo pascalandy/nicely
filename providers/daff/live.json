@@ -1,0 +1,1294 @@
+{
+ "Fixtures": {
+  "a.csv": "aWQsdgoxLGEKMixiCg==",
+  "b.csv": "aWQsdgoxLHoKMyxjCg==",
+  "x.csv": "aWQsdgoxLHgKMixiCg==",
+  "y.csv": "aWQsdgoxLHoKMixiCg==",
+  "d.csv": "QEAsaWQsdgotPiwxLGEtPnoKKysrLDMsYwotLS0sMixiCg==",
+  "pad.csv": "aWQsdiwKMSx4LAosLAo=",
+  "cut.csv": "aWQsdgoxLCJ4",
+  "added.csv": "aWQsdix3CjEsYSx6CjIsYixnCg==",
+  "third.csv": "aWQsdgoxLGEKMixiCjMsYwo=",
+  "other.csv": "aWQsdgoxLGEKMixiYgo=",
+  "add.csv": "ISwsLCsrKwpAQCxpZCx2LHcKKywxLGEsegorLDIsYixnCg==",
+  "by-value.csv": "QEAsaWQsdgorKyssMSx6Ci0tLSwxLGEKLDIsYgo=",
+  "ia.csv": "aWQsdixub3RlCjEsYSxuMQoyLGIsbjIK",
+  "ib.csv": "aWQsdixub3RlCjEseixuMQoyLGIsbjIK",
+  "ren.csv": "aWQsdmFsCjEsYQoyLGIK",
+  "a.tsv": "aWQJdgoxCWEKMgliCg==",
+  "a.ssv": "aWQ7dgoxO2EKMjtiCg==",
+  "multi.csv": "aWQsdixub3RlLG4KMSxhLEEsMQoxLGIsQiwyCg==",
+  "multi2.csv": "aWQsdixub3RlLG4KMSxhLFosMgoxLGIsQiwyCg==",
+  "one.csv": "aWQK",
+  "euro.csv": "aWQ7dgoxO2EKMjtiCg==",
+  "amb.csv": "aWQsdjt4CjEsYTtiCg==",
+  "whitespace.csv": "aWQsdgoxLCBhIAoyLGIK",
+  "case.csv": "aWQsdgoxLEEKMixiCg==",
+  "reverse.csv": "aWQsdgoyLGIKMSxhCg==",
+  "num.csv": "aWQsdgoxLDEuMDEK",
+  "near.csv": "aWQsdgoxLDEuMDIK",
+  "ignored.csv": "QEAsaWQsdgotPiwxLGEtPnoKLDIsYgo=",
+  "loss-a.csv": "aWQsYzAsYzEKMSwxLjAsImEsYiIKMix4LDoKMywtNSwtLS0K",
+  "loss-b.csv": "aWQsYzAsYzEsbmV3NjgKODQ2LCsrKywrKyssIHMgCjIseCw6LAozLEBALC0tLSwxLjAK",
+  "loss-d.csv": "ISwsLCwrKysKQEAsaWQsYzAsYzEsbmV3NjgKKysrLDg0NiwrKyssKysrLCIgcyAiCi0tLSwxLDEuMCwiYSxiIixOVUxMCiwyLHgsOiwKLT4sMywtNS0+QEAsLS0tLDEuMAo=",
+  "sparse-base.csv": "aWQsbmFtZQoxLG4xCjIsbjIKMyxuMwo0LG40CjUsbjUKNixuNgo3LG43CjgsbjgKOSxuOQoxMCxuMTAKMTEsbjExCjEyLG4xMgoxMyxuMTMKMTQsbjE0CjE1LG4xNQoxNixuMTYKMTcsbjE3CjE4LG4xOAoxOSxuMTkKMjAsbjIwCg==",
+  "sparse-diff.csv": "ISwsLCsrKwpAQCxpZCxuYW1lLG5vdGUKKywxMCxuMTAsY2FsbCBiYWNrCg==",
+  "last-base.csv": "aWQsdgoxLGEKMixiCjMsYwo=",
+  "last-diff.csv": "QEAsaWQsdgotPiwzLGMtPnoK"
+ },
+ "Cases": [
+  {
+   "ID": "tables",
+   "Assertions": [
+    {
+     "Job": "diff",
+     "ID": "diff",
+     "Args": [
+      "diff",
+      "a.csv",
+      "b.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a2d3e2c312c612d3e7a0a2b2b2b2c332c630a2d2d2d2c322c"
+       }
+      },
+      "Fields": {
+       "added": 1,
+       "removed": 1,
+       "changed": 1,
+       "different": true,
+       "round_trip": true
+      }
+     }
+    },
+    {
+     "Job": "html",
+     "ID": "html",
+     "Args": [
+      "html",
+      "a.csv",
+      "b.csv",
+      "result.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.html": {
+        "Exists": true,
+        "Prefix": "3c21444f43545950452068746d6c3e"
+       }
+      },
+      "Fields": {
+       "changed": 1,
+       "round_trip": true
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "patch",
+     "Args": [
+      "patch",
+      "a.csv",
+      "d.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": true,
+        "Prefix": "69642c760a312c7a0a332c630a"
+       }
+      },
+      "Fields": {
+       "rows": 2,
+       "changed": 1,
+       "order_verified": true
+      }
+     }
+    },
+    {
+     "Job": "merge",
+     "ID": "merge",
+     "Args": [
+      "merge",
+      "a.csv",
+      "y.csv",
+      "x.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": true,
+        "Prefix": "69642c760a312c282828206120292929207a202f2f2f20780a322c620a"
+       }
+      },
+      "Fields": {
+       "conflicts": 1,
+       "changed": 1,
+       "added": 0,
+       "removed": 0
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render",
+     "Args": [
+      "render",
+      "d.csv",
+      "result.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.html": {
+        "Exists": true,
+        "Prefix": "3c21444f43545950452068746d6c3e"
+       }
+      },
+      "Fields": {
+       "added": 1,
+       "removed": 1,
+       "changed": 1
+      }
+     }
+    },
+    {
+     "Job": "trim",
+     "ID": "trim",
+     "Args": [
+      "trim",
+      "pad.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": true,
+        "Prefix": "69642c760a312c780a"
+       }
+      },
+      "Fields": {
+       "rows": 1
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "copy",
+     "Args": [
+      "copy",
+      "a.csv",
+      "result.tsv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.tsv": {
+        "Exists": true,
+        "Prefix": "696409760a3109610a3209620a"
+       }
+      },
+      "Fields": {
+       "rows": 2
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "add-column",
+     "Args": [
+      "diff",
+      "a.csv",
+      "added.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": true,
+        "Prefix": "212c2c2c2b2b2b0a40402c69642c762c770a2b2c312c612c7a0a"
+       }
+      },
+      "Fields": {
+       "changed": 2,
+       "round_trip": true
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "patch-column",
+     "Args": [
+      "patch",
+      "a.csv",
+      "add.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": true,
+        "Prefix": "69642c762c770a312c612c7a0a322c622c670a"
+       }
+      },
+      "Fields": {
+       "changed": 2,
+       "rows": 2
+      }
+     }
+    },
+    {
+     "Job": "merge",
+     "ID": "clean-merge",
+     "Args": [
+      "merge",
+      "a.csv",
+      "y.csv",
+      "other.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": true,
+        "Prefix": "69642c760a312c7a0a322c62620a"
+       }
+      },
+      "Fields": {
+       "changed": 2,
+       "conflicts": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "plans",
+   "Assertions": [
+    {
+     "Job": "diff",
+     "ID": "diff-plan",
+     "Args": [
+      "diff",
+      "a.csv",
+      "b.csv",
+      "result.csv",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": false
+       }
+      },
+      "Fields": {
+       "added": 1,
+       "removed": 1,
+       "changed": 1,
+       "different": true,
+       "round_trip": true,
+       "dry_run": true
+      }
+     }
+    },
+    {
+     "Job": "html",
+     "ID": "html-plan",
+     "Args": [
+      "html",
+      "a.csv",
+      "b.csv",
+      "result.html",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.html": {
+        "Exists": false
+       }
+      },
+      "Fields": {
+       "changed": 1,
+       "round_trip": true,
+       "dry_run": true
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "patch-plan",
+     "Args": [
+      "patch",
+      "a.csv",
+      "d.csv",
+      "result.csv",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": false
+       }
+      },
+      "Fields": {
+       "rows": 2,
+       "changed": 1,
+       "dry_run": true,
+       "order_verified": true
+      }
+     }
+    },
+    {
+     "Job": "merge",
+     "ID": "merge-plan",
+     "Args": [
+      "merge",
+      "a.csv",
+      "y.csv",
+      "x.csv",
+      "result.csv",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": false
+       }
+      },
+      "Fields": {
+       "conflicts": 1,
+       "changed": 1,
+       "added": 0,
+       "removed": 0,
+       "dry_run": true
+      }
+     }
+    },
+    {
+     "Job": "render",
+     "ID": "render-plan",
+     "Args": [
+      "render",
+      "d.csv",
+      "result.html",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.html": {
+        "Exists": false
+       }
+      },
+      "Fields": {
+       "added": 1,
+       "removed": 1,
+       "changed": 1,
+       "dry_run": true
+      }
+     }
+    },
+    {
+     "Job": "trim",
+     "ID": "trim-plan",
+     "Args": [
+      "trim",
+      "pad.csv",
+      "result.csv",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": false
+       }
+      },
+      "Fields": {
+       "rows": 1,
+       "dry_run": true
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "copy-plan",
+     "Args": [
+      "copy",
+      "a.csv",
+      "result.tsv",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.tsv": {
+        "Exists": false
+       }
+      },
+      "Fields": {
+       "rows": 2,
+       "dry_run": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "options",
+   "Assertions": [
+    {
+     "Job": "diff",
+     "ID": "id",
+     "Args": [
+      "diff",
+      "a.csv",
+      "y.csv",
+      "out.csv",
+      "--id",
+      "v",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a2b2b2b2c312c7a0a2d2d2d2c312c61"
+       }
+      },
+      "Fields": {
+       "added": 1,
+       "removed": 1,
+       "changed": 0
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "ignore",
+     "Args": [
+      "diff",
+      "a.csv",
+      "y.csv",
+      "out.csv",
+      "--ignore",
+      "v",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69640a"
+       }
+      },
+      "Fields": {
+       "different": false,
+       "round_trip": false,
+       "changed": 0
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "force",
+     "Args": [
+      "copy",
+      "a.csv",
+      "b.csv",
+      "--force",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "b.csv": {
+        "Exists": true,
+        "Prefix": "69642c760a312c610a322c620a"
+       }
+      },
+      "Fields": {
+       "rows": 2
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "equal",
+     "Args": [
+      "diff",
+      "a.csv",
+      "a.csv",
+      "out.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a"
+       }
+      },
+      "Fields": {
+       "different": false,
+       "round_trip": true,
+       "changed": 0
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "apply-keyed",
+     "Args": [
+      "patch",
+      "a.csv",
+      "by-value.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "result.csv": {
+        "Exists": true,
+        "Prefix": "69642c760a312c7a0a322c620a"
+       }
+      },
+      "Fields": {
+       "added": 1,
+       "removed": 1,
+       "changed": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "refusals",
+   "Assertions": [
+    {
+     "Job": "patch",
+     "ID": "wrong-base",
+     "Args": [
+      "patch",
+      "b.csv",
+      "d.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "result.csv": {
+        "Exists": false
+       }
+      },
+      "Code": "DAFF_PATCH_MISMATCH"
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "cut",
+     "Args": [
+      "copy",
+      "cut.csv",
+      "out.tsv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "out.tsv": {
+        "Exists": false
+       }
+      },
+      "Code": "DAFF_INPUT_INVALID"
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "occupied",
+     "Args": [
+      "copy",
+      "a.csv",
+      "b.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "b.csv": {
+        "Exists": true,
+        "Same": true
+       }
+      },
+      "Code": "CONFIRMATION_REQUIRED"
+     }
+    },
+    {
+     "Job": "merge",
+     "ID": "repeated-add",
+     "Args": [
+      "merge",
+      "a.csv",
+      "third.csv",
+      "third.csv",
+      "result.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "result.csv": {
+        "Exists": false
+       }
+      },
+      "Code": "DAFF_LOSSY"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "formats",
+   "Assertions": [
+    {
+     "Job": "copy",
+     "ID": "semicolon",
+     "Args": [
+      "copy",
+      "euro.csv",
+      "out.psv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.psv": {
+        "Exists": true,
+        "Prefix": "69647c760a317c610a327c620a"
+       }
+      },
+      "Fields": {
+       "rows": 2
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "format-choice",
+     "Args": [
+      "copy",
+      "amb.csv",
+      "out",
+      "--input-format",
+      "ssv",
+      "--output-format",
+      "tsv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out": {
+        "Exists": true,
+        "Prefix": "69642c7609780a312c6109620a"
+       }
+      },
+      "Fields": {
+       "rows": 1
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "input-tab",
+     "Args": [
+      "copy",
+      "a.tsv",
+      "out.ssv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.ssv": {
+        "Exists": true,
+        "Prefix": "69643b760a313b610a323b620a"
+       }
+      },
+      "Fields": {
+       "rows": 2
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "header",
+     "Args": [
+      "copy",
+      "one.csv",
+      "out.tsv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.tsv": {
+        "Exists": true,
+        "Prefix": "69640a"
+       }
+      },
+      "Fields": {
+       "rows": 0
+      }
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "bad-name",
+     "Args": [
+      "copy",
+      "a.csv",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      },
+      "Code": "DAFF_OUTPUT_INVALID"
+     }
+    },
+    {
+     "Job": "copy",
+     "ID": "ambiguous",
+     "Args": [
+      "copy",
+      "amb.csv",
+      "out.tsv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "out.tsv": {
+        "Exists": false
+       }
+      },
+      "Code": "DAFF_INPUT_INVALID"
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "mixed",
+     "Args": [
+      "diff",
+      "a.tsv",
+      "a.ssv",
+      "out.ssv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.ssv": {
+        "Exists": true,
+        "Prefix": "40403b69643b760a"
+       }
+      },
+      "Fields": {
+       "different": false,
+       "round_trip": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ID": "comparisons",
+   "Assertions": [
+    {
+     "Job": "diff",
+     "ID": "rename",
+     "Args": [
+      "diff",
+      "a.csv",
+      "ren.csv",
+      "out.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "212c2c2876290a40402c69642c76616c0a"
+       }
+      },
+      "Fields": {
+       "different": true,
+       "round_trip": true
+      }
+     }
+    },
+    {
+     "Job": "html",
+     "ID": "rename-html",
+     "Args": [
+      "html",
+      "a.csv",
+      "ren.csv",
+      "out.html",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c21444f43545950452068746d6c3e"
+       }
+      },
+      "Fields": {
+       "different": true,
+       "round_trip": true
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "all-rows",
+     "Args": [
+      "diff",
+      "a.csv",
+      "a.csv",
+      "out.csv",
+      "--all",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a2c312c610a2c322c620a"
+       }
+      },
+      "Fields": {
+       "different": false
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "context",
+     "Args": [
+      "diff",
+      "a.csv",
+      "y.csv",
+      "out.csv",
+      "--context",
+      "0",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a2d3e2c312c612d3e7a0a"
+       }
+      },
+      "Fields": {
+       "changed": 1,
+       "bytes_written": 18
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "columns",
+     "Args": [
+      "diff",
+      "ia.csv",
+      "ib.csv",
+      "out.csv",
+      "--context-columns",
+      "0",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c762c2e2e2e0a2d3e2c312c612d3e7a2c2e2e2e0a"
+       }
+      },
+      "Fields": {
+       "changed": 1
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "unordered",
+     "Args": [
+      "diff",
+      "a.csv",
+      "reverse.csv",
+      "out.csv",
+      "--unordered",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a"
+       }
+      },
+      "Fields": {
+       "different": false,
+       "round_trip": false
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "ignore-whitespace",
+     "Args": [
+      "diff",
+      "a.csv",
+      "whitespace.csv",
+      "out.csv",
+      "--ignore-whitespace",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a"
+       }
+      },
+      "Fields": {
+       "different": false,
+       "round_trip": false
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "ignore-case",
+     "Args": [
+      "diff",
+      "a.csv",
+      "case.csv",
+      "out.csv",
+      "--ignore-case",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a"
+       }
+      },
+      "Fields": {
+       "different": false,
+       "round_trip": false
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "ignore-epsilon",
+     "Args": [
+      "diff",
+      "num.csv",
+      "near.csv",
+      "out.csv",
+      "--ignore-epsilon",
+      "0.1",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a"
+       }
+      },
+      "Fields": {
+       "different": false,
+       "round_trip": false
+      }
+     }
+    },
+    {
+     "Job": "html",
+     "ID": "composite",
+     "Args": [
+      "html",
+      "multi.csv",
+      "multi2.csv",
+      "out.html",
+      "--id",
+      "id",
+      "--id",
+      "v",
+      "--ignore",
+      "note",
+      "--ignore",
+      "n",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c21444f43545950452068746d6c3e"
+       }
+      },
+      "Fields": {
+       "different": false,
+       "round_trip": false
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "ignored-unchanged",
+     "Args": [
+      "diff",
+      "ia.csv",
+      "ib.csv",
+      "out.csv",
+      "--ignore",
+      "note",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "40402c69642c760a2d3e2c312c612d3e7a0a2c322c620a"
+       }
+      },
+      "Fields": {
+       "different": true,
+       "round_trip": true
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "apply-ignored",
+     "Args": [
+      "patch",
+      "ia.csv",
+      "ignored.csv",
+      "out.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "69642c762c6e6f74650a312c7a2c6e310a322c622c6e320a"
+       }
+      },
+      "Fields": {
+       "changed": 1,
+       "order_verified": false
+      }
+     }
+    },
+    {
+     "Job": "diff",
+     "ID": "lossy-review",
+     "Args": [
+      "diff",
+      "loss-a.csv",
+      "loss-b.csv",
+      "out.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.csv": {
+        "Exists": true,
+        "Prefix": "212c2c2c2c2b2b2b0a40402c69642c63302c63312c6e657736380a"
+       }
+      },
+      "Fields": {
+       "different": true,
+       "round_trip": false,
+       "added": 1,
+       "removed": 1,
+       "changed": 1
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "lossy-refused",
+     "Args": [
+      "patch",
+      "loss-a.csv",
+      "loss-d.csv",
+      "out.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "out.csv": {
+        "Exists": false
+       }
+      },
+      "Code": "DAFF_PATCH_MISMATCH"
+     }
+    }
+   ]
+  },
+  {
+   "ID": "hidden",
+   "Assertions": [
+    {
+     "Job": "patch",
+     "ID": "sparse-run",
+     "Args": [
+      "patch",
+      "sparse-base.csv",
+      "sparse-diff.csv",
+      "out.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "DAFF_PATCH_MISMATCH",
+      "Files": {
+       "out.csv": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "sparse-dry",
+     "Args": [
+      "patch",
+      "sparse-base.csv",
+      "sparse-diff.csv",
+      "out.csv",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "DAFF_PATCH_MISMATCH",
+      "Files": {
+       "out.csv": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "last-run",
+     "Args": [
+      "patch",
+      "last-base.csv",
+      "last-diff.csv",
+      "out.csv",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "DAFF_PATCH_MISMATCH",
+      "Files": {
+       "out.csv": {
+        "Exists": false
+       }
+      }
+     }
+    },
+    {
+     "Job": "patch",
+     "ID": "last-dry",
+     "Args": [
+      "patch",
+      "last-base.csv",
+      "last-diff.csv",
+      "out.csv",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Code": "DAFF_PATCH_MISMATCH",
+      "Files": {
+       "out.csv": {
+        "Exists": false
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

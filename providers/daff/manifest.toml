@@ -1,0 +1,399 @@
+format_version = 1
+contract_version = 1
+domain = "daff"
+
+[programs.daff]
+version = "1.4.2"
+probe = ["version"]
+install = { uv = ["uv", "tool", "install", "daff"] }
+
+[[errors]]
+code = "DAFF_INPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "DAFF_LIMIT"
+exit = 2
+
+[[errors]]
+code = "DAFF_PATCH_MISMATCH"
+exit = 2
+
+[[errors]]
+code = "DAFF_LOSSY"
+exit = 2
+
+[[errors]]
+code = "DAFF_OUTPUT_INVALID"
+exit = 2
+
+[[errors]]
+code = "DAFF_OUTPUT_CONFLICT"
+exit = 1
+
+[[commands]]
+path = "daff"
+summary = "daff.summary"
+
+[[commands]]
+path = "daff diff"
+summary = "daff.diff"
+examples = ["ncly daff diff input.csv second.csv result.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["daff"] }
+args = [{ name = "input", required = true, summary = "daff.input" }, { name = "second", required = true, summary = "daff.second" }, { name = "output", required = true, summary = "daff.output" }]
+flags = [
+  { name = "input-format", value = "format", summary = "daff.input-format" },
+  { name = "output-format", value = "format", summary = "daff.output-format" },
+  { name = "id", value = "column", variadic = true, summary = "daff.id" },
+  { name = "ignore", value = "column", variadic = true, summary = "daff.ignore" },
+  { name = "all", summary = "daff.all" },
+  { name = "unordered", summary = "daff.unordered" },
+  { name = "ignore-whitespace", summary = "daff.ignore-whitespace" },
+  { name = "ignore-case", summary = "daff.ignore-case" },
+  { name = "context", value = "number", summary = "daff.context" },
+  { name = "context-columns", value = "number", summary = "daff.context-columns" },
+  { name = "ignore-epsilon", value = "number", summary = "daff.ignore-epsilon" },
+  { name = "force", shorthand = "f", summary = "daff.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input_format", "output_format", "comparison", "output", "rows", "added", "removed", "changed", "different", "round_trip", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+comparison = { type = "string" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+different = { type = "boolean" }
+round_trip = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input_format", "output_format", "comparison", "output", "rows", "added", "removed", "changed", "different", "round_trip", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+comparison = { type = "string" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+different = { type = "boolean" }
+round_trip = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "daff html"
+summary = "daff.html"
+examples = ["ncly daff html input.csv second.csv result.html --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["daff"] }
+args = [{ name = "input", required = true, summary = "daff.input" }, { name = "second", required = true, summary = "daff.second" }, { name = "output", required = true, summary = "daff.output" }]
+flags = [
+  { name = "input-format", value = "format", summary = "daff.input-format" },
+  { name = "id", value = "column", variadic = true, summary = "daff.id" },
+  { name = "ignore", value = "column", variadic = true, summary = "daff.ignore" },
+  { name = "all", summary = "daff.all" },
+  { name = "unordered", summary = "daff.unordered" },
+  { name = "ignore-whitespace", summary = "daff.ignore-whitespace" },
+  { name = "ignore-case", summary = "daff.ignore-case" },
+  { name = "context", value = "number", summary = "daff.context" },
+  { name = "context-columns", value = "number", summary = "daff.context-columns" },
+  { name = "ignore-epsilon", value = "number", summary = "daff.ignore-epsilon" },
+  { name = "force", shorthand = "f", summary = "daff.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input_format", "output_format", "comparison", "output", "rows", "added", "removed", "changed", "different", "round_trip", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+comparison = { type = "string" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+different = { type = "boolean" }
+round_trip = { type = "boolean" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input_format", "output_format", "comparison", "output", "rows", "added", "removed", "changed", "different", "round_trip", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+comparison = { type = "string" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+different = { type = "boolean" }
+round_trip = { type = "boolean" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "daff patch"
+summary = "daff.patch"
+examples = ["ncly daff patch input.csv changes.csv result.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["daff"] }
+args = [{ name = "input", required = true, summary = "daff.input" }, { name = "changes", required = true, summary = "daff.changes" }, { name = "output", required = true, summary = "daff.output" }]
+flags = [
+  { name = "input-format", value = "format", summary = "daff.input-format" },
+  { name = "output-format", value = "format", summary = "daff.output-format" },
+  { name = "force", shorthand = "f", summary = "daff.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["order_verified", "input_format", "output_format", "output", "rows", "added", "removed", "changed", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+order_verified = { type = "boolean" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["order_verified", "input_format", "output_format", "output", "rows", "added", "removed", "changed", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+order_verified = { type = "boolean" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "daff merge"
+summary = "daff.merge"
+examples = ["ncly daff merge parent.csv input.csv second.csv result.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["daff"] }
+args = [{ name = "parent", required = true, summary = "daff.parent" }, { name = "input", required = true, summary = "daff.input" }, { name = "second", required = true, summary = "daff.second" }, { name = "output", required = true, summary = "daff.output" }]
+flags = [
+  { name = "input-format", value = "format", summary = "daff.input-format" },
+  { name = "output-format", value = "format", summary = "daff.output-format" },
+  { name = "force", shorthand = "f", summary = "daff.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input_format", "output_format", "output", "rows", "added", "removed", "changed", "conflicts", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+conflicts = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input_format", "output_format", "output", "rows", "added", "removed", "changed", "conflicts", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+conflicts = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "daff render"
+summary = "daff.render"
+examples = ["ncly daff render changes.csv result.html --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["daff"] }
+args = [{ name = "changes", required = true, summary = "daff.changes" }, { name = "output", required = true, summary = "daff.output" }]
+flags = [
+  { name = "input-format", value = "format", summary = "daff.input-format" },
+  { name = "force", shorthand = "f", summary = "daff.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input_format", "output_format", "output", "rows", "added", "removed", "changed", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input_format", "output_format", "output", "rows", "added", "removed", "changed", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+rows = { type = "integer" }
+added = { type = "integer" }
+removed = { type = "integer" }
+changed = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "daff trim"
+summary = "daff.trim"
+examples = ["ncly daff trim input.csv result.csv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["daff"] }
+args = [{ name = "input", required = true, summary = "daff.input" }, { name = "output", required = true, summary = "daff.output" }]
+flags = [
+  { name = "input-format", value = "format", summary = "daff.input-format" },
+  { name = "output-format", value = "format", summary = "daff.output-format" },
+  { name = "force", shorthand = "f", summary = "daff.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input_format", "output_format", "output", "rows", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+rows = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input_format", "output_format", "output", "rows", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+rows = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "daff copy"
+summary = "daff.copy"
+examples = ["ncly daff copy input.csv result.tsv --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["daff"] }
+args = [{ name = "input", required = true, summary = "daff.input" }, { name = "output", required = true, summary = "daff.output" }]
+flags = [
+  { name = "input-format", value = "format", summary = "daff.input-format" },
+  { name = "output-format", value = "format", summary = "daff.output-format" },
+  { name = "force", shorthand = "f", summary = "daff.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["input_format", "output_format", "output", "rows", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+rows = { type = "integer" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["input_format", "output_format", "output", "rows", "dry_run", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+output = { type = "string" }
+input_format = { type = "string" }
+output_format = { type = "string" }
+rows = { type = "integer" }
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

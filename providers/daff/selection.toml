@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "dc64a3b528029880525523d2fb46b78c4c24a17bde29ae27ff3a4505681b6950"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["diff", "html", "patch", "merge", "render", "trim", "copy"]

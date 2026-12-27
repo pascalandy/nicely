@@ -1,0 +1,29 @@
+daff 1.4.2, UTF-8 CSV. The command names below run inside the disposable
+container. No saved patch records whether its author used --unordered.
+
+A has header id,name and rows i,n<i> for i from 1 through 20.
+B adds note, empty except for "call back" on row 10.
+daff diff --context 0 --output d.csv a.csv b.csv
+!,,,+++
+@@,id,name,note
++,10,n10,call back
+
+daff patch --output out.csv a.csv d.csv
+The first row is 10,n10,call back. Each of the 19 unseen rows now has
+the literal text NULL in the last column. The provider refuses this result
+with DAFF_PATCH_MISMATCH in run and dry-run modes.
+
+The second input is id,v with data rows 1,a then 2,b then 3,c.
+The second table changes only c to z.
+daff diff --context 0 --output od.csv o1.csv o2.csv
+@@,id,v
+->,3,c->z
+
+daff patch --output oo.csv o1.csv od.csv
+id,v
+3,z
+1,a
+2,b
+
+The edit has no move marker. Restoring c must recover the original order.
+The provider refuses the reordered result with DAFF_PATCH_MISMATCH.

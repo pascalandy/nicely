@@ -1,0 +1,21 @@
+1.4.2
+--version exit 1
+id,v
+1,a
+2,b
+id,v
+1,z
+3,c
+id,v
+1,x
+3,c
+@@,id,v
+->,1,a->z
++++,3,c
+---,2,b
+1 conflict
+merge exit 1
+id,v
+1,((( a ))) z /// x
+3,c
+3,c

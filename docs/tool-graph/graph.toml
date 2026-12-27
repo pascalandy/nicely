@@ -1666,7 +1666,8 @@ command = "sudo pacman -S visidata"
 kind = "cli"
 collections = ["spreadsheet"]
 evidence = "list"
-status = "candidate"
+status = "distilled"
+provider = "daff"
 access = "open"
 
 [tool.daff.install.macos]

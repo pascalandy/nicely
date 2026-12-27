@@ -1,0 +1,130 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "425e306f7af21c5b43ebafaf17ab582669044fcb0ddde03cf8b805ccf5f32788"
+
+[[jobs]]
+id = "diff"
+source = "diff"
+flags = []
+class = "command"
+wave = 1
+command = "daff diff"
+owner = "codex"
+status = "tested"
+tool_version = "1.4.2"
+evidence = "providers/daff/live.json"
+
+[[jobs]]
+id = "html"
+source = "diff"
+flags = ["--output"]
+class = "command"
+wave = 1
+command = "daff html"
+owner = "codex"
+status = "tested"
+tool_version = "1.4.2"
+evidence = "providers/daff/live.json"
+
+[[jobs]]
+id = "patch"
+source = "patch"
+flags = []
+class = "command"
+wave = 1
+command = "daff patch"
+owner = "codex"
+status = "tested"
+tool_version = "1.4.2"
+evidence = "providers/daff/live.json"
+
+[[jobs]]
+id = "merge"
+source = "merge"
+flags = []
+class = "command"
+wave = 1
+command = "daff merge"
+owner = "codex"
+status = "tested"
+tool_version = "1.4.2"
+evidence = "providers/daff/live.json"
+
+[[jobs]]
+id = "render"
+source = "render"
+flags = []
+class = "command"
+wave = 1
+command = "daff render"
+owner = "codex"
+status = "tested"
+tool_version = "1.4.2"
+evidence = "providers/daff/live.json"
+
+[[jobs]]
+id = "trim"
+source = "trim"
+flags = []
+class = "command"
+wave = 1
+command = "daff trim"
+owner = "codex"
+status = "tested"
+tool_version = "1.4.2"
+evidence = "providers/daff/live.json"
+
+[[jobs]]
+id = "copy"
+source = "copy"
+flags = []
+class = "command"
+wave = 1
+command = "daff copy"
+owner = "codex"
+status = "tested"
+tool_version = "1.4.2"
+evidence = "providers/daff/live.json"
+
+[[jobs]]
+id = "browser"
+source = "diff"
+flags = ["--www"]
+status = "out-of-scope"
+reason = "interactive"
+
+[[jobs]]
+id = "inplace"
+source = "patch"
+flags = ["--inplace"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "git"
+source = "git"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "sqlite"
+source = "diff"
+flags = ["--input-format"]
+status = "out-of-scope"
+reason = "duplicate"
+
+[[jobs]]
+id = "version"
+source = "version"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "help"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"

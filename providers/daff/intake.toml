@@ -1,0 +1,43 @@
+[[facts]]
+kind = "sourced"
+statement = "The open daff CLI compares tables, patches, merges, renders, trims and converts. Use compact comparisons by default, with optional context, composite keys, ignored columns and ordering, case, whitespace and numeric tolerances. Browser display is interactive, in-place writes and SQLite comparison duplicate existing results, and Git setup, version and help maintain the tool."
+source = "sources/help.txt"
+revision = "1.4.2"
+read = "daff help"
+
+[[facts]]
+kind = "sourced"
+statement = "Use the Python package installed by uv tool install daff. Probe version because --version fails. Exit 1 with a conflict count names unresolved merge edits. A patch can silently lose data, so compare the reconstructed table before publishing a diff and check both sides of the saved edits against the complete tables."
+source = "sources/trials.txt"
+revision = "1.4.2"
+read = "isolated CSV and version trials"
+
+[[experiments]]
+command = "daff version"
+result = "1.4.2, exit 0"
+
+[[experiments]]
+command = "daff diff --all --no-color --fail-if-diff --output d.csv a.csv b.csv"
+result = "exit 1 for different tables, patch restored b.csv"
+
+[[facts]]
+kind = "sourced"
+statement = "The 63 seeded table comparisons include row and column edits in CSV, TSV and SSV. A column rename can produce a zero exit with a schema marker. Compare parsed cells for equality, or consult the diff markers when daff applies tolerances. Apply the saved comparison to check reconstruction. Six patches lost a value, so retain their comparisons for review and reject inconsistent patches."
+source = "sources/pairs.txt"
+revision = "1.4.2"
+read = "ncly daff diff then ncly daff patch with seed 261226, shared delimited rows and comparison outcomes"
+
+[[experiments]]
+command = "daff copy --output out.psv a.csv"
+result = "The native PSV separator is U+1F4A9. Use the pipe character for Nicely PSV by encoding the verified table."
+
+[[experiments]]
+command = "daff diff --output short.csv a.csv b.csv"
+result = "Compact context is the default. Offer complete context, row and column context, composite keys, ignored columns, unordered rows and numeric or text tolerances for both comparison views. Omit --act because filtering out edits defeats reconstruction, and --index because its additional header and position cells are not patch data."
+
+[[facts]]
+kind = "sourced"
+statement = "A patch must preserve all unnamed rows and columns in relative order, keep new columns empty in hidden rows, and realize each displayed edit. Only a complete visible result sequence verifies the full order. The answer reports order_verified for a saved patch."
+source = "sources/hidden-rows.txt"
+revision = "1.4.2"
+read = "Compact sparse-column and last-row comparisons followed by actual patches"

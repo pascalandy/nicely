@@ -1,0 +1,223 @@
+["daff.summary"]
+description = "Table command summary message"
+other = "Compare and edit local delimited tables"
+
+["daff.diff"]
+description = "Table command diff message"
+other = "Save a compact table patch and check for differences"
+
+["daff.html"]
+description = "Table command html message"
+other = "Compare two tables in an HTML page"
+
+["daff.patch"]
+description = "Table command patch message"
+other = "Apply a saved comparison to its original table"
+
+["daff.merge"]
+description = "Table command merge message"
+other = "Merge two edits of a common parent and count conflicts"
+
+["daff.render"]
+description = "Table command render message"
+other = "Render a saved comparison as HTML"
+
+["daff.trim"]
+description = "Table command trim message"
+other = "Trim trailing empty rows and columns"
+
+["daff.copy"]
+description = "Table command copy message"
+other = "Convert a delimited table to another format"
+
+["daff.input"]
+description = "Table command input message"
+other = "Original delimited table"
+
+["daff.output"]
+description = "Table command output message"
+other = "Destination file"
+
+["daff.second"]
+description = "Table command second message"
+other = "Edited table"
+
+["daff.changes"]
+description = "Table command changes message"
+other = "Saved daff comparison"
+
+["daff.parent"]
+description = "Table command parent message"
+other = "Common ancestor table"
+
+["daff.id"]
+description = "Table command id message"
+other = "Match by this column, repeat for a composite key"
+
+["daff.ignore"]
+description = "Table command ignore message"
+other = "Omit this column, repeat for more columns"
+
+["daff.force"]
+description = "Table command force message"
+other = "Replace an existing file"
+
+["daff.done"]
+description = "Table command done message"
+other = "Wrote {{.Output}} ({{.InputFormat}} to {{.OutputFormat}}). Added {{.Added}}, removed {{.Removed}}, changed {{.Changed}}, conflicts {{.Conflicts}}."
+
+["daff.plan"]
+description = "Table command plan message"
+other = "Would write {{.Output}} ({{.InputFormat}} to {{.OutputFormat}}). Added {{.Added}}, removed {{.Removed}}, changed {{.Changed}}, conflicts {{.Conflicts}}."
+
+["daff.runtime"]
+description = "Table command runtime message"
+other = "daff did not return a verified result."
+
+["daff.retry"]
+description = "Table command retry message"
+other = "Check the files and retry with daff 1.4.2."
+
+["daff.loss"]
+description = "Table command loss message"
+other = "The patch does not reproduce the second table."
+
+["daff.input_invalid"]
+description = "Table command input_invalid message"
+other = "Invalid table or column."
+
+["daff.hint.input_invalid"]
+description = "Table command hint.input_invalid message"
+other = "Use rectangular UTF-8 data and distinct matching columns. Specify --input-format for ambiguous data."
+
+["daff.limit"]
+description = "Table command limit message"
+other = "The table exceeds the processing budget."
+
+["daff.hint.limit"]
+description = "Table command hint.limit message"
+other = "Split inputs into at most 4 MiB and 200,000 cells each."
+
+["daff.patch_mismatch"]
+description = "Table command patch_mismatch message"
+other = "The diff does not fit this table."
+
+["daff.hint.patch_mismatch"]
+description = "Table command hint.patch_mismatch message"
+other = "Use the original table and its complete daff diff."
+
+["daff.lossy"]
+description = "Table command lossy message"
+other = "The result did not reproduce the expected cells."
+
+["daff.hint.lossy"]
+description = "Table command hint.lossy message"
+other = "Check the key, column names and ambiguous values before retrying."
+
+["daff.output_invalid"]
+description = "Table command output_invalid message"
+other = "Cannot write the destination."
+
+["daff.hint.output_invalid"]
+description = "Table command hint.output_invalid message"
+other = "Choose a writable file with a matching extension or use --output-format on an extensionless path."
+
+["daff.output_conflict"]
+description = "Table command output_conflict message"
+other = "The destination changed during processing."
+
+["daff.hint.output_conflict"]
+description = "Table command hint.output_conflict message"
+other = "Review the new file before trying again."
+
+["daff.input-format"]
+description = "Table input-format message"
+other = "Read all inputs as csv, tsv, ssv or psv"
+
+["daff.output-format"]
+description = "Table output-format message"
+other = "Choose the output delimiter for a destination without an extension"
+
+["daff.context"]
+description = "Table context message"
+other = "Number of unchanged rows around each change"
+
+["daff.context-columns"]
+description = "Table context-columns message"
+other = "Number of unchanged columns around each change"
+
+["daff.all"]
+description = "Table all message"
+other = "Keep every row and column"
+
+["daff.unordered"]
+description = "Table unordered message"
+other = "Ignore changes of row order"
+
+["daff.ignore-case"]
+description = "Table ignore-case message"
+other = "Ignore letter case"
+
+["daff.ignore-whitespace"]
+description = "Table ignore-whitespace message"
+other = "Ignore whitespace around values"
+
+["daff.ignore-epsilon"]
+description = "Table ignore-epsilon message"
+other = "Ignore numeric differences below this positive tolerance"
+
+["daff.cause.file"]
+description = "Table cause.file message"
+other = "Cannot read {{.Column}} as a regular file."
+
+["daff.cause.empty"]
+description = "Table cause.empty message"
+other = "No table in {{.Column}}."
+
+["daff.cause.encoding"]
+description = "Table cause.encoding message"
+other = "Invalid UTF-8 in {{.Column}} on line {{.Line}}."
+
+["daff.cause.nul"]
+description = "Table cause.nul message"
+other = "NUL byte in {{.Column}} on line {{.Line}}."
+
+["daff.cause.width"]
+description = "Table cause.width message"
+other = "Wrong field count in {{.Column}} on line {{.Line}}."
+
+["daff.cause.quote"]
+description = "Table cause.quote message"
+other = "Invalid quoting in {{.Column}} on line {{.Line}}."
+
+["daff.cause.header"]
+description = "Table cause.header message"
+other = "Expected a header in {{.Column}} on line 1."
+
+["daff.cause.column"]
+description = "Table cause.column message"
+other = "Empty, missing or ambiguous column “{{.Column}}” on line 1."
+
+["daff.cause.overlap"]
+description = "Table cause.overlap message"
+other = "Column {{.Column}} on line 1 cannot be both a key and ignored."
+
+["daff.cause.duplicate"]
+description = "Table cause.duplicate message"
+other = "Duplicate key for {{.Column}} at record {{.Line}}."
+
+["daff.cause.option"]
+description = "Table cause.option message"
+other = "Invalid or conflicting comparison option --{{.Column}}."
+
+["daff.cause.format"]
+description = "Table cause.format message"
+other = "Ambiguous or unsupported format. Check --input-format and --output-format and the filename."
+
+["daff.comparison"]
+description = "Comparison mode and whether a difference was found"
+other = "Comparison {{.Mode}}, different {{.Different}}."
+
+["daff.order"]
+description = "A partial comparison cannot establish the full row order"
+other = "The saved comparison does not establish the complete result order."

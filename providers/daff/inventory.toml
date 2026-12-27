@@ -1,0 +1,226 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "daff"
+public_name = "daff"
+executable = "daff"
+version = "1.4.2"
+
+[[sources]]
+id = "manual"
+kind = "help"
+revision = "1.4.2"
+location = "sources/help.txt"
+sha256 = "cd9377b1b7c060dc4ee9aee23d021cab4406845e7bc19c22918642cd96e724cd"
+items = ["diff", "html", "patch", "merge", "render", "trim", "copy", "browser", "inplace", "git", "sqlite", "version", "help", "id", "ignore"]
+
+[[jobs]]
+id = "diff"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "diff"
+source_id = "manual"
+kind = "operation"
+source = "diff"
+flags = []
+target = "result"
+job = "diff"
+
+[[jobs]]
+id = "html"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "html"
+source_id = "manual"
+kind = "operation"
+source = "diff"
+flags = ["--output"]
+target = "result"
+job = "html"
+
+[[jobs]]
+id = "patch"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "patch"
+source_id = "manual"
+kind = "operation"
+source = "patch"
+flags = []
+target = "result"
+job = "patch"
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "merge"
+source_id = "manual"
+kind = "operation"
+source = "merge"
+flags = []
+target = "result"
+job = "merge"
+
+[[jobs]]
+id = "render"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "render"
+source_id = "manual"
+kind = "operation"
+source = "render"
+flags = []
+target = "result"
+job = "render"
+
+[[jobs]]
+id = "trim"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "trim"
+source_id = "manual"
+kind = "operation"
+source = "trim"
+flags = []
+target = "result"
+job = "trim"
+
+[[jobs]]
+id = "copy"
+class = "command"
+depends_on = []
+
+[[coverage]]
+id = "copy"
+source_id = "manual"
+kind = "operation"
+source = "copy"
+flags = []
+target = "result"
+job = "copy"
+
+[[jobs]]
+id = "browser"
+class = "command"
+depends_on = []
+reason = "interactive"
+
+[[coverage]]
+id = "browser"
+source_id = "manual"
+kind = "operation"
+source = "diff"
+flags = ["--www"]
+target = "exclusion"
+job = "browser"
+
+[[jobs]]
+id = "inplace"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "inplace"
+source_id = "manual"
+kind = "operation"
+source = "patch"
+flags = ["--inplace"]
+target = "exclusion"
+job = "inplace"
+
+[[jobs]]
+id = "git"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "git"
+source_id = "manual"
+kind = "operation"
+source = "git"
+flags = []
+target = "exclusion"
+job = "git"
+
+[[jobs]]
+id = "sqlite"
+class = "command"
+depends_on = []
+reason = "duplicate"
+
+[[coverage]]
+id = "sqlite"
+source_id = "manual"
+kind = "operation"
+source = "diff"
+flags = ["--input-format"]
+target = "exclusion"
+job = "sqlite"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "version"
+source_id = "manual"
+kind = "operation"
+source = "version"
+flags = []
+target = "exclusion"
+job = "version"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "help"
+source_id = "manual"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "id"
+source_id = "manual"
+kind = "flag"
+source = "diff"
+flags = ["--id"]
+target = "parameter"
+job = "diff"
+name = "id"
+assertion = "id"
+
+[[coverage]]
+id = "ignore"
+source_id = "manual"
+kind = "flag"
+source = "diff"
+flags = ["--ignore"]
+target = "parameter"
+job = "diff"
+name = "ignore"
+assertion = "ignore"
