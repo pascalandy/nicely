@@ -10,7 +10,9 @@ flags = []
 class = "command"
 wave = 1
 command = "deface mask"
-status = "implemented"
+status = "tested"
+tool_version = "1.5.0"
+evidence = "providers/deface/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = ["--replacewith", "solid"]
 class = "command"
 wave = 1
 command = "deface mask"
-status = "implemented"
+status = "tested"
+tool_version = "1.5.0"
+evidence = "providers/deface/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["--replacewith", "mosaic"]
 class = "command"
 wave = 1
 command = "deface mask"
-status = "implemented"
+status = "tested"
+tool_version = "1.5.0"
+evidence = "providers/deface/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = ["--replacewith", "img", "--replaceimg"]
 class = "command"
 wave = 1
 command = "deface mask"
-status = "implemented"
+status = "tested"
+tool_version = "1.5.0"
+evidence = "providers/deface/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = ["--replacewith", "none"]
 class = "command"
 wave = 1
 command = "deface mask"
-status = "implemented"
+status = "tested"
+tool_version = "1.5.0"
+evidence = "providers/deface/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = ["--draw-scores"]
 class = "command"
 wave = 1
 command = "deface mask"
-status = "implemented"
+status = "tested"
+tool_version = "1.5.0"
+evidence = "providers/deface/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = ["--replacewith", "blur"]
 class = "command"
 wave = 1
 command = "deface mask"
-status = "implemented"
+status = "tested"
+tool_version = "1.5.0"
+evidence = "providers/deface/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = ["--keep-audio"]
 class = "command"
 wave = 1
 command = "deface mask"
-status = "implemented"
+status = "tested"
+tool_version = "1.5.0"
+evidence = "providers/deface/live.json"
 owner = "codex"
 
 [[jobs]]
@@ -90,7 +106,9 @@ flags = ["--keep-metadata"]
 class = "command"
 wave = 1
 command = "deface mask"
-status = "implemented"
+status = "tested"
+tool_version = "1.5.0"
+evidence = "providers/deface/live.json"
 owner = "codex"
 
 [[jobs]]
