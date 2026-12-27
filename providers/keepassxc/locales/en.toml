@@ -1,0 +1,239 @@
+["keepassxc.summary"]
+description = "KeePassXC summary"
+other = "Manage local KeePassXC databases and generate passwords"
+
+["keepassxc.password"]
+description = "KeePassXC password"
+other = "File containing one nonempty UTF-8 password line of at most 4096 bytes"
+
+["keepassxc.invalid"]
+description = "KeePassXC invalid"
+other = "A file or argument is invalid"
+
+["keepassxc.invalid_hint"]
+description = "KeePassXC invalid_hint"
+other = "Check input paths, password files and names. Use a new destination."
+
+["keepassxc.exists"]
+description = "KeePassXC exists"
+other = "The output file already exists"
+
+["keepassxc.exists_hint"]
+description = "KeePassXC exists_hint"
+other = "Choose an unused output path."
+
+["keepassxc.unlock"]
+description = "KeePassXC unlock"
+other = "KeePassXC could not unlock the database"
+
+["keepassxc.unlock_hint"]
+description = "KeePassXC unlock_hint"
+other = "Check the password file and database integrity."
+
+["keepassxc.missing"]
+description = "KeePassXC missing"
+other = "KeePassXC could not find the requested item"
+
+["keepassxc.missing_hint"]
+description = "KeePassXC missing_hint"
+other = "Check the entry, group, attachment, attribute, TOTP setup or search term."
+
+["keepassxc.runtime"]
+description = "KeePassXC runtime"
+other = "KeePassXC did not produce a valid result"
+
+["keepassxc.runtime_hint"]
+description = "KeePassXC runtime_hint"
+other = "Check the database, input format and available space."
+
+["keepassxc.pending"]
+description = "KeePassXC pending"
+other = "Unlock or create the database and verify the result"
+
+["keepassxc.plan"]
+description = "KeePassXC plan"
+other = "Would write {{.Path}}"
+
+["keepassxc.saved"]
+description = "KeePassXC saved"
+other = "Saved {{.Path}}"
+
+["keepassxc.read"]
+description = "KeePassXC read"
+other = "Result: {{.Value}}"
+
+["keepassxc.cmd.db-create"]
+description = "KeePassXC cmd db-create"
+other = "Create a password-protected database"
+
+["keepassxc.arg.output"]
+description = "KeePassXC arg output"
+other = "New output file"
+
+["keepassxc.cmd.db-edit"]
+description = "KeePassXC cmd db-edit"
+other = "Change the database password in a copy"
+
+["keepassxc.arg.database"]
+description = "KeePassXC arg database"
+other = "Database name or path"
+
+["keepassxc.arg.new-password-file"]
+description = "KeePassXC arg new-password-file"
+other = "File containing the new password"
+
+["keepassxc.cmd.db-info"]
+description = "KeePassXC cmd db-info"
+other = "Inspect database properties and entry counts"
+
+["keepassxc.cmd.ls"]
+description = "KeePassXC cmd ls"
+other = "List entries and groups recursively"
+
+["keepassxc.cmd.search"]
+description = "KeePassXC cmd search"
+other = "Find matching entries"
+
+["keepassxc.arg.term"]
+description = "KeePassXC arg term"
+other = "Term name or path"
+
+["keepassxc.cmd.show"]
+description = "KeePassXC cmd show"
+other = "Read one entry attribute in clear text"
+
+["keepassxc.arg.entry"]
+description = "KeePassXC arg entry"
+other = "Entry name or path"
+
+["keepassxc.arg.attribute"]
+description = "KeePassXC arg attribute"
+other = "Attribute name or path"
+
+["keepassxc.cmd.show-attachments"]
+description = "KeePassXC cmd show-attachments"
+other = "List the attachments of an entry"
+
+["keepassxc.cmd.show-totp"]
+description = "KeePassXC cmd show-totp"
+other = "Read the current one-time password"
+
+["keepassxc.cmd.add"]
+description = "KeePassXC cmd add"
+other = "Add an entry with a generated password"
+
+["keepassxc.cmd.edit"]
+description = "KeePassXC cmd edit"
+other = "Rename an entry"
+
+["keepassxc.arg.title"]
+description = "KeePassXC arg title"
+other = "Title name or path"
+
+["keepassxc.cmd.mv"]
+description = "KeePassXC cmd mv"
+other = "Move an entry to another group"
+
+["keepassxc.arg.group"]
+description = "KeePassXC arg group"
+other = "Group name or path"
+
+["keepassxc.cmd.mkdir"]
+description = "KeePassXC cmd mkdir"
+other = "Create a group"
+
+["keepassxc.cmd.rm"]
+description = "KeePassXC cmd rm"
+other = "Remove an entry from a copy"
+
+["keepassxc.cmd.rmdir"]
+description = "KeePassXC cmd rmdir"
+other = "Remove a group from a copy"
+
+["keepassxc.cmd.attachment-import"]
+description = "KeePassXC cmd attachment-import"
+other = "Add a file to an entry"
+
+["keepassxc.arg.attachment"]
+description = "KeePassXC arg attachment"
+other = "Attachment name or path"
+
+["keepassxc.arg.file"]
+description = "KeePassXC arg file"
+other = "Attachment source file"
+
+["keepassxc.cmd.attachment-export"]
+description = "KeePassXC cmd attachment-export"
+other = "Save an attachment as a new file"
+
+["keepassxc.cmd.attachment-rm"]
+description = "KeePassXC cmd attachment-rm"
+other = "Remove an attachment from a copy"
+
+["keepassxc.cmd.merge"]
+description = "KeePassXC cmd merge"
+other = "Merge two databases with the same password"
+
+["keepassxc.arg.other"]
+description = "KeePassXC arg other"
+other = "Second database with the same password"
+
+["keepassxc.cmd.merge-preview"]
+description = "KeePassXC cmd merge-preview"
+other = "Preview changes from a merge"
+
+["keepassxc.cmd.export-xml"]
+description = "KeePassXC cmd export-xml"
+other = "Export clear text XML"
+
+["keepassxc.cmd.export-csv"]
+description = "KeePassXC cmd export-csv"
+other = "Export clear text CSV"
+
+["keepassxc.cmd.export-html"]
+description = "KeePassXC cmd export-html"
+other = "Export clear text HTML"
+
+["keepassxc.cmd.import"]
+description = "KeePassXC cmd import"
+other = "Import KeePass XML into a new encrypted database"
+
+["keepassxc.arg.xml"]
+description = "KeePassXC arg xml"
+other = "KeePass XML file"
+
+["keepassxc.cmd.generate"]
+description = "KeePassXC cmd generate"
+other = "Generate a random 24-character password"
+
+["keepassxc.cmd.diceware"]
+description = "KeePassXC cmd diceware"
+other = "Generate a random five-word passphrase"
+
+["keepassxc.cmd.estimate"]
+description = "KeePassXC cmd estimate"
+other = "Estimate password entropy in bits"
+
+["keepassxc.collision"]
+description = "Entry, group or attachment conflict"
+other = "The destination name is already in use"
+
+["keepassxc.collision_hint"]
+description = "Resolve a name conflict"
+other = "Choose an unused name in an existing group."
+
+["keepassxc.empty"]
+description = "Empty file publication refusal"
+other = "The attachment is empty"
+
+["keepassxc.empty_hint"]
+description = "Resolve empty attachment refusal"
+other = "Keep the empty attachment in the database or select a nonempty file."
+
+["keepassxc.incomplete"]
+description = "Dangling binary reference in XML"
+other = "The XML refers to missing attachment data"
+
+["keepassxc.incomplete_hint"]
+description = "Avoid losing attachment data"
+other = "Save attachments with attachment-export or keep the original .kdbx file. Import only complete XML."

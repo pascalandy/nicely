@@ -1,0 +1,545 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "keepassxc-cli"
+public_name = "keepassxc"
+executable = "keepassxc-cli"
+version = "2.8.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "2.8.0"
+location = "sources/help.txt"
+sha256 = "817d89fe2805950c9c2fb07bd343e218deeea1e2f11d343d508c3ee865c23acd"
+items = ["db-create", "db-edit", "db-info", "ls", "search", "show", "show-attachments", "show-totp", "add", "edit", "mv", "mkdir", "rm", "rmdir", "attachment-import", "attachment-export", "attachment-rm", "merge", "merge-preview", "export-xml", "export-csv", "export-html", "import", "generate", "diceware", "estimate", "open", "close", "clip", "analyze", "yubikey", "help", "version", "debug-info"]
+
+[[sources]]
+id = "manual"
+kind = "manual"
+revision = "2.8.0"
+location = "sources/manual.txt"
+sha256 = "77db57b8a1dacc554d1c6c5db7b651209aa75f10cb4a0feed5e51513fbe06478"
+items = ["exit", "quit"]
+
+[[jobs]]
+id = "db-create"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "db-edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "db-info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ls"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-attachments"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-totp"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "mkdir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rm"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "rmdir"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachment-import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachment-export"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "attachment-rm"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge-preview"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-xml"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-csv"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "export-html"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "import"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "diceware"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "estimate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "open"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "close"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "exit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "quit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "clip"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "analyze"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "yubikey"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug-info"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "db-create"
+source_id = "help"
+kind = "operation"
+source = "db-create"
+flags = ["-p"]
+target = "result"
+job = "db-create"
+
+[[coverage]]
+id = "db-edit"
+source_id = "help"
+kind = "operation"
+source = "db-edit"
+flags = ["-p"]
+target = "result"
+job = "db-edit"
+
+[[coverage]]
+id = "db-info"
+source_id = "help"
+kind = "operation"
+source = "db-info"
+flags = []
+target = "result"
+job = "db-info"
+
+[[coverage]]
+id = "ls"
+source_id = "help"
+kind = "operation"
+source = "ls"
+flags = ["-R", "-f"]
+target = "result"
+job = "ls"
+
+[[coverage]]
+id = "search"
+source_id = "help"
+kind = "operation"
+source = "search"
+flags = []
+target = "result"
+job = "search"
+
+[[coverage]]
+id = "show"
+source_id = "help"
+kind = "operation"
+source = "show"
+flags = ["-a", "Title"]
+target = "result"
+job = "show"
+
+[[coverage]]
+id = "show-attachments"
+source_id = "help"
+kind = "operation"
+source = "show"
+flags = ["--show-attachments"]
+target = "result"
+job = "show-attachments"
+
+[[coverage]]
+id = "show-totp"
+source_id = "help"
+kind = "operation"
+source = "show"
+flags = ["-t"]
+target = "result"
+job = "show-totp"
+
+[[coverage]]
+id = "add"
+source_id = "help"
+kind = "operation"
+source = "add"
+flags = ["-g"]
+target = "result"
+job = "add"
+
+[[coverage]]
+id = "edit"
+source_id = "help"
+kind = "operation"
+source = "edit"
+flags = ["-t", "Renamed"]
+target = "result"
+job = "edit"
+
+[[coverage]]
+id = "mv"
+source_id = "help"
+kind = "operation"
+source = "mv"
+flags = []
+target = "result"
+job = "mv"
+
+[[coverage]]
+id = "mkdir"
+source_id = "help"
+kind = "operation"
+source = "mkdir"
+flags = []
+target = "result"
+job = "mkdir"
+
+[[coverage]]
+id = "rm"
+source_id = "help"
+kind = "operation"
+source = "rm"
+flags = []
+target = "result"
+job = "rm"
+
+[[coverage]]
+id = "rmdir"
+source_id = "help"
+kind = "operation"
+source = "rmdir"
+flags = []
+target = "result"
+job = "rmdir"
+
+[[coverage]]
+id = "attachment-import"
+source_id = "help"
+kind = "operation"
+source = "attachment-import"
+flags = []
+target = "result"
+job = "attachment-import"
+
+[[coverage]]
+id = "attachment-export"
+source_id = "help"
+kind = "operation"
+source = "attachment-export"
+flags = ["--stdout"]
+target = "result"
+job = "attachment-export"
+
+[[coverage]]
+id = "attachment-rm"
+source_id = "help"
+kind = "operation"
+source = "attachment-rm"
+flags = []
+target = "result"
+job = "attachment-rm"
+
+[[coverage]]
+id = "merge"
+source_id = "help"
+kind = "operation"
+source = "merge"
+flags = ["-s"]
+target = "result"
+job = "merge"
+
+[[coverage]]
+id = "merge-preview"
+source_id = "help"
+kind = "operation"
+source = "merge"
+flags = ["-d", "-s"]
+target = "result"
+job = "merge-preview"
+
+[[coverage]]
+id = "export-xml"
+source_id = "help"
+kind = "operation"
+source = "export"
+flags = ["-f", "xml"]
+target = "result"
+job = "export-xml"
+
+[[coverage]]
+id = "export-csv"
+source_id = "help"
+kind = "operation"
+source = "export"
+flags = ["-f", "csv"]
+target = "result"
+job = "export-csv"
+
+[[coverage]]
+id = "export-html"
+source_id = "help"
+kind = "operation"
+source = "export"
+flags = ["-f", "html"]
+target = "result"
+job = "export-html"
+
+[[coverage]]
+id = "import"
+source_id = "help"
+kind = "operation"
+source = "import"
+flags = ["-p"]
+target = "result"
+job = "import"
+
+[[coverage]]
+id = "generate"
+source_id = "help"
+kind = "operation"
+source = "generate"
+flags = ["-L", "24"]
+target = "result"
+job = "generate"
+
+[[coverage]]
+id = "diceware"
+source_id = "help"
+kind = "operation"
+source = "diceware"
+flags = ["-W", "5"]
+target = "result"
+job = "diceware"
+
+[[coverage]]
+id = "estimate"
+source_id = "help"
+kind = "operation"
+source = "estimate"
+flags = []
+target = "result"
+job = "estimate"
+
+[[coverage]]
+id = "open"
+source_id = "help"
+kind = "operation"
+source = "open"
+flags = []
+target = "exclusion"
+job = "open"
+
+[[coverage]]
+id = "close"
+source_id = "help"
+kind = "operation"
+source = "close"
+flags = []
+target = "exclusion"
+job = "close"
+
+[[coverage]]
+id = "exit"
+source_id = "manual"
+kind = "operation"
+source = "exit"
+flags = []
+target = "exclusion"
+job = "exit"
+
+[[coverage]]
+id = "quit"
+source_id = "manual"
+kind = "operation"
+source = "quit"
+flags = []
+target = "exclusion"
+job = "quit"
+
+[[coverage]]
+id = "clip"
+source_id = "help"
+kind = "operation"
+source = "clip"
+flags = []
+target = "exclusion"
+job = "clip"
+
+[[coverage]]
+id = "analyze"
+source_id = "help"
+kind = "operation"
+source = "analyze"
+flags = []
+target = "exclusion"
+job = "analyze"
+
+[[coverage]]
+id = "yubikey"
+source_id = "help"
+kind = "operation"
+source = "keepassxc-cli"
+flags = ["-y"]
+target = "exclusion"
+job = "yubikey"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "help"
+flags = []
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "keepassxc-cli"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[coverage]]
+id = "debug-info"
+source_id = "help"
+kind = "operation"
+source = "keepassxc-cli"
+flags = ["--debug-info"]
+target = "exclusion"
+job = "debug-info"

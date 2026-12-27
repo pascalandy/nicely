@@ -1,0 +1,541 @@
+keepassxc-cli 2.8.0
+Usage: keepassxc-cli [options] command
+KeePassXC command line interface.
+
+Available commands:
+add                 Add a new entry to a database.
+analyze             Analyze passwords for weaknesses and problems.
+attachment-export   Export an attachment of an entry.
+attachment-import   Imports an attachment to an entry.
+attachment-rm       Remove an attachment of an entry.
+clip                Copy an entry's attribute to the clipboard.
+close               Close the currently opened database.
+db-create           Create a new database.
+db-edit             Edit a database.
+db-info             Show a database's information.
+diceware            Generate a new random diceware passphrase.
+edit                Edit an entry.
+estimate            Estimate the entropy of a password.
+export              Exports the content of a database to standard output in the specified format.
+generate            Generate a new random password.
+help                Display command help.
+import              Import the contents of an XML database.
+ls                  List database entries.
+merge               Merge two databases.
+mkdir               Adds a new group to a database.
+mv                  Moves an entry to a new group.
+open                Open a database.
+rm                  Remove an entry from the database.
+rmdir               Removes a group from a database.
+search              Find entries quickly.
+show                Show an entry's information.
+
+
+Options:
+  --debug-info   Displays debugging information.
+  -h, --help     Displays help on commandline options.
+  --help-all     Displays help, including generic Qt options.
+  -v, --version  Displays version information.
+
+Arguments:
+  command        Name of the command to execute.
+Missing positional argument(s).
+
+Usage: keepassxc-cli add [options] database entry
+Add a new entry to a database.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -u, --username <username>      Username for the entry.
+  --url <URL>                    URL for the entry.
+  --notes <Notes>                Notes for the entry.
+  -p, --password-prompt          Prompt for the entry's password.
+  -g, --generate                 Generate a password for the entry.
+  -L, --length <length>          Length of the generated password
+  -l, --lower                    Use lowercase characters
+  -U, --upper                    Use uppercase characters
+  -n, --numeric                  Use numbers
+  -s, --special                  Use special characters
+  -e, --extended                 Use extended ASCII
+  -x, --exclude <chars>          Exclude character set
+  --exclude-similar              Exclude similar looking characters
+  --every-group                  Include characters from every selected group
+  -c, --custom <chars>           Use custom character set
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  entry                          Path of the entry to add.
+Missing positional argument(s).
+
+Usage: keepassxc-cli analyze [options] database
+Analyze passwords for weaknesses and problems.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -H, --hibp <FILENAME>          Check if any passwords have been publicly
+                                 leaked. FILENAME must be the path of a file
+                                 listing SHA-1 hashes of leaked passwords in
+                                 HIBP format, as available from
+                                 https://haveibeenpwned.com/Passwords.
+  --okon <okon-cli>              Path to okon-cli to search a formatted HIBP
+                                 file
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+Missing positional argument(s).
+
+Usage: keepassxc-cli attachment-export [options] database entry attachment-name export-file
+Export an attachment of an entry.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  --stdout
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  entry                          Path of the entry with the target attachment.
+  attachment-name                Name of the attachment to be exported.
+  export-file                    Path to which the attachment should be
+                                 exported.
+Missing positional argument(s).
+
+Usage: keepassxc-cli attachment-import [options] database entry attachment-name import-file
+Imports an attachment to an entry.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -f, --force                    Overwrite existing attachments.
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  entry                          Path of the entry.
+  attachment-name                Name of the attachment to be added.
+  import-file                    Path of the attachment to be imported.
+Missing positional argument(s).
+
+Usage: keepassxc-cli attachment-rm [options] database entry name
+Remove an attachment of an entry.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  entry                          Path of the entry with the target attachment.
+  name                           Name of the attachment to be removed.
+Missing positional argument(s).
+
+Usage: keepassxc-cli clip [options] database entry [timeout]
+Copy an entry's attribute to the clipboard.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -a, --attribute <attr>         Copy the given attribute to the clipboard.
+                                 Defaults to "password" if not specified.
+  -t, --totp                     Copy the current TOTP to the clipboard
+                                 (equivalent to "-a totp").
+  -b, --best-match               Must match only one entry, otherwise a list of
+                                 possible matches is shown.
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  entry                          Path of the entry to clip.
+  timeout                        Timeout before clearing the clipboard (default
+                                 is 10 seconds, set to 0 for unlimited).
+Missing positional argument(s).
+
+Usage: keepassxc-cli db-create [options] database
+Create a new database.
+
+Options:
+  -q, --quiet                   Silence password prompt and other secondary
+                                outputs.
+  --set-key-file <path>         Set the key file for the database.
+  -k <path>                     Set the key file for the database.
+                                This option is deprecated, use --set-key-file
+                                instead.
+  -p, --set-password            Set a password for the database.
+  -t, --decryption-time <time>  Target decryption time in MS for the database.
+  -h, --help                    Display this help.
+
+Arguments:
+  database                      Path of the database.
+Missing positional argument(s).
+
+Usage: keepassxc-cli db-edit [options] database
+Edit a database.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  --set-key-file <path>          Set the key file for the database.
+  -p, --set-password             Set a password for the database.
+  --unset-key-file               Unset the key file for the database.
+  --unset-password               Unset the password for the database.
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+Missing positional argument(s).
+
+Usage: keepassxc-cli db-info [options] database
+Show a database's information.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+Usage: keepassxc-cli diceware [options]
+Generate a new random diceware passphrase.
+
+Options:
+  -q, --quiet             Silence password prompt and other secondary outputs.
+  -W, --words <count>     Word count for the diceware passphrase.
+  -w, --word-list <path>  Wordlist for the diceware generator.
+                          [Default: EFF English]
+  -h, --help              Display this help.
+Missing positional argument(s).
+
+Usage: keepassxc-cli edit [options] database entry
+Edit an entry.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -u, --username <username>      Username for the entry.
+  --url <URL>                    URL for the entry.
+  --notes <Notes>                Notes for the entry.
+  -p, --password-prompt          Prompt for the entry's password.
+  -t, --title <title>            Title for the entry.
+  -g, --generate                 Generate a password for the entry.
+  -L, --length <length>          Length of the generated password
+  -l, --lower                    Use lowercase characters
+  -U, --upper                    Use uppercase characters
+  -n, --numeric                  Use numbers
+  -s, --special                  Use special characters
+  -e, --extended                 Use extended ASCII
+  -x, --exclude <chars>          Exclude character set
+  --exclude-similar              Exclude similar looking characters
+  --every-group                  Include characters from every selected group
+  -c, --custom <chars>           Use custom character set
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  entry                          Path of the entry to edit.
+Usage: keepassxc-cli estimate [options] [password]
+Estimate the entropy of a password.
+
+Options:
+  -q, --quiet     Silence password prompt and other secondary outputs.
+  -a, --advanced  Perform advanced analysis on the password.
+  -h, --help      Display this help.
+
+Arguments:
+  password        Password for which to estimate the entropy.
+Missing positional argument(s).
+
+Usage: keepassxc-cli export [options] database
+Exports the content of a database to standard output in the specified format.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -f, --format <xml|csv|html>    Format to use when exporting. Available
+                                 choices are 'xml', 'csv' or 'html'. Defaults to
+                                 'xml'.
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+Usage: keepassxc-cli generate [options]
+Generate a new random password.
+
+Options:
+  -q, --quiet            Silence password prompt and other secondary outputs.
+  -L, --length <length>  Length of the generated password
+  -l, --lower            Use lowercase characters
+  -U, --upper            Use uppercase characters
+  -n, --numeric          Use numbers
+  -s, --special          Use special characters
+  -e, --extended         Use extended ASCII
+  -x, --exclude <chars>  Exclude character set
+  --exclude-similar      Exclude similar looking characters
+  --every-group          Include characters from every selected group
+  -c, --custom <chars>   Use custom character set
+  -h, --help             Display this help.
+
+
+Available commands:
+add                 Add a new entry to a database.
+analyze             Analyze passwords for weaknesses and problems.
+attachment-export   Export an attachment of an entry.
+attachment-import   Imports an attachment to an entry.
+attachment-rm       Remove an attachment of an entry.
+clip                Copy an entry's attribute to the clipboard.
+close               Close the currently opened database.
+db-create           Create a new database.
+db-edit             Edit a database.
+db-info             Show a database's information.
+diceware            Generate a new random diceware passphrase.
+edit                Edit an entry.
+estimate            Estimate the entropy of a password.
+export              Exports the content of a database to standard output in the specified format.
+generate            Generate a new random password.
+help                Display command help.
+import              Import the contents of an XML database.
+ls                  List database entries.
+merge               Merge two databases.
+mkdir               Adds a new group to a database.
+mv                  Moves an entry to a new group.
+open                Open a database.
+rm                  Remove an entry from the database.
+rmdir               Removes a group from a database.
+search              Find entries quickly.
+show                Show an entry's information.
+Missing positional argument(s).
+
+Usage: keepassxc-cli import [options] xml database
+Import the contents of an XML database.
+
+Options:
+  -q, --quiet                   Silence password prompt and other secondary
+                                outputs.
+  --set-key-file <path>         Set the key file for the database.
+  -k <path>                     Set the key file for the database.
+                                This option is deprecated, use --set-key-file
+                                instead.
+  -p, --set-password            Set a password for the database.
+  -t, --decryption-time <time>  Target decryption time in MS for the database.
+  -h, --help                    Display this help.
+
+Arguments:
+  xml                           Path of the XML database export.
+  database                      Path of the new database.
+Missing positional argument(s).
+
+Usage: keepassxc-cli ls [options] database [group]
+List database entries.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -R, --recursive                Recursively list the elements of the group.
+  -f, --flatten                  Flattens the output to single lines.
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  group                          Path of the group to list. Default is /
+Missing positional argument(s).
+
+Usage: keepassxc-cli merge [options] database database2
+Merge two databases.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -s, --same-credentials         Use the same credentials for both database
+                                 files.
+  --key-file-from <path>         Key file of the database to merge from.
+  --no-password-from             Deactivate password key for the database to
+                                 merge from.
+  -d, --dry-run                  Only print the changes detected by the merge
+                                 operation.
+  --yubikey-from <slot>          Yubikey slot for the second database.
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  database2                      Path of the database to merge from.
+Missing positional argument(s).
+
+Usage: keepassxc-cli mkdir [options] database group
+Adds a new group to a database.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  group                          Path of the group to add.
+Missing positional argument(s).
+
+Usage: keepassxc-cli mv [options] database entry group
+Moves an entry to a new group.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  entry                          Path of the entry to move.
+  group                          Path of the destination group.
+Missing positional argument(s).
+
+Usage: keepassxc-cli open [options] database
+Open a database.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+Missing positional argument(s).
+
+Usage: keepassxc-cli rm [options] database entry
+Remove an entry from the database.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  entry                          Path of the entry to remove.
+Missing positional argument(s).
+
+Usage: keepassxc-cli rmdir [options] database group
+Removes a group from a database.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  group                          Path of the group to remove.
+Missing positional argument(s).
+
+Usage: keepassxc-cli search [options] database term
+Find entries quickly.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  term                           Search term.
+Missing positional argument(s).
+
+Usage: keepassxc-cli show [options] database entry
+Show an entry's information.
+
+Options:
+  -q, --quiet                    Silence password prompt and other secondary
+                                 outputs.
+  -k, --key-file <path>          Key file of the database.
+  --no-password                  Deactivate password key for the database.
+  -y, --yubikey <slot[:serial]>  Yubikey slot and optional serial used to
+                                 access the database (e.g., 1:7370001).
+  -t, --totp                     Show the entry's current TOTP.
+  -a, --attributes <attribute>   Names of the attributes to show. This option
+                                 can be specified more than once, with each
+                                 attribute shown one-per-line in the given
+                                 order. If no attributes are specified, a
+                                 summary of the default attributes is given.
+  -s, --show-protected           Show the protected attributes in clear text.
+  --all                          Show all the attributes of the entry.
+  --show-attachments             Show the attachments of the entry.
+  -h, --help                     Display this help.
+
+Arguments:
+  database                       Path of the database.
+  entry                          Name of the entry to show.

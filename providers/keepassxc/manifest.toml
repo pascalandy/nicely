@@ -1,0 +1,871 @@
+format_version = 1
+contract_version = 1
+domain = "keepassxc"
+
+[programs.keepassxc-cli]
+version = "2.8.0"
+install = { brew = ["brew", "install", "--cask", "keepassxc"], pacman = ["sudo", "pacman", "-S", "keepassxc"] }
+
+[[errors]]
+code = "KEEPASSXC_OUTPUT_EXISTS"
+exit = 2
+
+[[errors]]
+code = "KEEPASSXC_UNLOCK_FAILED"
+exit = 2
+
+[[errors]]
+code = "KEEPASSXC_NOT_FOUND"
+exit = 2
+
+[[commands]]
+path = "keepassxc"
+summary = "keepassxc.summary"
+examples = ["ncly keepassxc generate", "ncly keepassxc db-info example.kdbx --password-file password.txt"]
+
+[[commands]]
+path = "keepassxc db-create"
+summary = "keepassxc.cmd.db-create"
+examples = ["ncly keepassxc db-create result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc db-edit"
+summary = "keepassxc.cmd.db-edit"
+examples = ["ncly keepassxc db-edit base.kdbx newpass result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "new-password-file", required = true, summary = "keepassxc.arg.new-password-file" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc db-info"
+summary = "keepassxc.cmd.db-info"
+examples = ["ncly keepassxc db-info base.kdbx --password-file pass"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[commands]]
+path = "keepassxc ls"
+summary = "keepassxc.cmd.ls"
+examples = ["ncly keepassxc ls base.kdbx --password-file pass"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[commands]]
+path = "keepassxc search"
+summary = "keepassxc.cmd.search"
+examples = ["ncly keepassxc search base.kdbx Test --password-file pass"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "term", required = true, summary = "keepassxc.arg.term" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[commands]]
+path = "keepassxc show"
+summary = "keepassxc.cmd.show"
+examples = ["ncly keepassxc show base.kdbx Test Title --password-file pass"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+  { name = "attribute", required = true, summary = "keepassxc.arg.attribute" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[commands]]
+path = "keepassxc show-attachments"
+summary = "keepassxc.cmd.show-attachments"
+examples = ["ncly keepassxc show-attachments base.kdbx Test --password-file pass"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[commands]]
+path = "keepassxc show-totp"
+summary = "keepassxc.cmd.show-totp"
+examples = ["ncly keepassxc show-totp otp.kdbx Test --password-file pass"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[commands]]
+path = "keepassxc add"
+summary = "keepassxc.cmd.add"
+examples = ["ncly keepassxc add base.kdbx Fresh result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc edit"
+summary = "keepassxc.cmd.edit"
+examples = ["ncly keepassxc edit base.kdbx Test Renamed result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+  { name = "title", required = true, summary = "keepassxc.arg.title" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc mv"
+summary = "keepassxc.cmd.mv"
+examples = ["ncly keepassxc mv base.kdbx Test Group result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+  { name = "group", required = true, summary = "keepassxc.arg.group" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc mkdir"
+summary = "keepassxc.cmd.mkdir"
+examples = ["ncly keepassxc mkdir base.kdbx New result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "group", required = true, summary = "keepassxc.arg.group" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc rm"
+summary = "keepassxc.cmd.rm"
+examples = ["ncly keepassxc rm base.kdbx Test result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc rmdir"
+summary = "keepassxc.cmd.rmdir"
+examples = ["ncly keepassxc rmdir base.kdbx Group result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "group", required = true, summary = "keepassxc.arg.group" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc attachment-import"
+summary = "keepassxc.cmd.attachment-import"
+examples = ["ncly keepassxc attachment-import base.kdbx Test extra new.txt result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+  { name = "attachment", required = true, summary = "keepassxc.arg.attachment" },
+  { name = "file", required = true, summary = "keepassxc.arg.file" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc attachment-export"
+summary = "keepassxc.cmd.attachment-export"
+examples = ["ncly keepassxc attachment-export base.kdbx Test note result.txt --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+  { name = "attachment", required = true, summary = "keepassxc.arg.attachment" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc attachment-rm"
+summary = "keepassxc.cmd.attachment-rm"
+examples = ["ncly keepassxc attachment-rm base.kdbx Test note result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "entry", required = true, summary = "keepassxc.arg.entry" },
+  { name = "attachment", required = true, summary = "keepassxc.arg.attachment" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc merge"
+summary = "keepassxc.cmd.merge"
+examples = ["ncly keepassxc merge base.kdbx second.kdbx result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "other", required = true, summary = "keepassxc.arg.other" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc merge-preview"
+summary = "keepassxc.cmd.merge-preview"
+examples = ["ncly keepassxc merge-preview base.kdbx second.kdbx --password-file pass"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "other", required = true, summary = "keepassxc.arg.other" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[commands]]
+path = "keepassxc export-xml"
+summary = "keepassxc.cmd.export-xml"
+examples = ["ncly keepassxc export-xml base.kdbx result.xml --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc export-csv"
+summary = "keepassxc.cmd.export-csv"
+examples = ["ncly keepassxc export-csv base.kdbx result.csv --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc export-html"
+summary = "keepassxc.cmd.export-html"
+examples = ["ncly keepassxc export-html base.kdbx result.html --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "database", required = true, summary = "keepassxc.arg.database" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc import"
+summary = "keepassxc.cmd.import"
+examples = ["ncly keepassxc import data.xml result.kdbx --password-file pass --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+modes = { dry_run = true }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+args = [
+  { name = "xml", required = true, summary = "keepassxc.arg.xml" },
+  { name = "output", required = true, summary = "keepassxc.arg.output" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "entries", "groups", "attachments", "changed"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer" }
+entries = { type = "integer" }
+groups = { type = "integer" }
+attachments = { type = "integer" }
+changed = { type = "boolean" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "keepassxc generate"
+summary = "keepassxc.cmd.generate"
+examples = ["ncly keepassxc generate"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[commands]]
+path = "keepassxc diceware"
+summary = "keepassxc.cmd.diceware"
+examples = ["ncly keepassxc diceware"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[commands]]
+path = "keepassxc estimate"
+summary = "keepassxc.cmd.estimate"
+examples = ["ncly keepassxc estimate --password-file pass"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["keepassxc-cli"] }
+flags = [{ name = "password-file", value = "file", required = true, summary = "keepassxc.password" }]
+
+[commands.result.schema]
+type = "object"
+required = ["value", "count", "characters"]
+
+[commands.result.schema.properties]
+value = { type = "string" }
+count = { type = "integer" }
+characters = { type = "integer" }
+
+[[errors]]
+code = "KEEPASSXC_NAME_EXISTS"
+exit = 2
+
+[[errors]]
+code = "KEEPASSXC_EMPTY_ATTACHMENT"
+exit = 2
+
+[[errors]]
+code = "KEEPASSXC_INCOMPLETE_XML"
+exit = 2

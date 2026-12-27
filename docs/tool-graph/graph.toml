@@ -3274,18 +3274,20 @@ command = "brew install gopass"
 with = "pacman"
 command = "sudo pacman -S gopass"
 
-[tool.keepassxc-cli]
+[tool.keepassxc]
 kind = "cli"
 collections = ["security"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "keepassxc"
+executable = "keepassxc-cli"
 access = "open"
 
-[tool.keepassxc-cli.install.macos]
+[tool.keepassxc.install.macos]
 with = "brew"
 command = "brew install --cask keepassxc"
 
-[tool.keepassxc-cli.install.linux]
+[tool.keepassxc.install.linux]
 with = "pacman"
 command = "sudo pacman -S keepassxc"
 

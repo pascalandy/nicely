@@ -1,0 +1,393 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "543e5239272df3bc7b42220b3c1c08f927c4311c6bb2618cf6b16fc91ea04c51"
+
+[[jobs]]
+id = "db-create"
+source = "db-create"
+flags = ["-p"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc db-create"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:34"
+
+[[jobs]]
+id = "db-edit"
+source = "db-edit"
+flags = ["-p"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc db-edit"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:102"
+
+[[jobs]]
+id = "db-info"
+source = "db-info"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc db-info"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:176"
+
+[[jobs]]
+id = "ls"
+source = "ls"
+flags = ["-R", "-f"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc ls"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:207"
+
+[[jobs]]
+id = "search"
+source = "search"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc search"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:238"
+
+[[jobs]]
+id = "show"
+source = "show"
+flags = ["-a", "Title"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc show"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:271"
+
+[[jobs]]
+id = "show-attachments"
+source = "show"
+flags = ["--show-attachments"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc show-attachments"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:307"
+
+[[jobs]]
+id = "show-totp"
+source = "show"
+flags = ["-t"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc show-totp"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:340"
+
+[[jobs]]
+id = "add"
+source = "add"
+flags = ["-g"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc add"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:373"
+
+[[jobs]]
+id = "edit"
+source = "edit"
+flags = ["-t", "Renamed"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc edit"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:447"
+
+[[jobs]]
+id = "mv"
+source = "mv"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc mv"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:524"
+
+[[jobs]]
+id = "mkdir"
+source = "mkdir"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc mkdir"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:601"
+
+[[jobs]]
+id = "rm"
+source = "rm"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc rm"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:675"
+
+[[jobs]]
+id = "rmdir"
+source = "rmdir"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc rmdir"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:749"
+
+[[jobs]]
+id = "attachment-import"
+source = "attachment-import"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc attachment-import"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:823"
+
+[[jobs]]
+id = "attachment-export"
+source = "attachment-export"
+flags = ["--stdout"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc attachment-export"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:930"
+
+[[jobs]]
+id = "attachment-rm"
+source = "attachment-rm"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc attachment-rm"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1005"
+
+[[jobs]]
+id = "merge"
+source = "merge"
+flags = ["-s"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc merge"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1082"
+
+[[jobs]]
+id = "merge-preview"
+source = "merge"
+flags = ["-d", "-s"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc merge-preview"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1156"
+
+[[jobs]]
+id = "export-xml"
+source = "export"
+flags = ["-f", "xml"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc export-xml"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1189"
+
+[[jobs]]
+id = "export-csv"
+source = "export"
+flags = ["-f", "csv"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc export-csv"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1260"
+
+[[jobs]]
+id = "export-html"
+source = "export"
+flags = ["-f", "html"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc export-html"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1328"
+
+[[jobs]]
+id = "import"
+source = "import"
+flags = ["-p"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc import"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1396"
+
+[[jobs]]
+id = "generate"
+source = "generate"
+flags = ["-L", "24"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc generate"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1467"
+
+[[jobs]]
+id = "diceware"
+source = "diceware"
+flags = ["-W", "5"]
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc diceware"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1480"
+
+[[jobs]]
+id = "estimate"
+source = "estimate"
+flags = []
+class = "command"
+wave = 1
+status = "tested"
+command = "keepassxc estimate"
+owner = "Codex"
+tool_version = "2.8.0"
+evidence = "providers/keepassxc/live.json:1493"
+
+[[jobs]]
+id = "open"
+source = "open"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "close"
+source = "close"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "exit"
+source = "exit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "quit"
+source = "quit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "clip"
+source = "clip"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "analyze"
+source = "analyze"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "yubikey"
+source = "keepassxc-cli"
+flags = ["-y"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[jobs]]
+id = "help"
+source = "help"
+flags = []
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "keepassxc-cli"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "debug-info"
+source = "keepassxc-cli"
+flags = ["--debug-info"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "c5152b8d49601cb2771eee9bdeaf0e21caa61d02f916dd238e3c693b43d21706"
+request = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+
+[[waves]]
+id = 1
+chosen = "all commands except open, close, exit, quit, clip and analyze, and without -y (--yubikey)"
+selected = ["db-create", "db-edit", "db-info", "ls", "search", "show", "show-attachments", "show-totp", "add", "edit", "mv", "mkdir", "rm", "rmdir", "attachment-import", "attachment-export", "attachment-rm", "merge", "merge-preview", "export-xml", "export-csv", "export-html", "import", "generate", "diceware", "estimate"]

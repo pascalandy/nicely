@@ -1,0 +1,9 @@
+Enter password to unlock base.kdbx:
+Error while reading the database: Invalid credentials were provided, please try again.
+If this reoccurs, then your database file may be corrupt.
+Enter password to unlock invalid:
+Error while reading the database: Failed to read database file.
+Enter password to unlock base.kdbx:
+Could not find entry with path Missing.
+Enter password to unlock base.kdbx:
+No results for that search term.

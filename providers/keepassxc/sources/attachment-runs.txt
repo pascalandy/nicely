@@ -1,0 +1,114 @@
+attachment-import binary.kdbx Test data bin
+Enter password to unlock binary.kdbx:
+Successfully imported attachment bin as data to entry Test.
+exit 0
+attachment-export --stdout binary.kdbx Test data
+Enter password to unlock binary.kdbx:
+exit 0
+ 00 ef bf bd ef bf bd 0a 0d
+attachment-export binary.kdbx Test data saved
+Enter password to unlock binary.kdbx:
+Successfully exported attachment data of entry Test to saved.
+exit 0
+ 00 ff 80 0a 0d
+attachment-import binary.kdbx Test zero empty
+Enter password to unlock binary.kdbx:
+Successfully imported attachment empty as zero to entry Test.
+exit 0
+add -g loss.kdbx z
+Enter password to unlock loss.kdbx:
+Successfully added entry z.
+exit 0
+rm loss.kdbx z
+Enter password to unlock loss.kdbx:
+Successfully recycled entry z.
+exit 0
+attachment-import loss.kdbx Test data bin
+Enter password to unlock loss.kdbx:
+Successfully imported attachment bin as data to entry Test.
+exit 0
+export -f xml loss.kdbx
+Enter password to unlock loss.kdbx:
+exit 0
+    <Binary>
+     <Value Ref="0"/>
+    <Binary>
+     <Value Ref="0"/>
+      <Binary>
+       <Value Ref="0"/>
+rmdir base.kdbx Nope
+Enter password to unlock base.kdbx:
+Group Nope not found.
+exit 1
+mv base.kdbx Test Nope
+Enter password to unlock base.kdbx:
+Could not find group with path Nope.
+exit 1
+rm base.kdbx absent
+Enter password to unlock base.kdbx:
+Entry absent not found.
+exit 1
+edit -t some base.kdbx absent
+Enter password to unlock base.kdbx:
+Could not find entry with path absent.
+exit 1
+attachment-export base.kdbx Test nope x
+Enter password to unlock base.kdbx:
+Could not find attachment with name nope.
+exit 1
+attachment-rm base.kdbx Test nope
+Enter password to unlock base.kdbx:
+Could not find attachment with name nope.
+exit 1
+show -a Nope base.kdbx Test
+Enter password to unlock base.kdbx:
+ERROR: unknown attribute Nope.
+exit 1
+show -t base.kdbx Test
+Enter password to unlock base.kdbx:
+Entry with path Test has no TOTP set up.
+exit 1
+add -g base.kdbx Test
+Enter password to unlock base.kdbx:
+Could not create entry with path Test.
+exit 1
+add -g base.kdbx Nope/e
+Enter password to unlock base.kdbx:
+Could not create entry with path Nope/e.
+exit 1
+mkdir base.kdbx Group
+Enter password to unlock base.kdbx:
+Group Group already exists!
+exit 1
+attachment-import base.kdbx Test note bin
+Enter password to unlock base.kdbx:
+Attachment note already exists for entry Test.
+exit 1
+db-info bin
+Enter password to unlock bin:
+Error while reading the database: Failed to read database file.
+exit 1
+db-info empty
+Enter password to unlock empty:
+Error while reading the database: Failed to read database file.
+exit 1
+db-info cut
+Enter password to unlock cut:
+Error while reading the database: Invalid header data length: field  , 32 expected, 23 found
+exit 1
+db-info cut
+Enter password to unlock cut:
+Error while reading the database: Invalid header data length: field  , 32 expected, 24 found
+exit 1
+db-info cut
+Enter password to unlock cut:
+Error while reading the database: No root group
+exit 1
+db-info cut
+Enter password to unlock cut:
+Error while reading the database: No root group
+exit 1
+db-info cut
+Enter password to unlock cut:
+Error while reading the database: No root group
+exit 1

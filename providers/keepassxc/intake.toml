@@ -1,0 +1,55 @@
+[[facts]]
+kind = "sourced"
+statement = "KeePassXC CLI 2.8.0 manages local databases, entries, groups and attachments. It imports XML, exports XML, CSV or HTML and generates and estimates passwords."
+source = "sources/help.txt"
+revision = "2.8.0"
+read = "Version, command tree and option lists"
+
+[[facts]]
+kind = "sourced"
+statement = "Estimate reads standard input. Attachment export supports stdout. Exit and quit leave interactive mode."
+source = "sources/manual.txt"
+revision = "2.8.0"
+read = "Commands and options"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope uses password files, shared merge credentials, generated entry passwords, title edits and fixed generation settings. Key-file authentication, alternate character sets, field and listing controls, advanced estimate diagnostics and other tuning switches are not exposed. No account, billing, network or asynchronous work is needed."
+
+[[facts]]
+kind = "inference"
+statement = "Compensate for prompts with finite stdin and for human output with C locale and shape checks. Publish only new files and reopen staged databases before publication."
+
+[[experiments]]
+command = "db-create -p, add -g, mkdir, attachment-import and db-info with disposable credentials"
+result = "Exit 0. Creation reads two matching lines. Info reports Number of entries: 1."
+
+[[experiments]]
+command = "db-info with incorrect password, show with missing entry and search with no matches"
+result = "Exit 1. Diagnostics include Invalid credentials were provided, Could not find entry with path and No results for that search term."
+
+[[facts]]
+kind = "sourced"
+statement = "Invalid credentials were provided, Could not find entry with path, No results for that search term and Failed to read database file identify password, missing item and invalid input failures."
+source = "sources/errors.txt"
+revision = "2.8.0"
+read = "Disposable db-info, show and search failures"
+
+[[facts]]
+kind = "sourced"
+statement = "Missing items report not found., Could not find group with path, Could not find attachment with name, unknown attribute or has no TOTP set up. Duplicate names report already exists or Could not create entry with path. Truncated databases report Error while reading the database."
+source = "sources/attachment-runs.txt"
+revision = "2.8.0"
+read = "Disposable command failures, including malformed header and missing root"
+
+[[experiments]]
+command = "attachment-export to stdout and a private file, then XML export after recycling an entry and importing an attachment"
+result = "The stdout conversion changes binary bytes. Use the file operand instead. XML can reference a missing binary despite exit 0. Reject dangling references in both directions."
+
+[[experiments]]
+command = "KeePassXC 2.8.0 show, edit, mv and rm with duplicate dummy titles, a slash in a title and a leading slash"
+result = "A bare title selects the first match in tree order. A slash requires the full path, optionally rooted with one leading slash. Case matters."
+
+[[experiments]]
+command = "KeePassXC 2.8.0 show -t on disposable numeric and Steam entries, and show --show-attachments with a heading inside notes"
+result = "Numeric output spans 1 to 10 digits. Steam uses its own uppercase alphabet with the configured length. The last attachment heading follows the entry notes."
