@@ -59,6 +59,14 @@ func TestWrites(t *testing.T) {
 			"-u 1 --tag + ,-x",
 			fields{"count": 1},
 		},
+		"clear tags": {
+			"update",
+			[]string{"1"},
+			flags{"clear-tags": "true"},
+			flags{"AFTER": "[" + strings.Replace(one, `"old"`, `""`, 1) + "]"},
+			"-u 1 --tag - ,old",
+			fields{"count": 1, "total": 1},
+		},
 		"take off a tag": {
 			"update",
 			[]string{"1"},
@@ -125,4 +133,35 @@ func TestImport(t *testing.T) {
 			t.Errorf("%s: %+v %v", kind, v, data)
 		}
 	}
+}
+
+func TestClearUntagged(t *testing.T) {
+	log := filepath.Join(t.TempDir(), "log")
+	fakeTool(t, "", flags{"LOG": log})
+	dir := folder(t)
+	put(t, dir, "b.db", schema+"["+strings.Replace(one, `"old"`, `""`, 1)+"]\n")
+	before := state(t, dir)
+	for _, dry := range []string{"true", "false"} {
+		v, data := run(t, request(t, dir, "update", []string{"1"}, flags{"clear-tags": "true", "dry-run": dry}))
+		if v.Exit != 0 || data["count"] != 0 || data["total"] != 1 || state(t, dir) != before {
+			t.Fatalf("dry %s: %+v %v", dry, v, data)
+		}
+	}
+	calls, err := os.ReadFile(log)
+	if err != nil || strings.Contains(string(calls), "-u") {
+		t.Fatalf("unexpected update: %s (%v)", calls, err)
+	}
+}
+
+func TestClearRefusals(t *testing.T) {
+	for _, flag := range []string{"title", "note", "url", "tag", "add-tag", "remove-tag"} {
+		t.Run(flag, func(t *testing.T) {
+			fakeTool(t, "", nil)
+			dir := folder(t)
+			refuses(t, request(t, dir, "update", []string{"1"}, flags{"clear-tags": "true", flag: "x"}), usage, dir)
+		})
+	}
+	fakeTool(t, "", nil)
+	dir := folder(t)
+	refuses(t, request(t, dir, "update", []string{"1", "2"}, flags{"clear-tags": "true"}), usage, dir)
 }

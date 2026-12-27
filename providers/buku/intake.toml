@@ -146,3 +146,10 @@ statement = "In a folder without write permission, buku cannot make the folder o
 source = "sources/buku-cut-runs.txt"
 revision = "5.1"
 read = "the last run"
+
+[[facts]]
+kind = "sourced"
+statement = "To clear tags, read the current list and remove those names with --tag - LIST. Skip the update for an empty list. Bare --tag made DNS requests and left the tags in place. With an explicit title and no HTTP filters, --export-on falls back to a regular export. Use update followed by export for that sequence."
+source = "sources/buku-local-tags.txt"
+revision = "5.1"
+read = "Tag removal and exports with and without an HTTP status"

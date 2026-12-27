@@ -22,6 +22,7 @@ It works on the bookmarks of the user. To work on another database, pass `--data
 - Give `add` a title, because the provider never reads the page
 - `add` refuses a known address, so a repeat after a lost answer adds nothing
 - `update` changes only the fields that you give. `--tag` replaces all tags, and `--add-tag` keeps them
+- Run `ncly buku update 3 --clear-tags --dry-run` to preview removing every tag from one bookmark. Use it alone. An untagged bookmark stays unchanged. Never pass an empty `--tag`
 - Change one address with `ncly buku update 3 --url https://example.com/new --title "New page" --dry-run`. Supply the current title to keep it. Without a nonempty title, the provider refuses the change because buku could fetch the page and erase the title
 - `remove` needs `--force`, and nothing brings a bookmark back. Ask the user first
 - `tag rename` to a tag in use joins both tags. `merged` in the answer says so

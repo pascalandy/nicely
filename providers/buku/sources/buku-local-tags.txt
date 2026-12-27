@@ -1,0 +1,23 @@
+Buku 5.1, disposable SQLite database, network isolated. A Python audit hook
+counted socket.getaddrinfo and socket.connect events. Each update started
+with the same bookmark, title Old, tags green,red and note Note.
+
+$ buku --nostdin --np --db=b.db --tacit -u 1 --tag
+Exit 0. 11 lookup events. Tags unchanged.
+$ buku --nostdin --np --db=b.db --tacit -u 1 --tag - green,red
+Exit 0. No events. Tags empty. URL, title and note unchanged.
+$ buku --nostdin --np --db=b.db --tacit -u 1 --title=Old --export-on 404 --export=x.md
+Exit 0. 11 lookup events. No records to export.
+$ buku --nostdin --np --db=b.db --tacit -u 1 --title=Old --export-on --export=y.md
+Exit 0. No events. One bookmark exported.
+
+Second run with two bookmarks, titles Old and Other, and no HTTP options.
+$ buku --nostdin --np --tacit --db=b.db --export=all.md
+2 exported
+$ buku --nostdin --np --tacit --db=b.db -u 1 --title=Old --export-on --export=selected.md
+2 exported
+The files matched byte for byte. With --title=Changed the export still
+contained both records, with Changed and Other as titles. No events.
+$ buku --nostdin --np --tacit --db=b.db -u 1 --tag - ,green,red
+Exit 0. No events. The first record kept its URL, title Changed and note
+Note with no tags. The second record kept the tag blue.

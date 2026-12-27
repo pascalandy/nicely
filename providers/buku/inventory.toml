@@ -41,6 +41,7 @@ items = [
   "add-online",
   "refresh-bookmarks",
   "clear-tags",
+  "bare-tag",
   "update-url",
   "update-url-without-title",
   "follow-redirect",
@@ -111,6 +112,14 @@ kind = "docs"
 revision = "5.1"
 location = "sources/buku-access-runs.txt"
 sha256 = "a63fb4e3d9b3940076bd15937e6dc633a75d274a154cd43bf3a3ba8eda79457b"
+items = []
+
+[[sources]]
+id = "buku-local-tags"
+kind = "docs"
+revision = "5.1"
+location = "sources/buku-local-tags.txt"
+sha256 = "044fee7b22e44899e06e1455f7ff47091f31ca2eb23ab83c152f678d8e234fa6"
 items = []
 
 [[jobs]]
@@ -257,6 +266,11 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 
 [[jobs]]
 id = "clear-tags"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "bare-tag"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
@@ -579,9 +593,18 @@ id = "clear-tags"
 source_id = "buku-help"
 kind = "operation"
 source = "buku"
+flags = ["-u", "--tag", "-", "tags"]
+target = "result"
+job = "clear-tags"
+
+[[coverage]]
+id = "bare-tag"
+source_id = "buku-help"
+kind = "operation"
+source = "buku"
 flags = ["-u", "--tag"]
 target = "exclusion"
-job = "clear-tags"
+job = "bare-tag"
 
 [[coverage]]
 id = "update-url"

@@ -132,6 +132,14 @@ other = "New title. An empty one removes the title"
 description = "Summary of --note of update"
 other = "New note. An empty one removes the note"
 
+["buku.flag.clear_tags"]
+description = "Summary of --clear-tags on update"
+other = "Remove all tags from one bookmark without changing other fields"
+
+["buku.hint.clear_tags"]
+description = "Hint for combining --clear-tags with other changes or indexes"
+other = "Give one index and use --clear-tags without other edits."
+
 ["buku.flag.tags"]
 description = "Summary of --tag of update"
 other = "Tag that replaces all current tags. Repeat it for more tags"

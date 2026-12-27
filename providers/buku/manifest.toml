@@ -212,10 +212,11 @@ flags = [
   { name = "note", value = "text", summary = "buku.flag.new_note" },
   { name = "tag", value = "name", variadic = true, summary = "buku.flag.tags" },
   { name = "add-tag", value = "name", variadic = true, summary = "buku.flag.add_tag" },
+  { name = "clear-tags", summary = "buku.flag.clear_tags" },
   { name = "remove-tag", value = "name", variadic = true, summary = "buku.flag.remove_tag" },
   { name = "database", value = "file", summary = "buku.flag.database" },
 ]
-flag_groups = [{ flags = ["tag", "add-tag", "remove-tag"], max = 1 }]
+flag_groups = [{ flags = ["tag", "add-tag", "remove-tag", "clear-tags"], max = 1 }]
 
 [commands.result.schema]
 type = "object"

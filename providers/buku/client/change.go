@@ -83,6 +83,10 @@ func (c Client) change(ctx context.Context, call provider.Call, w Write, create 
 		if err != nil {
 			return err
 		}
+		if s.args == nil {
+			result.compare(before, before)
+			return nil
+		}
 		after, err := c.apply(ctx, copied, d.path, s)
 		if err != nil {
 			return err

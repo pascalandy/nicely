@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
-selection_sha256 = "37278e86804cdb9bdac8d5d5fd5e893bd9f44df8a9ad3ca1f7290382407d3d76"
+selection_sha256 = "48f1a6a349929a9602423ea3fb85f67acb798cadc481a5bbf7973efc9896b9b4"
 
 [[jobs]]
 id = "add-bookmark"
@@ -244,6 +244,18 @@ quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou u
 
 [[jobs]]
 id = "clear-tags"
+source = "buku"
+flags = ["-u", "--tag", "-", "tags"]
+class = "command"
+command = "buku update"
+wave = 3
+status = "tested"
+owner = "buku-clear-local"
+tool_version = "5.1"
+evidence = "providers/buku/live.json:2262"
+
+[[jobs]]
+id = "bare-tag"
 source = "buku"
 flags = ["-u", "--tag"]
 status = "out-of-scope"

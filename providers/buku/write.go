@@ -54,6 +54,9 @@ func handleUpdate(ctx context.Context, call provider.Call) contract.Outcome {
 		edit.Note = &text
 	}
 	result, refused := agreed(ctx, call, func(w client.Write) (client.Change, error) {
+		if on(call, "clear-tags") {
+			return tool.ClearTags(ctx, call, w, call.Args, edit)
+		}
 		return tool.Update(ctx, call, w, call.Args, edit)
 	})
 	if refused != nil {
