@@ -44,6 +44,9 @@ func main() {
 }
 
 func run(ctx context.Context, args []string) error {
+	if len(args) == 3 && args[0] == "audit-readers" {
+		return auditReaders(ctx, args[1], args[2])
+	}
 	var o options
 	flags := flag.NewFlagSet("check", flag.ContinueOnError)
 	base := os.Getenv("NCLY_CHECK_BASE")

@@ -127,7 +127,7 @@ func documentOwners(name string) ([]string, bool) {
 	if filepath.Ext(name) == ".md" {
 		// The tests of providers/skill read the skills of the maintainers, and run the searches of the
 		// provider review. A script of these skills has other readers, so it selects full checks.
-		if strings.HasPrefix(name, ".agents/skills/") {
+		if strings.HasPrefix(name, ".agents/skills/") || name == "docs/reference/providers.md" {
 			return []string{"providers/skill"}, true
 		}
 		if strings.HasPrefix(name, "docs/reference/contract/") {

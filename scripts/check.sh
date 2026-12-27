@@ -99,6 +99,10 @@ for check in "${checks[@]}"; do
 	label="${check%% --*}"
 	code=0
 	started="${SECONDS}"
+	case "${words[0]}" in
+	test-go | race | test-kit | test-tools) export NCLY_AUDIT_READERS=1 ;;
+	*) unset NCLY_AUDIT_READERS ;;
+	esac
 	just --justfile "$root/justfile" --working-directory "$root" "${words[@]}" || code=$?
 	printf 'check phase=%s seconds=%s exit=%s\n' "${label// /-}" "$((SECONDS - started))" "${code}" >&2
 	if [[ -z "$keep_going" && "$code" != 0 ]]; then

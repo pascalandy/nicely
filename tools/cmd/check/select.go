@@ -7,14 +7,17 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"time"
 )
 
 func makePlan(ctx context.Context, root string, c changes, full bool) (plan, error) {
-	p := plan{Tier: "affected", Base: c.Base, Head: c.Head, Paths: c.Paths, Targets: []target{}}
 	if err := checkModules(ctx, root); err != nil {
-		return p, err
+		return plan{}, err
 	}
+	return newPlanner(ctx, root)(c, full)
+}
+
+func selectPlan(ctx context.Context, root string, c changes, full bool, load func() ([]pkg, error), race func() (map[string]bool, error)) (plan, error) {
+	p := plan{Tier: "affected", Base: c.Base, Head: c.Head, Paths: c.Paths, Targets: []target{}}
 	fallback := func(reason string) (plan, error) {
 		p.Tier, p.Reasons, p.Targets = "full", []string{reason}, []target{}
 		p.Integration = true
@@ -25,16 +28,30 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		return fallback("explicit full tier")
 	}
 	docs, distill, broad := false, false, false
+	extraReaders := map[string]bool{}
 	assertions, providers := map[string]bool{}, map[string]bool{}
 	var compiled []string
 	foreign := ""
 	for _, name := range c.Paths {
 		p.Shared = p.Shared || shared(name)
 		parts := strings.Split(name, "/")
+		if filepath.Ext(name) == ".go" && (parts[0] == "providers" || parts[0] == "tools") {
+			extraReaders["tools/cmd/plan"] = true
+			if parts[0] == "providers" {
+				extraReaders["tools/cmd/distill/finish"] = true
+				if strings.HasSuffix(name, "_test.go") {
+					extraReaders["tools/cmd/distill/migration"] = true
+				}
+			}
+		}
 		if len(parts) == 3 && parts[0] == "providers" {
 			switch parts[2] {
 			case "progress.toml", "inventory.toml", "selection.toml", "selection.sha256":
 				distill = true
+				extraReaders["tools/cmd/plan"] = true
+				if parts[2] == "selection.toml" {
+					extraReaders["tools/cmd/distill/finish"] = true
+				}
 				continue
 			}
 		}
@@ -82,9 +99,7 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		p.Reasons = []string{"no changed packages; security and limits still execute"}
 		return p, nil
 	}
-	start := time.Now()
-	all, err := packages(ctx, root)
-	timing("metadata", start, err)
+	all, err := load()
 	if err != nil {
 		return p, err
 	}
@@ -187,7 +202,7 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 	}
 	raced := map[string]bool{}
 	if len(selected) > 0 {
-		names, err := raceTests(ctx, root, all)
+		names, err := race()
 		if err != nil {
 			return p, err
 		}
@@ -255,6 +270,11 @@ func makePlan(ctx context.Context, root string, c changes, full bool) (plan, err
 		}
 		add(owner, true, true)
 		p.Reasons = append(p.Reasons, "provider records require uncached distillation tests")
+	}
+	for dir := range extraReaders {
+		if owner, ok := byDir[dir]; ok && slices.ContainsFunc(owner.files, func(name string) bool { return strings.HasSuffix(name, "_test.go") }) {
+			add(owner, true, true)
+		}
 	}
 	if docs || broad {
 		for _, dir := range []string{"tools/cmd/plan", "tools/cmd/toolgraph"} {

@@ -94,6 +94,16 @@ fct_main() {
 	cd "${BASH_SOURCE[0]%/*}/.."
 	# A hook or a caller can export GIT_DIR. Fixture commits must see a normal repository.
 	while IFS= read -r git_variable; do unset "${git_variable}"; done < <(git rev-parse --local-env-vars)
+	if [[ "${NCLY_AUDIT_READERS:-}" == 1 && "${part}" =~ ^(go|race|kit|tools)$ ]]; then
+		unset NCLY_AUDIT_READERS
+		NCLY_TEST_LOGS="$(mktemp -d "${TMPDIR:-/tmp}/nicely-reads.XXXXXXXX")"
+		export NCLY_TEST_LOGS
+		trap 'rm -rf "${NCLY_TEST_LOGS}"' EXIT
+		shift
+		"fct_${part}" "-exec=bash '${PWD}/scripts/test-reader.sh'" "$@"
+		go -C tools tool github.com/pascalandy/nicely/tools/cmd/check audit-readers "${PWD}" "${NCLY_TEST_LOGS}"
+		return
+	fi
 	case "${part}" in
 	go | race | kit | tools | shell)
 		shift

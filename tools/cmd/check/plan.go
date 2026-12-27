@@ -1,5 +1,11 @@
 package main
 
+import (
+	"context"
+	"sync"
+	"time"
+)
+
 type target struct {
 	Module    string `json:"module"`
 	Package   string `json:"package"`
@@ -22,4 +28,24 @@ type plan struct {
 	Shared bool `json:"shared,omitempty"`
 	// Foreign names, for the other system, the packages that a changed file of that system reaches.
 	Foreign map[string][]string `json:"foreign,omitempty"`
+}
+
+// newPlanner shares expensive discovery across independent single-file plans for one checkout.
+func newPlanner(ctx context.Context, root string) func(changes, bool) (plan, error) {
+	load := sync.OnceValues(func() ([]pkg, error) {
+		start := time.Now()
+		all, err := packages(ctx, root)
+		timing("metadata", start, err)
+		return all, err
+	})
+	race := sync.OnceValues(func() (map[string]bool, error) {
+		all, err := load()
+		if err != nil {
+			return nil, err
+		}
+		return raceTests(ctx, root, all)
+	})
+	return func(c changes, full bool) (plan, error) {
+		return selectPlan(ctx, root, c, full, load, race)
+	}
 }
