@@ -2,11 +2,13 @@ package client
 
 import (
 	"bytes"
+	"compress/zlib"
 	"encoding/binary"
 	"image"
 	_ "image/gif"
 	_ "image/jpeg"
 	_ "image/png"
+	"io"
 	"strings"
 )
 
@@ -37,11 +39,11 @@ func verified(term string, b []byte) bool {
 	case "svg":
 		return head("<?xml") && has("viewBox=\"0 0 600 480\"") && has("gnuplot_plot_1") && has("<path") && tail("</svg>")
 	case "pdfcairo":
-		return head("%PDF-") && has("stream") && has("startxref") && tail("%%EOF")
+		return head("%PDF-") && has("startxref") && tail("%%EOF") && pdfPlot(b)
 	case "epscairo", "postscript":
 		return head("%!PS-Adobe") && has("%%BoundingBox:") && has("showpage")
 	case "webp":
-		return head("RIFF") && int(binary.LittleEndian.Uint32(b[4:])) == len(b)-8 && string(b[8:15]) == "WEBPVP8"
+		return head("RIFF") && int(binary.LittleEndian.Uint32(b[4:])) == len(b)-8 && string(b[8:16]) == "WEBPVP8L" && b[20] == 0x2f && binary.LittleEndian.Uint32(b[21:25])&0xfffffff == 639|(479<<14)
 	case "pbm":
 		return head("P4\n640 480\n") && len(b) == 38411
 	case "canvas":
@@ -69,4 +71,31 @@ func verified(term string, b []byte) bool {
 	default:
 		return has("\x1b")
 	}
+}
+
+// Cairo stores page geometry in a compressed object stream and drawing
+// operators in the page stream. Bound inflation independently of file size.
+func pdfPlot(b []byte) bool {
+	page, paint := false, false
+	for _, part := range bytes.Split(b, []byte("\nstream\n"))[1:] {
+		stream, _, ok := bytes.Cut(part, []byte("\nendstream"))
+		if !ok {
+			continue
+		}
+		r, err := zlib.NewReader(bytes.NewReader(stream))
+		if err != nil {
+			continue
+		}
+		raw, err := io.ReadAll(io.LimitReader(r, 4<<20))
+		_ = r.Close()
+		if err != nil {
+			continue
+		}
+		page = page || bytes.Contains(raw, []byte("/MediaBox [ 0 0 "))
+		paint = paint || bytes.Contains(raw, []byte(" m ")) && bytes.Contains(raw, []byte(" l "))
+		if page && paint {
+			return true
+		}
+	}
+	return false
 }

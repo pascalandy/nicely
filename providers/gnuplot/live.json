@@ -1069,6 +1069,9 @@
                 "Exists": true,
                 "Prefix": "47494638"
               }
+            },
+            "Fields": {
+              "crc32": 2622160427
             }
           }
         },
@@ -1189,6 +1192,9 @@
                 "Exists": true,
                 "Prefix": "ffd8ffe0"
               }
+            },
+            "Fields": {
+              "crc32": 2204330427
             }
           }
         },
@@ -1309,6 +1315,9 @@
                 "Exists": true,
                 "Prefix": "50340a36"
               }
+            },
+            "Fields": {
+              "crc32": 1499621259
             }
           }
         },
@@ -1389,6 +1398,9 @@
                 "Exists": true,
                 "Prefix": "89504e47"
               }
+            },
+            "Fields": {
+              "crc32": 3598420173
             }
           }
         },
@@ -1409,6 +1421,9 @@
                 "Exists": true,
                 "Prefix": "89504e47"
               }
+            },
+            "Fields": {
+              "crc32": 1083962722
             }
           }
         },
@@ -1569,6 +1584,9 @@
                 "Exists": true,
                 "Prefix": "3c3f786d"
               }
+            },
+            "Fields": {
+              "crc32": 2322358288
             }
           }
         },
@@ -1729,6 +1747,9 @@
                 "Exists": true,
                 "Prefix": "52494646"
               }
+            },
+            "Fields": {
+              "crc32": 4024037732
             }
           }
         },
@@ -1848,6 +1869,127 @@
               "script.bin": {
                 "Exists": true,
                 "Prefix": "89504e47"
+              }
+            }
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data",
+          "Args": [
+            "data",
+            "lines",
+            "curve.dat",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 814250759,
+              "marks": 69
+            }
+          }
+        },
+        {
+          "Job": "surface",
+          "ID": "surface",
+          "Args": [
+            "surface",
+            "surface",
+            "x+y",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "chart_crc32": 4173729226,
+              "marks": 275
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render",
+          "Args": [
+            "render",
+            "svg",
+            "function",
+            "x",
+            "alternate.svg",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "crc32": 841789151
+            },
+            "Files": {
+              "alternate.svg": {
+                "Exists": true,
+                "Prefix": "3c3f786d6c"
+              }
+            }
+          }
+        },
+        {
+          "Job": "surface",
+          "ID": "surface-domain",
+          "Args": [
+            "surface",
+            "surface",
+            "1/0",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "fit",
+          "ID": "fit-domain",
+          "Args": [
+            "fit",
+            "line.dat",
+            "xy",
+            "1",
+            "1",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-domain",
+          "Args": [
+            "render",
+            "png",
+            "function",
+            "1/0",
+            "bad.png",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "replace",
+          "Args": [
+            "save",
+            "def.gp",
+            "square.gp",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "square.gp": {
+                "Exists": true,
+                "Prefix": "613d320a662878293d612a780a706c6f7420662878290a"
               }
             }
           }

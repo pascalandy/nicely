@@ -194,4 +194,4 @@ func Analyze(ctx context.Context, c provider.Call, m []byte) (map[string]any, *c
 }
 
 // gnuplot 6.0.6, fit of a constant model with two independent parameters.
-var fitError = regexp.MustCompile(`(?m)(Singular matrix in Invert_RtR|Singular matrix in Givens\(\)|No data to fit|Undefined value during function evaluation|FIT_ERROR:.*)$`)
+var fitError = regexp.MustCompile(`(?m)line [0-9]+: Singular matrix in Givens\(\)$`)

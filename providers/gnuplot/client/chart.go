@@ -32,7 +32,7 @@ var (
 	plotPrefix = regexp.MustCompile(`^plot[ \t]+`)
 	// gnuplot 6.0 patchlevel 6, GNUTERM="dumb 79 25" gnuplot -d -e 'plot 1/0 notitle'.
 	// See testdata/undefined.stderr. Unknown failures retain RUNTIME.
-	undefined = regexp.MustCompile(`(?m)line [0-9]+: all points y value undefined!$`)
+	undefined = regexp.MustCompile(`(?m)line [0-9]+: (all points y value undefined!|All points z value undefined)$`)
 )
 
 // Accept only complete arithmetic expressions. In particular no strings,
