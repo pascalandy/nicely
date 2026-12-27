@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
-selection_sha256 = "d94fd5103787216a66a8b0f1432bea57e6d7fddd22f5d65ee7469b0e799b9dc3"
+selection_sha256 = "b95fd8322437b9fc526d0ed6698bbae4d3015ba04bc3400520e5dc9106a3b234"
 
 [[jobs]]
 id = "init"
@@ -201,7 +201,7 @@ source = "mount"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all tag commands. Leave out mount, unmount and vfs"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "unmount"
@@ -209,7 +209,7 @@ source = "unmount"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all tag commands. Leave out mount, unmount and vfs"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "vfs"
@@ -217,7 +217,7 @@ source = "vfs"
 flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
-quote = "all tag commands. Leave out mount, unmount and vfs"
+quote = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[jobs]]
 id = "config"

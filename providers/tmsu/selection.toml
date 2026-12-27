@@ -1,9 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "ef6b55e8a96ce9afa51457de7de90a0b2143039c1e505e4162eb135229a2c7bf"
-request = "all tag commands. Leave out mount, unmount and vfs"
+inventory_sha256 = "1d17f1b1f4ddbb289607e96723c5669963e99f0ed37f8e1625727fc95aacdb0c"
+previous_sha256 = "d94fd5103787216a66a8b0f1432bea57e6d7fddd22f5d65ee7469b0e799b9dc3"
+approval = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
+request = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 
 [[waves]]
 id = 1
-chosen = "all tag commands. Leave out mount, unmount and vfs"
+chosen = "nicely ; oui, livrer sqlite-utils, zip, gphoto2, marp-cli, organize, tmsu, m4b-tool, whisper.cpp et rembg sans les fonctions déjà écartées, et garder ces fonctions pour plus tard (90 %)"
 selected = ["init","tag","untag","files","tags","values","untagged","dupes","rename","merge","copy","delete","imply","status","repair","info"]
