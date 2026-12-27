@@ -11,7 +11,9 @@ class = "command"
 wave = 1
 command = "chromium pdf"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "159.0.8154.112"
+evidence = "providers/chromium/live.json:14"
 
 [[jobs]]
 id = "png"
@@ -21,7 +23,9 @@ class = "command"
 wave = 1
 command = "chromium png"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "159.0.8154.112"
+evidence = "providers/chromium/live.json:93"
 
 [[jobs]]
 id = "dom"
@@ -31,7 +35,9 @@ class = "command"
 wave = 1
 command = "chromium dom"
 owner = "codex"
-status = "implemented"
+status = "tested"
+tool_version = "159.0.8154.112"
+evidence = "providers/chromium/live.json:172"
 
 [[jobs]]
 id = "window"
