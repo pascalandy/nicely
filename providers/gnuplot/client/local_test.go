@@ -6,6 +6,7 @@ import (
 	"syscall"
 	"testing"
 
+	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
@@ -13,16 +14,17 @@ func TestPublish(t *testing.T) {
 	t.Chdir(t.TempDir())
 	old := syscall.Umask(0o077)
 	defer syscall.Umask(old)
-	a := Artifact{Output: platform.FileOutput{Path: "out"}, Content: []byte("plot x\n")}
-	if _, err := a.Publish(); err != nil {
+	content := []byte("plot x\n")
+	a := Artifact{Output: platform.FileOutput{Path: "out"}, produce: func() ([]byte, *contract.Outcome) { return content, nil }}
+	if _, _, err := a.Publish(); err != nil {
 		t.Fatal(err)
 	}
 	info, err := os.Stat("out")
 	if err != nil || info.Mode().Perm() != 0o600 {
 		t.Fatal(info, err)
 	}
-	a.Content = []byte("plot x*x\n")
-	if _, err := a.Publish(); err == nil {
+	content = []byte("plot x*x\n")
+	if _, _, err := a.Publish(); err == nil {
 		t.Fatal("competing create")
 	}
 	got, err := os.ReadFile("out")
@@ -30,7 +32,7 @@ func TestPublish(t *testing.T) {
 		t.Fatal(string(got), err)
 	}
 	a.Output.Replace = true
-	if _, err := a.Publish(); err != nil {
+	if _, _, err := a.Publish(); err != nil {
 		t.Fatal(err)
 	}
 	got, err = os.ReadFile("out")

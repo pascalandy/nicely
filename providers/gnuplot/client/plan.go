@@ -16,6 +16,11 @@ type plotPlan struct {
 
 func bad(call provider.Call) *contract.Outcome { _, p := invalid(call); return p }
 
+func unreadable(c provider.Call) *contract.Outcome {
+	out := provider.Fail(c, "GNUPLOT_UNREADABLE_SCRIPT", "gnuplot.unreadable", "gnuplot.pathHint", nil)
+	return &out
+}
+
 func prepare(c provider.Call) (plotPlan, *contract.Outcome) {
 	p := plotPlan{vars: " x pi "}
 	args := c.Args
@@ -30,6 +35,9 @@ func prepare(c provider.Call) (plotPlan, *contract.Outcome) {
 		}
 		p.lines = []string{line}
 	case "gnuplot surface", "gnuplot data":
+		if c.Path == "gnuplot data" && styles[args[0]] == "" {
+			return p, bad(c)
+		}
 		line, ok := source(args[0], args[1])
 		if !ok || (c.Path == "gnuplot surface") != (args[0] == "grid" || args[0] == "surface") {
 			return p, bad(c)
@@ -54,8 +62,7 @@ func prepare(c provider.Call) (plotPlan, *contract.Outcome) {
 		for _, path := range args {
 			raw, err := read(path, 1024)
 			if err != nil {
-				out := provider.Fail(c, "GNUPLOT_UNREADABLE_SCRIPT", "gnuplot.unreadable", "gnuplot.pathHint", nil)
-				return p, &out
+				return p, unreadable(c)
 			}
 			line, ok := p.script(raw)
 			if !ok {
@@ -119,7 +126,7 @@ func (p *plotPlan) script(raw string) (string, bool) {
 		b.WriteString(name + "=" + expr + "\n")
 	}
 	line := strings.TrimSpace(lines[len(lines)-1])
-	spatial := strings.HasPrefix(line, "splot ")
+	spatial := strings.HasPrefix(line, "splot ") || strings.HasPrefix(line, "splot\t")
 	if spatial {
 		line = line[1:]
 	}

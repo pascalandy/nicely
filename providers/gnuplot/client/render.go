@@ -20,18 +20,28 @@ import (
 const terminals = "block caca cairolatex canvas cgm context domterm dpu414 dumb dxf emf epscairo epslatex epson_180dpi epson_60dpi epson_lx800 fig gif hp500c hpdj hpgl hpljii hppj jpeg kittycairo kittygd lua nec_cp6 okidata pbm pcl5 pdfcairo pict2e png pngcairo postscript pslatex pstex pstricks sixelgd sixeltek starc svg tandy_60dpi tek40xx tek410x texdraw tikz tkcanvas vttek webp xlib xterm"
 
 type Artifact struct {
-	Output  platform.FileOutput
-	Content []byte
+	Output   platform.FileOutput
+	Occupied bool
+	Content  []byte
+	produce  func() ([]byte, *contract.Outcome)
 }
 
-func (a Artifact) Publish() (int64, error) {
-	return a.Output.Publish(func(path string) error { return os.WriteFile(path, a.Content, 0o600) }, func(r io.Reader) error {
+func (a *Artifact) Publish() (int64, *contract.Outcome, error) {
+	var issue *contract.Outcome
+	n, err := a.Output.Publish(func(path string) error {
+		a.Content, issue = a.produce()
+		if issue != nil {
+			return os.ErrInvalid
+		}
+		return os.WriteFile(path, a.Content, 0o600)
+	}, func(r io.Reader) error {
 		data, e := io.ReadAll(io.LimitReader(r, int64(len(a.Content)+1)))
 		if e != nil || !bytes.Equal(data, a.Content) {
 			return os.ErrInvalid
 		}
 		return nil
 	})
+	return n, issue, err
 }
 
 // Render never places a caller-supplied filename in the gnuplot language.
@@ -54,19 +64,33 @@ func Render(ctx context.Context, c provider.Call, m []byte) (Artifact, *contract
 		return a, bad(c)
 	}
 	err := a.Output.Check()
-	a.Output.Replace = errors.Is(err, os.ErrExist)
-	if a.Output.Replace {
-		err = a.Output.Check()
-	}
-	if err != nil {
+	a.Occupied = errors.Is(err, os.ErrExist)
+	if err != nil && !a.Occupied {
 		return a, bad(c)
 	}
-	line, ok := source(kind, input)
+	var line string
+	var ok bool
+	if kind == "script" {
+		raw, e := read(input, 1024)
+		if e != nil {
+			return a, unreadable(c)
+		}
+		plan := plotPlan{vars: " x pi "}
+		line, ok = plan.script(raw)
+	} else {
+		line, ok = source(kind, input)
+	}
 	if !ok {
 		return a, bad(c)
 	}
+	a.produce = func() ([]byte, *contract.Outcome) { return render(ctx, c, p, term, line, save) }
+	return a, nil
+}
+
+func render(ctx context.Context, c provider.Call, p wrap.Program, term, line string, save bool) ([]byte, *contract.Outcome) {
+	var content []byte
 	dir, err := os.MkdirTemp("/tmp", "gnuplot-")
-	failure := func() (Artifact, *contract.Outcome) { _, issue := failed(c); return Artifact{}, issue }
+	failure := func() ([]byte, *contract.Outcome) { _, issue := failed(c); return nil, issue }
 	if err != nil {
 		return failure()
 	}
@@ -102,14 +126,14 @@ func Render(ctx context.Context, c provider.Call, m []byte) (Artifact, *contract
 	p.Args = []string{"-d", dir + "/input.gp"}
 	end, issue := wrap.Exec(ctx, c, p)
 	if issue != nil {
-		return a, issue
+		return nil, issue
 	}
 	if end.Exit != 0 {
 		if undefined.Match(end.Stderr) {
-			return a, bad(c)
+			return nil, bad(c)
 		}
 		out := end.Failed()
-		return a, &out
+		return nil, &out
 	}
 	bounds, err := os.ReadFile(dir + "/bounds")
 	fields := strings.Fields(string(bounds))
@@ -122,9 +146,9 @@ func Render(ctx context.Context, c provider.Call, m []byte) (Artifact, *contract
 			return failure()
 		}
 	}
-	a.Content = end.Stdout
+	content = end.Stdout
 	if term == "emf" {
-		a.Content, err = os.ReadFile(dir + "/plot.emf")
+		content, err = os.ReadFile(dir + "/plot.emf")
 		if err != nil {
 			return failure()
 		}
@@ -138,18 +162,18 @@ func Render(ctx context.Context, c provider.Call, m []byte) (Artifact, *contract
 		if e != nil || !bytes.Contains(session, []byte("\n"+parts[len(parts)-1]+"\n")) {
 			return failure()
 		}
-		a.Content = []byte(strings.TrimSuffix(line, " notitle") + "\n")
+		content = []byte(strings.TrimSuffix(line, " notitle") + "\n")
 	case pair:
-		a.Content, err = archive(dir, term)
+		content, err = archive(dir, term)
 		if err != nil {
 			return failure()
 		}
 	default:
-		if !verified(term, a.Content) {
+		if !verified(term, content) {
 			return failure()
 		}
 	}
-	return a, nil
+	return content, nil
 }
 
 func archive(dir, term string) ([]byte, error) {

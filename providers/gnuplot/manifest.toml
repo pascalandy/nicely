@@ -14,6 +14,12 @@ exit = 2
 code = "GNUPLOT_UNREADABLE_SCRIPT"
 exit = 2
 
+[[errors]]
+code = "GNUPLOT_OUTPUT_CONFLICT"
+exit = 1
+commands = ["gnuplot save", "gnuplot render"]
+modes = ["run"]
+
 [[commands]]
 path = "gnuplot"
 summary = "gnuplot.summary"

@@ -13,7 +13,8 @@
     "args.gp": "cGxvdCBBUkcxKngrQVJHMgo=",
     "surface.gp": "Zih4LHkpPXNpbih4KnkpCnNwbG90IGYoeCx5KQo=",
     "bad.dat": "MSAyCjMgcXVpdAo=",
-    "curve.dat": "MCAyCjEgNAoyIDgKMyAxNgo0IDMyCg=="
+    "curve.dat": "MCAyCjEgNAoyIDgKMyAxNgo0IDMyCg==",
+    "exact.dat": "MSAyCjIgNAozIDYKNCA4Cg=="
   },
   "Cases": [
     {
@@ -1990,6 +1991,184 @@
               "square.gp": {
                 "Exists": true,
                 "Prefix": "613d320a662878293d612a780a706c6f7420662878290a"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "regressions",
+      "Assertions": [
+        {
+          "Job": "fit",
+          "ID": "fit-exact",
+          "Args": [
+            "fit",
+            "exact.dat",
+            "xy",
+            "a*x+b",
+            "1",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "a": 2,
+              "b": 0,
+              "wssr": 0,
+              "records": 4,
+              "converged": true
+            }
+          }
+        },
+        {
+          "Job": "fit",
+          "ID": "fit-singular",
+          "Args": [
+            "fit",
+            "exact.dat",
+            "xy",
+            "a+b",
+            "1",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "fit",
+          "ID": "fit-undefined",
+          "Args": [
+            "fit",
+            "exact.dat",
+            "xy",
+            "1/(x-a)+b",
+            "1",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "fit",
+          "ID": "fit-complex",
+          "Args": [
+            "fit",
+            "exact.dat",
+            "xy",
+            "log((-1)*a*x-b)",
+            "1",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-script",
+          "Args": [
+            "data",
+            "script",
+            "square.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "data",
+          "ID": "data-function",
+          "Args": [
+            "data",
+            "function",
+            "sin(x)",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save-missing",
+          "Args": [
+            "save",
+            "missing.gp",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_UNREADABLE_SCRIPT"
+          }
+        },
+        {
+          "Job": "save",
+          "ID": "save-occupied",
+          "Args": [
+            "save",
+            "square.gp",
+            "def.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "def.gp": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-missing",
+          "Args": [
+            "render",
+            "svg",
+            "script",
+            "missing.gp",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "GNUPLOT_UNREADABLE_SCRIPT"
+          }
+        },
+        {
+          "Job": "render",
+          "ID": "render-occupied",
+          "Args": [
+            "render",
+            "svg",
+            "script",
+            "square.gp",
+            "def.gp",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "def.gp": {
+                "Exists": true,
+                "Same": true
               }
             }
           }

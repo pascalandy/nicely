@@ -78,15 +78,8 @@ func table(path string, cols int, grid bool) (string, int) {
 
 func source(kind, input string) (string, bool) {
 	p := plotPlan{vars: " x pi "}
-	switch kind {
-	case "function", "surface":
+	if kind == "function" || kind == "surface" {
 		return p.curves([]string{input}, kind == "surface")
-	case "script":
-		raw, err := read(input, 1024)
-		if err != nil {
-			return "", false
-		}
-		return p.script(raw)
 	}
 	style, ok := styles[kind]
 	if !ok {
@@ -141,7 +134,33 @@ func Analyze(ctx context.Context, c provider.Call, m []byte) (map[string]any, *c
 			return nil, bad(c)
 		}
 		p.Env["FIT_LOG"] = "/dev/null"
-		line = fmt.Sprintf("set fit quiet maxiter 100\na=%s\nb=%s\n%s=%s\nfit %s $D using %s via a,b\nset print '-'\nprint FIT_CONVERGED,a,b,FIT_WSSR", a, b, fn, model, fn, use)
+		// Gnuplot's numerical Jacobian can lose the intercept at zero.
+		// Accept its closed-form regression only for a full-rank exact line.
+		line = ""
+		if cols == 2 && strings.Join(strings.Fields(model), "") == "a*x+b" {
+			line = fmt.Sprintf(`stats $D using 1:2 nooutput
+if (STATS_records == %d && STATS_stddev_x > 0) {
+    slope=STATS_slope
+    intercept=STATS_intercept
+    stats $D using (abs(slope*$1+intercept-$2)) nooutput
+    if (STATS_records == %d && STATS_max == 0) {
+        set print '-'
+        print (STATS_max == 0),slope,intercept,STATS_sumsq
+        exit
+    }
+}
+`, n, n)
+		}
+		// fit otherwise discards imaginary components of complex evaluations.
+		g := "g" + fn[1:]
+		line += fmt.Sprintf(`set fit quiet maxiter 100
+a=%s
+b=%s
+%s=%s
+%s=imag(%s)==0 ? real(%s) : 1/0
+fit %s $D using %s via a,b
+set print '-'
+print FIT_CONVERGED,a,b,FIT_WSSR`, a, b, g, model, fn, g, g, fn, use)
 		keys = []string{"a", "b", "wssr"}
 	}
 	dir, err := os.MkdirTemp("/tmp", "gnuplot-")
@@ -171,27 +190,25 @@ func Analyze(ctx context.Context, c provider.Call, m []byte) (map[string]any, *c
 		out := end.Malformed()
 		return nil, &out
 	}
-	if fit && fields[0] == "0" {
-		return nil, bad(c)
-	}
-	if fit && fields[0] != "1" || !fit && fields[0] != strconv.Itoa(n) {
+	if fit && fields[0] != "0" && fields[0] != "1" || !fit && fields[0] != strconv.Itoa(n) {
 		out := end.Malformed()
 		return nil, &out
 	}
 	result := map[string]any{"records": n}
 	for i, k := range keys {
 		v, e := strconv.ParseFloat(fields[i+1], 64)
-		if e != nil || math.IsInf(v, 0) || math.IsNaN(v) {
+		if e != nil || math.IsInf(v, 0) || math.IsNaN(v) || k == "wssr" && v < 0 {
 			out := end.Malformed()
 			return nil, &out
 		}
 		result[k] = v
 	}
 	if fit {
-		result["converged"] = true
+		result["converged"] = fields[0] == "1"
 	}
 	return result, nil
 }
 
-// gnuplot 6.0.6, fit of a constant model with two independent parameters.
-var fitError = regexp.MustCompile(`(?m)line [0-9]+: Singular matrix in Givens\(\)$`)
+// Gnuplot 6.0.6 on xy rows (1,2) through (4,8), starting at a=b=1.
+// See testdata/fit-{givens,sing,div}.stderr for 1, a+b and 1/(x-a)+b.
+var fitError = regexp.MustCompile(`(?m)line [0-9]+: (Singular matrix in (Givens\(\)|Invert_RtR)|Undefined value during function evaluation)$`)

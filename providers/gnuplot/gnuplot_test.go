@@ -172,7 +172,9 @@ func TestLocalRefusals(t *testing.T) {
 	}{
 		{"render", []string{"png", "lines", "data", "alias"}, "GNUPLOT_INVALID_INPUT", 2},
 		{"render", []string{"svg", "function", "x;quit", "out"}, "GNUPLOT_INVALID_INPUT", 2},
-		{"render", []string{"png", "lines", "data", "out"}, "RUNTIME", 1},
+		{"save", []string{"missing", "out"}, "GNUPLOT_UNREADABLE_SCRIPT", 2},
+		{"render", []string{"png", "script", "missing", "out"}, "GNUPLOT_UNREADABLE_SCRIPT", 2},
+		{"render", []string{"png", "lines", "data", "missing/out"}, "GNUPLOT_INVALID_INPUT", 2},
 		{"save", []string{"data", "out"}, "GNUPLOT_INVALID_INPUT", 2},
 	} {
 		providertest.Refuses(t, Provider, provider.Call{Path: "gnuplot " + test.path, Args: test.args, Printer: printer}, contract.Verdict{Lead: test.code, Exit: test.exit}, "data", "alias", "out")

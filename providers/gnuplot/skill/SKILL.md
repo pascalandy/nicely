@@ -36,12 +36,17 @@ rows in at most 32768 bytes. Use `stats` for the second column.
 Use `fit` for at least three xy or xyz rows. Supply the model and initial
 a and b, as in `ncly gnuplot fit curve.dat xy 'a*b**x' 1.5 1.8`.
 For xyz, use x and y as predictors. Inspect converged and wssr (weighted
-sum of squared residuals). The fit stops after 100 iterations.
+sum of squared residuals). A false converged flag means the returned parameters
+are provisional. The iterative fit stops after 100 iterations. For an
+exact xy line with model a*x+b, gnuplot can solve the regression directly
+and verify zero residual on every row. Models must return real values.
 
 Use `render` with a terminal, source kind, input and output. Choose
 function, surface, script or any data style including grid.
 Try `ncly gnuplot render svg function 'sin(x)' wave.svg --dry-run`.
 Preview save and render before writing. Use --force for replacement.
+If the destination changes during an authorized write, inspect it before
+retrying after GNUPLOT_OUTPUT_CONFLICT.
 PNG and PDF terminal names include png, pngcairo and pdfcairo.
 The epslatex and cairolatex terminals produce ZIP archives with plot.tex
 and its companion. Printer and display streams go to files only.

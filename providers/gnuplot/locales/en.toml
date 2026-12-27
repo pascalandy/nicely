@@ -92,7 +92,7 @@ other = "{{.records}} rows, mean {{.mean}}, range {{.min}} to {{.max}}"
 
 ["gnuplot.fitted"]
 description = "Gnuplot fitted message"
-other = "a = {{.a}}, b = {{.b}}, weighted residual sum {{.wssr}}"
+other = "a = {{.a}}, b = {{.b}}, weighted residual sum {{.wssr}}, converged {{.converged}}"
 
 ["gnuplot.preview"]
 description = "Gnuplot preview message"
@@ -129,3 +129,11 @@ other = "Save a checked plot script"
 ["gnuplot.render"]
 description = "Gnuplot render message"
 other = "Render a local chart"
+
+["gnuplot.conflict"]
+description = "Destination changed after authorization"
+other = "Another writer changed {{.Path}} during publication."
+
+["gnuplot.inspect"]
+description = "Recovery after a concurrent edit"
+other = "Inspect the destination and choose a new output path."

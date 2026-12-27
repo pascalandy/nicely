@@ -4,10 +4,13 @@ package gnuplot
 import (
 	"context"
 	"embed"
+	"errors"
 	"hash/crc32"
+	"io/fs"
 
 	"github.com/pascalandy/nicely/providers/gnuplot/client"
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -57,14 +60,24 @@ func write(ctx context.Context, c provider.Call) contract.Outcome {
 	fields := map[string]any{"Path": provider.Display(path)}
 	if c.Flags["dry-run"] == "true" {
 		provider.PrintLine(c, c.Printer.T("gnuplot.preview", fields))
-		return contract.Outcome{Data: map[string]any{"output": path, "dry_run": true, "overwrite": a.Output.Replace, "pending_checks": provider.PendingWrite(c.Printer, a.Output.Replace)}}
+		return contract.Outcome{Data: map[string]any{"output": path, "dry_run": true, "overwrite": a.Occupied, "pending_checks": provider.PendingWrite(c.Printer, a.Occupied)}}
 	}
-	if a.Output.Replace && c.Flags["force"] != "true" {
+	if a.Occupied && c.Flags["force"] != "true" {
 		if yes, out := provider.ConfirmOverwrite(ctx, c, path); !yes {
 			return out
 		}
 	}
-	n, err := a.Publish()
+	a.Output.Replace = a.Occupied || c.Flags["force"] == "true"
+	n, issue, err := a.Publish()
+	if issue != nil {
+		return *issue
+	}
+	if errors.Is(err, fs.ErrExist) {
+		return provider.Fail(c, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields)
+	}
+	if errors.Is(err, platform.ErrOutputChanged) {
+		return provider.Fail(c, "GNUPLOT_OUTPUT_CONFLICT", "gnuplot.conflict", "gnuplot.inspect", fields)
+	}
 	if err != nil {
 		return provider.Fail(c, contract.Runtime, "gnuplot.failed", "gnuplot.retry", nil)
 	}

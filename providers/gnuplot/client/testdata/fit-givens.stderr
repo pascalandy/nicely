@@ -1,0 +1,3 @@
+"probe.gp" line 11: Singular matrix in Givens()
+*** FIT ERROR ***
+"probe.gp" line 13: undefined variable: FIT_WSSR
