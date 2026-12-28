@@ -109,14 +109,15 @@ func TestFrameOutsideRequestedCount(t *testing.T) {
 	if err := os.Symlink(f.input, dir+"/out-10.png"); err != nil {
 		t.Fatal(err)
 	}
-	for _, count := range []string{"1", ""} {
+	for _, count := range []string{"1", "10", ""} {
 		c := testCall(t, "video frames", f.input, dir+"/out-%02d.png")
-		c.Flags["force"] = "true"
 		c.Flags["dry-run"] = "true"
 		if count != "" {
 			c.Flags["frames"] = count
 		}
-		assertCore(t, runTestCall(t, c), "", 0)
+		if plan := assertPlan(t, runTestCall(t, c), dir+"/out-%02d.png"); plan["confirmation_required"] != false {
+			t.Fatal("input prompted for replacement")
+		}
 	}
 }
 
@@ -128,19 +129,15 @@ func TestFramePaddingConsent(t *testing.T) {
 	}{{"x-1.png", false}, {"x-01.png", true}, {"x-001.png", false}} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := t.TempDir()
-			if err := os.Link(f.input, dir+"/"+tc.name); err != nil {
+			if err := os.WriteFile(dir+"/"+tc.name, []byte("other"), 0o600); err != nil {
 				t.Fatal(err)
 			}
 			c := testCall(t, "video frames", f.input, dir+"/x-%02d.png")
 			c.Flags["frames"] = "1"
 			c.Flags["dry-run"] = "true"
 			o := runTestCall(t, c)
-			if tc.collision {
-				assertCore(t, o, contract.UsageInvalid, 2)
-				return
-			}
 			plan := assertPlan(t, o, dir+"/x-%02d.png")
-			if plan["confirmation_required"] != false {
+			if plan["confirmation_required"] != tc.collision {
 				t.Fatal("an unrelated image prompted for replacement")
 			}
 		})

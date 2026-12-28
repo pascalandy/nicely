@@ -59,21 +59,57 @@ func PreserveGeneratedMode(stage, path string, old fs.FileInfo) error {
 	return os.Chmod(stage, old.Mode().Perm())
 }
 
-// ExistingFrames formats the bounded sequence from frame one. Asking the
-// filesystem about the exact name respects both padding and folder spelling.
-func ExistingFrames(dir, prefix, suffix string, width, count int) ([]string, error) {
-	if dir != "" {
+// ExistingFrames predicts confirmation from existing entries. The limit
+// bounds possible frame numbers, not the work or the number of results.
+// The staged files decide whether the input actually collides.
+func ExistingFrames(dir, input, prefix, suffix string, width int, limit *int) ([]string, error) {
+	lookup := dir
+	if lookup == "" {
+		lookup = "."
+	} else {
 		dir = strings.TrimRight(dir, "/") + "/"
 	}
+	entries, err := os.ReadDir(lookup)
+	if err != nil {
+		return nil, err
+	}
+	var source fs.FileInfo
+	if input != "" {
+		source, _ = os.Stat(input)
+	}
 	var found []string
-	for i := range count {
-		digits := strconv.Itoa(i + 1)
-		name := dir + prefix + strings.Repeat("0", max(0, width-len(digits))) + digits + suffix
-		if _, err := os.Lstat(name); err == nil {
-			found = append(found, name)
-		} else if !errors.Is(err, fs.ErrNotExist) {
-			return nil, err
+	for _, entry := range entries {
+		name := entry.Name()
+		end := len(name) - len(suffix)
+		if entry.IsDir() || end <= len(prefix) {
+			continue
 		}
+		n, err := strconv.Atoi(name[len(prefix):end])
+		if err != nil || n < 1 || limit != nil && n > *limit {
+			continue
+		}
+		digits := strconv.Itoa(n)
+		if max(width, len(digits)) != end-len(prefix) {
+			continue
+		}
+		candidate := prefix + strings.Repeat("0", max(0, width-len(digits))) + digits + suffix
+		selected, err := os.Lstat(dir + candidate)
+		if err != nil {
+			continue
+		}
+		if name != candidate {
+			listed, err := entry.Info()
+			if err != nil || !os.SameFile(listed, selected) {
+				continue
+			}
+		}
+		if source != nil {
+			target, err := os.Stat(dir + candidate)
+			if err == nil && os.SameFile(source, target) {
+				continue
+			}
+		}
+		found = append(found, dir+candidate)
 	}
 	return found, nil
 }

@@ -99,10 +99,6 @@ func handler(plan prepare, writes bool) provider.Handler {
 		}
 		c := client.New(call, manifest)
 		if writes {
-			r.checkOutput()
-			if r.err != nil {
-				return r.failure(r.err)
-			}
 			files := []string{r.output}
 			var dirs []string
 			if r.framePat && client.IsPattern(r.output) {
@@ -117,6 +113,10 @@ func handler(plan prepare, writes bool) provider.Handler {
 			}
 			var err error
 			ctx, err = platform.PrepareOutputs(ctx, files, dirs...)
+			r.checkOutput()
+			if r.err != nil {
+				return r.failure(r.err)
+			}
 			if err != nil {
 				return r.failure(err)
 			}

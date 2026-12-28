@@ -67,15 +67,15 @@ func handler(plan prepare, writes bool) provider.Handler {
 		}
 		c := client.New(call, manifest)
 		if writes {
-			r.checkOutput()
-			if r.err != nil {
-				return r.failure(r.err)
-			}
 			var err error
 			if r.isDirOutput {
 				ctx, err = platform.PrepareOutputs(ctx, nil, r.output)
 			} else if !r.isSocketOutput {
 				ctx, err = platform.PrepareOutputs(ctx, []string{r.output})
+			}
+			r.checkOutput()
+			if r.err != nil {
+				return r.failure(r.err)
 			}
 			if err != nil {
 				return r.failure(err)

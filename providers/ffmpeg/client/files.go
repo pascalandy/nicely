@@ -259,24 +259,6 @@ func (fp framePattern) matchName(name string) bool {
 	return err == nil
 }
 
-// CheckFrameInputs checks the possible numbered frames only for a bounded
-// run. The client always checks the actual names immediately before publication.
-func CheckFrameInputs(input, pattern string, limit *int) error {
-	if limit == nil {
-		return nil
-	}
-	names, err := PlannedFrames(pattern, limit)
-	if err != nil {
-		return err
-	}
-	for _, name := range names {
-		if err := ValidateDistinctPaths(input, name, "output"); err != nil {
-			return &UsageError{Name: "output", HintKey: "output_pattern_input", Reason: "generated frames would overwrite the input"}
-		}
-	}
-	return nil
-}
-
 // IsPattern reports whether path contains an image2 printf placeholder.
 func IsPattern(path string) bool {
 	fp, err := parseFramePattern(path)
@@ -284,22 +266,19 @@ func IsPattern(path string) bool {
 }
 
 // PatternMatches lists files in pattern's expanded directory matching its frame format.
-func PatternMatches(pattern string) ([]string, error) { return PlannedFrames(pattern, nil) }
+func PatternMatches(pattern string) ([]string, error) { return PlannedFrames(pattern, "", nil) }
 
 // PlannedFrames returns possible existing outputs. --start changes the input
 // timestamp, while image2 still numbers generated images from one.
-func PlannedFrames(pattern string, limit *int) ([]string, error) {
+func PlannedFrames(pattern, input string, limit *int) ([]string, error) {
 	fp, err := parseFramePattern(pattern)
 	if err != nil {
 		return nil, err
 	}
-	if limit != nil && fp.isPat {
-		return platform.ExistingFrames(fp.dir, fp.prefix, fp.suffix, fp.width, *limit)
+	if fp.isPat {
+		return platform.ExistingFrames(fp.dir, input, fp.prefix, fp.suffix, fp.width, limit)
 	}
-	dir := fp.dir
-	if !fp.isPat {
-		dir, _ = filepath.Split(pattern)
-	}
+	dir, _ := filepath.Split(pattern)
 	lookup := dir
 	if lookup == "" {
 		lookup = "."
@@ -310,7 +289,7 @@ func PlannedFrames(pattern string, limit *int) ([]string, error) {
 	}
 	var matched []string
 	for _, entry := range entries {
-		if (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && platform.MatchesGenerated(dir, entry.Name(), fp.prefix, fp.suffix, fp.matchName)) {
+		if filepath.Base(pattern) == entry.Name() {
 			matched = append(matched, dir+entry.Name())
 		}
 	}

@@ -187,7 +187,7 @@ func TestFrameCannotReplaceInput(t *testing.T) {
 	c.Flags["frames"] = "1"
 	c.Flags["force"] = "true"
 	c.Flags["dry-run"] = "true"
-	assertVerdict(t, runCall(t, c), contract.UsageInvalid, 2)
+	assertVerdict(t, runCall(t, c), "", 0)
 	if _, err := client.NewDirect().ExtractFrames(t.Context(), client.FrameExtractReq{Input: input, OutputDir: dir, Force: true}); err == nil {
 		t.Fatal("replaced input alias")
 	}
@@ -199,14 +199,18 @@ func TestFrameOutsideRequestedCount(t *testing.T) {
 	if err := os.Symlink(input, dir+"/00000010.png"); err != nil {
 		t.Fatal(err)
 	}
-	for _, count := range []string{"1", ""} {
+	for _, count := range []string{"1", "10", ""} {
 		c := newCall(t, "frame extract", input, dir)
-		c.Flags["force"] = "true"
+
 		c.Flags["dry-run"] = "true"
 		if count != "" {
 			c.Flags["frames"] = count
 		}
-		assertVerdict(t, runCall(t, c), "", 0)
+		o := runCall(t, c)
+		assertVerdict(t, o, "", 0)
+		if o.Data.(fields)["confirmation_required"] == true {
+			t.Fatal("input prompted for replacement")
+		}
 	}
 }
 
@@ -218,19 +222,15 @@ func TestFramePaddingConsent(t *testing.T) {
 	}{{"0000001.png", false}, {"00000001.png", true}, {"000000001.png", false}} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := t.TempDir()
-			if err := os.Link(input, dir+"/"+tc.name); err != nil {
+			if err := os.WriteFile(dir+"/"+tc.name, []byte("other"), 0o600); err != nil {
 				t.Fatal(err)
 			}
 			c := newCall(t, "frame extract", input, dir)
 			c.Flags["frames"] = "1"
 			c.Flags["dry-run"] = "true"
 			o := runCall(t, c)
-			if tc.collision {
-				assertVerdict(t, o, contract.UsageInvalid, 2)
-				return
-			}
 			assertVerdict(t, o, "", 0)
-			if o.Data.(fields)["confirmation_required"] == true {
+			if o.Data.(fields)["confirmation_required"] != tc.collision {
 				t.Fatal("an unrelated frame prompted for replacement")
 			}
 		})

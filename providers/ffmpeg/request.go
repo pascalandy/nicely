@@ -252,7 +252,7 @@ func (r *request) checkOutput() {
 	}
 	conflict := false
 	if r.framePat && client.IsPattern(r.output) {
-		matches, err := client.PlannedFrames(r.output, r.integer("frames"))
+		matches, err := client.PlannedFrames(r.output, r.input, r.integer("frames"))
 		if err != nil {
 			r.invalid("output", "output_directory")
 			return
@@ -308,9 +308,6 @@ func (r *request) checkPatternOutput() {
 	if info, err := os.Stat(dir); err != nil || !info.IsDir() {
 		r.invalid("output", "output_directory")
 		return
-	}
-	if r.input != "" {
-		r.reject(client.CheckFrameInputs(r.input, r.output, r.integer("frames")))
 	}
 }
 

@@ -105,11 +105,7 @@ func (c *Client) VideoFrames(ctx context.Context, req VideoFramesReq) (WriteResu
 		outArgs = append(outArgs, "-filter:v", "scale="+req.Scale)
 	}
 	pattern := IsPattern(req.Output)
-	if pattern {
-		if err := CheckFrameInputs(req.Input, req.Output, req.Frames); err != nil {
-			return WriteResult{}, err
-		}
-	} else {
+	if !pattern {
 		outArgs = append(outArgs, "-update", "1")
 	}
 	write := writeInvocation{

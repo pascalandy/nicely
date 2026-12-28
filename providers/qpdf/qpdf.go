@@ -96,10 +96,6 @@ func handler(plan prepare, writes bool) provider.Handler {
 		}
 		c := client.New(call, manifest)
 		if writes {
-			r.checkOutput()
-			if r.err != nil {
-				return r.failure(r.err)
-			}
 			var err error
 			files := []string{r.output, r.pass1}
 			if r.replaceInput {
@@ -117,6 +113,10 @@ func handler(plan prepare, writes bool) provider.Handler {
 				dirs = append(dirs, outputDir(r.streams))
 			}
 			ctx, err = platform.PrepareOutputs(ctx, files, dirs...)
+			r.checkOutput()
+			if r.err != nil {
+				return r.failure(r.err)
+			}
 			if err != nil {
 				return r.failure(err)
 			}
