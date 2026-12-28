@@ -118,6 +118,7 @@ type framePattern struct {
 	prefix string
 	suffix string
 	isPat  bool
+	width  int
 }
 
 // parseFramePattern mirrors FFmpeg's av_get_frame_filename2 expansion across the full path.
@@ -127,6 +128,7 @@ func parseFramePattern(pattern string) (framePattern, error) {
 	}
 	var pre, suf strings.Builder
 	found := false
+	width := 0
 	invalidPct := false
 	for i := 0; i < len(pattern); i++ {
 		if pattern[i] != '%' {
@@ -157,6 +159,13 @@ func parseFramePattern(pattern string) (framePattern, error) {
 					Reason: "ffmpeg frame pattern accepts at most one %d placeholder",
 				}
 			}
+			if j > i+1 {
+				n, err := strconv.Atoi(pattern[i+1 : j])
+				if err != nil || n > 255 {
+					return framePattern{}, &UsageError{Name: "output", HintKey: "frame_pattern", Reason: "frame number exceeds filename length"}
+				}
+				width = n
+			}
 			found = true
 			i = j
 			continue
@@ -185,7 +194,7 @@ func parseFramePattern(pattern string) (framePattern, error) {
 		}
 	}
 	dir, basePrefix := filepath.Split(pre.String())
-	return framePattern{dir: dir, prefix: basePrefix, suffix: suffix, isPat: true}, nil
+	return framePattern{dir: dir, prefix: basePrefix, suffix: suffix, width: width, isPat: true}, nil
 }
 
 // ValidateFramePattern validates image2 printf pattern syntax before dry-run or execution.
@@ -238,7 +247,7 @@ func (fp framePattern) matchName(name string) bool {
 		return false
 	}
 	digits, found := strings.CutSuffix(rest, fp.suffix)
-	if !found || digits == "" {
+	if !found || digits == "" || len(digits) < fp.width || len(digits) > max(fp.width, 1) && digits[0] == '0' {
 		return false
 	}
 	for i := range len(digits) {
@@ -284,6 +293,9 @@ func PlannedFrames(pattern string, limit *int) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
+	if limit != nil && fp.isPat {
+		return platform.ExistingFrames(fp.dir, fp.prefix, fp.suffix, fp.width, *limit)
+	}
 	dir := fp.dir
 	if !fp.isPat {
 		dir, _ = filepath.Split(pattern)
@@ -299,13 +311,6 @@ func PlannedFrames(pattern string, limit *int) ([]string, error) {
 	var matched []string
 	for _, entry := range entries {
 		if (!fp.isPat && filepath.Base(pattern) == entry.Name()) || (fp.isPat && platform.MatchesGenerated(dir, entry.Name(), fp.prefix, fp.suffix, fp.matchName)) {
-			if limit != nil && fp.isPat {
-				digits := entry.Name()[len(fp.prefix) : len(entry.Name())-len(fp.suffix)]
-				n, _ := strconv.Atoi(digits)
-				if n < 1 || n > *limit {
-					continue
-				}
-			}
 			matched = append(matched, dir+entry.Name())
 		}
 	}

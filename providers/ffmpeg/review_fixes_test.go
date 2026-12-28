@@ -119,3 +119,30 @@ func TestFrameOutsideRequestedCount(t *testing.T) {
 		assertCore(t, runTestCall(t, c), "", 0)
 	}
 }
+
+func TestFramePaddingConsent(t *testing.T) {
+	f := localFiles(t)
+	for _, tc := range []struct {
+		name      string
+		collision bool
+	}{{"x-1.png", false}, {"x-01.png", true}, {"x-001.png", false}} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			if err := os.Link(f.input, dir+"/"+tc.name); err != nil {
+				t.Fatal(err)
+			}
+			c := testCall(t, "video frames", f.input, dir+"/x-%02d.png")
+			c.Flags["frames"] = "1"
+			c.Flags["dry-run"] = "true"
+			o := runTestCall(t, c)
+			if tc.collision {
+				assertCore(t, o, contract.UsageInvalid, 2)
+				return
+			}
+			plan := assertPlan(t, o, dir+"/x-%02d.png")
+			if plan["confirmation_required"] != false {
+				t.Fatal("an unrelated image prompted for replacement")
+			}
+		})
+	}
+}

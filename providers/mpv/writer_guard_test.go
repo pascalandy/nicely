@@ -209,3 +209,30 @@ func TestFrameOutsideRequestedCount(t *testing.T) {
 		assertVerdict(t, runCall(t, c), "", 0)
 	}
 }
+
+func TestFramePaddingConsent(t *testing.T) {
+	input := writerTool(t, ":")
+	for _, tc := range []struct {
+		name      string
+		collision bool
+	}{{"0000001.png", false}, {"00000001.png", true}, {"000000001.png", false}} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			if err := os.Link(input, dir+"/"+tc.name); err != nil {
+				t.Fatal(err)
+			}
+			c := newCall(t, "frame extract", input, dir)
+			c.Flags["frames"] = "1"
+			c.Flags["dry-run"] = "true"
+			o := runCall(t, c)
+			if tc.collision {
+				assertVerdict(t, o, contract.UsageInvalid, 2)
+				return
+			}
+			assertVerdict(t, o, "", 0)
+			if o.Data.(fields)["confirmation_required"] == true {
+				t.Fatal("an unrelated frame prompted for replacement")
+			}
+		})
+	}
+}

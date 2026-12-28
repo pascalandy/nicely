@@ -166,6 +166,11 @@ func MatchesFrameOutput(name, format string) bool {
 	return true
 }
 
+// ExistingFrames returns occupied names for an explicit frame limit.
+func ExistingFrames(dir, format string, count int) ([]string, error) {
+	return platform.ExistingFrames(dir, "", "."+frameExtension(format), 8, count)
+}
+
 // ListedFrame matches a generated name using the output folder's spelling rules.
 func ListedFrame(dir, name, format string) bool {
 	return platform.MatchesGenerated(dir, name, "", "."+frameExtension(format), func(s string) bool { return MatchesFrameOutput(s, format) })

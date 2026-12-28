@@ -198,25 +198,29 @@ func (r *request) checkOutput() {
 }
 
 func (r *request) framesExist(dir, format string) bool {
+	if limit := r.integer("frames"); limit != nil {
+		names, err := client.ExistingFrames(dir, format, *limit)
+		if err != nil {
+			r.invalid("outdir", "output_dir")
+			return false
+		}
+		for _, name := range names {
+			r.reject(client.ValidateDistinctPaths(r.input, name, "outdir"))
+		}
+		return len(names) > 0
+	}
+	// Without a count this is only a confirmation prediction. The staged
+	// images determine which paths must be distinct from the input.
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return false
 	}
-	limit := r.integer("frames")
-	found := false
 	for _, entry := range entries {
 		if !entry.IsDir() && client.ListedFrame(dir, entry.Name(), format) {
-			if limit != nil {
-				n, _ := strconv.Atoi(entry.Name()[:8])
-				if n < 1 || n > *limit {
-					continue
-				}
-				r.reject(client.ValidateDistinctPaths(r.input, strings.TrimSuffix(dir, "/")+"/"+entry.Name(), "outdir"))
-			}
-			found = true
+			return true
 		}
 	}
-	return found
+	return false
 }
 
 type pendingCheck struct {

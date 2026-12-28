@@ -4,6 +4,7 @@ import (
 	"errors"
 	"io/fs"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -56,4 +57,23 @@ func PreserveGeneratedMode(stage, path string, old fs.FileInfo) error {
 		return fs.ErrInvalid
 	}
 	return os.Chmod(stage, old.Mode().Perm())
+}
+
+// ExistingFrames formats the bounded sequence from frame one. Asking the
+// filesystem about the exact name respects both padding and folder spelling.
+func ExistingFrames(dir, prefix, suffix string, width, count int) ([]string, error) {
+	if dir != "" {
+		dir = strings.TrimRight(dir, "/") + "/"
+	}
+	var found []string
+	for i := range count {
+		digits := strconv.Itoa(i + 1)
+		name := dir + prefix + strings.Repeat("0", max(0, width-len(digits))) + digits + suffix
+		if _, err := os.Lstat(name); err == nil {
+			found = append(found, name)
+		} else if !errors.Is(err, fs.ErrNotExist) {
+			return nil, err
+		}
+	}
+	return found, nil
 }
