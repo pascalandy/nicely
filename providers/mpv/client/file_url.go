@@ -17,10 +17,30 @@ func localInput(input string) string {
 		return ""
 	}
 
-	// mpv decodes valid percent escapes, leaves malformed ones and treats +,
-	// ? and # as filename bytes. Its file APIs stop at a decoded NUL.
+	// mpv keeps a malformed escape whole, so a%%41 stays as written. When that file is
+	// absent, it also opens the name read one byte at a time, a%A. Protect the one it opens.
+	name := decodeFileURL(raw, 3)
+	if other := decodeFileURL(raw, 1); other != name {
+		if _, err := os.Stat(name); os.IsNotExist(err) {
+			name = other
+		}
+	}
+	// On Unix mpv can open localhost/... relative to the working directory.
+	// If that name does not exist, also protect the conventional local path.
+	if host, _, ok := strings.Cut(name, "/"); ok && strings.EqualFold(host, "localhost") {
+		if _, err := os.Stat(name); os.IsNotExist(err) {
+			return name[len(host):]
+		}
+	}
+	return name
+}
+
+// decodeFileURL decodes valid percent escapes, copies that many bytes of a malformed one, and
+// treats +, ? and # as filename bytes. The file APIs of mpv stop at a decoded NUL.
+func decodeFileURL(raw string, malformed int) string {
 	var path strings.Builder
 	for len(raw) > 0 {
+		size := 1
 		if raw[0] == '%' && len(raw) >= 3 {
 			if n, err := strconv.ParseUint(raw[1:3], 16, 8); err == nil {
 				if n == 0 {
@@ -30,17 +50,10 @@ func localInput(input string) string {
 				raw = raw[3:]
 				continue
 			}
+			size = malformed
 		}
-		path.WriteByte(raw[0])
-		raw = raw[1:]
+		path.WriteString(raw[:size])
+		raw = raw[size:]
 	}
-	name := path.String()
-	// On Unix mpv can open localhost/... relative to the working directory.
-	// If that name does not exist, also protect the conventional local path.
-	if host, _, ok := strings.Cut(name, "/"); ok && strings.EqualFold(host, "localhost") {
-		if _, err := os.Stat(name); os.IsNotExist(err) {
-			return name[len(host):]
-		}
-	}
-	return name
+	return path.String()
 }

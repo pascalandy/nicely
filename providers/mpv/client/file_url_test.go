@@ -70,3 +70,20 @@ echo 'Exiting... (End of file)'
 		t.Fatalf("input changed %q %v", b, err)
 	}
 }
+
+// Real mpv 0.42 opens the literal name first, then the name with the second escape decoded.
+func TestLocalInputOverlappingEscape(t *testing.T) {
+	t.Chdir(t.TempDir())
+	if err := os.WriteFile("a%A.mkv", nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := localInput("file://a%%41.mkv"); got != "a%A.mkv" {
+		t.Errorf("without the literal name, got %q", got)
+	}
+	if err := os.WriteFile("a%%41.mkv", nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := localInput("file://a%%41.mkv"); got != "a%%41.mkv" {
+		t.Errorf("with both names, got %q", got)
+	}
+}
