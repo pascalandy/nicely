@@ -53,6 +53,11 @@ func readInputs(r io.Reader, root, dir string, tracked map[string]bool) (map[str
 }
 
 func auditReaders(ctx context.Context, root, logs string) error {
+	// go list and the test logs name the physical folder, and the checkout can sit behind a link.
+	root, err := filepath.EvalSymlinks(root)
+	if err != nil {
+		return err
+	}
 	if err := checkModules(ctx, root); err != nil {
 		return err
 	}

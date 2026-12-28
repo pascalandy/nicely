@@ -59,6 +59,14 @@ func TestAuditReaders(t *testing.T) {
 	if err := auditReaders(t.Context(), root, logs); err == nil || !strings.Contains(err.Error(), "skips reader tools/cmd/read") {
 		t.Fatal(err)
 	}
+	// go list names the physical folder, so a linked checkout must find the same packages.
+	link := filepath.Join(t.TempDir(), "checkout")
+	if err := os.Symlink(root, link); err != nil {
+		t.Fatal(err)
+	}
+	if err := auditReaders(t.Context(), link, logs); err == nil || !strings.Contains(err.Error(), "skips reader tools/cmd/read") {
+		t.Fatalf("through a link: %v", err)
+	}
 	put(t, logs, "tools/cmd/read/test.log", "# test log\nopen ../../../go.mod\n")
 	if err := auditReaders(t.Context(), root, logs); err != nil {
 		t.Fatal(err)
