@@ -59,7 +59,7 @@ func TestLateWriterIsKept(t *testing.T) {
 func TestModesTimesAndUmask(t *testing.T) {
 	dir := t.TempDir()
 	in, archive := put(t, filepath.Join(dir, "in.txt"), "hello"), put(t, filepath.Join(dir, "x.7z"), "archive")
-	tool(t, strings.Replace(extracts, "MORE", `/bin/chmod 777 "$d/a.txt"; /bin/touch -d '2001-02-03 04:05:06Z' "$d/docs"; /bin/chmod 500 "$d/docs";`, 1))
+	tool(t, strings.Replace(extracts, "MORE", `/bin/chmod 777 "$d/a.txt"; TZ=UTC0 /usr/bin/touch -t 200102030405.06 "$d/docs"; /bin/chmod 500 "$d/docs";`, 1))
 	mode := func(name string, want os.FileMode) os.FileInfo {
 		info, err := os.Stat(filepath.Join(dir, name))
 		if err != nil || info.Mode().Perm() != want {

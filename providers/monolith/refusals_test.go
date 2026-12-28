@@ -1,9 +1,11 @@
 package monolith
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/monolith/client"
@@ -21,7 +23,7 @@ func TestRefusals(t *testing.T) {
 	input := writeFile(t, filepath.Join(dir, "a.html"), "<p>a</p>")
 	for name, text := range map[string]string{
 		"empty.html": "\n", "cut.html": "<html><body><p>a</p><img src=",
-		"old.html": "old", "a.txt": "a", "bad\xff.html": "a", "bom.html": "\xff\xfe<\x00p\x00>\x00",
+		"old.html": "old", "a.txt": "a", "bom.html": "\xff\xfe<\x00p\x00>\x00",
 		"utf16.html": `<META http-equiv="content-type" content="text/html; charset=utf-16">`, "jp.html": `<meta charset='ISO-2022-JP'>`,
 	} {
 		writeFile(t, filepath.Join(dir, name), text)
@@ -51,6 +53,15 @@ func TestRefusals(t *testing.T) {
 		"ISO-2022-JP":     {"jp.html", "x.html", nil, client.CodeInputInvalid},
 	} {
 		t.Run(name, func(t *testing.T) {
+			if tc.input == "bad\xff.html" {
+				err := os.WriteFile(filepath.Join(dir, tc.input), []byte("a"), 0o600)
+				if errors.Is(err, syscall.EILSEQ) {
+					t.Skip("This filesystem rejects invalid UTF-8 names (as APFS does)")
+				}
+				if err != nil {
+					t.Fatal(err)
+				}
+			}
 			call := newCall(t, tc.flags, dir+"/"+tc.input, dir+"/"+tc.output)
 			providertest.Refuses(t, Provider, call, usage(tc.code), dir)
 		})

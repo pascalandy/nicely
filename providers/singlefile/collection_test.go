@@ -49,10 +49,10 @@ func TestCollectionPublication(t *testing.T) {
 	writeFile(t, "list", "a.html\nfile://"+filepath.ToSlash(dir)+"/b%20c.html\n")
 	tool(t, `set -e
 case "$1" in
- --urls-file=*) /bin/grep -q 'b%20c.html --filename-template=002.html' "${1#*=}" ;;
+ --urls-file=*) /usr/bin/grep -q 'b%20c.html --filename-template=002.html' "${1#*=}" ;;
  file://*) test "$2" = --crawl-links
-  ! /bin/grep -E 'danger|example.com' "${1#file://}"
-  /bin/grep -q '002.html' "${1#file://}" ;;
+  ! /usr/bin/grep -E 'danger|example.com' "${1#file://}"
+  /usr/bin/grep -q '002.html' "${1#file://}" ;;
  *) exit 1 ;;
 esac
 for arg do case "$arg" in --output-directory=*) d=${arg#*=};; esac; done

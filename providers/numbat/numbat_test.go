@@ -95,7 +95,7 @@ func TestRefusals(t *testing.T) {
 
 func TestEvaluate(t *testing.T) {
 	fake(t, `[ "$6" = "--expression=-2" ] && [ "$7" = "--expression=3" ] || exit 9
-/bin/grep -q never "$XDG_CONFIG_HOME/numbat/config.toml" || exit 8
+/usr/bin/grep -q never "$XDG_CONFIG_HOME/numbat/config.toml" || exit 8
 echo 3`)
 	for _, jsonMode := range []bool{true, false} {
 		var buf bytes.Buffer

@@ -80,7 +80,11 @@ func TestDirective(t *testing.T) {
 
 // TestCodesOfCSV checks that a CSV input gets the step that keeps its codes, and that YAML does not.
 func TestCodesOfCSV(t *testing.T) {
-	c := fakeYQ(t, `for a in "$@"; do case "$a" in --expression=*) printf '"%s"\0' "${a#*=}" | /usr/bin/tr '\n"' '  ' | /usr/bin/sed 's/^ /"/; s/ \x00$/"\x00/';; esac; done`)
+	c := fakeYQ(t, `for a in "$@"; do case "$a" in --expression=*)
+  printf '"'
+  printf '%s' "${a#*=}" | /usr/bin/tr '\n"' '  '
+  printf '"\0'
+;; esac; done`)
 	for name, want := range map[string]bool{"in.csv": true, "in.tsv": true, "in.yaml": false} {
 		in := filepath.Join(t.TempDir(), name)
 		put(t, in, "a\n1\n")

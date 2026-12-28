@@ -1,6 +1,7 @@
 package jdupes
 
 import (
+	"errors"
 	"os"
 	"strings"
 	"syscall"
@@ -15,6 +16,9 @@ import (
 func file(t *testing.T, path, body string) {
 	t.Helper()
 	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+		if path == "tree/x\xff" && errors.Is(err, syscall.EILSEQ) {
+			t.Skip("This filesystem rejects invalid UTF-8 names (as APFS does)")
+		}
 		t.Fatal(err)
 	}
 }
@@ -104,6 +108,10 @@ func TestReads(t *testing.T) {
 	if strings.Join(group, ",") != "tree/a,tree/b" {
 		t.Fatal(group)
 	}
+}
+
+func TestUniqueByteName(t *testing.T) {
+	fixture(t)
 	file(t, "tree/x\xff", "unique")
 	fake(t, `printf 'tree/x\377\0\n'`)
 	paths := success(t, invocation(t, "unique", "tree"))["paths"].([]string)

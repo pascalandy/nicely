@@ -48,7 +48,7 @@ case "$all" in
 *' --plot '*) echo '# gnuplot file'; exit 2;;
 *' stat -j'*) echo '{"samples_read": 4, "rough_frequency": 300, "ebur128_integrated": -7.5,}' >&2; exit 0;;
 *' stats -j'*) echo '{"overall": {"rms_level_db": -inf}, "channels": [{"peak_count": 1}]}' >&2; exit 0;;
-*' stat -freq'*) exec /usr/bin/awk 'BEGIN { for (i = 0; i < 2048; i++) printf "%f  %f\n", i * 2, i == 150 ? 9 : 1 }' >&2;;
+*' stat -freq'*) exec /usr/bin/awk 'BEGIN { for (i = 0; i < 2048; i++) printf "%f  %f\n", i * 2, (i == 150 ? 9 : 1) }' >&2;;
 *' noiseprof '*) echo 'Channel 0: 1.5, 2.5' > "$last"; exit 0;;
 *' spectrogram '*) for a; do [ "$last" = -o ] && /bin/cp "$PICTURE" "$a"; last=$a; done; exit 0;;
 esac

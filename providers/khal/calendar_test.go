@@ -30,8 +30,8 @@ func TestCalendarNames(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	fake(t, `/bin/grep -Fq '[["My Calendar"]]' "$3" || exit 1
-/bin/grep -Fq '[["Congés"]]' "$3" || exit 1
+	fake(t, `/usr/bin/grep -Fq '[["My Calendar"]]' "$3" || exit 1
+/usr/bin/grep -Fq '[["Congés"]]' "$3" || exit 1
 printf 'Congés\nMy Calendar\n'`)
 	c := testCall(t, root)
 	c.Path = "khal printcalendars"

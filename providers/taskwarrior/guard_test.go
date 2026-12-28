@@ -12,7 +12,7 @@ import (
 
 // TestWideChanges asks before a change reaches more tasks than the caller named.
 func TestWideChanges(t *testing.T) {
-	tool(t, `[ "$verb" = _ids ] && { sed -i 's/pending/deleted/' "$db"; log; exit; }
+	tool(t, `[ "$verb" = _ids ] && { edit 's/pending/deleted/' "$db"; log; exit; }
 [ "$verb" = start ] && { set_all pending deleted; exit; }
 [ "$verb$text" = modifywide ] && ids="$(sed 's/.*"uuid":"\([^"]*\)".*/\1/' "$db")"`)
 	for name, e := range map[string]example{

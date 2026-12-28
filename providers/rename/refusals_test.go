@@ -55,7 +55,7 @@ func TestRefusalsInBothModes(t *testing.T) {
 		{"taken for a link", "link", "", jpg(), []string{"c.jpeg"}, client.CodeTargetExists},
 		{"taken by an input", "apply", "s/^a/b/", jpg(), []string{"a.jpeg", "b.jpeg"}, client.CodeTargetExists},
 		{"taken by an unchanged input", "replace", "s/^a/b/", jpg("force"), []string{"a.jpeg", "b.jpeg"}, client.CodeTargetExists},
-		{"chain", "apply", "s/^b/c/;t;s/^a/b/", jpg(), []string{"a.jpeg", "b.jpeg"}, client.CodeTargetExists},
+		{"chain", "apply", "s/^b/c/;s/^a/b/", jpg(), []string{"a.jpeg", "b.jpeg"}, client.CodeTargetExists},
 		{"collision", "apply", "s/^[ab]/z/", jpg(), []string{"a.jpeg", "b.jpeg"}, client.CodeNameCollision},
 		{"another folder", "apply", "s/^/new\\//", jpg(), []string{"a.jpeg"}, client.CodeInvalidName},
 		{"dots", "apply", "s/.*/../", jpg(), []string{"a.jpeg"}, client.CodeInvalidName},

@@ -22,7 +22,8 @@ done
 [ $hooks = off ] || exit 9
 say() { echo "$1" >&2; exit "$2"; }
 log() { echo x >> "$d/undo.log"; }
-set_all() { for i in $ids; do sed -i "/$i/s/$1/$2/" "$db"; done; log; }
+edit() { sed "$1" "$2" > "$2.tmp" && /bin/mv "$2.tmp" "$2" || exit 9; }
+set_all() { for i in $ids; do edit "/$i/s/$1/$2/" "$db"; done; log; }
 new() { echo "{\"id\":9,\"uuid\":\"99999999-0000-4000-8000-00000000000$(wc -l < "$d/undo.log" 2>/dev/null || echo 0)\",\"description\":\"${text:-new}\",\"project\":\"$project\",\"status\":\"$1\",\"urgency\":1.5}" >> "$db"; log; }
 EXTRA
 case "$verb" in
@@ -56,16 +57,16 @@ append) set_all '\("description":"[^"]*\)' "\\1 $text";; prepend) set_all '"desc
 annotate) set_all '"urgency"' "\"annotations\":[{\"description\":\"$text\"}],\"urgency\"";;
 denotate|start|stop) set_all '"urgency"' '"start":"x","urgency"';;
 done) set_all pending completed;; delete) set_all pending deleted;;
-purge) for i in $ids; do sed -i "/$i.*deleted/d" "$db"; done; log;;
-undo) set_all; sed -i '$d' "$db";;
+purge) for i in $ids; do edit "/$i.*deleted/d" "$db"; done; log;;
+undo) set_all; edit '$d' "$db";;
 _ids) new pending;;
-import) sed 's/^\[//;s/\]$//;s/}, *{/}\n{/g' ${mods} | sed 's/}$/,"status":"pending"}/' >> "$db"; echo >> "$db"; sed -i '/^$/d' "$db"; log;;
+import) sed 's/^\[//;s/\]$//;s/}, *{/}\n{/g' ${mods} | sed 's/}$/,"status":"pending"}/' >> "$db"; echo >> "$db"; edit '/^$/d' "$db"; log;;
 import-v2) new completed;;
 sync) [ -d "$server" ] || [ -z "$server" ] || exit 8; : > "$d/synced";;
-config) n="${mods# }"; k="${n%% *}"; v="${n#* }"; sed -i "/^$k=/d" "$TASKRC"; [ "$n" = "$k" ] || echo "$k=$v" >> "$TASKRC";;
+config) n="${mods# }"; k="${n%% *}"; v="${n#* }"; edit "/^$k=/d" "$TASKRC"; [ "$n" = "$k" ] || echo "$k=$v" >> "$TASKRC";;
 context) set -- $mods; case "$1" in
- define) echo "context.$2.read=$3" >> "$TASKRC";; delete) sed -i "/^context.$2/d" "$TASKRC";;
- none) sed -i '/^context=/d' "$TASKRC";; *) sed -i '/^context=/d' "$TASKRC"; echo "context=$1" >> "$TASKRC";; esac;;
+ define) echo "context.$2.read=$3" >> "$TASKRC";; delete) edit "/^context.$2/d" "$TASKRC";;
+ none) edit '/^context=/d' "$TASKRC";; *) edit '/^context=/d' "$TASKRC"; echo "context=$1" >> "$TASKRC";; esac;;
 *) exit 7;;
 esac
 exit 0

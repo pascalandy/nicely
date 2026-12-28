@@ -48,7 +48,7 @@ func TestArguments(t *testing.T) {
 				dir := t.TempDir()
 				t.Chdir(dir)
 				log := filepath.Join(t.TempDir(), "log")
-				fake(t, `echo "$*" > '`+log+`'; echo "$MLRRC $MLR_NO_SHELL" >> '`+log+`'; echo '{}'`)
+				fake(t, `printf '%s\n' "$*" > '`+log+`'; echo "$MLRRC $MLR_NO_SHELL" >> '`+log+`'; echo '{}'`)
 				for _, name := range []string{"a.csv", "-a.csv", "b.csv", "l.json"} {
 					put(t, dir, name, "a\n1\n")
 				}
@@ -126,7 +126,7 @@ func TestSplit(t *testing.T) {
 // TestTeeStaysPrivate checks the mode of the file that mlr opens itself, and the flat copy of nested values.
 func TestTeeStaysPrivate(t *testing.T) {
 	log := filepath.Join(t.TempDir(), "log")
-	fake(t, `echo "$*" > '`+log+`'; prev=; for a; do if [ "$prev $a" = "--ocsv ${a#--}" ]; then /bin/ls -l "$a" >> '`+log+`'; fi; prev=$a; done; `+teeFile+`if [ -n "$wrote" ]; then echo '{"a":1}'; else echo a=1; fi`)
+	fake(t, `printf '%s\n' "$*" > '`+log+`'; prev=; for a; do if [ "$prev $a" = "--ocsv ${a#--}" ]; then /bin/ls -l "$a" >> '`+log+`'; fi; prev=$a; done; `+teeFile+`if [ -n "$wrote" ]; then echo '{"a":1}'; else echo a=1; fi`)
 	dir := t.TempDir()
 	in, out := put(t, dir, "in.json", "{\"a\":1}\n"), filepath.Join(dir, "out.csv")
 	v, data := run(t, newCall(t, "tee", flags{"output": out}, in))
