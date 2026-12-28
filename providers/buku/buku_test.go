@@ -46,7 +46,10 @@ func TestConflicts(t *testing.T) {
 
 func TestNewDatabase(t *testing.T) {
 	fakeTool(t, "", flags{"AFTER": "[" + two + "]"})
-	home := t.TempDir()
+	home, resolveErr := filepath.EvalSymlinks(t.TempDir())
+	if resolveErr != nil {
+		t.Fatal(resolveErr)
+	}
 	t.Setenv("XDG_DATA_HOME", home)
 	if err := os.Mkdir(filepath.Join(home, "buku"), 0o700); err != nil {
 		t.Fatal(err)

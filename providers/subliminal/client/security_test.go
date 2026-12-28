@@ -9,7 +9,10 @@ import (
 
 func TestConfigAndEnvGuards(t *testing.T) {
 	isolateConfig(t)
-	root := t.TempDir()
+	root, resolveErr := filepath.EvalSymlinks(t.TempDir())
+	if resolveErr != nil {
+		t.Fatal(resolveErr)
+	}
 	vidDir := filepath.Join(root, "vids")
 	altOut := filepath.Join(root, "altout")
 	altCache := filepath.Join(root, "altcache")
@@ -113,7 +116,10 @@ func TestConfigAndEnvGuards(t *testing.T) {
 
 func TestDirectoryProtectionsAndBatchAttribution(t *testing.T) {
 	isolateConfig(t)
-	root := t.TempDir()
+	root, resolveErr := filepath.EvalSymlinks(t.TempDir())
+	if resolveErr != nil {
+		t.Fatal(resolveErr)
+	}
 	dirA := filepath.Join(root, "dirA")
 	soloDir := filepath.Join(root, "solo")
 	outDir := filepath.Join(root, "out")

@@ -114,7 +114,10 @@ func TestHardlinkedSubtitleRejectedAsProtectedAlias(t *testing.T) {
 
 func TestCacheClearValidatesAndSuppressesConfigLogfile(t *testing.T) {
 	isolateConfig(t)
-	root := t.TempDir()
+	root, resolveErr := filepath.EvalSymlinks(t.TempDir())
+	if resolveErr != nil {
+		t.Fatal(resolveErr)
+	}
 	cacheDir := filepath.Join(root, "cache")
 	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
 		t.Fatal(err)

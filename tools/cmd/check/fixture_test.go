@@ -43,7 +43,10 @@ func TestCheckProcess(t *testing.T) {
 
 func fixture(t *testing.T) string {
 	t.Helper()
-	root := t.TempDir()
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
 	t.Setenv("GIT_CONFIG_GLOBAL", filepath.Join(root, "no-global"))
 	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
 	t.Setenv("NCLY_TEST_TARGET", "")

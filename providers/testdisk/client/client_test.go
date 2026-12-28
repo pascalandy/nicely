@@ -157,7 +157,10 @@ func TestMapFailure(t *testing.T) {
 }
 
 func TestDevicesAreRefusedBeforeTheyOpen(t *testing.T) {
-	root := t.TempDir()
+	root, resolveErr := filepath.EvalSymlinks(t.TempDir())
+	if resolveErr != nil {
+		t.Fatal(resolveErr)
+	}
 	old := deviceRoot
 	t.Cleanup(func() { deviceRoot = old })
 	deviceRoot = filepath.Join(root, "dev")

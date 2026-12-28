@@ -59,7 +59,7 @@ func TestPairLayout(t *testing.T) {
 	if got, err := Inspect(alias); err != nil || got != p {
 		t.Fatalf("alias returned %+v, %v, want %+v", got, err, p)
 	}
-	if _, err = destination(root, filepath.Join(root, "left", "out")); !errors.Is(err, ErrOutput) {
+	if _, err = destination(p.Root, filepath.Join(root, "left", "out")); !errors.Is(err, ErrOutput) {
 		t.Fatal(err)
 	}
 	if err = os.Symlink("../left/person.vcf", filepath.Join(root, "right/person.vcf")); err != nil {

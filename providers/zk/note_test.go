@@ -3,6 +3,7 @@ package zk
 import (
 	"io"
 	"os"
+	"path/filepath"
 	"strings"
 	"syscall"
 	"testing"
@@ -21,7 +22,10 @@ func writeFixture(t *testing.T, path, text string) {
 
 func notebook(t *testing.T) provider.Call {
 	t.Helper()
-	base := t.TempDir()
+	base, resolveErr := filepath.EvalSymlinks(t.TempDir())
+	if resolveErr != nil {
+		t.Fatal(resolveErr)
+	}
 	dir := base + "/book"
 	writeFixture(t, base+"/outside.md", "outside")
 	if err := os.MkdirAll(dir+"/.zk/templates", 0o700); err != nil {

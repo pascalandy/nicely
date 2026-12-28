@@ -147,7 +147,8 @@ func TestPreflight(t *testing.T) {
 		t.Fatal("accepted substitute executable")
 	}
 	// The name selects the trusted program, so a trusted path of another program is refused.
-	p.Program = "/usr/bin/sh"
+	b.Executable = "grep"
+	p.Program = "/usr/bin/grep"
 	must(t, safeLocal(b, p))
 	b.Executable = "env"
 	if safeLocal(b, p) == nil {
