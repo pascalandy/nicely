@@ -15,3 +15,9 @@ changelog version previous="":
 [group('checks')]
 release-verify version:
     bash scripts/release-verify.sh {{ quote(version) }}
+
+# Install the latest published release, or the given tag, with every first-party provider on each fleet machine; --dry-run previews
+[group('release')]
+[positional-arguments]
+deploy *args:
+    @exec uv run ~/.claude/skills/fleet/scripts/fleet_deploy_nicely.py "$@"

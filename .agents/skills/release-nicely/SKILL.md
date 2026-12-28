@@ -23,7 +23,7 @@ Copy this checklist and tick each step:
 - [ ] 9. Mac: `brew-qa.sh vX.Y.Z` passes on the mini, or on Pascal's Mac when the mini is offline
 - [ ] 10. Provider: `provider-qa.sh vX.Y.Z` passes on the Mac of step 9, after `brew-qa.sh`
 - [ ] 11. Author: `author-path.sh vX.Y.Z` passes against the published tag
-- [ ] 12. Fleet: `fleet-pull --repo pascalandy/nicely` on om1 gives the result of each machine
+- [ ] 12. Fleet: `fleet-pull --repo pascalandy/nicely` on om1, then `just deploy vX.Y.Z`, give the result of each machine
 ```
 
 ## Generate the changelog and check
@@ -109,4 +109,9 @@ The release workflow runs only for this manual publication.
    A machine with a build keeps that build, so its line says nothing about Homebrew.
    `fleet-pull` runs each hour, so a machine that waits or did not answer tries again then.
    Report the line of each machine, and each machine that did not answer.
-7. Report these results with the others.
+7. Run `just deploy vX.Y.Z --dry-run`, then `just deploy vX.Y.Z`.
+   A published release holds only `ncly`, so this step builds the first-party providers of the tag once and installs them on each machine.
+   A machine whose build already contains the tag says `already newer`.
+   A line that says `failed` stops the cycle: report its cause.
+   A sleeping laptop says `unreachable`: run the same command again when it answers.
+8. Report these results with the others.

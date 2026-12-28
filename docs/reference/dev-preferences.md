@@ -64,6 +64,8 @@ For one branch, rebase onto `origin/main`, push with `--no-verify --force-with-l
 
 `just merge` does these steps for one rebased and pushed branch. It runs `just signoff` when the head has no green `signoff` status. Then it pushes the signed SHA to `main`. Then it updates the nicely clone on om1, mbp, and the Mini. On each machine, `just fleet-apply` then installs `ncly` and the first-party providers of that commit. A machine whose `ncly` comes from Homebrew alone gets no such install, like a user's machine. There, a release tag higher than that `ncly` makes `just fleet-apply` read the tap. It runs `brew upgrade` when the tap offers a higher release.
 
+`just deploy` installs a published release with its first-party providers on each fleet machine. Run it after each release, as [release-nicely](../../.agents/skills/release-nicely/SKILL.md) says.
+
 These pushes skip the pre-push `just test`, because `just signoff` checks that commit. `main` receives only that signed SHA, even when the branch moves later. An admin push bypasses the `signoff` ruleset, so never push the branch name to `main`. Every other push keeps the hook.
 
 For a stack, follow Land in `gh-stack` for a project that pushes its head to trunk, with these checks. Steps 2 and 7 skip the hook too, because `just signoff-layers` checks each layer:
