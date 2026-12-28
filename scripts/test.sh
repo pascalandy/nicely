@@ -50,6 +50,11 @@ fct_outside() {
 
 fct_go() {
 	local dir packages
+	# On macOS, competing process launches can exhaust the startup budget
+	# of cancellation scenarios before their workers write a marker.
+	if [[ "${OSTYPE}" == darwin* ]]; then
+		set -- -p=2 "$@"
+	fi
 	fct_outside . "${root_all[*]}" "${root_race[*]}"
 	go test "${packages[@]}" "$@"
 	# Their test kit builds ncly, whose source the test cache of the fixture never rechecks.
@@ -66,6 +71,10 @@ fct_race() {
 }
 
 fct_kit() {
+	# Each parallel kit case builds and runs a separate Go project.
+	if [[ "${OSTYPE}" == darwin* ]]; then
+		set -- -parallel=2 "$@"
+	fi
 	go test -race "${root_kit[@]}" "$@"
 }
 
