@@ -29,7 +29,8 @@ func command(dir string, env []string, name string, args ...string) ([]byte, err
 	return out, nil
 }
 
-// childEnv drops service keys, as runner.Environ does. Importing the SDK here would add its dependencies to the tools module.
+// childEnv drops service keys, as runner.Environ does.
+// Importing sdk/runner here would add about twenty modules to tools/go.sum.
 func childEnv(set []string) []string {
 	env := slices.DeleteFunc(os.Environ(), func(entry string) bool {
 		name, _, _ := strings.Cut(entry, "=")

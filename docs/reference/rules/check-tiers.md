@@ -43,9 +43,6 @@ Go impact on shared packages, providers with scenarios, or standalone fixtures s
 Deleted Go paths with surviving package ownership also select documentation readers for link checks.
 A provider's manifest, intake, live plan, catalogs, skill and saved sources select its package, the catalog rules and the tools tests.
 Tests in subpackages also read those inputs and test data from their parent directory.
-Go impact on shared packages, providers with scenarios, or standalone fixtures selects every covered Go package within the affected phases.
-Deleted Go paths with surviving package ownership also select documentation readers for link checks.
-A provider's manifest, intake, live plan, catalogs, skill and saved sources select its package, the catalog rules and the tools tests.
 A `.gitattributes` file that git lists in the working tree selects full checks in any folder, because it changes how git reads other files.
 Test data under a provider selects the Go package of its folder, with the same readers.
 The tool graph and the tool guide select the tools tests, which hold the offline record tests.
