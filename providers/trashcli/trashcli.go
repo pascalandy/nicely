@@ -44,11 +44,11 @@ func mapError(call provider.Call, path string, err error) contract.Outcome {
 	if errors.As(err, &wrapped) {
 		return wrapped.Outcome
 	}
-	shown := fields{"Path": provider.Display(path)}
+	shown := fields{"Path": provider.DisplayPath(path)}
 	var refused *client.PathError
 	if errors.As(err, &refused) {
 		if name, ok := pathMessages[refused.Code]; ok {
-			return provider.Fail(call, refused.Code, "trashcli.error."+name, "trashcli.hint."+name, fields{"Path": provider.Display(refused.Path)})
+			return provider.Fail(call, refused.Code, "trashcli.error."+name, "trashcli.hint."+name, fields{"Path": provider.DisplayPath(refused.Path)})
 		}
 	}
 	var usage *client.UsageError
@@ -69,7 +69,7 @@ func handlePut(ctx context.Context, call provider.Call) contract.Outcome {
 		return mapError(call, req.Path, err)
 	}
 	force, dryRun := call.Flags["force"] == "true", call.Flags["dry-run"] == "true"
-	shown := fields{"Path": provider.Display(req.Path)}
+	shown := fields{"Path": provider.DisplayPath(req.Path)}
 	data := fields{"path": req.Path, "missing": target == nil, "home_fallback": req.HomeFallback}
 	if target != nil {
 		data["kind"] = target.Kind()
@@ -101,7 +101,7 @@ func handlePut(ctx context.Context, call provider.Call) contract.Outcome {
 		return mapError(call, req.Path, err)
 	}
 	data["trash_folder"], data["trashed_path"], data["record_path"] = trashed.Folder, trashed.Path, trashed.Record
-	shown["Trashed"] = provider.Display(trashed.Path)
+	shown["Trashed"] = provider.DisplayPath(trashed.Path)
 	provider.PrintLine(call, call.Printer.T("trashcli.text.trashed", shown))
 	return contract.Outcome{Data: data}
 }
@@ -109,7 +109,7 @@ func handlePut(ctx context.Context, call provider.Call) contract.Outcome {
 // confirm asks a human in a terminal. It returns the refusal, or nil after a yes.
 func confirm(ctx context.Context, call provider.Call, path string) *contract.Outcome {
 	key := "trashcli.confirm.required"
-	shown := fields{"Path": provider.Display(path)}
+	shown := fields{"Path": provider.DisplayPath(path)}
 	if call.Mode == contract.Interactive {
 		yes, err := tui.Confirm(ctx, call.Stdin, call.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
 			Question: call.Printer.T("trashcli.confirm.question", shown),

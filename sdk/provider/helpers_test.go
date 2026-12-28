@@ -8,6 +8,17 @@ import (
 	"github.com/pascalandy/nicely/sdk/contract"
 )
 
+func TestDisplayPath(t *testing.T) {
+	prefix := strings.Repeat("é", 40)
+	suffix := strings.Repeat("a", 32) + "/one.txt"
+	if got := DisplayPath(prefix + "hidden" + suffix); got != `"`+prefix+"…"+suffix+`"` {
+		t.Fatal(got)
+	}
+	if got := DisplayPath("a\nb"); got != `"a\nb"` {
+		t.Fatal(got)
+	}
+}
+
 func TestPendingWriteAndDisplay(t *testing.T) {
 	link := PendingWrite(nil, false)
 	if len(link) != 1 || link[0].ID != "publication.link" || link[0].Message == "" {

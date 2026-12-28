@@ -49,7 +49,7 @@ func written(call provider.Call, data fields, w client.Written, note string) {
 	data["output"], data["bytes_written"] = w.Output, w.Bytes
 	data["ape_gain_left"], data["opus_header_gain_db"] = w.APEGain, w.HeaderGain
 	if w.APEGain {
-		say(call, "ape_left", fields{"Output": provider.Display(w.Output)})
+		say(call, "ape_left", fields{"Output": provider.DisplayPath(w.Output)})
 	}
 	if w.HeaderGain != 0 {
 		say(call, note, fields{"Gain": number(w.HeaderGain, 2)})
@@ -67,7 +67,7 @@ func handleTag(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	w := result.Files[0]
 	if call.Flags["dry-run"] == "true" {
-		say(call, "planned_tag", fields{"Input": provider.Display(w.Input), "Output": provider.Display(w.Output)})
+		say(call, "planned_tag", fields{"Input": provider.DisplayPath(w.Input), "Output": provider.DisplayPath(w.Output)})
 		return contract.Outcome{Data: fields{
 			"dry_run": true, "input": w.Input, "output": w.Output, "overwrite": w.Overwrite, "target_lufs": o.Loudness,
 			"pending_checks": provider.PendingWrite(call.Printer, w.Overwrite),
@@ -75,7 +75,7 @@ func handleTag(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	data := measured(call, w.Input, w.Level)
 	data["target_lufs"] = o.Loudness
-	say(call, "tagged", fields{"Output": provider.Display(w.Output)})
+	say(call, "tagged", fields{"Output": provider.DisplayPath(w.Output)})
 	written(call, data, w, "header_cleared")
 	return contract.Outcome{Data: data}
 }
@@ -86,7 +86,7 @@ func handleUntag(ctx context.Context, call provider.Call) contract.Outcome {
 		return *failed
 	}
 	w := result.Files[0]
-	shown := fields{"Input": provider.Display(w.Input), "Output": provider.Display(w.Output), "Total": w.Removed}
+	shown := fields{"Input": provider.DisplayPath(w.Input), "Output": provider.DisplayPath(w.Output), "Total": w.Removed}
 	if call.Flags["dry-run"] == "true" {
 		say(call, "planned_untag", shown)
 		return contract.Outcome{Data: fields{
@@ -112,7 +112,7 @@ func handleAlbumTag(ctx context.Context, call provider.Call) contract.Outcome {
 	if call.Flags["dry-run"] == "true" {
 		items := make([]contract.Item, len(result.Files))
 		for i, w := range result.Files {
-			say(call, "planned_tag", fields{"Input": provider.Display(w.Input), "Output": provider.Display(w.Output)})
+			say(call, "planned_tag", fields{"Input": provider.DisplayPath(w.Input), "Output": provider.DisplayPath(w.Output)})
 			items[i].Data = fields{"input": w.Input}
 		}
 		return contract.Outcome{Results: items, Data: fields{

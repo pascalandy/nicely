@@ -99,7 +99,7 @@ func TestDamagedEditInput(t *testing.T) {
 	in := put(t, t.TempDir(), "in.yaml", "a: 1\n")
 	fakeYQ(t, one, `echo "Error: bad file 'x/input/in.yaml': cut" >&2; exit 1`)
 	out, got := decide(t, call(t, "edit", []string{".", in}, force))
-	if got != (contract.Verdict{Lead: client.CodeInvalidInput, Exit: 2}) || !strings.Contains(out.Errors[0].Message, in) {
+	if got != (contract.Verdict{Lead: client.CodeInvalidInput, Exit: 2}) || !strings.Contains(out.Errors[0].Message, provider.DisplayPath(in)) {
 		t.Fatalf("got %+v: %+v", got, out.Errors)
 	}
 }

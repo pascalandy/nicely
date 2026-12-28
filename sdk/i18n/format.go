@@ -90,3 +90,12 @@ func Clip(value string) string {
 	}
 	return value
 }
+
+// ClipPath keeps both the start and the file name visible in long paths.
+func ClipPath(path string) string {
+	if Clip(path) == path {
+		return path
+	}
+	r := []rune(path)
+	return string(r[:clipLimit/2]) + "…" + string(r[len(r)-clipLimit/2:])
+}

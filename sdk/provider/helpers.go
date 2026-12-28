@@ -40,6 +40,9 @@ type PendingCheck struct {
 // Display clips and safely quotes untrusted paths or values for human text and errors.
 func Display(value string) string { return strconv.QuoteToGraphic(i18n.Clip(value)) }
 
+// DisplayPath quotes a file path, preserving its end when clipped.
+func DisplayPath(path string) string { return strconv.QuoteToGraphic(i18n.ClipPath(path)) }
+
 // PrintLine writes one human-facing status line when --json is off.
 func PrintLine(call Call, line string) {
 	if !call.JSON && call.Stdout != nil {

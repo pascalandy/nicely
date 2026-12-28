@@ -50,11 +50,11 @@ func mapError(call provider.Call, err error) contract.Outcome {
 	var file *client.FileError
 	if errors.As(err, &file) {
 		id := strings.ToLower(strings.TrimPrefix(string(file.Code), "RSGAIN_"))
-		return provider.Fail(call, file.Code, "rsgain.error."+id, "rsgain.hint."+id, fields{"Path": provider.Display(file.Path)})
+		return provider.Fail(call, file.Code, "rsgain.error."+id, "rsgain.hint."+id, fields{"Path": provider.DisplayPath(file.Path)})
 	}
 	var overwrite *client.OverwriteError
 	if errors.As(err, &overwrite) {
-		return provider.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": provider.Display(overwrite.Path)})
+		return provider.Fail(call, contract.ConfirmationRequired, "confirm.required", "confirm.hint", fields{"Path": provider.DisplayPath(overwrite.Path)})
 	}
 	var usage *client.UsageError
 	if errors.As(err, &usage) {
@@ -87,7 +87,7 @@ func measured(call provider.Call, input string, l client.Level) fields {
 		"input": input, "loudness_lufs": nil, "gain_db": l.Gain, "peak": l.Peak,
 		"measurable": l.Measurable, "clipping_adjusted": l.Clipping,
 	}
-	shown := fields{"Input": provider.Display(input)}
+	shown := fields{"Input": provider.DisplayPath(input)}
 	if !l.Measurable {
 		say(call, "silent", shown)
 		return data

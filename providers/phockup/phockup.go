@@ -37,7 +37,7 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		data["pending_checks"] = []provider.PendingCheck{{ID: "publication.rename-noreplace", Message: call.Printer.T("phockup.pending")}}
 	}
 	for _, c := range copies {
-		provider.PrintLine(call, call.Printer.T("phockup.line", fields{"From": provider.Display(c.Source), "To": provider.Display(c.Destination)}))
+		provider.PrintLine(call, call.Printer.T("phockup.line", fields{"From": provider.DisplayPath(c.Source), "To": provider.DisplayPath(c.Destination)}))
 	}
 	provider.PrintLine(call, call.Printer.T("phockup.count", fields{"Total": len(copies)}))
 	return contract.Outcome{Data: data}

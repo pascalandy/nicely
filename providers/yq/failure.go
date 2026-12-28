@@ -13,7 +13,7 @@ func fail(call provider.Call, err error) contract.Outcome {
 	answer := func(code contract.Code, id string, data fields) contract.Outcome {
 		return provider.Fail(call, code, "yq.error."+id, "yq.hint."+id, data)
 	}
-	path := func(p string) fields { return fields{"Path": provider.Display(p)} }
+	path := func(p string) fields { return fields{"Path": provider.DisplayPath(p)} }
 	detail := func(d string) fields { return fields{"Detail": provider.Display(d)} }
 	var (
 		wrapped     *client.WrapOutcomeError
