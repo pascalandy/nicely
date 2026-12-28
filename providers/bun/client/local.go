@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
@@ -81,7 +82,7 @@ func cleanPath(path string) string {
 	if err != nil {
 		return ""
 	}
-	return abs
+	return platform.SystemPath(abs)
 }
 
 func plainDir(path string) bool {

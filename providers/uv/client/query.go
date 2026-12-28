@@ -103,6 +103,7 @@ func localDirectory(path string) (string, bool) {
 	if err != nil || abs == "/" {
 		return "", false
 	}
+	abs = platform.SystemPath(abs)
 	real, err := filepath.EvalSymlinks(abs)
 	st, statErr := os.Stat(abs)
 	return abs, err == nil && real == abs && statErr == nil && st.IsDir()
