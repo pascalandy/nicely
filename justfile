@@ -20,6 +20,7 @@ status:
 
 # Optional, because some tests copy this file alone
 import? 'scripts/docs.just'
+import? 'scripts/release.just'
 
 # Build ncly into $XDG_BIN_HOME or ~/.local/bin and the first-party providers into Nicely's data folder, or only the given names, such as ncly agent
 [positional-arguments]
@@ -184,22 +185,6 @@ release-lint:
     shfmt -d scripts/*.sh .agents/skills/*/scripts/*.sh
     {{ go-tools }} actionlint
     {{ go-tools }} actionlint template/.github/workflows/check.yml
-
-# Build and inspect a local release without publishing
-[group('checks')]
-release-check version:
-    bash scripts/release-check.sh {{ quote(version) }}
-
-# Write one version's GitHub release notes from the previous tag to HEAD
-[group('release')]
-[positional-arguments]
-changelog version previous="":
-    @exec bash scripts/changelog.sh "$@"
-
-# Check a published release and the formula of the Homebrew tap, without changing either
-[group('checks')]
-release-verify version:
-    bash scripts/release-verify.sh {{ quote(version) }}
 
 # Fail when go.mod or tools/go.mod needs tidying
 [group('checks')]
