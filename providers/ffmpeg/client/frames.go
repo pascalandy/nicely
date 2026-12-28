@@ -33,7 +33,7 @@ func (c *Client) writeFrames(ctx context.Context, w writeInvocation) (WriteResul
 		return WriteResult{}, err
 	}
 	result.Output = pattern
-	entries, err := os.ReadDir(stage)
+	entries, err := platform.StageEntries(stage)
 	if err != nil {
 		return WriteResult{}, err
 	}

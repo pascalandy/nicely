@@ -2,9 +2,11 @@ package platform
 
 import (
 	"errors"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 )
 
@@ -40,6 +42,42 @@ func OutputEntries(dir string) (*OutputListing, error) {
 		l.files[l.path(e.Name())] = info
 	}
 	return l, nil
+}
+
+// StageEntries lists the files that a tool wrote in a private folder. On a volume without extended attributes,
+// such as exFAT, macOS keeps those of "name" in a "._name" file that the tool never wrote. It is left out.
+func StageEntries(dir string) ([]fs.DirEntry, error) {
+	return stageEntries(dir, addsCompanions)
+}
+
+func stageEntries(dir string, companions func(string) bool) ([]fs.DirEntry, error) {
+	entries, err := os.ReadDir(dir)
+	if err != nil || !companions(dir) {
+		return entries, err
+	}
+	names := make(map[string]bool, len(entries))
+	for _, e := range entries {
+		names[e.Name()] = true
+	}
+	// A companion needs its file beside it and the AppleDouble signature. Any other "._name" stays listed.
+	return slices.DeleteFunc(entries, func(e fs.DirEntry) bool {
+		name, ok := strings.CutPrefix(e.Name(), "._")
+		return ok && names[name] && e.Type().IsRegular() && isAppleDouble(strings.TrimSuffix(dir, "/")+"/"+e.Name())
+	}), nil
+}
+
+// macOS starts each companion with the signature, version 2, its own name, then two entries, the Finder information first.
+const companionHeader = "\x00\x05\x16\x07\x00\x02\x00\x00Mac OS X        \x00\x02\x00\x00\x00\x09"
+
+func isAppleDouble(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = f.Close() }()
+	header := make([]byte, len(companionHeader))
+	_, err = io.ReadFull(f, header)
+	return err == nil && string(header) == companionHeader
 }
 
 // Keep dir as written. Join would clean symlink/.. into another folder.

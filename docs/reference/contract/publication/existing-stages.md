@@ -11,10 +11,11 @@ Set `Before` to the original file information, or nil for an absent destination 
 For new files, backups and restores, try exclusive rename, then a hard link.
 If neither operation is supported, reserve the name with `O_CREATE|O_EXCL`.
 Replace or clean up only an unchanged empty reservation. An earlier creator wins.
-A kill can leave an empty file. A writer can intervene after the final check before rename or cleanup.
+A kill, or a failed check or cleanup, can leave an empty file. A writer can intervene after the final check before rename or cleanup.
 On macOS exFAT, another empty file can have the same inode number and metadata as the reservation.
 The scenario guard cannot identify reservations. It rejects a bare `rename` declaration for creation.
-Only `platform.PublishStaged` may use this fallback, which the SDK tests directly.
+Only `platform.PublishStaged` and `platform.FileOutput` may use this fallback, which the SDK tests directly.
+List a stage with `platform.StageEntries`. It leaves out the `._name` files that macOS adds on a volume other than APFS or HFS+, such as exFAT.
 A replacement requires the same file and unchanged metadata including change time.
 Refresh hard links immediately after moving an original.
 An edit preserving size and modification time between that move and the refresh can escape detection.

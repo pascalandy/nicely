@@ -4,13 +4,28 @@ import (
 	"errors"
 	"io/fs"
 	"os"
+
+	"golang.org/x/sys/unix"
 )
+
+// noHardLinks reports a filesystem without hard links. vfat and FUSE without a link operation report EPERM.
+// Exclusive creation still checks directory permissions.
+func noHardLinks(err error) bool {
+	return errors.Is(err, unix.EPERM) || errors.Is(err, unix.ENOTSUP) || errors.Is(err, unix.EOPNOTSUPP) || errors.Is(err, unix.ENOSYS)
+}
 
 // moveReserved is for filesystems without exclusive rename or hard links.
 // Unlike the check followed by rename in COR-104-T7, O_EXCL claims the name
 // atomically. Only our unchanged, empty reservation may be replaced or removed.
 func (m stageMoves) moveReserved(from, to string) error {
-	file, err := os.OpenFile(to, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	create, discard := m.create, m.discard
+	if create == nil {
+		create = os.OpenFile
+	}
+	if discard == nil {
+		discard = os.Remove
+	}
+	file, err := create(to, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
 	if err != nil {
 		return err
 	}
@@ -34,7 +49,7 @@ func (m stageMoves) moveReserved(from, to string) error {
 		if checkErr := m.checkReservation(to, before); checkErr != nil {
 			return errors.Join(err, checkErr)
 		}
-		err = errors.Join(err, os.Remove(to))
+		err = errors.Join(err, discard(to))
 	}
 	return err
 }
@@ -45,6 +60,9 @@ func (m stageMoves) checkReservation(path string, before fs.FileInfo) error {
 		lstat = os.Lstat
 	}
 	now, err := lstat(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return ErrOutputChanged // another program removed it
+	}
 	if err != nil {
 		return &os.PathError{Op: "inspect reservation left at", Path: path, Err: err}
 	}

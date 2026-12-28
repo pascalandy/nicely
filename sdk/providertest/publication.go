@@ -23,7 +23,7 @@ var (
 
 // The operations that publish a file. Each is also an ability that the file
 // system of the destination needs. A create cannot declare a replacing rename.
-// The SDK tests the reserved fallback of platform.PublishStaged separately.
+// The SDK tests the reserved fallback of platform.PublishStaged and platform.FileOutput separately.
 var operations = []string{"link", "rename-noreplace", "rename"}
 
 // A publication is one row of the first table: one mode of one command.

@@ -74,7 +74,7 @@ func (k *kit) publicationRow(cells []string, line int) (publication, []string) {
 		case !slices.Contains(operations, op):
 			add("the operation `%s` is unknown. Fix: name %s", op, strings.Join(operations, ", "))
 		case op == "rename" && p.mode == "create":
-			add("the mode create publishes with `rename`, which cannot prove ownership of a reservation. Fix: declare `link` or `rename-noreplace`. Only platform.PublishStaged may use a reserved fallback")
+			add("the mode create publishes with `rename`, which cannot prove ownership of a reservation. Fix: declare `link` or `rename-noreplace`. Only platform.PublishStaged and platform.FileOutput may use a reserved fallback")
 		}
 	}
 	if p.dryRun != "checks" && p.dryRun != "pending" {

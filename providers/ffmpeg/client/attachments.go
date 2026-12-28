@@ -184,7 +184,7 @@ func (c *Client) AttachmentExtractAll(ctx context.Context, req AttachmentExtract
 	}); err != nil {
 		return WriteResult{}, err
 	}
-	entries, err := os.ReadDir(tmpDir)
+	entries, err := platform.StageEntries(tmpDir)
 	if err != nil {
 		return WriteResult{}, &RuntimeError{Reason: "could not read extracted attachments"}
 	}

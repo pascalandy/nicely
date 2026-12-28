@@ -78,6 +78,10 @@ func (o FileOutput) Publish(produce func(string) error, verify func(io.Reader) e
 
 // PublishContext extends Publish to the request's prepared destinations and cancellation.
 func (o FileOutput) PublishContext(ctx context.Context, produce func(string) error, verify func(io.Reader) error) (int64, error) {
+	return o.publish(ctx, produce, verify, rootMoves)
+}
+
+func (o FileOutput) publish(ctx context.Context, produce func(string) error, verify func(io.Reader) error, moves func(*os.Root) stageMoves) (int64, error) {
 	if produce == nil || verify == nil {
 		return 0, fs.ErrInvalid
 	}
@@ -125,15 +129,44 @@ func (o FileOutput) PublishContext(ctx context.Context, produce func(string) err
 		}
 		err = root.Rename(copyName, name)
 	} else {
-		err = root.Link(copyName, name)
-		if o.Replace && errors.Is(err, fs.ErrExist) {
-			return 0, &os.PathError{Op: "publish", Path: o.Path, Err: ErrOutputChanged}
-		}
+		err = o.publishNew(moves(root), copyName, name)
 	}
 	if err != nil {
 		return 0, err
 	}
 	return size, nil
+}
+
+// rootMoves keeps every step inside root, so a renamed parent cannot redirect the output.
+func rootMoves(root *os.Root) stageMoves {
+	return stageMoves{link: root.Link, lstat: root.Lstat, replace: root.Rename, discard: root.Remove, create: root.OpenFile}
+}
+
+// publishNew never replaces a file of another program. Without hard links, as on exFAT, it reserves the name first.
+func (o FileOutput) publishNew(moves stageMoves, from, to string) error {
+	err := moves.link(from, to)
+	if noHardLinks(err) {
+		// The refusal of the link is expected here. Joined to a later error, its EPERM would look like a denied permission.
+		if err = moves.moveReserved(from, to); err != nil && !errors.Is(err, fs.ErrExist) && !errors.Is(err, ErrOutputChanged) {
+			return &os.PathError{Op: "publish", Path: o.Path, Err: err}
+		}
+	}
+	if errors.Is(err, fs.ErrExist) || errors.Is(err, ErrOutputChanged) {
+		return o.conflict(err)
+	}
+	return err
+}
+
+// conflict names a competing create as the caller expects it. A write into the reservation is one too.
+func (o FileOutput) conflict(err error) error {
+	cause := fs.ErrExist
+	if o.Replace {
+		cause = ErrOutputChanged
+	}
+	if errors.Is(err, cause) {
+		cause = err
+	}
+	return &os.PathError{Op: "publish", Path: o.Path, Err: cause}
 }
 
 // AfterReplace gives the information to compare path with, once the caller replaced another file.

@@ -27,7 +27,7 @@ These are the operations:
 |---|---|
 | `link` | Makes a hard link, which fails on an existing file |
 | `rename-noreplace` | Renames, and refuses to replace a file, such as `renameat2` with `RENAME_NOREPLACE` on Linux, or `renamex_np` with `RENAME_EXCL` on macOS |
-| `rename` | Replaces a file. A create may replace only its own exclusive reservation through `platform.PublishStaged` |
+| `rename` | Replaces a file. A create may replace only its own exclusive reservation through `platform.PublishStaged` or `platform.FileOutput` |
 
 With `pending`, the dry-run answer lists `publication.<operation>` in `pending_checks` for each operation, such as `publication.link`.
 An item is that string, or an object whose `id` is that string.
@@ -82,7 +82,7 @@ The producer must finish all writes before returning. A missing, empty or nonreg
 The SDK gives the verifier a reader over a private copy.
 Allow space for both files during verification. The verifier must consume every byte and check the result against the request.
 Validate any remaining bytes after decoding, including permitted whitespace. A signature alone cannot prove valid content.
-`FileOutput` renames authorized replacements. New files still require a hard link and fail on exFAT.
+`FileOutput` renames authorized replacements. For a new file, it tries a hard link, then reserves the name as [Existing stages](publication/existing-stages.md) describes. exFAT needs the reservation.
 A new file takes its permissions from the process umask. Replacement preserves the old file's permission bits.
 The SDK rejects a nonregular destination with `fs.ErrInvalid`. A competing create without permission to replace returns `fs.ErrExist`.
 With permission, a detected conflict returns `platform.ErrOutputChanged`. Do not request confirmation again.
@@ -93,7 +93,7 @@ A write in place is thus a conflict. So is a `touch`, a new hard link, or a new 
 Another writer can still change that path between the check and rename. A program that keeps the old file open can also write to it later.
 Some writes can stay invisible to the check: through a memory map, or from another machine on a network file system.
 So can a write of the same size where the file system has coarse times or no change time, such as FAT.
-Before publication, failure leaves the destination untouched. The SDK removes its stage.
+Before publication, failure leaves the destination untouched. A kill, or a failed check or cleanup, can leave the empty file of a reservation. The SDK removes its stage.
 
 ## Existing stages
 

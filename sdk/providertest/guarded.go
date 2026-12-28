@@ -146,7 +146,7 @@ func checkCommit(ts *testscript.TestScript, name string, r guardReport, row publ
 		}
 		why := ""
 		if row.mode == "create" && op == "rename" {
-			why = " Only platform.PublishStaged may rename over an exclusive reservation. This guard cannot verify a reservation."
+			why = " Only platform.PublishStaged and platform.FileOutput may rename over an exclusive reservation. This guard cannot verify a reservation."
 		}
 		ts.Fatalf("%s: the run published %s with `%s`, which the %s mode of `ncly %s` does not declare.%s Fix: publish with %s, or fail", name, destination, op, row.mode, row.path, why, strings.Join(row.operations, " or "))
 	}

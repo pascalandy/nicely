@@ -75,6 +75,8 @@ type stageMoves struct {
 	rename, link func(string, string) error
 	replace      func(string, string) error
 	remove       func(string) error
+	discard      func(string) error
+	create       func(string, int, os.FileMode) (*os.File, error)
 	prepared     *preparedOutputs
 }
 
@@ -106,8 +108,7 @@ func (m stageMoves) moveNew(from, to string) error {
 			}
 			return nil
 		}
-		// vfat and FUSE without a link operation report EPERM. Exclusive creation still checks directory permissions.
-		if errors.Is(err, unix.EPERM) || errors.Is(err, unix.ENOTSUP) || errors.Is(err, unix.EOPNOTSUPP) || errors.Is(err, unix.ENOSYS) {
+		if noHardLinks(err) {
 			linkErr := err
 			if err = m.moveReserved(from, to); err == nil {
 				return nil

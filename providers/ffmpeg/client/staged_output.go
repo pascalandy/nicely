@@ -159,7 +159,7 @@ func publishSet(ctx context.Context, files []platform.StagedFile, outputs ...*st
 		if s == nil {
 			continue
 		}
-		entries, err := os.ReadDir(s.stageDir)
+		entries, err := platform.StageEntries(s.stageDir)
 		if err != nil {
 			return &RuntimeError{Reason: "could not inspect ffmpeg staging directory"}
 		}
