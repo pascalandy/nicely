@@ -134,7 +134,8 @@ func ValidateOutputDir(path, field string) error {
 
 // ValidateDistinctPaths refuses writing directly over an input file.
 func ValidateDistinctPaths(input, output, field string) error {
-	if input == "" || output == "" || IsURL(input) {
+	input = localInput(input)
+	if input == "" || output == "" {
 		return nil
 	}
 	inInfo, err := os.Stat(input)

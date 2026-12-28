@@ -168,10 +168,7 @@ func MatchesFrameOutput(name, format string) bool {
 
 // ExistingFrames reports possible replacements, excluding the input itself.
 func ExistingFrames(dir, input, format string, limit *int) ([]string, error) {
-	if IsURL(input) {
-		input = ""
-	}
-	return platform.ExistingFrames(dir, input, "", "."+frameExtension(format), 8, limit)
+	return platform.ExistingFrames(dir, localInput(input), "", "."+frameExtension(format), 8, limit)
 }
 
 func (c *Client) ExtractFrames(ctx context.Context, req FrameExtractReq) (FrameExtractResult, error) {
