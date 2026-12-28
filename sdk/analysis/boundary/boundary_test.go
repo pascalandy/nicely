@@ -48,6 +48,7 @@ func TestSDKEnvironmentInputs(t *testing.T) {
 		{sdk + "platform.PrepareOutputs", 1},               // files
 		{sdk + "platform.PrepareOutputs", 2},               // folders
 		{sdk + "providerrepo.Test", 0},                     // go test arguments
+		{sdk + "providertest.RequiresAll", 3},              // required result items
 		{sdk + "providertest.Refuses", 4},                  // paths
 		{"(*" + sdk + "providertest.Coverage).Observe", 0}, // command words
 		{sdk + "runner.Environ", 0},                        // filtered before use

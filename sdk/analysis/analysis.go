@@ -17,8 +17,10 @@ import (
 
 	"github.com/pascalandy/nicely/sdk/analysis/boundary"
 	"github.com/pascalandy/nicely/sdk/analysis/callerenv"
+	"github.com/pascalandy/nicely/sdk/analysis/fileidentity"
 	"github.com/pascalandy/nicely/sdk/analysis/markdownreader"
 	"github.com/pascalandy/nicely/sdk/analysis/sharedstream"
+	"github.com/pascalandy/nicely/sdk/analysis/stagedreplace"
 	goanalysis "golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/unitchecker"
 )
@@ -27,8 +29,10 @@ import (
 var Analyzers = []*goanalysis.Analyzer{
 	boundary.Analyzer,
 	callerenv.Analyzer,
+	fileidentity.Analyzer,
 	markdownreader.Analyzer,
 	sharedstream.Analyzer,
+	stagedreplace.Analyzer,
 }
 
 // Main serves go vet -vettool, which gives one package to each call. It

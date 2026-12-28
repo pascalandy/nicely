@@ -26,6 +26,8 @@ It skips each `_test.go` file, because a test can do on purpose what the rule re
 | `callerenv` | `os.Environ` or `syscall.Environ` in `sdk/providerrepo`, `sdk/providertest`, `sdk/verification`, and their child packages, outside the exact allowed readers below | An [owned run](owned-runs.md) | The parent of 09809608 |
 | `sharedstream` | Two different writers for the `Stdout` and `Stderr` of one `exec.Cmd` or `runner.Program` that reach the same destination, unless it is an `*os.File` or `io.Discard` | One writer value for both streams | #564, at b01764a0 |
 | `boundary` | Raw `os.Environ` or `syscall.Environ` assigned to a child, or the path patterns below | Filter with `runner.Environ`. Preserve link and parent components until lookup | 05fe4802a, 045c142b0, 2c1b5b428 |
+| `fileidentity` | File identity combined with metadata, or size combined with modification time | `platform.Unchanged` | The parents of e4850ca0a and d442a7fd4 |
+| `stagedreplace` | A provider rename that can replace a user file without a reason | `platform.FileOutput` or `platform.PublishStaged` | FFmpeg and QPDF at d97f0be6a |
 
 **boundary.** The environment check reads direct assignments and keyed literals of `exec.Cmd`, `runner.Program` and `verification.Options`.
 It checks the environment argument of `runner.CheckProgram`, which passes that environment to the version probe.
@@ -88,6 +90,8 @@ The rule follows no writer variable, so `w := io.MultiWriter(&b, log)` then `Std
 
 `sdk/runner` gives `io.Discard` the null device, as it gives `nil`, so no descendant holds a pipe that nobody reads.
 The rule `runnerdiscard` of COR-104-T2 refused `io.Discard` until then, and a provider at an older pin still runs it.
+
+**fileidentity** and **stagedreplace.** See [Analyzers of file replacement](analyzers/file-replacement.md).
 
 ## Add a rule
 

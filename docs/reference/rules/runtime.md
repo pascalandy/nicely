@@ -1,7 +1,7 @@
 # Platform, record, runner, tui, wrap, and analysis
 
 This part of the [core rule index](README.md) holds S27 to S51, the rules of SDK package comments.
-It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], S70 of the [runner phases][runner-model], and S73 of [Analyzers][analyzers].
+It also holds S68 of [Cancellation][programs], S69, F01 and F02 of [Analyzers][analyzers], S70 of the [runner phases][runner-model], and S73 of [Analyzers][analyzers].
 
 | ID | Rule | Source | Enforced by |
 |---|---|---|---|
@@ -32,6 +32,8 @@ It also holds S68 of [Cancellation][programs], S69 of [Analyzers][analyzers], S7
 | S51 | Add an analyzer as a package listed in Analyzers, with cases that fail first on its past mistake | [analysis.go][analysis] | Prose only |
 | S68 | The host reserves the last 2 seconds of its 15-second cancellation budget for handler cleanup, after force-stopping descendants, including cleanup children. The final deadline still kills an unresponsive handler | [Cancellation][programs] | [runner cleanup][cleanup], [host dispatch][dispatch], [staged cleanup scenario][staged-test], [real-host stress driver][staged-stress], [stubborn handler control][cancel-stubborn] |
 | S69 | Give both streams of one child one writer, or share only *os.File or io.Discard, so two goroutines never race | [Analyzers][analyzers] | [sharedstream test][sharedstream-test], [template recipes test][template-recipes-test], partial: no writer-variable flow |
+| F01 | Compare file observations with the change time before replacement | [Analyzers][analyzers] | [fileidentity](../../../sdk/analysis/fileidentity/fileidentity.go), [tests](../../../sdk/analysis/fileidentity/fileidentity_test.go), partial: review intentional metadata changes |
+| F02 | Check a destination before replacing it | [Publication](../contract/publication.md#existing-stages) | [Publication](../../../sdk/platform/staged.go), [test](../../../sdk/platform/staged_test.go), [analyzer](../../../sdk/analysis/stagedreplace/stagedreplace.go), [cases](../../../sdk/analysis/stagedreplace/stagedreplace_test.go), partial: review exceptions |
 | S70 | Run ends a program only through the moves of `next` in phases.go. That table alone decides how an end of ctx, the limit, or the exit ends the program | [phases.go][phases] | [phases test][phases-test], [runner phases model][runner-model] |
 | S73 | Reject raw child and probe environments, inconsistent path splitting, cleaned split directories and walks with an appended slash | [Analyzers][analyzers] | [Boundary analyzer](../../../sdk/analysis/boundary/boundary.go), [cases](../../../sdk/analysis/boundary/boundary_test.go) |
 
