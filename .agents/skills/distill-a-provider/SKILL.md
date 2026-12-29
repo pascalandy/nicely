@@ -38,12 +38,13 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
 1. **Access, target, and identity.** Separate the requested name, public name, and executable (for example `ImageMagick`, `imagemagick`, `magick`).
    Check tools, access, and disposable targets with `.agents/skills/distill-a-provider/prerequisites.md`.
    Apply `docs/reference/contract/distillation-attempts.md` before any effect. Refuse `new` on an existing provider.
-   For a restart, run `just distill start <tool> --mode restart --workspace <dir>` without new input or grants, then run `just distill status`.
+   For a restart, run `just distill start <tool> --mode restart --workspace <dir>` without new input or grants. Then run `just distill status <tool> --workspace <dir>`.
    Done when the identity, disposable target, and explicit grants are clear.
 
 2. **Machine contract and intake.** Inspect CLI help, manuals, structured outputs, and exits, or API schemas and docs.
    Use only free, side-effect-free experiments. Check `.agents/skills/distill-a-provider/gaps.md`.
    Stage `intake.toml` and saved sources in a separate input folder outside `providers/`. Follow `docs/reference/contract/build-records.md`.
+   Record inherited option variables under `[[env_vars]]` and removed safeguards under `[[disabled_protections]]`.
    Done when every sourced fact cites a saved source and revision, and gaps or unknowns are recorded.
 
 3. **Scope and attempt start.** Follow `docs/reference/contract/distillation-records.md` and inspect `providers/gzip/intake.toml`, `providers/gzip/inventory.toml`, `providers/gzip/selection.toml`, and `providers/gzip/progress.toml` as a compact working example.
@@ -58,6 +59,7 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
    Use explicit `--mode extend` or `--mode refresh` for an existing provider. For upstream updates, follow `.agents/skills/distill-a-provider/refresh.md`.
    Copy `intake.toml`, saved sources, `inventory.toml`, `selection.toml`, and the generated `selection.sha256` into `providers/<tool>/`.
    Create `providers/<tool>/progress.toml` and workspace `records/progress.toml` per `.agents/skills/distill-a-provider/progress.md`.
+   Validate `intake.toml` and the copied records in `providers/<tool>/` with `just distill verify --offline <tool>`.
    Done when `just distill status <tool> --workspace <dir>` matches the request, selection, and grants.
 
 4. **Typed client and error map.** Follow `.agents/skills/distill-a-provider/rules.md`.
@@ -66,12 +68,12 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
    Done when each mapping cites evidence and a safe read or documented free probe succeeds.
 
 5. **Manifest, commands, and offline tests.** Build in `providers/<tool>/` with `domain = "<tool>"` and no `name`.
-   Prefix own codes with `<TOOL>_`. Declare effects, result schemas, programs, and required keys.
+   Prefix own codes with `<TOOL>_`. Declare effects, typed `minimum`/`maximum` bounds, complete result and dry-run schemas, programs, and required keys.
    Follow `.agents/skills/distill-a-provider/effects.md` for writes, billing, and async jobs. Provide `--dry-run` with `pending_checks` for writes and billing.
    Put localized messages in `locales/en.toml`, teach when to use commands in `skill/SKILL.md`, and print localized stdout without `--json`.
    Verify prerequisites in both modes (`PREREQ_MISSING`, exit 78 when absent).
    Run offline Go tests (`provider.Check`, `providertest.Refuses`, `providertest.Cancels`) with and without required programs on `PATH`.
-   Check `ncly describe <tool> --json`, `ncly doctor <tool> --json`, and `ncly skill view <tool>` in the isolated workspace.
+   Check `ncly describe <tool> <command> --json`, `ncly doctor <tool> --json`, and `ncly skill view <tool>` in the isolated workspace.
    Done when offline tests pass in both environments and implemented jobs are recorded in `progress.toml`.
 
 6. **Registrations and real-tool verification.** Update `docs/tool-graph/graph.toml` (`status = "distilled"`, `provider = "<tool>"`).
@@ -80,8 +82,9 @@ Nicely never orchestrates models, review rounds, or pull requests. The user or h
    For a new theme only, link the page from the body of `skills/use-nicely/SKILL.md`. Keep the description unchanged.
    Run `just check` offline and `just distill verify --offline <tool>`. Fix any failure before real-tool checks.
    Commit `providers/<tool>/live.json` with assertions for every selected job, refusal, and dry run, per `docs/reference/contract/distillation-live.md`.
-   Run `just distill verify <tool> --workspace <dir>` (when workspace `live.json` is omitted, it defaults `Build.Revision` from `HEAD`, `Build.Package` from `./providers/<tool>/cmd/ncly-<tool>`, and `Program` from `PATH`). Mark verified jobs `tested` with `tool_version` and `evidence` in both progress files, commit, and rerun `just distill verify <tool> --workspace <dir>` until exit 0 and `ready: true`.
-   Done when `just distill verify` returns `ready: true`, `just distill status` reports `phase: "ready"`, and `target/` is empty.
+   Use `Equal` for structured read outputs and `SHA256` for written file bytes.
+   Run `just distill verify <tool> --workspace <dir>`. Mark verified jobs `tested` with `tool_version` and stable `evidence` (`live.json#<job>`) in both progress files, commit, and rerun until `ready: true`.
+   Done when `just distill verify <tool> --workspace <dir>` returns `ready: true` and `target/` is empty. Confirm `just distill status <tool> --workspace <dir>` reports `phase: "ready"`.
 
 7. **Report and optional review.** If the user asks for an independent review, the reviewer follows `.agents/skills/distill-a-provider/review.md` on the verified commit.
    Only after `ready: true`, execute explicitly granted delivery actions (`permanent_install`, `publication`) once at their exact destinations.

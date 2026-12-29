@@ -43,14 +43,18 @@ modes = { dry_run = true }
 requires = { bins = ["avifenc", "avifdec"] }
 args = [{ name = "input", required = true, summary = "avifenc.input" }, { name = "output", required = true, summary = "avifenc.output" }]
 flags = [
-  { name = "quality", shorthand = "q", value = "number", type = "integer", default = 60, summary = "avifenc.quality" },
-  { name = "alpha-quality", value = "number", type = "integer", default = 60, summary = "avifenc.alpha-quality" },
-  { name = "speed", shorthand = "s", value = "number", type = "integer", default = 6, summary = "avifenc.speed" },
+  { name = "quality", shorthand = "q", value = "number", type = "integer", minimum = 0, maximum = 100, default = 60, summary = "avifenc.quality" },
+  { name = "alpha-quality", value = "number", type = "integer", minimum = 0, maximum = 100, default = 60, summary = "avifenc.alpha-quality" },
+  { name = "speed", shorthand = "s", value = "number", type = "integer", minimum = 0, maximum = 10, default = 6, summary = "avifenc.speed" },
   { name = "lossless", shorthand = "l", summary = "avifenc.lossless" },
   { name = "depth", shorthand = "d", value = "bits", type = "integer", values = ["8", "10", "12"], summary = "avifenc.depth" },
   { name = "yuv", shorthand = "y", value = "format", values = ["auto", "444", "422", "420", "400"], summary = "avifenc.yuv" },
-  { name = "target-size", value = "bytes", type = "integer", summary = "avifenc.target-size" },
+  { name = "target-size", value = "bytes", type = "integer", minimum = 1, summary = "avifenc.target-size" },
   { name = "force", summary = "avifenc.force" },
+]
+flag_groups = [
+  { flags = ["target-size", "quality"], max = 1 },
+  { flags = ["target-size", "alpha-quality"], max = 1 },
 ]
 [commands.result.schema]
 type = "object"

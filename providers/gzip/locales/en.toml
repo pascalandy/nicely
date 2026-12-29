@@ -64,6 +64,10 @@ other = "Decompressed {{.Input}} to {{.Output}} ({{.Size}})."
 description = "Human output for decompress dry run"
 other = "Planned decompression of {{.Input}} to {{.Output}}."
 
+["gzip.pending.archive_integrity"]
+description = "Dry-run pending check noting that gzip archive integrity is checked during decompression"
+other = "Archive integrity and decompressed content are verified only when decompression runs."
+
 ["gzip.text.test_ok"]
 description = "Human output when archive integrity check passes"
 other = "Verified gzip archive {{.Input}}."

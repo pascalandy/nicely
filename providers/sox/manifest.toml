@@ -939,6 +939,10 @@ damaged = { type = "boolean" }
 amplitude = { type = "object" }
 overall = { type = "object" }
 per_channel = { type = "array", minItems = 1, items = { type = "object" } }
+rough_frequency = { type = "number", minimum = 0 }
+integrated_lufs = { type = "number" }
+momentary_lufs = { type = "number" }
+short_term_lufs = { type = "number" }
 
 [[commands]]
 path = "sox play"

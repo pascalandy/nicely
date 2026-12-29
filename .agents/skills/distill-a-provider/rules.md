@@ -8,6 +8,7 @@ Read the section needed for the current step.
 - Keep `sdk/runner` and `sdk/wrap` imports inside `providers/<tool>/client/`. Check required programs there before planning or executing a command
 - Use `wrap.Check(ctx, call, program)` to verify prerequisites without requesting keys. Pass `Manifest` on `wrap.Program` when direct handler tests omit `call.Requirement(name)`. Set `Stdout` on `wrap.Program` to stream large outputs directly into staging files without hitting the capture limit
 - Check the tool's manual for inherited option environment variables (such as `XZ_OPT` or `XZ_DEFAULTS`). Clear them via `Program.Env` so user shell defaults cannot bypass checks or alter output
+- Record those inherited option variables under `[[env_vars]]` in `intake.toml`. Document any removed upstream safeguard under `[[disabled_protections]]`
 - Use `sdk/platform` input helpers in the client: `CheckRegularInput` (FIFO-safe regular file check), `CheckDistinctPaths` (`ErrSamePath` alias rejection), and `FileArg` (leading-dash protection)
 - The wire contract is the manifest sidecar, the catalog in `locales/`, the variables such as `NCLY_JSON` and `NCLY_NO_INPUT`, and the answer envelope
 - The exit codes of the wire contract are 0, 1, 2, 75, 78, 130, and 143. `docs/reference/contract/providers.md` links each rule
@@ -32,7 +33,7 @@ A provider has no `spec.md`. So the `id` of an `unknown` fact of the intake hold
 - Each code has one exit, as `docs/reference/contract/error-codes.md` defines
 - Use a core code when its meaning fits, such as `AUTH_REJECTED`, `PREREQ_MISSING`, or `USAGE_INVALID`. An invalid input of a wrapped program can also take an own code with exit 2. Declare each own code in `[[errors]]`. Give different codes to refusals that need different fixes, such as an invalid input and an occupied output, unless the contract gives both one code
 - Keep the stderr patterns in one table. Cite the saved source for each pattern. Test an unmatched failure as `RUNTIME` with exit 1
-- A hint names what the user changes. When the intake gives the valid range or format of an input, check it before the call, and name it in the hint
+- A hint names what the user changes. When the intake gives the valid range or format of an input, check it before the call, and name it in the hint. Declare numeric `minimum`/`maximum` bounds, closed `values`, and `flag_groups` in `manifest.toml` so core enforces them before execution
 - A temporary failure of the tool gives `TEMPORARY` with exit 75 only when `docs/reference/contract/retry-safety.md` holds
 - Return a typed error for each code: a Go error type, or an Effect tagged error
 
@@ -91,4 +92,4 @@ A name of checks, such as "the `rg` checks of review.md" or "the wave query", is
 
 ## The skill of the provider
 
-The skill teaches when to use each command, not how, because `ncly describe` gives the flags. Its description names in plain words the jobs that a user asks for, such as "convert a video". Then an agent finds the provider from the job alone.
+The skill teaches when to use each command, not how, because `ncly describe` gives the flags. Its description names in plain words the jobs that a user asks for, such as "convert a video". Then an agent finds the provider from the job alone. Point readers to `ncly describe <tool> <command> --json` for flags and result schemas, never to a group path. Declared provider error codes live in `manifest.toml`.

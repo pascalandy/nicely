@@ -237,7 +237,6 @@ gpsbabel filter
 gpsbabel last-position
 gpsbabel merge
 gpsbabel tag-photo
-gzip decompress
 handbrake encode
 handbrake preset write
 handbrake queue run
@@ -265,8 +264,6 @@ jdupes index
 jdupes split
 jpegoptim compress
 jpegoptim strip
-jq seq
-jq text
 khard move
 khard remove
 lame decode

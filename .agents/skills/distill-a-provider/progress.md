@@ -53,13 +53,14 @@ last_failure = "403 Forbidden: the key lacks the scope write"
 | `status` | One of [the statuses](#statuses) | Each row |
 | `tool_version` | The newest version of the tool that the live test of the row passed against. For an HTTP API without a version, the revision of its source document | `tested` |
 | `owner` | The session or the person that acts next on the row | `implemented`, `tested`, and `blocked` |
-| `evidence` | The file and the line of the passing assertion | `tested` |
+| `evidence` | Stable live assertion link (`live.json#<job>` or `live:<id1>,<id2>`) for versioned progress, or file and line for legacy records | `tested` |
 | `last_failure` | The exact error of the last live test that failed, or the missing access or sandbox. A `tested` row has none | `blocked` |
 | `gap` | The name of the gap of `.agents/skills/distill-a-provider/gaps.md` that blocks the row | A row that a gap blocks |
 | `reason` | `deprecated`, `duplicate`, `interactive`, `tool-upkeep`, or `excluded-by-human` | `out-of-scope` |
 | `quote` | The words of the human that excluded the job | The reason `excluded-by-human` |
 
 A legacy wave is verified when each of its jobs is `tested`.
+Versioned progress rows cite active `live.json` assertions with `live.json#<job>` or `live:<id1>,<id2>`.
 Versioned completion compares every expected ID with current progress and evidence, as [Distillation records](../../../docs/reference/contract/distillation-records.md#progress-and-completion) requires.
 Only the human moves a job to another wave.
 

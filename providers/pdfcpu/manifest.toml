@@ -203,11 +203,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "images_before", "images_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+images_before = { type = "integer" }
+images_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -248,11 +255,19 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "input_count", "last_input_page", "content_matches", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+input_count = { type = "integer" }
+last_input_page = { type = "integer" }
+content_matches = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -289,12 +304,14 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["folder", "file_count", "pages", "dry_run", "pending_checks"]
+required = ["folder", "files", "file_count", "pages", "source_pages", "dry_run", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
 file_count = { type = "integer" }
 pages = { type = "integer" }
+source_pages = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
 
@@ -332,11 +349,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "content_matches", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+content_matches = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -375,11 +399,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "content_matches", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+content_matches = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -426,11 +457,20 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "first_blank_page", "blank_width", "blank_height", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+first_blank_page = { type = "integer" }
+blank_width = { type = "number" }
+blank_height = { type = "number" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -469,11 +509,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "content_matches", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+content_matches = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -516,11 +563,21 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -563,11 +620,21 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -607,11 +674,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -654,11 +728,21 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -726,11 +810,21 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -773,11 +867,21 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "pages_changed", "selected_width", "selected_height", "selected_rotation", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+pages_changed = { type = "integer" }
+selected_width = { type = "number" }
+selected_height = { type = "number" }
+selected_rotation = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -817,11 +921,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -862,11 +972,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -906,11 +1022,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -945,12 +1067,14 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["folder", "file_count", "pages", "dry_run", "pending_checks"]
+required = ["folder", "files", "file_count", "pages", "pages_selected", "dry_run", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
 file_count = { type = "integer" }
 pages = { type = "integer" }
+pages_selected = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
 
@@ -984,12 +1108,14 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["folder", "file_count", "pages", "dry_run", "pending_checks"]
+required = ["folder", "files", "file_count", "pages", "pages_selected", "dry_run", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
 file_count = { type = "integer" }
 pages = { type = "integer" }
+pages_selected = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
 
@@ -1023,12 +1149,14 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["folder", "file_count", "pages", "dry_run", "pending_checks"]
+required = ["folder", "files", "file_count", "pages", "pages_selected", "dry_run", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
 file_count = { type = "integer" }
 pages = { type = "integer" }
+pages_selected = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
 
@@ -1065,11 +1193,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "image_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+image_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1106,11 +1240,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "image_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+image_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1161,11 +1301,21 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1212,11 +1362,22 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "marked_before", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+marked_before = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1254,11 +1415,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "marked_before", "marked_pages", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+marked_before = { type = "integer" }
+marked_pages = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1309,11 +1477,21 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1360,11 +1538,22 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "pages_selected", "marked_pages", "rotation", "behind_content", "image_count", "marked_before", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+pages_selected = { type = "integer" }
+marked_pages = { type = "integer" }
+rotation = { type = "number" }
+behind_content = { type = "boolean" }
+image_count = { type = "integer" }
+marked_before = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1402,11 +1591,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "marked_before", "marked_pages", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+marked_before = { type = "integer" }
+marked_pages = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1441,12 +1637,14 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["folder", "file_count", "pages", "dry_run", "pending_checks"]
+required = ["folder", "files", "file_count", "pages", "pages_selected", "dry_run", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
 file_count = { type = "integer" }
 pages = { type = "integer" }
+pages_selected = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
 
@@ -1511,11 +1709,20 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "image_count", "image_width", "image_height", "image_changed", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+image_count = { type = "integer" }
+image_width = { type = "integer" }
+image_height = { type = "integer" }
+image_changed = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1577,11 +1784,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1620,11 +1834,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1655,10 +1876,11 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["folder", "file_count", "pages", "dry_run", "pending_checks"]
+required = ["folder", "files", "file_count", "pages", "dry_run", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
 file_count = { type = "integer" }
 pages = { type = "integer" }
 dry_run = { const = true }
@@ -1721,11 +1943,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1764,11 +1993,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1799,10 +2035,11 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["folder", "file_count", "pages", "dry_run", "pending_checks"]
+required = ["folder", "files", "file_count", "pages", "dry_run", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
 file_count = { type = "integer" }
 pages = { type = "integer" }
 dry_run = { const = true }
@@ -1858,10 +2095,11 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "bookmark_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
+bookmark_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1900,11 +2138,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "bookmark_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+bookmark_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -1941,11 +2185,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "bookmark_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+bookmark_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2008,11 +2258,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2074,11 +2331,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2117,11 +2381,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2183,11 +2454,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2226,11 +2504,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "entries_before", "entries_after", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+entries_before = { type = "integer" }
+entries_after = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2286,10 +2571,11 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "field_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
+field_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2329,11 +2615,19 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2368,12 +2662,14 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["folder", "file_count", "pages", "dry_run", "pending_checks"]
+required = ["folder", "files", "file_count", "pages", "record_count", "dry_run", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 folder = { type = "string" }
+files = { type = "array", items = { type = "string" } }
 file_count = { type = "integer" }
 pages = { type = "integer" }
+record_count = { type = "integer" }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
 
@@ -2413,11 +2709,20 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2458,11 +2763,20 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2503,11 +2817,20 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2548,11 +2871,20 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "field_count", "locked_count", "filled_count", "filled_before", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+field_count = { type = "integer" }
+locked_count = { type = "integer" }
+filled_count = { type = "integer" }
+filled_before = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2613,11 +2945,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2654,11 +2992,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2719,11 +3063,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2760,11 +3110,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "set", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+set = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2828,11 +3184,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "preference_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+preference_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2869,11 +3231,17 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "preference_count", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+preference_count = { type = "integer" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2914,11 +3282,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "permission_bits", "needs_password", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+permission_bits = { type = "integer" }
+needs_password = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -2955,11 +3330,16 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -3000,11 +3380,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "old_password_opens", "needs_password", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+old_password_opens = { type = "boolean" }
+needs_password = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -3045,11 +3432,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "old_password_opens", "needs_password", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+old_password_opens = { type = "boolean" }
+needs_password = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -3124,11 +3518,18 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "permission_bits", "needs_password", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
+permission_bits = { type = "integer" }
+needs_password = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }
@@ -3188,11 +3589,16 @@ bytes_written = { type = "integer", minimum = 1 }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["output", "pages", "dry_run", "overwrite", "pending_checks"]
+required = ["output", "pages", "page_width", "page_height", "encrypted", "source_repaired", "breaks_signatures", "dry_run", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 output = { type = "string" }
 pages = { type = "integer" }
+page_width = { type = "number" }
+page_height = { type = "number" }
+encrypted = { type = "boolean" }
+source_repaired = { type = "boolean" }
+breaks_signatures = { type = "boolean" }
 dry_run = { const = true }
 overwrite = { type = "boolean" }
 pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } }

@@ -19,4 +19,4 @@ Use `ncly zstd` for bounded local Zstandard operations. Requires Zstandard CLI 1
 ## Safety
 
 - Inputs stay intact; outputs never overwrite an existing file unless `--force` is passed (or confirmed interactively)
-- Run `ncly describe zstd --json` for exact schemas, flags, and error codes
+- Run `ncly describe zstd compress --json` (or any subcommand) for exact flags and result schemas

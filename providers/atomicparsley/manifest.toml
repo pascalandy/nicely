@@ -561,7 +561,7 @@ flags = [
   { name = "album-artist", value = "value", summary = "atomicparsley.flag-album-artist" },
   { name = "compilation", value = "value", summary = "atomicparsley.flag-compilation" },
   { name = "hdvideo", value = "value", summary = "atomicparsley.flag-hdvideo" },
-  { name = "advisory", value = "value", summary = "atomicparsley.flag-advisory" },
+  { name = "advisory", value = "value", values = ["clean", "explicit", "remove"], summary = "atomicparsley.flag-advisory" },
   { name = "stik", value = "value", summary = "atomicparsley.flag-stik" },
   { name = "description", value = "value", summary = "atomicparsley.flag-description" },
   { name = "long-description", value = "value", summary = "atomicparsley.flag-long-description" },

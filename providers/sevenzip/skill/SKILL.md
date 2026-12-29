@@ -34,4 +34,4 @@ For one gzip, xz, or zstd file, prefer `ncly gzip`, `ncly xz`, or `ncly zstd`.
 - `verify` looks for each file from the folder of the checksum file, so keep them together
 - The program that `sfx` writes needs `chmod +x` before its first start
 
-Run `ncly describe sevenzip --json` for the flags, schemas, and error codes.
+Run `ncly describe sevenzip create --json` (or another subcommand) for flags and result schemas.

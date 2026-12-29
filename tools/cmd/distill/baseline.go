@@ -13,14 +13,9 @@ import (
 func readBaseline() (map[string]bool, error) {
 	keys := map[string]bool{}
 	for field, data := range map[string]string{
-		"dry_run_schema_incomplete": baselineDryRunSchemaIncomplete1,
-		"dry_run_schema_missing":    baselineDryRunSchemaMissing1,
-		"live_missing_dry_run":      baselineLiveMissingDryRun1,
-		"live_missing_overwrite":    baselineLiveMissingOverwrite1 + baselineLiveMissingOverwrite2,
-		"live_schema_drift":         baselineLiveSchemaDrift1 + baselineLiveSchemaDrift2 + baselineLiveSchemaDrift3,
-		"live_weak_read_assertion":  baselineLiveWeakReadAssertion1,
-		"schema_incomplete":         baselineSchemaIncomplete1 + baselineSchemaIncomplete2 + baselineSchemaIncomplete3,
-		"skill_false_discovery":     baselineSkillFalseDiscovery1,
+		"live_missing_dry_run":     baselineLiveMissingDryRun1,
+		"live_missing_overwrite":   baselineLiveMissingOverwrite1 + baselineLiveMissingOverwrite2,
+		"live_weak_read_assertion": baselineLiveWeakReadAssertion1,
 	} {
 		for line := range strings.SplitSeq(strings.TrimSuffix(data, "\n"), "\n") {
 			parts := strings.Split(line, "\t")

@@ -33,6 +33,16 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "values": [
+              {
+                "n": 2
+              },
+              {
+                "n": 3
+              }
+            ]
           }
         },
         {
@@ -720,6 +730,27 @@
         },
         {
           "Job": "text",
+          "ID": "text-occupied",
+          "Args": [
+            "text",
+            ".a",
+            "data.json",
+            "kept.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.json": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "text",
           "ID": "text-filter-failed",
           "Args": [
             "text",
@@ -1083,6 +1114,27 @@
             "Files": {
               "out": {
                 "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "seq",
+          "ID": "seq-occupied",
+          "Args": [
+            "seq",
+            ".id",
+            "events.seq",
+            "kept.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.json": {
+                "Exists": true,
+                "Same": true
               }
             }
           }

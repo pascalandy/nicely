@@ -25,4 +25,4 @@ Use `ncly oxipng` when the images must stay PNG. For a photo that can change its
 - A dry run does the full work privately, so it gives the exact sizes and takes as long as the run
 - Interlacing makes a file larger. Turn it on only when a page needs a progressive display
 
-Run `ncly describe oxipng --json` for the flags and the codes.
+Run `ncly describe oxipng optimize --json` (or another subcommand) for flags and result schemas.

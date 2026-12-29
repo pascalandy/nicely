@@ -472,7 +472,7 @@ required = ["format_count", "formats"]
 
 [commands.result.schema.properties]
 format_count = { type = "integer", minimum = 0 }
-formats = { type = "array", items = { type = "object", required = ["name", "description", "extensions", "reads", "writes", "options"], properties = { name = { type = "string" }, options = { type = "array", items = { type = "object", required = ["name", "type", "default", "minimum", "maximum", "description"] } } } } }
+formats = { type = "array", items = { type = "object", required = ["name", "description", "extensions", "reads", "writes", "options"], properties = { name = { type = "string" }, description = { type = "string" }, extensions = { type = "array", items = { type = "string" } }, reads = { type = "array", items = { type = "string" } }, writes = { type = "array", items = { type = "string" } }, options = { type = "array", items = { type = "object", required = ["name", "type", "default", "minimum", "maximum", "description"], properties = { name = { type = "string" }, type = { type = "string" }, default = { type = "string" }, minimum = { type = "string" }, maximum = { type = "string" }, description = { type = "string" } } } } } } }
 
 [[commands]]
 path = "gpsbabel filters"
@@ -493,4 +493,4 @@ required = ["filter_count", "filters"]
 
 [commands.result.schema.properties]
 filter_count = { type = "integer", minimum = 0 }
-filters = { type = "array", items = { type = "object", required = ["name", "description", "options"], properties = { name = { type = "string" }, options = { type = "array", items = { type = "object", required = ["name", "type", "default", "minimum", "maximum", "description"] } } } } }
+filters = { type = "array", items = { type = "object", required = ["name", "description", "options"], properties = { name = { type = "string" }, description = { type = "string" }, options = { type = "array", items = { type = "object", required = ["name", "type", "default", "minimum", "maximum", "description"], properties = { name = { type = "string" }, type = { type = "string" }, default = { type = "string" }, minimum = { type = "string" }, maximum = { type = "string" }, description = { type = "string" } } } } } } }

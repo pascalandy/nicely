@@ -17,4 +17,4 @@ Use `ncly flac` for bounded local FLAC audio operations. Requires FLAC 1.5.0 or 
 ## Safety
 
 - Inputs stay intact; outputs never overwrite an existing file unless `--force` is passed (or confirmed interactively)
-- Run `ncly describe flac --json` for exact schemas, flags, and error codes
+- Run `ncly describe flac encode --json` (or any subcommand) for exact flags and result schemas

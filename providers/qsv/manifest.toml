@@ -76,7 +76,7 @@ flags = [
   { name = "formatstr", value = "text", summary = "qsv.flag.formatstr" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv apply emptyreplace"
@@ -94,7 +94,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv apply dynfmt"
@@ -112,7 +112,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv apply calcconv"
@@ -130,7 +130,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv datefmt"
@@ -148,7 +148,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv edit"
@@ -167,7 +167,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv enum"
@@ -186,7 +186,7 @@ flags = [
   { name = "kind", value = "kind", values = ["uuid4", "uuid7"], summary = "qsv.flag.kind" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv fill"
@@ -205,7 +205,7 @@ flags = [
   { name = "default", value = "text", summary = "qsv.flag.default" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv pseudo"
@@ -222,7 +222,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv replace"
@@ -242,7 +242,7 @@ flags = [
   { name = "match", value = "kind", values = ["ignore-case", "literal", "exact", "unicode"], summary = "qsv.flag.match" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv safenames"
@@ -262,7 +262,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv safenames check"
@@ -290,7 +290,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv select"
@@ -307,7 +307,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv behead"
@@ -323,7 +323,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv dedup"
@@ -340,7 +340,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv exclude"
@@ -360,7 +360,7 @@ flags = [
   { name = "invert", summary = "qsv.flag.invert" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv explode"
@@ -378,7 +378,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv implode"
@@ -397,7 +397,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv extdedup"
@@ -414,7 +414,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "lines", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, lines = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv extsort"
@@ -431,7 +431,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "lines", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, lines = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv fixlengths"
@@ -447,7 +447,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv reverse"
@@ -463,7 +463,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv sample"
@@ -481,7 +481,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv search"
@@ -501,7 +501,7 @@ flags = [
   { name = "match", value = "kind", values = ["ignore-case", "literal", "exact", "unicode"], summary = "qsv.flag.match" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv searchset"
@@ -519,7 +519,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv slice"
@@ -551,7 +551,7 @@ flags = [
   { name = "compare", value = "kind", values = ["numeric", "natural", "ignore-case", "random"], summary = "qsv.flag.compare" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv transpose"
@@ -567,7 +567,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv transpose long"
@@ -584,7 +584,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cat"
@@ -604,7 +604,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cat rowskey"
@@ -621,7 +621,7 @@ flags = [
   { name = "group", value = "kind", values = ["fname", "fstem"], summary = "qsv.flag.group" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cat columns"
@@ -637,7 +637,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv join"
@@ -657,7 +657,7 @@ flags = [
   { name = "type", value = "kind", values = ["left", "left-anti", "left-semi", "right", "right-anti", "right-semi", "full"], summary = "qsv.flag.type" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv join cross"
@@ -674,7 +674,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv joinp"
@@ -694,7 +694,7 @@ flags = [
   { name = "type", value = "kind", values = ["left", "left-anti", "left-semi", "right", "right-anti", "right-semi", "full"], summary = "qsv.flag.type" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv joinp cross"
@@ -711,7 +711,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv joinp where"
@@ -729,7 +729,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv joinp asof"
@@ -748,7 +748,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv diff"
@@ -766,7 +766,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv partition"
@@ -783,7 +783,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written"] } }
+result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written"], properties = { folder = { type = "string" }, files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["folder", "files", "file_count", "dry_run", "overwrite", "pending_checks"], properties = { folder = { type = "string" }, files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv split"
@@ -800,7 +800,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written"] } }
+result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written"], properties = { folder = { type = "string" }, files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["folder", "files", "file_count", "dry_run", "overwrite", "pending_checks"], properties = { folder = { type = "string" }, files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv blake3"
@@ -821,7 +821,7 @@ flags = [
   { name = "key-file", value = "path", summary = "qsv.flag.key_file" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "bits", "hashes"] } }
+result = { schema = { type = "object", required = ["output", "count", "bits", "hashes", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, bits = { type = "integer" }, hashes = { type = "array", items = { type = "object", required = ["path", "blake3"], properties = { path = { type = "string" }, blake3 = { type = "string" } } } }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "bits", "hashes", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, bits = { type = "integer" }, hashes = { type = "array", items = { type = "object", required = ["path", "blake3"], properties = { path = { type = "string" }, blake3 = { type = "string" } } } }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv blake3 check"
@@ -847,7 +847,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
-result = { schema = { type = "object", required = ["files", "file_count"], properties = { files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["files", "file_count"], properties = { files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["files", "file_count", "dry_run", "pending_checks"], properties = { files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv count"
@@ -880,7 +880,7 @@ requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
 ]
-result = { schema = { type = "object", required = ["num_records", "num_fields"], properties = { num_records = { type = "number" }, num_fields = { type = "number" } } } }
+result = { schema = { type = "object", required = ["num_records", "num_fields"], properties = { num_records = { type = "number" }, num_fields = { type = "number" }, avg_record_len = { type = "integer" }, file_size = { type = "integer" }, preamble_rows = { type = "integer" }, retrieved_size = { type = "integer" }, sampled_records = { type = "integer" }, estimated = { type = "boolean" }, flexible = { type = "boolean" }, header_row = { type = "boolean" }, is_utf8 = { type = "boolean" }, stats_types = { type = "boolean" }, inference_score = { type = "number" } } } }
 
 [[commands]]
 path = "qsv sniff mime"
@@ -931,7 +931,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "lines", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, lines = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv fmt"
@@ -948,7 +948,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "lines", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, lines = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv input"
@@ -965,7 +965,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv index"
@@ -981,7 +981,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "entries"] } }
+result = { schema = { type = "object", required = ["output", "entries", "bytes_written"], properties = { output = { type = "string" }, entries = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "entries", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, entries = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv fixedwidth"
@@ -998,7 +998,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv stats"
@@ -1042,7 +1042,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv moarstats bivariate"
@@ -1058,7 +1058,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv pragmastat"
@@ -1136,7 +1136,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv schema"
@@ -1156,7 +1156,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "values", "text_length"] } }
+result = { schema = { type = "object", required = ["output", "values", "text_length", "bytes_written"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "values", "text_length", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv schema polars"
@@ -1172,7 +1172,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "values", "text_length"] } }
+result = { schema = { type = "object", required = ["output", "values", "text_length", "bytes_written"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "values", "text_length", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv profile"
@@ -1188,7 +1188,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "values", "text_length"] } }
+result = { schema = { type = "object", required = ["output", "values", "text_length", "bytes_written"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "values", "text_length", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv synthesize"
@@ -1206,7 +1206,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv synthesize fit"
@@ -1222,7 +1222,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "values", "text_length"] } }
+result = { schema = { type = "object", required = ["output", "values", "text_length", "bytes_written"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "values", "text_length", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv synthesize model"
@@ -1238,7 +1238,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv scoresql"
@@ -1280,7 +1280,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written"] } }
+result = { schema = { type = "object", required = ["output", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, values = { type = "integer" }, text_length = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, values = { type = "integer" }, text_length = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv luau"
@@ -1303,7 +1303,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv luau filter"
@@ -1320,7 +1320,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv foreach"
@@ -1339,7 +1339,7 @@ flags = [
   { name = "unify", summary = "qsv.flag.unify" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv foreach plan"
@@ -1357,7 +1357,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "lines", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, lines = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv template"
@@ -1374,7 +1374,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "lines", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, lines = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv template files"
@@ -1391,7 +1391,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written"] } }
+result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written"], properties = { folder = { type = "string" }, files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["folder", "files", "file_count", "dry_run", "overwrite", "pending_checks"], properties = { folder = { type = "string" }, files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv pivotp"
@@ -1411,7 +1411,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv pivotp group"
@@ -1430,7 +1430,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv timebucketp"
@@ -1449,7 +1449,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv timebucketp rolling"
@@ -1468,7 +1468,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv excel"
@@ -1486,7 +1486,7 @@ flags = [
   { name = "range", value = "range", summary = "qsv.flag.range" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv excel sheets"
@@ -1497,7 +1497,7 @@ requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
 ]
-result = { schema = { type = "object", required = ["sheet_count"], properties = { sheet_count = { type = "number" } } } }
+result = { schema = { type = "object", required = ["sheet_count"], properties = { sheet_count = { type = "number" }, has_1904_epoch = { type = "boolean" }, name_count = { type = "integer" }, table_count = { type = "integer" } } } }
 
 [[commands]]
 path = "qsv geoconvert"
@@ -1516,7 +1516,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written"] } }
+result = { schema = { type = "object", required = ["output", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, values = { type = "integer" }, text_length = { type = "integer" }, elements = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, values = { type = "integer" }, text_length = { type = "integer" }, elements = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv json"
@@ -1533,7 +1533,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv jsonl"
@@ -1549,7 +1549,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv tojsonl"
@@ -1565,7 +1565,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "text_length"] } }
+result = { schema = { type = "object", required = ["output", "count", "text_length", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, text_length = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "text_length", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, text_length = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv readstat"
@@ -1582,7 +1582,7 @@ flags = [
   { name = "value-labels", summary = "qsv.flag.value_labels" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv readstat variables"
@@ -1610,7 +1610,7 @@ flags = [
   { name = "dictionary", value = "path", summary = "qsv.flag.dictionary" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv snappy"
@@ -1630,7 +1630,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written"] } }
+result = { schema = { type = "object", required = ["output", "bytes_written"], properties = { output = { type = "string" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv snappy decompress"
@@ -1646,7 +1646,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written"] } }
+result = { schema = { type = "object", required = ["output", "bytes_written"], properties = { output = { type = "string" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv snappy check"
@@ -1688,7 +1688,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "count", "column_count"] } }
+result = { schema = { type = "object", required = ["output", "count", "column_count", "bytes_written"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "count", "column_count", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, count = { type = "integer" }, column_count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv to xlsx"
@@ -1705,7 +1705,7 @@ flags = [
   { name = "all-strings", summary = "qsv.flag.all_strings" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "sheet_count", "count", "names_length", "text_cells"] } }
+result = { schema = { type = "object", required = ["output", "sheet_count", "count", "names_length", "text_cells", "bytes_written"], properties = { output = { type = "string" }, sheet_count = { type = "integer" }, count = { type = "integer" }, names_length = { type = "integer" }, text_cells = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "sheet_count", "count", "names_length", "text_cells", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, sheet_count = { type = "integer" }, count = { type = "integer" }, names_length = { type = "integer" }, text_cells = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv to ods"
@@ -1721,7 +1721,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "sheet_count", "count", "names_length", "text_cells"] } }
+result = { schema = { type = "object", required = ["output", "sheet_count", "count", "names_length", "text_cells", "bytes_written"], properties = { output = { type = "string" }, sheet_count = { type = "integer" }, count = { type = "integer" }, names_length = { type = "integer" }, text_cells = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "sheet_count", "count", "names_length", "text_cells", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, sheet_count = { type = "integer" }, count = { type = "integer" }, names_length = { type = "integer" }, text_cells = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv to sqlite"
@@ -1738,7 +1738,7 @@ flags = [
   { name = "all-strings", summary = "qsv.flag.all_strings" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "tables", "text_columns"] } }
+result = { schema = { type = "object", required = ["output", "tables", "text_columns", "bytes_written"], properties = { output = { type = "string" }, tables = { type = "integer" }, text_columns = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "tables", "text_columns", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, tables = { type = "integer" }, text_columns = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv to sqlitedump"
@@ -1754,7 +1754,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "lines", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, lines = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv to postgresdump"
@@ -1770,7 +1770,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "lines", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, lines = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv to datapackage"
@@ -1786,7 +1786,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "values", "text_length"] } }
+result = { schema = { type = "object", required = ["output", "values", "text_length", "bytes_written"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "values", "text_length", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv validate"
@@ -1801,7 +1801,7 @@ requires = { bins = ["qsv"] }
 args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
 ]
-result = { schema = { type = "object", required = ["passed"], properties = { passed = { type = "boolean" }, problem = { type = "string" } } } }
+result = { schema = { type = "object", required = ["passed"], properties = { passed = { type = "boolean" }, problem = { type = "string" }, count = { type = "integer" }, columns = { type = ["array", "null"], items = { type = "string" } } } } }
 
 [[commands]]
 path = "qsv validate data"
@@ -1813,7 +1813,7 @@ args = [
   { name = "input", required = true, summary = "qsv.arg.in" },
   { name = "schema", required = true, summary = "qsv.arg.schema" },
 ]
-result = { schema = { type = "object", required = ["passed", "invalid_count", "problems"], properties = { passed = { type = "boolean" }, invalid_count = { type = "integer" }, problems = { type = "array", items = { type = "object" } }, count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["passed", "invalid_count", "problems"], properties = { passed = { type = "boolean" }, invalid_count = { type = "integer" }, problems = { type = "array", items = { type = "object", required = ["row", "column", "message"], properties = { row = { type = "integer" }, column = { type = "string" }, message = { type = "string" } } } }, count = { type = "integer" }, problem_count = { type = "integer" } } } }
 
 [[commands]]
 path = "qsv validate split"
@@ -1830,7 +1830,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["folder", "files", "file_count", "bytes_written", "passed", "invalid_count"] } }
+result = { schema = { type = "object", required = ["folder", "files", "file_count", "passed", "invalid_count", "bytes_written"], properties = { folder = { type = "string" }, files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" }, passed = { type = "boolean" }, invalid_count = { type = "integer" }, problem_count = { type = "integer" }, count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["folder", "files", "file_count", "passed", "invalid_count", "dry_run", "overwrite", "pending_checks"], properties = { folder = { type = "string" }, files = { type = "array", items = { type = "string" } }, file_count = { type = "integer" }, passed = { type = "boolean" }, invalid_count = { type = "integer" }, problem_count = { type = "integer" }, count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv validate schema"
@@ -1862,7 +1862,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "values", "text_length"] } }
+result = { schema = { type = "object", required = ["output", "values", "text_length", "bytes_written"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "values", "text_length", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, values = { type = "integer" }, text_length = { type = "integer" }, count = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv describegpt process"
@@ -1880,7 +1880,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "lines"] } }
+result = { schema = { type = "object", required = ["output", "lines", "bytes_written"], properties = { output = { type = "string" }, lines = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "lines", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, lines = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv describegpt forget"
@@ -1897,7 +1897,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
-result = { schema = { type = "object", required = ["deleted_count"], properties = { deleted_count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["deleted_count"], properties = { deleted_count = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["answer_count", "dry_run", "pending_checks"], properties = { answer_count = { type = "integer" }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv describegpt flush"
@@ -1909,7 +1909,7 @@ requires = { bins = ["qsv"] }
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
-result = { schema = { type = "object", required = ["deleted_count", "remaining_count"], properties = { deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["deleted_count", "remaining_count"], properties = { deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["file_count", "dry_run", "pending_checks"], properties = { file_count = { type = "integer" }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cache"
@@ -1929,7 +1929,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force_cache" },
 ]
-result = { schema = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } } }
+result = { schema = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } }, dry_run_schema = { type = "object", required = ["name", "dry_run", "pending_checks"], properties = { name = { type = "string" }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cache list"
@@ -1941,7 +1941,7 @@ requires = { bins = ["qsv"] }
 args = [
   { name = "source", summary = "qsv.arg.v_source" },
 ]
-result = { schema = { type = "object", required = ["items", "count"], properties = { items = { type = "array", items = { type = "object" } }, count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["items", "count", "names_length"], properties = { items = { type = "array", items = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } } }, count = { type = "integer" }, names_length = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["items", "count", "names_length", "dry_run", "pending_checks"], properties = { items = { type = "array", items = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } } }, count = { type = "integer" }, names_length = { type = "integer" }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cache fetch"
@@ -1958,7 +1958,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written"] } }
+result = { schema = { type = "object", required = ["output", "bytes_written"], properties = { output = { type = "string" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cache clear"
@@ -1973,7 +1973,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
-result = { schema = { type = "object", required = ["cached", "names_length", "deleted_count", "remaining_count"], properties = { cached = { type = "array", items = { type = "string" } }, names_length = { type = "integer" }, deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["cached", "names_length", "deleted_count", "remaining_count"], properties = { cached = { type = "array", items = { type = "string" } }, names_length = { type = "integer" }, deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["cached", "dry_run", "pending_checks"], properties = { cached = { type = "array", items = { type = "string" } }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cache prune"
@@ -1989,7 +1989,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
-result = { schema = { type = "object", required = ["cached", "names_length", "deleted_count", "remaining_count"], properties = { cached = { type = "array", items = { type = "string" } }, names_length = { type = "integer" }, deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["cached", "names_length", "deleted_count", "remaining_count"], properties = { cached = { type = "array", items = { type = "string" } }, names_length = { type = "integer" }, deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["cached", "dry_run", "pending_checks"], properties = { cached = { type = "array", items = { type = "string" } }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cache ttl"
@@ -2003,7 +2003,7 @@ args = [
   { name = "seconds", required = true, type = "integer", summary = "qsv.arg.seconds" },
   { name = "source", summary = "qsv.arg.v_source" },
 ]
-result = { schema = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } } }
+result = { schema = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } }, dry_run_schema = { type = "object", required = ["name", "dry_run", "pending_checks"], properties = { name = { type = "string" }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv cache policy"
@@ -2017,7 +2017,7 @@ args = [
   { name = "rule", required = true, values = ["on-stale", "always", "never"], summary = "qsv.arg.rule" },
   { name = "source", summary = "qsv.arg.v_source" },
 ]
-result = { schema = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } } }
+result = { schema = { type = "object", required = ["name", "source", "record_count", "size", "stored_size", "ttl", "refresh", "always_refresh", "never_refresh", "compressed"], properties = { name = { type = "string" }, source = { type = "string" }, record_count = { type = "integer" }, size = { type = "integer" }, stored_size = { type = "integer" }, ttl = { type = "integer" }, refresh = { type = "string" }, always_refresh = { type = "boolean" }, never_refresh = { type = "boolean" }, compressed = { type = "boolean" } } }, dry_run_schema = { type = "object", required = ["name", "dry_run", "pending_checks"], properties = { name = { type = "string" }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv geocache"
@@ -2029,7 +2029,7 @@ summary = "qsv.command.geocache_info"
 examples = ["ncly qsv geocache info --json"]
 effects = { user_writes = false }
 requires = { bins = ["qsv"] }
-result = { schema = { type = "object", required = ["stores", "count", "entry_count"], properties = { stores = { type = "array", items = { type = "object" } }, count = { type = "integer" }, entry_count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["stores", "count", "entry_count"], properties = { stores = { type = "array", items = { type = "object", required = ["provider", "exists", "entry_count"], properties = { provider = { type = "string" }, exists = { type = "boolean" }, entry_count = { type = "integer" } } } }, count = { type = "integer" }, entry_count = { type = "integer" } } } }
 
 [[commands]]
 path = "qsv geocache clear"
@@ -2041,7 +2041,7 @@ requires = { bins = ["qsv"] }
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
-result = { schema = { type = "object", required = ["deleted_count", "remaining_count"], properties = { deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["deleted_count", "remaining_count"], properties = { deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["entry_count", "dry_run", "pending_checks"], properties = { entry_count = { type = "integer" }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv geocache prune"
@@ -2056,7 +2056,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force_delete" },
 ]
-result = { schema = { type = "object", required = ["deleted_count", "remaining_count"], properties = { deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["deleted_count", "remaining_count"], properties = { deleted_count = { type = "integer" }, remaining_count = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["entry_count", "dry_run", "pending_checks"], properties = { entry_count = { type = "integer" }, dry_run = { const = true }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz"
@@ -2076,7 +2076,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz bar"
@@ -2095,7 +2095,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz line"
@@ -2114,7 +2114,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz scatter"
@@ -2133,7 +2133,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz scatter3d"
@@ -2152,7 +2152,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz histogram"
@@ -2169,7 +2169,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz box"
@@ -2187,7 +2187,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz violin"
@@ -2205,7 +2205,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz pie"
@@ -2223,7 +2223,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz funnel"
@@ -2241,7 +2241,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz heatmap"
@@ -2258,7 +2258,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz contour"
@@ -2276,7 +2276,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz candlestick"
@@ -2297,7 +2297,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz ohlc"
@@ -2318,7 +2318,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz sankey"
@@ -2337,7 +2337,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz radar"
@@ -2354,7 +2354,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz barpolar"
@@ -2371,7 +2371,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz ternary"
@@ -2388,7 +2388,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz treemap"
@@ -2406,7 +2406,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz sunburst"
@@ -2424,7 +2424,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz icicle"
@@ -2442,7 +2442,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz splom"
@@ -2459,7 +2459,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz parcats"
@@ -2476,7 +2476,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz parcoords"
@@ -2493,7 +2493,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz map"
@@ -2511,7 +2511,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz geo"
@@ -2529,7 +2529,7 @@ args = [
 flags = [
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz choropleth"
@@ -2549,7 +2549,7 @@ flags = [
   { name = "geojson", value = "path", summary = "qsv.flag.geojson" },
   { name = "force", shorthand = "f", summary = "qsv.flag.force" },
 ]
-result = { schema = { type = "object", required = ["output", "bytes_written", "charts", "traces"] } }
+result = { schema = { type = "object", required = ["output", "charts", "traces", "bytes_written"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, bytes_written = { type = "integer" } } }, dry_run_schema = { type = "object", required = ["output", "charts", "traces", "dry_run", "overwrite", "pending_checks"], properties = { output = { type = "string" }, charts = { type = "integer" }, traces = { type = "integer" }, dry_run = { const = true }, overwrite = { type = "boolean" }, pending_checks = { type = "array", items = { type = "object", required = ["id", "message"], properties = { id = { type = "string" }, message = { type = "string" } } } } } } }
 
 [[commands]]
 path = "qsv viz geokeys"
@@ -2562,4 +2562,4 @@ args = [
   { name = "column", required = true, summary = "qsv.arg.column" },
   { name = "geojson", required = true, summary = "qsv.arg.geojson" },
 ]
-result = { schema = { type = "object", required = ["keys", "count", "best_match"], properties = { keys = { type = "array", items = { type = "object" } }, count = { type = "integer" }, best_match = { type = "integer" } } } }
+result = { schema = { type = "object", required = ["keys", "count", "best_match"], properties = { keys = { type = "array", items = { type = "object", required = ["key", "matched", "values"], properties = { key = { type = "string" }, matched = { type = "integer" }, values = { type = "integer" } } } }, count = { type = "integer" }, best_match = { type = "integer" } } } }

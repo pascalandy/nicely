@@ -30,15 +30,33 @@
         {
           "Job": "compress",
           "ID": "compress-level",
-          "Args": ["compress", "sample.txt", "out-best.gz", "--level", "9", "--json"],
+          "Args": ["compress", "sample.txt", "out-best.gz", "--level", "9", "--no-name", "--json"],
           "Expected": {
             "Fields": {
-              "level": 9
+              "level": 9,
+              "no_name": true
             },
             "Files": {
               "out-best.gz": {
                 "Exists": true,
-                "Prefix": "1f8b08"
+                "Prefix": "1f8b08000000000002"
+              }
+            }
+          }
+        },
+        {
+          "Job": "compress",
+          "ID": "compress-fast",
+          "Args": ["compress", "sample.txt", "out-fast.gz", "--level", "1", "--no-name", "--json"],
+          "Expected": {
+            "Fields": {
+              "level": 1,
+              "no_name": true
+            },
+            "Files": {
+              "out-fast.gz": {
+                "Exists": true,
+                "Prefix": "1f8b08000000000004"
               }
             }
           }
@@ -117,7 +135,8 @@
             "Files": {
               "plain.txt": {
                 "Exists": true,
-                "Prefix": "68656c6c6f206e69"
+                "Prefix": "68656c6c6f206e69",
+                "SHA256": "f39600dbc6f91086902e06249c773ab41d78ff78925765cf0be32df088f236a1"
               }
             }
           }
@@ -134,6 +153,21 @@
             "Files": {
               "plain.txt": {
                 "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "decompress",
+          "ID": "decompress-occupied",
+          "Args": ["decompress", "sample.txt.gz", "kept.gz", "--json"],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.gz": {
+                "Exists": true,
+                "Same": true
               }
             }
           }

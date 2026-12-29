@@ -20,7 +20,7 @@ The example below creates a new file. Supply the provider's own plan, refusal an
 1. Check the input before either mode with `platform.CheckRegularInput`. Keep the original path through symlinks and `..`. Avoid `filepath.Clean`, `Join`, and `Abs` on user paths.
 2. Pass a leading dash safely with the tool's option terminator or `platform.FileArg`. Reject unsupported stream operands.
 3. Protect inputs and aliases with `platform.CheckDistinctPaths` (`platform.ErrSamePath`). Set `Replace` only after authorization.
-4. Call `Check` in both modes. Map an occupied path separately from invalid input. For a dry run, list unverified operations in `pending_checks`.
+4. Call `Check` in both modes. Map an occupied path separately from invalid input. For a dry run, list unverified operations in `pending_checks`. Use `provider.PendingWriteWith` when decompression or decoding checks run only during execution, and declare a complete `dry_run_schema`.
 5. In execution, give the tool only the private output path. Wait for it to finish. Verify the complete result against the request.
 
 ```go

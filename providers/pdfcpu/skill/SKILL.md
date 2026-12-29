@@ -40,4 +40,4 @@ Use `ncly pdfcpu` when a user wants a changed PDF, or facts about one. It needs 
 
 For OCR, use `ncly tesseract`. To read text, use `ncly poppler`. To make a file smaller with lower image quality, use `ncly ghostscript`.
 
-Run `ncly describe pdfcpu --json` for the flags, schemas, and error codes.
+Run `ncly describe pdfcpu merge --json` (or another subcommand) for flags and result schemas.

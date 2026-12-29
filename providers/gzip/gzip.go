@@ -186,11 +186,14 @@ func handleDecompress(ctx context.Context, call provider.Call) contract.Outcome 
 		provider.PrintLine(call, call.Printer.T("gzip.text.decompress_dry_run", fields{"Input": provider.Display(res.Input), "Output": provider.Display(res.Output)}))
 		return contract.Outcome{
 			Data: fields{
-				"dry_run":        true,
-				"input":          res.Input,
-				"output":         res.Output,
-				"overwrite":      res.Overwrite,
-				"pending_checks": provider.PendingWrite(call.Printer, res.Overwrite),
+				"dry_run":   true,
+				"input":     res.Input,
+				"output":    res.Output,
+				"overwrite": res.Overwrite,
+				"pending_checks": provider.PendingWriteWith(call.Printer, res.Overwrite, provider.PendingCheck{
+					ID:      "archive.integrity",
+					Message: call.Printer.T("gzip.pending.archive_integrity"),
+				}),
 			},
 		}
 	}

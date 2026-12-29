@@ -29,4 +29,4 @@ It only reads RAR. To make an archive, or to open another format, use `ncly seve
 - Times are in the local time of this machine
 - In RAR 4 files, and in archives with encrypted names, a cut exactly between two files stays unseen
 
-Run `ncly describe unrar --json` for the flags, schemas, and error codes.
+Run `ncly describe unrar extract --json` (or another subcommand) for flags and result schemas.

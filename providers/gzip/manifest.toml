@@ -57,7 +57,7 @@ args = [
   { name = "output", required = true, summary = "gzip.arg.output" },
 ]
 flags = [
-  { name = "level", shorthand = "l", value = "number", type = "integer", default = 6, summary = "gzip.flag.level" },
+  { name = "level", shorthand = "l", value = "number", type = "integer", minimum = 1, maximum = 9, default = 6, summary = "gzip.flag.level" },
   { name = "no-name", summary = "gzip.flag.no_name" },
   { name = "rsyncable", summary = "gzip.flag.rsyncable" },
   { name = "force", shorthand = "f", summary = "gzip.flag.force" },

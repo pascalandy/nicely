@@ -17,4 +17,4 @@ Use `ncly xz` for bounded local XZ archive operations. Requires XZ Utils 5.8.4 o
 ## Safety
 
 - Inputs stay intact; outputs never overwrite an existing file unless `--force` is passed (or confirmed interactively)
-- Run `ncly describe xz --json` for exact schemas, flags, and error codes
+- Run `ncly describe xz compress --json` (or any subcommand) for exact flags and result schemas

@@ -132,7 +132,7 @@ required = ["rows", "value", "options"]
 [commands.result.schema.properties]
 rows = { type = "integer" }
 value = { type = "string" }
-options = { type = "array", items = { type = "object", required = ["option", "global_value", "default", "description"], properties = { option = { type = "string" }, description = { type = "string" }, global_value = {}, default = {} } } }
+options = { type = "array", items = { type = "object", required = ["option", "global_value", "default", "description"], properties = { option = { type = "string" }, description = { type = "string" }, global_value = { type = ["string", "number", "boolean", "null", "array", "object"] }, default = { type = ["string", "number", "boolean", "null", "array", "object"] } } } }
 
 [[commands]]
 path = "visidata profile"

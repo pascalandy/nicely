@@ -4,13 +4,16 @@ import (
 	"bytes"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/providertest"
+	"github.com/spf13/cobra"
 )
 
 func fixtures(t *testing.T) map[string][]byte {
@@ -186,5 +189,40 @@ func TestFlagGuidance(t *testing.T) {
 		if !bytes.Contains(b, []byte(s)) {
 			t.Error(s)
 		}
+	}
+}
+
+func TestAdvisoryManifestValues(t *testing.T) {
+	m, err := contract.ParseManifest(Provider.Manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	runCLI := func(args ...string) error {
+		c := setup(t, "exit 0")
+		root := &cobra.Command{Use: "ncly", SilenceErrors: true, SilenceUsage: true}
+		command.AddGlobalFlags(root, c.Printer)
+		command.AddManifest(root, c.Printer, c.Printer, m, func(contract.Command) func(*cobra.Command, []string) error {
+			return func(*cobra.Command, []string) error { return nil }
+		})
+		root.SetArgs(append([]string{"atomicparsley"}, args...))
+		return root.Execute()
+	}
+
+	for _, okVal := range []string{"clean", "explicit", "remove"} {
+		if err := runCLI("set", "in.mp4", "out.mp4", "--advisory", okVal); err != nil {
+			t.Fatalf("advisory=%s failed: %v", okVal, err)
+		}
+	}
+	err = runCLI("set", "in.mp4", "out.mp4", "--advisory", "mature")
+	var fail *command.Failure
+	if !errors.As(err, &fail) || len(fail.Outcome.Errors) != 1 {
+		t.Fatalf("expected failure for invalid advisory, got %v", err)
+	}
+	got := fail.Outcome.Errors[0]
+	if got.Code != contract.UsageInvalid || !strings.Contains(got.Message, "clean, explicit, remove") {
+		t.Fatalf("got %+v, want allowed values", got)
+	}
+	if err := runCLI("set-3gp", "in.mp4", "out.mp4", "--role", " location"); err != nil {
+		t.Fatalf("role alias should remain unrestricted: %v", err)
 	}
 }

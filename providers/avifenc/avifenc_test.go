@@ -11,14 +11,17 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/avifenc/client"
+	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
+	"github.com/spf13/cobra"
 )
 
 func TestProviderCheck(t *testing.T) {
@@ -188,5 +191,80 @@ func TestCancels(t *testing.T) {
 				return contract.Outcome{Errors: []contract.Problem{{Code: contract.Runtime, Message: "unexpected"}}}
 			})
 		})
+	}
+}
+
+func TestEncodeManifestBoundsAndFlagGroups(t *testing.T) {
+	m, err := contract.ParseManifest(Provider.Manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	in := filepath.Join(dir, "sample.png")
+	writeTestPNG(t, in, 8, 8, color.NRGBA{R: 10, G: 20, B: 30, A: 255})
+	bin := installFakeAVIFENC(t, `if [ "$1" = "--version" ]; then echo "Version: 1.4.2"; exit 0; fi; exit 1`)
+	installFakeBin(t, bin, "avifdec", `if [ "$1" = "--version" ]; then echo "Version: 1.4.2"; exit 0; fi; exit 1`)
+
+	runCLI := func(args ...string) (contract.Outcome, error) {
+		p := printer(t)
+		var out contract.Outcome
+		root := &cobra.Command{Use: "ncly", SilenceErrors: true, SilenceUsage: true}
+		command.AddGlobalFlags(root, p)
+		command.AddManifest(root, p, p, m, func(d contract.Command) func(*cobra.Command, []string) error {
+			return func(c *cobra.Command, pos []string) error {
+				flags := map[string]string{}
+				for _, f := range append(append([]contract.Flag(nil), d.Flags...), d.ModeFlags()...) {
+					if fl := c.Flags().Lookup(f.Name); fl != nil && fl.Changed {
+						flags[f.Name] = fl.Value.String()
+					}
+				}
+				out = encode(t.Context(), provider.Call{Path: strings.Join(d.Path, " "), Args: pos, Flags: flags, JSON: true, Printer: p})
+				return nil
+			}
+		})
+		root.SetArgs(append([]string{"avifenc", "encode", in, filepath.Join(dir, "out.avif")}, args...))
+		return out, root.Execute()
+	}
+
+	for _, valid := range [][]string{
+		{"--quality", "0", "--alpha-quality", "100", "--speed", "0", "--dry-run"},
+		{"--lossless", "--quality", "100", "--speed", "10", "--dry-run"},
+		{"--target-size", "1", "--speed", "6", "--dry-run"},
+		{"--target-size", "1024", "--lossless=false", "--dry-run"},
+		{"--quality", "75", "--lossless=false", "--dry-run"},
+	} {
+		out, err := runCLI(valid...)
+		if err != nil || len(out.Errors) != 0 {
+			t.Fatalf("valid args %v failed: err=%v out=%+v", valid, err, out.Errors)
+		}
+	}
+
+	for _, tc := range []struct {
+		args []string
+		want string
+	}{
+		{[]string{"--quality", "101"}, "between 0 and 100"},
+		{[]string{"--alpha-quality", "-1"}, "between 0 and 100"},
+		{[]string{"--speed", "11"}, "between 0 and 10"},
+		{[]string{"--target-size", "0"}, "at least 1"},
+		{[]string{"--target-size", "1024", "--quality", "60"}, "--target-size, --quality"},
+		{[]string{"--target-size", "1024", "--alpha-quality", "60"}, "--target-size, --alpha-quality"},
+		{[]string{"--target-size", "1024", "--lossless", "--dry-run"}, ""},
+		{[]string{"--target-size", "1024", "--lossless=true", "--dry-run"}, ""},
+		{[]string{"--quality", "75", "--lossless", "--dry-run"}, ""},
+	} {
+		out, err := runCLI(tc.args...)
+		var fail *command.Failure
+		if errors.As(err, &fail) {
+			out = fail.Outcome
+		} else if err != nil {
+			t.Fatalf("args %v: unexpected CLI error: %v", tc.args, err)
+		}
+		if v := m.Registry().Decide(out); v.Lead != contract.UsageInvalid || v.Exit != contract.ExitUsage {
+			t.Fatalf("args %v: got %+v, want USAGE_INVALID exit 2", tc.args, v)
+		}
+		if tc.want != "" && !strings.Contains(out.Errors[0].Message, tc.want) {
+			t.Fatalf("args %v: got %+v, want %q", tc.args, out.Errors[0], tc.want)
+		}
 	}
 }
