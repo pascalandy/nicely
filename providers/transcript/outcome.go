@@ -30,10 +30,13 @@ func (a *attempt) terminal(ctx context.Context, m message) contract.Outcome {
 	if m.Detail != "" && os.Getenv("NCLY_VERBOSE") == "1" {
 		_, _ = fmt.Fprintln(a.call.Stderr, m.Detail)
 	}
-	if problem := a.s.finish(ctx, a.p, a.j); problem != nil || ctx.Err() != nil {
-		if ctx.Err() != nil {
-			return a.stop(ctx)
-		}
+	// After a stop, finish still reads how the engine ended, because the
+	// runner ends it. A completed step that exits 0 keeps its finished work.
+	problem := a.s.finish(context.WithoutCancel(ctx), a.p, a.j)
+	if ctx.Err() != nil && (problem != nil || status != record.StepCompleted) {
+		return a.stop(ctx)
+	}
+	if problem != nil {
 		return a.end(broken, problem)
 	}
 	if status != record.StepCompleted {

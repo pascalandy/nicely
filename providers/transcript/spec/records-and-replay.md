@@ -36,6 +36,7 @@ Go records completion only after it verifies and syncs the required artifacts, a
   Otherwise the dry run reads the record without the lock and decides alike: it plans reuse or refuses.
   Before it returns success, it applies [Verified artifacts](#verified-artifacts) and compares each size and hash with the record.
   Missing, changed, or unsupported evidence returns `RESUME_UNSAFE`.
+- A completed step followed by a zero exit and verified artifacts survives a signal during engine shutdown.
 - A lost final protocol message leaves the step unknown, so a repeat refuses with `RESUME_UNSAFE`.
   Pascal cut its local recovery on 2026-10-18, as [D038](../../../docs/explanation/decisions/D038-python-protocol.md) records.
   [XT-102](../../../docs/reference/ideas.md#deferred-work) parks it.

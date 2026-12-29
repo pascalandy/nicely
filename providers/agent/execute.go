@@ -204,6 +204,14 @@ func launch(ctx context.Context, call provider.Call, t task, id string) ([]byte,
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.timed_out_early", data), false
 	case result.Exit == -1:
 		return nil, duration, inspect(p, stopCode(ctx), id, "agent.run.stopped_early", data), false
+	}
+	if result.Exit == 0 {
+		text, err := os.ReadFile(file)
+		if err == nil && len(bytes.TrimSpace(text)) != 0 {
+			return text, duration, nil, true
+		}
+	}
+	switch {
 	case result.Signal != nil && timedOut(ctx):
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.timed_out", data), true
 	case result.Signal != nil:
@@ -211,11 +219,7 @@ func launch(ctx context.Context, call provider.Call, t task, id string) ([]byte,
 	case result.Exit != 0:
 		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.codex_failed", data), true
 	}
-	text, err := os.ReadFile(file)
-	if err != nil || strings.TrimSpace(string(text)) == "" {
-		return nil, duration, inspect(p, contract.Runtime, id, "agent.run.answer_missing", data), true
-	}
-	return text, duration, nil, true
+	return nil, duration, inspect(p, contract.Runtime, id, "agent.run.answer_missing", data), true
 }
 
 // stopped answers a call that a signal or the timeout stopped before its
