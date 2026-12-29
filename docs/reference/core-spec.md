@@ -28,10 +28,18 @@ This includes reserved names whose commands arrive in later items.
 ## ncly describe
 
 ```
-ncly describe [command...] [--json]
+ncly describe [command...] [--depth <n>] [--json]
 ```
 
-Without a command path, returns concise descriptions of installed commands, except `help`, which `ncly --help` leaves out too. A path comes as one argument or as several words, so `ncly describe 'transcript run youtube'` and `ncly describe transcript run youtube` are the same call. A path such as `transcript run youtube` returns that command's declaration. A path that names a group, such as `transcript`, returns the concise entries of the group and of the commands under it. The JSON envelope contains `commands`, an array, in the order of their paths, compared word by word. Without `--json`, each entry prints on one line: its path, then its summary. Text is localized, while machine identifiers follow Compatibility. An unknown or empty path answers `NOT_FOUND`, whose `next` is `["ncly","describe"]`. A provider that cannot run, as [Discovery](contract/discovery.md) defines, has no entry, and a lookup at or beneath its provider root answers `EXTENSION_INVALID` with exit 78.
+Without a path, list all installed commands except `help`. A group lists itself and its descendants.
+`--depth N` limits listings to N levels below the requested path. Use a positive integer or receive `USAGE_INVALID`.
+`ncly describe --depth 1 --json` lists top-level commands only.
+A leaf returns its full declaration at any depth. Quoted paths and separate words are equivalent.
+Numeric arguments and flags include any declared `minimum` and `maximum`, both inclusive.
+
+JSON lists `commands` in path order, compared word by word. Text shows one path and localized summary per line.
+Unknown or empty paths return `NOT_FOUND` with `next` set to `["ncly","describe"]`.
+[Discovery](contract/discovery.md) omits broken providers. A lookup at or below a broken root returns `EXTENSION_INVALID` with exit 78.
 
 Each entry has `path`, such as `transcript run youtube`, `summary`, and `source`. `source` is `core`, `bundled`, or `extension`, and a reader treats an unknown `source` as not core. An entry gives no release that added its command, because discovery lists only what the installed version supports, as [Compatibility](contract/compatibility.md) says. A provider's commands follow the provider's version, not the release of `ncly`. It gives no path to an executable either: [ncly doctor](#ncly-doctor) reports where each provider comes from and which one hides another. An external provider's entries come from its manifest. The provider root entry adds `skill`, its skill folder's absolute path, or `null` when absent or bundled.
 [Provider identity](contract/provider-identity.md) defines shared groups and provider roots. The `skill` provider reads it, as [D054](../explanation/decisions/D054-extension-skills-through-describe.md) decides. A detailed entry adds these keys:

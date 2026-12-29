@@ -1,13 +1,8 @@
 package contract
 
 import (
-	"bytes"
-	"encoding/json"
 	"errors"
-	"strings"
 	"testing"
-
-	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
 // expect is what the two validators of an answer say of a corpus case.
@@ -127,9 +122,13 @@ func TestTheAnswerCheckAndAnswerSchemaAgree(t *testing.T) {
 		{"a successful batch without results", "a successful batch holds results, its declared key", ResultBatch, 0, false, `{"ok":true,"contract_version":1}`, schemaRejects, ""},
 		{"a successful item without its declared key", "a successful item holds the keys that its declaration requires", ResultBatch, 0, false, `{"ok":true,"contract_version":1,"results":[{"ok":true}]}`, schemaRejects, ""},
 	}
-	schemas := map[ResultKind]*jsonschema.Schema{}
+	schemas := map[ResultKind]*Validator{}
 	for kind, data := range corpusData {
-		schemas[kind] = compileAnswerSchema(t, kind, data)
+		v, err := Compile(AnswerSchema(kind, data))
+		if err != nil {
+			t.Fatal(err)
+		}
+		schemas[kind] = v
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -142,11 +141,7 @@ func TestTheAnswerCheckAndAnswerSchemaAgree(t *testing.T) {
 			if checkErr != nil && (!errors.As(checkErr, &broke) || broke.Rule != c.checkRule) {
 				t.Errorf("%s: CheckAnswer gives %v, want the rule %q", c.name, says(checkErr), c.checkRule)
 			}
-			answer, err := jsonschema.UnmarshalJSON(strings.NewReader(c.answer))
-			if err != nil {
-				t.Fatalf("the answer of %q is no JSON: %v", c.name, err)
-			}
-			schemaErr := schemas[c.kind].Validate(answer)
+			schemaErr := schemas[c.kind].Validate([]byte(c.answer))
 			got := map[[2]bool]expect{{true, true}: bothAccept, {false, false}: bothReject, {false, true}: checkRejects, {true, false}: schemaRejects}[[2]bool{checkErr == nil, schemaErr == nil}]
 			if got != c.want {
 				t.Errorf("%s, for the rule %q: CheckAnswer gives %v and AnswerSchema %v, so %v, want %v", c.name, c.rule, says(checkErr), says(schemaErr), got, c.want)
@@ -161,30 +156,4 @@ func says(err error) string {
 		return "accept"
 	}
 	return "reject (" + err.Error() + ")"
-}
-
-// compileAnswerSchema compiles the schema of a whole answer as ncly describe
-// gives it, with the loader of the package, which refuses every remote
-// schema.
-func compileAnswerSchema(t *testing.T, kind ResultKind, data map[string]any) *jsonschema.Schema {
-	t.Helper()
-	raw, err := json.Marshal(AnswerSchema(kind, data))
-	if err != nil {
-		t.Fatal(err)
-	}
-	doc, err := jsonschema.UnmarshalJSON(bytes.NewReader(raw))
-	if err != nil {
-		t.Fatal(err)
-	}
-	c := jsonschema.NewCompiler()
-	c.DefaultDraft(jsonschema.Draft2020)
-	c.UseLoader(noRemote{})
-	if err := c.AddResource(schemaURL, doc); err != nil {
-		t.Fatal(err)
-	}
-	schema, err := c.Compile(schemaURL)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return schema
 }

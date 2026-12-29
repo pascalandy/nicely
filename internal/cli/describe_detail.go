@@ -37,6 +37,8 @@ type argDetail struct {
 	Required bool   `json:"required"`
 	Variadic bool   `json:"variadic"`
 	Values   []any  `json:"values"`
+	Minimum  any    `json:"minimum,omitempty"`
+	Maximum  any    `json:"maximum,omitempty"`
 	// ValuesFrom is present only when the declaration has one.
 	ValuesFrom *valuesFromDetail `json:"values_from,omitempty"`
 }
@@ -66,6 +68,8 @@ type flagDetail struct {
 	Values    []any  `json:"values"`
 	Default   any    `json:"default"`
 	Summary   string `json:"summary"`
+	Minimum   any    `json:"minimum,omitempty"`
+	Maximum   any    `json:"maximum,omitempty"`
 	// ValuesFrom is present only when the declaration has one.
 	ValuesFrom *valuesFromDetail `json:"values_from,omitempty"`
 }
@@ -145,7 +149,7 @@ func (e entry) detail(p *i18n.Printer, lang config.Value, values config.Values) 
 		out.Args = append(out.Args, argDetail{
 			Name: a.Name, Summary: e.text.T(a.Summary), Type: string(a.ArgType()),
 			Required: a.Required, Variadic: a.Variadic, Values: typedValues(a.ArgType(), a.Values),
-			ValuesFrom: describeValuesFrom(a.ValuesFrom),
+			Minimum: a.Minimum, Maximum: a.Maximum, ValuesFrom: describeValuesFrom(a.ValuesFrom),
 		})
 	}
 	flag := func(f contract.Flag, text *i18n.Printer) flagDetail {
@@ -153,7 +157,7 @@ func (e entry) detail(p *i18n.Printer, lang config.Value, values config.Values) 
 			Name: f.Name, Shorthand: f.Shorthand, Value: f.Value, Type: string(f.FlagType()),
 			Required: f.Required, Variadic: f.Variadic, Values: typedValues(f.FlagType(), f.Values),
 			Default: f.FlagDefault(), Summary: text.T(f.Summary),
-			ValuesFrom: describeValuesFrom(f.ValuesFrom),
+			Minimum: f.Minimum, Maximum: f.Maximum, ValuesFrom: describeValuesFrom(f.ValuesFrom),
 		}
 	}
 	for _, f := range d.Flags {
@@ -177,7 +181,7 @@ func describeResult(d contract.Command) resultDetail {
 	kind := cmp.Or(d.Result.Kind, contract.ResultObject)
 	r := resultDetail{Kind: kind, Keys: contract.Keys(kind, d.Result.Schema), Schema: contract.AnswerSchema(kind, d.Result.Schema)}
 	if d.Modes.DryRun && kind != contract.ResultText {
-		r.DryRunSchema = contract.AnswerSchema(contract.ResultObject, d.Result.DryRunSchema)
+		r.DryRunSchema = contract.AnswerSchema(d.Answer(true))
 	}
 	return r
 }

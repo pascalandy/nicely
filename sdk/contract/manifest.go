@@ -164,14 +164,14 @@ func ParseManifest(data []byte, slug string) (Manifest, error) {
 		for _, a := range raw.Args {
 			c.Args = append(c.Args, Arg{
 				Name: a.Name, Summary: a.Summary, Type: Type(a.Type), Required: a.Required, Variadic: a.Variadic,
-				Values: a.Values, ValuesFrom: a.ValuesFrom.declared(),
+				Minimum: a.Minimum, Maximum: a.Maximum, Values: a.Values, ValuesFrom: a.ValuesFrom.declared(),
 			})
 		}
 		for _, f := range raw.Flags {
 			c.Flags = append(c.Flags, Flag{
 				Name: f.Name, Shorthand: f.Shorthand, Value: f.Value, Summary: f.Summary,
 				Type: Type(f.Type), Required: f.Required, Variadic: f.Variadic, Default: f.Default,
-				Values: f.Values, ValuesFrom: f.ValuesFrom.declared(),
+				Minimum: f.Minimum, Maximum: f.Maximum, Values: f.Values, ValuesFrom: f.ValuesFrom.declared(),
 			})
 		}
 		for _, g := range raw.FlagGroups {

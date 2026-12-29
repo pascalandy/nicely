@@ -28,6 +28,9 @@ See [Test kit](kit.md) for S09 to S18, [Documentation](documentation.md) for S65
 | S66 | Every update program gets an explicit environment without any caller `GIT_*` setting, including Git that Copier starts | [Update a provider][update-contract] | [update.go][update], [poisoned update test][update-test], [callerenv scope test][callerenv-scope] |
 | S71 | A running command that sets `user_writes` to `true` offers a dry run | [Global flags][flags] | [Manifest check][dry], [manifest scenario][dry-test] |
 | S72 | A provider verifies the PDFs that it writes with `pdf.Verify` before publication, and holds no PDF check of its own. `qpdf` and `librsvg` are exceptions, because they write shapes that this check refuses. `potrace` is one too: its reader also counts the pages and shapes of the drawing | [verify.go][pdf] | [PDF test][pdf-test], [Tesseract test][pdf-tesseract], partial: a review finds a private check in a new provider |
+| S76 | Arguments and flags respect inclusive numeric bounds | [Manifest](../contract/manifest.md) | [Declaration checks](../../../sdk/contract/manifest_values.go), [runtime validation](../../../sdk/command/validate.go), [consumer test](../../../sdk/contract/compat_test.go) |
+| S77 | `AuditManifest` checks required properties and dry-run schemas separately from runtime admission | [Valid manifest](../contract/valid-manifest.md) | [Audit](../../../sdk/contract/audit.go), [audit test](../../../sdk/contract/audit_test.go) |
+| S78 | The kit uses `Compile` and `Validate` for draft 2020-12 answers without remote loads | [Answer schemas](../../../sdk/contract/schema_compile.go) | [Kit](../../../sdk/providertest/answer_schema.go), [validator test](../../../sdk/contract/schema_compile_test.go) |
 
 [analyzers]: ../contract/analyzers.md
 [update-contract]: ../contract/update-a-provider.md

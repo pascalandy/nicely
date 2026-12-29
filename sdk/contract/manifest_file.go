@@ -34,6 +34,8 @@ type manifestFile struct {
 			Required   bool            `toml:"required"`
 			Variadic   bool            `toml:"variadic"`
 			Values     []string        `toml:"values"`
+			Minimum    any             `toml:"minimum"`
+			Maximum    any             `toml:"maximum"`
 			ValuesFrom *valuesFromFile `toml:"values_from"`
 		} `toml:"args"`
 		Flags []struct {
@@ -45,6 +47,8 @@ type manifestFile struct {
 			Required   bool            `toml:"required"`
 			Variadic   bool            `toml:"variadic"`
 			Values     []string        `toml:"values"`
+			Minimum    any             `toml:"minimum"`
+			Maximum    any             `toml:"maximum"`
 			Default    any             `toml:"default"`
 			ValuesFrom *valuesFromFile `toml:"values_from"`
 		} `toml:"flags"`

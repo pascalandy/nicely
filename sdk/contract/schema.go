@@ -27,10 +27,7 @@ var envelopeKeys = []string{"ok", "contract_version", "errors", "warnings"}
 // $id, $anchor, $dynamicRef, a reference that points nowhere, a cycle, and
 // a root that resolves to no object are errors.
 func ResolveSchema(schema map[string]any) (map[string]any, error) {
-	if dialect, declared := schema["$schema"]; declared && dialect != SchemaDialect {
-		return nil, errors.New("schema: only draft 2020-12 is supported")
-	}
-	if err := compileSchema(schema); err != nil {
+	if _, err := Compile(schema); err != nil {
 		return nil, err
 	}
 	body := maps.Clone(schema)

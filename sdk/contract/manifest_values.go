@@ -19,7 +19,9 @@ func checkValues(path string, c Command) error {
 			return broken("extension.required", data(a.Name))
 		case a.Variadic && i != len(c.Args)-1:
 			return broken("extension.variadic", data(a.Name))
-		case !fitValues(a.Values, a.ArgType()):
+		case !validBounds(a.ArgType(), a.Minimum, a.Maximum):
+			return broken("extension.bounds", data(a.Name))
+		case !fitValues(a.Values, a.Accepts):
 			return broken("extension.values", data(a.Name))
 		}
 		optional = optional || !a.Required
@@ -32,10 +34,12 @@ func checkValues(path string, c Command) error {
 			return broken("extension.required", data(f.Name))
 		case f.Variadic && f.Value == "":
 			return broken("extension.variadic", data(f.Name))
-		case f.Default != nil && (f.Required || f.Variadic || !typed(f.Default, f.FlagType()) || f.Value == "" && f.Default != false):
-			return broken("extension.default", data(f.Name))
-		case f.Values != nil && (f.Value == "" || !fitValues(f.Values, f.FlagType())):
+		case !validBounds(f.FlagType(), f.Minimum, f.Maximum):
+			return broken("extension.bounds", data(f.Name))
+		case f.Values != nil && (f.Value == "" || !fitValues(f.Values, f.Accepts)):
 			return broken("extension.values", data(f.Name))
+		case f.Default != nil && (f.Required || f.Variadic || !validDefault(f) || f.Value == "" && f.Default != false):
+			return broken("extension.default", data(f.Name))
 		}
 	}
 	return nil
@@ -43,16 +47,51 @@ func checkValues(path string, c Command) error {
 
 // fitValues reports whether the accepted values of an argument or a flag
 // are absent, or hold at least one value, each once, that its type reads.
-func fitValues(values []string, t Type) bool {
+func fitValues(values []string, accepts func(string) bool) bool {
 	if values == nil {
 		return true
 	}
 	for i, v := range values {
-		if v == "" || !t.Reads(v) || slices.Index(values, v) != i {
+		if v == "" || !accepts(v) || slices.Index(values, v) != i {
 			return false
 		}
 	}
 	return len(values) > 0
+}
+
+func validBounds(t Type, minimum, maximum any) bool {
+	for _, bound := range []any{minimum, maximum} {
+		if bound == nil {
+			continue
+		}
+		if (t != TypeInteger && t != TypeNumber) || !typed(bound, TypeNumber) {
+			return false
+		}
+		if n, ok := bound.(float64); ok && t == TypeInteger && math.Trunc(n) != n {
+			return false
+		}
+	}
+	return minimum == nil || maximum == nil || numeric(minimum).Cmp(numeric(maximum)) <= 0
+}
+
+func validDefault(f Flag) bool {
+	t := f.FlagType()
+	if !typed(f.Default, t) || boundsViolation(f.Default, f.Minimum, f.Maximum) != ValueOK {
+		return false
+	}
+	if len(f.Values) == 0 {
+		return true
+	}
+	return slices.ContainsFunc(f.Values, func(word string) bool {
+		v, ok := t.read(word)
+		if !ok {
+			return false
+		}
+		if t == TypeNumber {
+			return numeric(v).Cmp(numeric(f.Default)) == 0
+		}
+		return v == f.Default
+	})
 }
 
 // typed reports whether a value that TOML decoded has a type: an integer

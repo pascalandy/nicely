@@ -19,6 +19,16 @@ func TestDisplayPath(t *testing.T) {
 	}
 }
 
+func TestPendingWriteWith(t *testing.T) {
+	extra := PendingCheck{ID: "input.decode", Message: "Decode the input"}
+	for _, overwrite := range []bool{false, true} {
+		got := PendingWriteWith(nil, overwrite, extra)
+		if len(got) != 2 || got[0] != PendingWrite(nil, overwrite)[0] || got[1] != extra {
+			t.Fatal(got)
+		}
+	}
+}
+
 func TestPendingWriteAndDisplay(t *testing.T) {
 	link := PendingWrite(nil, false)
 	if len(link) != 1 || link[0].ID != "publication.link" || link[0].Message == "" {

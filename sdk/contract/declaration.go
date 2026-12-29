@@ -45,6 +45,17 @@ type Command struct {
 	Doctor bool
 }
 
+// Answer selects the result kind and data schema before AnswerSchema adds the envelope.
+func (c Command) Answer(dryRun bool) (ResultKind, map[string]any) {
+	if c.Result.Kind == ResultText {
+		return ResultText, nil
+	}
+	if dryRun {
+		return ResultObject, c.Result.DryRunSchema
+	}
+	return c.Result.Kind, c.Result.Schema
+}
+
 // Result describes what a command answers.
 type Result struct {
 	Kind ResultKind
@@ -84,19 +95,33 @@ var Types = []Type{TypeString, TypeBoolean, TypeInteger, TypeNumber}
 // the type: any word for a string, and a finite number for a number, since
 // JSON has no NaN or infinity.
 func (t Type) Reads(word string) bool {
+	_, ok := t.read(word)
+	return ok
+}
+
+func (t Type) read(word string) (any, bool) {
 	switch t {
 	case TypeBoolean:
-		_, err := strconv.ParseBool(word)
-		return err == nil
+		v, err := strconv.ParseBool(word)
+		return v, err == nil
 	case TypeInteger:
-		_, err := strconv.ParseInt(word, 10, 64)
-		return err == nil
+		v, err := strconv.ParseInt(word, 10, 64)
+		return v, err == nil
 	case TypeNumber:
+		if v, err := strconv.ParseInt(word, 10, 64); err == nil {
+			return v, true
+		}
 		n, err := strconv.ParseFloat(word, 64)
-		return err == nil && !math.IsNaN(n) && !math.IsInf(n, 0)
+		return n, err == nil && !math.IsNaN(n) && !math.IsInf(n, 0)
 	}
-	return true
+	return word, true
 }
+
+// Accepts reports whether the argument permits word.
+func (a Arg) Accepts(word string) bool { return a.Violation(word) == ValueOK }
+
+// Accepts reports whether the flag permits word.
+func (f Flag) Accepts(word string) bool { return f.Violation(word) == ValueOK }
 
 // Arg is one positional argument.
 type Arg struct {
@@ -108,6 +133,9 @@ type Arg struct {
 	// Values lists the only accepted values, which completion also offers.
 	// An empty list accepts any value.
 	Values []string
+	// Minimum and Maximum are inclusive numeric bounds. A nil bound is absent.
+	Minimum any
+	Maximum any
 	// Variadic takes every remaining word. Only the last argument may be
 	// variadic.
 	Variadic bool
@@ -144,6 +172,9 @@ type Flag struct {
 	Variadic bool
 	// Values lists the only accepted values. An empty list accepts any value.
 	Values []string
+	// Minimum and Maximum are inclusive numeric bounds. A nil bound is absent.
+	Minimum any
+	Maximum any
 	// Default is the typed default, or nil when none applies. A switch
 	// defaults to false.
 	Default any

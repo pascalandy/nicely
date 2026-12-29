@@ -37,6 +37,10 @@ other = "Describe installed commands and their capabilities"
 description = "Help page: the argument of `ncly describe`, the words of a command path, such as `completion zsh`."
 other = "Path of a command or a group, such as completion zsh"
 
+["describe.depth"]
+description = "Help for the positive integer depth of a command listing, relative to its starting path."
+other = "Limit the listing to this many levels below the requested path"
+
 ["describe.not_found"]
 description = "Error of `ncly describe` when no installed command has the path that the user gave. {{.Path}} is that path, such as hello run, and stays as is."
 other = "No command \"{{.Path}}\" is installed."

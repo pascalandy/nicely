@@ -81,6 +81,8 @@
         "required": {"type": "boolean"},
         "variadic": {"type": "boolean"},
         "values": {"type": "array"},
+        "minimum": {"type": "number"},
+        "maximum": {"type": "number"},
         "values_from": {"$ref": "#/$defs/values_from"}
       }
     },
@@ -95,6 +97,8 @@
         "required": {"type": "boolean"},
         "variadic": {"type": "boolean"},
         "values": {"type": "array"},
+        "minimum": {"type": "number"},
+        "maximum": {"type": "number"},
         "default": {"type": ["string", "boolean", "integer", "number", "null"]},
         "summary": {"type": "string"},
         "values_from": {"$ref": "#/$defs/values_from"}

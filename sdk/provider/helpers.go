@@ -71,6 +71,11 @@ func PendingWrite(printer *i18n.Printer, overwrite bool) []PendingCheck {
 	return []PendingCheck{{ID: "publication.link", Message: p.T("provider.pending_link")}}
 }
 
+// PendingWriteWith lists the publication check first, followed by checks deferred to execution.
+func PendingWriteWith(p *i18n.Printer, overwrite bool, extra ...PendingCheck) []PendingCheck {
+	return append(PendingWrite(p, overwrite), extra...)
+}
+
 // ConfirmOverwrite prompts interactively before replacing an existing destination path,
 // or returns CONFIRMATION_REQUIRED in non-interactive mode.
 func ConfirmOverwrite(ctx context.Context, call Call, path string) (bool, contract.Outcome) {

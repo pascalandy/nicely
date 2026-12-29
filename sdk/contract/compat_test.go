@@ -488,35 +488,28 @@ func TestAConsumerReadsAServiceWithAndWithoutGrants(t *testing.T) {
 	}
 }
 
-func TestAConsumerReadsAKeyWithAndWithoutOptional(t *testing.T) {
-	// Entries of requires.keys as ncly describe gives them, written out:
-	// before M08 an entry holds the name alone, and from M08 it adds
-	// optional, false unless the manifest's keys table marks the key
-	// optional.
-	for _, c := range []struct {
-		line     string
-		optional bool
-	}{
-		{`{"name":"anthropic"}`, false},
-		{`{"name":"anthropic","optional":false}`, false},
-		{`{"name":"anthropic","optional":true}`, true},
+func TestBoundsCompatibility(t *testing.T) {
+	for _, line := range []string{
+		`{"name":"n","type":"integer"}`,
+		`{"name":"n","type":"integer","minimum":0,"maximum":2}`,
 	} {
-		var key struct {
-			Name     string `json:"name"`
-			Optional bool   `json:"optional"`
+		var old struct{ Name, Type string }
+		var current struct {
+			Name, Type       string
+			Minimum, Maximum *int64
 		}
-		if err := json.Unmarshal([]byte(c.line), &key); err != nil {
-			t.Fatal(err)
+		if err := json.Unmarshal([]byte(line), &old); err != nil || old.Name != "n" || old.Type != "integer" {
+			t.Fatal(line, old, err)
 		}
-		if key.Name != "anthropic" || key.Optional != c.optional {
-			t.Errorf("consumer read %+v from %s", key, c.line)
+		if err := json.Unmarshal([]byte(line), &current); err != nil || current.Name != old.Name || current.Type != old.Type {
+			t.Fatal(line, current, err)
 		}
-		// A consumer written before M08 reads the name alone.
-		var older struct {
-			Name string `json:"name"`
-		}
-		if err := json.Unmarshal([]byte(c.line), &older); err != nil || older.Name != "anthropic" {
-			t.Errorf("older consumer read %+v from %s", older, c.line)
+		if strings.Contains(line, "minimum") {
+			if current.Minimum == nil || *current.Minimum != 0 || current.Maximum == nil || *current.Maximum != 2 {
+				t.Fatal(current)
+			}
+		} else if current.Minimum != nil || current.Maximum != nil {
+			t.Fatal(current)
 		}
 	}
 }

@@ -29,7 +29,7 @@ stderr '"message":"Unexpected argument \\"x{80}…\\"\."'
 exits 2 ncly --verbose=$LONG --json
 stderr '"message":"The flag --verbose does not accept \\"x{80}…\\"\."'
 exits 2 ncly-hello pick Ada --mood calm --left --times $LONG --json
-stderr '"message":"The flag --times does not accept \\"x{80}…\\"\."'
+stderr '"message":"The flag --times does not accept \\"x{80}…\\"\. Expected type integer\."'
 exits 2 ncly doctor ---$LONG --json
 stderr '"message":"The argument ---x{77}… is not a valid flag\."'
 

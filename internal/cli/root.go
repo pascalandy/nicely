@@ -60,7 +60,7 @@ func Main(args []string, bundled []sdkprovider.Provider, keys keychain.Backend, 
 	en := catalogs.Printer("en")
 	core := newRoot(en, command.Globals{}, nil, keys)
 	cmd, _, _ := core.Find(args)
-	providers := neededProviders(newHost(bundled), core, command.Scan(cmd, args).Words)
+	providers := neededProviders(newHost(bundled), core, command.Scan(cmd, args))
 	cmd, _, _ = newRoot(en, command.Globals{}, providers, keys).Find(args)
 	line := command.Scan(cmd, args)
 	g := command.Resolve(line)
@@ -170,11 +170,26 @@ func target(words []string) string {
 
 // neededProviders loads declarations for the command line.
 // Direct provider calls need only their selected root; a domain group's help needs its siblings.
-// Describe, doctor, auth, root help, completion, and unknown commands need the installed inventory.
+// Bare describe, doctor, auth, root help, completion, and unknown commands need the installed inventory.
 // Other core commands need no provider declarations.
-func neededProviders(h host, core *cobra.Command, words []string) []*provider {
+func neededProviders(h host, core *cobra.Command, line command.Line) []*provider {
+	words := line.Words
 	name := target(words)
-	if name != "" && name != describeCommand.Path[0] && name != doctorCommand.Path[0] && name != authCommand.Path[0] && !isCompletionRequest(name) {
+	if name == describeCommand.Path[0] {
+		if line.Help() || words[0] == "help" {
+			return nil
+		}
+		args := slices.Concat(words[1:], line.Operands)
+		if len(args) == 0 {
+			return h.all()
+		}
+		query := describePath(args)
+		if len(query) == 0 || isCommand(core, query[0]) {
+			return nil
+		}
+		return h.forDescribe(query)
+	}
+	if name != "" && name != doctorCommand.Path[0] && name != authCommand.Path[0] && !isCompletionRequest(name) {
 		if isCommand(core, name) {
 			return nil
 		}

@@ -93,7 +93,7 @@ func checkNames(path string, c Command) error {
 		case !pathWord.MatchString(f.Name):
 			return broken("extension.name", map[string]any{"Path": path, "Name": f.Name})
 		case f.Value != "" && !pathWord.MatchString(f.Value):
-			return broken("extension.name", map[string]any{"Path": path, "Name": f.Value})
+			return broken("extension.flag_value_name", map[string]any{"Path": path, "Flag": "--" + f.Name, "Name": f.Value})
 		case f.Shorthand != "" && !shorthand.MatchString(f.Shorthand):
 			return broken("extension.shorthand", map[string]any{"Path": path, "Name": f.Shorthand})
 		case names[f.Name]:
@@ -162,7 +162,7 @@ func (m Manifest) IsStatus(c Command) bool {
 	live := false
 	for _, f := range c.Flags {
 		switch {
-		case f.Required || len(f.Values) > 0:
+		case f.Required || len(f.Values) > 0 || f.Minimum != nil || f.Maximum != nil:
 			return false
 		case f.Name == "live" && f.Value == "" && f.FlagType() == TypeBoolean && (f.Default == nil || f.Default == false):
 			live = true

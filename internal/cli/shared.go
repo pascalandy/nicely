@@ -33,6 +33,15 @@ func sharedGroups(p *i18n.Printer, providers []*provider) []entry {
 // forPath loads only the selected root's declarations for a direct call.
 // A domain group or an unknown child needs its siblings for help.
 func (h host) forPath(words []string) []*provider {
+	return h.forQuery(words, true)
+}
+
+// forDescribe needs no inventory for suggestions when a path is unknown.
+func (h host) forDescribe(query []string) []*provider {
+	return h.forQuery(query, false)
+}
+
+func (h host) forQuery(words []string, inventoryOnMiss bool) []*provider {
 	if e := h.find(words[:1]); e != nil {
 		return []*provider{e}
 	}
@@ -49,7 +58,7 @@ func (h host) forPath(words []string) []*provider {
 		}
 		siblings = append(siblings, e)
 	}
-	if len(siblings) == 0 {
+	if len(siblings) == 0 && inventoryOnMiss {
 		return loadSelected(selected)
 	}
 	return loadSelected(siblings)

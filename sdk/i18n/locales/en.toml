@@ -57,6 +57,30 @@ other = "{{.File}} declares the command \"{{.Path}}\" without \"{{.Parent}}\" ab
 description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Value}} the kind of result it declares, which ncly does not know."
 other = "{{.File}} gives the command \"{{.Path}}\" the unknown result kind \"{{.Value}}\"."
 
+["extension.flag_value_name"]
+description = "Manifest error naming the command, flag and invalid placeholder for its value."
+other = "{{.File}} gives {{.Flag}} of the command '{{.Path}}' the invalid value name '{{.Name}}'. Start with a lowercase letter and use lowercase letters, digits or hyphens."
+
+["extension.bounds"]
+description = "An argument or flag declares invalid numeric bounds."
+other = "{{.File}} gives '{{.Name}}' of '{{.Path}}' invalid bounds. Use finite numeric bounds in ascending order and whole numbers for integers."
+
+["extension.schema_missing"]
+description = "Authoring audit of a command that returns JSON."
+other = "Declare a result schema for '{{.Path}}'."
+
+["extension.dry_run_schema_missing"]
+description = "Authoring audit of a command that writes or supports dry runs."
+other = "Declare a dry_run_schema for '{{.Path}}'."
+
+["extension.schema_missing_property"]
+description = "Name is the location within a result schema. Property is the required key."
+other = "Give the required key '{{.Property}}' a constraint in {{.Name}}.properties for '{{.Path}}'."
+
+["extension.dry_run_schema_incomplete"]
+description = "Authoring audit of a dry-run schema. Keep the JSON names unchanged."
+other = "Require dry_run as a boolean or constant true and pending_checks as an array for '{{.Path}}'."
+
 ["extension.name"]
 description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Name}} the name of one of its flags, arguments, or values."
 other = "{{.File}} gives the command \"{{.Path}}\" the name \"{{.Name}}\", which must be lowercase letters, digits, and hyphens."
@@ -95,11 +119,11 @@ other = "{{.File}} makes \"{{.Name}}\" of the command \"{{.Path}}\" take several
 
 ["extension.values"]
 description = "Reason inside extension.invalid, when the accepted values of an argument or a flag do not fit it. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Name}} the name of the argument or the flag. values is a key and stays as is."
-other = "{{.File}} gives \"{{.Name}}\" of the command \"{{.Path}}\" values that do not fit it: none, one that appears twice, one that its type does not read, or values on a switch."
+other = "{{.File}} gives \"{{.Name}}\" of the command \"{{.Path}}\" values that do not fit it: none, one that appears twice, one outside its bounds, one that its type does not read, or values on a switch."
 
 ["extension.default"]
 description = "Reason inside extension.invalid, when the default of a flag does not fit it. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Name}} the name of the flag."
-other = "{{.File}} gives the flag \"{{.Name}}\" of the command \"{{.Path}}\" a default that does not fit it: of another type, a number that is not finite, a default on a required flag or a flag with several values, or a switch's default other than false."
+other = "{{.File}} gives the flag \"{{.Name}}\" of the command \"{{.Path}}\" a default that does not fit it: outside its choices or bounds, of another type, a number that is not finite, a default on a required flag or a flag with several values, or a switch's default other than false."
 
 ["extension.flag_group"]
 description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Value}} the flags of one of its groups, such as --latest, --path. min and max are keys and stay as is."
@@ -276,6 +300,26 @@ other = "Unknown flag {{.Flag}}."
 ["usage.flag_needs_value"]
 description = "Error when a flag that takes a value has none. {{.Flag}} is the flag, such as --lang."
 other = "The flag {{.Flag}} needs a value."
+
+["usage.value_type"]
+description = "Message names the rejected value. Type is the expected machine type."
+other = "{{.Message}} Expected type {{.Type}}."
+
+["usage.value_choices"]
+description = "Message names the rejected value. Values lists the choices."
+other = "{{.Message}} Choose one of {{.Values}}."
+
+["usage.value_range"]
+description = "Message names the rejected value. Both bounds are inclusive."
+other = "{{.Message}} Use a value between {{.Minimum}} and {{.Maximum}}, inclusive."
+
+["usage.value_minimum"]
+description = "Message names the rejected value. Minimum is inclusive."
+other = "{{.Message}} Use a value of at least {{.Minimum}}."
+
+["usage.value_maximum"]
+description = "Message names the rejected value. Maximum is inclusive."
+other = "{{.Message}} Use a value of at most {{.Maximum}}."
 
 ["usage.invalid_flag_value"]
 description = "Error when a flag gets a value it cannot accept. {{.Flag}} is the flag, {{.Value}} the value typed."

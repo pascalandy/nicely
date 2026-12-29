@@ -187,14 +187,12 @@ func (k *Coverage) Observe(words []string, exit int, stdout, stderr, jsonVariabl
 	}
 	kind, data := contract.ResultObject, map[string]any(nil)
 	if runs {
-		kind, data = cmp.Or(d.Result.Kind, contract.ResultObject), d.Result.Schema
-	}
-	switch {
-	case kind == contract.ResultText:
-		kind = contract.ResultObject
-	case runs && d.Modes.DryRun && set("dry-run", false):
-		kind, data = contract.ResultObject, d.Result.DryRunSchema
-	case !runs && exit == 0:
+		kind, data = d.Answer(d.Modes.DryRun && set("dry-run", false))
+		kind = cmp.Or(kind, contract.ResultObject)
+		if kind == contract.ResultText {
+			kind = contract.ResultObject
+		}
+	} else if exit == 0 {
 		return ""
 	}
 	stream, answer := "stdout", stdout

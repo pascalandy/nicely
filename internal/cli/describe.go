@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/command"
@@ -26,6 +27,7 @@ var describeCommand = contract.Command{
 	Result:  contract.Result{Kind: contract.ResultObject, Schema: mustSchema(describeSchema)},
 	Summary: "describe.summary",
 	Args:    []contract.Arg{{Name: "command", Summary: "describe.command", Variadic: true}},
+	Flags:   []contract.Flag{{Name: "depth", Value: "n", Type: contract.TypeInteger, Minimum: int64(1), Summary: "describe.depth"}},
 	Effects: &contract.Effects{},
 	Examples: []string{
 		`ncly describe`,
@@ -82,6 +84,10 @@ func mustSchema(data []byte) map[string]any {
 	return schema
 }
 
+func describePath(args []string) []string {
+	return strings.Fields(strings.Join(args, " "))
+}
+
 // addDescribe adds ncly describe, which reads the declarations of core and
 // the manifests of providers, and never starts a provider.
 func addDescribe(p *i18n.Printer, lang string, root *cobra.Command, providers []*provider) {
@@ -96,7 +102,7 @@ func addDescribe(p *i18n.Printer, lang string, root *cobra.Command, providers []
 		fail := func(problem contract.Problem) error {
 			return &command.Failure{Outcome: contract.Outcome{Errors: []contract.Problem{problem}, Warnings: warnings}}
 		}
-		words := strings.Fields(strings.Join(args, " "))
+		words := describePath(args)
 		if len(args) > 0 && len(words) == 0 {
 			return fail(notFound(p, ""))
 		}
@@ -105,9 +111,12 @@ func addDescribe(p *i18n.Printer, lang string, root *cobra.Command, providers []
 				return fail(e.invalid(p))
 			}
 		}
+		// Validation guarantees a positive int64 when the caller specifies depth.
+		depth, _ := strconv.ParseInt(c.Flag("depth").Value.String(), 10, 64)
 		var found []entry
 		for _, e := range entries(p, lang, providers) {
-			if within(strings.Fields(e.Path), words) {
+			path := e.declaration.Path
+			if within(path, words) && (depth == 0 || int64(len(path)-len(words)) <= depth) {
 				found = append(found, e)
 			}
 		}

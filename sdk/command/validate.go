@@ -1,7 +1,6 @@
 package command
 
 import (
-	"slices"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -26,8 +25,9 @@ func invalid(p *i18n.Printer, c *cobra.Command, d contract.Command, args []strin
 			values = values[:min(1, len(values))]
 		}
 		for _, v := range values {
-			if !accepts(a.ArgType(), a.Values, v) {
-				return usage(p.T("usage.invalid_argument_value", map[string]any{"Name": a.Name, "Value": i18n.Clip(v)}))
+			if reason := a.Violation(v); reason != contract.ValueOK {
+				message := p.T("usage.invalid_argument_value", map[string]any{"Name": a.Name, "Value": i18n.Clip(v)})
+				return usage(valueMessage(p, message, reason, a.ArgType(), a.Values, a.Minimum, a.Maximum))
 			}
 		}
 	}
@@ -37,8 +37,9 @@ func invalid(p *i18n.Printer, c *cobra.Command, d contract.Command, args []strin
 			continue
 		}
 		for _, v := range FlagValues(flag) {
-			if !accepts(f.FlagType(), f.Values, v) {
-				return usage(p.T("usage.invalid_flag_value", map[string]any{"Flag": "--" + f.Name, "Value": i18n.Clip(v)}))
+			if reason := f.Violation(v); reason != contract.ValueOK {
+				message := p.T("usage.invalid_flag_value", map[string]any{"Flag": "--" + f.Name, "Value": i18n.Clip(v)})
+				return usage(valueMessage(p, message, reason, f.FlagType(), f.Values, f.Minimum, f.Maximum))
 			}
 		}
 	}
@@ -131,8 +132,20 @@ func FlagValues(flag *pflag.Flag) []string {
 	return []string{flag.Value.String()}
 }
 
-// accepts reports whether a word is a value of a type, among the accepted
-// values when the declaration lists them.
-func accepts(t contract.Type, values []string, word string) bool {
-	return (len(values) == 0 || slices.Contains(values, word)) && t.Reads(word)
+func valueMessage(p *i18n.Printer, message string, reason contract.ValueViolation, t contract.Type, values []string, minimum, maximum any) string {
+	data := map[string]any{"Message": message, "Minimum": minimum, "Maximum": maximum}
+	switch {
+	case reason == contract.WrongType:
+		data["Type"] = string(t)
+		return p.T("usage.value_type", data)
+	case reason == contract.NotListed:
+		data["Values"] = i18n.Clip(strings.Join(values, ", "))
+		return p.T("usage.value_choices", data)
+	case minimum != nil && maximum != nil:
+		return p.T("usage.value_range", data)
+	case minimum != nil:
+		return p.T("usage.value_minimum", data)
+	default:
+		return p.T("usage.value_maximum", data)
+	}
 }
