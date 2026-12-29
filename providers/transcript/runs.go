@@ -81,10 +81,13 @@ func restore(p *i18n.Printer, saved *record.Record, file, id string, j *job) *co
 // false for a run whose step is still pending, which runs again.
 func decide(p *i18n.Printer, call provider.Call, j job, saved *record.Record, file, id string) (bool, *contract.Problem) {
 	data := map[string]any{"ID": id}
+	if saved.Path != call.Path {
+		return false, inspect(p, contract.UsageInvalid, id, "transcript.run.other_call", data)
+	}
 	if len(saved.Items) != 1 || len(saved.Items[0].Steps) != 1 || saved.Items[0].Steps[0].ID != stepID {
 		return false, unreadable(p, file, id)
 	}
-	if saved.Path != call.Path || saved.Items[0].Key != j.url || !sameValues(saved.Inputs, inputs(j)) {
+	if saved.Items[0].Key != j.url || !sameValues(saved.Inputs, inputs(j)) {
 		return false, inspect(p, contract.UsageInvalid, id, "transcript.run.other_call", data)
 	}
 	switch step := saved.Items[0].Steps[0]; {
