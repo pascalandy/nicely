@@ -75,23 +75,7 @@ func validBounds(t Type, minimum, maximum any) bool {
 }
 
 func validDefault(f Flag) bool {
-	t := f.FlagType()
-	if !typed(f.Default, t) || boundsViolation(f.Default, f.Minimum, f.Maximum) != ValueOK {
-		return false
-	}
-	if len(f.Values) == 0 {
-		return true
-	}
-	return slices.ContainsFunc(f.Values, func(word string) bool {
-		v, ok := t.read(word)
-		if !ok {
-			return false
-		}
-		if t == TypeNumber {
-			return numeric(v).Cmp(numeric(f.Default)) == 0
-		}
-		return v == f.Default
-	})
+	return typed(f.Default, f.FlagType()) && boundsViolation(f.Default, f.Minimum, f.Maximum) == ValueOK
 }
 
 // typed reports whether a value that TOML decoded has a type: an integer

@@ -47,6 +47,36 @@ default=1
 	}
 }
 
+func TestDefaultsNeedNotMatchValues(t *testing.T) {
+	manifest := boundManifest + `
+[[commands.flags]]
+name="size"
+value="size"
+values=["small", "large"]
+default="auto"
+[[commands.flags]]
+name="count"
+value="count"
+type="integer"
+values=["1", "2"]
+default=0
+`
+	m, err := ParseManifest([]byte(manifest), "demo")
+	if err != nil {
+		t.Fatal(err)
+	}
+	flags := m.Commands[1].Flags
+	if flags[0].Default != "auto" || flags[1].Default != int64(0) {
+		t.Fatalf("unexpected defaults: %#v", flags)
+	}
+	if !flags[0].Accepts("small") || !flags[0].Accepts("large") || flags[0].Accepts("auto") || flags[0].Accepts("medium") {
+		t.Fatalf("string choices were not enforced: %#v", flags[0])
+	}
+	if !flags[1].Accepts("1") || !flags[1].Accepts("2") || flags[1].Accepts("0") || flags[1].Accepts("3") {
+		t.Fatalf("integer choices were not enforced: %#v", flags[1])
+	}
+}
+
 func TestInvalidBounds(t *testing.T) {
 	for _, tc := range []struct{ input, rule string }{
 		{`args=[{name="a", minimum=1}]`, "bounds"},
@@ -59,7 +89,6 @@ func TestInvalidBounds(t *testing.T) {
 		{`args=[{name="a", type="integer", minimum=9007199254740993, maximum=9007199254740992.0}]`, "bounds"},
 		{`flags=[{name="f", value="n", type="number", maximum=1, default=1.1}]`, "default"},
 		{`flags=[{name="f", value="n", type="integer", minimum=1, default=0}]`, "default"},
-		{`flags=[{name="f", value="s", values=["x"], default="y"}]`, "default"},
 		{`flags=[{name="f", value="n", type="integer", minimum=1, values=["0"]}]`, "values"},
 		{`flags=[{name="f", value="n", type="integer", minimum=1, values=["0"], default=1}]`, "values"},
 		{`args=[{name="a", type="number", maximum=1, values=["1","1.1"]}]`, "values"},

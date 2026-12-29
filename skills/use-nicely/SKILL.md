@@ -7,7 +7,7 @@ description: Use when asked for Nicely, ncly, or a task that a Nicely provider c
 
 1. Run `ncly skill view nicely`.
    If `ncly` is missing, give the user the [install command for their system](https://github.com/pascalandy/nicely/blob/main/docs/how-to/installation.md#install) and stop.
-2. Follow the installed skill throughout the task.
+2. Follow the installed skill throughout the task. For top-level discovery, run `ncly describe --depth 1 --json`.
 3. If you need a provider name, read only the matching page below.
    If the page is missing, recommend a fresh copy of the entire `use-nicely` folder.
    Continue with command discovery even if the catalog has no match.
