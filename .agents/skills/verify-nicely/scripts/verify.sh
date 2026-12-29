@@ -56,11 +56,15 @@ check_feature() {
 # clean_path prints PATH without the folders that hold an ncly-<domain> file, so
 # discovery finds only the providers that the run installs.
 clean_path() {
-	local kept="" dir file found
+	local kept="" dir file found home_bin="${HOME%/}/.local/bin" xdg_bin="${XDG_BIN_HOME:-}"
+	[[ "$xdg_bin" == /* ]] || xdg_bin="$home_bin"
 	local IFS=:
 	for dir in $PATH; do
 		# The wrapper quotes PATH in single quotes, so a folder that holds one stays out.
 		[[ "$dir" == /* && "$dir" != *"'"* ]] || continue
+		if [[ "${dir%/}" == "$home_bin" || "$dir" -ef "$home_bin" || "${dir%/}" == "${xdg_bin%/}" || "$dir" -ef "$xdg_bin" ]]; then
+			continue
+		fi
 		found=""
 		for file in "$dir"/ncly-*; do
 			[[ -e "$file" ]] && found=1 && break
@@ -94,12 +98,13 @@ write_wrapper() {
 #!/bin/sh
 # Written by verify-nicely: runs the ncly of this run in its scratch folder only.
 HOME='$home'
+XDG_BIN_HOME='$home/.local/bin'
 XDG_CONFIG_HOME='$home/.config'
 XDG_DATA_HOME='$home/.local/share'
 XDG_STATE_HOME='$home/.local/state'
 XDG_CACHE_HOME='$home/.cache'
 PATH='$path'
-export HOME XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME PATH
+export HOME XDG_BIN_HOME XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME PATH
 unset NCLY_CONFIG
 EOF
 	if [[ "$(uname -s)" == Linux ]]; then
