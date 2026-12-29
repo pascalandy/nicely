@@ -108,17 +108,6 @@ exits 78 ncly --lang en-XA doctor hello --timeout 1s
 pseudo stdout hello.plain hello.status
 env STATUS=
 
-# With a broken manifest, doctor starts nothing for the provider and answers EXTENSION_INVALID
-rm args.txt
-cp broken.toml bin/ncly-hello.toml
-exits 78 ncly doctor hello --json
-answer stderr EXTENSION_INVALID
-! stdout .
-exits 78 ncly doctor --json
-stdout '"id":"extensions\.hello","component":"extensions","status":"fail","code":"EXTENSION_INVALID"'
-! stdout '"hello\.'
-! exists args.txt
-
 -- bin/ncly-hello --
 #!/bin/sh
 printf '%s\n' "$@" > "$WORK/args.txt"
@@ -215,10 +204,6 @@ other = "Bound the checks"
 {"call":"set","account":"deepgram","key":"dg-stored"}
 -- grants.tmpl --
 {"format_version":1,"grants":[{"service":"deepgram","domain":"hello","path":"@WORK@/bin/ncly-hello","granted_at":"2026-10-17T04:00:00Z"}]}
--- broken.toml --
-format_version = 1
-contract_version = 1
-domain = "other"
 -- bin/plain --
 #!/bin/sh
 exit 0

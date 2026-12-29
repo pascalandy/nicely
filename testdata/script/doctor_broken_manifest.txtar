@@ -1,0 +1,19 @@
+# With a broken manifest, doctor starts nothing for the provider and answers EXTENSION_INVALID
+chmod 755 bin/ncly-hello
+onlyncly
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+exits 78 ncly doctor hello --json
+answer stderr EXTENSION_INVALID
+! stdout .
+exits 78 ncly doctor --json
+stdout '"id":"extensions\.hello","component":"extensions","status":"fail","code":"EXTENSION_INVALID"'
+! stdout '"hello\.'
+! exists args.txt
+
+-- bin/ncly-hello --
+#!/bin/sh
+printf '%s\n' "$@" > "$WORK/args.txt"
+-- bin/ncly-hello.toml --
+format_version = 1
+contract_version = 1
+domain = "other"
