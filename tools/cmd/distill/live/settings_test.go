@@ -108,7 +108,7 @@ case "$2" in
   beside.pdf) echo x > models/beside ;;
 esac
 [ "$2" = left.pdf ] && echo x > models/left
-echo "{\"ok\":true,\"contract_version\":1,\"accounts\":$(wc -l < /etc/passwd),\"user\":$(id -u),\"named\":$([ "$(id -un)" = nicely ] && echo true || echo false),\"model\":$(cat models/m.bin 2>/dev/null | wc -c),\"deep\":$(cat models/deep/n.bin 2>/dev/null | wc -c),\"etc\":$(ls /etc | grep -c -v -e '^passwd$' -e '^ld.so.cache$')}"
+echo "{\"ok\":true,\"contract_version\":1,\"pdf_version\":\"1.7\",\"encrypted\":false,\"linearized\":false,\"accounts\":$(wc -l < /etc/passwd),\"user\":$(id -u),\"named\":$([ "$(id -un)" = nicely ] && echo true || echo false),\"model\":$(cat models/m.bin 2>/dev/null | wc -c),\"deep\":$(cat models/deep/n.bin 2>/dev/null | wc -c),\"etc\":$(ls /etc | grep -c -v -e '^passwd$' -e '^ld.so.cache$')}"
 [ "$2" = fake.pdf ] && [ -d .hide ] && rm -rf models && mv .hide models
 exit 0
 `
@@ -121,7 +121,7 @@ func TestSandboxSettings(t *testing.T) {
 	must(t, err)
 	manifest, err := os.ReadFile(filepath.Join(repo, "providers/qpdf/manifest.toml"))
 	must(t, err)
-	for id, refusal := range map[string]string{"seen": "", "slow": "provider could not execute", "moved": "", "fake": "", "beside": "", "left": "undeclared entry"} {
+	for id, refusal := range map[string]string{"seen": "", "slow": "timed out after 1s", "moved": "", "fake": "", "beside": "", "left": "undeclared entry"} {
 		t.Run(id, func(t *testing.T) {
 			t.Parallel()
 			w, err := workspace.Create(testutil.TempDir(t), "first")

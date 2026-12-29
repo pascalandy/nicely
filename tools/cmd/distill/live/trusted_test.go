@@ -49,3 +49,39 @@ func TestTrustedDirs(t *testing.T) {
 		t.Error("accepted a link that leaves /usr")
 	}
 }
+
+func TestLookupTrusted(t *testing.T) {
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	must(t, err)
+	makeBin := func(mode os.FileMode, parts ...string) string {
+		path := filepath.Join(append([]string{root}, parts...)...)
+		put(t, path, "#!/bin/sh\nexit 0\n")
+		must(t, os.Chmod(path, mode))
+		return path
+	}
+	shimDir := filepath.Join(root, "shims")
+	trustedDir := filepath.Join(root, "trusted")
+	shimTool := makeBin(0o700, "shims", "demo")
+	trustedTool := makeBin(0o700, "trusted", "demo")
+	onlyPath := makeBin(0o700, "shims", "custom")
+	makeBin(0o600, "nonexec", "demo")
+	t.Setenv("PATH", shimDir+string(os.PathListSeparator)+os.Getenv("PATH"))
+	dirs := []string{filepath.Join(root, "nonexec"), trustedDir}
+	got, err := lookupTrustedIn(dirs, "demo")
+	must(t, err)
+	if got != trustedTool || got == shimTool {
+		t.Fatalf("lookupTrustedIn(demo) = %q, want %q", got, trustedTool)
+	}
+	got, err = lookupTrustedIn(dirs, "custom")
+	must(t, err)
+	if got != onlyPath {
+		t.Fatalf("lookupTrustedIn(custom) = %q, want %q", got, onlyPath)
+	}
+	// A fake executable earlier on PATH must not shadow a trusted system binary.
+	fakeSh := makeBin(0o700, "shims", "sh")
+	got, err = LookupTrusted("sh")
+	must(t, err)
+	if got == fakeSh || !slices.Contains(trustedDirs, filepath.Dir(got)) {
+		t.Fatalf("LookupTrusted(sh) = %q, shadowed by %q", got, fakeSh)
+	}
+}

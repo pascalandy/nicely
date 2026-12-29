@@ -26,7 +26,7 @@ func needSandbox(t *testing.T) {
 const prober = `#!/bin/sh
 outside=true; printf x 2>/dev/null > "$3" || outside=false
 other=true; ls "$4" >/dev/null 2>&1 || other=false
-echo "{\"ok\":true,\"contract_version\":1,\"outside\":$outside,\"other\":$other,\"interfaces\":$(grep -c -v -e lo: -e '|' /proc/net/dev)}"
+echo "{\"ok\":true,\"contract_version\":1,\"output\":\"out.pdf\",\"outside\":$outside,\"other\":$other,\"interfaces\":$(grep -c -v -e lo: -e '|' /proc/net/dev)}"
 `
 
 func confine(t *testing.T, w *workspace.Workspace, visible ...string) []string {

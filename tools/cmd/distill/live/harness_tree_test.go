@@ -33,7 +33,7 @@ case "$3" in
   "Alien (1979)/a b.pdf") mkdir "Alien (1979)" _resources; printf x > "Alien (1979)/a b.pdf" ;;
   "Alien (1979)/a c.pdf") mkdir "Alien (1979)"; printf x > "Alien (1979)/a c.pdf"; printf x > "Alien (1979)/a d.pdf" ;;
 esac
-echo '{"ok":true,"contract_version":1,"count":1}'
+echo '{"ok":true,"contract_version":1,"output":"out.pdf","count":1}'
 `
 
 // The runner checks the whole tree of an assertion, so nothing can hide in a folder or behind a link.

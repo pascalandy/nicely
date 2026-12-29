@@ -148,7 +148,7 @@ func Compare(r Request) (Report, error) {
 		return Report{}, err
 	}
 	for _, receipt := range r.Evidence.Receipts {
-		if receipt.FormatVersion != 1 || receipt.ContractVersion != 1 {
+		if receipt.FormatVersion != live.ReceiptFormatVersion || receipt.ContractVersion != 1 {
 			return Report{}, fmt.Errorf("live receipt: incompatible format or contract requires migration")
 		}
 	}

@@ -1,7 +1,11 @@
 package live
 
 import (
+	"bytes"
+	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"maps"
 	"math"
 	"path"
@@ -9,6 +13,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/contract"
 )
 
 var prefix = regexp.MustCompile("^([0-9a-f]{2}){1,32}$")
@@ -28,13 +34,16 @@ func checkAssertion(a Assertion, fixtures map[string][]byte) error {
 		}
 	}
 	e := a.Expected
+	isStdoutReport := e.Exit == int(contract.ExitHuman) && e.Code == ""
 	switch {
 	case e.Exit < 0 || e.Exit > 255:
 		return fmt.Errorf("expected an exit from 0 to 255")
-	case e.Exit == 0 && (e.Code != "" || len(e.Fields)+len(e.Files) == 0):
-		return fmt.Errorf("a success needs an expected field or file and no error code")
-	case e.Exit != 0 && (e.Code == "" || len(e.Fields) != 0):
-		return fmt.Errorf("a refusal needs one error code and no field")
+	case e.Exit == 0 && (e.Code != "" || len(e.Fields)+len(e.Files)+len(a.Equal) == 0):
+		return fmt.Errorf("a success needs an expected field, equal check, or file and no error code")
+	case isStdoutReport && len(e.Fields)+len(e.Files)+len(a.Equal) == 0:
+		return fmt.Errorf("a report outcome needs an expected field, equal check, or file")
+	case e.Exit != 0 && !isStdoutReport && (e.Code == "" || len(e.Fields) != 0 || len(a.Equal) != 0):
+		return fmt.Errorf("a refusal needs one error code and no field or equal check")
 	}
 	for name, value := range e.Fields {
 		number, isNumber := value.(float64)
@@ -43,17 +52,72 @@ func checkAssertion(a Assertion, fixtures map[string][]byte) error {
 			return fmt.Errorf("%s: expected a numeric or boolean result field", name)
 		}
 	}
+	for name, raw := range a.Equal {
+		if name == "" || slices.Contains(envelope, name) {
+			return fmt.Errorf("%q: invalid equal key", name)
+		}
+		if _, overlap := e.Fields[name]; overlap {
+			return fmt.Errorf("%s: equal key overlaps expected fields", name)
+		}
+		if _, err := parseSingleJSON(raw); err != nil {
+			return fmt.Errorf("%s: equal value must be one JSON value: %w", name, err)
+		}
+	}
 	names := slices.AppendSeq(slices.Collect(maps.Keys(fixtures)), maps.Keys(e.Files))
 	if err := checkPaths(names); err != nil {
 		return err
 	}
 	for name, f := range e.Files {
 		_, fixture := fixtures[name]
-		if strings.HasSuffix(name, "/") && (f.Prefix != "" || f.Same) || f.Prefix != "" && !prefix.MatchString(f.Prefix) || !f.Exists && (f.Prefix != "" || f.Same) || f.Same && !fixture {
+		folder := strings.HasSuffix(name, "/")
+		if folder && (f.Prefix != "" || f.Same || f.SHA256 != "") ||
+			f.Prefix != "" && !prefix.MatchString(f.Prefix) ||
+			f.SHA256 != "" && !digest.MatchString(f.SHA256) ||
+			!f.Exists && (f.Prefix != "" || f.Same || f.SHA256 != "") ||
+			f.Same && !fixture {
 			return fmt.Errorf("%s: invalid expected file", name)
 		}
 	}
 	return nil
+}
+
+func parseSingleJSON(raw json.RawMessage) (any, error) {
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.UseNumber()
+	var value any
+	if err := dec.Decode(&value); err != nil {
+		return nil, err
+	}
+	if err := dec.Decode(&struct{}{}); !errors.Is(err, io.EOF) {
+		return nil, fmt.Errorf("unexpected trailing JSON token")
+	}
+	return value, nil
+}
+
+// canonicalEqual returns deterministic JSON bytes and SHA-256 digest for Equal assertions.
+// It uses json.Number to avoid float precision loss, so number spelling (1 vs 1.0 vs 1e0) affects the digest.
+func canonicalEqual(equal map[string]json.RawMessage) ([]byte, string, error) {
+	if len(equal) == 0 {
+		return nil, "", nil
+	}
+	canonical := make(map[string]any, len(equal))
+	for _, key := range slices.Sorted(maps.Keys(equal)) {
+		value, err := parseSingleJSON(equal[key])
+		if err != nil {
+			return nil, "", fmt.Errorf("%s: %w", key, err)
+		}
+		canonical[key] = value
+	}
+	raw, err := json.Marshal(canonical)
+	if err != nil {
+		return nil, "", err
+	}
+	return raw, hash(raw), nil
+}
+
+func equalDigest(equal map[string]json.RawMessage) (string, error) {
+	_, sum, err := canonicalEqual(equal)
+	return sum, err
 }
 
 // checkFixtures accepts files and empty folders below the assertion folder.

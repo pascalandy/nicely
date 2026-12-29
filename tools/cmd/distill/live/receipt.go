@@ -18,6 +18,9 @@ import (
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
 
+// ReceiptFormatVersion is the ephemeral workspace receipt format version.
+const ReceiptFormatVersion = 2
+
 type Receipt struct {
 	FormatVersion, ContractVersion             int
 	Attempt, Target, SelectionSHA256, Revision string
@@ -30,6 +33,8 @@ type Receipt struct {
 	Expected, Observed                         Outcome
 	Passed, Clean                              bool
 	Cause, AuditSHA256, SemanticsSHA256        string
+	EqualDigest                                string `json:",omitempty"`
+	EqualMatched                               bool   `json:",omitempty"`
 	Audit                                      string
 	Programs                                   map[string]Companion `json:",omitempty"`
 	Undeclared                                 []string             `json:",omitempty"`
@@ -60,6 +65,14 @@ func targetID(build workspace.Receipt) string {
 }
 
 func semantics(a Assertion) string {
+	if len(a.Equal) > 0 {
+		if canonical, _, err := canonicalEqual(a.Equal); err == nil {
+			var norm map[string]json.RawMessage
+			if json.Unmarshal(canonical, &norm) == nil {
+				a.Equal = norm
+			}
+		}
+	}
 	raw, _ := json.Marshal(a)
 	return hash(raw)
 }
@@ -96,7 +109,7 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 	if err != nil {
 		return refuse("build")
 	}
-	if r.FormatVersion != 1 || r.ContractVersion != 1 {
+	if r.FormatVersion != ReceiptFormatVersion || r.ContractVersion != 1 {
 		return refuse("version")
 	}
 	if build.Attempt != b.Attempt || r.Attempt != b.Attempt || r.Target != targetID(build) {
@@ -155,7 +168,13 @@ func Resolve(w *workspace.Workspace, b Binding, p Plan, a Assertion, r Receipt) 
 	if current, err := inputsOf(p); err != nil || !maps.Equal(current, r.Inputs) {
 		return refuse("inputs")
 	}
-	if !r.Passed || !r.Clean || !digest.MatchString(r.AuditSHA256) || !matches(r.Expected, a.Expected) || !matches(r.Observed, a.Expected) {
+	wantDigest, err := equalDigest(a.Equal)
+	if err != nil {
+		return refuse("equal")
+	}
+	equalOK := (wantDigest == "" && r.EqualDigest == "" && !r.EqualMatched) ||
+		(wantDigest != "" && r.EqualDigest == wantDigest && r.EqualMatched)
+	if !r.Passed || !r.Clean || !digest.MatchString(r.AuditSHA256) || !matches(r.Expected, a.Expected) || !matches(r.Observed, a.Expected) || !equalOK {
 		return refuse("outcome or cleanup")
 	}
 	return nil

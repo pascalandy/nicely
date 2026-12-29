@@ -70,13 +70,13 @@ func defaultLivePlan(b live.Binding) (live.Plan, error) {
 		return live.Plan{}, fmt.Errorf("resolve HEAD revision for default live plan: %w", err)
 	}
 	rev := strings.TrimSpace(string(revBytes))
-	prog, err := exec.LookPath(b.Executable)
+	prog, err := live.LookupTrusted(b.Executable)
 	if err != nil {
 		return live.Plan{}, fmt.Errorf("locate %q on PATH for default live plan (or provide workspace live.json): %w", b.Executable, err)
 	}
 	programs := map[string]string{}
 	for name := range b.Programs {
-		if programs[name], err = exec.LookPath(name); err != nil {
+		if programs[name], err = live.LookupTrusted(name); err != nil {
 			return live.Plan{}, fmt.Errorf("locate the second program %q on PATH for default live plan (or provide workspace live.json): %w", name, err)
 		}
 	}

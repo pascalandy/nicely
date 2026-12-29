@@ -112,7 +112,7 @@ func TestHarnessPrograms(t *testing.T) {
 		provider, programs := filepath.Join(dir, "ncly-qpdf"), filepath.Join(dir, "programs")
 		put(t, provider, `#!/bin/sh
 has() { command -v "$1" >/dev/null && echo true || echo false; }
-echo "{\"ok\":true,\"contract_version\":1,\"first\":$(has env),\"second\":$(has awk),\"other\":$(has sed),\"runs\":$(awk 'BEGIN{print 2}')}"
+echo "{\"ok\":true,\"contract_version\":1,\"pdf_version\":\"1.7\",\"encrypted\":false,\"linearized\":false,\"first\":$(has env),\"second\":$(has awk),\"other\":$(has sed),\"runs\":$(awk 'BEGIN{print 2}')}"
 `)
 		must(t, os.Chmod(provider, 0o700))
 		put(t, provider+".toml", string(manifest))

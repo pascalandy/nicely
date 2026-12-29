@@ -23,7 +23,7 @@ func TestHarnessWireKeys(t *testing.T) {
 	put(t, provider+".toml", string(manifest))
 	put(t, provider, `#!/bin/sh
 if [ "$1" = inspect ]; then
-  echo '{"ok":true,"contract_version":1,"Pages":2}'
+  echo '{"ok":true,"contract_version":1,"pages":2,"Count":1}'
 else
   echo '{"ok":false,"contract_version":1,"errors":[{"code":"QPDF_FILE_NOT_FOUND","Code":"QPDF_INVALID_PDF","message":"missing","hint":"check"}]}' >&2
   exit 2
@@ -31,7 +31,7 @@ fi
 `)
 	must(t, os.Chmod(provider, 0o700))
 	put(t, filepath.Join(dir, "harness_test.go"), harness)
-	count := Assertion{Job: "count", ID: "count", Args: []string{"inspect", "page-count", "two.pdf", "--json"}, Expected: Outcome{Fields: map[string]any{"pages": float64(2)}}}
+	count := Assertion{Job: "count", ID: "count", Args: []string{"inspect", "page-count", "two.pdf", "--json"}, Expected: Outcome{Fields: map[string]any{"count": float64(1)}}}
 	refuse := Assertion{Job: "refuse", ID: "refuse", Args: []string{"check", "two.pdf", "--json"}, Expected: Outcome{Exit: 2, Code: "QPDF_FILE_NOT_FOUND"}}
 	for _, a := range []Assertion{count, refuse} {
 		id := a.ID
@@ -45,8 +45,8 @@ fi
 		raw, runErr := cmd.Output()
 		events, err := readEvents(bytes.NewReader(raw))
 		if id == "count" {
-			if runErr == nil || !bytes.Contains(raw, []byte("missing field pages")) {
-				t.Error("Pages must not supply pages")
+			if runErr == nil || !bytes.Contains(raw, []byte("missing field count")) {
+				t.Error("Count must not supply count")
 			}
 			continue
 		}
@@ -67,7 +67,7 @@ case "$3" in
   link.pdf) ln -s two.pdf link.pdf ;;
   sub.pdf) mkdir sub.pdf ;;
 esac
-echo '{"ok":true,"contract_version":1,"count":1}'
+echo '{"ok":true,"contract_version":1,"output":"out.pdf","count":1}'
 `
 
 func TestHarnessFiles(t *testing.T) {

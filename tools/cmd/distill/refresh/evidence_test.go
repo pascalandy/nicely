@@ -76,7 +76,7 @@ func proof(t *testing.T, request Request) Evidence {
 	} {
 		plan.Cases = append(plan.Cases, live.Case{ID: a.ID, Assertions: []live.Assertion{a}})
 		r := live.Receipt{
-			FormatVersion: 1, ContractVersion: 1, SelectionSHA256: binding.SelectionSHA256, Attempt: attempt, Target: attempt + "/target/" + hash([]byte(build.Nonce)),
+			FormatVersion: live.ReceiptFormatVersion, ContractVersion: 1, SelectionSHA256: binding.SelectionSHA256, Attempt: attempt, Target: attempt + "/target/" + hash([]byte(build.Nonce)),
 			Tool: "qpdf", ToolVersion: binding.Version, ToolSHA256: hash(data), Revision: build.Revision, BinarySHA256: hash(data),
 			Sidecars: map[string]string{"ncly-qpdf.toml": hash(data)}, Scope: binding.Required,
 			Inputs: map[string]string{"in": hash(data)}, Job: a.Job, Assertion: a.ID, Test: "TestDistill/" + a.ID, Expected: a.Expected, Observed: a.Expected,
@@ -163,5 +163,11 @@ func TestDiagnostic(t *testing.T) {
 		if err != nil || d.Reason != reason || d.Diagnostic == nil || d.Diagnostic.Assertion != first.Assertion || d.Diagnostic.Field != field || d.Diagnostic.Fix == "" {
 			t.Errorf("%s: %+v %v", reason, d.Diagnostic, err)
 		}
+	}
+	v1 := first
+	v1.FormatVersion = 1
+	r.Evidence.Receipts = []live.Receipt{v1}
+	if _, err := Compare(r); err == nil || !strings.Contains(err.Error(), "migration") {
+		t.Fatalf("expected stale v1 receipt refusal, got %v", err)
 	}
 }

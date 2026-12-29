@@ -2,6 +2,7 @@
 package live
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -51,6 +52,8 @@ type Assertion struct {
 	Job, ID  string
 	Args     []string
 	Expected Outcome
+	// Equal checks exact JSON values without storing raw response text in receipts.
+	Equal map[string]json.RawMessage `json:",omitempty"`
 }
 
 // Fields compares top-level numeric and boolean JSON values. Text is excluded from portable receipts.
@@ -62,13 +65,15 @@ type Outcome struct {
 	Files  map[string]File `json:",omitempty"`
 }
 
-// File is the state of one file, or of one folder when its name ends with a slash. A folder has no Prefix and no Same.
+// File is the state of one file, or of one folder when its name ends with a slash. A folder has no Prefix, Same, or SHA256.
 // Prefix holds the first bytes of a file in hexadecimal.
 // Same means that the file still holds the bytes of the fixture with its name.
+// SHA256 holds the full file digest in lowercase hexadecimal.
 type File struct {
 	Exists bool
 	Prefix string `json:",omitempty"`
 	Same   bool   `json:",omitempty"`
+	SHA256 string `json:",omitempty"`
 }
 
 // Required rejects shared identities for distinct inventory effects, including implicit result IDs.

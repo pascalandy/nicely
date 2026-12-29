@@ -69,12 +69,15 @@ The runner never falls back to a command without that sandbox.
 
 | Part | Rule |
 |---|---|
-| Success | `Exit` is 0 with no `Code`. Name at least one field or one file |
-| Refusal | `Exit` is not 0. `Code` is the single error code. Name no field |
+| Success | `Exit` is 0 with no `Code`. Name at least one field, equal check, or file |
+| Report (exit 78) | `Exit` is 78 with no `Code`, for a stdout `report` command. Name a field, equal check, or file |
+| Refusal | `Exit` is not 0. `Code` is the single error code. Name no field or equal check |
 | `Fields` | Top-level numeric or boolean keys of the answer. Envelope keys and text earn no credit |
-| `Files` | Files and folders by name, as in `Fixtures`, each with `Exists`, `Prefix` and `Same` |
+| `Equal` | Top-level JSON values on `Assertion`, outside `Outcome`. Keys must not overlap `Fields` or envelope keys |
+| `Files` | Files and folders by name, as in `Fixtures`, each with `Exists`, `Prefix`, `Same`, and `SHA256` |
 
 `Prefix` holds the first bytes of the file in lowercase hexadecimal, at most 32 bytes.
+`SHA256` holds the 64-character lowercase hexadecimal digest of an existing regular file.
 `Same` is true when the file still holds the bytes of the fixture with its name.
 A folder has only `Exists`.
 A successful command that declares `user_writes` needs an expected file. Its dry run does too.
@@ -91,6 +94,20 @@ A tool that gives a new file a random name has no live proof for that job.
 
 For example, a conversion expects its output with `Exists` true and the first bytes of the format in `Prefix`.
 Its refusal on an occupied output expects that fixture with `Same` true.
+
+## Runtime checks and receipts
+
+After checking the answer envelope, the harness validates `answer.Line` against the command's compiled `AnswerSchema`.
+It parses declared flags, shorthands, and `--` to detect dry-run mode and select `dry_run_schema`.
+Successful `text` commands skip JSON checks, reject `Fields` and `Equal`, and still verify files.
+Each `Equal` entry compiles as a JSON Schema `const` check against the answer line.
+`EqualDigest` preserves exact JSON number spelling (`1` vs `1.0` vs `1e0`) to avoid float precision loss.
+Persisted receipts record only `EqualDigest` and `EqualMatched`, never raw response text or expected values.
+
+Workspace receipts use format version 2, so stale format version 1 receipts fail verification.
+Committed `providers/<tool>/live.json` plans remain backward compatible.
+Harness failures report the test name, `job/id`, check stage, and diagnostic reason.
+Outcome mismatches name the exact failing exit, code, field, file property, or `Equal` digest.
 
 ## Limits of the proof
 

@@ -4,11 +4,30 @@ import (
 	"fmt"
 	"maps"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 
 	"github.com/BurntSushi/toml"
 )
+
+// LookupTrusted checks trusted system folders before falling back to PATH.
+func LookupTrusted(executable string) (string, error) {
+	return lookupTrustedIn(trustedDirs, executable)
+}
+
+func lookupTrustedIn(dirs []string, executable string) (string, error) {
+	if programName.MatchString(executable) {
+		for _, dir := range dirs {
+			candidate := filepath.Join(dir, executable)
+			info, err := os.Stat(candidate)
+			if err == nil && info.Mode().IsRegular() && info.Mode()&0o111 != 0 {
+				return candidate, nil
+			}
+		}
+	}
+	return exec.LookPath(executable)
+}
 
 // Companion identifies in a receipt a second program that the provider can call.
 type Companion struct{ Version, SHA256 string }

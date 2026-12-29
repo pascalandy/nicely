@@ -201,7 +201,25 @@ func Run(ctx context.Context, w *workspace.Workspace, b Binding, p Plan) (report
 	report = compare(b, p, build, given, list[0].hash, observed)
 	report.identify(list, unnamed)
 	if len(report.Missing) != 0 {
-		resultErr = errors.Join(resultErr, fmt.Errorf("missing or failed assertions: %s", strings.Join(report.Missing, ", ")))
+		resultErr = errors.Join(resultErr, fmt.Errorf("missing or failed assertions: %s", formatMissing(report)))
 	}
 	return report, resultErr
+}
+
+func formatMissing(report Report) string {
+	causes := map[string]string{}
+	for _, r := range report.Receipts {
+		if !r.Passed && r.Cause != "" {
+			causes[r.Job+"/"+r.Assertion] = r.Cause
+		}
+	}
+	parts := make([]string, len(report.Missing))
+	for i, key := range report.Missing {
+		if cause := causes[key]; cause != "" {
+			parts[i] = fmt.Sprintf("%s (%s)", key, cause)
+		} else {
+			parts[i] = fmt.Sprintf("%s (no observation emitted)", key)
+		}
+	}
+	return strings.Join(parts, ", ")
 }
