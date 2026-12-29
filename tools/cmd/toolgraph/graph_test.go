@@ -44,7 +44,7 @@ collections = ["video"]
 evidence = "list"
 status = "distilled"
 provider = "video"
-
+external = true
 [tool.rembg]
 kind = "cli"
 collections = ["video"]
@@ -130,6 +130,7 @@ func TestCheckRefusesEachBrokenGraph(t *testing.T) {
 		{"a collections entry that names no collection", edit(`collections = ["video", "audio"]`, `collections = ["video", "sound"]`), file + `the tool "ffmpeg" names "sound" under collections, and no table [collection.sound] exists`},
 		{"a collections entry twice", edit(`collections = ["video", "audio"]`, `collections = ["video", "video"]`), file + `the tool "ffmpeg" names "video" twice under collections`},
 		{"a distilled tool without provider", edit("provider = \"video\"\n", ""), file + `the tool "HandBrakeCLI" is distilled and names no provider`},
+		{"an external candidate", edit(`access = "paid"`, `external = true`), file + `the tool "Deepgram" sets external = true, which requires distilled status`},
 		{"a candidate with a provider", edit("status = \"distilled\"\nprovider", "status = \"candidate\"\nprovider"), file + `the tool "HandBrakeCLI" names the provider "video", and its status is not distilled`},
 		{"an install platform outside the two values", edit("[tool.ffmpeg.install.linux]", "[tool.ffmpeg.install.windows]"), file + `the tool "ffmpeg" has an install for "windows", which must be one of macos, linux`},
 		{"an install that is no table", edit("evidence = \"unverified\"\nstatus = \"candidate\"\n\n[tool.Deepgram]", "evidence = \"unverified\"\nstatus = \"candidate\"\ninstall = \"pacman\"\n\n[tool.Deepgram]"), file + `the tool "pacman" has an install that holds no platform. Write [tool.pacman.install.macos] or [tool.pacman.install.linux]`},
@@ -149,5 +150,28 @@ func TestCheckRefusesEachBrokenGraph(t *testing.T) {
 				t.Errorf("want one problem that starts with %q, got:\n%s", tc.want, strings.Join(problems, "\n"))
 			}
 		})
+	}
+}
+
+func TestProviderManifest(t *testing.T) {
+	const manifest = "providers/video/manifest.toml"
+	local := strings.Replace(valid, "external = true", "external = false", 1)
+	for _, tc := range []struct {
+		graph         string
+		present, pass bool
+	}{
+		{valid, false, true},
+		{local, true, true},
+		{local, false, false},
+		{strings.Replace(local, "external = false", "", 1), false, false},
+	} {
+		files := repository(tc.graph)
+		if tc.present {
+			files[manifest] = &fstest.MapFile{}
+		}
+		_, problems, err := loadGraph(files)
+		if err != nil || (len(problems) == 0) != tc.pass || !tc.pass && !strings.Contains(problems[0], manifest) {
+			t.Errorf("provider manifest: %v %v", problems, err)
+		}
 	}
 }

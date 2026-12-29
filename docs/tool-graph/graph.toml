@@ -266,6 +266,7 @@ collections = ["image"]
 evidence = "brew 65,837 (#285); provider: `ncly image shrink`"
 status = "distilled"
 provider = "image"
+external = true
 
 [tool.libvips.install.macos]
 with = "brew"

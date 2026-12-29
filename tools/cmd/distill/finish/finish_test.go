@@ -24,7 +24,7 @@ func TestPriorWave(t *testing.T) {
 	rows := ""
 	for i, id := range []string{"check", "last"} {
 		inv += fmt.Sprintf("[[sources]]\nid=%[1]q\nkind='help'\nrevision='1'\nsha256=%[2]q\nlocation=%[1]q\nitems=[%[1]q]\n[[jobs]]\nid=%[1]q\nclass='command'\ndepends_on=[]\n[[coverage]]\nid=%[1]q\nsource_id=%[1]q\nkind='operation'\nsource=%[1]q\nflags=[]\ntarget='result'\njob=%[1]q\n", id, put(id, id))
-		rows += fmt.Sprintf("[[jobs]]\nid=%[1]q\nsource=%[1]q\nclass='command'\ncommand=%[1]q\nstatus='tested'\nwave=%[2]d\nowner='author'\ntool_version='1'\nevidence='result'\n", id, i+1)
+		rows += fmt.Sprintf("[[jobs]]\nid=%[1]q\nsource=%[1]q\nclass='command'\ncommand='qpdf %[1]s'\nstatus='tested'\nwave=%[2]d\nowner='author'\ntool_version='1'\nevidence='result'\n", id, i+1)
 	}
 	pin := put("selection.toml", versions+fmt.Sprintf("inventory_sha256=%q\nrequest='first'\n[[waves]]\nid=1\nchosen='first'\nselected=['check']\n[[waves]]\nid=2\nchosen='last'\nselected=['last']\n", put("inventory.toml", inv)))
 	frozen, ds := selection.Freeze(files, pin)
@@ -58,6 +58,11 @@ func TestPriorWave(t *testing.T) {
 		fields                []string
 	}{
 		{"matching", progress, "missing live proof", nil},
+		{"missing intake", progress, "correct candidate intake", nil},
+		{"schema debt", progress, "schema_incomplete", nil},
+		{"safety debt", progress, "live_missing_dry_run", nil},
+		{"plan drift", progress, "live_schema_drift", nil},
+		{"bad evidence", strings.Replace(progress, "evidence='result'", "evidence='live:wrong'", 1), "evidence", nil},
 		{"status", strings.Replace(progress, "status='tested'", "status='implemented'", 1), "candidate status implemented differs from workspace status tested", []string{"check"}},
 		{"missing row", strings.Replace(progress, rows[:strings.Index(rows, "[[jobs]]\nid=\"last\"")], "", 1), "candidate status missing row", []string{"check"}},
 		{"missing record", "", "restore the progress record", nil},
@@ -104,6 +109,7 @@ func TestPriorWave(t *testing.T) {
 			if err := os.MkdirAll(provider, 0o700); err != nil {
 				t.Fatal(err)
 			}
+			writeReviewFixture(t, provider, tc.name)
 			for name, file := range files {
 				if tc.name == "missing selection" && name == "selection.toml" {
 					continue
@@ -211,7 +217,7 @@ func TestDistilledProviderClients(t *testing.T) {
 			continue
 		}
 		checked++
-		if err := clientBoundary(dir, entry.Name()); err != nil {
+		if err := ClientBoundary(dir, entry.Name()); err != nil {
 			t.Errorf("providers/%s: %v", entry.Name(), err)
 		}
 	}

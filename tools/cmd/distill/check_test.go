@@ -14,7 +14,7 @@ import (
 )
 
 func TestAllProviderRecords(t *testing.T) {
-	results, err := checkProviders(filepath.Join("..", "..", "..", "providers"), "--all")
+	results, err := offline(filepath.Join("..", "..", "..", "providers"), "--all")
 	if err != nil || len(results) == 0 {
 		t.Fatalf("official records: %v", err)
 	}
@@ -70,7 +70,7 @@ func TestCheckOffline(t *testing.T) {
 		}
 		return got[0]
 	}
-	write("intake.toml", "# Facts")
+	write("intake.toml", "[[facts]]\nkind='unknown'\nstatement='Pending'")
 	if got := inspect(); len(got.Diagnostics) == 0 {
 		t.Fatal("accepted absent progress")
 	}
@@ -156,9 +156,39 @@ flags=[]
 		t.Fatalf("records without a manifest: %+v", got)
 	}
 	register(finish.GraphFile, graph)
-	write("manifest.toml", "domain='example'\n")
+	register("providers/example/client/main.go", "package client")
+	register("providers/example/main.go", "package example\nimport \"github.com/pascalandy/nicely/providers/example/client\"")
+	register("providers/example/skill/SKILL.md", "Use `ncly example inspect`.")
+	manifest := versions + `domain="example"
+[[commands]]
+path="example"
+summary="example.summary"
+[[commands]]
+path="example inspect"
+summary="example.inspect"
+effects={user_writes=false, network=false, paid=false}
+[commands.result.schema]
+type="object"
+required=["count"]
+properties={count={type="integer"}}
+`
+	write("manifest.toml", manifest)
 	if got := inspect(); len(got.Diagnostics) != 0 {
 		t.Fatalf("registered provider: %+v", got)
+	}
+	register("providers/example/direct.go", "package example\nimport \"os/exec\"")
+	if got := inspect(); len(got.Diagnostics) != 1 || got.Diagnostics[0].Field != "client_boundary" {
+		t.Fatalf("direct import: %+v", got)
+	}
+	register("providers/example/direct.go", "package example")
+	write("manifest.toml", strings.Replace(manifest, "required=[\"count\"]", "required=[\"absent\"]", 1))
+	if got := inspect(); len(got.Diagnostics) != 1 || got.Diagnostics[0].Field != "schema_incomplete" {
+		t.Fatalf("missing property: %+v", got)
+	}
+	write("manifest.toml", manifest)
+	write("live.json", `{"Cases":[{"ID":"read","Assertions":[{"Job":"inspect","ID":"inspect","Args":["inspect","--json"],"Expected":{"Fields":{"count":1}}}]}]}`)
+	if got := inspect(); len(got.Diagnostics) != 0 || got.Planned != 1 || got.Tested != 0 || got.Declared != 0 || got.Verified != 0 {
+		t.Fatalf("proof states: %+v", got)
 	}
 	for _, tc := range []struct{ file, data string }{
 		{finish.GraphFile, strings.Replace(graph, "distilled", "candidate", 1)},

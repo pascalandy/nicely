@@ -59,6 +59,7 @@ Each part is one file, in reading order.
     - [Distillation records](contract/distillation-records.md)
     - [Distillation attempts](contract/distillation-attempts.md)
     - [Distillation status](contract/distillation-status.md)
+    - [Offline distillation checks](contract/distillation-offline.md)
     - [Distillation live plan](contract/distillation-live.md)
     - [Distillation verdict](contract/distillation-verdict.md)
     - [Distillation record examples](contract/distillation-examples.md)

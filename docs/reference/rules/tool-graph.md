@@ -10,7 +10,7 @@ This part of the [core rule index](README.md) holds the rules of the [tool graph
 | T04 | A tool names at least one collection, and each entry of `collections` names a collection of the graph | [D079][d079] | [Graph check][graph], [graph test][graph-test] |
 | T05 | A distilled tool names its provider, and a candidate names none | [D079][d079] | [Graph check][graph], [graph test][graph-test] |
 | T06 | An install is for `macos` or `linux` and holds a command. Its `with` names a tool, and no chain of `with` loops | [D079][d079] | [Graph check][graph], [graph test][graph-test] |
-| T07 | A `provider` value is the name of a provider that exists | [D079][d079] | Prose only |
+| T07 | A distilled tool needs a local provider manifest unless `external = true`. Only distilled tools can set `external = true` | [Tool graph][readme] | [Graph check][graph], [graph test][graph-test] |
 | T08 | An install or an access enters the graph only after a check, never from memory | [Tool graph][readme] | Prose on purpose: only the author knows where an install or an access comes from |
 | T09 | The graph file is exempt from the size limit, and no other file of its folder is | [D079][d079] | [Limits][limits], [limits test][limits-test] |
 | T10 | Epic #520 and each collection issue show what the graph holds | [Tool graph][readme] | Prose on purpose: Pascal decides when the issues change, and `just tool-issues` names each issue that differs |

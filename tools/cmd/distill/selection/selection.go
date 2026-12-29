@@ -21,6 +21,7 @@ const (
 
 type Frozen struct {
 	digest   string
+	sources  []inventory.Source
 	jobs     map[string]inventory.Job
 	coverage map[string][]inventory.Coverage
 	selected map[string]int
@@ -72,7 +73,7 @@ func Freeze(files fs.FS, approvedSHA256 string) (*Frozen, []records.Diagnostic) 
 		return nil, ds
 	}
 
-	f := &Frozen{digest: approvedSHA256, jobs: make(map[string]inventory.Job), selected: make(map[string]int), waves: s.Waves, coverage: make(map[string][]inventory.Coverage)}
+	f := &Frozen{digest: approvedSHA256, sources: inv.Sources, jobs: make(map[string]inventory.Job), selected: make(map[string]int), waves: s.Waves, coverage: make(map[string][]inventory.Coverage)}
 	for _, c := range inv.Coverage {
 		f.coverage[c.Job] = append(f.coverage[c.Job], c)
 	}
@@ -128,6 +129,24 @@ func (f *Frozen) dependencies() []records.Diagnostic {
 		}
 	}
 	return ds
+}
+
+// Locations returns the set of source paths pinned by this selection.
+func (f *Frozen) Locations() map[string]bool {
+	locations := map[string]bool{}
+	for _, s := range f.sources {
+		locations[s.Location] = true
+	}
+	return locations
+}
+
+// Coverage returns inventory effects for the selected jobs.
+func (f *Frozen) Coverage() []inventory.Coverage {
+	var rows []inventory.Coverage
+	for _, id := range f.Expected(0) {
+		rows = append(rows, f.coverage[id]...)
+	}
+	return rows
 }
 
 // Expected lists selected IDs through the given wave, or through all waves for zero.

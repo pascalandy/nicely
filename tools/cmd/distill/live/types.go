@@ -142,16 +142,28 @@ func validate(w *workspace.Workspace, b Binding, p Plan) error {
 	if err := approvedScope(b); err != nil {
 		return err
 	}
+	return validatePlan(p, b.Required)
+}
+
+func validatePlan(p Plan, required map[string][]string) error {
+	if len(p.Cases) == 0 {
+		return fmt.Errorf("plan needs at least one case")
+	}
+	for i, dir := range p.Settings {
+		if slices.Contains(p.Settings[:i], dir) || !slices.Contains(settingsDirs, dir) {
+			return fmt.Errorf("unknown settings %q", dir)
+		}
+	}
 	seen, cases := map[string]bool{}, map[string]bool{}
 	for _, c := range p.Cases {
-		if !records.IsID(c.ID) || cases[c.ID] {
-			return fmt.Errorf("invalid or duplicate case ID")
+		if !records.IsID(c.ID) || cases[c.ID] || len(c.Assertions) == 0 {
+			return fmt.Errorf("invalid, empty or duplicate case")
 		}
 		cases[c.ID] = true
 		for _, a := range c.Assertions {
 			key := a.Job + "/" + a.ID
 			// A plan can prove more than the approved IDs of a selected job, such as a refusal or a dry run.
-			if _, selected := b.Required[a.Job]; !selected || !records.IsID(a.ID) || seen[key] {
+			if _, selected := required[a.Job]; required != nil && !selected || !records.IsID(a.Job) || !records.IsID(a.ID) || seen[key] {
 				return fmt.Errorf("%s: assertion must be unique and belong to a selected job", key)
 			}
 			seen[key] = true

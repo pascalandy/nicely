@@ -1,5 +1,21 @@
 package live
 
+import (
+	_ "embed"
+	"strings"
+)
+
+// Use the same argument parser in the isolated harness and the offline review.
+//
+//go:embed command.go
+var commandSource string
+
+// The isolated harness uses the pinned SDK and emits observations from actual commands.
+// It never reads caller credentials or accepts pre-recorded test events.
+// Each assertion runs the command of its job in a fresh folder with every fixture.
+// The sandbox gives the provider no network and no folder to write but that one.
+var harness = harnessMain + harnessHelpers + commandSource[strings.Index(commandSource, "func declared("):]
+
 // harnessHelpers holds pure helpers compiled into the generated live harness.
 const harnessHelpers = `
 type file struct { Exists bool; Prefix string ` + "`json:\",omitempty\"`" + `; Same bool ` + "`json:\",omitempty\"`" + `; SHA256 string ` + "`json:\",omitempty\"`" + ` }
@@ -9,98 +25,10 @@ type testCase struct { ID string; Skip bool; Assertions []assertion }
 type input struct { Tool, Executable, Target string; Env, Sandbox []string; Hashes, Fixtures, Commands, Models map[string]string; Timeout time.Duration; Cases []testCase }
 type observation struct { Job, ID string; Observed outcome; AuditSHA256 string; EqualDigest string ` + "`json:\",omitempty\"`" + `; EqualMatched bool ` + "`json:\",omitempty\"`" + ` }
 func sum(data []byte) string { return fmt.Sprintf("%x", sha256.Sum256(data)) }
-// declared returns the longest command that the manifest runs for these arguments.
-func declared(m contract.Manifest, args []string) (found contract.Command, ok bool) {
-	for _, c := range m.Commands {
-		words := c.Path[1:]
-		if m.Runs(c) && len(words) <= len(args) && slices.Equal(words, args[:len(words)]) && len(c.Path) > len(found.Path) {
-			found, ok = c, true
-		}
-	}
-	return found, ok
-}
-
 type schemaKey struct {
 	path         string
 	dryRun       bool
 	reportStdout bool
-}
-
-// isDryRun parses args with the command's declared flags to detect dry-run mode.
-func isDryRun(command contract.Command, args []string) bool {
-	if !command.Modes.DryRun {
-		return false
-	}
-	long, short := map[string]contract.Flag{}, map[string]contract.Flag{}
-	add := func(flags []contract.Flag) {
-		for _, f := range flags {
-			long[f.Name] = f
-			if f.Shorthand != "" {
-				short[f.Shorthand] = f
-			}
-		}
-	}
-	add(contract.GlobalFlags)
-	add(command.Flags)
-	add(command.ModeFlags())
-	rest := args[len(command.Path)-1:]
-	dryRun := false
-	for i := 0; i < len(rest); i++ {
-		arg := rest[i]
-		switch {
-		case arg == "--":
-			return dryRun
-		case strings.HasPrefix(arg, "--"):
-			name, val, inline := strings.Cut(arg[2:], "=")
-			f, ok := long[name]
-			if !ok {
-				continue
-			}
-			if inline {
-				if f.Name == "dry-run" {
-					if b, err := strconv.ParseBool(val); err == nil {
-						dryRun = b
-					}
-				}
-			} else if f.Value == "" {
-				if f.Name == "dry-run" {
-					dryRun = true
-				}
-			} else if i+1 < len(rest) {
-				i++
-			}
-		case strings.HasPrefix(arg, "-") && len(arg) > 1:
-			group := arg[1:]
-			for j := 0; j < len(group); j++ {
-				f, ok := short[group[j:j+1]]
-				tail := group[j+1:]
-				switch {
-				case !ok && strings.HasPrefix(tail, "="):
-					j = len(group)
-				case !ok:
-				case strings.HasPrefix(tail, "="):
-					if f.Name == "dry-run" {
-						if b, err := strconv.ParseBool(tail[1:]); err == nil {
-							dryRun = b
-						}
-					}
-					j = len(group)
-				case f.Value == "":
-					if f.Name == "dry-run" {
-						dryRun = true
-					}
-				case tail != "":
-					j = len(group)
-				default:
-					if i+1 < len(rest) {
-						i++
-					}
-					j = len(group)
-				}
-			}
-		}
-	}
-	return dryRun
 }
 
 // validatorFor compiles and caches the AnswerSchema validator for one command mode.

@@ -15,6 +15,9 @@ type regularFiles struct{ root *os.Root }
 
 func (f regularFiles) Open(name string) (fs.File, error) { return f.root.Open(name) }
 func (f regularFiles) ReadFile(name string) ([]byte, error) {
+	if !fs.ValidPath(name) {
+		return nil, fs.ErrInvalid
+	}
 	// Git stores no file below a link or below another repository, so each folder on the way is a plain folder.
 	for i, r := range name {
 		if r != '/' {
@@ -42,6 +45,9 @@ type result struct {
 	Tool        string               `json:"tool"`
 	Legacy      bool                 `json:"legacy"`
 	Expected    int                  `json:"expected"`
+	Declared    int                  `json:"declared"`
+	Planned     int                  `json:"planned"`
+	Verified    int                  `json:"verified"`
 	Tested      int                  `json:"tested"`
 	Missing     []string             `json:"missing,omitempty"`
 	Added       []string             `json:"added,omitempty"`
@@ -67,14 +73,16 @@ func checkProviders(parent, tool string) ([]result, error) {
 		if err != nil {
 			return nil, err
 		}
-		known, versioned, built := false, false, false
+		known, versioned, built, inventory := false, false, false, false
 		for _, f := range files {
 			switch f.Name() {
 			case "manifest.toml":
 				built = true
 			case "intake.toml", "progress.toml":
 				known = true
-			case "selection.toml", "inventory.toml", "selection.sha256":
+			case "inventory.toml":
+				inventory, versioned = true, true
+			case "selection.toml", "selection.sha256":
 				versioned = true
 			}
 		}
@@ -85,7 +93,12 @@ func checkProviders(parent, tool string) ([]result, error) {
 		if err != nil {
 			return nil, err
 		}
-		r := checkRecord(name, regularFiles{root}, versioned)
+		r := checkRecord(name, regularFiles{root}, versioned, built)
+		if built && inventory {
+			if err := finish.ClientBoundary(dir, name); err != nil {
+				r.Diagnostics = append(r.Diagnostics, records.Diagnostic{File: "client", Field: "client_boundary", Message: err.Error()})
+			}
+		}
 		// Finish checks the registration last, after live proof. A provider that never gets there still needs it.
 		// Records alone need none yet: the graph keeps a candidate until a provider exists.
 		if file, err := finish.Registered(filepath.Dir(parent), name, ""); built && err != nil {
@@ -102,7 +115,7 @@ func checkProviders(parent, tool string) ([]result, error) {
 	return results, nil
 }
 
-func checkRecord(name string, files fs.FS, versioned bool) result {
+func checkRecord(name string, files fs.FS, versioned, built bool) result {
 	r := result{Tool: name}
 	invalid := func(file, field, msg string) result {
 		r.Diagnostics = []records.Diagnostic{{File: file, Field: field, Message: msg}}
@@ -122,6 +135,7 @@ func checkRecord(name string, files fs.FS, versioned bool) result {
 			return invalid("progress.toml", "format_version", "legacy progress cannot replace versioned progress")
 		}
 		r.Legacy = true
+		r.Diagnostics = records.CheckIntake(files, nil)
 		return r
 	}
 	frozen, ds := selection.FreezePinned(files)
@@ -130,9 +144,13 @@ func checkRecord(name string, files fs.FS, versioned bool) result {
 		return r
 	}
 	report, ds := frozen.Check(p, 0)
-	r.Expected, r.Tested = report.Expected, report.Tested
+	r.Expected, r.Tested, r.Declared = report.Expected, report.Tested, report.Tested
 	r.Missing, r.Added, r.Excluded = report.Missing, report.Added, report.Excluded
 	// A declaration in progress does not establish live proof or independent approval.
-	r.Diagnostics = ds
+	r.Diagnostics = append(ds, records.CheckIntake(files, frozen.Locations())...)
+	if built {
+		r.Planned, ds = finish.Review(files, name, p, frozen)
+		r.Diagnostics = append(r.Diagnostics, ds...)
+	}
 	return r
 }

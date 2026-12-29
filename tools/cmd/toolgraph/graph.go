@@ -47,7 +47,8 @@ type tool struct {
 	Collections []string           `toml:"collections"`
 	Evidence    string             `toml:"evidence"`
 	Status      string             `toml:"status"`
-	Provider    string             `toml:"provider"`   // the provider of a distilled tool
+	Provider    string             `toml:"provider"` // the provider of a distilled tool
+	External    bool               `toml:"external"`
 	Executable  string             `toml:"executable"` // empty when the program has the name of the tool
 	Access      string             `toml:"access"`     // empty while nobody verified what the tool asks of its user
 	Install     map[string]install `toml:"install"`    // by platform
@@ -138,6 +139,12 @@ func loadGraph(fsys fs.FS) (graph, []string, error) {
 		if meta.IsDefined("tool", t.name, "executable") && t.Executable == "" {
 			problem("the tool %q has an empty executable. Name the program, or leave the key out", t.name)
 		}
+		if t.Status == "distilled" && t.Provider != "" && !t.External {
+			name := "providers/" + t.Provider + "/manifest.toml"
+			if info, err := fs.Stat(fsys, name); err != nil || !info.Mode().IsRegular() || strings.Contains(t.Provider, "/") {
+				problem("the tool %q needs %s or external = true", t.name, name)
+			}
+		}
 		problems = append(problems, g.toolProblems(t)...)
 	}
 	return g, problems, nil
@@ -190,6 +197,8 @@ func (g graph) toolProblems(t tool) []string {
 		problem("is distilled and names no provider")
 	case t.Status != "distilled" && t.Provider != "":
 		problem("names the provider %q, and its status is not distilled", t.Provider)
+	case t.Status != "distilled" && t.External:
+		problem("sets external = true, which requires distilled status")
 	}
 	for _, platform := range sortedKeys(t.Install) {
 		entry := t.Install[platform]

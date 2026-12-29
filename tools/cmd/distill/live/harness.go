@@ -1,11 +1,5 @@
 package live
 
-// The isolated harness uses the pinned SDK and emits observations from actual commands.
-// It never reads caller credentials or accepts pre-recorded test events.
-// Each assertion runs the command of its job in a fresh folder with every fixture.
-// The sandbox gives the provider no network and no folder to write but that one.
-const harness = harnessMain + harnessHelpers
-
 const harnessMain = `package liveharness
 import (
  "bytes"

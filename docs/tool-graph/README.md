@@ -75,6 +75,7 @@ It passes the test "I have a ___ and I want to ...".
 | `collections` | The IDs of the collections that the tool serves, the main one first |
 | `evidence` | Why the tool is here, in the marks below |
 | `status` | `candidate` while no provider distills the tool, then `distilled` |
+| `external` | Set to `true` only for a distilled tool whose provider manifest lives outside this repository |
 | `provider` | The name of the provider. Required for a distilled tool, and refused for a candidate |
 | `access` | Optional. What the tool asks of the person who uses it, in the values below |
 | `install` | Optional. How the tool gets onto a machine, in one table per platform |

@@ -58,7 +58,7 @@ func progressCheck(frozen *selection.Frozen, p records.Progress, version string)
 	return nil
 }
 
-func candidateProgress(repo, tool, revision string, frozen *selection.Frozen, progress records.Progress, version string) error {
+func candidateProgress(repo, tool, revision, pin string, progress *records.Progress, version string) error {
 	if !records.IsID(tool) || !regexp.MustCompile(`^[a-f0-9]{40}$`).MatchString(revision) {
 		return fmt.Errorf("restore the reviewed revision and provider identity")
 	}
@@ -76,11 +76,15 @@ func candidateProgress(repo, tool, revision string, frozen *selection.Frozen, pr
 	if len(ds) != 0 {
 		return fmt.Errorf("providers/%s/%s: %s: %s; restore candidate files and review the revision", tool, ds[0].File, ds[0].Field, ds[0].Message)
 	}
-	if candidateFrozen.Digest() != frozen.Digest() {
+	if candidateFrozen.Digest() != pin {
 		return fmt.Errorf("providers/%s/selection.sha256: candidate differs from workspace; restore the approved selection and review the revision", tool)
 	}
 	if _, ds := candidateFrozen.Check(candidate, 0); len(ds) != 0 {
 		return fmt.Errorf("providers/%s/%s: %s: %s: %s; correct the candidate and review the revision", tool, ds[0].File, ds[0].Field, ds[0].Job, ds[0].Message)
+	}
+	// Before execution, the workspace can still have untested jobs. Finish also checks their final statuses.
+	if progress == nil {
+		return reviewCandidate(files, tool, candidate, candidateFrozen)
 	}
 	workspaceStates, candidateStates := map[string]string{}, map[string]string{}
 	for _, row := range progress.Jobs {
@@ -89,7 +93,7 @@ func candidateProgress(repo, tool, revision string, frozen *selection.Frozen, pr
 	for _, row := range candidate.Jobs {
 		candidateStates[row.ID] = row.Status
 	}
-	for _, id := range frozen.Expected(0) {
+	for _, id := range candidateFrozen.Expected(0) {
 		state := candidateStates[id]
 		if state == "" {
 			state = "missing row"
@@ -98,8 +102,8 @@ func candidateProgress(repo, tool, revision string, frozen *selection.Frozen, pr
 			return fmt.Errorf("%s: candidate status %s differs from workspace status %s; reconcile progress records and review the revision", id, state, workspaceStates[id])
 		}
 	}
-	if err := progressCheck(frozen, candidate, version); err != nil {
+	if err := progressCheck(candidateFrozen, candidate, version); err != nil {
 		return fmt.Errorf("correct candidate %s: %w", path, err)
 	}
-	return nil
+	return reviewCandidate(files, tool, candidate, candidateFrozen)
 }

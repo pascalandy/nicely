@@ -43,6 +43,9 @@ func Execute(ctx context.Context, w *workspace.Workspace, b live.Binding, p live
 	if err := root.Remove(latest); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return live.Report{}, err
 	}
+	if err := candidateProgress(b.Repository, b.Tool, p.Build.Revision, b.SelectionSHA256, nil, b.Version); err != nil {
+		return live.Report{}, err
+	}
 	report, err := live.Run(ctx, w, b, p)
 	if err != nil || !report.Clean || len(report.Missing) != 0 {
 		return report, errors.Join(err, fmt.Errorf("no complete live report. Check the assertions and cleanup"))
@@ -76,6 +79,20 @@ func index(report live.Report) (map[key]live.Receipt, error) {
 	return receipts, nil
 }
 
+func reviewCandidate(files fs.FS, tool string, p records.Progress, frozen *selection.Frozen) error {
+	if ds := records.CheckIntake(files, frozen.Locations()); len(ds) > 0 {
+		return fmt.Errorf("correct candidate intake: %v", ds[0])
+	}
+	planned, ds := Review(files, tool, p, frozen)
+	if len(ds) > 0 {
+		return fmt.Errorf("correct candidate: %v", ds[0])
+	}
+	if planned != len(frozen.Expected(0)) {
+		return fmt.Errorf("restore live.json assertions for every selected job")
+	}
+	return nil
+}
+
 // Check replays the latest complete CLI report against the clean reviewed checkout and the owned build.
 func Check(w *workspace.Workspace, b live.Binding, p live.Plan, frozen *selection.Frozen) error {
 	root, err := os.OpenRoot(w.Dir())
@@ -94,7 +111,10 @@ func Check(w *workspace.Workspace, b live.Binding, p live.Plan, frozen *selectio
 	if err := progressCheck(frozen, progress, b.Version); err != nil {
 		return err
 	}
-	if err := candidateProgress(b.Repository, b.Tool, p.Build.Revision, frozen, progress, b.Version); err != nil {
+	if err := candidateProgress(b.Repository, b.Tool, p.Build.Revision, frozen.Digest(), &progress, b.Version); err != nil {
+		return err
+	}
+	if err := live.CheckEvidence(progress, p.Cases); err != nil {
 		return err
 	}
 	if entries, err := os.ReadDir(w.Target()); err != nil || len(entries) != 0 {
@@ -187,10 +207,11 @@ func registrations(repo, tool, executable string) error {
 	if _, err := Registered(repo, tool, executable); err != nil {
 		return err
 	}
-	return clientBoundary(filepath.Join(repo, "providers", tool), tool)
+	return ClientBoundary(filepath.Join(repo, "providers", tool), tool)
 }
 
-func clientBoundary(dir, tool string) error {
+// ClientBoundary checks that provider code confines tool calls to the client package.
+func ClientBoundary(dir, tool string) error {
 	found, used := false, false
 	err := filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {

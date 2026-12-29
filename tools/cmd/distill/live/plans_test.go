@@ -1,13 +1,9 @@
 package live
 
 import (
-	"errors"
 	"os"
 	"path/filepath"
-	"slices"
 	"testing"
-
-	"github.com/pascalandy/nicely/tools/cmd/distill/records"
 )
 
 // Each committed plan must pass the checks that need no manifest, so an edit of a plan has an offline reader.
@@ -21,37 +17,11 @@ func TestCommittedPlans(t *testing.T) {
 		data, err := os.ReadFile(file)
 		must(t, err)
 		plan, err := decodePlan(data)
-		fixtures, cases := plan.Fixtures, plan.Cases
-		if err != nil || len(cases) == 0 {
-			t.Fatalf("%s: %v", file, err)
+		if err == nil {
+			err = validatePlan(plan.plan(), nil)
 		}
-		if err := errors.Join(checkFixtures(fixtures), checkModels(plan.Models, fixtures, cases)); err != nil {
+		if err != nil {
 			t.Errorf("%s: %v", file, err)
-		}
-		for _, dir := range plan.Settings {
-			if !slices.Contains(settingsDirs, dir) {
-				t.Errorf("%s: unknown settings %q", file, dir)
-			}
-		}
-		if _, _, err := plan.Limits.effective(); err != nil {
-			t.Errorf("%s: %v", file, err)
-		}
-		ids, keys := map[string]bool{}, map[string]bool{}
-		for _, c := range cases {
-			if !records.IsID(c.ID) || ids[c.ID] || len(c.Assertions) == 0 {
-				t.Errorf("%s: invalid, duplicate or empty case %q", file, c.ID)
-			}
-			ids[c.ID] = true
-			for _, a := range c.Assertions {
-				key := a.Job + "/" + a.ID
-				if !records.IsID(a.Job) || !records.IsID(a.ID) || keys[key] {
-					t.Errorf("%s: invalid or duplicate assertion %s", file, key)
-				}
-				keys[key] = true
-				if err := checkAssertion(a, fixtures); err != nil {
-					t.Errorf("%s: %s: %v", file, key, err)
-				}
-			}
 		}
 	}
 }

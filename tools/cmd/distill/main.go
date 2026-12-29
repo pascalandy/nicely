@@ -242,7 +242,7 @@ func runVerify(args []string, out, stderr io.Writer) int {
 }
 
 func runOfflineVerify(target string, out, stderr io.Writer) int {
-	reports, err := checkProviders(filepath.Join("..", "providers"), target)
+	reports, err := offline(filepath.Join("..", "providers"), target)
 	if err != nil {
 		_, _ = fmt.Fprintln(stderr, err)
 		return 1

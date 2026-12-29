@@ -44,6 +44,10 @@ type pinnedPlan struct {
 	Cases    []Case
 }
 
+func (p pinnedPlan) plan() Plan {
+	return Plan{Cases: p.Cases, Fixtures: p.Fixtures, Models: p.Models, Limits: p.Limits, Settings: p.Settings}
+}
+
 // decodePlan reads the committed half of a plan and refuses any other field.
 func decodePlan(data []byte) (pinnedPlan, error) {
 	var pinned pinnedPlan
