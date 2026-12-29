@@ -173,7 +173,12 @@ func peek(call provider.Call, runs record.Store, id string, given bool) (fields,
 	if !given {
 		return nil, nil
 	}
-	if active, err := runs.Active(id); err == nil && active {
+	active, err := runs.Active(id)
+	if err != nil {
+		out := inspect(call, contract.Runtime, id, "unsaved")
+		return nil, &out
+	}
+	if active {
 		out := inspect(call, contract.Temporary, id, "busy")
 		return nil, &out
 	}

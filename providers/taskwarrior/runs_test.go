@@ -124,3 +124,48 @@ func TestCreateNeedsStateRoot(t *testing.T) {
 		}
 	}
 }
+
+func TestCreateUnreadableLock(t *testing.T) {
+	tool(t, "")
+	for _, id := range []string{"fresh", "completed"} {
+		t.Run(id, func(t *testing.T) {
+			dir := folder(t)
+			call := example{path: "add", args: []string{"bread"}, opts: flags{"run-id": id}}.call(t, dir)
+			runs, problem := record.Runs(call.Printer)
+			if problem != nil {
+				t.Fatal(problem)
+			}
+			if id == "completed" {
+				if v, _ := run(t, call); v.Exit != 0 {
+					t.Fatal(v)
+				}
+			} else {
+				if err := os.MkdirAll(runs.Dir, 0o700); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(runs.Lock(id), nil, 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			tasks, saved := state(t, dir), state(t, runs.Dir)
+			if err := os.Chmod(runs.Lock(id), 0); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := os.ReadFile(runs.Lock(id)); err == nil {
+				t.Skip("can read mode 000")
+			}
+			for _, dry := range []string{"true", "false"} {
+				call.Flags["dry-run"] = dry
+				if v, data := run(t, call); v != exit(contract.Runtime) || data["run_id"] != id {
+					t.Errorf("dry=%s: %+v run_id=%v", dry, v, data["run_id"])
+				}
+			}
+			if err := os.Chmod(runs.Lock(id), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if tasks != state(t, dir) || saved != state(t, runs.Dir) {
+				t.Error("changed tasks or records")
+			}
+		})
+	}
+}
