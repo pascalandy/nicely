@@ -101,13 +101,14 @@ stdout '"effects":\{"user_writes":false,"network":true,"paid":false\}'
 
 # An answer that never comes fails with CHECK_TIMEOUT, and the command dies at the limit
 env STATUS=hang NCLY_TEST_STOP_AT=status.pid
-exits 78 ncly doctor hello --timeout 1s --json
+exits 78 ncly doctor hello --timeout 1h --json
 stdout '\{"id":"hello\.status","component":"hello","status":"fail","code":"CHECK_TIMEOUT","message":"The status command of hello did not answer within --timeout\.","hint":"Run ncly doctor again with a longer --timeout\."\}\]\}$'
 gone status.pid
 rm status.pid
-exits 78 ncly --lang en-XA doctor hello --timeout 1s
+exits 78 ncly --lang en-XA doctor hello --timeout 1h
 pseudo stdout hello.plain hello.status
 gone status.pid
+grep -count=2 '^59m[0-9.]+s$' stops
 
 -- bin/ncly-hello --
 #!/bin/sh
