@@ -37,7 +37,12 @@ func TestExplicitOutput(t *testing.T) {
 			t.Errorf("explicitOutput(%q) = %q, %v", args, got, ok)
 		}
 	}
-	if got, ok := explicitOutput(flagged, []string{"convert", "in", "-o", "one", "--output=two"}); ok || got != "" {
+	args := []string{"convert", "in", "-o", "one", "--output=two"}
+	if got, ok := explicitOutput(flagged, args); !ok || got != "two" {
+		t.Fatalf("repeated output must use last value: %q, %v", got, ok)
+	}
+	flagged.Flags[0].Variadic = true
+	if got, ok := explicitOutput(flagged, args); ok || got != "" {
 		t.Fatalf("accepted ambiguous output: %q, %v", got, ok)
 	}
 }
@@ -70,6 +75,7 @@ func TestOutputFileMatchesExplicitOutput(t *testing.T) {
 		want         bool
 	}{
 		{"out.gz", "out.gz", false, true},
+		{"./out.gz", "out.gz", false, true},
 		{"out.gz", "sample.txt", false, false},
 		{"out.gz", "out-wrong.gz", false, false},
 		{"out.gz", "out-001.gz", false, false},

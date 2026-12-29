@@ -26,7 +26,7 @@ var (
 
 // Only a multi-file result can prove a generated sibling instead of the exact output.
 func outputFile(output, file string, multiple bool) bool {
-	output, file = strings.TrimSuffix(output, "/"), strings.TrimSuffix(file, "/")
+	output, file = path.Clean(output), path.Clean(file)
 	if output == file {
 		return true
 	}
@@ -49,4 +49,10 @@ func outputFile(output, file string, multiple bool) bool {
 	stem := strings.TrimSuffix(output, ext)
 	name := strings.TrimSuffix(file, ext)
 	return strings.HasSuffix(file, ext) && strings.HasPrefix(name, stem+"-") && len(name) > len(stem)+1
+}
+
+// Same requires a fixture. An absent child cannot prove that the folder stayed unchanged.
+func unchangedChild(output, file string) bool {
+	parent := path.Clean(output)
+	return parent != "." && strings.HasPrefix(path.Clean(file), parent+"/")
 }

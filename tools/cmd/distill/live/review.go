@@ -87,7 +87,7 @@ func ReviewPlan(data []byte, m contract.Manifest, progress records.Progress, req
 			output, explicit := explicitOutput(cmd, a.Args)
 			multipleOutputs := explicit && len(a.Expected.Files) > 0 && multipleDestinations(cmd.Result.Schema)
 			for name, f := range a.Expected.Files {
-				matchesOutput := !explicit || outputFile(output, name, multipleOutputs)
+				matchesOutput := !explicit || outputFile(output, name, multipleOutputs) || f.Same && unchangedChild(output, name)
 				if mode && a.Expected.Exit == 0 && matchesOutput && (!f.Exists || f.Same) {
 					dry[path] = true
 				}

@@ -49,7 +49,10 @@ Each successful structured read checks at least one field with `Expected.Fields`
 For a successful text read, check a file instead.
 
 Every writing command supporting dry runs needs a successful `--dry-run` assertion with an absent or unchanged output.
-A writer's file proof matches its explicit destination when the command declares one positional argument named `output` or an `--output` flag. Only a command whose normal result declares an array of files, outputs, parts or volumes may use generated names based on that destination. A flag value is not a positional argument. When the command declares no unambiguous output destination, keep the existing file-state rule and do not infer one from the inputs.
+A writer's file proof matches its explicit destination when the command declares one positional argument named `output` or an `--output` flag.
+For repeated non-variadic flags, use the last value, as in [dispatch](dispatch.md).
+For a folder destination, an unchanged fixture inside the folder proves refusal.
+Only a command whose normal result declares an array of files, outputs, parts or volumes may use generated names based on that destination. A flag value is not a positional argument. When the command declares no unambiguous output destination, keep the existing file-state rule and do not infer one from the inputs.
 A writer with `force` also needs a non-dry-run refusal without `--force`.
 Expect exit 2, `CONFIRMATION_REQUIRED`, and an existing fixture with `Exists` and `Same` both true.
 

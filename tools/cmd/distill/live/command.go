@@ -120,10 +120,11 @@ func explicitOutput(command contract.Command, args []string) (string, bool) {
 			outputs = append(outputs, parsed.positionals[i])
 		}
 	}
-	if values := parsed.flags["output"]; len(values) == 1 {
-		outputs = append(outputs, values[0])
-	} else if len(values) > 1 {
-		return "", false
+	if values := parsed.flags["output"]; len(values) != 0 {
+		if len(values) > 1 && slices.ContainsFunc(command.Flags, func(f contract.Flag) bool { return f.Name == "output" && f.Variadic }) {
+			return "", false
+		}
+		outputs = append(outputs, values[len(values)-1])
 	}
 	if len(outputs) != 1 || outputs[0] == "" {
 		return "", false

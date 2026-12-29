@@ -103,20 +103,23 @@ func TestReviewPlanOutputMatchesExplicitDestination(t *testing.T) {
 	m := contract.Manifest{Domain: "demo", Commands: []contract.Command{command}}
 	progress := records.Progress{Jobs: []records.Job{{ID: "convert", Class: "command", Command: "demo convert"}}}
 	required := map[string][]string{"convert": {"dry", "occupied"}}
-	plan := func(dryFile, occupiedFile string) []byte {
+	plan := func(dryFile, destination, occupiedFile string) []byte {
 		p := struct {
 			Fixtures map[string][]byte
 			Cases    []Case
-		}{Fixtures: map[string][]byte{"sample.txt": []byte("input"), "kept.gz": []byte("existing")}, Cases: []Case{{ID: "gzip", Assertions: []Assertion{
+		}{Fixtures: map[string][]byte{"sample.txt": []byte("input"), "kept.gz": []byte("existing"), "kept/item": []byte("existing")}, Cases: []Case{{ID: "gzip", Assertions: []Assertion{
 			{Job: "convert", ID: "dry", Args: []string{"convert", "sample.txt", "out.gz", "--dry-run", "--json"}, Expected: Outcome{Files: map[string]File{dryFile: {Exists: dryFile == "sample.txt", Same: dryFile == "sample.txt"}}}},
-			{Job: "convert", ID: "occupied", Args: []string{"convert", "sample.txt", "kept.gz", "--json"}, Expected: Outcome{Exit: 2, Code: "CONFIRMATION_REQUIRED", Files: map[string]File{occupiedFile: {Exists: true, Same: true}}}},
+			{Job: "convert", ID: "occupied", Args: []string{"convert", "sample.txt", destination, "--json"}, Expected: Outcome{Exit: 2, Code: "CONFIRMATION_REQUIRED", Files: map[string]File{occupiedFile: {Exists: true, Same: true}}}},
 		}}}}
 		data, err := json.Marshal(p)
 		must(t, err)
 		return data
 	}
-	if n, ds := ReviewPlan(plan("out.gz", "kept.gz"), m, progress, required); n != 1 || len(ds) != 0 {
+	if n, ds := ReviewPlan(plan("out.gz", "kept.gz", "kept.gz"), m, progress, required); n != 1 || len(ds) != 0 {
 		t.Fatalf("correct output proofs: %d %+v", n, ds)
+	}
+	if n, ds := ReviewPlan(plan("out.gz", "kept", "kept/item"), m, progress, required); n != 1 || len(ds) != 0 {
+		t.Fatalf("unchanged file inside the output folder: %d %+v", n, ds)
 	}
 	for _, tc := range []struct {
 		name          string
@@ -124,11 +127,12 @@ func TestReviewPlanOutputMatchesExplicitDestination(t *testing.T) {
 		want          string
 	}{
 		{"dry run only checks unchanged input", "sample.txt", "kept.gz", "live_missing_dry_run"},
+		{"dry run checks an absent child of a file", "out.gz/other", "kept.gz", "live_missing_dry_run"},
 		{"dry run checks a numbered sibling", "out-001.gz", "kept.gz", "live_missing_dry_run"},
 		{"overwrite only checks unchanged input", "out.gz", "sample.txt", "live_missing_overwrite"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			_, ds := ReviewPlan(plan(tc.dry, tc.occupied), m, progress, required)
+			_, ds := ReviewPlan(plan(tc.dry, "kept.gz", tc.occupied), m, progress, required)
 			if !slices.ContainsFunc(ds, func(d records.Diagnostic) bool { return d.Field == tc.want }) {
 				t.Fatalf("missing %s: %v", tc.want, ds)
 			}
