@@ -58,3 +58,34 @@ func TestFragmentedEvents(t *testing.T) {
 		})
 	}
 }
+
+func TestRunTimeoutDiagnosticHidesPackageOutput(t *testing.T) {
+	for _, source := range []string{"", "TestDistill/case"} {
+		t.Run("source="+source, func(t *testing.T) {
+			var buf bytes.Buffer
+			enc := json.NewEncoder(&buf)
+			for _, e := range []event{
+				{Action: "start"},
+				{Action: "run", Test: "TestDistill"},
+				{Action: "run", Test: "TestDistill/case"},
+				{Action: "output", Test: source, Output: "panic: test timed out a"},
+				{Action: "output", Test: source, Output: "fter 2s\n"},
+				{Action: "output", Test: source, Output: "private stack frame: sensitive location\n"},
+				{Action: "fail"},
+			} {
+				must(t, enc.Encode(e))
+			}
+			_, err := readEvents(&buf)
+			if err == nil {
+				t.Fatal("expected run timeout diagnostic")
+			}
+			got := err.Error()
+			if !strings.Contains(got, "TestDistill/case") || !strings.Contains(got, "run_timeout") || !strings.Contains(got, "2s") {
+				t.Fatalf("expected actionable case run_timeout diagnostic, got %q", got)
+			}
+			if strings.Contains(got, "private stack frame") {
+				t.Fatalf("package output leaked into diagnostic: %q", got)
+			}
+		})
+	}
+}

@@ -10,6 +10,7 @@ import (
 	"reflect"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/pascalandy/nicely/tools/cmd/distill/workspace"
 )
@@ -48,6 +49,31 @@ func diagnosticLine(line string) (string, bool) {
 	return msg, true
 }
 
+func runTimeoutDuration(line string) (string, bool) {
+	const prefix = "panic: test timed out after "
+	if !strings.HasPrefix(line, prefix) {
+		return "", false
+	}
+	raw := strings.TrimPrefix(line, prefix)
+	duration, err := time.ParseDuration(raw)
+	if err != nil || duration <= 0 || duration > time.Duration(runCeiling)*time.Second || duration.String() != raw {
+		return "", false
+	}
+	return raw, true
+}
+
+func activeDistillCase(running map[string]bool, source string) string {
+	if running[source] && strings.HasPrefix(source, "TestDistill/") {
+		return source
+	}
+	for _, test := range slices.Sorted(maps.Keys(running)) {
+		if strings.HasPrefix(test, "TestDistill/") {
+			return test
+		}
+	}
+	return ""
+}
+
 func testFailure(action, test string, lines []string) error {
 	verb := "failed"
 	if action == "skip" {
@@ -71,6 +97,7 @@ func readEvents(reader io.Reader) (map[string][]observation, error) {
 	running, passed := map[string]bool{}, map[string]bool{}
 	observed := map[string][]observation{}
 	logs := map[string][]string{}
+	var runTimeout, timeoutSource string
 	seen := map[[2]string]bool{}
 	// test2json splits long lines and may interleave output from parallel tests.
 	const maxLine = 4 << 20
@@ -92,6 +119,12 @@ func readEvents(reader io.Reader) (map[string][]observation, error) {
 		case "run":
 			running[e.Test] = true
 		case "skip", "fail":
+			if e.Action == "fail" && e.Test == "" && runTimeout != "" {
+				if test := activeDistillCase(running, timeoutSource); test != "" {
+					return nil, fmt.Errorf("required test %s run_timeout after %s", test, runTimeout)
+				}
+				return nil, fmt.Errorf("required test run_timeout after %s", runTimeout)
+			}
 			return nil, testFailure(e.Action, e.Test, logs[e.Test])
 		case "pass":
 			if len(pending[e.Test]) != 0 {
@@ -120,6 +153,9 @@ func readEvents(reader io.Reader) (map[string][]observation, error) {
 				}
 				if e.Test == "" && strings.Contains(line, "(cached)") {
 					return nil, fmt.Errorf("cached test events cannot prove execution")
+				}
+				if duration, ok := runTimeoutDuration(line); ok {
+					runTimeout, timeoutSource = duration, e.Test
 				}
 				_, raw, found := strings.Cut(line, "DISTILL_OBSERVATION ")
 				if !found {

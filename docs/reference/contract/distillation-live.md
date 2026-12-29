@@ -101,12 +101,12 @@ After checking the answer envelope, the harness validates `answer.Line` against 
 It parses declared flags, shorthands, and `--` to detect dry-run mode and select `dry_run_schema`.
 Successful `text` commands skip JSON checks, reject `Fields` and `Equal`, and still verify files.
 Each `Equal` entry compiles as a JSON Schema `const` check against the answer line.
-`EqualDigest` preserves exact JSON number spelling (`1` vs `1.0` vs `1e0`) to avoid float precision loss.
+`Equal` schema `const` checks use JSON numeric equality, so `1`, `1.0`, and `1e0` compare equally. `EqualDigest` separately preserves their exact JSON number spelling to avoid float precision loss.
 Persisted receipts record only `EqualDigest` and `EqualMatched`, never raw response text or expected values.
 
 Workspace receipts use format version 2, so stale format version 1 receipts fail verification.
 Committed `providers/<tool>/live.json` plans remain backward compatible.
-Harness failures report the test name, `job/id`, check stage, and diagnostic reason.
+Harness failures report the test name, `job/id`, check stage, and diagnostic reason. A Go test run timeout is reported as `run_timeout` with its validated duration and active case when available; private panic and stack output is omitted.
 Outcome mismatches name the exact failing exit, code, field, file property, or `Equal` digest.
 
 ## Limits of the proof

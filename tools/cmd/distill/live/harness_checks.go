@@ -173,7 +173,7 @@ type keywordPather interface {
 	KeywordPath() []string
 }
 
-// sanitizeSchemaError formats schema errors using only instance and keyword locations.
+// sanitizeSchemaError reports only schema and keyword locations, never instance locations or values.
 func sanitizeSchemaError(err error) string {
 	if err == nil {
 		return ""
