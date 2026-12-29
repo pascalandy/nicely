@@ -28,6 +28,23 @@ func isDryRun(command contract.Command, args []string) bool {
 }
 
 func booleanFlag(command contract.Command, args []string, flag string) bool {
+	values := argumentValues(command, args)
+	enabled := false
+	for _, value := range values.flags[flag] {
+		if parsed, err := strconv.ParseBool(value); err == nil {
+			enabled = parsed
+		}
+	}
+	return enabled
+}
+
+type parsedArguments struct {
+	positionals []string
+	flags       map[string][]string
+}
+
+// argumentValues walks declared flags once, so flags that take values never become positionals.
+func argumentValues(command contract.Command, args []string) parsedArguments {
 	long, short := map[string]contract.Flag{}, map[string]contract.Flag{}
 	add := func(flags []contract.Flag) {
 		for _, f := range flags {
@@ -41,12 +58,13 @@ func booleanFlag(command contract.Command, args []string, flag string) bool {
 	add(command.Flags)
 	add(command.ModeFlags())
 	rest := args[len(command.Path)-1:]
-	enabled := false
+	parsed := parsedArguments{flags: map[string][]string{}}
 	for i := 0; i < len(rest); i++ {
 		arg := rest[i]
 		switch {
 		case arg == "--":
-			return enabled
+			parsed.positionals = append(parsed.positionals, rest[i+1:]...)
+			return parsed
 		case strings.HasPrefix(arg, "--"):
 			name, val, inline := strings.Cut(arg[2:], "=")
 			f, ok := long[name]
@@ -54,17 +72,12 @@ func booleanFlag(command contract.Command, args []string, flag string) bool {
 				continue
 			}
 			if inline {
-				if f.Name == flag {
-					if b, err := strconv.ParseBool(val); err == nil {
-						enabled = b
-					}
-				}
+				parsed.flags[f.Name] = append(parsed.flags[f.Name], val)
 			} else if f.Value == "" {
-				if f.Name == flag {
-					enabled = true
-				}
+				parsed.flags[f.Name] = append(parsed.flags[f.Name], "true")
 			} else if i+1 < len(rest) {
 				i++
+				parsed.flags[f.Name] = append(parsed.flags[f.Name], rest[i])
 			}
 		case strings.HasPrefix(arg, "-") && len(arg) > 1:
 			group := arg[1:]
@@ -76,26 +89,44 @@ func booleanFlag(command contract.Command, args []string, flag string) bool {
 					j = len(group)
 				case !ok:
 				case strings.HasPrefix(tail, "="):
-					if f.Name == flag {
-						if b, err := strconv.ParseBool(tail[1:]); err == nil {
-							enabled = b
-						}
-					}
+					parsed.flags[f.Name] = append(parsed.flags[f.Name], tail[1:])
 					j = len(group)
 				case f.Value == "":
-					if f.Name == flag {
-						enabled = true
-					}
+					parsed.flags[f.Name] = append(parsed.flags[f.Name], "true")
 				case tail != "":
+					parsed.flags[f.Name] = append(parsed.flags[f.Name], strings.TrimPrefix(tail, "="))
 					j = len(group)
 				default:
 					if i+1 < len(rest) {
 						i++
+						parsed.flags[f.Name] = append(parsed.flags[f.Name], rest[i])
 					}
 					j = len(group)
 				}
 			}
+		default:
+			parsed.positionals = append(parsed.positionals, arg)
 		}
 	}
-	return enabled
+	return parsed
+}
+
+// explicitOutput identifies only a uniquely supplied destination declared by the command.
+func explicitOutput(command contract.Command, args []string) (string, bool) {
+	parsed := argumentValues(command, args)
+	var outputs []string
+	for i, arg := range command.Args {
+		if arg.Name == "output" && i < len(parsed.positionals) {
+			outputs = append(outputs, parsed.positionals[i])
+		}
+	}
+	if values := parsed.flags["output"]; len(values) == 1 {
+		outputs = append(outputs, values[0])
+	} else if len(values) > 1 {
+		return "", false
+	}
+	if len(outputs) != 1 || outputs[0] == "" {
+		return "", false
+	}
+	return outputs[0], true
 }

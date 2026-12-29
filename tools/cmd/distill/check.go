@@ -131,7 +131,7 @@ func checkRecord(name string, files fs.FS, versioned, built bool) result {
 		return r
 	}
 	if p.FormatVersion == 0 {
-		if versioned {
+		if versioned || built {
 			return invalid("progress.toml", "format_version", "legacy progress cannot replace versioned progress")
 		}
 		r.Legacy = true

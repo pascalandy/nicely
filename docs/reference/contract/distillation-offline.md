@@ -49,8 +49,12 @@ Each successful structured read checks at least one field with `Expected.Fields`
 For a successful text read, check a file instead.
 
 Every writing command supporting dry runs needs a successful `--dry-run` assertion with an absent or unchanged output.
-A writer with `force` also needs a refusal without `--force`.
+A writer's file proof matches its explicit destination when the command declares one positional argument named `output` or an `--output` flag. Only a command whose normal result declares an array of files, outputs, parts or volumes may use generated names based on that destination. A flag value is not a positional argument. When the command declares no unambiguous output destination, keep the existing file-state rule and do not infer one from the inputs.
+A writer with `force` also needs a non-dry-run refusal without `--force`.
 Expect exit 2, `CONFIRMATION_REQUIRED`, and an existing fixture with `Exists` and `Same` both true.
+
+Exit 78 without an error code applies only to a report outside dry-run mode. A successful text result checks a file, not JSON fields or `Equal` values. A successful writer includes an expected file.
+Every assertion belongs to a job in the provider's progress record, including jobs outside a restricted selection.
 
 The catalog baseline lists existing findings. New findings fail, and the catalog test rejects stale entries.
 Remove each entry with its fix. Live verification applies every rule without the baseline.

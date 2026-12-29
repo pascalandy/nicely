@@ -99,7 +99,8 @@ func TestReviewPlanAnswers(t *testing.T) {
 				Result: contract.Result{Kind: tc.kind, Schema: tc.schema},
 			}}}
 			data := `{"Cases":[{"ID":"demo","Assertions":[{"Job":"read","ID":"check","Args":["read","--json"],` + tc.check + `}]}]}`
-			n, ds := ReviewPlan([]byte(data), m, records.Progress{}, map[string][]string{"read": {"check"}})
+			progress := records.Progress{Jobs: []records.Job{{ID: "read", Class: "command", Command: "demo read"}}}
+			n, ds := ReviewPlan([]byte(data), m, progress, map[string][]string{"read": {"check"}})
 			if n != 1 || tc.drift && (len(ds) != 1 || ds[0].Field != "live_schema_drift") || !tc.drift && len(ds) != 0 {
 				t.Fatalf("planned %d, diagnostics %v, want drift %v", n, ds, tc.drift)
 			}

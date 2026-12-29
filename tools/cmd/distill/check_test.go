@@ -211,6 +211,14 @@ properties={count={type="integer"}}
 	if got := inspect(); len(got.Diagnostics) == 0 {
 		t.Fatal("legacy downgrade accepted")
 	}
+	for _, name := range []string{"inventory.toml", "selection.toml", "selection.sha256"} {
+		if err := os.Remove(filepath.Join(path, name)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got := inspect(); len(got.Diagnostics) == 0 || got.Diagnostics[0].Field != "format_version" {
+		t.Fatalf("built provider accepted versionless progress after removing all pins: %+v", got)
+	}
 	for _, name := range []string{"../example", "unknown", "."} {
 		if _, err := checkProviders(parent, name); err == nil {
 			t.Fatalf("accepted %q", name)

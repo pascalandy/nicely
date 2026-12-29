@@ -22,7 +22,11 @@ func ReviewPlan(data []byte, m contract.Manifest, progress records.Progress, req
 		var err error
 		plan, err = decodePlan(data)
 		if err == nil {
-			err = validatePlan(plan.plan(), nil)
+			known := make(map[string][]string, len(progress.Jobs))
+			for _, row := range progress.Jobs {
+				known[row.ID] = []string{row.ID}
+			}
+			err = validatePlan(plan.plan(), known)
 		}
 		if err != nil {
 			issue("plan", "", err.Error())
@@ -48,6 +52,15 @@ func ReviewPlan(data []byte, m contract.Manifest, progress records.Progress, req
 			mode := isDryRun(cmd, a.Args)
 			kind, schema := cmd.Answer(mode)
 			report := kind == contract.ResultReport && a.Expected.Exit == int(contract.ExitHuman) && a.Expected.Code == ""
+			if kind == contract.ResultText && a.Expected.Exit == 0 && (len(a.Expected.Fields) != 0 || len(a.Equal) != 0) {
+				issue("live_text_assertion", a.Job, a.ID+" "+path+": text results cannot assert JSON fields")
+			}
+			if a.Expected.Exit == int(contract.ExitHuman) && a.Expected.Code == "" && !report {
+				issue("live_report_assertion", a.Job, a.ID+" "+path+": exit 78 without a code needs a non-dry-run report")
+			}
+			if cmd.DeclaredEffects().UserWrites && a.Expected.Exit == 0 && len(a.Expected.Files) == 0 {
+				issue("live_missing_output", a.Job, a.ID+" "+path+": a successful writer needs an expected file")
+			}
 			if kind != contract.ResultText && (a.Expected.Exit == 0 || report) {
 				if a.Expected.Exit == 0 && !cmd.DeclaredEffects().UserWrites && len(a.Expected.Fields)+len(a.Equal) == 0 {
 					issue("live_weak_read_assertion", a.Job, a.ID+" "+path)
@@ -71,11 +84,14 @@ func ReviewPlan(data []byte, m contract.Manifest, progress records.Progress, req
 			if c.Skip {
 				continue
 			}
-			for _, f := range a.Expected.Files {
-				if mode && a.Expected.Exit == 0 && (!f.Exists || f.Same) {
+			output, explicit := explicitOutput(cmd, a.Args)
+			multipleOutputs := explicit && len(a.Expected.Files) > 0 && multipleDestinations(cmd.Result.Schema)
+			for name, f := range a.Expected.Files {
+				matchesOutput := !explicit || outputFile(output, name, multipleOutputs)
+				if mode && a.Expected.Exit == 0 && matchesOutput && (!f.Exists || f.Same) {
 					dry[path] = true
 				}
-				if a.Expected.Exit == 2 && a.Expected.Code == "CONFIRMATION_REQUIRED" && f.Exists && f.Same && !booleanFlag(cmd, a.Args, "force") {
+				if !mode && a.Expected.Exit == 2 && a.Expected.Code == "CONFIRMATION_REQUIRED" && matchesOutput && f.Exists && f.Same && !booleanFlag(cmd, a.Args, "force") {
 					refused[path] = true
 				}
 			}
