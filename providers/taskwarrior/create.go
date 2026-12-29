@@ -12,7 +12,6 @@ import (
 
 	"github.com/pascalandy/nicely/providers/taskwarrior/client"
 	"github.com/pascalandy/nicely/sdk/command"
-	"github.com/pascalandy/nicely/sdk/config"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/record"
@@ -25,11 +24,6 @@ const itemKey, stepID = "task", "create"
 type evidence struct {
 	FormatVersion int             `json:"format_version"`
 	Answer        json.RawMessage `json:"answer"`
-}
-
-func store() record.Store {
-	home, _ := os.UserHomeDir()
-	return record.Store{Dir: record.Folder(config.Locate(home, os.LookupEnv).State)}
 }
 
 func nclyVersion() string {
@@ -67,11 +61,15 @@ func create(verb string) provider.Handler {
 		if given && !record.ValidID(id) {
 			return failure(call, &client.InvalidError{Hint: "run_id", Detail: id})
 		}
+		runs, problem := record.Runs(call.Printer)
+		if problem != nil {
+			return contract.Outcome{Errors: []contract.Problem{*problem}}
+		}
 		dry := on(call, "dry-run")
 		if !given {
 			id = record.NewID(time.Now())
 		}
-		saved, refused := peek(call, id, given)
+		saved, refused := peek(call, runs, id, given)
 		if refused != nil {
 			return *refused
 		}
@@ -107,7 +105,7 @@ func create(verb string) provider.Handler {
 			}
 			return planned(call, data, where, "run")
 		}
-		return execute(ctx, call, id, func() (any, error) { return work(false)(agreed) })
+		return execute(ctx, call, runs, id, func() (any, error) { return work(false)(agreed) })
 	}
 }
 
@@ -171,11 +169,10 @@ func inspect(call provider.Call, code contract.Code, id, reason string) contract
 }
 
 // peek reads the record of a run ID that the caller chose. It gives the saved answer of a completed run.
-func peek(call provider.Call, id string, given bool) (fields, *contract.Outcome) {
+func peek(call provider.Call, runs record.Store, id string, given bool) (fields, *contract.Outcome) {
 	if !given {
 		return nil, nil
 	}
-	runs := store()
 	if active, err := runs.Active(id); err == nil && active {
 		out := inspect(call, contract.Temporary, id, "busy")
 		return nil, &out
@@ -224,8 +221,8 @@ func decide(call provider.Call, saved *record.Record, id string) (fields, *contr
 }
 
 // execute records the intent before the write, and the answer after its check.
-func execute(ctx context.Context, call provider.Call, id string, work func() (any, error)) contract.Outcome {
-	run, err := store().Open(ctx, id)
+func execute(ctx context.Context, call provider.Call, runs record.Store, id string, work func() (any, error)) contract.Outcome {
+	run, err := runs.Open(ctx, id)
 	var bad *record.UnreadableError
 	switch {
 	case errors.Is(err, record.ErrBusy):

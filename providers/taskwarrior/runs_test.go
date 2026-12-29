@@ -96,3 +96,31 @@ func TestSyncBackends(t *testing.T) {
 		}
 	}
 }
+
+func TestCreateNeedsStateRoot(t *testing.T) {
+	tool(t, "")
+	for _, verb := range []string{"add", "log", "duplicate"} {
+		for _, home := range []string{"", "relative"} {
+			t.Run(verb+"/"+home, func(t *testing.T) {
+				t.Chdir(t.TempDir())
+				t.Setenv("HOME", home)
+				t.Setenv("XDG_STATE_HOME", home)
+				dir := folder(t)
+				before := state(t, dir)
+				call := example{path: verb, args: []string{"milk"}, opts: flags{"force": "true"}}.call(t, dir)
+				if home != "" {
+					call.Flags["run-id"] = "r1"
+				}
+				for _, dry := range []string{"true", "false"} {
+					call.Flags["dry-run"] = dry
+					if v, data := run(t, call); v != (contract.Verdict{Lead: contract.ConfigInvalid, Exit: 78}) || data["run_id"] != nil {
+						t.Errorf("dry=%s: %+v %v", dry, v, data)
+					}
+				}
+				if _, err := os.Stat("runs"); !os.IsNotExist(err) || state(t, dir) != before {
+					t.Error("created local runs or changed task data")
+				}
+			})
+		}
+	}
+}
