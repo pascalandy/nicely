@@ -1,0 +1,65 @@
+[!linux] skip 'only Linux has a child subreaper'
+
+# After the provider exits, its surviving child still has the original
+# 13-second deadline. Release the test clock only after the second wait
+# starts, so the provider has already exited.
+env NCLY_TEST_STOP_AT=release@13s
+chmod 755 bin/ncly-hello
+env PATH=$WORK/bin:$PATH
+exec exitcode exit.txt ncly hello leave --json &
+waitfile stubborn.pid
+kill -INT
+waitfile signaled.txt
+exec sh release.sh
+wait
+grep '^130$' exit.txt
+! stdout .
+answer stderr INTERRUPTED
+stderr '"output_dir":"/Users/me/out"'
+exists signaled.txt
+gone stubborn.pid
+grep -count=2 '^13s$' stops
+
+-- release.sh --
+for i in $(seq 1 500); do
+  if [ "$(grep -c '^13s$' stops)" -eq 2 ]; then
+    touch release
+    exit 0
+  fi
+  sleep 0.01
+done
+exit 1
+-- stubborn.sh --
+trap '' INT TERM
+echo $$ > "$WORK/stubborn.tmp"
+mv "$WORK/stubborn.tmp" "$WORK/stubborn.pid"
+exec sleep 60
+-- bin/ncly-hello --
+#!/bin/sh
+case "$1" in
+leave)
+  trap 'echo signaled > "$WORK/signaled.txt"; echo "{\"ok\":true,\"contract_version\":1,\"output_dir\":\"/Users/me/out\"}"; exit 0' INT TERM
+  sh "$WORK/stubborn.sh" >/dev/null 2>&1 &
+  while :; do sleep 0.1; done
+  ;;
+esac
+-- bin/ncly-hello.toml --
+format_version = 1
+contract_version = 1
+domain = "hello"
+
+[[commands]]
+path = "hello"
+summary = "hello.summary"
+
+[[commands]]
+path = "hello leave"
+summary = "hello.leave.summary"
+-- bin/ncly-hello.locales/en.toml --
+["hello.summary"]
+description = "Summary of the fixture."
+other = "Greet people"
+
+["hello.leave.summary"]
+description = "Summary of hello leave."
+other = "Answer a signal at once, and leave a stubborn child"

@@ -201,8 +201,9 @@ func Run(ctx context.Context, p Program) (Result, error) {
 		case stopping:
 			start := time.Now()
 			signalTree(tree, result.Signal, 0)
-			waitCleanup(tree, waited, cmd.Process.Pid, start, p.CleanupReserve)
-			descendants.Go(func() { stopDescendants(tree, start.Add(Cleanup)) })
+			reserve := min(max(p.CleanupReserve, 0), Cleanup)
+			waitCleanup(tree, waited, cmd.Process.Pid, start, reserve)
+			descendants.Go(func() { stopDescendants(tree, start, Cleanup-reserve) })
 			e = cleaned
 		case killing:
 			signalTree(tree, syscall.SIGKILL, 0)
@@ -250,9 +251,9 @@ func endOf(ctx context.Context) event {
 // macOS, so a command that a signal ends while it waits for one calls it.
 func Stop(sig os.Signal) {
 	tree := platform.Track(os.Getpid())
-	cleanupEnds := time.Now().Add(Cleanup)
+	start := time.Now()
 	signalTree(tree, sig, 0)
-	stopDescendants(tree, cleanupEnds)
+	stopDescendants(tree, start, Cleanup)
 }
 
 func exitCode(state *os.ProcessState) int {

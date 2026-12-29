@@ -11,7 +11,6 @@ import (
 // waitCleanup reserves a tail of the existing deadline for the direct program
 // after forcing its descendants to stop. Both deadlines count from start.
 func waitCleanup(tree *platform.Tree, exited <-chan struct{}, program int, start time.Time, reserve time.Duration) {
-	reserve = min(max(reserve, 0), Cleanup)
 	stop := ForceStopAfter(start, Cleanup-reserve)
 	if reserve > 0 {
 		select {
@@ -31,10 +30,15 @@ func waitCleanup(tree *platform.Tree, exited <-chan struct{}, program int, start
 }
 
 // stopDescendants waits until no observed or attached descendant runs, then
-// sends SIGKILL to survivors once cleanup ends and waits briefly for exit.
-func stopDescendants(tree *platform.Tree, cleanupEnds time.Time) {
+// sends SIGKILL to survivors at the force-stop deadline and waits briefly for exit.
+func stopDescendants(tree *platform.Tree, start time.Time, wait time.Duration) {
+	if len(tree.Live()) == 0 {
+		return
+	}
+	stop := ForceStopAfter(start, wait)
 	for len(tree.Live()) > 0 {
-		if time.Now().After(cleanupEnds) {
+		select {
+		case <-stop:
 			signalTree(tree, syscall.SIGKILL, 0)
 			reapEnds := time.Now().Add(time.Second)
 			for len(tree.Live()) > 0 && time.Now().Before(reapEnds) {
@@ -42,8 +46,8 @@ func stopDescendants(tree *platform.Tree, cleanupEnds time.Time) {
 				time.Sleep(20 * time.Millisecond)
 			}
 			return
+		case <-time.After(50 * time.Millisecond):
 		}
-		time.Sleep(50 * time.Millisecond)
 	}
 }
 

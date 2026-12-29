@@ -4,7 +4,7 @@ On Ctrl-C or SIGTERM, `ncly` sends the signal to every program it started and to
 `ncly` signals each process before that process's children, so a program that waits for a child can still answer.
 The final force-stop keeps the same order, so no shell reports a killed child beside the answer.
 The host keeps a 15-second cleanup bound.
-After 13 seconds, it force-stops descendants, leaving a nominal 2-second reservation for the provider handler.
+After 13 seconds, it force-stops descendants even if the provider has exited, leaving a nominal 2-second reservation for the provider handler.
 Force-stop and exit overhead use part of that reservation.
 Staging cleanup must fit the remaining time.
 The force-stop targets all observed descendants, including programs that the handler started for cleanup.
