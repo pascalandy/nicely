@@ -8,7 +8,7 @@
 | `75` | Temporary failure that meets every condition in Retry safety | Yes, with the same command |
 | `78` | A human must act or agree: a key, credit on an account, a prerequisite, a config fix, or a step at a terminal | Relay the hint. For a missing prerequisite, an agent may install it once the end user agrees, as [D078](../../explanation/decisions/D078-install-with-consent.md) decides. Inspect any returned `run_id` before continuing recorded work |
 | `130` | Interrupted by Ctrl-C | |
-| `143` | Terminated by SIGTERM | |
+| `143` | Terminated by SIGTERM or a handled SIGHUP | |
 
 Codes 124 to 127, and every code from 128 up other than 130 and 143, stay reserved for the shell.
 

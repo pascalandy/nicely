@@ -53,6 +53,7 @@ The [agent contract](contract.md) defines the envelope fields and recovery rules
 
 ## Cancellation
 
+A terminal hangup (SIGHUP) counts as SIGTERM unless the caller ignored SIGHUP, as `nohup` does.
 When a user sends Ctrl-C (exit 130) or SIGTERM (exit 143), the host stops the provider and its descendants.
 The host force-stops resistant child processes after 13 seconds, reserving a nominal 2 seconds for handler cleanup.
 Force-stop and exit overhead share that reservation, and cleanup children can be force-stopped too.

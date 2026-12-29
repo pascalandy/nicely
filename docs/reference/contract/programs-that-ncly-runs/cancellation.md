@@ -1,5 +1,7 @@
 # Cancellation
 
+A terminal hangup (SIGHUP) follows the SIGTERM path, including cleanup and exit 143. An inherited ignore disposition for SIGHUP, as under `nohup`, stays in effect.
+
 On Ctrl-C or SIGTERM, `ncly` sends the signal to every program it started and to every descendant that it can still reach.
 `ncly` signals each process before that process's children, so a program that waits for a child can still answer.
 The final force-stop keeps the same order, so no shell reports a killed child beside the answer.
