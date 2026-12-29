@@ -65,12 +65,52 @@ if [[ -n "$stage_bin" ]]; then
 	mv -f "$stage_bin/ncly" "$bin/ncly"
 	echo "installed $bin/ncly"
 fi
-# bash 3.2, as macOS ships it, rejects an empty array under set -u without this form.
-for name in ${names[@]+"${names[@]}"}; do
-	rm -rf "${providers:?}/$name.locales" "${providers:?}/$name.skill"
-	for file in "$name.toml" "$name.locales" "$name.skill" "$name"; do
-		if [[ -e "$stage/$file" ]]; then mv -f "$stage/$file" "$providers/$file"; fi
+# Undo only successful moves, in reverse order. A failed restore leaves
+# the previous files in the stage and keeps the exit trap from deleting it.
+publish() {
+	local name="$1" file i lost="" count=0
+	local -a sources targets
+	if [[ -d "$providers/$name.toml" && ! -L "$providers/$name.toml" ]]; then
+		die "$providers/$name.toml is a directory"
+	fi
+	for file in "$name.toml" "$name.locales" "$name.skill"; do
+		if [[ -e "$providers/$file" || -L "$providers/$file" ]]; then
+			sources[count]="$providers/$file"
+			targets[count]="$stage/previous-$file"
+			count=$((count + 1))
+		fi
 	done
+	for file in "$name.toml" "$name.locales" "$name.skill" "$name"; do
+		if [[ -e "$stage/$file" ]]; then
+			sources[count]="$stage/$file"
+			targets[count]="$providers/$file"
+			count=$((count + 1))
+		fi
+	done
+	for ((i = 0; i < count; i++)); do
+		if ! mv -f "${sources[i]}" "${targets[i]}"; then
+			while ((i > 0)); do
+				i=$((i - 1))
+				# mv would nest the backup inside a folder that failed to move.
+				if [[ -e "${sources[i]}" || -L "${sources[i]}" ]]; then
+					lost=1
+				else
+					mv -f "${targets[i]}" "${sources[i]}" || lost=1
+				fi
+			done
+			if [[ -n "$lost" ]]; then
+				lost="$stage"
+				stage=""
+				die "$lost keeps the previous files that could not go back"
+			fi
+			exit 1
+		fi
+	done
+}
+
+# bash 3.2 rejects an empty array under set -u without this form.
+for name in ${names[@]+"${names[@]}"}; do
+	publish "$name"
 	echo "installed $providers/$name"
 done
 if [[ -n "$stage_bin" ]]; then

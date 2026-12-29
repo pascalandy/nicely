@@ -5,6 +5,7 @@ package providerrepo
 
 import (
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"os"
@@ -40,11 +41,52 @@ func install(dir, name string, prepare func(string) error) error {
 	if err != nil {
 		return err
 	}
-	defer func() { _ = os.RemoveAll(stage) }()
 	if err := prepare(stage); err != nil {
+		_ = os.RemoveAll(stage)
 		return err
 	}
-	for _, suffix := range []string{".locales", ".skill"} {
+	return publish(dir, stage, name, os.Rename)
+}
+
+// publish replaces the executable last. Until then, each successful rename
+// has an inverse, including a move of a symbolic link.
+func publish(dir, stage, name string, rename func(string, string) error) (err error) {
+	type move struct{ from, to string }
+	var done []move
+	defer func() {
+		if err != nil {
+			var restore error
+			for i := len(done) - 1; i >= 0; i-- {
+				m := done[i]
+				restore = errors.Join(restore, rename(m.to, m.from))
+			}
+			if restore != nil {
+				err = errors.Join(err, fmt.Errorf("%s keeps the previous files that could not go back: %w", stage, restore))
+				return
+			}
+		}
+		_ = os.RemoveAll(stage)
+	}()
+	moveIfPresent := func(from, to string) error {
+		info, err := os.Lstat(from)
+		if errors.Is(err, fs.ErrNotExist) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		// Leave a blocking directory in place. The manifest rename must
+		// fail without moving that directory into a disposable stage.
+		if info.IsDir() && from == filepath.Join(dir, name+".toml") {
+			return nil
+		}
+		if err := rename(from, to); err != nil {
+			return err
+		}
+		done = append(done, move{from, to})
+		return nil
+	}
+	for _, suffix := range []string{".toml", ".locales", ".skill"} {
 		if err := moveIfPresent(filepath.Join(dir, name+suffix), filepath.Join(stage, "previous-"+name+suffix)); err != nil {
 			return err
 		}
@@ -91,15 +133,6 @@ func Uninstall(e provider.Provider, dir string) ([]string, error) {
 		removed = append(removed, path)
 	}
 	return removed, nil
-}
-
-func moveIfPresent(from, to string) error {
-	if _, err := os.Lstat(from); errors.Is(err, fs.ErrNotExist) {
-		return nil
-	} else if err != nil {
-		return err
-	}
-	return os.Rename(from, to)
 }
 
 func copyProgram(from, to string) error {

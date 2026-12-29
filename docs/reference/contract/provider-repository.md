@@ -65,7 +65,7 @@ Install stages both builds beside the destination with one `go build`.
 The staged export program writes the sidecars from that build.
 After preparation succeeds, install moves the old catalog and skill folders aside.
 It publishes the manifest, catalogs, and skill before the executable, with one rename per file or folder.
-A failed sidecar publication keeps the previous executable, or leaves no executable on a first install.
+If publication fails, the previous executable stays in place and the installer restores the previous manifest, catalogs and skill. If restoration fails, the error names the staging folder that holds the unrecovered files. A failed first install publishes no executable.
 The stage goes when the program returns.
 This order does not make replacement of all sidecars atomic.
 
