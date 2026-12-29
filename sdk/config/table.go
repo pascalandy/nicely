@@ -10,6 +10,9 @@ import (
 // it, and otherwise is the value of its key, unlike an absent key.
 func (v Values) add(prefix string, table map[string]any, file string) {
 	for key, value := range table {
+		if strings.Contains(key, ".") {
+			continue
+		}
 		key = prefix + key
 		if sub, isTable := value.(map[string]any); isTable && (len(sub) > 0 || v.beneath(key)) {
 			delete(v, key)
