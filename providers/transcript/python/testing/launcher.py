@@ -25,6 +25,8 @@ counts as unset:
   uv and waits until that SIGTERM comes back to Python. Then it sends
   SIGTERM to the ncly above the extension, ignores later ones, and exits at
   once
+- NCLY_TEST_TERM_BEFORE_STEP signals the provider before sending the
+  completed step. See spec/test-transport.md for the three modes.
 
 It appends one line per start to $WORK/starts.log, one per download to
 $WORK/downloads.log, and one per upload to $WORK/uploads.log, without the
@@ -42,7 +44,7 @@ import threading
 import time
 from collections.abc import Iterable, Iterator
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
 import httpx
 
@@ -80,15 +82,12 @@ def lines(stream: Iterable[str], closed: threading.Event) -> Iterator[str]:
     closed.set()
 
 
-def term_after_answer(closed: threading.Event) -> None:
+def terminate() -> None:
     uv = os.getppid()
     extension = int(ps("ppid", uv))
     host = extension
     while os.path.basename(ps("comm", host)) != "ncly":
         host = int(ps("ppid", host))
-    # Go closes stdin once it took the terminal step, and then waits for
-    # the exit.
-    closed.wait(30)
     back: list[int] = []
 
     def on_term(signum: int, _frame: object) -> None:
@@ -104,6 +103,8 @@ def term_after_answer(closed: threading.Event) -> None:
         if back:
             break
         time.sleep(0.01)
+    if not back:
+        raise TimeoutError("provider did not return SIGTERM")
     os.kill(host, signal.SIGTERM)
 
 
@@ -157,9 +158,27 @@ def main() -> int:
     term = bool(os.environ.get("NCLY_TEST_TERM_AFTER_ANSWER"))
     closed = threading.Event()
     stdin: Iterable[str] = lines(sys.stdin, closed) if term else sys.stdin
+    before = os.environ.get("NCLY_TEST_TERM_BEFORE_STEP")
+    if before:
+        send = transcript.send
+
+        def late_step(stream: TextIO, kind: str, **fields: Any) -> None:
+            if kind == "step" and fields.get("status") == "completed":
+                if before == "missing":
+                    (
+                        Path(os.environ["WORK"]) / "out/missing/raw_sentences.txt"
+                    ).unlink()
+                terminate()
+                send(stream, kind, **fields)
+                os._exit(1 if before == "nonzero" else 0)
+            send(stream, kind, **fields)
+
+        transcript.send = late_step
     code = transcript.main(stdin)
     if term:
-        term_after_answer(closed)
+        # Go closes stdin once it took the terminal step.
+        closed.wait(30)
+        terminate()
         # In the test binary, ncly force-stops what still runs 2 seconds after
         # its signal, so Python skips its shutdown.
         sys.stdout.flush()

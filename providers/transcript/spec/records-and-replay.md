@@ -36,7 +36,8 @@ Go records completion only after it verifies and syncs the required artifacts, a
   Otherwise the dry run reads the record without the lock and decides alike: it plans reuse or refuses.
   Before it returns success, it applies [Verified artifacts](#verified-artifacts) and compares each size and hash with the record.
   Missing, changed, or unsupported evidence returns `RESUME_UNSAFE`.
-- A completed step followed by a zero exit and verified artifacts survives a signal during engine shutdown.
+- After acknowledgement, Go reads the final step even if a signal arrives before Go receives it.
+  A completed step survives the signal only with a zero exit and verified artifacts.
 - A lost final protocol message leaves the step unknown, so a repeat refuses with `RESUME_UNSAFE`.
   Pascal cut its local recovery on 2026-10-18, as [D038](../../../docs/explanation/decisions/D038-python-protocol.md) records.
   [XT-102](../../../docs/reference/ideas.md#deferred-work) parks it.
@@ -82,6 +83,7 @@ Usable content:
 - `raw_sentences.txt` is valid UTF-8. An empty sentence list stays valid, as in the source.
 - `raw_transcript.json` is valid UTF-8 and holds one JSON array, with nothing after it.
 
-A file that fails a check leaves the step unknown, with the overall `RUNTIME` of a protocol failure.
+A file that fails a check leaves the step unknown.
+The call reports the stop if cancelled, otherwise the `RUNTIME` of a protocol failure.
 Completion lists the three artifacts with `path`, `size_bytes`, and `sha256`.
 Its `evidence` holds `format_version: 1` and the program's `warnings`.

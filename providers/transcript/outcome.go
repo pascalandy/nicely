@@ -24,6 +24,9 @@ func (a *attempt) terminal(ctx context.Context, m message) contract.Outcome {
 	}
 	status, defined := stepStatus(m, acked)
 	if !defined {
+		if ctx.Err() != nil {
+			return a.stop(ctx)
+		}
 		return a.end(broken, a.s.broke(a.p, "transcript.protocol.code"))
 	}
 	a.codes = m.Warnings
@@ -44,6 +47,9 @@ func (a *attempt) terminal(ctx context.Context, m message) contract.Outcome {
 	}
 	artifacts, err := collect(a.dir)
 	if err != nil {
+		if ctx.Err() != nil {
+			return a.stop(ctx)
+		}
 		return a.end(record.StepUnknown, inspect(a.p, contract.Runtime, a.run.ID, "transcript.run.artifacts_invalid", map[string]any{"Dir": a.dir}))
 	}
 	if err := a.run.Complete(0, 0, artifacts, evidence{FormatVersion: 1, Warnings: append([]string{}, a.codes...)}); err != nil {

@@ -17,6 +17,9 @@ It appends to `$WORK/starts.log`, `downloads.log`, and `uploads.log`, and never 
 `NCLY_TEST_DEEPGRAM_BODY=garbage` answers 200 with no JSON. An empty variable counts as unset.
 `NCLY_TEST_PAUSE=upload` writes the process IDs of Python and uv, then answers the upload once `$WORK/release` exists.
 `NCLY_TEST_TERM_AFTER_ANSWER=1` signals the provider after it closes stdin, waits for the return signal, then signals the host and exits.
+`NCLY_TEST_TERM_BEFORE_STEP=complete` does the same before sending the completed step, without waiting for stdin to close.
+The launcher sends the step only after the provider returns SIGTERM.
+`nonzero` then exits 1, and `missing` removes the sentences file from the fixture folder before sending the step.
 `NCLY_TEST_BOUNDARY` takes `<boundary>@<n>` to kill at the n-th time of a boundary, such as the intent of a second candidate.
 
 The real-uv scenarios use a test-owned uv cache outside `$WORK`, which only the test binary sets.

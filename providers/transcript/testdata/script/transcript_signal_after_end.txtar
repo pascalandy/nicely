@@ -47,5 +47,44 @@ stdout '"transcript":"'${DIR@R}'/raw_transcript\.txt"'
 grep -count=1 '(?m)^start' starts.log
 grep -count=1 '(?m)^upload ' uploads.log
 
+# The files are ready, but Go receives the step only after cancellation.
+env NCLY_TEST_TITLE=complete NCLY_TEST_TERM_BEFORE_STEP=complete
+exec exitcode exit.txt ncly transcript run youtube --url $URL --output $OUT --run-id e2 --json
+grep '^143$' exit.txt
+answer stderr TERMINATED
+stderr '"run_id":"e2","results":\[\{"ok":true,'
+exec ncly run view e2 --json
+stdout '"status":"completed","tools"'
+env NCLY_TEST_TERM_BEFORE_STEP=
+exec ncly transcript run youtube --url $URL --output $OUT --run-id e2 --json
+stdout '"ok":true,'
+grep -count=2 '(?m)^upload ' uploads.log
+
+# A completed message alone cannot prove success (nonzero).
+env NCLY_TEST_TITLE=nonzero NCLY_TEST_TERM_BEFORE_STEP=nonzero
+exec exitcode exit.txt ncly transcript run youtube --url $URL --output $OUT --run-id e3 --json
+grep '^143$' exit.txt
+answer stderr TERMINATED
+exec ncly run view e3 --json
+stdout '"error":\{"code":"TERMINATED",'
+stdout '"status":"unknown","tools"'
+env NCLY_TEST_TERM_BEFORE_STEP=
+exits 1 ncly transcript run youtube --url $URL --output $OUT --run-id e3 --json
+answer stderr RESUME_UNSAFE
+grep -count=3 '(?m)^upload ' uploads.log
+
+# A completed message alone cannot prove success (missing).
+env NCLY_TEST_TITLE=missing NCLY_TEST_TERM_BEFORE_STEP=missing
+exec exitcode exit.txt ncly transcript run youtube --url $URL --output $OUT --run-id e4 --json
+grep '^143$' exit.txt
+answer stderr TERMINATED
+exec ncly run view e4 --json
+stdout '"error":\{"code":"TERMINATED",'
+stdout '"status":"unknown","tools"'
+env NCLY_TEST_TERM_BEFORE_STEP=
+exits 1 ncly transcript run youtube --url $URL --output $OUT --run-id e4 --json
+answer stderr RESUME_UNSAFE
+grep -count=4 '(?m)^upload ' uploads.log
+
 -- seed.jsonl --
 {"call":"set","account":"deepgram","key":"dg-test-key"}

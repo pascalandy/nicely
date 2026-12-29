@@ -155,9 +155,11 @@ func (a *attempt) execute(ctx context.Context, key string) contract.Outcome {
 		return a.end(record.StepFailed, problem)
 	}
 	s.send(ack{ProtocolVersion: protocolVersion, Type: "ack", Item: a.j.url, Step: stepID, OutputDir: a.dir})
-	m, problem = a.next(ctx)
+	// The runner still stops the engine on cancellation and closes its output.
+	// Read a final step already in flight before deciding what survived.
+	m, problem = a.next(context.WithoutCancel(ctx))
 	switch {
-	case ctx.Err() != nil:
+	case ctx.Err() != nil && (problem != nil || m.Type != "step"):
 		return a.stop(ctx)
 	case problem != nil:
 		return a.end(record.StepUnknown, problem)
