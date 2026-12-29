@@ -181,17 +181,16 @@ func TestRunNeverWaitsOnATerminalThatNobodyReads(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _ = tty.Close() }()
-	ended := make(chan time.Duration, 1)
-	start := time.Now()
+	ended := make(chan struct{})
 	go func() {
-		_, _ = runner.Run(context.Background(), runner.Program{Path: "/usr/bin/yes", Stdout: tty, Limit: 100 * time.Millisecond})
-		ended <- time.Since(start)
+		defer close(ended)
+		result, err := runner.Run(context.Background(), runner.Program{Path: "/usr/bin/yes", Stdout: tty, Limit: 100 * time.Millisecond})
+		if err != nil || !result.TimedOut {
+			t.Errorf("Run returned %+v and %v, want a timeout", result, err)
+		}
 	}()
 	select {
-	case took := <-ended:
-		if took > runner.DrainLimit+time.Second {
-			t.Fatalf("Run took %v, more than the drain limit", took)
-		}
+	case <-ended:
 	case <-time.After(runner.DrainLimit + 3*time.Second):
 		// Reading the terminal lets the blocked copy end the run.
 		go func() { _, _ = io.Copy(io.Discard, ptmx) }()

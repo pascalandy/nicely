@@ -16,7 +16,7 @@ Done when the scenario fails for the missing behavior. A test of a shared compon
 
 - Put stub executables in `PATH` for harnesses, `uv`, and paid services.
 - Use the test keychain and the boundary hook, which live only in the test binary.
-- For the timeout cases in `doctor_auth`, `NCLY_TEST_DOCTOR_CLOCK=1` runs the ncly subprocess on the simulated clock of `testing/synctest`. Clear it before testing real signals.
+- For the timeout cases in `doctor_auth` and `doctor_status`, `NCLY_TEST_DOCTOR_CLOCK=1` runs the ncly subprocess on the simulated clock of `testing/synctest`. Clear it before testing real signals.
 - Never let a real wait of the program runner decide a scenario, because a busy machine can outlast it. `NCLY_TEST_STOP_AT=<file>` ends each wait before a force-stop once `$WORK/<file>` exists, and `$WORK/stops` holds the duration that the product asked for. `<file>@<duration>` ends only the waits of that duration, when two runners wait.
 - Never let a scenario race a pause of fixed time. `NCLY_TEST_BOUNDARY=pause:<boundary>@<file>` holds the process at that boundary until `$WORK/<file>` exists. The test binaries of `agent` and `transcript` write `signalled` once the handler got a signal. For `agent` alone, `NCLY_TEST_TIMEOUT_AT=<file>` ends its timeout once that file exists. It then writes `expired`.
 - Run each command's scenarios once under the pseudo-locale, so text outside the catalog fails a check.

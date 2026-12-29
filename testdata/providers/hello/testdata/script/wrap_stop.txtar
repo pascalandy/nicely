@@ -85,15 +85,18 @@ stderr '"message":"bash did not finish its work on input\.md within 1 ms, so it 
 
 # A version probe that reaches its own limit of 10 s within a longer timeout is
 # PREREQ_MISSING with exit 78, before work
-env STUB=probe-hang
+# End the probe limit once the probe runs. Check the limit that wrap requested.
+rm probe.pid
+env STUB=probe-hang NCLY_TEST_STOP_AT=probe.pid
 exits 78 ncly hello count input.md --timeout 15s --json
 answer stderr PREREQ_MISSING
 stderr '"message":"bash --version did not print its version in time\."'
 gone probe.pid
+grep '^10s$' stops
 ! exists worker.path
 
 # A version probe that fails is PREREQ_MISSING with exit 78, before work
-env STUB=probe-fail
+env STUB=probe-fail NCLY_TEST_STOP_AT=never
 exits 78 ncly hello count input.md --timeout 1s --json
 answer stderr PREREQ_MISSING
 stderr '"message":"bash --version exited with 2, so its version is unknown\."'
@@ -105,7 +108,8 @@ One line
 #!/bin/sh
 if [ "$1" = --version ]; then
   if [ "$STUB" = probe-hang ]; then
-    echo $$ > "$WORK/probe.pid"
+    echo $$ > "$WORK/probe.tmp"
+    mv "$WORK/probe.tmp" "$WORK/probe.pid"
     exec /bin/sleep 30
   fi
   [ "$STUB" = probe-fail ] && exit 2

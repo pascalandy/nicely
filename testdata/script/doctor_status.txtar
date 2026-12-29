@@ -14,7 +14,7 @@ exec /bin/sh -c '/usr/bin/sed "s|@WORK@|$WORK|g" grants.tmpl > "$STATE/grants.js
 
 # A warning passes as it is, after the probe, and doctor passes --timeout with the seconds
 # left, rounded up, and --live=true only when its caller sets --live
-env STATUS=warn
+env STATUS=warn NCLY_TEST_DOCTOR_CLOCK=1
 exec ncly doctor hello --json
 stdout '\A\{"ok":true,"contract_version":1,"checks":\[\{"id":"hello\.plain","component":"hello","status":"pass","message":"plain found at '${WORK@R}'/bin/plain\."\},\{"id":"hello\.mood","component":"hello","status":"warn","code":"HELLO_SLEEPY","message":"Hello is sleepy\.","hint":"Let it rest\."\}\]\}\n\z'
 grep '^status\n--timeout=30s\n--\n\z' args.txt
@@ -92,7 +92,7 @@ rm args.txt
 exits 78 ncly doctor hello --live --timeout 1s --json
 stdout '\{"id":"hello\.status","component":"hello","status":"fail","code":"CHECK_TIMEOUT","message":"The keychain did not answer within --timeout, so hello status never started\.","hint":"Run ncly doctor again with a longer --timeout\."\}\]\}$'
 ! exists args.txt
-env NCLY_TEST_KEYCHAIN=
+env NCLY_TEST_KEYCHAIN= NCLY_TEST_DOCTOR_CLOCK=
 env STATUS=
 
 # --live may reach the network through a status command, so doctor declares that effect
@@ -100,13 +100,14 @@ exec ncly describe doctor --json
 stdout '"effects":\{"user_writes":false,"network":true,"paid":false\}'
 
 # An answer that never comes fails with CHECK_TIMEOUT, and the command dies at the limit
-env STATUS=hang
+env STATUS=hang NCLY_TEST_STOP_AT=status.pid
 exits 78 ncly doctor hello --timeout 1s --json
 stdout '\{"id":"hello\.status","component":"hello","status":"fail","code":"CHECK_TIMEOUT","message":"The status command of hello did not answer within --timeout\.","hint":"Run ncly doctor again with a longer --timeout\."\}\]\}$'
 gone status.pid
+rm status.pid
 exits 78 ncly --lang en-XA doctor hello --timeout 1s
 pseudo stdout hello.plain hello.status
-env STATUS=
+gone status.pid
 
 -- bin/ncly-hello --
 #!/bin/sh
@@ -151,7 +152,8 @@ unmapped)
   exit 78
   ;;
 hang)
-  echo $$ > "$WORK/status.pid"
+  echo $$ > "$WORK/status.tmp"
+  /bin/mv "$WORK/status.tmp" "$WORK/status.pid"
   exec /bin/sleep 30
   ;;
 esac

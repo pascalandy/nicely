@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -132,7 +133,7 @@ func TestRunKillsWhatHoldsAStreamWhenCleanupEnds(t *testing.T) {
 	dir := t.TempDir()
 	ready := filepath.Join(dir, "ready")
 	fdKind := filepath.Join(dir, "fdkind")
-	script := `if [ -p /dev/fd/1 ]; then echo pipe >"$2"; else echo notpipe >"$2"; fi; echo held; trap 'exit 0' TERM; (trap '' TERM; exec sleep 30) & touch "$1"; wait`
+	script := `if [ -p /dev/fd/1 ]; then echo pipe >"$2"; else echo notpipe >"$2"; fi; echo held; trap 'exit 0' TERM; (trap '' TERM; touch "$1"; exec sleep 30) & wait`
 	ctx, cancel := context.WithCancelCause(context.Background())
 	done := make(chan struct{})
 	defer close(done)
@@ -146,10 +147,8 @@ func TestRunKillsWhatHoldsAStreamWhenCleanupEnds(t *testing.T) {
 		}
 		cancel(runner.SignalCause{Signal: syscall.SIGTERM})
 	}()
-	var out bytes.Buffer
-	start := time.Now()
+	var out endedCopy
 	result, err := runner.Run(ctx, runner.Program{Path: "/bin/sh", Args: []string{"-c", script, "sh", ready, fdKind}, Stdout: &out})
-	took := time.Since(start)
 	if err != nil || result.Signal != syscall.SIGTERM {
 		t.Fatalf("Run returned %+v and %v", result, err)
 	}
@@ -163,7 +162,20 @@ func TestRunKillsWhatHoldsAStreamWhenCleanupEnds(t *testing.T) {
 	if out.String() != "held\n" {
 		t.Fatalf("stdout buffer got %q, want %q", out.String(), "held\n")
 	}
-	if took > 1500*time.Millisecond {
-		t.Fatalf("Run took %v, so SIGKILL waited for the drain limit", took)
+	// Killing the holder gives the copy EOF. Closing the pipe at the drain
+	// limit instead gives the copy a read error.
+	if out.err != nil {
+		t.Fatalf("the drain ended before the holder died: %v", out.err)
 	}
+}
+
+type endedCopy struct {
+	bytes.Buffer
+	err error
+}
+
+func (c *endedCopy) ReadFrom(r io.Reader) (int64, error) {
+	n, err := c.Buffer.ReadFrom(r)
+	c.err = err
+	return n, err
 }
