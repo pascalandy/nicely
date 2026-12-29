@@ -12,6 +12,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
+	"github.com/pascalandy/nicely/sdk/record"
 	"github.com/rogpeppe/go-internal/txtar"
 )
 
@@ -40,7 +41,10 @@ func TestResultsGuard(t *testing.T) {
 		t.Setenv("XDG_CONFIG_HOME", root+"/config")
 		t.Setenv("XDG_CACHE_HOME", root+"/cache")
 		t.Setenv("PATH", t.TempDir())
-		runs := store()
+		runs, problem := record.Runs(bundle.Printer("en"))
+		if problem != nil {
+			t.Fatal(problem)
+		}
 		out := filepath.Join(root, "out", "saved")
 		for _, dir := range []string{runs.Dir, out} {
 			if err := os.MkdirAll(dir, 0o700); err != nil {
