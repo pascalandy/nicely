@@ -1,0 +1,5838 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "mise"
+public_name = "mise"
+executable = "mise"
+version = "2026.12.16"
+
+[[sources]]
+id = "mise-help"
+kind = "help"
+location = "sources/help.txt"
+revision = "2026.12.16"
+sha256 = "797c3dda8efbc660bc5e7822a591f98a6ddb87b797645cb08dcf7112aeb3ef36"
+items = ["activate", "audit", "backends", "backends-ls", "backends-switch", "bin-paths", "bootstrap", "bootstrap-accounts-apply", "bootstrap-accounts-status", "bootstrap-compose-apply", "bootstrap-compose-status", "bootstrap-files-apply", "bootstrap-files-status", "bootstrap-firewall-apply", "bootstrap-firewall-status", "bootstrap-linux-systemd-units-apply", "bootstrap-linux-systemd-units-status", "bootstrap-macos-command-line-tools-apply", "bootstrap-macos-command-line-tools-status", "bootstrap-macos-defaults-apply", "bootstrap-macos-defaults-status", "bootstrap-macos-launchd-agents-apply", "bootstrap-macos-launchd-agents-status", "bootstrap-macos-launchd-daemons-apply", "bootstrap-macos-launchd-daemons-status", "bootstrap-mise-shell-activate-apply", "bootstrap-mise-shell-activate-status", "bootstrap-packages-apply", "bootstrap-packages-brew-tap", "bootstrap-packages-brew-untap", "bootstrap-packages-export", "bootstrap-packages-import", "bootstrap-packages-prune", "bootstrap-packages-status", "bootstrap-packages-upgrade", "bootstrap-packages-use", "bootstrap-packages-where", "bootstrap-plan", "bootstrap-plugins-apply", "bootstrap-plugins-status", "bootstrap-pull-install", "bootstrap-pull-run", "bootstrap-pull-status", "bootstrap-pull-uninstall", "bootstrap-remote", "bootstrap-remote-exec", "bootstrap-remote-status", "bootstrap-repos-apply", "bootstrap-repos-exec", "bootstrap-repos-status", "bootstrap-repos-update", "bootstrap-secrets-status", "bootstrap-services-apply", "bootstrap-services-remove", "bootstrap-services-status", "bootstrap-settings-apply", "bootstrap-settings-status", "bootstrap-ssh-apply", "bootstrap-ssh-status", "bootstrap-status", "bootstrap-unapply", "bootstrap-user-apply", "bootstrap-user-status", "cache", "cache-clear", "cache-path", "cache-prune", "cache-task", "completion", "config", "config-explain", "config-get", "config-ls", "config-set", "config-unset", "daemons", "daemons-logs", "daemons-ls", "daemons-providers", "daemons-providers-ls", "daemons-providers-restart", "daemons-providers-start", "daemons-providers-stop", "daemons-prune", "daemons-register", "daemons-restart", "daemons-start", "daemons-status", "daemons-stop", "daemons-tui", "daemons-urls", "deactivate", "deps", "deps-add", "deps-install", "deps-remove", "deps-upgrade", "doctor", "doctor-path", "doctor-project", "dotfiles-add", "dotfiles-apply", "dotfiles-capture", "dotfiles-conflicts", "dotfiles-diff", "dotfiles-edit", "dotfiles-exclude", "dotfiles-files", "dotfiles-history", "dotfiles-history-describe", "dotfiles-history-diff", "dotfiles-history-ls", "dotfiles-history-purge", "dotfiles-history-show", "dotfiles-include", "dotfiles-notify", "dotfiles-origin", "dotfiles-origin-set", "dotfiles-paths", "dotfiles-pull", "dotfiles-recover", "dotfiles-rollback", "dotfiles-save", "dotfiles-status", "dotfiles-sync", "dotfiles-track", "dotfiles-unapply", "dotfiles-undo", "dotfiles-untrack", "dotfiles-watch", "edit", "en", "env", "exec", "fmt", "generate-config", "generate-devcontainer", "generate-git-pre-commit", "generate-github-action", "generate-install-script", "generate-task-docs", "generate-task-stubs", "generate-tool-stub", "implode", "install", "install-into", "installs", "installs-ls", "installs-migrate", "installs-select", "latest", "link", "lock", "ls", "ls-remote", "lsp", "mcp", "nix-build", "nix-dev", "nix-eval", "nix-run", "nix-store-forget-receipt", "nix-store-gc", "nix-store-repair", "nix-store-setup", "nix-store-status", "nix-store-teardown", "oci-build", "oci-push", "oci-run", "outdated", "packages", "packages-add", "packages-ls", "packages-remove", "packages-upgrade", "packages-why", "packslip", "packslip-forget", "packslip-pins", "patrons", "plugins", "plugins-install", "plugins-link", "plugins-ls", "plugins-ls-remote", "plugins-uninstall", "plugins-update", "prune", "registry", "reshim", "run", "sbom", "search", "secrets", "secrets-ls", "self-update", "set", "settings", "settings-add", "settings-get", "settings-ls", "settings-set", "settings-unset", "shell", "shell-alias", "shell-alias-get", "shell-alias-ls", "shell-alias-set", "shell-alias-unset", "skills", "skills-add", "skills-ls", "skills-remove", "skills-sync", "skills-upgrade", "sponsors", "ssh", "status", "sync-node", "sync-python", "sync-ruby", "tasks", "tasks-add", "tasks-deps", "tasks-edit", "tasks-graph", "tasks-history", "tasks-info", "tasks-log", "tasks-ls", "tasks-plan", "tasks-rm", "tasks-set", "tasks-validate", "test-tool", "token-forgejo", "token-github", "token-gitlab", "tool", "tool-alias", "tool-alias-get", "tool-alias-ls", "tool-alias-set", "tool-alias-unset", "tool-stub", "trust", "uninstall", "unset", "untrust", "unuse", "upgrade", "use", "vars", "vars-ls", "vars-prompt", "vars-unset", "version", "watch", "where", "which", "help", "fmt-flag-all", "fmt-flag-check", "fmt-flag-stdin", "run-flag-affected-explain", "run-flag-dry-run", "run-flag-report-file", "run-flag-matrix-json", "run-flag-task-cache-explain", "run-flag-task-cache-stats", "install-flag-dry-run", "install-flag-verify", "use-flag-dry-run", "use-flag-remove", "upgrade-flag-dry-run", "upgrade-flag-vulnerable", "upgrade-flag-pr", "uninstall-flag-dry-run", "ls-flag-missing", "ls-flag-outdated", "ls-flag-prunable", "config-flag-tracked-configs", "env-flag-dotenv", "env-flag-paths", "env-flag-values", "generate-task-docs-flag-inject", "generate-task-docs-flag-multi", "generate-task-docs-flag-index", "trust-flag-ignore", "trust-flag-show", "trust-flag-untrust", "lock-flag-dry-run", "lock-flag-check", "lock-flag-verify", "plugins-ls-flag-outdated", "dotfiles-origin-flag-remove", "prune-flag-dry-run", "prune-flag-configs", "registry-flag-security", "bin-paths-flag-bin-names", "latest-flag-installed", "which-flag-tool", "which-flag-plugin", "which-flag-version", "bootstrap-flag-dry-run", "bootstrap-flag-self-update", "activate-flag-shims", "backends-switch-flag-dry-run", "bootstrap-accounts-apply-flag-dry-run", "bootstrap-compose-apply-flag-dry-run", "bootstrap-files-apply-flag-dry-run", "bootstrap-firewall-apply-flag-dry-run", "bootstrap-linux-systemd-units-apply-flag-dry-run", "bootstrap-macos-command-line-tools-apply-flag-dry-run", "bootstrap-macos-defaults-apply-flag-dry-run", "bootstrap-macos-launchd-agents-apply-flag-dry-run", "bootstrap-macos-launchd-daemons-apply-flag-dry-run", "bootstrap-mise-shell-activate-apply-flag-dry-run", "bootstrap-packages-apply-flag-dry-run", "bootstrap-packages-brew-tap-flag-dry-run", "bootstrap-packages-brew-untap-flag-dry-run", "bootstrap-packages-import-flag-dry-run", "bootstrap-packages-prune-flag-dry-run", "bootstrap-packages-upgrade-flag-dry-run", "bootstrap-packages-use-flag-dry-run", "bootstrap-plugins-apply-flag-dry-run", "bootstrap-pull-install-flag-dry-run", "bootstrap-remote-flag-dry-run", "bootstrap-repos-apply-flag-dry-run", "bootstrap-repos-exec-flag-dry-run", "bootstrap-repos-update-flag-dry-run", "bootstrap-services-apply-flag-dry-run", "bootstrap-services-remove-flag-dry-run", "bootstrap-settings-apply-flag-dry-run", "bootstrap-ssh-apply-flag-dry-run", "bootstrap-unapply-flag-dry-run", "bootstrap-user-apply-flag-dry-run", "cache-prune-flag-dry-run", "daemons-prune-flag-dry-run", "deps-flag-dry-run", "deps-install-flag-dry-run", "deps-upgrade-flag-dry-run", "dotfiles-add-flag-dry-run", "dotfiles-apply-flag-dry-run", "dotfiles-history-purge-flag-dry-run", "dotfiles-pull-flag-dry-run", "dotfiles-rollback-flag-dry-run", "dotfiles-track-flag-dry-run", "dotfiles-unapply-flag-dry-run", "dotfiles-undo-flag-dry-run", "edit-flag-dry-run", "generate-config-flag-dry-run", "implode-flag-dry-run", "installs-migrate-flag-dry-run", "nix-store-gc-flag-dry-run", "nix-store-setup-flag-dry-run", "nix-store-teardown-flag-dry-run", "packages-add-flag-dry-run", "packages-remove-flag-dry-run", "packages-upgrade-flag-dry-run", "skills-add-flag-dry-run", "skills-upgrade-flag-dry-run", "tasks-add-flag-dry-run", "tasks-rm-flag-dry-run", "tasks-set-flag-dry-run"]
+
+[[jobs]]
+id = "activate"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "audit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "backends"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "backends-ls"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "backends-switch"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bin-paths"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-accounts-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-accounts-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-compose-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-compose-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-files-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-files-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-firewall-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-firewall-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-linux-systemd-units-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-linux-systemd-units-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-command-line-tools-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-command-line-tools-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-defaults-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-defaults-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-agents-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-agents-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-daemons-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-daemons-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-mise-shell-activate-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-mise-shell-activate-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-brew-tap"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-brew-untap"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-export"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-import"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-prune"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-upgrade"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-use"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-where"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-plan"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-plugins-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-plugins-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-install"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-uninstall"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-remote-exec"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-remote-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-exec"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-update"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-secrets-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-remove"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-settings-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-settings-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-ssh-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-ssh-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-unapply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-user-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-user-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-clear"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-path"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-prune"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-task"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "completion"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-explain"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-get"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-set"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-unset"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-logs"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers-restart"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers-start"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers-stop"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-prune"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-register"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-restart"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-start"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-stop"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-tui"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-urls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deactivate"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-add"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-install"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-remove"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-upgrade"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "doctor"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "doctor-path"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "doctor-project"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-add"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-apply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-capture"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-conflicts"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-diff"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-edit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-exclude"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-files"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-describe"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-diff"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-purge"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-show"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-include"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-notify"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-origin"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-origin-set"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-paths"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-pull"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-recover"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-rollback"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-save"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-sync"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-track"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-unapply"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-undo"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-untrack"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-watch"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "edit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "en"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "env"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "exec"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fmt"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate-config"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-devcontainer"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-git-pre-commit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-github-action"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-install-script"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-task-docs"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "generate-task-stubs"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-tool-stub"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "implode"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "install"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "install-into"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "installs"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "installs-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "installs-migrate"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "installs-select"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "latest"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "link"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lock"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ls"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "ls-remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lsp"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "mcp"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-build"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-dev"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-eval"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-forget-receipt"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-gc"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-repair"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-setup"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-teardown"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "oci-build"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "oci-push"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "oci-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "outdated"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-add"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-remove"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-upgrade"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-why"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packslip"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packslip-forget"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packslip-pins"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "patrons"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-install"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-link"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-ls-remote"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-uninstall"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-update"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "prune"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "registry"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "reshim"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "sbom"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "search"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "secrets"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "secrets-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "self-update"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "set"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-add"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-get"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-set"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-unset"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias-get"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias-set"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias-unset"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-add"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-remove"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-sync"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-upgrade"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "sponsors"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ssh"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "status"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "sync-node"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "sync-python"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "sync-ruby"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-add"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-deps"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tasks-edit"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-graph"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-history"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-info"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tasks-log"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-ls"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tasks-plan"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "tasks-rm"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-set"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-validate"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test-tool"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "token-forgejo"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "token-github"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "token-gitlab"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias-get"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias-set"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias-unset"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-stub"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "trust"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "uninstall"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "unset"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "untrust"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "unuse"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "upgrade"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "use"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "vars"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "vars-ls"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "vars-prompt"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "vars-unset"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "watch"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "where"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "which"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fmt-flag-all"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "fmt-flag-check"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "fmt-flag-stdin"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-affected-explain"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-report-file"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-matrix-json"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-task-cache-explain"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-task-cache-stats"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "install-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "install-flag-verify"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "use-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "use-flag-remove"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "upgrade-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "upgrade-flag-vulnerable"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "upgrade-flag-pr"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "uninstall-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ls-flag-missing"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ls-flag-outdated"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ls-flag-prunable"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-flag-tracked-configs"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "env-flag-dotenv"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "env-flag-paths"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "env-flag-values"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-task-docs-flag-inject"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-task-docs-flag-multi"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-task-docs-flag-index"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "trust-flag-ignore"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "trust-flag-show"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "trust-flag-untrust"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lock-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lock-flag-check"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lock-flag-verify"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-ls-flag-outdated"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-origin-flag-remove"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "prune-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "prune-flag-configs"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "registry-flag-security"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bin-paths-flag-bin-names"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "latest-flag-installed"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "which-flag-tool"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "which-flag-plugin"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "which-flag-version"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-flag-self-update"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "activate-flag-shims"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "backends-switch-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-accounts-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-compose-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-files-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-firewall-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-linux-systemd-units-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-command-line-tools-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-defaults-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-agents-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-daemons-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-mise-shell-activate-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-brew-tap-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-brew-untap-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-import-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-prune-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-upgrade-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-use-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-plugins-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-install-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-remote-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-exec-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-update-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-remove-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-settings-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-ssh-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-unapply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-user-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-prune-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-prune-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-install-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-upgrade-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-add-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-apply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-purge-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-pull-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-rollback-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-track-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-unapply-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-undo-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "edit-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-config-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "implode-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "installs-migrate-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-gc-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-setup-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-teardown-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-add-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-remove-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-upgrade-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-add-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-upgrade-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-add-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-rm-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-set-flag-dry-run"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[coverage]]
+id = "activate"
+source_id = "mise-help"
+kind = "operation"
+source = "activate"
+flags = []
+target = "exclusion"
+job = "activate"
+
+[[coverage]]
+id = "audit"
+source_id = "mise-help"
+kind = "operation"
+source = "audit"
+flags = []
+target = "exclusion"
+job = "audit"
+
+[[coverage]]
+id = "backends"
+source_id = "mise-help"
+kind = "operation"
+source = "backends"
+flags = []
+target = "exclusion"
+job = "backends"
+
+[[coverage]]
+id = "backends-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "backends ls"
+flags = []
+target = "result"
+job = "backends-ls"
+
+[[coverage]]
+id = "backends-switch"
+source_id = "mise-help"
+kind = "operation"
+source = "backends switch"
+flags = []
+target = "exclusion"
+job = "backends-switch"
+
+[[coverage]]
+id = "bin-paths"
+source_id = "mise-help"
+kind = "operation"
+source = "bin-paths"
+flags = []
+target = "exclusion"
+job = "bin-paths"
+
+[[coverage]]
+id = "bootstrap"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap"
+flags = []
+target = "exclusion"
+job = "bootstrap"
+
+[[coverage]]
+id = "bootstrap-accounts-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap accounts apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-accounts-apply"
+
+[[coverage]]
+id = "bootstrap-accounts-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap accounts status"
+flags = []
+target = "exclusion"
+job = "bootstrap-accounts-status"
+
+[[coverage]]
+id = "bootstrap-compose-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap compose apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-compose-apply"
+
+[[coverage]]
+id = "bootstrap-compose-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap compose status"
+flags = []
+target = "exclusion"
+job = "bootstrap-compose-status"
+
+[[coverage]]
+id = "bootstrap-files-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap files apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-files-apply"
+
+[[coverage]]
+id = "bootstrap-files-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap files status"
+flags = []
+target = "exclusion"
+job = "bootstrap-files-status"
+
+[[coverage]]
+id = "bootstrap-firewall-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap firewall apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-firewall-apply"
+
+[[coverage]]
+id = "bootstrap-firewall-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap firewall status"
+flags = []
+target = "exclusion"
+job = "bootstrap-firewall-status"
+
+[[coverage]]
+id = "bootstrap-linux-systemd-units-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap linux systemd-units apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-linux-systemd-units-apply"
+
+[[coverage]]
+id = "bootstrap-linux-systemd-units-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap linux systemd-units status"
+flags = []
+target = "exclusion"
+job = "bootstrap-linux-systemd-units-status"
+
+[[coverage]]
+id = "bootstrap-macos-command-line-tools-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos command-line-tools apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-macos-command-line-tools-apply"
+
+[[coverage]]
+id = "bootstrap-macos-command-line-tools-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos command-line-tools status"
+flags = []
+target = "exclusion"
+job = "bootstrap-macos-command-line-tools-status"
+
+[[coverage]]
+id = "bootstrap-macos-defaults-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos defaults apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-macos-defaults-apply"
+
+[[coverage]]
+id = "bootstrap-macos-defaults-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos defaults status"
+flags = []
+target = "exclusion"
+job = "bootstrap-macos-defaults-status"
+
+[[coverage]]
+id = "bootstrap-macos-launchd-agents-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos launchd-agents apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-macos-launchd-agents-apply"
+
+[[coverage]]
+id = "bootstrap-macos-launchd-agents-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos launchd-agents status"
+flags = []
+target = "exclusion"
+job = "bootstrap-macos-launchd-agents-status"
+
+[[coverage]]
+id = "bootstrap-macos-launchd-daemons-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos launchd-daemons apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-macos-launchd-daemons-apply"
+
+[[coverage]]
+id = "bootstrap-macos-launchd-daemons-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos launchd-daemons status"
+flags = []
+target = "exclusion"
+job = "bootstrap-macos-launchd-daemons-status"
+
+[[coverage]]
+id = "bootstrap-mise-shell-activate-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap mise-shell-activate apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-mise-shell-activate-apply"
+
+[[coverage]]
+id = "bootstrap-mise-shell-activate-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap mise-shell-activate status"
+flags = []
+target = "exclusion"
+job = "bootstrap-mise-shell-activate-status"
+
+[[coverage]]
+id = "bootstrap-packages-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-apply"
+
+[[coverage]]
+id = "bootstrap-packages-brew-tap"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages brew tap"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-brew-tap"
+
+[[coverage]]
+id = "bootstrap-packages-brew-untap"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages brew untap"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-brew-untap"
+
+[[coverage]]
+id = "bootstrap-packages-export"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages export"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-export"
+
+[[coverage]]
+id = "bootstrap-packages-import"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages import"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-import"
+
+[[coverage]]
+id = "bootstrap-packages-prune"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages prune"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-prune"
+
+[[coverage]]
+id = "bootstrap-packages-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages status"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-status"
+
+[[coverage]]
+id = "bootstrap-packages-upgrade"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages upgrade"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-upgrade"
+
+[[coverage]]
+id = "bootstrap-packages-use"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages use"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-use"
+
+[[coverage]]
+id = "bootstrap-packages-where"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages where"
+flags = []
+target = "exclusion"
+job = "bootstrap-packages-where"
+
+[[coverage]]
+id = "bootstrap-plan"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap plan"
+flags = []
+target = "exclusion"
+job = "bootstrap-plan"
+
+[[coverage]]
+id = "bootstrap-plugins-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap plugins apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-plugins-apply"
+
+[[coverage]]
+id = "bootstrap-plugins-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap plugins status"
+flags = []
+target = "exclusion"
+job = "bootstrap-plugins-status"
+
+[[coverage]]
+id = "bootstrap-pull-install"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap pull install"
+flags = []
+target = "exclusion"
+job = "bootstrap-pull-install"
+
+[[coverage]]
+id = "bootstrap-pull-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap pull run"
+flags = []
+target = "exclusion"
+job = "bootstrap-pull-run"
+
+[[coverage]]
+id = "bootstrap-pull-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap pull status"
+flags = []
+target = "exclusion"
+job = "bootstrap-pull-status"
+
+[[coverage]]
+id = "bootstrap-pull-uninstall"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap pull uninstall"
+flags = []
+target = "exclusion"
+job = "bootstrap-pull-uninstall"
+
+[[coverage]]
+id = "bootstrap-remote"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap remote"
+flags = []
+target = "exclusion"
+job = "bootstrap-remote"
+
+[[coverage]]
+id = "bootstrap-remote-exec"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap remote exec"
+flags = []
+target = "exclusion"
+job = "bootstrap-remote-exec"
+
+[[coverage]]
+id = "bootstrap-remote-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap remote status"
+flags = []
+target = "exclusion"
+job = "bootstrap-remote-status"
+
+[[coverage]]
+id = "bootstrap-repos-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap repos apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-repos-apply"
+
+[[coverage]]
+id = "bootstrap-repos-exec"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap repos exec"
+flags = []
+target = "exclusion"
+job = "bootstrap-repos-exec"
+
+[[coverage]]
+id = "bootstrap-repos-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap repos status"
+flags = []
+target = "exclusion"
+job = "bootstrap-repos-status"
+
+[[coverage]]
+id = "bootstrap-repos-update"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap repos update"
+flags = []
+target = "exclusion"
+job = "bootstrap-repos-update"
+
+[[coverage]]
+id = "bootstrap-secrets-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap secrets status"
+flags = []
+target = "exclusion"
+job = "bootstrap-secrets-status"
+
+[[coverage]]
+id = "bootstrap-services-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap services apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-services-apply"
+
+[[coverage]]
+id = "bootstrap-services-remove"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap services remove"
+flags = []
+target = "exclusion"
+job = "bootstrap-services-remove"
+
+[[coverage]]
+id = "bootstrap-services-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap services status"
+flags = []
+target = "exclusion"
+job = "bootstrap-services-status"
+
+[[coverage]]
+id = "bootstrap-settings-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap settings apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-settings-apply"
+
+[[coverage]]
+id = "bootstrap-settings-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap settings status"
+flags = []
+target = "exclusion"
+job = "bootstrap-settings-status"
+
+[[coverage]]
+id = "bootstrap-ssh-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap ssh apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-ssh-apply"
+
+[[coverage]]
+id = "bootstrap-ssh-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap ssh status"
+flags = []
+target = "exclusion"
+job = "bootstrap-ssh-status"
+
+[[coverage]]
+id = "bootstrap-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap status"
+flags = []
+target = "exclusion"
+job = "bootstrap-status"
+
+[[coverage]]
+id = "bootstrap-unapply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap unapply"
+flags = []
+target = "exclusion"
+job = "bootstrap-unapply"
+
+[[coverage]]
+id = "bootstrap-user-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap user apply"
+flags = []
+target = "exclusion"
+job = "bootstrap-user-apply"
+
+[[coverage]]
+id = "bootstrap-user-status"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap user status"
+flags = []
+target = "exclusion"
+job = "bootstrap-user-status"
+
+[[coverage]]
+id = "cache"
+source_id = "mise-help"
+kind = "operation"
+source = "cache"
+flags = []
+target = "exclusion"
+job = "cache"
+
+[[coverage]]
+id = "cache-clear"
+source_id = "mise-help"
+kind = "operation"
+source = "cache clear"
+flags = []
+target = "exclusion"
+job = "cache-clear"
+
+[[coverage]]
+id = "cache-path"
+source_id = "mise-help"
+kind = "operation"
+source = "cache path"
+flags = []
+target = "exclusion"
+job = "cache-path"
+
+[[coverage]]
+id = "cache-prune"
+source_id = "mise-help"
+kind = "operation"
+source = "cache prune"
+flags = []
+target = "exclusion"
+job = "cache-prune"
+
+[[coverage]]
+id = "cache-task"
+source_id = "mise-help"
+kind = "operation"
+source = "cache task"
+flags = []
+target = "exclusion"
+job = "cache-task"
+
+[[coverage]]
+id = "completion"
+source_id = "mise-help"
+kind = "operation"
+source = "completion"
+flags = []
+target = "exclusion"
+job = "completion"
+
+[[coverage]]
+id = "config"
+source_id = "mise-help"
+kind = "operation"
+source = "config"
+flags = []
+target = "exclusion"
+job = "config"
+
+[[coverage]]
+id = "config-explain"
+source_id = "mise-help"
+kind = "operation"
+source = "config explain"
+flags = []
+target = "exclusion"
+job = "config-explain"
+
+[[coverage]]
+id = "config-get"
+source_id = "mise-help"
+kind = "operation"
+source = "config get"
+flags = []
+target = "exclusion"
+job = "config-get"
+
+[[coverage]]
+id = "config-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "config ls"
+flags = []
+target = "exclusion"
+job = "config-ls"
+
+[[coverage]]
+id = "config-set"
+source_id = "mise-help"
+kind = "operation"
+source = "config set"
+flags = []
+target = "exclusion"
+job = "config-set"
+
+[[coverage]]
+id = "config-unset"
+source_id = "mise-help"
+kind = "operation"
+source = "config unset"
+flags = []
+target = "exclusion"
+job = "config-unset"
+
+[[coverage]]
+id = "daemons"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons"
+flags = []
+target = "exclusion"
+job = "daemons"
+
+[[coverage]]
+id = "daemons-logs"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons logs"
+flags = []
+target = "exclusion"
+job = "daemons-logs"
+
+[[coverage]]
+id = "daemons-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons ls"
+flags = []
+target = "exclusion"
+job = "daemons-ls"
+
+[[coverage]]
+id = "daemons-providers"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons providers"
+flags = []
+target = "exclusion"
+job = "daemons-providers"
+
+[[coverage]]
+id = "daemons-providers-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons providers ls"
+flags = []
+target = "exclusion"
+job = "daemons-providers-ls"
+
+[[coverage]]
+id = "daemons-providers-restart"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons providers restart"
+flags = []
+target = "exclusion"
+job = "daemons-providers-restart"
+
+[[coverage]]
+id = "daemons-providers-start"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons providers start"
+flags = []
+target = "exclusion"
+job = "daemons-providers-start"
+
+[[coverage]]
+id = "daemons-providers-stop"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons providers stop"
+flags = []
+target = "exclusion"
+job = "daemons-providers-stop"
+
+[[coverage]]
+id = "daemons-prune"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons prune"
+flags = []
+target = "exclusion"
+job = "daemons-prune"
+
+[[coverage]]
+id = "daemons-register"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons register"
+flags = []
+target = "exclusion"
+job = "daemons-register"
+
+[[coverage]]
+id = "daemons-restart"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons restart"
+flags = []
+target = "exclusion"
+job = "daemons-restart"
+
+[[coverage]]
+id = "daemons-start"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons start"
+flags = []
+target = "exclusion"
+job = "daemons-start"
+
+[[coverage]]
+id = "daemons-status"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons status"
+flags = []
+target = "exclusion"
+job = "daemons-status"
+
+[[coverage]]
+id = "daemons-stop"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons stop"
+flags = []
+target = "exclusion"
+job = "daemons-stop"
+
+[[coverage]]
+id = "daemons-tui"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons tui"
+flags = []
+target = "exclusion"
+job = "daemons-tui"
+
+[[coverage]]
+id = "daemons-urls"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons urls"
+flags = []
+target = "exclusion"
+job = "daemons-urls"
+
+[[coverage]]
+id = "deactivate"
+source_id = "mise-help"
+kind = "operation"
+source = "deactivate"
+flags = []
+target = "exclusion"
+job = "deactivate"
+
+[[coverage]]
+id = "deps"
+source_id = "mise-help"
+kind = "operation"
+source = "deps"
+flags = []
+target = "exclusion"
+job = "deps"
+
+[[coverage]]
+id = "deps-add"
+source_id = "mise-help"
+kind = "operation"
+source = "deps add"
+flags = []
+target = "exclusion"
+job = "deps-add"
+
+[[coverage]]
+id = "deps-install"
+source_id = "mise-help"
+kind = "operation"
+source = "deps install"
+flags = []
+target = "exclusion"
+job = "deps-install"
+
+[[coverage]]
+id = "deps-remove"
+source_id = "mise-help"
+kind = "operation"
+source = "deps remove"
+flags = []
+target = "exclusion"
+job = "deps-remove"
+
+[[coverage]]
+id = "deps-upgrade"
+source_id = "mise-help"
+kind = "operation"
+source = "deps upgrade"
+flags = []
+target = "exclusion"
+job = "deps-upgrade"
+
+[[coverage]]
+id = "doctor"
+source_id = "mise-help"
+kind = "operation"
+source = "doctor"
+flags = []
+target = "exclusion"
+job = "doctor"
+
+[[coverage]]
+id = "doctor-path"
+source_id = "mise-help"
+kind = "operation"
+source = "doctor path"
+flags = []
+target = "exclusion"
+job = "doctor-path"
+
+[[coverage]]
+id = "doctor-project"
+source_id = "mise-help"
+kind = "operation"
+source = "doctor project"
+flags = []
+target = "exclusion"
+job = "doctor-project"
+
+[[coverage]]
+id = "dotfiles-add"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles add"
+flags = []
+target = "exclusion"
+job = "dotfiles-add"
+
+[[coverage]]
+id = "dotfiles-apply"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles apply"
+flags = []
+target = "exclusion"
+job = "dotfiles-apply"
+
+[[coverage]]
+id = "dotfiles-capture"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles capture"
+flags = []
+target = "exclusion"
+job = "dotfiles-capture"
+
+[[coverage]]
+id = "dotfiles-conflicts"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles conflicts"
+flags = []
+target = "exclusion"
+job = "dotfiles-conflicts"
+
+[[coverage]]
+id = "dotfiles-diff"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles diff"
+flags = []
+target = "exclusion"
+job = "dotfiles-diff"
+
+[[coverage]]
+id = "dotfiles-edit"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles edit"
+flags = []
+target = "exclusion"
+job = "dotfiles-edit"
+
+[[coverage]]
+id = "dotfiles-exclude"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles exclude"
+flags = []
+target = "exclusion"
+job = "dotfiles-exclude"
+
+[[coverage]]
+id = "dotfiles-files"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles files"
+flags = []
+target = "exclusion"
+job = "dotfiles-files"
+
+[[coverage]]
+id = "dotfiles-history"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles history"
+flags = []
+target = "exclusion"
+job = "dotfiles-history"
+
+[[coverage]]
+id = "dotfiles-history-describe"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles history describe"
+flags = []
+target = "exclusion"
+job = "dotfiles-history-describe"
+
+[[coverage]]
+id = "dotfiles-history-diff"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles history diff"
+flags = []
+target = "exclusion"
+job = "dotfiles-history-diff"
+
+[[coverage]]
+id = "dotfiles-history-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles history ls"
+flags = []
+target = "exclusion"
+job = "dotfiles-history-ls"
+
+[[coverage]]
+id = "dotfiles-history-purge"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles history purge"
+flags = []
+target = "exclusion"
+job = "dotfiles-history-purge"
+
+[[coverage]]
+id = "dotfiles-history-show"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles history show"
+flags = []
+target = "exclusion"
+job = "dotfiles-history-show"
+
+[[coverage]]
+id = "dotfiles-include"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles include"
+flags = []
+target = "exclusion"
+job = "dotfiles-include"
+
+[[coverage]]
+id = "dotfiles-notify"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles notify"
+flags = []
+target = "exclusion"
+job = "dotfiles-notify"
+
+[[coverage]]
+id = "dotfiles-origin"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles origin"
+flags = []
+target = "exclusion"
+job = "dotfiles-origin"
+
+[[coverage]]
+id = "dotfiles-origin-set"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles origin set"
+flags = []
+target = "exclusion"
+job = "dotfiles-origin-set"
+
+[[coverage]]
+id = "dotfiles-paths"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles paths"
+flags = []
+target = "exclusion"
+job = "dotfiles-paths"
+
+[[coverage]]
+id = "dotfiles-pull"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles pull"
+flags = []
+target = "exclusion"
+job = "dotfiles-pull"
+
+[[coverage]]
+id = "dotfiles-recover"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles recover"
+flags = []
+target = "exclusion"
+job = "dotfiles-recover"
+
+[[coverage]]
+id = "dotfiles-rollback"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles rollback"
+flags = []
+target = "exclusion"
+job = "dotfiles-rollback"
+
+[[coverage]]
+id = "dotfiles-save"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles save"
+flags = []
+target = "exclusion"
+job = "dotfiles-save"
+
+[[coverage]]
+id = "dotfiles-status"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles status"
+flags = []
+target = "exclusion"
+job = "dotfiles-status"
+
+[[coverage]]
+id = "dotfiles-sync"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles sync"
+flags = []
+target = "exclusion"
+job = "dotfiles-sync"
+
+[[coverage]]
+id = "dotfiles-track"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles track"
+flags = []
+target = "exclusion"
+job = "dotfiles-track"
+
+[[coverage]]
+id = "dotfiles-unapply"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles unapply"
+flags = []
+target = "exclusion"
+job = "dotfiles-unapply"
+
+[[coverage]]
+id = "dotfiles-undo"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles undo"
+flags = []
+target = "exclusion"
+job = "dotfiles-undo"
+
+[[coverage]]
+id = "dotfiles-untrack"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles untrack"
+flags = []
+target = "exclusion"
+job = "dotfiles-untrack"
+
+[[coverage]]
+id = "dotfiles-watch"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles watch"
+flags = []
+target = "exclusion"
+job = "dotfiles-watch"
+
+[[coverage]]
+id = "edit"
+source_id = "mise-help"
+kind = "operation"
+source = "edit"
+flags = []
+target = "exclusion"
+job = "edit"
+
+[[coverage]]
+id = "en"
+source_id = "mise-help"
+kind = "operation"
+source = "en"
+flags = []
+target = "exclusion"
+job = "en"
+
+[[coverage]]
+id = "env"
+source_id = "mise-help"
+kind = "operation"
+source = "env"
+flags = []
+target = "exclusion"
+job = "env"
+
+[[coverage]]
+id = "exec"
+source_id = "mise-help"
+kind = "operation"
+source = "exec"
+flags = []
+target = "result"
+job = "exec"
+
+[[coverage]]
+id = "fmt"
+source_id = "mise-help"
+kind = "operation"
+source = "fmt"
+flags = []
+target = "result"
+job = "fmt"
+
+[[coverage]]
+id = "generate-config"
+source_id = "mise-help"
+kind = "operation"
+source = "generate config"
+flags = []
+target = "exclusion"
+job = "generate-config"
+
+[[coverage]]
+id = "generate-devcontainer"
+source_id = "mise-help"
+kind = "operation"
+source = "generate devcontainer"
+flags = []
+target = "exclusion"
+job = "generate-devcontainer"
+
+[[coverage]]
+id = "generate-git-pre-commit"
+source_id = "mise-help"
+kind = "operation"
+source = "generate git-pre-commit"
+flags = []
+target = "exclusion"
+job = "generate-git-pre-commit"
+
+[[coverage]]
+id = "generate-github-action"
+source_id = "mise-help"
+kind = "operation"
+source = "generate github-action"
+flags = []
+target = "exclusion"
+job = "generate-github-action"
+
+[[coverage]]
+id = "generate-install-script"
+source_id = "mise-help"
+kind = "operation"
+source = "generate install-script"
+flags = []
+target = "exclusion"
+job = "generate-install-script"
+
+[[coverage]]
+id = "generate-task-docs"
+source_id = "mise-help"
+kind = "operation"
+source = "generate task-docs"
+flags = []
+target = "result"
+job = "generate-task-docs"
+
+[[coverage]]
+id = "generate-task-stubs"
+source_id = "mise-help"
+kind = "operation"
+source = "generate task-stubs"
+flags = []
+target = "exclusion"
+job = "generate-task-stubs"
+
+[[coverage]]
+id = "generate-tool-stub"
+source_id = "mise-help"
+kind = "operation"
+source = "generate tool-stub"
+flags = []
+target = "exclusion"
+job = "generate-tool-stub"
+
+[[coverage]]
+id = "implode"
+source_id = "mise-help"
+kind = "operation"
+source = "implode"
+flags = []
+target = "exclusion"
+job = "implode"
+
+[[coverage]]
+id = "install"
+source_id = "mise-help"
+kind = "operation"
+source = "install"
+flags = []
+target = "exclusion"
+job = "install"
+
+[[coverage]]
+id = "install-into"
+source_id = "mise-help"
+kind = "operation"
+source = "install-into"
+flags = []
+target = "result"
+job = "install-into"
+
+[[coverage]]
+id = "installs"
+source_id = "mise-help"
+kind = "operation"
+source = "installs"
+flags = []
+target = "exclusion"
+job = "installs"
+
+[[coverage]]
+id = "installs-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "installs ls"
+flags = []
+target = "exclusion"
+job = "installs-ls"
+
+[[coverage]]
+id = "installs-migrate"
+source_id = "mise-help"
+kind = "operation"
+source = "installs migrate"
+flags = []
+target = "exclusion"
+job = "installs-migrate"
+
+[[coverage]]
+id = "installs-select"
+source_id = "mise-help"
+kind = "operation"
+source = "installs select"
+flags = []
+target = "exclusion"
+job = "installs-select"
+
+[[coverage]]
+id = "latest"
+source_id = "mise-help"
+kind = "operation"
+source = "latest"
+flags = []
+target = "exclusion"
+job = "latest"
+
+[[coverage]]
+id = "link"
+source_id = "mise-help"
+kind = "operation"
+source = "link"
+flags = []
+target = "exclusion"
+job = "link"
+
+[[coverage]]
+id = "lock"
+source_id = "mise-help"
+kind = "operation"
+source = "lock"
+flags = []
+target = "exclusion"
+job = "lock"
+
+[[coverage]]
+id = "ls"
+source_id = "mise-help"
+kind = "operation"
+source = "ls"
+flags = []
+target = "result"
+job = "ls"
+
+[[coverage]]
+id = "ls-remote"
+source_id = "mise-help"
+kind = "operation"
+source = "ls-remote"
+flags = []
+target = "exclusion"
+job = "ls-remote"
+
+[[coverage]]
+id = "lsp"
+source_id = "mise-help"
+kind = "operation"
+source = "lsp"
+flags = []
+target = "exclusion"
+job = "lsp"
+
+[[coverage]]
+id = "mcp"
+source_id = "mise-help"
+kind = "operation"
+source = "mcp"
+flags = []
+target = "exclusion"
+job = "mcp"
+
+[[coverage]]
+id = "nix-build"
+source_id = "mise-help"
+kind = "operation"
+source = "nix build"
+flags = []
+target = "exclusion"
+job = "nix-build"
+
+[[coverage]]
+id = "nix-dev"
+source_id = "mise-help"
+kind = "operation"
+source = "nix dev"
+flags = []
+target = "exclusion"
+job = "nix-dev"
+
+[[coverage]]
+id = "nix-eval"
+source_id = "mise-help"
+kind = "operation"
+source = "nix eval"
+flags = []
+target = "exclusion"
+job = "nix-eval"
+
+[[coverage]]
+id = "nix-run"
+source_id = "mise-help"
+kind = "operation"
+source = "nix run"
+flags = []
+target = "exclusion"
+job = "nix-run"
+
+[[coverage]]
+id = "nix-store-forget-receipt"
+source_id = "mise-help"
+kind = "operation"
+source = "nix store forget-receipt"
+flags = []
+target = "exclusion"
+job = "nix-store-forget-receipt"
+
+[[coverage]]
+id = "nix-store-gc"
+source_id = "mise-help"
+kind = "operation"
+source = "nix store gc"
+flags = []
+target = "exclusion"
+job = "nix-store-gc"
+
+[[coverage]]
+id = "nix-store-repair"
+source_id = "mise-help"
+kind = "operation"
+source = "nix store repair"
+flags = []
+target = "exclusion"
+job = "nix-store-repair"
+
+[[coverage]]
+id = "nix-store-setup"
+source_id = "mise-help"
+kind = "operation"
+source = "nix store setup"
+flags = []
+target = "exclusion"
+job = "nix-store-setup"
+
+[[coverage]]
+id = "nix-store-status"
+source_id = "mise-help"
+kind = "operation"
+source = "nix store status"
+flags = []
+target = "exclusion"
+job = "nix-store-status"
+
+[[coverage]]
+id = "nix-store-teardown"
+source_id = "mise-help"
+kind = "operation"
+source = "nix store teardown"
+flags = []
+target = "exclusion"
+job = "nix-store-teardown"
+
+[[coverage]]
+id = "oci-build"
+source_id = "mise-help"
+kind = "operation"
+source = "oci build"
+flags = []
+target = "exclusion"
+job = "oci-build"
+
+[[coverage]]
+id = "oci-push"
+source_id = "mise-help"
+kind = "operation"
+source = "oci push"
+flags = []
+target = "exclusion"
+job = "oci-push"
+
+[[coverage]]
+id = "oci-run"
+source_id = "mise-help"
+kind = "operation"
+source = "oci run"
+flags = []
+target = "exclusion"
+job = "oci-run"
+
+[[coverage]]
+id = "outdated"
+source_id = "mise-help"
+kind = "operation"
+source = "outdated"
+flags = []
+target = "exclusion"
+job = "outdated"
+
+[[coverage]]
+id = "packages"
+source_id = "mise-help"
+kind = "operation"
+source = "packages"
+flags = []
+target = "exclusion"
+job = "packages"
+
+[[coverage]]
+id = "packages-add"
+source_id = "mise-help"
+kind = "operation"
+source = "packages add"
+flags = []
+target = "exclusion"
+job = "packages-add"
+
+[[coverage]]
+id = "packages-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "packages ls"
+flags = []
+target = "exclusion"
+job = "packages-ls"
+
+[[coverage]]
+id = "packages-remove"
+source_id = "mise-help"
+kind = "operation"
+source = "packages remove"
+flags = []
+target = "exclusion"
+job = "packages-remove"
+
+[[coverage]]
+id = "packages-upgrade"
+source_id = "mise-help"
+kind = "operation"
+source = "packages upgrade"
+flags = []
+target = "exclusion"
+job = "packages-upgrade"
+
+[[coverage]]
+id = "packages-why"
+source_id = "mise-help"
+kind = "operation"
+source = "packages why"
+flags = []
+target = "exclusion"
+job = "packages-why"
+
+[[coverage]]
+id = "packslip"
+source_id = "mise-help"
+kind = "operation"
+source = "packslip"
+flags = []
+target = "exclusion"
+job = "packslip"
+
+[[coverage]]
+id = "packslip-forget"
+source_id = "mise-help"
+kind = "operation"
+source = "packslip forget"
+flags = []
+target = "exclusion"
+job = "packslip-forget"
+
+[[coverage]]
+id = "packslip-pins"
+source_id = "mise-help"
+kind = "operation"
+source = "packslip pins"
+flags = []
+target = "exclusion"
+job = "packslip-pins"
+
+[[coverage]]
+id = "patrons"
+source_id = "mise-help"
+kind = "operation"
+source = "patrons"
+flags = []
+target = "exclusion"
+job = "patrons"
+
+[[coverage]]
+id = "plugins"
+source_id = "mise-help"
+kind = "operation"
+source = "plugins"
+flags = []
+target = "exclusion"
+job = "plugins"
+
+[[coverage]]
+id = "plugins-install"
+source_id = "mise-help"
+kind = "operation"
+source = "plugins install"
+flags = []
+target = "exclusion"
+job = "plugins-install"
+
+[[coverage]]
+id = "plugins-link"
+source_id = "mise-help"
+kind = "operation"
+source = "plugins link"
+flags = []
+target = "exclusion"
+job = "plugins-link"
+
+[[coverage]]
+id = "plugins-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "plugins ls"
+flags = []
+target = "exclusion"
+job = "plugins-ls"
+
+[[coverage]]
+id = "plugins-ls-remote"
+source_id = "mise-help"
+kind = "operation"
+source = "plugins ls-remote"
+flags = []
+target = "exclusion"
+job = "plugins-ls-remote"
+
+[[coverage]]
+id = "plugins-uninstall"
+source_id = "mise-help"
+kind = "operation"
+source = "plugins uninstall"
+flags = []
+target = "exclusion"
+job = "plugins-uninstall"
+
+[[coverage]]
+id = "plugins-update"
+source_id = "mise-help"
+kind = "operation"
+source = "plugins update"
+flags = []
+target = "exclusion"
+job = "plugins-update"
+
+[[coverage]]
+id = "prune"
+source_id = "mise-help"
+kind = "operation"
+source = "prune"
+flags = []
+target = "exclusion"
+job = "prune"
+
+[[coverage]]
+id = "registry"
+source_id = "mise-help"
+kind = "operation"
+source = "registry"
+flags = []
+target = "result"
+job = "registry"
+
+[[coverage]]
+id = "reshim"
+source_id = "mise-help"
+kind = "operation"
+source = "reshim"
+flags = []
+target = "exclusion"
+job = "reshim"
+
+[[coverage]]
+id = "run"
+source_id = "mise-help"
+kind = "operation"
+source = "run"
+flags = []
+target = "result"
+job = "run"
+
+[[coverage]]
+id = "sbom"
+source_id = "mise-help"
+kind = "operation"
+source = "sbom"
+flags = []
+target = "exclusion"
+job = "sbom"
+
+[[coverage]]
+id = "search"
+source_id = "mise-help"
+kind = "operation"
+source = "search"
+flags = []
+target = "exclusion"
+job = "search"
+
+[[coverage]]
+id = "secrets"
+source_id = "mise-help"
+kind = "operation"
+source = "secrets"
+flags = []
+target = "exclusion"
+job = "secrets"
+
+[[coverage]]
+id = "secrets-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "secrets ls"
+flags = []
+target = "exclusion"
+job = "secrets-ls"
+
+[[coverage]]
+id = "self-update"
+source_id = "mise-help"
+kind = "operation"
+source = "self-update"
+flags = []
+target = "exclusion"
+job = "self-update"
+
+[[coverage]]
+id = "set"
+source_id = "mise-help"
+kind = "operation"
+source = "set"
+flags = []
+target = "exclusion"
+job = "set"
+
+[[coverage]]
+id = "settings"
+source_id = "mise-help"
+kind = "operation"
+source = "settings"
+flags = []
+target = "exclusion"
+job = "settings"
+
+[[coverage]]
+id = "settings-add"
+source_id = "mise-help"
+kind = "operation"
+source = "settings add"
+flags = []
+target = "exclusion"
+job = "settings-add"
+
+[[coverage]]
+id = "settings-get"
+source_id = "mise-help"
+kind = "operation"
+source = "settings get"
+flags = []
+target = "exclusion"
+job = "settings-get"
+
+[[coverage]]
+id = "settings-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "settings ls"
+flags = []
+target = "exclusion"
+job = "settings-ls"
+
+[[coverage]]
+id = "settings-set"
+source_id = "mise-help"
+kind = "operation"
+source = "settings set"
+flags = []
+target = "exclusion"
+job = "settings-set"
+
+[[coverage]]
+id = "settings-unset"
+source_id = "mise-help"
+kind = "operation"
+source = "settings unset"
+flags = []
+target = "exclusion"
+job = "settings-unset"
+
+[[coverage]]
+id = "shell"
+source_id = "mise-help"
+kind = "operation"
+source = "shell"
+flags = []
+target = "exclusion"
+job = "shell"
+
+[[coverage]]
+id = "shell-alias"
+source_id = "mise-help"
+kind = "operation"
+source = "shell-alias"
+flags = []
+target = "exclusion"
+job = "shell-alias"
+
+[[coverage]]
+id = "shell-alias-get"
+source_id = "mise-help"
+kind = "operation"
+source = "shell-alias get"
+flags = []
+target = "exclusion"
+job = "shell-alias-get"
+
+[[coverage]]
+id = "shell-alias-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "shell-alias ls"
+flags = []
+target = "exclusion"
+job = "shell-alias-ls"
+
+[[coverage]]
+id = "shell-alias-set"
+source_id = "mise-help"
+kind = "operation"
+source = "shell-alias set"
+flags = []
+target = "exclusion"
+job = "shell-alias-set"
+
+[[coverage]]
+id = "shell-alias-unset"
+source_id = "mise-help"
+kind = "operation"
+source = "shell-alias unset"
+flags = []
+target = "exclusion"
+job = "shell-alias-unset"
+
+[[coverage]]
+id = "skills"
+source_id = "mise-help"
+kind = "operation"
+source = "skills"
+flags = []
+target = "exclusion"
+job = "skills"
+
+[[coverage]]
+id = "skills-add"
+source_id = "mise-help"
+kind = "operation"
+source = "skills add"
+flags = []
+target = "exclusion"
+job = "skills-add"
+
+[[coverage]]
+id = "skills-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "skills ls"
+flags = []
+target = "exclusion"
+job = "skills-ls"
+
+[[coverage]]
+id = "skills-remove"
+source_id = "mise-help"
+kind = "operation"
+source = "skills remove"
+flags = []
+target = "exclusion"
+job = "skills-remove"
+
+[[coverage]]
+id = "skills-sync"
+source_id = "mise-help"
+kind = "operation"
+source = "skills sync"
+flags = []
+target = "exclusion"
+job = "skills-sync"
+
+[[coverage]]
+id = "skills-upgrade"
+source_id = "mise-help"
+kind = "operation"
+source = "skills upgrade"
+flags = []
+target = "exclusion"
+job = "skills-upgrade"
+
+[[coverage]]
+id = "sponsors"
+source_id = "mise-help"
+kind = "operation"
+source = "sponsors"
+flags = []
+target = "exclusion"
+job = "sponsors"
+
+[[coverage]]
+id = "ssh"
+source_id = "mise-help"
+kind = "operation"
+source = "ssh"
+flags = []
+target = "exclusion"
+job = "ssh"
+
+[[coverage]]
+id = "status"
+source_id = "mise-help"
+kind = "operation"
+source = "status"
+flags = []
+target = "exclusion"
+job = "status"
+
+[[coverage]]
+id = "sync-node"
+source_id = "mise-help"
+kind = "operation"
+source = "sync node"
+flags = []
+target = "exclusion"
+job = "sync-node"
+
+[[coverage]]
+id = "sync-python"
+source_id = "mise-help"
+kind = "operation"
+source = "sync python"
+flags = []
+target = "exclusion"
+job = "sync-python"
+
+[[coverage]]
+id = "sync-ruby"
+source_id = "mise-help"
+kind = "operation"
+source = "sync ruby"
+flags = []
+target = "exclusion"
+job = "sync-ruby"
+
+[[coverage]]
+id = "tasks"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks"
+flags = []
+target = "exclusion"
+job = "tasks"
+
+[[coverage]]
+id = "tasks-add"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks add"
+flags = []
+target = "exclusion"
+job = "tasks-add"
+
+[[coverage]]
+id = "tasks-deps"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks deps"
+flags = []
+target = "result"
+job = "tasks-deps"
+
+[[coverage]]
+id = "tasks-edit"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks edit"
+flags = []
+target = "exclusion"
+job = "tasks-edit"
+
+[[coverage]]
+id = "tasks-graph"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks graph"
+flags = []
+target = "exclusion"
+job = "tasks-graph"
+
+[[coverage]]
+id = "tasks-history"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks history"
+flags = []
+target = "exclusion"
+job = "tasks-history"
+
+[[coverage]]
+id = "tasks-info"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks info"
+flags = []
+target = "result"
+job = "tasks-info"
+
+[[coverage]]
+id = "tasks-log"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks log"
+flags = []
+target = "exclusion"
+job = "tasks-log"
+
+[[coverage]]
+id = "tasks-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks ls"
+flags = []
+target = "result"
+job = "tasks-ls"
+
+[[coverage]]
+id = "tasks-plan"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks plan"
+flags = []
+target = "result"
+job = "tasks-plan"
+
+[[coverage]]
+id = "tasks-rm"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks rm"
+flags = []
+target = "exclusion"
+job = "tasks-rm"
+
+[[coverage]]
+id = "tasks-set"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks set"
+flags = []
+target = "exclusion"
+job = "tasks-set"
+
+[[coverage]]
+id = "tasks-validate"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks validate"
+flags = []
+target = "result"
+job = "tasks-validate"
+
+[[coverage]]
+id = "test-tool"
+source_id = "mise-help"
+kind = "operation"
+source = "test-tool"
+flags = []
+target = "exclusion"
+job = "test-tool"
+
+[[coverage]]
+id = "token-forgejo"
+source_id = "mise-help"
+kind = "operation"
+source = "token forgejo"
+flags = []
+target = "exclusion"
+job = "token-forgejo"
+
+[[coverage]]
+id = "token-github"
+source_id = "mise-help"
+kind = "operation"
+source = "token github"
+flags = []
+target = "exclusion"
+job = "token-github"
+
+[[coverage]]
+id = "token-gitlab"
+source_id = "mise-help"
+kind = "operation"
+source = "token gitlab"
+flags = []
+target = "exclusion"
+job = "token-gitlab"
+
+[[coverage]]
+id = "tool"
+source_id = "mise-help"
+kind = "operation"
+source = "tool"
+flags = []
+target = "exclusion"
+job = "tool"
+
+[[coverage]]
+id = "tool-alias"
+source_id = "mise-help"
+kind = "operation"
+source = "tool-alias"
+flags = []
+target = "exclusion"
+job = "tool-alias"
+
+[[coverage]]
+id = "tool-alias-get"
+source_id = "mise-help"
+kind = "operation"
+source = "tool-alias get"
+flags = []
+target = "exclusion"
+job = "tool-alias-get"
+
+[[coverage]]
+id = "tool-alias-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "tool-alias ls"
+flags = []
+target = "exclusion"
+job = "tool-alias-ls"
+
+[[coverage]]
+id = "tool-alias-set"
+source_id = "mise-help"
+kind = "operation"
+source = "tool-alias set"
+flags = []
+target = "exclusion"
+job = "tool-alias-set"
+
+[[coverage]]
+id = "tool-alias-unset"
+source_id = "mise-help"
+kind = "operation"
+source = "tool-alias unset"
+flags = []
+target = "exclusion"
+job = "tool-alias-unset"
+
+[[coverage]]
+id = "tool-stub"
+source_id = "mise-help"
+kind = "operation"
+source = "tool-stub"
+flags = []
+target = "exclusion"
+job = "tool-stub"
+
+[[coverage]]
+id = "trust"
+source_id = "mise-help"
+kind = "operation"
+source = "trust"
+flags = []
+target = "exclusion"
+job = "trust"
+
+[[coverage]]
+id = "uninstall"
+source_id = "mise-help"
+kind = "operation"
+source = "uninstall"
+flags = []
+target = "exclusion"
+job = "uninstall"
+
+[[coverage]]
+id = "unset"
+source_id = "mise-help"
+kind = "operation"
+source = "unset"
+flags = []
+target = "exclusion"
+job = "unset"
+
+[[coverage]]
+id = "untrust"
+source_id = "mise-help"
+kind = "operation"
+source = "untrust"
+flags = []
+target = "exclusion"
+job = "untrust"
+
+[[coverage]]
+id = "unuse"
+source_id = "mise-help"
+kind = "operation"
+source = "unuse"
+flags = []
+target = "exclusion"
+job = "unuse"
+
+[[coverage]]
+id = "upgrade"
+source_id = "mise-help"
+kind = "operation"
+source = "upgrade"
+flags = []
+target = "exclusion"
+job = "upgrade"
+
+[[coverage]]
+id = "use"
+source_id = "mise-help"
+kind = "operation"
+source = "use"
+flags = []
+target = "exclusion"
+job = "use"
+
+[[coverage]]
+id = "vars"
+source_id = "mise-help"
+kind = "operation"
+source = "vars"
+flags = []
+target = "exclusion"
+job = "vars"
+
+[[coverage]]
+id = "vars-ls"
+source_id = "mise-help"
+kind = "operation"
+source = "vars ls"
+flags = []
+target = "exclusion"
+job = "vars-ls"
+
+[[coverage]]
+id = "vars-prompt"
+source_id = "mise-help"
+kind = "operation"
+source = "vars prompt"
+flags = []
+target = "exclusion"
+job = "vars-prompt"
+
+[[coverage]]
+id = "vars-unset"
+source_id = "mise-help"
+kind = "operation"
+source = "vars unset"
+flags = []
+target = "exclusion"
+job = "vars-unset"
+
+[[coverage]]
+id = "version"
+source_id = "mise-help"
+kind = "operation"
+source = "version"
+flags = []
+target = "result"
+job = "version"
+
+[[coverage]]
+id = "watch"
+source_id = "mise-help"
+kind = "operation"
+source = "watch"
+flags = []
+target = "exclusion"
+job = "watch"
+
+[[coverage]]
+id = "where"
+source_id = "mise-help"
+kind = "operation"
+source = "where"
+flags = []
+target = "result"
+job = "where"
+
+[[coverage]]
+id = "which"
+source_id = "mise-help"
+kind = "operation"
+source = "which"
+flags = []
+target = "exclusion"
+job = "which"
+
+[[coverage]]
+id = "help"
+source_id = "mise-help"
+kind = "operation"
+source = "mise"
+flags = ["--help"]
+target = "result"
+job = "help"
+
+[[coverage]]
+id = "fmt-flag-all"
+source_id = "mise-help"
+kind = "operation"
+source = "fmt"
+flags = ["--all"]
+target = "exclusion"
+job = "fmt-flag-all"
+
+[[coverage]]
+id = "fmt-flag-check"
+source_id = "mise-help"
+kind = "operation"
+source = "fmt"
+flags = ["--check"]
+target = "result"
+job = "fmt-flag-check"
+
+[[coverage]]
+id = "fmt-flag-stdin"
+source_id = "mise-help"
+kind = "operation"
+source = "fmt"
+flags = ["--stdin"]
+target = "exclusion"
+job = "fmt-flag-stdin"
+
+[[coverage]]
+id = "run-flag-affected-explain"
+source_id = "mise-help"
+kind = "operation"
+source = "run"
+flags = ["--affected-explain"]
+target = "exclusion"
+job = "run-flag-affected-explain"
+
+[[coverage]]
+id = "run-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "run"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "run-flag-dry-run"
+
+[[coverage]]
+id = "run-flag-report-file"
+source_id = "mise-help"
+kind = "operation"
+source = "run"
+flags = ["--report-file"]
+target = "exclusion"
+job = "run-flag-report-file"
+
+[[coverage]]
+id = "run-flag-matrix-json"
+source_id = "mise-help"
+kind = "operation"
+source = "run"
+flags = ["--matrix-json"]
+target = "exclusion"
+job = "run-flag-matrix-json"
+
+[[coverage]]
+id = "run-flag-task-cache-explain"
+source_id = "mise-help"
+kind = "operation"
+source = "run"
+flags = ["--task-cache-explain"]
+target = "exclusion"
+job = "run-flag-task-cache-explain"
+
+[[coverage]]
+id = "run-flag-task-cache-stats"
+source_id = "mise-help"
+kind = "operation"
+source = "run"
+flags = ["--task-cache-stats"]
+target = "exclusion"
+job = "run-flag-task-cache-stats"
+
+[[coverage]]
+id = "install-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "install"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "install-flag-dry-run"
+
+[[coverage]]
+id = "install-flag-verify"
+source_id = "mise-help"
+kind = "operation"
+source = "install"
+flags = ["--verify"]
+target = "exclusion"
+job = "install-flag-verify"
+
+[[coverage]]
+id = "use-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "use"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "use-flag-dry-run"
+
+[[coverage]]
+id = "use-flag-remove"
+source_id = "mise-help"
+kind = "operation"
+source = "use"
+flags = ["--remove"]
+target = "exclusion"
+job = "use-flag-remove"
+
+[[coverage]]
+id = "upgrade-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "upgrade"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "upgrade-flag-dry-run"
+
+[[coverage]]
+id = "upgrade-flag-vulnerable"
+source_id = "mise-help"
+kind = "operation"
+source = "upgrade"
+flags = ["--vulnerable"]
+target = "exclusion"
+job = "upgrade-flag-vulnerable"
+
+[[coverage]]
+id = "upgrade-flag-pr"
+source_id = "mise-help"
+kind = "operation"
+source = "upgrade"
+flags = ["--pr"]
+target = "exclusion"
+job = "upgrade-flag-pr"
+
+[[coverage]]
+id = "uninstall-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "uninstall"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "uninstall-flag-dry-run"
+
+[[coverage]]
+id = "ls-flag-missing"
+source_id = "mise-help"
+kind = "operation"
+source = "ls"
+flags = ["--missing"]
+target = "exclusion"
+job = "ls-flag-missing"
+
+[[coverage]]
+id = "ls-flag-outdated"
+source_id = "mise-help"
+kind = "operation"
+source = "ls"
+flags = ["--outdated"]
+target = "exclusion"
+job = "ls-flag-outdated"
+
+[[coverage]]
+id = "ls-flag-prunable"
+source_id = "mise-help"
+kind = "operation"
+source = "ls"
+flags = ["--prunable"]
+target = "exclusion"
+job = "ls-flag-prunable"
+
+[[coverage]]
+id = "config-flag-tracked-configs"
+source_id = "mise-help"
+kind = "operation"
+source = "config"
+flags = ["--tracked-configs"]
+target = "exclusion"
+job = "config-flag-tracked-configs"
+
+[[coverage]]
+id = "env-flag-dotenv"
+source_id = "mise-help"
+kind = "operation"
+source = "env"
+flags = ["--dotenv"]
+target = "exclusion"
+job = "env-flag-dotenv"
+
+[[coverage]]
+id = "env-flag-paths"
+source_id = "mise-help"
+kind = "operation"
+source = "env"
+flags = ["--paths"]
+target = "exclusion"
+job = "env-flag-paths"
+
+[[coverage]]
+id = "env-flag-values"
+source_id = "mise-help"
+kind = "operation"
+source = "env"
+flags = ["--values"]
+target = "exclusion"
+job = "env-flag-values"
+
+[[coverage]]
+id = "generate-task-docs-flag-inject"
+source_id = "mise-help"
+kind = "operation"
+source = "generate task-docs"
+flags = ["--inject"]
+target = "exclusion"
+job = "generate-task-docs-flag-inject"
+
+[[coverage]]
+id = "generate-task-docs-flag-multi"
+source_id = "mise-help"
+kind = "operation"
+source = "generate task-docs"
+flags = ["--multi"]
+target = "exclusion"
+job = "generate-task-docs-flag-multi"
+
+[[coverage]]
+id = "generate-task-docs-flag-index"
+source_id = "mise-help"
+kind = "operation"
+source = "generate task-docs"
+flags = ["--index"]
+target = "exclusion"
+job = "generate-task-docs-flag-index"
+
+[[coverage]]
+id = "trust-flag-ignore"
+source_id = "mise-help"
+kind = "operation"
+source = "trust"
+flags = ["--ignore"]
+target = "exclusion"
+job = "trust-flag-ignore"
+
+[[coverage]]
+id = "trust-flag-show"
+source_id = "mise-help"
+kind = "operation"
+source = "trust"
+flags = ["--show"]
+target = "exclusion"
+job = "trust-flag-show"
+
+[[coverage]]
+id = "trust-flag-untrust"
+source_id = "mise-help"
+kind = "operation"
+source = "trust"
+flags = ["--untrust"]
+target = "exclusion"
+job = "trust-flag-untrust"
+
+[[coverage]]
+id = "lock-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "lock"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "lock-flag-dry-run"
+
+[[coverage]]
+id = "lock-flag-check"
+source_id = "mise-help"
+kind = "operation"
+source = "lock"
+flags = ["--check"]
+target = "exclusion"
+job = "lock-flag-check"
+
+[[coverage]]
+id = "lock-flag-verify"
+source_id = "mise-help"
+kind = "operation"
+source = "lock"
+flags = ["--verify"]
+target = "exclusion"
+job = "lock-flag-verify"
+
+[[coverage]]
+id = "plugins-ls-flag-outdated"
+source_id = "mise-help"
+kind = "operation"
+source = "plugins ls"
+flags = ["--outdated"]
+target = "exclusion"
+job = "plugins-ls-flag-outdated"
+
+[[coverage]]
+id = "dotfiles-origin-flag-remove"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles origin"
+flags = ["--remove"]
+target = "exclusion"
+job = "dotfiles-origin-flag-remove"
+
+[[coverage]]
+id = "prune-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "prune"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "prune-flag-dry-run"
+
+[[coverage]]
+id = "prune-flag-configs"
+source_id = "mise-help"
+kind = "operation"
+source = "prune"
+flags = ["--configs"]
+target = "exclusion"
+job = "prune-flag-configs"
+
+[[coverage]]
+id = "registry-flag-security"
+source_id = "mise-help"
+kind = "operation"
+source = "registry"
+flags = ["--security"]
+target = "exclusion"
+job = "registry-flag-security"
+
+[[coverage]]
+id = "bin-paths-flag-bin-names"
+source_id = "mise-help"
+kind = "operation"
+source = "bin-paths"
+flags = ["--bin-names"]
+target = "exclusion"
+job = "bin-paths-flag-bin-names"
+
+[[coverage]]
+id = "latest-flag-installed"
+source_id = "mise-help"
+kind = "operation"
+source = "latest"
+flags = ["--installed"]
+target = "exclusion"
+job = "latest-flag-installed"
+
+[[coverage]]
+id = "which-flag-tool"
+source_id = "mise-help"
+kind = "operation"
+source = "which"
+flags = ["--tool"]
+target = "exclusion"
+job = "which-flag-tool"
+
+[[coverage]]
+id = "which-flag-plugin"
+source_id = "mise-help"
+kind = "operation"
+source = "which"
+flags = ["--plugin"]
+target = "exclusion"
+job = "which-flag-plugin"
+
+[[coverage]]
+id = "which-flag-version"
+source_id = "mise-help"
+kind = "operation"
+source = "which"
+flags = ["--version"]
+target = "exclusion"
+job = "which-flag-version"
+
+[[coverage]]
+id = "bootstrap-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-flag-self-update"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap"
+flags = ["--self-update"]
+target = "exclusion"
+job = "bootstrap-flag-self-update"
+
+[[coverage]]
+id = "activate-flag-shims"
+source_id = "mise-help"
+kind = "operation"
+source = "activate"
+flags = ["--shims"]
+target = "exclusion"
+job = "activate-flag-shims"
+
+[[coverage]]
+id = "backends-switch-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "backends switch"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "backends-switch-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-accounts-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap accounts apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-accounts-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-compose-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap compose apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-compose-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-files-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap files apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-files-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-firewall-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap firewall apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-firewall-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-linux-systemd-units-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap linux systemd-units apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-linux-systemd-units-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-macos-command-line-tools-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos command-line-tools apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-macos-command-line-tools-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-macos-defaults-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos defaults apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-macos-defaults-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-macos-launchd-agents-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos launchd-agents apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-macos-launchd-agents-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-macos-launchd-daemons-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap macos launchd-daemons apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-macos-launchd-daemons-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-mise-shell-activate-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap mise-shell-activate apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-mise-shell-activate-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-packages-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-packages-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-packages-brew-tap-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages brew tap"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-packages-brew-tap-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-packages-brew-untap-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages brew untap"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-packages-brew-untap-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-packages-import-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages import"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-packages-import-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-packages-prune-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages prune"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-packages-prune-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-packages-upgrade-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages upgrade"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-packages-upgrade-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-packages-use-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap packages use"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-packages-use-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-plugins-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap plugins apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-plugins-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-pull-install-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap pull install"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-pull-install-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-remote-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap remote"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-remote-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-repos-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap repos apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-repos-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-repos-exec-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap repos exec"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-repos-exec-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-repos-update-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap repos update"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-repos-update-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-services-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap services apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-services-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-services-remove-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap services remove"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-services-remove-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-settings-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap settings apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-settings-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-ssh-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap ssh apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-ssh-apply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-unapply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap unapply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-unapply-flag-dry-run"
+
+[[coverage]]
+id = "bootstrap-user-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "bootstrap user apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "bootstrap-user-apply-flag-dry-run"
+
+[[coverage]]
+id = "cache-prune-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "cache prune"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "cache-prune-flag-dry-run"
+
+[[coverage]]
+id = "daemons-prune-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "daemons prune"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "daemons-prune-flag-dry-run"
+
+[[coverage]]
+id = "deps-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "deps"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "deps-flag-dry-run"
+
+[[coverage]]
+id = "deps-install-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "deps install"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "deps-install-flag-dry-run"
+
+[[coverage]]
+id = "deps-upgrade-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "deps upgrade"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "deps-upgrade-flag-dry-run"
+
+[[coverage]]
+id = "dotfiles-add-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles add"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "dotfiles-add-flag-dry-run"
+
+[[coverage]]
+id = "dotfiles-apply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles apply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "dotfiles-apply-flag-dry-run"
+
+[[coverage]]
+id = "dotfiles-history-purge-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles history purge"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "dotfiles-history-purge-flag-dry-run"
+
+[[coverage]]
+id = "dotfiles-pull-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles pull"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "dotfiles-pull-flag-dry-run"
+
+[[coverage]]
+id = "dotfiles-rollback-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles rollback"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "dotfiles-rollback-flag-dry-run"
+
+[[coverage]]
+id = "dotfiles-track-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles track"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "dotfiles-track-flag-dry-run"
+
+[[coverage]]
+id = "dotfiles-unapply-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles unapply"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "dotfiles-unapply-flag-dry-run"
+
+[[coverage]]
+id = "dotfiles-undo-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "dotfiles undo"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "dotfiles-undo-flag-dry-run"
+
+[[coverage]]
+id = "edit-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "edit"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "edit-flag-dry-run"
+
+[[coverage]]
+id = "generate-config-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "generate config"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "generate-config-flag-dry-run"
+
+[[coverage]]
+id = "implode-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "implode"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "implode-flag-dry-run"
+
+[[coverage]]
+id = "installs-migrate-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "installs migrate"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "installs-migrate-flag-dry-run"
+
+[[coverage]]
+id = "nix-store-gc-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "nix store gc"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "nix-store-gc-flag-dry-run"
+
+[[coverage]]
+id = "nix-store-setup-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "nix store setup"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "nix-store-setup-flag-dry-run"
+
+[[coverage]]
+id = "nix-store-teardown-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "nix store teardown"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "nix-store-teardown-flag-dry-run"
+
+[[coverage]]
+id = "packages-add-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "packages add"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "packages-add-flag-dry-run"
+
+[[coverage]]
+id = "packages-remove-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "packages remove"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "packages-remove-flag-dry-run"
+
+[[coverage]]
+id = "packages-upgrade-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "packages upgrade"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "packages-upgrade-flag-dry-run"
+
+[[coverage]]
+id = "skills-add-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "skills add"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "skills-add-flag-dry-run"
+
+[[coverage]]
+id = "skills-upgrade-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "skills upgrade"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "skills-upgrade-flag-dry-run"
+
+[[coverage]]
+id = "tasks-add-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks add"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "tasks-add-flag-dry-run"
+
+[[coverage]]
+id = "tasks-rm-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks rm"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "tasks-rm-flag-dry-run"
+
+[[coverage]]
+id = "tasks-set-flag-dry-run"
+source_id = "mise-help"
+kind = "operation"
+source = "tasks set"
+flags = ["--dry-run"]
+target = "exclusion"
+job = "tasks-set-flag-dry-run"

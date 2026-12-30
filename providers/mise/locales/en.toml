@@ -1,0 +1,151 @@
+["mise.summary"]
+description = "English text for mise summary"
+other = "Inspect tasks, format mise configuration and run trusted local tools"
+
+["mise.tasks"]
+description = "English text for mise tasks"
+other = "Inspect tasks from an explicit configuration"
+
+["mise.force"]
+description = "English text for mise force"
+other = "Allow configuration, task or plugin code to run with your permissions"
+
+["mise.need"]
+description = "English text for mise need"
+other = "Loading this input can execute code"
+
+["mise.allow"]
+description = "English text for mise allow"
+other = "Review the input and repeat with --force only if you trust it"
+
+["mise.pending"]
+description = "English text for mise pending"
+other = "Check configuration and code during execution"
+
+["mise.preview"]
+description = "English text for mise preview"
+other = "Would run {{.Operation}} in a temporary project"
+
+["mise.answer"]
+description = "English text for mise answer"
+other = "{{.Result}}"
+
+["mise.bad"]
+description = "English text for mise bad"
+other = "The input or destination is invalid"
+
+["mise.fix"]
+description = "English text for mise fix"
+other = "Use regular files, simple names and an existing output parent"
+
+["mise.failed"]
+description = "English text for mise failed"
+other = "mise failed or returned an unexpected result"
+
+["mise.retry"]
+description = "English text for mise retry"
+other = "Check the local input and the installed mise version"
+
+["mise.occupied"]
+description = "English text for mise occupied"
+other = "The destination already exists"
+
+["mise.new"]
+description = "English text for mise new"
+other = "Choose a new output path"
+
+["mise.arg.tool"]
+description = "English text for mise arg.tool"
+other = "Local tool name"
+
+["mise.arg.version"]
+description = "English text for mise arg.version"
+other = "Exact numeric release"
+
+["mise.arg.program"]
+description = "English text for mise arg.program"
+other = "Local program file to copy and execute as the named tool"
+
+["mise.arg.plugin"]
+description = "English text for mise arg.plugin"
+other = "Plugin directory with bin/install and bin/list-all"
+
+["mise.arg.output"]
+description = "English text for mise arg.output"
+other = "New result file or installation directory"
+
+["mise.arg.config"]
+description = "English text for mise arg.config"
+other = "Trusted mise TOML file"
+
+["mise.arg.task"]
+description = "English text for mise arg.task"
+other = "Task name"
+
+["mise.command.version"]
+description = "English text for mise command.version"
+other = "Read the mise version"
+
+["mise.command.help"]
+description = "English text for mise command.help"
+other = "Read the upstream command overview"
+
+["mise.command.backends-ls"]
+description = "English text for mise command.backends-ls"
+other = "List built-in tool backends"
+
+["mise.command.registry"]
+description = "English text for mise command.registry"
+other = "List tool names in the bundled registry"
+
+["mise.command.fmt"]
+description = "English text for mise command.fmt"
+other = "Format a copy of a mise TOML file and return its text"
+
+["mise.command.fmt-flag-check"]
+description = "English text for mise command.fmt-flag-check"
+other = "Check whether a mise TOML file is formatted"
+
+["mise.command.tasks-ls"]
+description = "English text for mise command.tasks-ls"
+other = "List task names from one configuration"
+
+["mise.command.tasks-info"]
+description = "English text for mise command.tasks-info"
+other = "Read a task description and dependencies"
+
+["mise.command.tasks-deps"]
+description = "English text for mise command.tasks-deps"
+other = "Show the dependency tree for a task"
+
+["mise.command.tasks-plan"]
+description = "English text for mise command.tasks-plan"
+other = "Show the planned task calls"
+
+["mise.command.tasks-validate"]
+description = "English text for mise command.tasks-validate"
+other = "Count validated tasks and diagnostics"
+
+["mise.command.generate-task-docs"]
+description = "English text for mise command.generate-task-docs"
+other = "Generate Markdown documentation for tasks"
+
+["mise.command.run"]
+description = "English text for mise command.run"
+other = "Run a trusted task in a temporary project"
+
+["mise.command.ls"]
+description = "English text for mise command.ls"
+other = "Inspect an explicit local executable as a private installation"
+
+["mise.command.where"]
+description = "English text for mise command.where"
+other = "Resolve the source file of a private tool installation"
+
+["mise.command.exec"]
+description = "English text for mise command.exec"
+other = "Execute a trusted local program through mise"
+
+["mise.command.install-into"]
+description = "English text for mise command.install-into"
+other = "Install from a trusted local plugin into a new directory"

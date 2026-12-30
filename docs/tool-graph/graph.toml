@@ -3581,10 +3581,12 @@ with = "pacman"
 command = "sudo pacman -S flatpak"
 
 [tool.mise]
+access = "open"
 kind = "cli"
 collections = ["install"]
 evidence = "brew 874,899 (#11)"
-status = "candidate"
+status = "distilled"
+provider = "mise"
 
 [tool.mise.install.macos]
 with = "brew"

@@ -1,0 +1,3000 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "f4b48dad799b07de27b6a2d502aa4157e779d542452cffeb60c20764dc214540"
+
+[[jobs]]
+id = "activate"
+source = "activate"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "audit"
+source = "audit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "backends"
+source = "backends"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "backends-ls"
+source = "backends ls"
+flags = []
+class = "command"
+wave = 1
+command = "mise backends"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#backends-ls"
+
+[[jobs]]
+id = "backends-switch"
+source = "backends switch"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bin-paths"
+source = "bin-paths"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap"
+source = "bootstrap"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-accounts-apply"
+source = "bootstrap accounts apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-accounts-status"
+source = "bootstrap accounts status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-compose-apply"
+source = "bootstrap compose apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-compose-status"
+source = "bootstrap compose status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-files-apply"
+source = "bootstrap files apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-files-status"
+source = "bootstrap files status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-firewall-apply"
+source = "bootstrap firewall apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-firewall-status"
+source = "bootstrap firewall status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-linux-systemd-units-apply"
+source = "bootstrap linux systemd-units apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-linux-systemd-units-status"
+source = "bootstrap linux systemd-units status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-command-line-tools-apply"
+source = "bootstrap macos command-line-tools apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-command-line-tools-status"
+source = "bootstrap macos command-line-tools status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-defaults-apply"
+source = "bootstrap macos defaults apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-defaults-status"
+source = "bootstrap macos defaults status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-agents-apply"
+source = "bootstrap macos launchd-agents apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-agents-status"
+source = "bootstrap macos launchd-agents status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-daemons-apply"
+source = "bootstrap macos launchd-daemons apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-daemons-status"
+source = "bootstrap macos launchd-daemons status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-mise-shell-activate-apply"
+source = "bootstrap mise-shell-activate apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-mise-shell-activate-status"
+source = "bootstrap mise-shell-activate status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-apply"
+source = "bootstrap packages apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-brew-tap"
+source = "bootstrap packages brew tap"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-brew-untap"
+source = "bootstrap packages brew untap"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-export"
+source = "bootstrap packages export"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-import"
+source = "bootstrap packages import"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-prune"
+source = "bootstrap packages prune"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-status"
+source = "bootstrap packages status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-upgrade"
+source = "bootstrap packages upgrade"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-use"
+source = "bootstrap packages use"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-where"
+source = "bootstrap packages where"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-plan"
+source = "bootstrap plan"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-plugins-apply"
+source = "bootstrap plugins apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-plugins-status"
+source = "bootstrap plugins status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-install"
+source = "bootstrap pull install"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-run"
+source = "bootstrap pull run"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-status"
+source = "bootstrap pull status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-uninstall"
+source = "bootstrap pull uninstall"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-remote"
+source = "bootstrap remote"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-remote-exec"
+source = "bootstrap remote exec"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-remote-status"
+source = "bootstrap remote status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-apply"
+source = "bootstrap repos apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-exec"
+source = "bootstrap repos exec"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-status"
+source = "bootstrap repos status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-update"
+source = "bootstrap repos update"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-secrets-status"
+source = "bootstrap secrets status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-apply"
+source = "bootstrap services apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-remove"
+source = "bootstrap services remove"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-status"
+source = "bootstrap services status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-settings-apply"
+source = "bootstrap settings apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-settings-status"
+source = "bootstrap settings status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-ssh-apply"
+source = "bootstrap ssh apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-ssh-status"
+source = "bootstrap ssh status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-status"
+source = "bootstrap status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-unapply"
+source = "bootstrap unapply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-user-apply"
+source = "bootstrap user apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-user-status"
+source = "bootstrap user status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache"
+source = "cache"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-clear"
+source = "cache clear"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-path"
+source = "cache path"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-prune"
+source = "cache prune"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-task"
+source = "cache task"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "completion"
+source = "completion"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config"
+source = "config"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-explain"
+source = "config explain"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-get"
+source = "config get"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-ls"
+source = "config ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-set"
+source = "config set"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-unset"
+source = "config unset"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons"
+source = "daemons"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-logs"
+source = "daemons logs"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-ls"
+source = "daemons ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers"
+source = "daemons providers"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers-ls"
+source = "daemons providers ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers-restart"
+source = "daemons providers restart"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers-start"
+source = "daemons providers start"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-providers-stop"
+source = "daemons providers stop"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-prune"
+source = "daemons prune"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-register"
+source = "daemons register"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-restart"
+source = "daemons restart"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-start"
+source = "daemons start"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-status"
+source = "daemons status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-stop"
+source = "daemons stop"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-tui"
+source = "daemons tui"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-urls"
+source = "daemons urls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deactivate"
+source = "deactivate"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps"
+source = "deps"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-add"
+source = "deps add"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-install"
+source = "deps install"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-remove"
+source = "deps remove"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-upgrade"
+source = "deps upgrade"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "doctor"
+source = "doctor"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "doctor-path"
+source = "doctor path"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "doctor-project"
+source = "doctor project"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-add"
+source = "dotfiles add"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-apply"
+source = "dotfiles apply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-capture"
+source = "dotfiles capture"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-conflicts"
+source = "dotfiles conflicts"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-diff"
+source = "dotfiles diff"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-edit"
+source = "dotfiles edit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-exclude"
+source = "dotfiles exclude"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-files"
+source = "dotfiles files"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history"
+source = "dotfiles history"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-describe"
+source = "dotfiles history describe"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-diff"
+source = "dotfiles history diff"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-ls"
+source = "dotfiles history ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-purge"
+source = "dotfiles history purge"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-show"
+source = "dotfiles history show"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-include"
+source = "dotfiles include"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-notify"
+source = "dotfiles notify"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-origin"
+source = "dotfiles origin"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-origin-set"
+source = "dotfiles origin set"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-paths"
+source = "dotfiles paths"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-pull"
+source = "dotfiles pull"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-recover"
+source = "dotfiles recover"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-rollback"
+source = "dotfiles rollback"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-save"
+source = "dotfiles save"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-status"
+source = "dotfiles status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-sync"
+source = "dotfiles sync"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-track"
+source = "dotfiles track"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-unapply"
+source = "dotfiles unapply"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-undo"
+source = "dotfiles undo"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-untrack"
+source = "dotfiles untrack"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-watch"
+source = "dotfiles watch"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "edit"
+source = "edit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "en"
+source = "en"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "env"
+source = "env"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "exec"
+source = "exec"
+flags = []
+class = "command"
+wave = 1
+command = "mise exec"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#exec"
+
+[[jobs]]
+id = "fmt"
+source = "fmt"
+flags = []
+class = "command"
+wave = 1
+command = "mise format"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#fmt"
+
+[[jobs]]
+id = "generate-config"
+source = "generate config"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-devcontainer"
+source = "generate devcontainer"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-git-pre-commit"
+source = "generate git-pre-commit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-github-action"
+source = "generate github-action"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-install-script"
+source = "generate install-script"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-task-docs"
+source = "generate task-docs"
+flags = []
+class = "command"
+wave = 1
+command = "mise tasks docs"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#generate-task-docs"
+
+[[jobs]]
+id = "generate-task-stubs"
+source = "generate task-stubs"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-tool-stub"
+source = "generate tool-stub"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "implode"
+source = "implode"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "install"
+source = "install"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "install-into"
+source = "install-into"
+flags = []
+class = "command"
+wave = 1
+command = "mise install-into"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#install-into"
+
+[[jobs]]
+id = "installs"
+source = "installs"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "installs-ls"
+source = "installs ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "installs-migrate"
+source = "installs migrate"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "installs-select"
+source = "installs select"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "latest"
+source = "latest"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "link"
+source = "link"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lock"
+source = "lock"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ls"
+source = "ls"
+flags = []
+class = "command"
+wave = 1
+command = "mise list"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#ls"
+
+[[jobs]]
+id = "ls-remote"
+source = "ls-remote"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lsp"
+source = "lsp"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "mcp"
+source = "mcp"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-build"
+source = "nix build"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-dev"
+source = "nix dev"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-eval"
+source = "nix eval"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-run"
+source = "nix run"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-forget-receipt"
+source = "nix store forget-receipt"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-gc"
+source = "nix store gc"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-repair"
+source = "nix store repair"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-setup"
+source = "nix store setup"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-status"
+source = "nix store status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-teardown"
+source = "nix store teardown"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "oci-build"
+source = "oci build"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "oci-push"
+source = "oci push"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "oci-run"
+source = "oci run"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "outdated"
+source = "outdated"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages"
+source = "packages"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-add"
+source = "packages add"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-ls"
+source = "packages ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-remove"
+source = "packages remove"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-upgrade"
+source = "packages upgrade"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-why"
+source = "packages why"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packslip"
+source = "packslip"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packslip-forget"
+source = "packslip forget"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packslip-pins"
+source = "packslip pins"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "patrons"
+source = "patrons"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins"
+source = "plugins"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-install"
+source = "plugins install"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-link"
+source = "plugins link"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-ls"
+source = "plugins ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-ls-remote"
+source = "plugins ls-remote"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-uninstall"
+source = "plugins uninstall"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-update"
+source = "plugins update"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "prune"
+source = "prune"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "registry"
+source = "registry"
+flags = []
+class = "command"
+wave = 1
+command = "mise registry"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#registry"
+
+[[jobs]]
+id = "reshim"
+source = "reshim"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run"
+source = "run"
+flags = []
+class = "command"
+wave = 1
+command = "mise run"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#run"
+
+[[jobs]]
+id = "sbom"
+source = "sbom"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "search"
+source = "search"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "secrets"
+source = "secrets"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "secrets-ls"
+source = "secrets ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "self-update"
+source = "self-update"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "set"
+source = "set"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings"
+source = "settings"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-add"
+source = "settings add"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-get"
+source = "settings get"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-ls"
+source = "settings ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-set"
+source = "settings set"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "settings-unset"
+source = "settings unset"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell"
+source = "shell"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias"
+source = "shell-alias"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias-get"
+source = "shell-alias get"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias-ls"
+source = "shell-alias ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias-set"
+source = "shell-alias set"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "shell-alias-unset"
+source = "shell-alias unset"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills"
+source = "skills"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-add"
+source = "skills add"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-ls"
+source = "skills ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-remove"
+source = "skills remove"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-sync"
+source = "skills sync"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-upgrade"
+source = "skills upgrade"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "sponsors"
+source = "sponsors"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ssh"
+source = "ssh"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "status"
+source = "status"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "sync-node"
+source = "sync node"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "sync-python"
+source = "sync python"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "sync-ruby"
+source = "sync ruby"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks"
+source = "tasks"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-add"
+source = "tasks add"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-deps"
+source = "tasks deps"
+flags = []
+class = "command"
+wave = 1
+command = "mise tasks deps"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#tasks-deps"
+
+[[jobs]]
+id = "tasks-edit"
+source = "tasks edit"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-graph"
+source = "tasks graph"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-history"
+source = "tasks history"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-info"
+source = "tasks info"
+flags = []
+class = "command"
+wave = 1
+command = "mise tasks info"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#tasks-info"
+
+[[jobs]]
+id = "tasks-log"
+source = "tasks log"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-ls"
+source = "tasks ls"
+flags = []
+class = "command"
+wave = 1
+command = "mise tasks list"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#tasks-ls"
+
+[[jobs]]
+id = "tasks-plan"
+source = "tasks plan"
+flags = []
+class = "command"
+wave = 1
+command = "mise tasks plan"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#tasks-plan"
+
+[[jobs]]
+id = "tasks-rm"
+source = "tasks rm"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-set"
+source = "tasks set"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-validate"
+source = "tasks validate"
+flags = []
+class = "command"
+wave = 1
+command = "mise tasks validate"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#tasks-validate"
+
+[[jobs]]
+id = "test-tool"
+source = "test-tool"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "token-forgejo"
+source = "token forgejo"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "token-github"
+source = "token github"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "token-gitlab"
+source = "token gitlab"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool"
+source = "tool"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias"
+source = "tool-alias"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias-get"
+source = "tool-alias get"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias-ls"
+source = "tool-alias ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias-set"
+source = "tool-alias set"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-alias-unset"
+source = "tool-alias unset"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tool-stub"
+source = "tool-stub"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "trust"
+source = "trust"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "uninstall"
+source = "uninstall"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "unset"
+source = "unset"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "untrust"
+source = "untrust"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "unuse"
+source = "unuse"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "upgrade"
+source = "upgrade"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "use"
+source = "use"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "vars"
+source = "vars"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "vars-ls"
+source = "vars ls"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "vars-prompt"
+source = "vars prompt"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "vars-unset"
+source = "vars unset"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "version"
+source = "version"
+flags = []
+class = "command"
+wave = 1
+command = "mise version"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#version"
+
+[[jobs]]
+id = "watch"
+source = "watch"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "where"
+source = "where"
+flags = []
+class = "command"
+wave = 1
+command = "mise where"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#where"
+
+[[jobs]]
+id = "which"
+source = "which"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "help"
+source = "mise"
+flags = ["--help"]
+class = "command"
+wave = 1
+command = "mise manual"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#help"
+
+[[jobs]]
+id = "fmt-flag-all"
+source = "fmt"
+flags = ["--all"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "fmt-flag-check"
+source = "fmt"
+flags = ["--check"]
+class = "command"
+wave = 1
+command = "mise check"
+status = "tested"
+tool_version = "2026.12.16"
+owner = "provider-author"
+evidence = "live.json#fmt-flag-check"
+
+[[jobs]]
+id = "fmt-flag-stdin"
+source = "fmt"
+flags = ["--stdin"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-affected-explain"
+source = "run"
+flags = ["--affected-explain"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-dry-run"
+source = "run"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-report-file"
+source = "run"
+flags = ["--report-file"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-matrix-json"
+source = "run"
+flags = ["--matrix-json"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-task-cache-explain"
+source = "run"
+flags = ["--task-cache-explain"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "run-flag-task-cache-stats"
+source = "run"
+flags = ["--task-cache-stats"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "install-flag-dry-run"
+source = "install"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "install-flag-verify"
+source = "install"
+flags = ["--verify"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "use-flag-dry-run"
+source = "use"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "use-flag-remove"
+source = "use"
+flags = ["--remove"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "upgrade-flag-dry-run"
+source = "upgrade"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "upgrade-flag-vulnerable"
+source = "upgrade"
+flags = ["--vulnerable"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "upgrade-flag-pr"
+source = "upgrade"
+flags = ["--pr"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "uninstall-flag-dry-run"
+source = "uninstall"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ls-flag-missing"
+source = "ls"
+flags = ["--missing"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ls-flag-outdated"
+source = "ls"
+flags = ["--outdated"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "ls-flag-prunable"
+source = "ls"
+flags = ["--prunable"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "config-flag-tracked-configs"
+source = "config"
+flags = ["--tracked-configs"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "env-flag-dotenv"
+source = "env"
+flags = ["--dotenv"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "env-flag-paths"
+source = "env"
+flags = ["--paths"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "env-flag-values"
+source = "env"
+flags = ["--values"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-task-docs-flag-inject"
+source = "generate task-docs"
+flags = ["--inject"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-task-docs-flag-multi"
+source = "generate task-docs"
+flags = ["--multi"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-task-docs-flag-index"
+source = "generate task-docs"
+flags = ["--index"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "trust-flag-ignore"
+source = "trust"
+flags = ["--ignore"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "trust-flag-show"
+source = "trust"
+flags = ["--show"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "trust-flag-untrust"
+source = "trust"
+flags = ["--untrust"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lock-flag-dry-run"
+source = "lock"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lock-flag-check"
+source = "lock"
+flags = ["--check"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "lock-flag-verify"
+source = "lock"
+flags = ["--verify"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "plugins-ls-flag-outdated"
+source = "plugins ls"
+flags = ["--outdated"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-origin-flag-remove"
+source = "dotfiles origin"
+flags = ["--remove"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "prune-flag-dry-run"
+source = "prune"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "prune-flag-configs"
+source = "prune"
+flags = ["--configs"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "registry-flag-security"
+source = "registry"
+flags = ["--security"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bin-paths-flag-bin-names"
+source = "bin-paths"
+flags = ["--bin-names"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "latest-flag-installed"
+source = "latest"
+flags = ["--installed"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "which-flag-tool"
+source = "which"
+flags = ["--tool"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "which-flag-plugin"
+source = "which"
+flags = ["--plugin"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "which-flag-version"
+source = "which"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-flag-dry-run"
+source = "bootstrap"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-flag-self-update"
+source = "bootstrap"
+flags = ["--self-update"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "activate-flag-shims"
+source = "activate"
+flags = ["--shims"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "backends-switch-flag-dry-run"
+source = "backends switch"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-accounts-apply-flag-dry-run"
+source = "bootstrap accounts apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-compose-apply-flag-dry-run"
+source = "bootstrap compose apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-files-apply-flag-dry-run"
+source = "bootstrap files apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-firewall-apply-flag-dry-run"
+source = "bootstrap firewall apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-linux-systemd-units-apply-flag-dry-run"
+source = "bootstrap linux systemd-units apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-command-line-tools-apply-flag-dry-run"
+source = "bootstrap macos command-line-tools apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-defaults-apply-flag-dry-run"
+source = "bootstrap macos defaults apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-agents-apply-flag-dry-run"
+source = "bootstrap macos launchd-agents apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-macos-launchd-daemons-apply-flag-dry-run"
+source = "bootstrap macos launchd-daemons apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-mise-shell-activate-apply-flag-dry-run"
+source = "bootstrap mise-shell-activate apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-apply-flag-dry-run"
+source = "bootstrap packages apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-brew-tap-flag-dry-run"
+source = "bootstrap packages brew tap"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-brew-untap-flag-dry-run"
+source = "bootstrap packages brew untap"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-import-flag-dry-run"
+source = "bootstrap packages import"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-prune-flag-dry-run"
+source = "bootstrap packages prune"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-upgrade-flag-dry-run"
+source = "bootstrap packages upgrade"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-packages-use-flag-dry-run"
+source = "bootstrap packages use"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-plugins-apply-flag-dry-run"
+source = "bootstrap plugins apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-pull-install-flag-dry-run"
+source = "bootstrap pull install"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-remote-flag-dry-run"
+source = "bootstrap remote"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-apply-flag-dry-run"
+source = "bootstrap repos apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-exec-flag-dry-run"
+source = "bootstrap repos exec"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-repos-update-flag-dry-run"
+source = "bootstrap repos update"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-apply-flag-dry-run"
+source = "bootstrap services apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-services-remove-flag-dry-run"
+source = "bootstrap services remove"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-settings-apply-flag-dry-run"
+source = "bootstrap settings apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-ssh-apply-flag-dry-run"
+source = "bootstrap ssh apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-unapply-flag-dry-run"
+source = "bootstrap unapply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "bootstrap-user-apply-flag-dry-run"
+source = "bootstrap user apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "cache-prune-flag-dry-run"
+source = "cache prune"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "daemons-prune-flag-dry-run"
+source = "daemons prune"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-flag-dry-run"
+source = "deps"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-install-flag-dry-run"
+source = "deps install"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "deps-upgrade-flag-dry-run"
+source = "deps upgrade"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-add-flag-dry-run"
+source = "dotfiles add"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-apply-flag-dry-run"
+source = "dotfiles apply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-history-purge-flag-dry-run"
+source = "dotfiles history purge"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-pull-flag-dry-run"
+source = "dotfiles pull"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-rollback-flag-dry-run"
+source = "dotfiles rollback"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-track-flag-dry-run"
+source = "dotfiles track"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-unapply-flag-dry-run"
+source = "dotfiles unapply"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "dotfiles-undo-flag-dry-run"
+source = "dotfiles undo"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "edit-flag-dry-run"
+source = "edit"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "generate-config-flag-dry-run"
+source = "generate config"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "implode-flag-dry-run"
+source = "implode"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "installs-migrate-flag-dry-run"
+source = "installs migrate"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-gc-flag-dry-run"
+source = "nix store gc"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-setup-flag-dry-run"
+source = "nix store setup"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "nix-store-teardown-flag-dry-run"
+source = "nix store teardown"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-add-flag-dry-run"
+source = "packages add"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-remove-flag-dry-run"
+source = "packages remove"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "packages-upgrade-flag-dry-run"
+source = "packages upgrade"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-add-flag-dry-run"
+source = "skills add"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "skills-upgrade-flag-dry-run"
+source = "skills upgrade"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-add-flag-dry-run"
+source = "tasks add"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-rm-flag-dry-run"
+source = "tasks rm"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+
+[[jobs]]
+id = "tasks-set-flag-dry-run"
+source = "tasks set"
+flags = ["--dry-run"]
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"

@@ -1,0 +1,1670 @@
+{
+  "Fixtures": {
+    "sample.toml": "W3Rhc2tzLmdyZWV0XQpkZXNjcmlwdGlvbj0iR3JlZXQgb2ZmbGluZSIKcnVuPSJlY2hvIGxvY2FsLXRhc2siCg==",
+    "demo.sh": "IyEvYmluL3NoCmVjaG8gbG9jYWwtZGVtbwo=",
+    "plugin/bin/install": "IyEvYmluL3NoCnNldCAtZXUKbWtkaXIgLXAgIiRBU0RGX0lOU1RBTExfUEFUSC9iaW4iCnByaW50ZiAnIyEvYmluL3NoXG5lY2hvIGluc3RhbGxlZC1kZW1vXG4nID4iJEFTREZfSU5TVEFMTF9QQVRIL2Jpbi9kZW1vIgpjaG1vZCA3NTUgIiRBU0RGX0lOU1RBTExfUEFUSC9iaW4vZGVtbyIK",
+    "plugin/bin/list-all": "IyEvYmluL3NoCmVjaG8gMS4wLjAK",
+    "baddep.toml": "W3Rhc2tzLmFdCmRlcGVuZHMgPSBbIm1pc3NpbmciXQpydW4gPSAiZWNobyBhIgo=",
+    "formatted.toml": "W3Rhc2tzLmdyZWV0XQpkZXNjcmlwdGlvbiA9ICJHcmVldCBvZmZsaW5lIgpydW4gPSAiZWNobyBsb2NhbC10YXNrIgo=",
+    "taken": "a2VlcAo="
+  },
+  "Cases": [
+    {
+      "ID": "version",
+      "Assertions": [
+        {
+          "Job": "version",
+          "ID": "version",
+          "Args": [
+            "version",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          },
+          "Equal": {
+            "result": "2026.12.16 linux-x64 (2026-12-24)"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "help",
+      "Assertions": [
+        {
+          "Job": "help",
+          "ID": "help",
+          "Args": [
+            "manual",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            }
+          },
+          "Equal": {
+            "result": "mise installs the development tools your projects need, sets        ▄▄  ▄▄▄  ▄▄\ntheir environment variables, and runs their tasks.                 ▟  ▙▟   ▙▟  ▙\n                                                                   ▜▄▄▄▄▄▄▄▄▄▄▄▛\nYou declare tools, environment variables, and tasks in              ▀▀▀▀▀▀▀▀▀▀▀\nmise.toml. `mise use <TOOL>` installs a tool and adds it to the      ▗▄▄▄▄▄▄▄▖\nproject's mise.toml, `mise install` installs everything the          ▌ ▀   ▔ ▐\nconfig requests, and `mise run <TASK>` runs a task. Docs:            ▝▄ ▀▄▀ ▄▘\nhttps://mise.jdx.dev\n\nUsage: mise [FLAGS] [TASK] [SUBCOMMAND]\n\nCommands:\n  activate      Print the script to activate mise in an\n                interactive shell\n  audit         Check tool versions for known vulnerabilities\n  backends      Manage backends [aliases: b, backend,\n                backend-list]\n  bin-paths     List the bin directories of the active tools\n  bootstrap     Set up this machine from your mise config\n                [aliases: bs]\n  cache         Manage the mise cache\n  completion    Generate shell completions [aliases: complete,\n                completions]\n  config        Manage config files [aliases: cfg, toml]\n  daemons       [experimental] Manage project daemons with\n                pitchfork [aliases: daemon]\n  deactivate    Print the script to disable mise in the current\n                shell session\n  deps          [experimental] Manage project dependencies\n                [aliases: dep, prepare]\n  doctor        Check your mise setup for problems [aliases: dr]\n  dotfiles      Deploy, track, and sync dotfiles [aliases: dot]\n  edit          Edit mise.toml interactively\n  en            Start a subshell with mise's tools and\n                environment\n  env           Print the environment for the current\n                configuration [aliases: e]\n  exec          Run a command with mise's tools and environment\n                [aliases: x]\n  fmt           Format mise TOML configuration\n  generate      Generate project files such as CI workflows, git\n                hooks, and scripts [aliases: gen, g]\n  implode       Remove the mise CLI and all related data\n  install       Install the tools in your config, or specific\n                tool versions [aliases: i]\n  install-into  Install a tool version into a directory outside\n                mise\n  installs      [experimental] Inspect and choose\n                identity-layout installations\n  latest        Print the latest version that matches a version\n                request\n  link          Symlink a tool version into mise [aliases: ln]\n  lock          Create or refresh lockfile versions, checksums,\n                and download URLs\n  ls            List installed and active tool versions\n                [aliases: list]\n  ls-remote     List tool versions available to install\n                [aliases: list-all, list-remote]\n  lsp           Run the language server for mise config files\n                over stdin/stdout\n  mcp           Run the Model Context Protocol server over\n                stdin/stdout\n  nix           [experimental] Develop, build, run and inspect\n                local flakes, and manage mise's Nix store\n  oci           [experimental] Build, push, and run OCI images\n                of a project's tools\n  outdated      Show outdated tool versions\n  packages      [experimental] Manage native libraries for a\n                project or task [aliases: pkg]\n  packslip      Inspect and reset the signers mise has pinned\n                for packslip tools\n  patrons       Show the individuals supporting mise as\n                Patron-tier members\n  plugins       Manage plugins [aliases: p, plugin, plugin-list]\n  prune         Delete tool versions that nothing uses\n  registry      List registry shorthand names and their backends\n  reshim        Create shims for executables provided by\n                installed tools\n  run           Run tasks and their dependencies [aliases: r]\n  sbom          Print a software bill of materials (SBOM) for\n                the project's tools\n  search        Search for available tools\n  secrets       [experimental] Inspect the project's secrets\n                source\n  self-update   Update mise itself\n  set           Set, show, or list environment variables in\n                mise.toml [aliases: ev, env-vars]\n  settings      Manage settings\n  shell         Set a tool version for the current shell session\n                [aliases: sh]\n  shell-alias   Manage shell aliases\n  skills        Add, remove, list and link agent skills\n                [aliases: skill]\n  sponsors      Show the companies sponsoring mise and the\n                jdx.dev open source tools\n  ssh           Open an SSH session, optionally borrowing\n                read-only GitHub access\n  status        Summarize what mise sets up here\n  sync          Use tool versions installed by other version\n                managers\n  tasks         Manage tasks [aliases: t, task]\n  test-tool     Test that a tool installs and runs\n  token         Show which Git provider token mise uses\n  tool          Show information about a tool\n  tool-alias    Manage tool backend and version aliases\n                [aliases: alias, aliases]\n  tool-stub     Run a tool stub file\n  trust         Mark a config file as trusted\n  uninstall     Remove installed tool versions\n  unset         Remove environment variables from mise.toml\n  untrust       Remove explicit trust for a config\n  unuse         Remove tool requests from config files and prune\n                unused installations [aliases: rm, remove]\n  upgrade       Upgrade outdated tools [aliases: up]\n  use           Install a tool and add it to configuration\n                [aliases: u]\n  vars          List, set, and ask for config vars\n  version       Show the version of mise [aliases: v]\n  watch         Run tasks and rerun them when files change\n                [aliases: w]\n  where         Show the install directory of a tool version\n  which         Show the path a tool's executable resolves to\n  help          Print this message or the help of the given\n                subcommand(s)\n\nArguments:\n  [TASK]  Task to run\n\n          Shorthand for `mise run <TASK>`.\n\nFlags:\n  -C, --cd <DIR>     Run as if mise were started in DIR\n  -E, --env <ENV>    Load the `mise.<ENV>.toml` config files\n                     (same as MISE_ENV)\n\n                     Repeat the flag or separate names with\n                     commas to load several environments.\n  -j, --jobs <JOBS>  How many jobs to run in parallel; defaults\n                     to the `jobs` setting\n\n                     Values below 1 are treated as 1.\n                     [env: MISE_JOBS]\n  -q, --quiet        Suppress non-error messages\n                     [env: MISE_QUIET]\n  -v, --verbose      Show extra output (use -vv for even more)\n  -y, --yes          Answer yes to all confirmation prompts\n      --no-config    Do not load any config files\n\n                     Same as `MISE_NO_CONFIG=1`.\n      --no-env       Do not load environment variables from\n                     config files\n\n                     Same as `MISE_NO_ENV=1`.\n      --no-hooks     Do not run hooks from config files\n\n                     Same as `MISE_NO_HOOKS=1`.\n      --raw          Connect tasks and install commands directly\n                     to the terminal\n\n                     Commands then run one at a time. Same as\n                     `MISE_RAW=1` or the `raw` setting.\n      --locked       Require download URLs from the lockfile\n                     when installing\n\n                     Installing fails when the lockfile has no\n                     pre-resolved URL for a tool on the current\n                     platform, so mise does not call the GitHub\n                     or aqua registry APIs to find one. Same as\n                     `MISE_LOCKED=1` or the `locked` setting.\n      --silent       Suppress all task output and mise non-error\n                     messages\n  -h, --help         Print help\n\nExamples:\n    Install node 24 and add it to the project's mise.toml\n    $ mise use node@24\n\n    Make node 24 your global default\n    $ mise use -g node@24\n\n    Install every tool the config requests\n    $ mise install\n\n    Run a command with the project's tools on PATH\n    $ mise x -- npm install\n\n    Run a command with a tool that is not in the config\n    $ mise x python@3.13 -- python app.py\n\n    Add an environment variable to mise.toml\n    $ mise set NODE_ENV=production\n\n    Run the build task\n    $ mise run build\n\n    Rerun the build task when its sources change\n    $ mise watch build\n\n    Choose tools to upgrade from a menu\n    $ mise upgrade --interactive\n\n    Turn off color in the global config\n    $ mise settings color=0\n\nAuthor: Jeff Dickey <@jdx>\n"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "backends-ls",
+      "Assertions": [
+        {
+          "Job": "backends-ls",
+          "ID": "backends-ls",
+          "Args": [
+            "backends",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 20
+            }
+          },
+          "Equal": {
+            "result": "aqua\nasdf\ncargo\nconda\ncore\ndotnet\nforgejo\ngem\ngithub\ngitlab\ngo\nnix\nnpm\npackslip\npypi\nspinel\nspm\nhttp\ns3\nvfox\n\n"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "registry",
+      "Assertions": [
+        {
+          "Job": "registry",
+          "ID": "registry",
+          "Args": [
+            "registry",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1105
+            }
+          },
+          "Equal": {
+            "result": "1password\n1password-cli\n7z\n7zip\naapt2\nacli\nact\naction-validator\nactionlint\nadr-tools\nag\nage\nage-plugin-se\nage-plugin-tpm\nage-plugin-yubikey\nagebox\nagent-browser\nagy\naichat\nair\naks-engine\nallure\nallurectl\nalp\namass\namazon-ecr-credential-helper\namazon-ecs-cli\namp\namplify\nandroid-cli\nandroid-sdk\nansible\nansible-base\nansible-core\nant\nantigravity-cli\napko\napm\napollo-ios\napollo-ios-cli\napollo-router\napollo-rover\naqua\narbitre\narduino\narduino-cli\nargc\nargo\nargo-rollouts\nargocd\nasciidoctorj\naspire\nassh\nast-grep\nastro\natlas\natlas-community\natmos\natuin\naube\nauto-doc\naws\naws-amplify\naws-cdk\naws-cli\naws-copilot\naws-iam-authenticator\naws-nuke\naws-sam\naws-sam-cli\naws-sso\naws-vault\nawscli\nawscli-local\nawsebcli\nawsls\nawsrm\nawsweeper\nazd\nazure\nazure-cli\nazure-functions-core-tools\nazure-kubelogin\nbabashka\nbalena\nbalena-cli\nbasecamp\nbashbot\nbashly\nbat\nbat-extras\nbats\nbazel\nbazel-watcher\nbazelisk\nbenthos\nbetterleaks\nbfs\nbibtex-tidy\nbinnacle\nbiome\nbitwarden\nbitwarden-secrets-manager\nblack\nblender\nbob\nboilerplate\nbombardier\nborg\nbosh\nbottom\nboundary\nbpkg\nbroot\nbtop\nbuck2\nbuf\nbuildifier\nbuildpack\nbuildpacks\nbun\nbundler\nc3c\ncabal\ncaddy\ncalendarsync\ncalicoctl\ncarapace\ncargo-audit\ncargo-binstall\ncargo-deny\ncargo-dist\ncargo-insta\ncargo-make\ncargo-msrv\ncargo-nextest\ncargo-release\ncargo-zigbuild\ncarthage\nccache\ncdk\ncertstrap\ncf\ncfn-lint\ncfssl\ncfssljson\nchamber\nchangie\ncheat\ncheckmake\ncheckov\ncheckstyle\nchezmoi\nchezscheme\nchicken\nchisel\nchoose\nchromedriver\ncidr-merger\ncidrchk\ncilium-cli\ncilium-hubble\ncircleci\ncircleci-cli\nclang\nclang-format\nclaude\nclaude-code\nclaude-powerline\nclaude-squad\ncliamp\nclickhouse\nclipboard\nclj-kondo\ncljstyle\ncloc\nclojure\ncloud-sql-proxy\ncloudflare-cf\ncloudflared\nclusterawsadm\nclusterctl\ncmake\ncmctl\ncmdx\ncockroach\ncocoapods\ncocogitto\ncode\ncode-review-graph\ncodebuff\ncodefresh\ncodegraph\ncodeql\ncoder\ncodex\ncodon\ncolima\ncommitted\ncommunique\nconan\nconform\nconftest\nconsul\ncontainer\ncontainer-structure-test\ncontainer-use\ncookiecutter\ncopier\ncopilot\ncopilot-cli\ncoredns\ncoreutils\ncosign\ncoursier\ncowsay\ncpz\ncrane\ncrictl\ncroc\ncrossplane\ncrossplane-cli\ncrush\ncrystal\ncspell\nctlptl\nctop\ncue\ncurlie\ncursor-agent\ncursor-cli\ncyclonedx\nd2\ndagger\ndagu\ndanger-js\ndanger-swift\ndapr\ndart\ndasel\ndatabricks-cli\ndaytona\ndbmate\ndbt-fusion\ndeck\ndekit\ndelta\ndeno\ndependency-check\ndepot\ndesk\ndevcontainer-cli\ndevspace\ndhall\ndiffoci\ndifftastic\ndirenv\ndive\ndocker-cli\ndocker-compose\ndocker-slim\ndockle\ndoctl\ndocuum\ndoggo\ndoppler\ndotenv-linter\ndotenvx\ndotnet\ndotnet-core\ndotslash\ndprint\ndriftctl\ndroast\ndrone\ndt\ndua\nduckdb\nduf\ndust\ndvc\ndyff\ndynatrace-monaco\ne1s\nearthly\necs-cli\necspresso\nedit\neditorconfig-checker\nejson\neksctl\nelasticsearch\nelixir\nelixir-ls\nelm\nemsdk\nengram\nentire\nentireio-cli\nenvsubst\nerlang\nesc\netcd\nevans\nexiftool\nexpert\neza\nfastfetch\nfd\nffmpeg\nfigma-export\nfillin\nfirebase\nfish\nfission\nflamingo\nflatc\nflutter\nfluttergen\nflux-operator\nflux-operator-mcp\nflux2\nfly\nflyctl\nflyway\nfnox\nfoundry\nfunc-e\nfuryctl\nfx\nfzf\ngallery-dl\ngam\ngator\ngcc-arm-none-eabi\ngcloud\ngdal\ngdu\ngemini\ngemini-cli\ngentle-ai\ngetenvoy\nggshield\ngh\ngh-actions-lock\ngh-stack\nghalint\nghc\nghcup\nghorg\nghq\nghtkn\nghui\nginkgo\ngit-chglog\ngit-cliff\ngit-filter-repo\ngit-lfs\ngit-town\ngitconfig\ngithub-cli\ngithub-markdown-toc\ngitleaks\ngitsign\ngitu\ngitui\ngitversion\nglab\ngleam\nglooctl\nglow\ngo\ngo-containerregistry\ngo-getter\ngo-jira\ngo-jsonnet\ngo-junit-report\ngo-swagger\ngoconvey\ngocryptfs\ngodot\ngofumpt\ngojq\ngokey\ngolangci-lint\ngolangci-lint-langserver\ngolines\ngomigrate\ngomplate\ngoogle-java-format\ngoose-agent\ngopass\ngoreleaser\ngoss\ngotestsum\ngping\ngraalvm\ngradle\ngrafana-kubernetes-plugin\ngranted\ngraphite\ngrex\ngrok\ngron\ngroovy\ngrpc-health-probe\ngrpcurl\ngrype\ngsudo\ngum\ngup\ngwvault\nhadolint\nharper-cli\nharper-ls\nhas\nhasura-cli\nhatch\nhaxe\nhcl2json\nhcloud\nheadscale\nhelix\nhelm\nhelm-cr\nhelm-ct\nhelm-diff\nhelm-docs\nhelm-ls\nhelmfile\nhelmsman\nhelmwave\nherdr\nheroku\nheroku-cli\nhexyl\nhey-cli\nhimalaya\nhishtory\nhivemind\nhk\nhledger\nhledger-flow\nhlint\nhostctl\nhtmlq\nhttpie-go\nhub\nhugo\nhugo-extended\nhugo-extended-withdeploy\nhunk\nhunkdiff\nhurl\nhwatch\nhygen\nhyperfine\niam-policy-json-to-terraform\niamlive\nibmcloud\nimagemagick\nimessage-exporter\nimgpkg\ninfisical\ninfracost\nistioctl\njactionlint\njadx\njanet\njaq\njava\njb\njbang\njc\njd\njdix\njfrog-cli\njib\njiq\njj\njjui\njless\njmespath\njnv\njouet\njq\njqp\njreleaser\njscpd\njson5\njsonnet-bundler\njsonschema\njujutsu\njujutsu-ui\njules\njulia\njust\njwt\njwtui\njx\nk0sctl\nk2tf\nk3d\nk3kcli\nk3s\nk3sup\nk6\nk9s\nkafkactl\nkapp\nkbld\nkcl\nkconf\nkillport\nkind\nkingfisher\nkiota\nkiro-cli\nkn\nko\nkoka\nkompose\nkopia\nkops\nkotlin\nkotlin-lsp\nkotlin-toolchain\nkpt\nkrew\nkscript\nksops\nktlint\nkube-capacity\nkube-controller-tools\nkube-linter\nkube-score\nkubebuilder\nkubecm\nkubecolor\nkubeconform\nkubectl\nkubectl-bindrole\nkubectl-convert\nkubectl-kots\nkubectl-kuttl\nkubectl-rolesum\nkubectx\nkubelogin\nkubens\nkubent\nkubeone\nkubergrunt\nkubeseal\nkubesec\nkubeshark\nkubespy\nkubeswitch\nkubeval\nkubevela\nkubie\nkustomize\nkuttl\nkwokctl\nkyverno\nlazydocker\nlazygit\nlazyjournal\nlazyssh\nldc\nlean\nlean4\nlefthook\nleiningen\nlibsql-server\nlicense-plist\nlima\nlinkerd\nliquibase\nlisette\nlitestream\nllama.cpp\nllmfit\nlnav\nlocalstack\nloki-logcli\nlongbridge-terminal\nlore\nls-lint\nlsd\nlstk\nlua\nlua-language-server\nluajit\nluau\nlychee\nmaestro\nmage\nmagika\nmago\nmailpit\nmake\nmani\nmark\nmarkdownlint-cli2\nmarksman\nmarp-cli\nmartin\nmas\nmask\nmaturin\nmaven\nmbx\nmc\nmdbook\nmdbook-linkcheck\nmelange\nmermaid-ascii\nmeson\nmicro\nmicromamba\nmicronaut\nmicrosandbox\nmiller\nmimirtool\nminify\nminikube\nminio\nminiserve\nminishift\nminisign\nmint\nmirrord\nmitmproxy\nmkcert\nmockery\nmockolo\nmold\nmole\nmongodb\nmongosh\nmoon\nmosh\nmprocs\nmpv\nmr-boxington\nmssqldef\nmuse\nmutagen\nmvnd\nmysql\nmysql-client\nmysqldef\nnancy\nnative-sdk\nnats-server\nnavi\nneko\nnelm\nneo4j\nneonctl\nneovim\nnerdctl\nnewrelic\nnewrelic-cli\nnfpm\nni\nnim\nninja\nnode\nnomad\nnomad-pack\nnono\nnotation\nnova\nnpm\nnsc\nnsh\nnu\nnub\nnubr\nnumbat\nnushell\noapi-codegen\noauth2c\noc\noci\noctosql\nodin\nodo\noh-my-pi\noh-my-posh\noha\nokta-aws\nokta-aws-cli\nokteto\nollama\nols\nom\nomnictl\nonefetch\nonyx\nop\nopa\nopam\nopenbao\nopencode\nopenfaas-cli\nopenfga\nopengrep\nopensearch-cli\nopenshift-install\nopentofu\noperator-sdk\noras\nori\normolu\norval\nosv-scanner\novermind\noxfmt\noxipng\noxker\noxlint\npack\npacker\npackslip\npandoc\npastel\npatat\npdm\npeco\nperiphery\nperl\npgroll\nphp\npi\npinact\npinniped\npint\npipectl\npipenv\npipx\npitchfork\npivnet\npixi\npkgx\npkl\nplaywright\nplease\npluto\npnpm\npocketbase\npodlet\npodman\npodman-tui\npoetry\npolaris\npopeye\npoppler\nporter\nportless\npostgres\npowerline-go\npowerpipe\npowershell\npowershell-core\npre-commit\nprek\nprettier\nprocess-compose\npromtool\nprotobuf\nprotoc\nprotoc-gen-connect-go\nprotoc-gen-go\nprotoc-gen-go-grpc\nprotoc-gen-js\nprotoc-gen-validate\nprotolint\npsqldef\npulumi\npurescript\npurty\npython\nqdns\nqsv\nquarkus\nquicktype\nqwen\nqwen-code\nracket\nrailway\nrancher\nrbac-lookup\nrclone\nrea\nrebar\nreckoner\nrecyclarr\nredis\nredpanda-connect\nreg\nregal\nregctl\nregsync\nrelease-plz\nrestate\nrestate-server\nrestatectl\nrestic\nrestish\nresvg\nreviewdog\nrevive\nreylo\nrg\nrichgo\nripgrep\nripgrep-all\nripsecrets\nrmz\nroc\nrpk\nrtk\nrtk-proxy\nruby\nruff\nrumdl\nruns-on\nrush\nrust\nrust-analyzer\nrustfs\nrustic\nrye\ns5cmd\nsaml2aws\nsampler\nsbt\nscala\nscala-cli\nscalafmt\nscaleway\nscaleway-cli\nscalingo-cli\nscarb\nsccache\nschemacrawler\nscie-pants\nscooter\nscorecard\nsd\nsemgrep\nsemver\nsentinel\nsentry\nsentry-cli\nserverless\nsetup-envtest\nsheldon\nshell2http\nshellcheck\nshellharden\nshellspec\nsherif\nshfmt\nsignadot\nsing-box\nskaffold\nskate\nskeema\nskim\nskopeo\nsloth\nslsa-verifier\nsmithy\nsnyk\nsofka\nsoft-serve\nsolidity\nsonar-scanner-cli\nsonarqube-cli\nsonobuoy\nsops\nsopstool\nsourcery\nspacectl\nspago\nspark\nspecstory\nspectral\nspicedb\nspin\nspin-framework\nspotify-downloader\nspotify-player\nspring-boot\nspruce\nsqlc\nsqlcl\nsqlite\nsqlite3def\nsshi\nsshuttle\nsst\nstack\nstarknet-foundry\nstarknet-foundry-sncast\nstarship\nstaticcheck\nsteampipe\nstep\nstern\nstripe\nstripe-cli\nstylua\nsui\nsupabase\nsuperfile\nsuperhtml\nsvgo\nsvu\nswag\nswift\nswift-package-list\nswiftformat\nswiftgen\nswiftlint\nsyft\nsyncthing\nsystemctl-tui\ntailpipe\ntailscale\ntak\ntalhelper\ntalos\ntalosctl\ntanka\ntanzu\ntaplo\ntart\ntask\ntauri-cli\ntbls\ntctl\ntealdeer\ntekton\ntekton-cli\nteleport-community\nteleport-ent\ntelepresence\ntelevision\nteller\ntemporal\nterraform\nterraform-docs\nterraform-ls\nterraform-lsp\nterraform-validator\nterraformer\nterragrunt\nterramate\nterrascan\ntf-summarize\ntfc-agent\ntfctl\ntfenv\ntflint\ntfmigrate\ntfnotify\ntfsec\ntfstate-lookup\ntfswitch\ntfupdate\ntgrep\nticker\ntigerbeetle\ntilt\ntimoni\ntiny\ntinygo\ntinymist\ntinytex\ntirith\ntlrc\ntmux\ntokei\ntombi\ntomcat\ntonnage\ntopgrade\ntraefik\ntransifex\ntrdsql\ntree-sitter\ntridentctl\ntrivy\ntrufflehog\ntrunk\ntrunk-rs\ntrzsz\ntrzsz-go\ntrzsz-ssh\ntssh\ntsuru\nttyd\ntuios\ntuist\nturbo\nturso\ntusd\ntwg\nty\ntypos\ntypst\ntypstyle\nubi\numoci\nunison\nupctl\nupdatecli\nupt\nupx\nusage\nusql\nuv\nv\nvacuum\nvale\nvals\nvault\nvcluster\nvector\nvelad\nvelero\nvendir\nvenom\nvercel\nvespa-cli\nvfox\nvhs\nvictoria-metrics\nviddy\nvim\nviteplus\nvivid\nvlang\nvp\nvscode-cli\nvultr\nvultr-cli\nwacli\nwails3\nwait-for-gh-rate-limit\nwash\nwasm-tools\nwasmer\nwasmtime\nwatchexec\nwaypoint\nweave-gitops\nwebsocat\nwerf\nwitr\nworkerd\nworkmux\nworktrunk\nwrangler\nwtfutil\nxc\nxcbeautify\nxchtmlreport\nxcodegen\nxcodes\nxcresultparser\nxcsift\nxh\nxtool\nxxh\nyamlfmt\nyamllint\nyamlscript\nyara-x\nyarn\nyazi\nyj\nyor\nyoutube-dl\nyq\nyt-dlp\nyt-dlp-nightly\nytt\nzarf\nzellij\nzephyr\nzig\nzigmod\nzizmor\nzk\nzls\nzmx\nzola\nzoxide\nzprint\nzstd"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "fmt",
+      "Assertions": [
+        {
+          "Job": "fmt",
+          "ID": "fmt",
+          "Args": [
+            "format",
+            "sample.toml",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "a80d24f6e00925ebba0d418222a7ebcd4eb68775b70e84482227ed71c6090c7c"
+              }
+            }
+          },
+          "Equal": {
+            "result": "[tasks.greet]\ndescription = \"Greet offline\"\nrun = \"echo local-task\"\n"
+          }
+        },
+        {
+          "Job": "fmt",
+          "ID": "fmt-preview",
+          "Args": [
+            "format",
+            "sample.toml",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "fmt",
+          "ID": "fmt-refuse",
+          "Args": [
+            "format",
+            "sample.toml",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "fmt",
+          "ID": "fmt-occupied",
+          "Args": [
+            "format",
+            "sample.toml",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "fmt",
+          "ID": "fmt-no-consent",
+          "Args": [
+            "format",
+            "sample.toml",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "fmt-flag-check",
+      "Assertions": [
+        {
+          "Job": "fmt-flag-check",
+          "ID": "fmt-flag-check",
+          "Args": [
+            "check",
+            "sample.toml",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+              }
+            }
+          },
+          "Equal": {
+            "result": "false"
+          }
+        },
+        {
+          "Job": "fmt-flag-check",
+          "ID": "fmt-flag-check-formatted",
+          "Args": [
+            "check",
+            "formatted.toml",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+              }
+            }
+          },
+          "Equal": {
+            "result": "true"
+          }
+        },
+        {
+          "Job": "fmt-flag-check",
+          "ID": "fmt-flag-check-preview",
+          "Args": [
+            "check",
+            "sample.toml",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "fmt-flag-check",
+          "ID": "fmt-flag-check-refuse",
+          "Args": [
+            "check",
+            "sample.toml",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "fmt-flag-check",
+          "ID": "fmt-flag-check-occupied",
+          "Args": [
+            "check",
+            "sample.toml",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "fmt-flag-check",
+          "ID": "fmt-flag-check-no-consent",
+          "Args": [
+            "check",
+            "sample.toml",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tasks-ls",
+      "Assertions": [
+        {
+          "Job": "tasks-ls",
+          "ID": "tasks-ls",
+          "Args": [
+            "tasks",
+            "list",
+            "sample.toml",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "02ea82fc6915e97fec7d45ca22842013b77c4667fa84960ab8d2093d29f0bbc5"
+              }
+            }
+          },
+          "Equal": {
+            "result": "[\"greet\"]"
+          }
+        },
+        {
+          "Job": "tasks-ls",
+          "ID": "tasks-ls-preview",
+          "Args": [
+            "tasks",
+            "list",
+            "sample.toml",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-ls",
+          "ID": "tasks-ls-refuse",
+          "Args": [
+            "tasks",
+            "list",
+            "sample.toml",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-ls",
+          "ID": "tasks-ls-occupied",
+          "Args": [
+            "tasks",
+            "list",
+            "sample.toml",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-ls",
+          "ID": "tasks-ls-no-consent",
+          "Args": [
+            "tasks",
+            "list",
+            "sample.toml",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tasks-info",
+      "Assertions": [
+        {
+          "Job": "tasks-info",
+          "ID": "tasks-info",
+          "Args": [
+            "tasks",
+            "info",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "6c3956bdab2bb8e06373e960d4652452151cb1ee16f35acc68c2bbd5c3788194"
+              }
+            }
+          },
+          "Equal": {
+            "result": "{\"name\":\"greet\",\"description\":\"Greet offline\",\"depends\":[]}"
+          }
+        },
+        {
+          "Job": "tasks-info",
+          "ID": "tasks-info-preview",
+          "Args": [
+            "tasks",
+            "info",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-info",
+          "ID": "tasks-info-refuse",
+          "Args": [
+            "tasks",
+            "info",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-info",
+          "ID": "tasks-info-occupied",
+          "Args": [
+            "tasks",
+            "info",
+            "sample.toml",
+            "greet",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-info",
+          "ID": "tasks-info-no-consent",
+          "Args": [
+            "tasks",
+            "info",
+            "sample.toml",
+            "greet",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tasks-deps",
+      "Assertions": [
+        {
+          "Job": "tasks-deps",
+          "ID": "tasks-deps",
+          "Args": [
+            "tasks",
+            "deps",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "d3d4ad10a32e6d76dd3aace7c639e1529637fef53f5d4a75510a05ba27f0c83c"
+              }
+            }
+          },
+          "Equal": {
+            "result": "greet\n"
+          }
+        },
+        {
+          "Job": "tasks-deps",
+          "ID": "tasks-deps-preview",
+          "Args": [
+            "tasks",
+            "deps",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-deps",
+          "ID": "tasks-deps-refuse",
+          "Args": [
+            "tasks",
+            "deps",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-deps",
+          "ID": "tasks-deps-occupied",
+          "Args": [
+            "tasks",
+            "deps",
+            "sample.toml",
+            "greet",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-deps",
+          "ID": "tasks-deps-no-consent",
+          "Args": [
+            "tasks",
+            "deps",
+            "sample.toml",
+            "greet",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tasks-plan",
+      "Assertions": [
+        {
+          "Job": "tasks-plan",
+          "ID": "tasks-plan",
+          "Args": [
+            "tasks",
+            "plan",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "e5e91e20220672f577b6ef23d9dd7c39f05e2a33dd48b795357d3ae4dd1d816d"
+              }
+            }
+          },
+          "Equal": {
+            "result": "greet\n  dir: .\n"
+          }
+        },
+        {
+          "Job": "tasks-plan",
+          "ID": "tasks-plan-preview",
+          "Args": [
+            "tasks",
+            "plan",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-plan",
+          "ID": "tasks-plan-refuse",
+          "Args": [
+            "tasks",
+            "plan",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-plan",
+          "ID": "tasks-plan-occupied",
+          "Args": [
+            "tasks",
+            "plan",
+            "sample.toml",
+            "greet",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-plan",
+          "ID": "tasks-plan-no-consent",
+          "Args": [
+            "tasks",
+            "plan",
+            "sample.toml",
+            "greet",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "tasks-validate",
+      "Assertions": [
+        {
+          "Job": "tasks-validate",
+          "ID": "tasks-validate",
+          "Args": [
+            "tasks",
+            "validate",
+            "sample.toml",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "01d20e13a279341c0b8b946190282b6291d07f4efeed0072eedc5011250e9201"
+              }
+            }
+          },
+          "Equal": {
+            "result": "{\"errors\":0,\"tasks_validated\":1,\"warnings\":0}"
+          }
+        },
+        {
+          "Job": "tasks-validate",
+          "ID": "tasks-validate-preview",
+          "Args": [
+            "tasks",
+            "validate",
+            "sample.toml",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-validate",
+          "ID": "tasks-validate-refuse",
+          "Args": [
+            "tasks",
+            "validate",
+            "sample.toml",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-validate",
+          "ID": "tasks-validate-occupied",
+          "Args": [
+            "tasks",
+            "validate",
+            "sample.toml",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "tasks-validate",
+          "ID": "tasks-validate-diagnostics",
+          "Args": [
+            "tasks",
+            "validate",
+            "baddep.toml",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "53472695e1cf788ed7eab1262b406dd5333c33d6c4d1e79fcb2c3f454445d1d1"
+              }
+            }
+          },
+          "Equal": {
+            "result": "{\"errors\":2,\"tasks_validated\":1,\"warnings\":0}"
+          }
+        },
+        {
+          "Job": "tasks-validate",
+          "ID": "tasks-validate-no-consent",
+          "Args": [
+            "tasks",
+            "validate",
+            "sample.toml",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "generate-task-docs",
+      "Assertions": [
+        {
+          "Job": "generate-task-docs",
+          "ID": "generate-task-docs",
+          "Args": [
+            "tasks",
+            "docs",
+            "sample.toml",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "fb96c9a0128c9f34c3732b4f51c4004569899fc7cf206c42ffaecb0b311285d6"
+              }
+            }
+          },
+          "Equal": {
+            "result": "## `greet`\n\n- **Usage:** `greet`\n\nGreet offline\n"
+          }
+        },
+        {
+          "Job": "generate-task-docs",
+          "ID": "generate-task-docs-preview",
+          "Args": [
+            "tasks",
+            "docs",
+            "sample.toml",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "generate-task-docs",
+          "ID": "generate-task-docs-refuse",
+          "Args": [
+            "tasks",
+            "docs",
+            "sample.toml",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "generate-task-docs",
+          "ID": "generate-task-docs-occupied",
+          "Args": [
+            "tasks",
+            "docs",
+            "sample.toml",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "generate-task-docs",
+          "ID": "generate-task-docs-no-consent",
+          "Args": [
+            "tasks",
+            "docs",
+            "sample.toml",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "run",
+      "Assertions": [
+        {
+          "Job": "run",
+          "ID": "run",
+          "Args": [
+            "run",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "104238c40f0192f61d937ffd99e4f53a9abec6a986280e8c4e9153f38491a5ec"
+              }
+            }
+          },
+          "Equal": {
+            "result": "local-task\n"
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-preview",
+          "Args": [
+            "run",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-refuse",
+          "Args": [
+            "run",
+            "sample.toml",
+            "greet",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-occupied",
+          "Args": [
+            "run",
+            "sample.toml",
+            "greet",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-no-consent",
+          "Args": [
+            "run",
+            "sample.toml",
+            "greet",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "ls",
+      "Assertions": [
+        {
+          "Job": "ls",
+          "ID": "ls",
+          "Args": [
+            "list",
+            "demo",
+            "demo.sh",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "0d6e3ebe95dafa10dae03c0a72cbf5fe443d00a0c92f2ef617f0634949c5d3b8"
+              }
+            }
+          },
+          "Equal": {
+            "result": "demo@local"
+          }
+        },
+        {
+          "Job": "ls",
+          "ID": "ls-preview",
+          "Args": [
+            "list",
+            "demo",
+            "demo.sh",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "ls",
+          "ID": "ls-refuse",
+          "Args": [
+            "list",
+            "demo",
+            "demo.sh",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "ls",
+          "ID": "ls-occupied",
+          "Args": [
+            "list",
+            "demo",
+            "demo.sh",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "ls",
+          "ID": "ls-no-consent",
+          "Args": [
+            "list",
+            "demo",
+            "demo.sh",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "where",
+      "Assertions": [
+        {
+          "Job": "where",
+          "ID": "where",
+          "Args": [
+            "where",
+            "demo",
+            "demo.sh",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "7a7c9a04b66ff75384ec151999e01dc4ebd7ec49ac0b32870b44575fbedef83b"
+              }
+            }
+          },
+          "Equal": {
+            "result": "demo.sh"
+          }
+        },
+        {
+          "Job": "where",
+          "ID": "where-preview",
+          "Args": [
+            "where",
+            "demo",
+            "demo.sh",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "where",
+          "ID": "where-refuse",
+          "Args": [
+            "where",
+            "demo",
+            "demo.sh",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "where",
+          "ID": "where-occupied",
+          "Args": [
+            "where",
+            "demo",
+            "demo.sh",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "where",
+          "ID": "where-no-consent",
+          "Args": [
+            "where",
+            "demo",
+            "demo.sh",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "exec",
+      "Assertions": [
+        {
+          "Job": "exec",
+          "ID": "exec",
+          "Args": [
+            "exec",
+            "demo",
+            "demo.sh",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true,
+                "SHA256": "e962435c1f6d6253c90c1c1754c6db47998b76c5711c95372cdcfb21488e8144"
+              }
+            }
+          },
+          "Equal": {
+            "result": "local-demo\n"
+          }
+        },
+        {
+          "Job": "exec",
+          "ID": "exec-preview",
+          "Args": [
+            "exec",
+            "demo",
+            "demo.sh",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "exec",
+          "ID": "exec-refuse",
+          "Args": [
+            "exec",
+            "demo",
+            "demo.sh",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "exec",
+          "ID": "exec-occupied",
+          "Args": [
+            "exec",
+            "demo",
+            "demo.sh",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "exec",
+          "ID": "exec-no-consent",
+          "Args": [
+            "exec",
+            "demo",
+            "demo.sh",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "install-into",
+      "Assertions": [
+        {
+          "Job": "install-into",
+          "ID": "install-into",
+          "Args": [
+            "install-into",
+            "demo",
+            "1.0.0",
+            "plugin",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported/bin/demo": {
+                "Exists": true,
+                "SHA256": "b7207595352ec76259e894dea38436a4cc826f1c910311900621043a58156550"
+              }
+            }
+          },
+          "Equal": {
+            "result": "exported"
+          }
+        },
+        {
+          "Job": "install-into",
+          "ID": "install-into-preview",
+          "Args": [
+            "install-into",
+            "demo",
+            "1.0.0",
+            "plugin",
+            "exported",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true
+            },
+            "Files": {
+              "exported/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "install-into",
+          "ID": "install-into-refuse",
+          "Args": [
+            "install-into",
+            "demo",
+            "1.0.0",
+            "plugin",
+            "exported",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "exported/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "install-into",
+          "ID": "install-into-occupied",
+          "Args": [
+            "install-into",
+            "demo",
+            "1.0.0",
+            "plugin",
+            "sample.toml",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "MISE_OCCUPIED",
+            "Files": {
+              "sample.toml": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "install-into",
+          "ID": "install-into-no-consent",
+          "Args": [
+            "install-into",
+            "demo",
+            "1.0.0",
+            "plugin",
+            "taken",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "taken": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "Limits": {
+    "RunSeconds": 600,
+    "AssertionSeconds": 30
+  }
+}

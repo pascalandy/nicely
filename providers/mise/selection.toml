@@ -1,0 +1,11 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "fea8bacf3895f421d3e545173e969f7a53125f72d2a93e8cc5beff85a99fa976"
+previous_sha256 = "249f5debef6c0ab278f47caa3223ccf162851d328692b8a63d79b8266305be29"
+approval = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["backends-ls", "exec", "fmt", "generate-task-docs", "install-into", "ls", "registry", "run", "tasks-deps", "tasks-info", "tasks-ls", "tasks-plan", "tasks-validate", "version", "where", "help", "fmt-flag-check"]

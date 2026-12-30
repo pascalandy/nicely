@@ -1,0 +1,26 @@
+[[facts]]
+kind = "sourced"
+statement = "mise runs tasks, formats configuration and installs tools into explicit directories. Unexposed tuning and display flags are outside the parameter inventory."
+source = "sources/help.txt"
+revision = "2026.12.16"
+read = "Recursive command help and operation flags. Three upstream home path examples use the repository placeholder."
+
+[[facts]]
+kind = "inference"
+statement = "Project configuration and local plugins may execute code. Keep state private and require explicit approval before loading either."
+
+[[experiments]]
+command = "mise install-into demo@1.0.0 exported"
+result = "Exit 0 with a local plugin. The installed bin/demo printed installed-demo."
+
+[[experiments]]
+command = "mise run greet"
+result = "Exit 0 with local-task on stdout in two isolated projects."
+
+[[experiments]]
+command = "mise fmt --check"
+result = "Exit 1 for unformatted task assignments with stderr containing Following config files are not properly formatted:"
+
+[[experiments]]
+command = "mise tasks validate --json"
+result = "With one task depending on an unknown task, mise 2026.12.16 exited 1 and reported one validated task, two errors and zero warnings on stdout."

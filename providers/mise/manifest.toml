@@ -1,0 +1,500 @@
+format_version = 1
+contract_version = 1
+domain = "mise"
+
+[programs.mise]
+version = "2026.12.16"
+install = { brew = ["brew", "install", "mise"], pacman = ["sudo", "pacman", "-S", "mise"] }
+
+[[errors]]
+code = "MISE_INVALID_INPUT"
+exit = 2
+
+[[errors]]
+code = "MISE_OCCUPIED"
+exit = 2
+
+[[commands]]
+path = "mise"
+summary = "mise.summary"
+examples = ["ncly mise version", "ncly mise tasks list mise.toml exported --dry-run"]
+
+[[commands]]
+path = "mise tasks"
+summary = "mise.tasks"
+
+[[commands]]
+path = "mise version"
+summary = "mise.command.version"
+examples = ["ncly mise version", "ncly mise version --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mise"] }
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[[commands]]
+path = "mise manual"
+summary = "mise.command.help"
+examples = ["ncly mise manual", "ncly mise manual --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mise"] }
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[[commands]]
+path = "mise backends"
+summary = "mise.command.backends-ls"
+examples = ["ncly mise backends", "ncly mise backends --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mise"] }
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[[commands]]
+path = "mise registry"
+summary = "mise.command.registry"
+examples = ["ncly mise registry", "ncly mise registry --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["mise"] }
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[[commands]]
+path = "mise format"
+summary = "mise.command.fmt"
+examples = ["ncly mise format sample.toml exported --dry-run", "ncly mise format sample.toml exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "config", required = true, summary = "mise.arg.config" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise check"
+summary = "mise.command.fmt-flag-check"
+examples = ["ncly mise check sample.toml exported --dry-run", "ncly mise check sample.toml exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "config", required = true, summary = "mise.arg.config" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise tasks list"
+summary = "mise.command.tasks-ls"
+examples = ["ncly mise tasks list sample.toml exported --dry-run", "ncly mise tasks list sample.toml exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "config", required = true, summary = "mise.arg.config" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise tasks info"
+summary = "mise.command.tasks-info"
+examples = ["ncly mise tasks info sample.toml greet exported --dry-run", "ncly mise tasks info sample.toml greet exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "config", required = true, summary = "mise.arg.config" }, { name = "task", required = true, summary = "mise.arg.task" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise tasks deps"
+summary = "mise.command.tasks-deps"
+examples = ["ncly mise tasks deps sample.toml greet exported --dry-run", "ncly mise tasks deps sample.toml greet exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "config", required = true, summary = "mise.arg.config" }, { name = "task", required = true, summary = "mise.arg.task" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise tasks plan"
+summary = "mise.command.tasks-plan"
+examples = ["ncly mise tasks plan sample.toml greet exported --dry-run", "ncly mise tasks plan sample.toml greet exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "config", required = true, summary = "mise.arg.config" }, { name = "task", required = true, summary = "mise.arg.task" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise tasks validate"
+summary = "mise.command.tasks-validate"
+examples = ["ncly mise tasks validate sample.toml exported --dry-run", "ncly mise tasks validate sample.toml exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "config", required = true, summary = "mise.arg.config" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise tasks docs"
+summary = "mise.command.generate-task-docs"
+examples = ["ncly mise tasks docs sample.toml exported --dry-run", "ncly mise tasks docs sample.toml exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "config", required = true, summary = "mise.arg.config" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise run"
+summary = "mise.command.run"
+examples = ["ncly mise run sample.toml greet exported --dry-run", "ncly mise run sample.toml greet exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "config", required = true, summary = "mise.arg.config" }, { name = "task", required = true, summary = "mise.arg.task" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise list"
+summary = "mise.command.ls"
+examples = ["ncly mise list demo demo.sh exported --dry-run", "ncly mise list demo demo.sh exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "tool", required = true, summary = "mise.arg.tool" }, { name = "program", required = true, summary = "mise.arg.program" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise where"
+summary = "mise.command.where"
+examples = ["ncly mise where demo demo.sh exported --dry-run", "ncly mise where demo demo.sh exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "tool", required = true, summary = "mise.arg.tool" }, { name = "program", required = true, summary = "mise.arg.program" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise exec"
+summary = "mise.command.exec"
+examples = ["ncly mise exec demo demo.sh exported --dry-run", "ncly mise exec demo demo.sh exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "tool", required = true, summary = "mise.arg.tool" }, { name = "program", required = true, summary = "mise.arg.program" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "mise install-into"
+summary = "mise.command.install-into"
+examples = ["ncly mise install-into demo 1.0.0 plugin exported --dry-run", "ncly mise install-into demo 1.0.0 plugin exported --force --json"]
+effects = { user_writes = true, network = false, paid = false }
+requires = { bins = ["mise"] }
+args = [{ name = "tool", required = true, summary = "mise.arg.tool" }, { name = "version", required = true, summary = "mise.arg.version" }, { name = "plugin", required = true, summary = "mise.arg.plugin" }, { name = "output", required = true, summary = "mise.arg.output" }]
+modes = { dry_run = true }
+flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
+
+[commands.result.schema]
+type = "object"
+required = ["result", "count"]
+
+[commands.result.schema.properties]
+result = { type = "string" }
+count = { type = "integer" }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["operation", "dry_run", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+operation = { type = "string" }
+dry_run = { const = true }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
