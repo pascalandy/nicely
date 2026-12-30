@@ -1,6 +1,6 @@
 {
   "Limits": {
-    "RunSeconds": 1200,
+    "RunSeconds": 1800,
     "AssertionSeconds": 90
   },
   "Fixtures": {
@@ -55,7 +55,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "2020313a20636974790a2020323a206e0a2020333a206c61"
+                "Prefix": "2020313a20636974790a2020323a206e0a2020333a206c61",
+                "SHA256": "cde05e4f025a9eb43e22c65d38c8283fb133b7ab2d43864fa611a39ba6ed4f14"
               }
             }
           }
@@ -101,7 +102,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974790a526f6d650a4c696d610a"
+                "Prefix": "636974790a526f6d650a4c696d610a",
+                "SHA256": "c1cf61133903f17d6a6d26c6a671b6bc3450fe9e3794da86ae03e194ddbe6b88"
               }
             }
           }
@@ -148,7 +150,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6e2c6c61742c6c6f6e0a332c34312c31320a312c2d31322c"
+                "Prefix": "6e2c6c61742c6c6f6e0a332c34312c31320a312c2d31322c",
+                "SHA256": "ea948666fbe93d1460be6b7cb2b330f49cc2e92df5a3337a767f5839ece09ff4"
               }
             }
           }
@@ -194,7 +197,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "612c620a312c320a"
+                "Prefix": "612c620a312c320a",
+                "SHA256": "492d5ea496056f1a6a6592241032fab764c321596317930b4fa0e1e8bc3b7470"
               }
             }
           }
@@ -239,7 +243,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "63697479096e096c6174096c6f6e0a526f6d650933093431"
+                "Prefix": "63697479096e096c6174096c6f6e0a526f6d650933093431",
+                "SHA256": "2302fb614d05d0f0475155050e3e8be2e0dd356fae47e47a1fdadf092f4fdb3e"
               }
             }
           }
@@ -284,7 +289,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974791f6e1f6c61741f6c6f6e1e526f6d651f331f3431"
+                "Prefix": "636974791f6e1f6c61741f6c6f6e1e526f6d651f331f3431",
+                "SHA256": "dace942bd853544be76322517634a6ab0daa43b812d1c05256dac15542089667"
               }
             }
           }
@@ -331,7 +337,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974792c6e2c6c61742c6c6f6e0a526f6d652c332c3431"
+                "Prefix": "636974792c6e2c6c61742c6c6f6e0a526f6d652c332c3431",
+                "SHA256": "ce213ec6d26c378a08832196a2fe088b07a680ce81a77bf0a5a0faa9d0270455"
               }
             }
           }
@@ -380,7 +387,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974792c6e2c6c61742c6c6f6e0a526f6d652c332c3431"
+                "Prefix": "636974792c6e2c6c61742c6c6f6e0a526f6d652c332c3431",
+                "SHA256": "ce213ec6d26c378a08832196a2fe088b07a680ce81a77bf0a5a0faa9d0270455"
               }
             }
           }
@@ -429,7 +437,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974792c6e2c6c61742c6c6f6e0a526f6d652c332c3431"
+                "Prefix": "636974792c6e2c6c61742c6c6f6e0a526f6d652c332c3431",
+                "SHA256": "ce213ec6d26c378a08832196a2fe088b07a680ce81a77bf0a5a0faa9d0270455"
               }
             }
           }
@@ -478,7 +487,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974792c6e2c6c61742c6c6f6e0a4c696d612c312c2d31"
+                "Prefix": "636974792c6e2c6c61742c6c6f6e0a4c696d612c312c2d31",
+                "SHA256": "418cb60b53c6e50c25f23c1357d7af921e881fcf4b2b77ceb8ad205640350c45"
               }
             }
           }
@@ -527,7 +537,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365"
+                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365",
+                "SHA256": "a7f90886fe2a91fdbf82ad4961415d3040d44c50648e4b24e86b38c6245739a6"
               }
             }
           }
@@ -576,7 +587,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365"
+                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365",
+                "SHA256": "a7f90886fe2a91fdbf82ad4961415d3040d44c50648e4b24e86b38c6245739a6"
               }
             }
           }
@@ -625,7 +637,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "69642c782c6269742c616d6f756e742c726174652c707269"
+                "Prefix": "69642c782c6269742c616d6f756e742c726174652c707269",
+                "SHA256": "9edb3ed5b564bdbe9d95c287dde97e9dd4714f4634d9159570c229533c7ca374"
               }
             }
           }
@@ -674,7 +687,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365"
+                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365",
+                "SHA256": "4c1b8cdc5196f18a0cf0ab2989be7f3ee1354c50265c2b9deba2df385693f87b"
               }
             }
           }
@@ -722,7 +736,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974792c6e2c6c61742c6c6f6e2c617265610a526f6d65"
+                "Prefix": "636974792c6e2c6c61742c6c6f6e2c617265610a526f6d65",
+                "SHA256": "9c74822a3a36e67918a11d4a938f9bb30704f475d4aa8039c9a6f97cc8bdd68c"
               }
             }
           }
@@ -769,7 +784,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "67726f75702c636974792c6e2c6c61742c6c6f6e2c617265"
+                "Prefix": "67726f75702c636974792c6e2c6c61742c6c6f6e2c617265",
+                "SHA256": "3f76af8d8790370ce6de5120e94992884263f9e80dd9db9e2c0b425f1740708c"
               }
             }
           }
@@ -816,7 +832,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6269742c616d6f756e740a302c320a312c31300a"
+                "Prefix": "6269742c616d6f756e740a302c320a312c31300a",
+                "SHA256": "2c5daba4c68d747ab9b8a9fce27311f32a743fc555da186094c1602d3b6036ac"
               }
             }
           }
@@ -863,7 +880,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6269742c616d6f756e740a312c31300a302c320a"
+                "Prefix": "6269742c616d6f756e740a312c31300a302c320a",
+                "SHA256": "1a2ba577cb1f8b4d6056d8ade062f01f4e3a83ce6c586e0449c9583dcaab850e"
               }
             }
           }
@@ -909,7 +927,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "7c20626974207c20696420207c20616d6f756e74207c2072"
+                "Prefix": "7c20626974207c20696420207c20616d6f756e74207c2072",
+                "SHA256": "af4bb771ed2221c35d852b551eed209b7612b870d4807f156027757d06ce65b2"
               }
             }
           }
@@ -954,7 +973,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "5b7b22626974223a202231222c20226964223a2022303037"
+                "Prefix": "5b7b22626974223a202231222c20226964223a2022303037",
+                "SHA256": "05b37b4c8210da5eafc24ae844a8df5b82d7af36b8cf95f91fc84f72fad3f380"
               }
             }
           }
@@ -1000,7 +1020,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "7b22303037223a207b22626974223a202231222c20226964"
+                "Prefix": "7b22303037223a207b22626974223a202231222c20226964",
+                "SHA256": "d170999b2745683cb89aa72d58c140ea32b496c658da00c50c69593788f3d739"
               }
             }
           }
@@ -1046,7 +1067,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "7b22626974223a202231222c20226964223a202230303722"
+                "Prefix": "7b22626974223a202231222c20226964223a202230303722",
+                "SHA256": "759c65452bd25cab7e61006cf9cb4a3678953a8d95afe7a128a773789b36e47b"
               }
             }
           }
@@ -1093,7 +1115,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "7b2274797065223a202246656174757265436f6c6c656374"
+                "Prefix": "7b2274797065223a202246656174757265436f6c6c656374",
+                "SHA256": "064f25705c06ac4dccd0cc0d2816751f5056ccc449313e20667999f741ff755b"
               }
             }
           }
@@ -1140,7 +1163,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365"
+                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365",
+                "SHA256": "0eea98f3ce810506c7f3db47603b14223b515b0b68c22e970aab0a4d4ed0d2f2"
               }
             }
           }
@@ -1185,7 +1209,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "53686565740a54776f0a"
+                "Prefix": "53686565740a54776f0a",
+                "SHA256": "83157c2d491f1776b27ba3ce1f491edbfcc7214f6180807456fc7d242a8762d1"
               }
             }
           }
@@ -1231,7 +1256,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974792c6e0a526f6d652c330a"
+                "Prefix": "636974792c6e0a526f6d652c330a",
+                "SHA256": "9663b64320367c32b7bfb5138062d6d71fadd454c919821a1362bbacb811161a"
               }
             }
           }
@@ -1277,7 +1303,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "5b7b22696e646578223a302c226e616d65223a2254616230"
+                "Prefix": "5b7b22696e646578223a302c226e616d65223a2254616230",
+                "SHA256": "c7848a61279b4623d5bc74ab6aa704918f95be4ca38cf88613a3f25af59c63e8"
               }
             }
           }
@@ -1317,6 +1344,14 @@
               "passed": false,
               "issues": 1
             }
+          },
+          "Equal": {
+            "diagnostics": [
+              {
+                "line": 2,
+                "message": "A quoted field ends before its closing quote."
+              }
+            ]
           }
         },
         {
@@ -1332,6 +1367,14 @@
               "passed": false,
               "issues": 1
             }
+          },
+          "Equal": {
+            "diagnostics": [
+              {
+                "line": 1,
+                "message": "Expected 2 columns, found 1 columns"
+              }
+            ]
           }
         },
         {
@@ -1347,6 +1390,14 @@
               "passed": false,
               "issues": 1
             }
+          },
+          "Equal": {
+            "diagnostics": [
+              {
+                "line": 1,
+                "message": "Empty columns named 'b'! Try: csvcut -C 2"
+              }
+            ]
           }
         },
         {
@@ -1367,7 +1418,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6120622c630a312c320a"
+                "Prefix": "6120622c630a312c320a",
+                "SHA256": "1501fba13c39011c178815034615f680162695953c827449a8cbcfe2a12124f5"
               }
             }
           }
@@ -1412,7 +1464,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "612c620a312c0a322c330a"
+                "Prefix": "612c620a312c0a322c330a",
+                "SHA256": "15610051f45650d1fdbc9f9f2a181c84cdb83492e5fb0fb963b58a5f403c0af9"
               }
             }
           }
@@ -1457,7 +1510,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "612c622c630a312c320a312c22320a33222c340a"
+                "Prefix": "612c622c630a312c320a312c22320a33222c340a",
+                "SHA256": "3cc9ac4d2090178d94d6b22d2f0055058e0ba3ec47f1a9f53e065d89af0fceab"
               }
             }
           }
@@ -1502,7 +1556,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "612c620a322c330a"
+                "Prefix": "612c620a322c330a",
+                "SHA256": "ab7f13387613eb5b4a67d57d9b12b016efe86fd64e240899dfb255463faf1f88"
               }
             }
           }
@@ -1547,7 +1602,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "5b7b22636f6c756d6e5f6964223a20312c2022636f6c756d"
+                "Prefix": "5b7b22636f6c756d6e5f6964223a20312c2022636f6c756d",
+                "SHA256": "93bb229ba89aad4488b76852056334f0efe16ba0a673416b151cb8bfc3161104"
               }
             }
           }
@@ -1592,7 +1648,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636f6c756d6e5f69642c636f6c756d6e5f6e616d652c7479"
+                "Prefix": "636f6c756d6e5f69642c636f6c756d6e5f6e616d652c7479",
+                "SHA256": "3006c0fb10e592cd0498b68a8ca2fd5cb4f0a9d44cd7378aab09217befc78777"
               }
             }
           }
@@ -1632,6 +1689,9 @@
               "bytes": 2,
               "crc32": 1283239824
             }
+          },
+          "Equal": {
+            "output": "2\n"
           }
         },
         {
@@ -1648,6 +1708,9 @@
               "bytes": 7,
               "crc32": 2449095421
             }
+          },
+          "Equal": {
+            "output": "Number\n"
           }
         },
         {
@@ -1664,6 +1727,9 @@
               "bytes": 6,
               "crc32": 327810657
             }
+          },
+          "Equal": {
+            "output": "False\n"
           }
         },
         {
@@ -1680,6 +1746,9 @@
               "bytes": 2,
               "crc32": 1283239824
             }
+          },
+          "Equal": {
+            "output": "2\n"
           }
         },
         {
@@ -1696,6 +1765,9 @@
               "bytes": 2,
               "crc32": 1283239824
             }
+          },
+          "Equal": {
+            "output": "2\n"
           }
         },
         {
@@ -1712,6 +1784,9 @@
               "bytes": 2,
               "crc32": 1733426259
             }
+          },
+          "Equal": {
+            "output": "1\n"
           }
         },
         {
@@ -1728,6 +1803,9 @@
               "bytes": 2,
               "crc32": 1432854225
             }
+          },
+          "Equal": {
+            "output": "3\n"
           }
         },
         {
@@ -1744,6 +1822,9 @@
               "bytes": 2,
               "crc32": 438700054
             }
+          },
+          "Equal": {
+            "output": "4\n"
           }
         },
         {
@@ -1760,6 +1841,9 @@
               "bytes": 2,
               "crc32": 1283239824
             }
+          },
+          "Equal": {
+            "output": "2\n"
           }
         },
         {
@@ -1776,6 +1860,9 @@
               "bytes": 2,
               "crc32": 1283239824
             }
+          },
+          "Equal": {
+            "output": "2\n"
           }
         },
         {
@@ -1792,6 +1879,9 @@
               "bytes": 6,
               "crc32": 17440374
             }
+          },
+          "Equal": {
+            "output": "1.414\n"
           }
         },
         {
@@ -1808,6 +1898,9 @@
               "bytes": 2,
               "crc32": 438700054
             }
+          },
+          "Equal": {
+            "output": "4\n"
           }
         },
         {
@@ -1824,6 +1917,9 @@
               "bytes": 2,
               "crc32": 2118831378
             }
+          },
+          "Equal": {
+            "output": "0\n"
           }
         },
         {
@@ -1840,6 +1936,9 @@
               "bytes": 19,
               "crc32": 38783786
             }
+          },
+          "Equal": {
+            "output": "{ \"3\": 1, \"1\": 1 }\n"
           }
         },
         {
@@ -1860,7 +1959,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "435245415445205441424c45206120280a09636974792056"
+                "Prefix": "435245415445205441424c45206120280a09636974792056",
+                "SHA256": "288adb1308751d2ab036bf41deb77349f8ea4cab63979b3541a6a1a873addbde"
               }
             }
           }
@@ -1906,7 +2006,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365"
+                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365",
+                "SHA256": "0eea98f3ce810506c7f3db47603b14223b515b0b68c22e970aab0a4d4ed0d2f2"
               }
             }
           }
@@ -1952,7 +2053,8 @@
             "Files": {
               "out.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "f986b66e9085eb35f9c279e0710c79afa3c09e84320edc57a83c904808356199"
               }
             }
           }
@@ -1996,7 +2098,8 @@
             "Files": {
               "out.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "1678ecf2647d69796a4757aa07103a062cf8d8ce667300859871b6b69c9acd6b"
               }
             }
           }
@@ -2041,7 +2144,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974790a4c696d610a526f6d650a"
+                "Prefix": "636974790a4c696d610a526f6d650a",
+                "SHA256": "56d73d2b703b6be37c75f48f1a95c1d0a5bdd35ccf522a74749bb7e0fda29523"
               }
             }
           }
@@ -2087,7 +2191,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974790a526f6d650a4c696d610a"
+                "Prefix": "636974790a526f6d650a4c696d610a",
+                "SHA256": "c1cf61133903f17d6a6d26c6a671b6bc3450fe9e3794da86ae03e194ddbe6b88"
               }
             }
           }
@@ -2132,7 +2237,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "69642c636974792c6e2c67656f6a736f6e2c747970652c6c"
+                "Prefix": "69642c636974792c6e2c67656f6a736f6e2c747970652c6c",
+                "SHA256": "bc9b38b6f9378b31eaa4ebd2c7bcf50de62a5a4542c9350fc8fc1b64f5e912dc"
               }
             }
           }
@@ -2178,7 +2284,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974792c69640a526f6d652c3030370a"
+                "Prefix": "636974792c69640a526f6d652c3030370a",
+                "SHA256": "31f21f414bb5e56adbd89115a6270551454e8350a21715dc3e4a6ac1f372b721"
               }
             }
           }
@@ -2225,7 +2332,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "69640a3030370a"
+                "Prefix": "69640a3030370a",
+                "SHA256": "ceadebbd05629ba2b757ea5c09fbe5f24b315ac9794867a041cd1e464856e28e"
               }
             }
           }
@@ -2272,7 +2380,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974792c6e2c6c61742c6c6f6e2c63697479322c617265"
+                "Prefix": "636974792c6e2c6c61742c6c6f6e2c63697479322c617265",
+                "SHA256": "540672c4a8c525096392ab80ae71c763dbe78b2815b0f1463a7649277f5c1d90"
               }
             }
           }
@@ -2319,7 +2428,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "435245415445205441424c45206120280a09636974792056"
+                "Prefix": "435245415445205441424c45206120280a09636974792056",
+                "SHA256": "9f1a1a28c82794a56c656edbcfb1dc01869c9cc70224722cd7685f282a6b81c3"
               }
             }
           }
@@ -2367,7 +2477,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "67726f75702c636974792c6e2c6c61742c6c6f6e2c617265"
+                "Prefix": "67726f75702c636974792c6e2c6c61742c6c6f6e2c617265",
+                "SHA256": "790ce19b180929aa18f019317ab3a8fcfcdaee3bb61d8c941768e0ebb0a85bea"
               }
             }
           }
@@ -2415,7 +2526,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6e616d653b71756f74650a22523b6f6d65223b2261222262"
+                "Prefix": "6e616d653b71756f74650a22523b6f6d65223b2261222262",
+                "SHA256": "117bd994fcdde7464cf78d09610c74a767f24c86523d820c13c9ad87a489e8bd"
               }
             }
           }
@@ -2461,7 +2573,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6c696e655f6e756d6265722c636974792c6e2c6c61742c6c"
+                "Prefix": "6c696e655f6e756d6265722c636974792c6e2c6c61742c6c",
+                "SHA256": "f6e316220a2b94afcaa5a54b68c186beb13c2d6603af4c3112d6697a96b33c1d"
               }
             }
           }
@@ -2508,7 +2621,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "636974792c6e2c6c61742c6c6f6e0a526f6d652c332c3431"
+                "Prefix": "636974792c6e2c6c61742c6c6f6e0a526f6d652c332c3431",
+                "SHA256": "ce213ec6d26c378a08832196a2fe088b07a680ce81a77bf0a5a0faa9d0270455"
               }
             }
           }
@@ -2555,7 +2669,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "526f6d652c332c34312c31320a4c696d612c312c2d31322c"
+                "Prefix": "526f6d652c332c34312c31320a4c696d612c312c2d31322c",
+                "SHA256": "bafca72249120a4894ed42d17eb32521a8c3a84864ac093df15a91c50a82501f"
               }
             }
           }
@@ -2600,7 +2715,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "efbbbf636974792c6e2c6c61742c6c6f6e0a526f6d652c33"
+                "Prefix": "efbbbf636974792c6e2c6c61742c6c6f6e0a526f6d652c33",
+                "SHA256": "61ca9c8f01a6444a6cfba30fe1b7f36e9abe5e0dccb25238b6741325912307ec"
               }
             }
           }
@@ -2648,7 +2764,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6e616d653b71756f74650a27523b6f6d65273b6122620a"
+                "Prefix": "6e616d653b71756f74650a27523b6f6d65273b6122620a",
+                "SHA256": "1c2e5c1a149c5900a8230baa8a645c717c080264be6c6d37652c585a1cf5deca"
               }
             }
           }
@@ -2674,7 +2791,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "226e616d65223b2271756f7465220a22523b6f6d65223b22"
+                "Prefix": "226e616d65223b2271756f7465220a22523b6f6d65223b22",
+                "SHA256": "75efe42746e4c082853a90e4ac8285a4e132037930c80dde2288ea424fe6fc82"
               }
             }
           }
@@ -2702,7 +2820,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6e616d653b71756f74650a52213b6f6d653b612122620a"
+                "Prefix": "6e616d653b71756f74650a52213b6f6d653b612122620a",
+                "SHA256": "21f6b7eca780fd71970068707bab5d8e995aefd35b2cd86c9808b7b876208cc7"
               }
             }
           }
@@ -2729,7 +2848,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6e616d653b71756f74650a22523b6f6d65223b612122620a"
+                "Prefix": "6e616d653b71756f74650a22523b6f6d65223b612122620a",
+                "SHA256": "015a745419c641c722db6b6d443de27d6e5937738677648e8c6d07b5c0a4ea9d"
               }
             }
           }
@@ -2755,7 +2875,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6e616d653b71756f74657c22523b6f6d65223b2261222262"
+                "Prefix": "6e616d653b71756f74657c22523b6f6d65223b2261222262",
+                "SHA256": "7d7722914a8f882ecdbee6b47b09f8e3a5fcee8f7de07091a61255f50c357ed3"
               }
             }
           }
@@ -2779,7 +2900,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "5b7b22626974223a20747275652c20226964223a20372e30"
+                "Prefix": "5b7b22626974223a20747275652c20226964223a20372e30",
+                "SHA256": "ee8a7266ec382be2f35c755bb59bf4f65fbebe7937dd0a90d8e5aa14073a72d7"
               }
             }
           }
@@ -2804,7 +2926,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365"
+                "Prefix": "6269742c69642c616d6f756e742c726174652c7072696365",
+                "SHA256": "63aac731d4aba6b246db38fcbc7e0fe855e2244796bf0faf3939d2112a3860ee"
               }
             }
           }
@@ -2828,7 +2951,8 @@
             "Files": {
               "out.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "5c8c116c1721c68e30f15e8107c0be096f0e3a9ee0079ba7d2ce4ac3d5fc1eda"
               }
             }
           }
@@ -2899,7 +3023,13 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "CONFIRMATION_REQUIRED"
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "data.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {
@@ -2913,7 +3043,13 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "CONFIRMATION_REQUIRED"
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "data.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {
@@ -2928,7 +3064,13 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "CONFIRMATION_REQUIRED"
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "b.csv": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {
@@ -2949,7 +3091,8 @@
             "Files": {
               "out.txt": {
                 "Exists": true,
-                "Prefix": "5b7b2266756c6c206e616d65223a2022736d697468206a6f"
+                "Prefix": "5b7b2266756c6c206e616d65223a2022736d697468206a6f",
+                "SHA256": "0ef62a34e6e2139a24fc3486d4f828f50d4d185e049ad11c1dd1e5e1820d24b3"
               }
             }
           }
@@ -2972,7 +3115,8 @@
             "Files": {
               "out.txt": {
                 "Exists": true,
-                "Prefix": "5b7b226b65793a2076616c7565223a2022613a2031227d5d"
+                "Prefix": "5b7b226b65793a2076616c7565223a2022613a2031227d5d",
+                "SHA256": "ec93977a6e3db4f81ec7558cb7921f0e563be0b172ccdd6740af02a0b971fc3f"
               }
             }
           }
@@ -2995,7 +3139,8 @@
             "Files": {
               "out.txt": {
                 "Exists": true,
-                "Prefix": "66756c6c206e616d652c69640a22536d6974682c204a6f68"
+                "Prefix": "66756c6c206e616d652c69640a22536d6974682c204a6f68",
+                "SHA256": "8f9c3ee5fb518a2a62f70bacc896628544f5886db73a7c21f96c47780e9d27e4"
               }
             }
           }
@@ -3019,7 +3164,8 @@
             "Files": {
               "out.txt": {
                 "Exists": true,
-                "Prefix": "66756c6c206e616d652c69640a22536d6974682c204a6f68"
+                "Prefix": "66756c6c206e616d652c69640a22536d6974682c204a6f68",
+                "SHA256": "8f9c3ee5fb518a2a62f70bacc896628544f5886db73a7c21f96c47780e9d27e4"
               }
             }
           }
@@ -3042,7 +3188,8 @@
             "Files": {
               "out.txt": {
                 "Exists": true,
-                "Prefix": "5b7b2266756c6c206e616d65223a2022536d6974682c204a"
+                "Prefix": "5b7b2266756c6c206e616d65223a2022536d6974682c204a",
+                "SHA256": "0d8f950cc5ac213884ed7db2b074862dd23793d9c9bc7087957551a357b3f63c"
               }
             }
           }
@@ -3059,6 +3206,1030 @@
           "Expected": {
             "Exit": 2,
             "Code": "CSVKIT_EMPTY"
+          }
+        },
+        {
+          "Job": "columns",
+          "ID": "columns-overwrite",
+          "Args": [
+            "columns",
+            "a.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "cut",
+          "ID": "cut-overwrite",
+          "Args": [
+            "cut",
+            "a.csv",
+            "city",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "drop",
+          "ID": "drop-overwrite",
+          "Args": [
+            "drop",
+            "a.csv",
+            "city",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "trim",
+          "ID": "trim-overwrite",
+          "Args": [
+            "trim",
+            "blank.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "asv",
+          "ID": "asv-overwrite",
+          "Args": [
+            "asv",
+            "a.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter",
+          "ID": "filter-overwrite",
+          "Args": [
+            "filter",
+            "a.csv",
+            "city",
+            "Rome",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "regex",
+          "ID": "regex-overwrite",
+          "Args": [
+            "regex",
+            "a.csv",
+            "city",
+            "^Ro",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "match-file",
+          "ID": "match-file-overwrite",
+          "Args": [
+            "match-file",
+            "a.csv",
+            "city",
+            "list.txt",
+            "--output",
+            "b.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "b.csv": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "exclude",
+          "ID": "exclude-overwrite",
+          "Args": [
+            "exclude",
+            "a.csv",
+            "city",
+            "Rome",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "join",
+          "ID": "join-overwrite",
+          "Args": [
+            "join",
+            "values.csv",
+            "join.csv",
+            "id",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "left",
+          "ID": "left-overwrite",
+          "Args": [
+            "left",
+            "values.csv",
+            "join.csv",
+            "id",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "right",
+          "ID": "right-overwrite",
+          "Args": [
+            "right",
+            "values.csv",
+            "join.csv",
+            "id",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "outer",
+          "ID": "outer-overwrite",
+          "Args": [
+            "outer",
+            "values.csv",
+            "join.csv",
+            "id",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "stack",
+          "ID": "stack-overwrite",
+          "Args": [
+            "stack",
+            "a.csv",
+            "b.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "group",
+          "ID": "group-overwrite",
+          "Args": [
+            "group",
+            "a.csv",
+            "b.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "sort",
+          "ID": "sort-overwrite",
+          "Args": [
+            "sort",
+            "order.csv",
+            "amount",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "reverse",
+          "ID": "reverse-overwrite",
+          "Args": [
+            "reverse",
+            "order.csv",
+            "amount",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "look",
+          "ID": "look-overwrite",
+          "Args": [
+            "look",
+            "values.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "json",
+          "ID": "json-overwrite",
+          "Args": [
+            "json",
+            "values.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "keyed",
+          "ID": "keyed-overwrite",
+          "Args": [
+            "keyed",
+            "values.csv",
+            "id",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "stream",
+          "ID": "stream-overwrite",
+          "Args": [
+            "stream",
+            "values.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "geojson",
+          "ID": "geojson-overwrite",
+          "Args": [
+            "geojson",
+            "a.csv",
+            "lat",
+            "lon",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "convert",
+          "ID": "convert-overwrite",
+          "Args": [
+            "convert",
+            "values.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "sheets",
+          "ID": "sheets-overwrite",
+          "Args": [
+            "sheets",
+            "book.xlsx",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "sheet",
+          "ID": "sheet-overwrite",
+          "Args": [
+            "sheet",
+            "book.xlsx",
+            "Sheet",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "workbook",
+          "ID": "workbook-overwrite",
+          "Args": [
+            "workbook",
+            "eleven.xlsx",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "normalize",
+          "ID": "normalize-overwrite",
+          "Args": [
+            "normalize",
+            "spaces.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "fill",
+          "ID": "fill-overwrite",
+          "Args": [
+            "fill",
+            "short.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-overwrite",
+          "Args": [
+            "merge",
+            "split.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "omit",
+          "ID": "omit-overwrite",
+          "Args": [
+            "omit",
+            "short.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "stats",
+          "ID": "stats-overwrite",
+          "Args": [
+            "stats",
+            "a.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "report",
+          "ID": "report-overwrite",
+          "Args": [
+            "report",
+            "a.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "schema",
+          "ID": "schema-overwrite",
+          "Args": [
+            "schema",
+            "a.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "query",
+          "ID": "query-overwrite",
+          "Args": [
+            "query",
+            "values.csv",
+            "SELECT * FROM data",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "export",
+          "ID": "export-overwrite",
+          "Args": [
+            "export",
+            "data.db",
+            "SELECT city FROM data ORDER BY city",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "ndjson",
+          "ID": "ndjson-overwrite",
+          "Args": [
+            "ndjson",
+            "records.ndjson",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "from-geojson",
+          "ID": "from-geojson-overwrite",
+          "Args": [
+            "from-geojson",
+            "points.geojson",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "fixed",
+          "ID": "fixed-overwrite",
+          "Args": [
+            "fixed",
+            "fixed.txt",
+            "width.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "from-key",
+          "ID": "from-key-overwrite",
+          "Args": [
+            "from-key",
+            "nested.json",
+            "rows",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "parallel",
+          "ID": "parallel-overwrite",
+          "Args": [
+            "parallel",
+            "a.csv",
+            "b.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "dialect",
+          "ID": "dialect-overwrite",
+          "Args": [
+            "dialect",
+            "a.csv",
+            "sqlite",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "groups",
+          "ID": "groups-overwrite",
+          "Args": [
+            "groups",
+            "a.csv",
+            "one,two",
+            "b.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "delimit",
+          "ID": "delimit-overwrite",
+          "Args": [
+            "delimit",
+            "quoting.csv",
+            ";",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "number",
+          "ID": "number-overwrite",
+          "Args": [
+            "number",
+            "a.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "any",
+          "ID": "any-overwrite",
+          "Args": [
+            "any",
+            "a.csv",
+            "city",
+            "Rome",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "headerless",
+          "ID": "headerless-overwrite",
+          "Args": [
+            "headerless",
+            "a.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "bom",
+          "ID": "bom-overwrite",
+          "Args": [
+            "bom",
+            "a.csv",
+            "--output",
+            "list.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "list.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         }
       ]

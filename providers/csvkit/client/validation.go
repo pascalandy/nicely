@@ -16,26 +16,82 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
+const (
+	CodeInput          contract.Code = "CSVKIT_INPUT"
+	CodeRegex          contract.Code = "CSVKIT_REGEX"
+	CodeKey            contract.Code = "CSVKIT_KEY"
+	CodeSQL            contract.Code = "CSVKIT_SQL"
+	CodeJSON           contract.Code = "CSVKIT_JSON"
+	CodeWorkbook       contract.Code = "CSVKIT_WORKBOOK"
+	CodeSheet          contract.Code = "CSVKIT_SHEET"
+	CodeEncoding       contract.Code = "CSVKIT_ENCODING"
+	CodeRows           contract.Code = "CSVKIT_ROWS"
+	CodeEmpty          contract.Code = "CSVKIT_EMPTY"
+	CodeColumns        contract.Code = "CSVKIT_COLUMNS"
+	CodeDatabase       contract.Code = "CSVKIT_DATABASE"
+	CodeOutputConflict contract.Code = "CSVKIT_OUTPUT_CONFLICT"
+	CodeLimit          contract.Code = "CSVKIT_LIMIT"
+)
+
 // stderr signatures and their triggering commands are in sources/errors.txt.
-var stderrRules = []struct{ pattern, code string }{
-	{"ColumnIdentifierError:", "INPUT"},
-	{"PatternError:", "REGEX"},
-	{"is not unique in the key column", "KEY"},
-	{"no such table:", "SQL"},
-	{"no such column:", "SQL"},
-	{"syntax error", "SQL"},
-	{"JSONDecodeError:", "JSON"},
-	{"BadZipFile:", "WORKBOOK"},
-	{"Worksheet ", "SHEET"},
-	{"Your file is not \"utf-8-sig\" encoded", "ENCODING"},
+var stderrRules = []struct {
+	pattern string
+	code    contract.Code
+}{
+	{"ColumnIdentifierError:", CodeInput},
+	{"need to escape, but no escapechar set", CodeInput},
+	{"must exist in the schema file", CodeInput},
+	{"Error reading schema at line ", CodeInput},
+	{"PatternError:", CodeRegex},
+	{"is not unique in the key column", CodeKey},
+	{"no such table:", CodeSQL},
+	{"no such column:", CodeSQL},
+	{"syntax error", CodeSQL},
+	{"JSONDecodeError:", CodeJSON},
+	{"BadZipFile:", CodeWorkbook},
+	{"Worksheet ", CodeSheet},
+	{"KeyError:", CodeInput},
+	{"Your file is not \"utf-8-sig\" encoded", CodeEncoding},
 }
 
-func failure(call provider.Call, code string) *contract.Outcome {
-	if code == "INPUT" {
+func failure(call provider.Call, code contract.Code) *contract.Outcome {
+	if code == CodeInput {
 		return invalid(call)
 	}
-	out := provider.Fail(call, contract.Code("CSVKIT_"+code), "csvkit.failed", "csvkit.hint."+strings.ToLower(code), nil)
+	suffix := strings.ToLower(strings.TrimPrefix(string(code), "CSVKIT_"))
+	out := provider.Fail(call, code, "csvkit.failed", "csvkit.hint."+suffix, nil)
 	return &out
+}
+
+func validDialect(v string) bool {
+	switch v {
+	case "sqlite", "mysql", "postgresql", "oracle", "mssql":
+		return true
+	default:
+		return false
+	}
+}
+
+func validGroups(v string) bool {
+	parts := strings.Split(v, ",")
+	return len(parts) == 2 && strings.TrimSpace(parts[0]) != "" && strings.TrimSpace(parts[1]) != ""
+}
+
+func validFixedSchema(path string) bool {
+	b, err := os.ReadFile(path)
+	if err != nil || !utf8.Valid(b) {
+		return false
+	}
+	rd := csv.NewReader(bytes.NewReader(bytes.TrimPrefix(b, []byte("\xef\xbb\xbf"))))
+	header, err := rd.Read()
+	if err != nil {
+		return false
+	}
+	seen := map[string]bool{}
+	for _, col := range header {
+		seen[col] = true
+	}
+	return seen["column"] && seen["start"] && seen["length"]
 }
 
 func upstream(call provider.Call, stderr []byte) *contract.Outcome {
@@ -100,17 +156,17 @@ func (r *Request) validateCSV(call provider.Call, path string) *contract.Outcome
 		return invalid(call)
 	}
 	if !utf8.Valid(b) {
-		return failure(call, "ENCODING")
+		return failure(call, CodeEncoding)
 	}
 	if len(bytes.TrimSpace(b)) == 0 {
-		return failure(call, "EMPTY")
+		return failure(call, CodeEmpty)
 	}
 	if line := openQuote(b, separator(path)); line > 0 {
 		if call.Path == "csvkit check" {
 			r.Diagnostics = []Diagnostic{{line, call.Printer.T("csvkit.unclosed", nil)}}
 			return nil
 		}
-		return failure(call, "ROWS")
+		return failure(call, CodeRows)
 	}
 	if r.Op.Program == "csvclean" {
 		return nil
@@ -131,7 +187,7 @@ func (r *Request) validateCSV(call provider.Call, path string) *contract.Outcome
 			return nil
 		}
 		if err != nil {
-			return failure(call, "ROWS")
+			return failure(call, CodeRows)
 		}
 	}
 }

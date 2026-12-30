@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/pascalandy/nicely/providers/csvkit/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
@@ -46,9 +47,10 @@ func TestInputVerdicts(t *testing.T) {
 		job, bin, content, arg string
 		code                   contract.Code
 	}{
-		{"cut", "csvcut", "id,name\n3,\"Bo", "id", "CSVKIT_ROWS"},
-		{"cut", "csvcut", "", "id", "CSVKIT_EMPTY"},
-		{"export", "sql2csv", "SQLite format 3\x00", "SELECT 1", "CSVKIT_DATABASE"},
+		{"cut", "csvcut", "id,name\n3,\"Bo", "id", client.CodeRows},
+		{"cut", "csvcut", "", "id", client.CodeEmpty},
+		{"cut", "csvcut", "a,b\n\xff\xfe,1\n", "a", client.CodeEncoding},
+		{"export", "sql2csv", "SQLite format 3\x00", "SELECT 1", client.CodeDatabase},
 	} {
 		t.Run(string(tc.code), func(t *testing.T) {
 			c, _ := fixture(t, tc.job)

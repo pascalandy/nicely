@@ -32,7 +32,7 @@ type Request struct {
 }
 
 func invalid(call provider.Call) *contract.Outcome {
-	out := provider.Fail(call, "CSVKIT_INPUT", "csvkit.error", "csvkit.hint", nil)
+	out := provider.Fail(call, CodeInput, "csvkit.error", "csvkit.hint", nil)
 	return &out
 }
 
@@ -41,9 +41,22 @@ func Runtime(call provider.Call) *contract.Outcome {
 	return &out
 }
 
+func programEnv() map[string]string {
+	return map[string]string{
+		"LC_ALL":           "C.UTF-8",
+		"PYTHONUTF8":       "1",
+		"PYTHONNOUSERSITE": "1",
+		"PYTHONPATH":       "",
+		"PYTHONSTARTUP":    "",
+		"PYTHONINSPECT":    "",
+		"PYTHONIOENCODING": "",
+		"PYTHONHOME":       "",
+	}
+}
+
 func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Request, *contract.Outcome) {
 	op := Operations[call.Path]
-	r := Request{[]Diagnostic{}, 0, op, map[string]string{}, wrap.Program{Name: op.Program, Manifest: manifest, Timeout: 45 * time.Second, OutputLimit: limit, Env: map[string]string{"LC_ALL": "C.UTF-8", "PYTHONUTF8": "1"}}}
+	r := Request{[]Diagnostic{}, 0, op, map[string]string{}, wrap.Program{Name: op.Program, Manifest: manifest, Timeout: 45 * time.Second, OutputLimit: limit, Env: programEnv()}}
 	if _, problem := wrap.Check(ctx, call, r.Program); problem != nil {
 		return r, problem
 	}
@@ -56,8 +69,20 @@ func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Request,
 			return r, invalid(call)
 		}
 		switch key {
-		case "input", "other", "list", "schema":
+		case "input", "other", "list":
 			if platform.CheckRegularInput(v) != nil {
+				return r, invalid(call)
+			}
+		case "schema":
+			if platform.CheckRegularInput(v) != nil || !validFixedSchema(v) {
+				return r, invalid(call)
+			}
+		case "dialect":
+			if !validDialect(v) {
+				return r, invalid(call)
+			}
+		case "groups":
+			if !validGroups(v) {
 				return r, invalid(call)
 			}
 		case "query":
@@ -92,7 +117,7 @@ func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Request,
 		}
 	}
 	if call.Path == "csvkit insert" || call.Path == "csvkit create" {
-		if _, problem := wrap.Check(ctx, call, wrap.Program{Name: "sql2csv", Manifest: manifest}); problem != nil {
+		if _, problem := wrap.Check(ctx, call, wrap.Program{Name: "sql2csv", Manifest: manifest, Env: r.Program.Env}); problem != nil {
 			return r, problem
 		}
 	}
@@ -124,12 +149,17 @@ func (r *Request) execute(ctx context.Context, call provider.Call) ([]byte, *con
 		if !single(r.Values["delimiter"]) {
 			return nil, invalid(call)
 		}
-		for key, opt := range map[string]string{"quote": "--out-quotechar", "quoting": "--out-quoting", "escape": "--out-escapechar", "terminator": "--out-lineterminator"} {
-			if v := call.Flags[key]; v != "" {
-				if key == "quoting" && (!single(v) || !strings.Contains("012345", v)) || key != "terminator" && !single(v) {
+		for _, flag := range []struct{ key, opt string }{
+			{"quote", "--out-quotechar"},
+			{"quoting", "--out-quoting"},
+			{"escape", "--out-escapechar"},
+			{"terminator", "--out-lineterminator"},
+		} {
+			if v := call.Flags[flag.key]; v != "" {
+				if flag.key == "quoting" && (!single(v) || !strings.Contains("012345", v)) || flag.key != "terminator" && !single(v) {
 					return nil, invalid(call)
 				}
-				p.Args = append(p.Args, opt+"="+v)
+				p.Args = append(p.Args, flag.opt+"="+v)
 			}
 		}
 		if call.Flags["no-doublequote"] == "true" {
@@ -162,11 +192,11 @@ func (r *Request) execute(ctx context.Context, call provider.Call) ([]byte, *con
 		if checking(call.Path) {
 			r.Diagnostics = diagnostics
 		} else if call.Path != "csvkit omit" {
-			return nil, failure(call, "ROWS")
+			return nil, failure(call, CodeRows)
 		}
 	}
 	if call.Path == "csvkit drop" && len(bytes.TrimSpace(capture.Bytes())) == 0 {
-		return nil, failure(call, "COLUMNS")
+		return nil, failure(call, CodeColumns)
 	}
 	return capture.Bytes(), nil
 }
@@ -185,7 +215,7 @@ func (r *Request) Read(ctx context.Context, call provider.Call) (string, *contra
 	if call.Path == "csvkit export" {
 		uri, err := readURI(r.Values["input"])
 		if err != nil {
-			return "", failure(call, "DATABASE")
+			return "", failure(call, CodeDatabase)
 		}
 		r.Values["db"] = uri
 	}
@@ -210,7 +240,7 @@ func (r *Request) Read(ctx context.Context, call provider.Call) (string, *contra
 		return "", Runtime(call)
 	}
 	if len(b) > limit && r.Values["output"] == "" {
-		return "", failure(call, "LIMIT")
+		return "", failure(call, CodeLimit)
 	}
 	return string(b), nil
 }
@@ -275,64 +305,4 @@ func valid(path, program string, b []byte) bool {
 			return errors.Is(err, io.EOF)
 		}
 	}
-}
-
-func (r Request) workbook(ctx context.Context, call provider.Call) (string, *contract.Outcome) {
-	dir, err := os.MkdirTemp("", "csvkit-")
-	if err != nil {
-		return "", Runtime(call)
-	}
-	defer func() { _ = os.RemoveAll(dir) }()
-	input := r.Values["input"]
-	ext := strings.ToLower(filepath.Ext(input))
-	if ext != ".xlsx" && ext != ".xls" {
-		return "", invalid(call)
-	}
-	r.Values["input"] = filepath.Join(dir, "book"+ext)
-	src, err := os.Open(input)
-	if err != nil {
-		return "", invalid(call)
-	}
-	defer func() { _ = src.Close() }()
-	dst, err := os.Create(r.Values["input"])
-	if err != nil {
-		return "", Runtime(call)
-	}
-	_, err = io.Copy(dst, src)
-	if closeErr := dst.Close(); err != nil || closeErr != nil {
-		return "", Runtime(call)
-	}
-	names := r
-	names.Op.Options = []string{"--names"}
-	raw, problem := names.execute(ctx, call)
-	if problem != nil {
-		return "", problem
-	}
-	labels := strings.Split(strings.TrimSuffix(string(raw), "\n"), "\n")
-	if _, problem := r.execute(ctx, call); problem != nil {
-		return "", problem
-	}
-	sheets := []Sheet{}
-	for i, label := range labels {
-		file := filepath.Join(dir, "book_"+strconv.Itoa(i)+".csv")
-		b, err := os.ReadFile(file)
-		if err != nil || !utf8.Valid(b) || label == "" {
-			return "", Runtime(call)
-		}
-		sheets = append(sheets, Sheet{i, label, string(b)})
-	}
-	b, err := json.Marshal(sheets)
-	if err != nil {
-		return "", Runtime(call)
-	}
-	if len(b) > limit && r.Values["output"] == "" {
-		return "", failure(call, "LIMIT")
-	}
-	return string(b), nil
-}
-
-type Sheet struct {
-	Index int    `json:"index"`
-	Name  string `json:"name"`
-	CSV   string `json:"csv"`
 }

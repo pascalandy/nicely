@@ -23,3 +23,8 @@ OperationalError: (sqlite3.OperationalError) near "FROM": syntax error
 [SQL: SELECT FROM a]
 (Background on this error at: https://sqlalche.me/e/20/e3q8)
 csvsql --query "SELECT FROM a" a.csv
+csvformat --out-delimiter=";" --out-no-doublequote q.csv 1 Error: need to escape, but no escapechar set
+in2csv --format fixed --schema=badschema.csv fixed.txt 1 ValueError: A column named "column" must exist in the schema file.
+in2csv --format fixed --schema=badschema2.csv fixed.txt 1 ValueError: A column named "length" must exist in the schema file.
+in2csv --format fixed --schema=badnum.csv fixed.txt 1 ValueError: Error reading schema at line 2: invalid literal for int() with base 10: 'x'
+in2csv --format json --key=missing nested.json 1 KeyError: 'missing'

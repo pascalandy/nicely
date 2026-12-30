@@ -168,3 +168,54 @@ result = "Combined the two files in input row order without matching keys. Other
 [[experiments]]
 command = "csvjson --snifflimit 0 --no-inference --blanks names.csv"
 result = "A single full name column stays intact. Without the sniff limit csvjson split the header and values on spaces. csvjoin, csvlook, csvsort, csvsql, csvstat and in2csv also support disabling sniffing. csvclean, csvcut, csvformat, csvgrep and csvstack use the default comma. A .tsv suffix selects tabs in the reader and validation. Both files of a pair must use the same delimiter. csvpy is interactive and sql2csv reads SQL."
+
+[[facts]]
+kind = "sourced"
+statement = "csvformat without an escape character on quoted input with --out-no-doublequote exits 1 with 'need to escape, but no escapechar set'. in2csv fixed schemas missing column/start/length or holding non-integer offsets exit 1 with 'must exist in the schema file' or 'Error reading schema at line '. in2csv JSON key lookups for absent keys exit 1 with 'KeyError:'."
+source = "sources/errors.txt"
+revision = "2.2.0"
+read = "csvformat --out-no-doublequote and in2csv fixed/json key probes"
+
+[[experiments]]
+command = "csvformat --out-delimiter=';' --out-no-doublequote q.csv; in2csv --format fixed --schema=badschema.csv fixed.txt; in2csv --format json --key=missing nested.json"
+result = "All three exit 1 on stderr with distinct signatures saved in sources/errors.txt; the provider maps them to CSVKIT_INPUT (exit 2) while keeping Worksheet KeyError mapped to CSVKIT_SHEET."
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Fixes locale and UTF-8 decoding in Python and csvkit."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONUTF8"
+effect = "Forces Python UTF-8 mode regardless of ambient locale."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONNOUSERSITE"
+effect = "Prevents user site-packages from shadowing system csvkit modules."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONPATH"
+effect = "Could inject or shadow Python modules loaded by csvkit."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONSTARTUP"
+effect = "Could run arbitrary startup scripts in Python subprocesses."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONINSPECT"
+effect = "Could force Python subprocesses into interactive mode on exit."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONIOENCODING"
+effect = "Could override UTF-8 stdio encoding of csvkit output."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONHOME"
+effect = "Could redirect Python standard library lookup and break csvkit."
+handling = "strip"

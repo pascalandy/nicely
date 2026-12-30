@@ -31,7 +31,7 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	path := req.Values["output"]
 	dry := call.Flags["dry-run"] == "true"
-	out, overwrite, problem := req.Destination(call, call.Flags["force"] == "true")
+	ctx, out, overwrite, problem := req.Destination(ctx, call, call.Flags["force"] == "true")
 	if path != "" {
 		if problem != nil {
 			return *problem
@@ -78,7 +78,7 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 			data["sheets"] = sheets
 		}
 		if path != "" && !dry {
-			if _, failure = client.Publish(call, out, []byte(result)); failure != nil {
+			if _, failure = client.Publish(ctx, call, out, []byte(result)); failure != nil {
 				return *failure
 			}
 			data["output"] = path

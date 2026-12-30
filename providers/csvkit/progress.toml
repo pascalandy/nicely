@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "d63ddeed90162dc47482b7610515d1d950fec3319535fab87cc01c9027ab07c7"
 
 [[jobs]]
@@ -11,9 +11,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit columns"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#columns"
 
 [[jobs]]
 id = "cut"
@@ -23,9 +23,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit cut"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#cut"
 
 [[jobs]]
 id = "drop"
@@ -35,9 +35,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit drop"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#drop"
 
 [[jobs]]
 id = "trim"
@@ -47,9 +47,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit trim"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#trim"
 
 [[jobs]]
 id = "format"
@@ -59,9 +59,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit format"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#format"
 
 [[jobs]]
 id = "asv"
@@ -71,9 +71,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit asv"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#asv"
 
 [[jobs]]
 id = "filter"
@@ -83,9 +83,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit filter"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#filter"
 
 [[jobs]]
 id = "regex"
@@ -95,9 +95,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit regex"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#regex"
 
 [[jobs]]
 id = "match-file"
@@ -107,9 +107,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit match-file"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#match-file"
 
 [[jobs]]
 id = "exclude"
@@ -119,9 +119,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit exclude"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#exclude"
 
 [[jobs]]
 id = "join"
@@ -131,9 +131,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit join"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#join"
 
 [[jobs]]
 id = "left"
@@ -143,9 +143,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit left"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#left"
 
 [[jobs]]
 id = "right"
@@ -155,9 +155,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit right"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#right"
 
 [[jobs]]
 id = "outer"
@@ -167,9 +167,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit outer"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#outer"
 
 [[jobs]]
 id = "stack"
@@ -179,9 +179,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit stack"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#stack"
 
 [[jobs]]
 id = "group"
@@ -191,9 +191,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit group"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#group"
 
 [[jobs]]
 id = "sort"
@@ -203,9 +203,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit sort"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#sort"
 
 [[jobs]]
 id = "reverse"
@@ -215,9 +215,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit reverse"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#reverse"
 
 [[jobs]]
 id = "look"
@@ -227,9 +227,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit look"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#look"
 
 [[jobs]]
 id = "json"
@@ -239,9 +239,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit json"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#json"
 
 [[jobs]]
 id = "keyed"
@@ -251,9 +251,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit keyed"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#keyed"
 
 [[jobs]]
 id = "stream"
@@ -263,9 +263,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit stream"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#stream"
 
 [[jobs]]
 id = "geojson"
@@ -275,9 +275,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit geojson"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#geojson"
 
 [[jobs]]
 id = "convert"
@@ -287,9 +287,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit convert"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#convert"
 
 [[jobs]]
 id = "sheets"
@@ -299,9 +299,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit sheets"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#sheets"
 
 [[jobs]]
 id = "sheet"
@@ -311,9 +311,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit sheet"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#sheet"
 
 [[jobs]]
 id = "workbook"
@@ -323,9 +323,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit workbook"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#workbook"
 
 [[jobs]]
 id = "check"
@@ -335,9 +335,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit check"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#check"
 
 [[jobs]]
 id = "length"
@@ -347,9 +347,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit length"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#length"
 
 [[jobs]]
 id = "empty"
@@ -359,9 +359,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit empty"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#empty"
 
 [[jobs]]
 id = "normalize"
@@ -371,9 +371,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit normalize"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#normalize"
 
 [[jobs]]
 id = "fill"
@@ -383,9 +383,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit fill"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#fill"
 
 [[jobs]]
 id = "merge"
@@ -395,9 +395,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit merge"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#merge"
 
 [[jobs]]
 id = "omit"
@@ -407,9 +407,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit omit"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#omit"
 
 [[jobs]]
 id = "stats"
@@ -419,9 +419,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit stats"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#stats"
 
 [[jobs]]
 id = "report"
@@ -431,9 +431,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit report"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#report"
 
 [[jobs]]
 id = "count"
@@ -443,9 +443,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit count"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#count"
 
 [[jobs]]
 id = "type"
@@ -455,9 +455,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit type"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#type"
 
 [[jobs]]
 id = "nulls"
@@ -467,9 +467,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit nulls"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#nulls"
 
 [[jobs]]
 id = "non-nulls"
@@ -479,9 +479,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit non-nulls"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#non-nulls"
 
 [[jobs]]
 id = "unique"
@@ -491,9 +491,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit unique"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#unique"
 
 [[jobs]]
 id = "min"
@@ -503,9 +503,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit min"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#min"
 
 [[jobs]]
 id = "max"
@@ -515,9 +515,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit max"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#max"
 
 [[jobs]]
 id = "sum"
@@ -527,9 +527,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit sum"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#sum"
 
 [[jobs]]
 id = "mean"
@@ -539,9 +539,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit mean"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#mean"
 
 [[jobs]]
 id = "median"
@@ -551,9 +551,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit median"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#median"
 
 [[jobs]]
 id = "stdev"
@@ -563,9 +563,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit stdev"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#stdev"
 
 [[jobs]]
 id = "len"
@@ -575,9 +575,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit len"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#len"
 
 [[jobs]]
 id = "max-precision"
@@ -587,9 +587,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit max-precision"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#max-precision"
 
 [[jobs]]
 id = "freq"
@@ -599,9 +599,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit freq"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#freq"
 
 [[jobs]]
 id = "schema"
@@ -611,9 +611,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit schema"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#schema"
 
 [[jobs]]
 id = "query"
@@ -623,9 +623,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit query"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#query"
 
 [[jobs]]
 id = "create"
@@ -635,9 +635,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit create"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#create"
 
 [[jobs]]
 id = "insert"
@@ -647,9 +647,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit insert"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#insert"
 
 [[jobs]]
 id = "export"
@@ -659,9 +659,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit export"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#export"
 
 [[jobs]]
 id = "csvsql-server"
@@ -911,9 +911,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit ndjson"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#ndjson"
 
 [[jobs]]
 id = "from-geojson"
@@ -923,9 +923,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit from-geojson"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#from-geojson"
 
 [[jobs]]
 id = "fixed"
@@ -935,9 +935,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit fixed"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#fixed"
 
 [[jobs]]
 id = "from-key"
@@ -947,9 +947,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit from-key"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#from-key"
 
 [[jobs]]
 id = "parallel"
@@ -959,9 +959,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit parallel"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#parallel"
 
 [[jobs]]
 id = "dialect"
@@ -971,9 +971,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit dialect"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#dialect"
 
 [[jobs]]
 id = "groups"
@@ -983,9 +983,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit groups"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#groups"
 
 [[jobs]]
 id = "delimit"
@@ -995,9 +995,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit delimit"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#delimit"
 
 [[jobs]]
 id = "number"
@@ -1007,9 +1007,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit number"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#number"
 
 [[jobs]]
 id = "any"
@@ -1019,9 +1019,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit any"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#any"
 
 [[jobs]]
 id = "headerless"
@@ -1031,9 +1031,9 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit headerless"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#headerless"
 
 [[jobs]]
 id = "bom"
@@ -1043,6 +1043,6 @@ status = "tested"
 class = "command"
 wave = 1
 command = "csvkit bom"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.2.0"
-evidence = "providers/csvkit/live.json"
+evidence = "live.json#bom"

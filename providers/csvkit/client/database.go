@@ -19,23 +19,31 @@ import (
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
-func (r Request) Destination(call provider.Call, force bool) (platform.FileOutput, bool, *contract.Outcome) {
+func (r Request) Destination(ctx context.Context, call provider.Call, force bool) (context.Context, platform.FileOutput, bool, *contract.Outcome) {
 	path := r.Values["output"]
 	out := platform.FileOutput{Path: path, Replace: force}
+	if path == "" {
+		return ctx, out, false, nil
+	}
 	for _, k := range []string{"input", "other", "list", "schema"} {
 		if platform.CheckDistinctPaths(r.Values[k], path) != nil {
-			return out, false, invalid(call)
+			return ctx, out, false, invalid(call)
 		}
 	}
 	err := out.Check()
-	if errors.Is(err, fs.ErrExist) {
-		return out, true, nil
+	if err != nil && !errors.Is(err, fs.ErrExist) {
+		return ctx, out, false, invalid(call)
 	}
+	overwrite := errors.Is(err, fs.ErrExist)
+	if !overwrite {
+		_, err = os.Lstat(path)
+		overwrite = err == nil
+	}
+	ctx, err = platform.PrepareOutputs(ctx, []string{path})
 	if err != nil {
-		return out, false, invalid(call)
+		return ctx, out, false, invalid(call)
 	}
-	_, err = os.Lstat(path)
-	return out, err == nil, nil
+	return ctx, out, overwrite, nil
 }
 
 // Resolve symlinks before cleaning parent components. Encode SQLite URI characters
@@ -91,7 +99,7 @@ func (r Request) Database(ctx context.Context, call provider.Call, out platform.
 		return result, 0, Runtime(call)
 	}
 	query := "SELECT count(*), (SELECT count(*) FROM sqlite_master WHERE type='table'), (SELECT count(*) FROM pragma_table_info('data') WHERE type LIKE 'VARCHAR%') FROM data"
-	p := wrap.Program{Name: "sql2csv", Manifest: r.Program.Manifest, Timeout: r.Program.Timeout, Args: []string{"--db", uri, "--query", query}}
+	p := wrap.Program{Name: "sql2csv", Manifest: r.Program.Manifest, Timeout: r.Program.Timeout, Env: r.Program.Env, Args: []string{"--db", uri, "--query", query}}
 	end, problem := wrap.Exec(ctx, call, p)
 	if problem != nil {
 		return result, 0, problem
@@ -116,13 +124,13 @@ func (r Request) Database(ctx context.Context, call provider.Call, out platform.
 	if err != nil {
 		return result, 0, Runtime(call)
 	}
-	n, problem := Publish(call, out, data)
+	n, problem := Publish(ctx, call, out, data)
 	return result, n, problem
 }
 
 // Publish verifies every byte against the validated result before the rename.
-func Publish(call provider.Call, out platform.FileOutput, data []byte) (int64, *contract.Outcome) {
-	n, err := out.Publish(func(stage string) error { return os.WriteFile(stage, data, 0o600) }, func(src io.Reader) error {
+func Publish(ctx context.Context, call provider.Call, out platform.FileOutput, data []byte) (int64, *contract.Outcome) {
+	n, err := out.PublishContext(ctx, func(stage string) error { return os.WriteFile(stage, data, 0o600) }, func(src io.Reader) error {
 		got, err := io.ReadAll(src)
 		if err != nil || !bytes.Equal(data, got) {
 			return fs.ErrInvalid
@@ -140,7 +148,7 @@ func publicationError(call provider.Call, err error) *contract.Outcome {
 		p := provider.Fail(call, contract.ConfirmationRequired, "csvkit.occupied", "csvkit.replace", nil)
 		return &p
 	case errors.Is(err, platform.ErrOutputChanged):
-		return failure(call, "OUTPUT_CONFLICT")
+		return failure(call, CodeOutputConflict)
 	default:
 		return Runtime(call)
 	}

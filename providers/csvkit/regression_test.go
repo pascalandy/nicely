@@ -7,6 +7,7 @@ import (
 	"syscall"
 	"testing"
 
+	"github.com/pascalandy/nicely/providers/csvkit/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
@@ -57,7 +58,7 @@ printf 'city\nRome\n'`)
 		t.Fatal(err)
 	}
 	c.Flags = map[string]string{"output": "missing/../bad.csv"}
-	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "CSVKIT_INPUT", Exit: 2}, root)
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: client.CodeInput, Exit: 2}, root)
 }
 
 func TestTruncatedSuccessAndRace(t *testing.T) {
@@ -89,7 +90,7 @@ func TestQueryRule(t *testing.T) {
 	fake(t, "csvsql", "exit 1")
 	for _, sql := range []string{"DROP TABLE data", "SELECT 1; SELECT 2", "values (1)"} {
 		c.Args = []string{c.Args[0], sql}
-		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "CSVKIT_INPUT", Exit: 2}, filepath.Dir(c.Args[0]))
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: client.CodeInput, Exit: 2}, filepath.Dir(c.Args[0]))
 	}
 }
 
@@ -101,7 +102,7 @@ func TestDocumentLimit(t *testing.T) {
 		t.Fatal(err)
 	}
 	fake(t, "csvcut", "exec /bin/cat '"+path+"'")
-	if got := r.Decide(handle(t.Context(), c)); got.Lead != "CSVKIT_LIMIT" {
+	if got := r.Decide(handle(t.Context(), c)); got.Lead != client.CodeLimit || got.Exit != 2 {
 		t.Fatal(got)
 	}
 	dest := path + ".out"
@@ -125,11 +126,24 @@ func TestEmptyPathBothModes(t *testing.T) {
 func TestDiagnosticRules(t *testing.T) {
 	c, r := fixture(t, "cut")
 	c.Args = append(c.Args, "city")
-	for pattern, code := range map[string]string{
-		"ColumnIdentifierError:": "INPUT", "PatternError:": "REGEX", "is not unique in the key column": "KEY", "no such table:": "SQL", "no such column:": "SQL", "syntax error": "SQL", "JSONDecodeError:": "JSON", "BadZipFile:": "WORKBOOK", "Worksheet missing": "SHEET", `Your file is not "utf-8-sig" encoded`: "ENCODING",
+	for pattern, code := range map[string]contract.Code{
+		"ColumnIdentifierError:":                client.CodeInput,
+		"need to escape, but no escapechar set": client.CodeInput,
+		"must exist in the schema file":         client.CodeInput,
+		"Error reading schema at line 2: bad":   client.CodeInput,
+		"KeyError: missing":                     client.CodeInput,
+		"PatternError:":                         client.CodeRegex,
+		"is not unique in the key column":       client.CodeKey,
+		"no such table:":                        client.CodeSQL,
+		"no such column:":                       client.CodeSQL,
+		"syntax error":                          client.CodeSQL,
+		"JSONDecodeError:":                      client.CodeJSON,
+		"BadZipFile:":                           client.CodeWorkbook,
+		"KeyError: Worksheet absent":            client.CodeSheet,
+		`Your file is not "utf-8-sig" encoded`:  client.CodeEncoding,
 	} {
 		fake(t, "csvcut", "echo '"+pattern+"' >&2; exit 1")
-		if got := r.Decide(handle(t.Context(), c)); got.Lead != contract.Code("CSVKIT_"+code) || got.Exit != 2 {
+		if got := r.Decide(handle(t.Context(), c)); got.Lead != code || got.Exit != 2 {
 			t.Fatal(pattern, got)
 		}
 	}
@@ -161,7 +175,7 @@ func TestDropAll(t *testing.T) {
 	c, r := fixture(t, "drop")
 	c.Args = append(c.Args, "1")
 	fake(t, "csvcut", `printf '\n\n'`)
-	if got := r.Decide(handle(t.Context(), c)); got.Lead != "CSVKIT_COLUMNS" || got.Exit != 2 {
+	if got := r.Decide(handle(t.Context(), c)); got.Lead != client.CodeColumns || got.Exit != 2 {
 		t.Fatal(got)
 	}
 }

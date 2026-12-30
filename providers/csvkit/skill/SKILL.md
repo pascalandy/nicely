@@ -9,7 +9,7 @@ Use csvkit 2.2.0 with local files. Use UTF-8 files with a header. A .tsv extensi
 
 Inline documents are limited to 8 MiB. Pass --output for larger results. Dry-run first and use --force only to replace an existing file. Checks return passed and diagnostics. Workbook sheets are in index order. Close database writers and checkpoint journals before export.
 
-With --output, output names the saved document. Workbook files contain the ordered list of index, name and csv values. Without --output, sheets holds that list directly. The delimit command supports quote, quoting, escape, no-doublequote and terminator options.
+With --output, output names the saved document. Workbook files contain the ordered list of index, name and csv values. Without --output, sheets holds that list directly. The delimit command supports quote, quoting, escape, no-doublequote and terminator options. Run `ncly describe csvkit cut --json` to inspect exact flags and result schemas for a command.
 
 - Use `ncly csvkit columns` to list column names and indices
 - Use `ncly csvkit cut` to keep columns in the given order

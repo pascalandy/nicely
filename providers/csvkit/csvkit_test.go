@@ -9,6 +9,7 @@ import (
 	"syscall"
 	"testing"
 
+	"github.com/pascalandy/nicely/providers/csvkit/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -72,7 +73,7 @@ func TestInvalidInput(t *testing.T) {
 	c, _ := fixture(t, "insert")
 	fake(t, "csvsql", "exit 1")
 	c.Args = append(c.Args, c.Args[0])
-	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "CSVKIT_INPUT", Exit: 2}, filepath.Dir(c.Args[0]))
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: client.CodeInput, Exit: 2}, filepath.Dir(c.Args[0]))
 }
 
 func TestOccupied(t *testing.T) {

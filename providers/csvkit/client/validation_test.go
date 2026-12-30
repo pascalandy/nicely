@@ -63,7 +63,7 @@ func TestSQLitePathsAndJournals(t *testing.T) {
 }
 
 func TestPublicationErrors(t *testing.T) {
-	for err, want := range map[error]contract.Code{fs.ErrExist: contract.ConfirmationRequired, platform.ErrOutputChanged: "CSVKIT_OUTPUT_CONFLICT"} {
+	for err, want := range map[error]contract.Code{fs.ErrExist: contract.ConfirmationRequired, platform.ErrOutputChanged: CodeOutputConflict} {
 		got := publicationError(provider.Call{}, err)
 		if got.Errors[0].Code != want {
 			t.Fatal(got)
