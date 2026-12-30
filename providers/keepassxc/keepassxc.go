@@ -54,7 +54,7 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	data := fields{"Path": provider.Display(path)}
 	if call.Flags["dry-run"] == "true" {
-		pending := append(provider.PendingWrite(call.Printer, false), provider.PendingCheck{ID: "keepassxc.verify", Message: call.Printer.T("keepassxc.pending")})
+		pending := provider.PendingWriteWith(call.Printer, false, provider.PendingCheck{ID: "keepassxc.verify", Message: call.Printer.T("keepassxc.pending")})
 		provider.PrintLine(call, call.Printer.T("keepassxc.plan", data))
 		return contract.Outcome{Data: fields{"dry_run": true, "output": path, "pending_checks": pending}}
 	}

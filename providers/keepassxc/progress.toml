@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "2a1030a9e3923dc4dcb894f1a89f9f9c70d86750d9977492ec7f1edfe96273a2"
 
 [[jobs]]
@@ -11,9 +11,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc db-create"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:34"
+evidence = "live.json#db-create"
 
 [[jobs]]
 id = "db-edit"
@@ -23,9 +23,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc db-edit"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:102"
+evidence = "live.json#db-edit"
 
 [[jobs]]
 id = "db-info"
@@ -35,9 +35,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc db-info"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:176"
+evidence = "live.json#db-info"
 
 [[jobs]]
 id = "ls"
@@ -47,9 +47,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc ls"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:207"
+evidence = "live.json#ls"
 
 [[jobs]]
 id = "search"
@@ -59,9 +59,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc search"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:238"
+evidence = "live.json#search"
 
 [[jobs]]
 id = "show"
@@ -71,9 +71,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc show"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:271"
+evidence = "live.json#show"
 
 [[jobs]]
 id = "show-attachments"
@@ -83,9 +83,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc show-attachments"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:307"
+evidence = "live.json#show-attachments"
 
 [[jobs]]
 id = "show-totp"
@@ -95,9 +95,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc show-totp"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:340"
+evidence = "live.json#show-totp"
 
 [[jobs]]
 id = "add"
@@ -107,9 +107,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc add"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:373"
+evidence = "live.json#add"
 
 [[jobs]]
 id = "edit"
@@ -119,9 +119,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc edit"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:447"
+evidence = "live.json#edit"
 
 [[jobs]]
 id = "mv"
@@ -131,9 +131,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc mv"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:524"
+evidence = "live.json#mv"
 
 [[jobs]]
 id = "mkdir"
@@ -143,9 +143,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc mkdir"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:601"
+evidence = "live.json#mkdir"
 
 [[jobs]]
 id = "rm"
@@ -155,9 +155,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc rm"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:675"
+evidence = "live.json#rm"
 
 [[jobs]]
 id = "rmdir"
@@ -167,9 +167,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc rmdir"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:749"
+evidence = "live.json#rmdir"
 
 [[jobs]]
 id = "attachment-import"
@@ -179,9 +179,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc attachment-import"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:823"
+evidence = "live.json#attachment-import"
 
 [[jobs]]
 id = "attachment-export"
@@ -191,9 +191,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc attachment-export"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:930"
+evidence = "live.json#attachment-export"
 
 [[jobs]]
 id = "attachment-rm"
@@ -203,9 +203,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc attachment-rm"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1005"
+evidence = "live.json#attachment-rm"
 
 [[jobs]]
 id = "merge"
@@ -215,9 +215,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc merge"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1082"
+evidence = "live.json#merge"
 
 [[jobs]]
 id = "merge-preview"
@@ -227,9 +227,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc merge-preview"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1156"
+evidence = "live.json#merge-preview"
 
 [[jobs]]
 id = "export-xml"
@@ -239,9 +239,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc export-xml"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1189"
+evidence = "live.json#export-xml"
 
 [[jobs]]
 id = "export-csv"
@@ -251,9 +251,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc export-csv"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1260"
+evidence = "live.json#export-csv"
 
 [[jobs]]
 id = "export-html"
@@ -263,9 +263,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc export-html"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1328"
+evidence = "live.json#export-html"
 
 [[jobs]]
 id = "import"
@@ -275,9 +275,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc import"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1396"
+evidence = "live.json#import"
 
 [[jobs]]
 id = "generate"
@@ -287,9 +287,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc generate"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1467"
+evidence = "live.json#generate"
 
 [[jobs]]
 id = "diceware"
@@ -299,9 +299,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc diceware"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1480"
+evidence = "live.json#diceware"
 
 [[jobs]]
 id = "estimate"
@@ -311,9 +311,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "keepassxc estimate"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "2.8.0"
-evidence = "providers/keepassxc/live.json:1493"
+evidence = "live.json#estimate"
 
 [[jobs]]
 id = "open"

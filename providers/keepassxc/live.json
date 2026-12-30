@@ -217,6 +217,9 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "value": "Test\nGroup/\nGroup/[empty]"
           }
         },
         {
@@ -249,6 +252,9 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "value": "/Test"
           }
         },
         {
@@ -284,6 +290,9 @@
               "count": 1,
               "characters": 4
             }
+          },
+          "Equal": {
+            "value": "Test"
           }
         },
         {
@@ -318,6 +327,9 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "value": "note (5 B)"
           }
         },
         {
@@ -943,7 +955,8 @@
             "Files": {
               "result.txt": {
                 "Exists": true,
-                "Prefix": "00ff800a0d"
+                "Prefix": "00ff800a0d",
+                "SHA256": "037e68ac6512d2c57a0d7247a76b3ab486a7f7e9c05ea50cae197782c80b63d4"
               }
             },
             "Fields": {
@@ -1167,6 +1180,9 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "value": "\tAdded: '/Passwords'/'Other' [{34db96db-59b6-4eb5-95f6-2199d7dba4d1}]\nDatabase was not modified by merge operation."
           }
         },
         {
@@ -1271,7 +1287,8 @@
             "Files": {
               "result.csv": {
                 "Exists": true,
-                "Prefix": "2247726f757022"
+                "Prefix": "2247726f757022",
+                "SHA256": "9a28e3b66ee0af7763fe34d0651748d345f9737754e9098f4db2f6a5cc2c31af"
               }
             },
             "Fields": {
@@ -1339,7 +1356,8 @@
             "Files": {
               "result.html": {
                 "Exists": true,
-                "Prefix": "3c68746d6c3e"
+                "Prefix": "3c68746d6c3e",
+                "SHA256": "b545fefdfa293994db5e2a927a13989e2c474b131ca09df092f9c93dc81cc29f"
               }
             },
             "Fields": {
@@ -1502,6 +1520,9 @@
             "Fields": {
               "count": 7
             }
+          },
+          "Equal": {
+            "value": "Length 7\tEntropy 17.025\tLog10 5.125"
           }
         },
         {
@@ -1534,6 +1555,9 @@
             "Fields": {
               "characters": 32
             }
+          },
+          "Equal": {
+            "value": "uQWkq45ZjhLLZDFdPpM5rA9kp4SKgzY9"
           }
         },
         {
@@ -2287,7 +2311,8 @@
             "Files": {
               "out.bin": {
                 "Exists": true,
-                "Prefix": "66696c650a"
+                "Prefix": "66696c650a",
+                "SHA256": "8b911a8716b94442f9ca3dff20584048536e4c2f47b8b5bb9096cbd43c3432d5"
               }
             }
           }
@@ -2312,7 +2337,8 @@
             "Files": {
               "out.bin": {
                 "Exists": true,
-                "Prefix": "66696c650a"
+                "Prefix": "66696c650a",
+                "SHA256": "8b911a8716b94442f9ca3dff20584048536e4c2f47b8b5bb9096cbd43c3432d5"
               }
             }
           }
@@ -2333,6 +2359,9 @@
               "count": 1,
               "characters": 7
             }
+          },
+          "Equal": {
+            "value": "f (5 B)"
           }
         },
         {
@@ -2368,6 +2397,9 @@
             "Fields": {
               "characters": 12
             }
+          },
+          "Equal": {
+            "value": "Work/Sub/Dup"
           }
         },
         {
@@ -2386,6 +2418,9 @@
             "Fields": {
               "characters": 4
             }
+          },
+          "Equal": {
+            "value": "root"
           }
         },
         {

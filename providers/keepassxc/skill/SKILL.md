@@ -7,6 +7,7 @@ description: Manage a local KeePassXC database, change entries and attachments, 
 
 No account or payment is needed. Supply a private single-line password file. Never put a password in an argument.
 Treat exports, generated credentials and entry attributes as secrets. Keep them out of logs and conversations.
+Run `ncly describe keepassxc <command> --json` to inspect flags and result schemas for a command.
 
 - Use `db-create` for an empty database, `db-info` for counts and settings, or `db-edit` to change its password
 - Use `ls` to browse, `search` to find an entry and `show` for one attribute, including protected values
