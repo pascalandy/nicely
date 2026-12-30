@@ -93,6 +93,11 @@ func TestPNMAndPNGMediaRefusals(t *testing.T) {
 		{"trailing-pgm", pgm + "x"},
 		{"concat-pam", pam + pam},
 		{"trailing-pam", pam + "x"},
+		{"pam-ws-short-raster", "P7\nWIDTH  2\nHEIGHT\t2\nDEPTH 3 \nMAXVAL 255 \nTUPLTYPE RGB\nENDHDR\nabcdefghijk"},
+		{"pam-ws-extra-raster", "P7\nWIDTH  2\nHEIGHT\t2\nDEPTH 3 \nMAXVAL 255 \nTUPLTYPE RGB\nENDHDR\nabcdefghijklx"},
+		{"pam-tupltype-multi-space", "P7\nWIDTH 2\nHEIGHT 2\nDEPTH 3\nMAXVAL 255\nTUPLTYPE  RGB\nENDHDR\nabcdefghijkl"},
+		{"pam-tupltype-trailing-space", "P7\nWIDTH 2\nHEIGHT 2\nDEPTH 3\nMAXVAL 255\nTUPLTYPE RGB \nENDHDR\nabcdefghijkl"},
+		{"pam-tupltype-tab", "P7\nWIDTH 2\nHEIGHT 2\nDEPTH 3\nMAXVAL 255\nTUPLTYPE\tRGB\nENDHDR\nabcdefghijkl"},
 		{"trailing-png", string(rawPNG) + "extra"},
 		{"concat-png", string(rawPNG) + string(rawPNG)},
 	}
@@ -127,6 +132,10 @@ if [ "$1" = -o ]; then /bin/cp '` + validWebP + `' "$2"; fi
 		{"p7-grayscale-alpha", "P7\nWIDTH 2\nHEIGHT 2\nDEPTH 2\nMAXVAL 255\nTUPLTYPE GRAYSCALE_ALPHA\nENDHDR\n12345678"},
 		{"p7-rgb", "P7\nWIDTH 2\nHEIGHT 2\nDEPTH 3\nMAXVAL 255\nTUPLTYPE RGB\nENDHDR\nabcdefghijkl"},
 		{"p7-rgb-alpha", "P7\nWIDTH 2\nHEIGHT 2\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n" + strings.Repeat("a", 16)},
+		{"p7-width-multi-space", "P7\nWIDTH  2\nHEIGHT 2\nDEPTH 3\nMAXVAL 255\nTUPLTYPE RGB\nENDHDR\nabcdefghijkl"},
+		{"p7-width-tab", "P7\nWIDTH\t2\nHEIGHT 2\nDEPTH 3\nMAXVAL 255\nTUPLTYPE RGB\nENDHDR\nabcdefghijkl"},
+		{"p7-width-trailing-space", "P7\nWIDTH 2 \nHEIGHT 2\nDEPTH 3\nMAXVAL 255\nTUPLTYPE RGB\nENDHDR\nabcdefghijkl"},
+		{"p7-mixed-field-whitespace", "P7\nWIDTH  2\nHEIGHT\t2\nDEPTH 3 \nMAXVAL 255 \nTUPLTYPE RGB\nENDHDR\nabcdefghijkl"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			in := writeFile(t, filepath.Join(dir, tc.name+".pnm"), tc.data)

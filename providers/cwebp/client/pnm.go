@@ -78,46 +78,47 @@ func checkP7(r *bufio.Reader, pos *int64, size int64) error {
 		if line == "ENDHDR" {
 			break
 		}
-		body, _, hasComment := strings.Cut(line, "#")
-		body = strings.TrimSuffix(body, "\r")
-		if hasComment {
-			body = strings.TrimRight(body, " \t")
-		}
-		key, val, ok := strings.Cut(body, " ")
-		if !ok {
-			return errInvalidPNM
-		}
-		switch key {
-		case "WIDTH":
-			n, ok := parsePNMInt(val, 1, maxPNMDimension)
-			if hasW || !ok {
-				return errInvalidPNM
-			}
-			width, hasW = n, true
-		case "HEIGHT":
-			n, ok := parsePNMInt(val, 1, maxPNMDimension)
-			if hasH || !ok {
-				return errInvalidPNM
-			}
-			height, hasH = n, true
-		case "DEPTH":
-			n, ok := parsePNMInt(val, 1, 4)
-			if hasD || !ok {
-				return errInvalidPNM
-			}
-			depth, hasD = n, true
-		case "MAXVAL":
-			n, ok := parsePNMInt(val, 1, maxPNMVal)
-			if hasM || !ok {
-				return errInvalidPNM
-			}
-			maxval, hasM = n, true
-		case "TUPLTYPE":
+		if val, ok := strings.CutPrefix(line, "TUPLTYPE "); ok {
 			d := pamTupleDepth(val)
 			if d == 0 || (tuplDepth != 0 && tuplDepth != d) {
 				return errInvalidPNM
 			}
 			tuplDepth = d
+			continue
+		}
+		if line[0] < 'A' || line[0] > 'Z' {
+			return errInvalidPNM
+		}
+		body, _, _ := strings.Cut(line, "#")
+		fields := strings.FieldsFunc(body, isPNMSpace)
+		if len(fields) != 2 {
+			return errInvalidPNM
+		}
+		switch fields[0] {
+		case "WIDTH":
+			n, ok := parsePNMInt(fields[1], 1, maxPNMDimension)
+			if hasW || !ok {
+				return errInvalidPNM
+			}
+			width, hasW = n, true
+		case "HEIGHT":
+			n, ok := parsePNMInt(fields[1], 1, maxPNMDimension)
+			if hasH || !ok {
+				return errInvalidPNM
+			}
+			height, hasH = n, true
+		case "DEPTH":
+			n, ok := parsePNMInt(fields[1], 1, 4)
+			if hasD || !ok {
+				return errInvalidPNM
+			}
+			depth, hasD = n, true
+		case "MAXVAL":
+			n, ok := parsePNMInt(fields[1], 1, maxPNMVal)
+			if hasM || !ok {
+				return errInvalidPNM
+			}
+			maxval, hasM = n, true
 		default:
 			return errInvalidPNM
 		}
@@ -129,6 +130,10 @@ func checkP7(r *bufio.Reader, pos *int64, size int64) error {
 		return errInvalidPNM
 	}
 	return checkPNMPayload(size-*pos, width, height, int64(depth), maxval)
+}
+
+func isPNMSpace(r rune) bool {
+	return r == ' ' || r == '\t' || r == '\r' || r == '\v' || r == '\f'
 }
 
 func pamTupleDepth(val string) int {

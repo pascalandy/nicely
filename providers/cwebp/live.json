@@ -19,7 +19,8 @@
     "cut.zz.webp": "UklGRnAEAABXRUJQVlA4WAoAAAAQAAAAHwAAFwAAQUxQSPsBAAABuTJE9D8klLVtOyRJm2jbtm3btm3btm3bHNv2zHLWc82aBxGRgzPoqcjSVX1HR0zABJRb1X9dXCBlH1LOIeUeEFVYM8L5GUb0MgHUxjERBbUQCNc0AJRkBmiIG6goIjJtGiTmQXlcQnXcEqpqiABFdQFNTYGqAluQwxXECfl1gsK6QWIdSrMJubahMt5SnL/7bAS0tAAl2YEsFyhIisYyyB4n4H+70N4q1Oca5TlGccoagziLOIs4i9gZYs/FnoslUqYHIXcSXixC5iY4RGkuiapoBuGSJqClDRTkAg2twEAnqElxhY0TCFe3CMPQ2jZyZ6G/UzTmM4l7JChqCimb2kJVSwRyPBEY6gpdHSGOQH2bqG0d6VVUtkygvGdK857EWwrzmvxSRBY0g5IWUNEK8jbQ0A5aOkBHJxRHYfOobhOtHSOytGUC9e2is3MM90h+PlJZMofoPHXtoa875MnJls7gCznZgXRGAvktIvLFIahsG/1lJavo7Bq+01xEZEsXoKMbClpBTw+UtIGBXlHRDkZ6RyK/VVDbMejukfJ2QWvXFLaO4d5T3ykW+1lvxQVSNnVFUVugqyeqOiLAUB9oKjvHb6b6QaiyY6wj3Nwt5R2CyX7S21sau6a0fQLL/Wq8ULiiEwraQXikb/T0jpYeqOmCkg6w0V8W+gUAVlA4IE4CAADQCwCdASogABgAPpE4l0eloyI=",
     "cut.in.ppm": "UDYKMiAyCjI1NQo=",
     "concat.ppm": "UDYKMiAyCjI1NQphYmNkZWZnaGlqa2xQNgoyIDIKMjU1CmFiY2RlZmdoaWprbA==",
-    "x (with alpha).ppm": "UDYKMiAyCjI1NQphYmNkZWZnaGlqa2w="
+    "x (with alpha).ppm": "UDYKMiAyCjI1NQphYmNkZWZnaGlqa2w=",
+    "ws.pam": "UDcKV0lEVEggIDIKSEVJR0hUCTIKREVQVEggMyAKTUFYVkFMIDI1NSAKVFVQTFRZUEUgUkdCCkVOREhEUgphYmNkZWZnaGlqa2w="
   },
   "Cases": [
     {
@@ -512,6 +513,28 @@
             "Files": {
               "out.webp": {
                 "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-from-pam-ws",
+          "Args": [
+            "encode",
+            "ws.pam",
+            "out.webp",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 46
+            },
+            "Files": {
+              "out.webp": {
+                "Exists": true,
+                "Prefix": "52494646",
+                "SHA256": "592e2c243204218bbaaf8c9647a31ba131c8fb4a44326783e6d44f1785e2f1d5"
               }
             }
           }
