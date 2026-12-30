@@ -36,26 +36,32 @@ const (
 )
 
 // stderr signatures and their triggering commands are in sources/errors.txt.
-var stderrRules = []struct {
-	pattern string
-	code    contract.Code
-	paths   []string
-}{
-	{"ColumnIdentifierError:", CodeInput, nil},
-	{"need to escape, but no escapechar set", CodeInput, nil},
-	{"must exist in the schema file", CodeInput, nil},
-	{"Error reading schema at line ", CodeInput, nil},
-	{"PatternError:", CodeRegex, nil},
-	{"is not unique in the key column", CodeKey, nil},
-	{"no such table:", CodeSQL, nil},
-	{"no such column:", CodeSQL, nil},
-	{"syntax error", CodeSQL, nil},
-	{"JSONDecodeError:", CodeJSON, nil},
-	{"BadZipFile:", CodeWorkbook, nil},
-	{"Worksheet ", CodeSheet, []string{"csvkit sheet", "csvkit sheets", "csvkit workbook"}},
-	{"KeyError:", CodeInput, nil},
-	{"Your file is not \"utf-8-sig\" encoded", CodeEncoding, nil},
-}
+var (
+	sqlPaths      = []string{"csvkit query", "csvkit export", "csvkit schema", "csvkit dialect", "csvkit create", "csvkit insert"}
+	jsonPaths     = []string{"csvkit convert", "csvkit ndjson", "csvkit from-geojson", "csvkit from-key"}
+	workbookPaths = []string{"csvkit convert", "csvkit sheets", "csvkit sheet", "csvkit workbook"}
+	sheetPaths    = []string{"csvkit sheet", "csvkit sheets", "csvkit workbook"}
+	stderrRules   = []struct {
+		pattern string
+		code    contract.Code
+		paths   []string
+	}{
+		{"ColumnIdentifierError:", CodeInput, nil},
+		{"need to escape, but no escapechar set", CodeInput, nil},
+		{"must exist in the schema file", CodeInput, []string{"csvkit fixed"}},
+		{"Error reading schema at line ", CodeInput, []string{"csvkit fixed"}},
+		{"PatternError:", CodeRegex, []string{"csvkit regex"}},
+		{"is not unique in the key column", CodeKey, []string{"csvkit keyed"}},
+		{"no such table:", CodeSQL, sqlPaths},
+		{"no such column:", CodeSQL, sqlPaths},
+		{"syntax error", CodeSQL, sqlPaths},
+		{"JSONDecodeError:", CodeJSON, jsonPaths},
+		{"BadZipFile:", CodeWorkbook, workbookPaths},
+		{"Worksheet ", CodeSheet, sheetPaths},
+		{"KeyError:", CodeInput, nil},
+		{"Your file is not \"utf-8-sig\" encoded", CodeEncoding, nil},
+	}
+)
 
 func failure(call provider.Call, code contract.Code) *contract.Outcome {
 	if code == CodeInput {
@@ -179,6 +185,9 @@ func validFixed(inputPath, schemaPath string) bool {
 }
 
 func upstream(call provider.Call, stderr []byte) *contract.Outcome {
+	if call.Path == "csvkit from-key" && hasLinePrefix(stderr, "KeyError:") {
+		return failure(call, CodeInput)
+	}
 	for _, rule := range stderrRules {
 		if len(rule.paths) > 0 && !slices.Contains(rule.paths, call.Path) {
 			continue
@@ -188,6 +197,16 @@ func upstream(call provider.Call, stderr []byte) *contract.Outcome {
 		}
 	}
 	return Runtime(call)
+}
+
+func hasLinePrefix(data []byte, prefix string) bool {
+	want := []byte(prefix)
+	for line := range bytes.Lines(data) {
+		if bytes.HasPrefix(line, want) {
+			return true
+		}
+	}
+	return false
 }
 
 type Diagnostic struct {

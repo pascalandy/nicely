@@ -124,34 +124,31 @@ func TestEmptyPathBothModes(t *testing.T) {
 }
 
 func TestDiagnosticRules(t *testing.T) {
-	c, r := fixture(t, "cut")
-	c.Args = append(c.Args, "city")
-	for pattern, code := range map[string]contract.Code{
-		"ColumnIdentifierError:":                client.CodeInput,
-		"need to escape, but no escapechar set": client.CodeInput,
-		"must exist in the schema file":         client.CodeInput,
-		"Error reading schema at line 2: bad":   client.CodeInput,
-		"KeyError: missing":                     client.CodeInput,
-		"PatternError:":                         client.CodeRegex,
-		"is not unique in the key column":       client.CodeKey,
-		"no such table:":                        client.CodeSQL,
-		"no such column:":                       client.CodeSQL,
-		"syntax error":                          client.CodeSQL,
-		"JSONDecodeError:":                      client.CodeJSON,
-		"BadZipFile:":                           client.CodeWorkbook,
-		"KeyError: Worksheet absent":            client.CodeInput,
-		`Your file is not "utf-8-sig" encoded`:  client.CodeEncoding,
-	} {
-		fake(t, "csvcut", "echo '"+pattern+"' >&2; exit 1")
-		if got := r.Decide(handle(t.Context(), c)); got.Lead != code || got.Exit != 2 {
-			t.Fatal(pattern, got)
-		}
+	cases := []struct {
+		job, bin, pattern string
+		extra             []string
+		code              contract.Code
+	}{
+		{"cut", "csvcut", "ColumnIdentifierError:", []string{"city"}, client.CodeInput},
+		{"delimit", "csvformat", "need to escape, but no escapechar set", []string{";"}, client.CodeInput},
+		{"cut", "csvcut", "KeyError: missing", []string{"city"}, client.CodeInput},
+		{"regex", "csvgrep", "PatternError:", []string{"city", "a"}, client.CodeRegex},
+		{"keyed", "csvjson", "is not unique in the key column", []string{"city"}, client.CodeKey},
+		{"query", "csvsql", "no such table:", []string{"SELECT 1"}, client.CodeSQL},
+		{"query", "csvsql", "no such column:", []string{"SELECT 1"}, client.CodeSQL},
+		{"query", "csvsql", "syntax error", []string{"SELECT 1"}, client.CodeSQL},
+		{"ndjson", "in2csv", "JSONDecodeError:", nil, client.CodeJSON},
+		{"convert", "in2csv", "BadZipFile:", nil, client.CodeWorkbook},
+		{"sheet", "in2csv", "KeyError: Worksheet absent", []string{"absent"}, client.CodeSheet},
+		{"cut", "csvcut", `Your file is not "utf-8-sig" encoded`, []string{"city"}, client.CodeEncoding},
 	}
-	sheet, _ := fixture(t, "sheet")
-	sheet.Args = append(sheet.Args, "absent")
-	fake(t, "in2csv", "echo 'KeyError: Worksheet absent' >&2; exit 1")
-	if got := r.Decide(handle(t.Context(), sheet)); got.Lead != client.CodeSheet || got.Exit != 2 {
-		t.Fatal(got)
+	for _, tc := range cases {
+		c, r := fixture(t, tc.job)
+		c.Args = append(c.Args, tc.extra...)
+		fake(t, tc.bin, "echo '"+tc.pattern+"' >&2; exit 1")
+		if got := r.Decide(handle(t.Context(), c)); got.Lead != tc.code || got.Exit != 2 {
+			t.Fatalf("%s (%s): %+v", tc.job, tc.pattern, got)
+		}
 	}
 }
 

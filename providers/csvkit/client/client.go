@@ -106,6 +106,23 @@ func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Request,
 	if call.Path == "csvkit fixed" && !validFixed(r.Values["input"], r.Values["schema"]) {
 		return r, invalid(call)
 	}
+	switch call.Path {
+	case "csvkit export":
+		if problem := r.prepareExport(ctx, call); problem != nil {
+			return r, problem
+		}
+	case "csvkit sheets", "csvkit sheet", "csvkit workbook", "csvkit convert":
+		if isXLSXInput(input) && verifyXLSX(input) != nil {
+			return r, failure(call, CodeWorkbook)
+		}
+		if call.Path == "csvkit convert" && strings.EqualFold(filepath.Ext(input), ".geojson") && verifyGeoJSON(input) != nil {
+			return r, failure(call, CodeJSON)
+		}
+	case "csvkit from-geojson":
+		if verifyGeoJSON(input) != nil {
+			return r, failure(call, CodeJSON)
+		}
+	}
 	if op.Program != "sql2csv" && (op.Program != "in2csv" || call.Path == "csvkit convert" && (strings.EqualFold(filepath.Ext(input), ".csv") || separator(input) == '\t')) {
 		for _, key := range []string{"input", "other"} {
 			if path := r.Values[key]; path != "" {
@@ -211,12 +228,8 @@ func (r *Request) Read(ctx context.Context, call provider.Call) (string, *contra
 	if call.Path == "csvkit workbook" {
 		return r.workbook(ctx, call)
 	}
-	if call.Path == "csvkit export" {
-		uri, err := readURI(r.Values["input"])
-		if err != nil {
-			return "", failure(call, CodeDatabase)
-		}
-		r.Values["db"] = uri
+	if call.Path == "csvkit export" && r.Values["db"] == "" {
+		return "", failure(call, CodeDatabase)
 	}
 	var b []byte
 	var problem *contract.Outcome

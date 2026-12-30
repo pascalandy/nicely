@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
@@ -77,6 +78,31 @@ func readURI(path string) (string, error) {
 func sqliteURI(path string) string {
 	u := url.URL{Scheme: "file", Path: path}
 	return "sqlite:///file:" + u.EscapedPath()
+}
+
+func (r *Request) prepareExport(ctx context.Context, call provider.Call) *contract.Outcome {
+	uri, err := readURI(r.Values["input"])
+	if err != nil {
+		return failure(call, CodeDatabase)
+	}
+	p := wrap.Program{
+		Name:        "sql2csv",
+		Manifest:    r.Program.Manifest,
+		Timeout:     r.Program.Timeout,
+		OutputLimit: r.Program.OutputLimit,
+		Env:         r.Program.Env,
+		Args:        []string{"--db", uri, "--query", "PRAGMA integrity_check"},
+	}
+	end, problem := wrap.Exec(ctx, call, p)
+	if problem != nil {
+		return problem
+	}
+	records, err := csv.NewReader(bytes.NewReader(end.Stdout)).ReadAll()
+	if end.Exit != 0 || err != nil || len(records) != 2 || len(records[0]) != 1 || len(records[1]) != 1 || !strings.EqualFold(records[1][0], "ok") {
+		return failure(call, CodeDatabase)
+	}
+	r.Values["db"] = uri
+	return nil
 }
 
 type Database struct{ Rows, Tables, TextColumns int }
