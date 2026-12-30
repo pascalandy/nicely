@@ -47,6 +47,9 @@
       "out.html",
       "--json"
      ],
+     "Equal": {
+      "output": "out.html"
+     },
      "Expected": {
       "Exit": 0,
       "Fields": {
@@ -213,6 +216,9 @@
       "--force",
       "--json"
      ],
+     "Equal": {
+      "output": "kept.html"
+     },
      "Expected": {
       "Exit": 0,
       "Fields": {
@@ -234,6 +240,32 @@
        "kept.html": {
         "Exists": true,
         "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      }
+     }
+    },
+    {
+     "Job": "save-page",
+     "ID": "page-force-dry-run",
+     "Args": [
+      "save",
+      "page.html",
+      "kept.html",
+      "--force",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 0,
+      "Fields": {
+       "dry_run": true,
+       "overwrite": true,
+       "embedded_files": 8
+      },
+      "Files": {
+       "kept.html": {
+        "Exists": true,
+        "Same": true
        }
       }
      }
@@ -602,6 +634,9 @@
       "--no-video",
       "--json"
      ],
+     "Equal": {
+      "output": "out.html"
+     },
      "Expected": {
       "Exit": 0,
       "Fields": {
@@ -945,6 +980,9 @@
       "--isolate",
       "--json"
      ],
+     "Equal": {
+      "output": "out.html"
+     },
      "Expected": {
       "Exit": 0,
       "Fields": {
@@ -1021,7 +1059,8 @@
        "local_links": 0,
        "outside_files": 0,
        "isolated": true,
-       "dry_run": true
+       "dry_run": true,
+       "overwrite": false
       },
       "Files": {
        "out.html": {
@@ -1039,6 +1078,9 @@
       "out.html",
       "--json"
      ],
+     "Equal": {
+      "output": "out.html"
+     },
      "Expected": {
       "Exit": 0,
       "Fields": {
@@ -1240,14 +1282,19 @@
       "assets",
       "--json"
      ],
+     "Equal": {
+      "output": "out.html"
+     },
      "Expected": {
       "Exit": 0,
       "Files": {
        "out.html": {
-        "Exists": true
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
        }
       },
       "Fields": {
+       "embedded_files": 1,
        "images": 1,
        "outside_files": 0,
        "local_links": 1
@@ -1274,9 +1321,12 @@
        }
       },
       "Fields": {
+       "embedded_files": 1,
        "images": 1,
        "outside_files": 0,
-       "local_links": 1
+       "local_links": 1,
+       "dry_run": true,
+       "overwrite": false
       }
      }
     },
@@ -1311,11 +1361,15 @@
       "--unwrap-noscript",
       "--json"
      ],
+     "Equal": {
+      "output": "out.html"
+     },
      "Expected": {
       "Exit": 0,
       "Files": {
        "out.html": {
-        "Exists": true
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
        }
       },
       "Fields": {
@@ -1342,7 +1396,9 @@
        }
       },
       "Fields": {
-       "missing_assets": 0
+       "missing_assets": 0,
+       "dry_run": true,
+       "overwrite": false
       }
      }
     },

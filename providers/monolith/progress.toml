@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "d662268725ad1bae98dc1868379f800829ff80b1effa22d230b1682b6ee1eb03"
 
 [[jobs]]
@@ -11,9 +11,9 @@ class = "command"
 wave = 1
 command = "monolith save"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "2.10.1"
-evidence = "providers/monolith/live.json:40"
+evidence = "live.json#save-page"
 
 [[jobs]]
 id = "save-without-assets"
@@ -23,9 +23,9 @@ class = "command"
 wave = 1
 command = "monolith save"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "2.10.1"
-evidence = "providers/monolith/live.json:588"
+evidence = "live.json#save-without-assets"
 
 [[jobs]]
 id = "save-isolated"
@@ -35,9 +35,9 @@ class = "command"
 wave = 1
 command = "monolith save"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "2.10.1"
-evidence = "providers/monolith/live.json:937"
+evidence = "live.json#save-isolated"
 
 [[jobs]]
 id = "rebase-page"
@@ -47,9 +47,9 @@ class = "command"
 wave = 3
 command = "monolith save"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.10.1"
-evidence = "providers/monolith/live.json:1234"
+evidence = "live.json#rebase-page"
 
 [[jobs]]
 id = "unwrap-noscript"
@@ -59,9 +59,9 @@ class = "command"
 wave = 3
 command = "monolith save"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.10.1"
-evidence = "providers/monolith/live.json:1306"
+evidence = "live.json#unwrap-noscript"
 
 [[jobs]]
 id = "save-url"
@@ -71,9 +71,9 @@ class = "command"
 wave = 2
 command = "monolith save"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.10.1"
-evidence = "providers/monolith/live.json:1032"
+evidence = "live.json#save-url"
 
 [[jobs]]
 id = "save-remote-url"

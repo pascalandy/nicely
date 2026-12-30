@@ -40,6 +40,32 @@ func TestVerify(t *testing.T) {
 	}
 }
 
+func TestVerifyUnwrapAndBase(t *testing.T) {
+	const head = "<!-- Saved from local source at 2026-01-01T00:00:00Z using monolith v2.10.1 -->\n"
+	iframeNS := `<html><head></head><body><!--noscript--><p>top</p><!--/noscript--><iframe src="data:text/html;base64,PGh0bWw+PGJvZHk+PG5vc2NyaXB0PjxwPmluPC9wPjwvbm9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4="></iframe><iframe srcdoc="&lt;noscript&gt;&lt;p&gt;in&lt;/p&gt;&lt;/noscript&gt;"></iframe></body></html>` + "\n"
+	if _, err := (Request{Options: Options{UnwrapNoscript: true}}).verify([]byte(head+iframeNS), nil, runLog{}); err != nil {
+		t.Fatalf("iframe noscript should pass: %v", err)
+	}
+	topNS := `<html><body><noscript><p>still wrapped</p></noscript></body></html>` + "\n"
+	if _, err := (Request{Options: Options{UnwrapNoscript: true}}).verify([]byte(head+topNS), nil, runLog{}); err == nil {
+		t.Error("top-level noscript passed with UnwrapNoscript")
+	}
+	baseReq := Request{Options: Options{BaseDir: "/tmp/a b#c"}}
+	goodBase := `<html><head><base href="file:///tmp/a%20b%23c/"></head><body><p>ok</p></body></html>` + "\n"
+	if _, err := baseReq.verify([]byte(head+goodBase), nil, runLog{}); err != nil {
+		t.Fatalf("matching base href failed: %v", err)
+	}
+	for name, body := range map[string]string{
+		"missing base": `<html><head></head><body><p>ok</p></body></html>` + "\n",
+		"wrong base":   `<html><head><base href="file:///tmp/other/"></head><body><p>ok</p></body></html>` + "\n",
+		"frame base":   `<html><body><iframe srcdoc="&lt;base href=&quot;file:///tmp/a%20b%23c/&quot;&gt;"></iframe></body></html>` + "\n",
+	} {
+		if _, err := baseReq.verify([]byte(head+body), nil, runLog{}); err == nil {
+			t.Errorf("%s passed with BaseDir", name)
+		}
+	}
+}
+
 func TestArguments(t *testing.T) {
 	const start = "--domain=blocked.invalid --output=-"
 	for want, options := range map[string]Options{

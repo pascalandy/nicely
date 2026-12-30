@@ -18,7 +18,8 @@ const fake = `#!/bin/sh
 if [ "$1" = --version ]; then echo 'monolith 2.10.1'; exit 0; fi
 [ "$1$2$HTTPS_PROXY" = --domain=blocked.invalid--output=- ] || exit 9
 name=page
-while [ "$1" != -- ]; do case "$1" in --isolate) name=isolated;; --no-css) name=bare;; esac; shift; done
+base=
+while [ "$1" != -- ]; do case "$1" in --isolate) name=isolated;; --no-css) name=bare;; --base-url) shift; base="$1";; esac; shift; done
 page="$2"; [ $# = 2 ] || exit 9
 EXTRA
 /bin/cat "$DATA/$name.log" >&2
@@ -143,6 +144,31 @@ func TestText(t *testing.T) {
 		}
 		if names(t, dir) != tc.left {
 			t.Errorf("%s left %q", tc.want, names(t, dir))
+		}
+	}
+}
+
+func TestStdoutSilence(t *testing.T) {
+	tool(t, answer(`<p>ok</p>`))
+	dir := t.TempDir()
+	input := writeFile(t, filepath.Join(dir, "a.html"), "<p>a</p>")
+	for _, dry := range []string{"true", "false"} {
+		outDir := t.TempDir()
+		var stdout bytes.Buffer
+		call := newCall(t, flags{"dry-run": dry}, input, filepath.Join(outDir, "x.html"))
+		call.JSON, call.Stdout = true, &stdout
+		if v, _ := run(t, call); v.Exit != 0 || stdout.Len() != 0 {
+			t.Errorf("json success dry=%s: %+v stdout=%q", dry, v, stdout.String())
+		}
+	}
+	for _, jsonMode := range []bool{true, false} {
+		for _, dry := range []string{"true", "false"} {
+			var stdout bytes.Buffer
+			call := newCall(t, flags{"dry-run": dry}, filepath.Join(dir, "missing.html"), filepath.Join(dir, "x.html"))
+			call.JSON, call.Stdout = jsonMode, &stdout
+			if v, _ := run(t, call); v.Lead != contract.UsageInvalid || v.Exit != contract.ExitUsage || stdout.Len() != 0 {
+				t.Errorf("error json=%t dry=%s: %+v stdout=%q", jsonMode, dry, v, stdout.String())
+			}
 		}
 	}
 }

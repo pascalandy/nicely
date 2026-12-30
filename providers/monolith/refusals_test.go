@@ -1,6 +1,7 @@
 package monolith
 
 import (
+	"bytes"
 	"errors"
 	"os"
 	"path/filepath"
@@ -31,26 +32,33 @@ func TestRefusals(t *testing.T) {
 	if err := os.Symlink(input, filepath.Join(dir, "alias.html")); err != nil {
 		t.Fatal(err)
 	}
+	if err := os.MkdirAll(filepath.Join(dir, "real"), 0o700); err != nil {
+		t.Fatal(err)
+	}
 	force := flags{"force": "true"}
 	for name, tc := range map[string]struct {
 		input, output string
 		flags         flags
 		code          contract.Code
 	}{
-		"missing input":   {"none.html", "x.html", nil, contract.UsageInvalid},
-		"folder input":    {".", "x.html", nil, contract.UsageInvalid},
-		"text input":      {"a.txt", "x.html", nil, contract.UsageInvalid},
-		"input path":      {"bad\xff.html", "x.html", nil, contract.UsageInvalid},
-		"extension":       {"a.html", "x.pdf", nil, contract.UsageInvalid},
-		"no folder":       {"a.html", "none/x.html", nil, contract.UsageInvalid},
-		"input as output": {"a.html", "a.html", force, contract.UsageInvalid},
-		"link to input":   {"a.html", "alias.html", force, contract.UsageInvalid},
-		"occupied":        {"a.html", "old.html", nil, contract.ConfirmationRequired},
-		"UTF-16":          {"bom.html", "x.html", nil, client.CodeInputInvalid},
-		"empty page":      {"empty.html", "x.html", nil, client.CodeInputInvalid},
-		"cut page":        {"cut.html", "x.html", nil, client.CodeInputInvalid},
-		"named UTF-16":    {"utf16.html", "x.html", nil, client.CodeInputInvalid},
-		"ISO-2022-JP":     {"jp.html", "x.html", nil, client.CodeInputInvalid},
+		"missing input":    {"none.html", "x.html", nil, contract.UsageInvalid},
+		"folder input":     {".", "x.html", nil, contract.UsageInvalid},
+		"text input":       {"a.txt", "x.html", nil, contract.UsageInvalid},
+		"input path":       {"bad\xff.html", "x.html", nil, contract.UsageInvalid},
+		"extension":        {"a.html", "x.pdf", nil, contract.UsageInvalid},
+		"no folder":        {"a.html", "none/x.html", nil, contract.UsageInvalid},
+		"input as output":  {"a.html", "a.html", force, contract.UsageInvalid},
+		"link to input":    {"a.html", "alias.html", force, contract.UsageInvalid},
+		"base-dir file":    {"a.html", "x.html", flags{"base-dir": filepath.Join(dir, "a.txt")}, contract.UsageInvalid},
+		"base-dir missing": {"a.html", "x.html", flags{"base-dir": dir + "/missing/../real"}, contract.UsageInvalid},
+		"base-dir url":     {"a.html", "x.html", flags{"base-dir": "https://example.com/"}, contract.UsageInvalid},
+		"base-dir utf8":    {"a.html", "x.html", flags{"base-dir": "bad\xff"}, contract.UsageInvalid},
+		"occupied":         {"a.html", "old.html", nil, contract.ConfirmationRequired},
+		"UTF-16":           {"bom.html", "x.html", nil, client.CodeInputInvalid},
+		"empty page":       {"empty.html", "x.html", nil, client.CodeInputInvalid},
+		"cut page":         {"cut.html", "x.html", nil, client.CodeInputInvalid},
+		"named UTF-16":     {"utf16.html", "x.html", nil, client.CodeInputInvalid},
+		"ISO-2022-JP":      {"jp.html", "x.html", nil, client.CodeInputInvalid},
 	} {
 		t.Run(name, func(t *testing.T) {
 			if tc.input == "bad\xff.html" {
@@ -95,6 +103,9 @@ func TestToolRefusals(t *testing.T) {
 		"drift":          {`echo other`, nil, failed},
 		"cut":            {`/usr/bin/head -c 700 "$DATA/page.real"; exit 0`, nil, failed},
 		"another policy": {`exec /bin/cat "$DATA/page.real"`, flags{"isolate": "true"}, failed},
+		"kept noscript":  {answer(`<noscript><p>still wrapped</p></noscript>`), flags{"unwrap-noscript": "true"}, failed},
+		"missing base":   {answer(`<p>no base</p>`), flags{"base-dir": "DIR"}, failed},
+		"wrong base":     {`echo "file://$page" >&2; printf '%s\n' '<!-- Saved from local source at 2026-01-01T00:00:00Z using monolith v2.10.1 -->' '<html><head><base href="file:///wrong/"></head><body><p>x</p></body></html>'; exit 0`, flags{"base-dir": "DIR"}, failed},
 	} {
 		t.Run(name, func(t *testing.T) {
 			dir := t.TempDir()
@@ -103,7 +114,7 @@ func TestToolRefusals(t *testing.T) {
 			input, old := writeFile(t, filepath.Join(dir, "a.html"), "caf\xe9"), writeFile(t, filepath.Join(dir, "old.html"), "old")
 			f := flags{"force": "true"}
 			for k, v := range tc.flags {
-				f[k] = v
+				f[k] = strings.ReplaceAll(v, "DIR", dir)
 			}
 			providertest.Refuses(t, Provider, newCall(t, f, input, old), tc.want, dir)
 			f["dry-run"] = "true"
@@ -115,9 +126,20 @@ func TestToolRefusals(t *testing.T) {
 }
 
 func TestMissingProgram(t *testing.T) {
-	t.Setenv("PATH", t.TempDir())
+	t.Setenv("PATH", "")
 	dir := t.TempDir()
 	input := writeFile(t, filepath.Join(dir, "a.html"), "<p>a</p>")
+	output := filepath.Join(dir, "x.html")
 	want := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
-	providertest.Refuses(t, Provider, newCall(t, nil, input, filepath.Join(dir, "x.html")), want, dir)
+	providertest.Refuses(t, Provider, newCall(t, nil, input, output), want, dir)
+	for _, jsonMode := range []bool{true, false} {
+		for _, dry := range []string{"false", "true"} {
+			var stdout bytes.Buffer
+			call := newCall(t, flags{"dry-run": dry}, input, output)
+			call.JSON, call.Stdout = jsonMode, &stdout
+			if v, _ := run(t, call); v != want || stdout.Len() != 0 || names(t, dir) != "a.html" {
+				t.Errorf("json=%t dry=%s: %+v stdout=%q files=%q", jsonMode, dry, v, stdout.String(), names(t, dir))
+			}
+		}
+	}
 }

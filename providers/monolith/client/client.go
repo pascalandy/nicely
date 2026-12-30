@@ -78,11 +78,18 @@ func (o Options) args() []string {
 			args = append(args, f.name)
 		}
 	}
-	if o.BaseDir != "" {
-		base := url.URL{Scheme: "file", Path: strings.TrimSuffix(filepath.ToSlash(o.BaseDir), "/") + "/"}
-		args = append(args, "--base-url", base.String())
+	if base := o.baseURL(); base != "" {
+		args = append(args, "--base-url", base)
 	}
 	return args
+}
+
+func (o Options) baseURL() string {
+	if o.BaseDir == "" {
+		return ""
+	}
+	base := url.URL{Scheme: "file", Path: strings.TrimSuffix(filepath.ToSlash(o.BaseDir), "/") + "/"}
+	return base.String()
 }
 
 // policy is the rule that monolith writes for browsers, as sources/monolith-assets.txt shows.
@@ -104,14 +111,6 @@ func (o Options) policy() string {
 		}
 	}
 	return strings.Join(rules, " ")
-}
-
-// local keeps monolith from reading a relative path as an option or as a URL.
-func local(path string) string {
-	if filepath.IsAbs(path) {
-		return path
-	}
-	return "./" + path
 }
 
 func (r Request) output() platform.FileOutput {
@@ -165,13 +164,9 @@ func (c Client) Save(ctx context.Context, call provider.Call, r Request) (Result
 	}
 	r.Input = input
 	if r.BaseDir != "" {
-		dir, err := filepath.Abs(r.BaseDir)
-		if err != nil || !utf8.ValidString(dir) || strings.Contains(r.BaseDir, "://") {
-			return Result{}, invalid("base", "expected a local directory")
-		}
-		info, err := os.Stat(dir)
-		if err != nil || !info.IsDir() {
-			return Result{}, invalid("base", "expected an existing directory")
+		dir, err := resolveBaseDir(r.BaseDir)
+		if err != nil {
+			return Result{}, err
 		}
 		r.BaseDir = dir
 	}
@@ -312,6 +307,12 @@ func (r Request) verify(raw, page []byte, log runLog) (Contents, error) {
 	}
 	if want := r.policy(); want != "" && c.policy != want {
 		return c, fmt.Errorf("the page has the policy %q", c.policy)
+	}
+	if r.UnwrapNoscript && c.topNoscripts > 0 {
+		return c, errors.New("the page kept a noscript element")
+	}
+	if want := r.baseURL(); want != "" && c.baseHref != want {
+		return c, fmt.Errorf("the page has the base %q", c.baseHref)
 	}
 	if !utf8.Valid(page) && bytes.Contains(raw, []byte("\uFFFD")) {
 		return c, &PageError{r.Input, "charset"}

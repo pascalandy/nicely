@@ -105,6 +105,60 @@ func TestPaths(t *testing.T) {
 	providertest.Refuses(t, Provider, missing, contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}, "real")
 }
 
+func TestBaseDir(t *testing.T) {
+	work, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, dir := range []string{"real/deep", "-base"} {
+		if err := os.MkdirAll(filepath.Join(work, dir), 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Symlink("real/deep", filepath.Join(work, "link")); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, filepath.Join(work, "page.html"), "<p>a</p>")
+	for _, tc := range []struct{ name, baseDir, wantDir, out string }{
+		{"symlink parent", "link/..", filepath.Join(work, "real"), "link-out.html"},
+		{"leading dash", "-base", filepath.Join(work, "-base"), "dash-out.html"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			wantURL := "file://" + filepath.ToSlash(tc.wantDir) + "/"
+			tool(t, `[ "$base" = '`+wantURL+`' ] || exit 9
+echo "file://$page" >&2
+printf '%s\n' '<!-- Saved from local source at 2026-01-01T00:00:00Z using monolith v2.10.1 -->' '<html><head><base href="'"$base"'"></head><body><p>ok</p></body></html>'
+exit 0`)
+			t.Chdir(work)
+			if v, _ := run(t, newCall(t, flags{"base-dir": tc.baseDir, "dry-run": "true"}, "page.html", tc.out)); v.Exit != 0 {
+				t.Fatalf("dry run: %+v", v)
+			}
+			if _, err := os.Stat(tc.out); err == nil {
+				t.Fatalf("dry run wrote %s", tc.out)
+			}
+			if v, _ := run(t, newCall(t, flags{"base-dir": tc.baseDir}, "page.html", tc.out)); v.Exit != 0 {
+				t.Fatalf("run: %+v", v)
+			}
+			if _, err := os.Stat(tc.out); err != nil {
+				t.Fatal(err)
+			}
+		})
+	}
+}
+
+func TestUnwrapNoscriptIframe(t *testing.T) {
+	dir := t.TempDir()
+	input := writeFile(t, filepath.Join(dir, "a.html"), "<noscript><p>top</p></noscript>")
+	out := filepath.Join(dir, "out.html")
+	tool(t, answer(`<!--noscript--><p>top</p><!--/noscript--><iframe src="data:text/html;base64,PGh0bWw+PGJvZHk+PG5vc2NyaXB0PjxwPmluPC9wPjwvbm9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4="></iframe>`))
+	if v, _ := run(t, newCall(t, flags{"unwrap-noscript": "true", "dry-run": "true"}, input, out)); v.Exit != 0 {
+		t.Fatalf("dry run: %+v", v)
+	}
+	if v, _ := run(t, newCall(t, flags{"unwrap-noscript": "true"}, input, out)); v.Exit != 0 {
+		t.Fatalf("run: %+v", v)
+	}
+}
+
 func TestCompetingWriter(t *testing.T) {
 	dir := t.TempDir()
 	input, output := writeFile(t, filepath.Join(t.TempDir(), "a.html"), "<p>a</p>"), filepath.Join(dir, "x.html")

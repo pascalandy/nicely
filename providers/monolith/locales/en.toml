@@ -161,13 +161,13 @@ description = "Hint for an unexpected failure"
 other = "Check the free memory and disk space, then run ncly doctor monolith."
 
 ["monolith.flag.base-dir"]
-description = "Local page option flag.base-dir"
+description = "Summary of --base-dir"
 other = "Resolve relative references from this local directory"
 
 ["monolith.flag.unwrap-noscript"]
-description = "Local page option flag.unwrap-noscript"
+description = "Summary of --unwrap-noscript"
 other = "Replace noscript elements with their contents"
 
 ["monolith.hint.base"]
-description = "Local page option hint.base"
+description = "Hint for a refused base directory"
 other = "Pass an existing local directory path to --base-dir."

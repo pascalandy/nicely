@@ -19,9 +19,10 @@ type Contents struct {
 	// LocalLinks counts the links to files of this computer, and Replaced the characters that monolith could not read.
 	LocalLinks, Replaced int
 
-	firstLeft, policy string
-	closed, dropsRule bool
-	missing           map[string]bool
+	firstLeft, policy, baseHref string
+	topNoscripts                int
+	closed, dropsRule           bool
+	missing                     map[string]bool
 	// suspects holds the scripts that would break the page, and broken the one that does.
 	suspects map[string]string
 	charsets []string
@@ -132,6 +133,12 @@ func (c *Contents) markup(raw []byte, top bool) bool {
 				if _, repeated := attributes[a.Key]; !repeated {
 					attributes[a.Key] = a.Val
 				}
+			}
+			if top && tag.Data == "noscript" {
+				c.topNoscripts++
+			}
+			if top && c.baseHref == "" && tag.Data == "base" {
+				c.baseHref = attributes["href"]
 			}
 			if top && c.policy == "" && tag.Data == "meta" && strings.EqualFold(attributes["http-equiv"], "Content-Security-Policy") {
 				c.policy = attributes["content"]
