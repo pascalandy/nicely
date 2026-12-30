@@ -15,8 +15,8 @@ const doneScript = `file=${2%/*}/lists/A/a.ics
 case "$6" in
  list)
   case "$(cat_stub=0; while IFS= read -r l; do [ "$l" = "STATUS:COMPLETED" ] && cat_stub=1; done < "$file"; echo "$cat_stub")" in
-   1) echo '[{"id":1,"list":"A","summary":"Tea","completed":true,"recurring":false,"priority":0}]' ;;
-   *) echo '[{"id":1,"list":"A","summary":"Tea","completed":false,"recurring":false,"priority":0}]' ;;
+   1) echo '[{"id":1,"list":"A","summary":"Tea","location":"","completed":true,"recurring":false,"priority":0}]' ;;
+   *) echo '[{"id":1,"list":"A","summary":"Tea","location":"","completed":false,"recurring":false,"priority":0}]' ;;
   esac ;;
  path) echo "$file" ;;
  done) printf 'BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VTODO\nUID:a\nSUMMARY:Tea\nSTATUS:COMPLETED\nEND:VTODO\nEND:VCALENDAR\n' > "$file" ;;
@@ -54,7 +54,7 @@ func TestStderrMapping(t *testing.T) {
 	t.Run("post-mutation-stderr-stays-runtime", func(t *testing.T) {
 		script := `file=${2%/*}/lists/A/a.ics
 case "$6" in
- list) echo '[{"id":1,"list":"A","summary":"Tea","completed":false,"recurring":false,"priority":0}]' ;;
+ list) echo '[{"id":1,"list":"A","summary":"Tea","location":"","completed":false,"recurring":false,"priority":0}]' ;;
  path) echo "$file" ;;
  done) echo 'Failed to read entry /tmp/lists/A/a.ics.' >&2; exit 0 ;;
  *) exit 1 ;;
@@ -70,7 +70,7 @@ esac`
 	})
 	t.Run("truncated-path-stdout", func(t *testing.T) {
 		script := `case "$6" in
- list) echo '[{"id":1,"list":"A","summary":"Tea","completed":false,"recurring":false,"priority":0}]' ;;
+ list) echo '[{"id":1,"list":"A","summary":"Tea","location":"","completed":false,"recurring":false,"priority":0}]' ;;
  path) printf '%s' "${2%/*}/lists/A/" ;;
  *) exit 1 ;;
 esac`

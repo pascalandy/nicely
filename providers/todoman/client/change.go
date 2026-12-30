@@ -84,13 +84,13 @@ func (c change) verify(before, after calendar, old, now map[string]task) bool {
 	case "new", "copy":
 		return c.verifyAddition(before, after, old, now)
 	default:
-		if !t.valid() || t.Summary != old[c.key].Summary {
+		if !t.valid() || *t.Summary != *old[c.key].Summary {
 			return false
 		}
 		expected[c.key] = after.files[c.key]
 		switch c.op {
 		case "edit":
-			if t.Location != c.value || strconv.Itoa(*t.Priority) != c.priority {
+			if *t.Location != c.value || strconv.Itoa(*t.Priority) != c.priority {
 				return false
 			}
 		case "done", "cancel":
@@ -124,10 +124,10 @@ func (c change) verifyAddition(before, after calendar, old, now map[string]task)
 			return false
 		}
 		if c.op == "new" {
-			if t.Summary != c.value || strconv.Itoa(*t.Priority) != c.priority || *t.Completed {
+			if *t.Summary != c.value || strconv.Itoa(*t.Priority) != c.priority || *t.Completed {
 				return false
 			}
-		} else if t.Summary != old[c.key].Summary || *t.Recurring != *old[c.key].Recurring {
+		} else if *t.Summary != *old[c.key].Summary || *t.Recurring != *old[c.key].Recurring {
 			return false
 		}
 		after.renameAddition(k, c.list)

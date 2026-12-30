@@ -31,7 +31,7 @@ func TestEnvScrubbing(t *testing.T) {
   eval "val=\${$v-__UNSET__}"
   printf '%s=%s\n' "$v" "$val" >> '` + dump + `'
  done
- echo '[{"id":1,"list":"A","summary":"Tea","completed":false,"recurring":false,"priority":0}]'
+ echo '[{"id":1,"list":"A","summary":"Tea","location":"","completed":false,"recurring":false,"priority":0}]'
 elif [ "$6" = path ]; then
  echo "${2%/*}/lists/A/a.ics"
 fi`
@@ -68,7 +68,11 @@ fi`
 }
 
 func TestOutputStreams(t *testing.T) {
-	checkJSON := func(op string, args []string, flags map[string]string, wantErr bool) {
+	m, err := contract.ParseManifest(manifest, "todoman")
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkJSON := func(op string, args []string, flags map[string]string, want *contract.Verdict) {
 		t.Helper()
 		var buf bytes.Buffer
 		c := fixture(t, doneScript, "")
@@ -82,18 +86,23 @@ func TestOutputStreams(t *testing.T) {
 		c.JSON = true
 		c.Stdout = &buf
 		out := handle(t.Context(), c, op)
-		if (len(out.Errors) != 0) != wantErr {
-			t.Fatalf("%s wantErr=%v got %+v", op, wantErr, out)
+		if want == nil {
+			if len(out.Errors) != 0 {
+				t.Fatalf("%s unexpected error: %+v", op, out)
+			}
+		} else if v := m.Registry().Decide(out); v != *want {
+			t.Fatalf("%s verdict = %+v, want %+v", op, v, *want)
 		}
 		if buf.Len() != 0 {
 			t.Fatalf("%s wrote to stdout in JSON mode: %q", op, buf.String())
 		}
 	}
-	checkJSON("list", nil, nil, false)
-	checkJSON("done", nil, map[string]string{"dry-run": "true"}, false)
-	checkJSON("done", nil, nil, false)
+	checkJSON("list", nil, nil, nil)
+	checkJSON("done", nil, map[string]string{"dry-run": "true"}, nil)
+	checkJSON("done", nil, nil, nil)
 	cBad := fixture(t, doneScript, "")
-	checkJSON("done", []string{cBad.Args[0], cBad.Args[0], "A/a.ics"}, nil, true)
+	occupied := contract.Verdict{Lead: "TODOMAN_OCCUPIED", Exit: 2}
+	checkJSON("done", []string{cBad.Args[0], cBad.Args[0], "A/a.ics"}, nil, &occupied)
 
 	for _, tc := range []struct {
 		name, op, want string

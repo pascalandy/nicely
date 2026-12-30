@@ -64,3 +64,16 @@ func TestPaths(t *testing.T) {
 		t.Fatal("accepted task symlink")
 	}
 }
+
+func TestSymlinkListDir(t *testing.T) {
+	root := t.TempDir()
+	if err := os.Mkdir(root+"/A", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(root+"/A", root+"/Link"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := load(root); !errors.Is(err, fs.ErrInvalid) {
+		t.Fatalf("accepted symlink list dir: %v", err)
+	}
+}

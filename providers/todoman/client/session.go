@@ -69,14 +69,15 @@ func (s *session) run(preparing bool, args ...string) []byte {
 }
 
 type task struct {
-	ID                      int
-	List, Summary, Location string
-	Completed, Recurring    *bool
-	Priority                *int
+	ID                   int
+	List                 string
+	Summary, Location    *string
+	Completed, Recurring *bool
+	Priority             *int
 }
 
 func (t task) valid() bool {
-	return t.ID > 0 && t.List != "" && t.Completed != nil && t.Recurring != nil && t.Priority != nil
+	return t.ID > 0 && t.List != "" && t.Summary != nil && t.Location != nil && t.Completed != nil && t.Recurring != nil && t.Priority != nil
 }
 
 // Cache IDs change across invocations. Resolve each against the actual staged file.
@@ -125,7 +126,7 @@ func (s *session) display(op, key string, d calendar, rows map[string]task) ([]s
 		lines = append(lines, strings.TrimSpace(string(b)))
 	default:
 		for k, t := range rows {
-			lines = append(lines, fmt.Sprintf("%s\t%s", k, t.Summary))
+			lines = append(lines, fmt.Sprintf("%s\t%s", k, *t.Summary))
 		}
 	}
 	return lines, true
