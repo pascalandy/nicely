@@ -14,6 +14,7 @@ import (
 
 type cue struct {
 	start, end int64
+	index      int64
 	text       string
 }
 
@@ -34,7 +35,7 @@ const stamp = `([0-9]{2,6}):([0-5][0-9]):([0-5][0-9]),([0-9]{3})`
 
 var (
 	blankLines = regexp.MustCompile(`\n{2,}`)
-	header     = regexp.MustCompile(`(?m)^[0-9]+\n` + stamp + ` --> ` + stamp + `$`)
+	header     = regexp.MustCompile(`(?m)^([0-9]+)\n` + stamp + ` --> ` + stamp + `$`)
 )
 
 func millis(fields []string) int64 {
@@ -65,7 +66,8 @@ func parseCues(b []byte) []cue {
 		if next != nil {
 			end = next[0]
 		}
-		item := cue{millis(m[1:5]), millis(m[5:9]), blankLines.ReplaceAllString(strings.Trim(s[:end], "\n"), "\n")}
+		index, _ := strconv.ParseInt(m[1], 10, 64)
+		item := cue{start: millis(m[2:6]), end: millis(m[6:10]), index: index, text: blankLines.ReplaceAllString(strings.Trim(s[:end], "\n"), "\n")}
 		if item.start >= item.end || strings.TrimSpace(item.text) == "" || strings.Contains(item.text, "-->") {
 			return nil
 		}
@@ -97,7 +99,7 @@ func (r Request) matches(b []byte) bool {
 	for i, want := range input {
 		want.start += shift
 		want.end += shift
-		if want != result[i] {
+		if want.start != result[i].start || want.end != result[i].end || want.text != result[i].text {
 			return false
 		}
 	}
@@ -116,7 +118,7 @@ func normalizeCues(cues []cue) []cue {
 		if cues[i].end != cues[j].end {
 			return cues[i].end < cues[j].end
 		}
-		return false
+		return cues[i].index < cues[j].index
 	})
 	return cues
 }

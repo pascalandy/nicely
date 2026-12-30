@@ -12,8 +12,10 @@ func mediaArgs(ref, kind string) []string {
 	if kind == "extract" {
 		args = append(args, "-map", "0:s:0", "-c:s", "srt")
 	} else {
-		// Decode audio and keep reading packets even for subtitle-only references.
-		args = append(args, "-map", "0:a?", "-map", "0:s?", "-c:s", "copy")
+		// Read every stream so damage in a video packet cannot be hidden. Decode
+		// audio because alignment needs samples, while copying other streams keeps
+		// the scan broad without requiring codecs that are irrelevant to alignment.
+		args = append(args, "-map", "0", "-c", "copy", "-c:a", "pcm_s16le")
 	}
 	return append(args, "-f", "null", "-")
 }
@@ -21,11 +23,12 @@ func mediaArgs(ref, kind string) []string {
 var (
 	duration = regexp.MustCompile(`(?m)^\[info\]\s+Duration: (\d+):(\d+):(\d+)\.(\d\d),`)
 	elapsed  = regexp.MustCompile(`(?m)^out_time_us=(\d+)`)
+	ffError  = regexp.MustCompile(`(?m)^(?:\[[^]\r\n]+ @ 0x[0-9a-fA-F]+\]\s*)*\[error\](?:\s|$)`)
 )
 
 func completeMedia(ref string, diagnostics, progress []byte) bool {
 	// The demuxer can report errors even when FFmpeg exits successfully.
-	if bytes.Contains(diagnostics, []byte("[error]")) || !bytes.Contains(progress, []byte("progress=end")) {
+	if ffError.Match(diagnostics) || !bytes.Contains(progress, []byte("progress=end")) {
 		return false
 	}
 	// A movie can legitimately have shorter audio or sparse subtitles.

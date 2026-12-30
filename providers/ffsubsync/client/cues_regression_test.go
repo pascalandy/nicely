@@ -27,6 +27,11 @@ func TestCueOrderAndWhitespace(t *testing.T) {
 			t.Fatal(pair)
 		}
 	}
+	const descending = "2\n00:00:01,000 --> 00:00:02,000\nzeta\n\n1\n00:00:01,000 --> 00:00:02,000\nalpha\n\n3\n00:00:03,000 --> 00:00:04,000\nlast"
+	r := Request{Kind: "sync", input: parseCues([]byte(descending))}
+	if !r.matches([]byte("1\n00:00:01,000 --> 00:00:02,000\nalpha\n\n2\n00:00:01,000 --> 00:00:02,000\nzeta\n\n3\n00:00:03,000 --> 00:00:04,000\nlast")) {
+		t.Fatal("descending cue numbers should sort by number and permit upstream renumbering")
+	}
 }
 
 func TestDeclaredDuration(t *testing.T) {
@@ -34,5 +39,16 @@ func TestDeclaredDuration(t *testing.T) {
 	p := []byte("out_time_us=44957800\nprogress=end\n")
 	if completeMedia("audio.mp3", d, p) || !completeMedia("movie.mkv", d, p) {
 		t.Fatal("compare only standalone audio")
+	}
+}
+
+func TestMediaErrorTagIgnoresMetadata(t *testing.T) {
+	d := []byte("[info] title: [error] a song\n")
+	p := []byte("progress=end\n")
+	if !completeMedia("audio.m4a", d, p) {
+		t.Fatal("literal error text in metadata must not reject media")
+	}
+	if completeMedia("audio.m4a", []byte("[error] decoder failed\n"), p) {
+		t.Fatal("diagnostic error tag must reject media")
 	}
 }
