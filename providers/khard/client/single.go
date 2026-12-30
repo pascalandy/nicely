@@ -55,6 +55,7 @@ func single(ctx context.Context, c provider.Call, p wrap.Program, op string) (Re
 		return r, failure(c)
 	}
 	p.Args = []string{"-c", dir + "/config"}
+	var srcUID string
 	if op != "template" {
 		data, err := os.ReadFile(c.Args[0])
 		if err != nil || !utf8.Valid(data) || strings.TrimSpace(string(data)) == "" {
@@ -62,6 +63,9 @@ func single(ctx context.Context, c provider.Call, p wrap.Program, op string) (Re
 		}
 		if op != "new" && !card(data) {
 			return r, invalid(c)
+		}
+		if op == "copy" {
+			srcUID = vcardUID(string(data))
 		}
 		input := source + "/input.vcf"
 		if op == "new" {
@@ -128,6 +132,12 @@ func single(ctx context.Context, c provider.Call, p wrap.Program, op string) (Re
 	data, err := os.ReadFile(path)
 	if err != nil || !card(data) {
 		return r, failure(c)
+	}
+	if op == "new" || op == "copy" {
+		newUID := vcardUID(string(data))
+		if newUID == "" || (srcUID != "" && newUID == srcUID) {
+			return r, failure(c)
+		}
 	}
 	if c.Flags["dry-run"] != "true" {
 		r.Bytes, problem = publish(c, out, data)

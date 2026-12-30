@@ -23,6 +23,27 @@ func TestUnsafeIdentifier(t *testing.T) {
 	}
 }
 
+func TestVcardUID(t *testing.T) {
+	for _, tc := range []struct {
+		card string
+		want string
+	}{
+		{"BEGIN:VCARD\nVERSION:3.0\nUID:test-1\nFN:Alice\nEND:VCARD\n", "test-1"},
+		{"BEGIN:VCARD\r\nVERSION:3.0\r\nuid:urn:uuid:123\r\nFN:Alice\r\nEND:VCARD\r\n", "urn:uuid:123"},
+		{"BEGIN:VCARD\nVERSION:3.0\nUID;VALUE=uri:urn:uuid:abc\nFN:Alice\nEND:VCARD\n", "urn:uuid:abc"},
+		{"BEGIN:VCARD\nVERSION:3.0\nitem1.UID:grouped\nFN:Alice\nEND:VCARD\n", "grouped"},
+		{"BEGIN:VCARD\r\nVERSION:3.0\r\nUID:fold\r\n ed\r\nFN:Alice\r\nEND:VCARD\r\n", "folded"},
+		{"BEGIN:VCARD\nVERSION:3.0\nFN:Alice\nEND:VCARD\n", ""},
+		{"BEGIN:VCARD\nVERSION:3.0\nUID:\nFN:Alice\nEND:VCARD\n", ""},
+		{"BEGIN:VCARD\nVERSION:3.0\nUID:   \nFN:Alice\nEND:VCARD\n", ""},
+		{"BEGIN:VCARD\nVERSION:3.0\nUID:a\nUID:b\nFN:Alice\nEND:VCARD\n", ""},
+	} {
+		if got := vcardUID(tc.card); got != tc.want {
+			t.Fatalf("vcardUID(%q) = %q, want %q", tc.card, got, tc.want)
+		}
+	}
+}
+
 func TestCardLineEndings(t *testing.T) {
 	validLF := "BEGIN:VCARD\nVERSION:3.0\nFN:Alice\nEND:VCARD\n"
 	validCRLF := "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Alice\r\nEND:VCARD\r\n"

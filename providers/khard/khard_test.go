@@ -61,9 +61,7 @@ func TestMalformed(t *testing.T) {
 		fake(t, script)
 		dir := t.TempDir()
 		o := handle(t.Context(), testCall(t, dir))
-		if len(o.Errors) != 1 || o.Errors[0].Code != contract.Runtime {
-			t.Fatal(o)
-		}
+		assertFail(t, o, contract.Runtime, contract.ExitRuntime)
 		if files, err := os.ReadDir(dir); err != nil || len(files) != 1 {
 			t.Fatal(files, err)
 		}
@@ -104,9 +102,7 @@ func TestReport(t *testing.T) {
 	}
 	fake(t, "echo 'Error: Could not parse file broken.vcf' >&2; exit 1")
 	o = handle(t.Context(), c)
-	if len(o.Errors) != 1 || o.Errors[0].Code != contract.UsageInvalid {
-		t.Fatal(o)
-	}
+	assertFail(t, o, contract.UsageInvalid, contract.ExitUsage)
 }
 
 func TestExport(t *testing.T) {
@@ -135,9 +131,7 @@ func TestExport(t *testing.T) {
 	}
 	c.Flags = map[string]string{"force": "true"}
 	fake(t, "for last do :; done\necho BEGIN:VCARD > \"$last\"")
-	if o := handle(t.Context(), c); len(o.Errors) != 1 || o.Errors[0].Code != contract.Runtime {
-		t.Fatal(o)
-	}
+	assertFail(t, handle(t.Context(), c), contract.Runtime, contract.ExitRuntime)
 	got, err = os.ReadFile(c.Args[1])
 	if err != nil || string(got) != card {
 		t.Fatal(string(got), err)
@@ -236,9 +230,7 @@ func TestPublicationRace(t *testing.T) {
 	}
 	fake(t, "for last do :; done\nprintf '%s' '"+sample+"' > \"$last\"\nprintf keep > '"+c.Args[1]+"'")
 	o := handle(t.Context(), c)
-	if len(o.Errors) != 1 || o.Errors[0].Code != contract.ConfirmationRequired {
-		t.Fatal(o)
-	}
+	assertFail(t, o, contract.ConfirmationRequired, contract.ExitUsage)
 	if data, err := os.ReadFile(c.Args[1]); err != nil || string(data) != "keep" {
 		t.Fatal(string(data), err)
 	}
@@ -299,8 +291,6 @@ func TestInvalidInputs(t *testing.T) {
 	} {
 		fake(t, script)
 		o := handle(t.Context(), c)
-		if len(o.Errors) != 1 || o.Errors[0].Code != contract.UsageInvalid {
-			t.Fatal(o)
-		}
+		assertFail(t, o, contract.UsageInvalid, contract.ExitUsage)
 	}
 }

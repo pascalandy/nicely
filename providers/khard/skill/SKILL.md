@@ -6,7 +6,7 @@ description: Search local contacts, find birthdays and addresses, inspect vCards
 # Khard
 
 Khard is a local tool requiring no login, account, or billing.
-Run `ncly describe khard <command> --json` for flags, schemas, and declared error codes.
+Run `ncly describe khard <command> --json` for flags and result schemas.
 
 Use a trusted local khard configuration for reports. Relative address book paths start at the working directory.
 

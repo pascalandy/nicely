@@ -66,9 +66,7 @@ remove) /bin/rm "$root/source/a.vcf"; printf 'competitor' > '`+raceOut+`' ;;
 esac`)
 			c.Args = makeArgs(raceOut)
 			o := handle(t.Context(), c)
-			if len(o.Errors) != 1 || o.Errors[0].Code != client.CodeOutputExists {
-				t.Fatalf("expected %s on race, got %+v", client.CodeOutputExists, o)
-			}
+			assertFail(t, o, client.CodeOutputExists, contract.ExitUsage)
 			if data, err := os.ReadFile(raceOut); err != nil || string(data) != "competitor" {
 				t.Fatalf("competitor altered: %q %v", string(data), err)
 			}
@@ -112,9 +110,7 @@ printf '%s' '`+sample+`' > "$root/target/new.vcf"`)
 	} {
 		fake(t, script)
 		o = handle(t.Context(), c)
-		if len(o.Errors) != 1 || o.Errors[0].Code != contract.Runtime {
-			t.Fatalf("expected RUNTIME, got %+v", o)
-		}
+		assertFail(t, o, contract.Runtime, contract.ExitRuntime)
 		if _, err := os.Stat(c.Args[1]); !os.IsNotExist(err) {
 			t.Fatalf("expected no output file, got %v", err)
 		}
@@ -150,15 +146,19 @@ func TestStdoutModes(t *testing.T) {
 		t.Fatalf("json run: %+v %q", o, buf.String())
 	}
 	// Refusal (occupied without --force) writes 0 bytes on stdout in both modes.
-	if o := handle(t.Context(), c); len(o.Errors) != 1 || buf.Len() != 0 {
-		t.Fatalf("json refusal: %+v %q", o, buf.String())
+	o := handle(t.Context(), c)
+	assertFail(t, o, contract.ConfirmationRequired, contract.ExitUsage)
+	if buf.Len() != 0 {
+		t.Fatalf("json refusal wrote stdout: %q", buf.String())
 	}
 
 	// Human mode: non-empty localized text on dry-run and success; 0 bytes on refusal.
 	c.JSON = false
 	buf.Reset()
-	if o := handle(t.Context(), c); len(o.Errors) != 1 || buf.Len() != 0 {
-		t.Fatalf("human refusal: %+v %q", o, buf.String())
+	o = handle(t.Context(), c)
+	assertFail(t, o, contract.ConfirmationRequired, contract.ExitUsage)
+	if buf.Len() != 0 {
+		t.Fatalf("human refusal wrote stdout: %q", buf.String())
 	}
 	c.Args = []string{cardPath, dir + "/human.vcf"}
 	c.Flags = map[string]string{"dry-run": "true"}
@@ -206,5 +206,25 @@ printf 'test\tAlice\tLocal\n'`)
 	c.Args = c.Args[:1]
 	if o := handle(t.Context(), c); len(o.Errors) != 0 {
 		t.Fatalf("env isolation failed: %+v", o)
+	}
+}
+
+func assertFail(t *testing.T, o contract.Outcome, wantCode contract.Code, wantExit contract.ExitCode) {
+	t.Helper()
+	m, err := contract.ParseManifest(manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	reg := m.Registry()
+	if len(o.Errors) != 1 {
+		t.Fatalf("expected 1 error (%s exit %d), got %+v", wantCode, wantExit, o)
+	}
+	e := o.Errors[0]
+	exit, ok := reg.Exit(e.Code)
+	if e.Code != wantCode || !ok || exit != wantExit {
+		t.Fatalf("got code=%q exit=%d (registered=%v), want code=%q exit=%d", e.Code, exit, ok, wantCode, wantExit)
+	}
+	if e.Message == "" || e.Hint == "" {
+		t.Fatalf("error %s missing message or hint: %+v", e.Code, e)
 	}
 }

@@ -45,6 +45,25 @@ func identifier(data string) string {
 	return uid
 }
 
+func vcardUID(data string) string {
+	uid := ""
+	for _, line := range properties(data) {
+		key, value, ok := strings.Cut(line, ":")
+		if !ok {
+			continue
+		}
+		field, _, _ := strings.Cut(key, ";")
+		if strings.EqualFold(field, "uid") || strings.HasSuffix(strings.ToUpper(field), ".UID") {
+			value = strings.TrimSpace(value)
+			if uid != "" || value == "" {
+				return ""
+			}
+			uid = value
+		}
+	}
+	return uid
+}
+
 func readBook(dir string, seen map[string]bool) (book, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {

@@ -4,6 +4,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -48,9 +49,7 @@ func TestPathEdgeCases(t *testing.T) {
 		{"khard show", []string{"missing/../-card.vcf"}},
 	} {
 		c.Path, c.Args, c.Flags = tc.path, tc.args, nil
-		if o := handle(t.Context(), c); len(o.Errors) != 1 || o.Errors[0].Code != contract.UsageInvalid {
-			t.Fatalf("%s missing/..: got %+v", tc.path, o)
-		}
+		assertFail(t, handle(t.Context(), c), contract.UsageInvalid, contract.ExitUsage)
 	}
 	for _, tc := range []struct {
 		path  string
@@ -161,10 +160,13 @@ func TestUmask077(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	freshNew := "BEGIN:VCARD\nVERSION:3.0\nUID:fresh-new\nFN:Alice\nEND:VCARD\n"
+	freshCopy := "BEGIN:VCARD\nVERSION:3.0\nUID:fresh-copy\nFN:Alice\nEND:VCARD\n"
 	fake(t, `root=${2%/*}
 case "$3" in
 show) for last do :; done; printf '%s' '`+sample+`' > "$last" ;;
-new|copy) printf '%s' '`+sample+`' > "$root/target/new.vcf" ;;
+new) printf '%s' '`+freshNew+`' > "$root/target/new.vcf" ;;
+copy) printf '%s' '`+freshCopy+`' > "$root/target/copy.vcf" ;;
 filename) echo "$root/source/a.vcf" ;;
 move) /bin/mv "$root/source/a.vcf" "$root/target/test.vcf" ;;
 remove) /bin/rm "$root/source/a.vcf" ;;
@@ -176,16 +178,26 @@ esac`)
 		args  []string
 		flags map[string]string
 		out   string
+		want  string
 	}{
-		{"export", []string{cardPath, dir + "/out-export.vcf"}, nil, dir + "/out-export.vcf"},
-		{"new", []string{yamlPath, dir + "/out-new.vcf"}, nil, dir + "/out-new.vcf"},
-		{"copy", []string{cardPath, dir + "/out-copy.vcf"}, nil, dir + "/out-copy.vcf"},
-		{"move", []string{src, dst, "Alice", dir + "/out-move"}, map[string]string{"force": "true"}, dir + "/out-move"},
-		{"remove", []string{src, "Alice", dir + "/out-remove"}, map[string]string{"force": "true"}, dir + "/out-remove"},
+		{"export", []string{cardPath, dir + "/out-export.vcf"}, nil, dir + "/out-export.vcf", sample},
+		{"new", []string{yamlPath, dir + "/out-new.vcf"}, nil, dir + "/out-new.vcf", freshNew},
+		{"copy", []string{cardPath, dir + "/out-copy.vcf"}, nil, dir + "/out-copy.vcf", freshCopy},
+		{"move", []string{src, dst, "Alice", dir + "/out-move"}, map[string]string{"force": "true"}, dir + "/out-move", ""},
+		{"remove", []string{src, "Alice", dir + "/out-remove"}, map[string]string{"force": "true"}, dir + "/out-remove", ""},
 	} {
 		c.Path, c.Args, c.Flags = "khard "+tc.op, tc.args, tc.flags
 		if o := handle(t.Context(), c); len(o.Errors) != 0 {
 			t.Fatalf("%s failed: %+v", tc.op, o)
+		}
+		if tc.want != "" {
+			got, err := os.ReadFile(tc.out)
+			if err != nil || string(got) != tc.want {
+				t.Fatalf("%s output: got %q (%v), want %q", tc.op, string(got), err, tc.want)
+			}
+			if tc.op == "copy" && strings.Contains(string(got), "UID:test\n") {
+				t.Fatalf("copy preserved source UID: %q", string(got))
+			}
 		}
 		err := filepath.WalkDir(tc.out, func(p string, d fs.DirEntry, err error) error {
 			if err != nil {
@@ -216,9 +228,7 @@ func TestBareCRRejected(t *testing.T) {
 	c := testCall(t, dir)
 	want := contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}
 	c.Path, c.Args = "khard show", []string{bad}
-	if o := handle(t.Context(), c); len(o.Errors) != 1 || o.Errors[0].Code != contract.UsageInvalid {
-		t.Fatalf("khard show bare CR: got %+v", o)
-	}
+	assertFail(t, handle(t.Context(), c), contract.UsageInvalid, contract.ExitUsage)
 	for _, tc := range []struct {
 		path string
 		args []string
