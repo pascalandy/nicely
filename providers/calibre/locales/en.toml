@@ -1,10 +1,10 @@
 ["calibre.summary"]
 description = "Calibre summary"
-other = "Convert EPUB and PDF books or list built-in Calibre recipes"
+other = "Convert books and local RSS feeds or list built-in Calibre recipes"
 
 ["calibre.arg.input"]
 description = "Calibre arg input"
-other = "Local book to convert"
+other = "Local book or RSS feed to convert"
 
 ["calibre.arg.output"]
 description = "Calibre arg output"
@@ -61,3 +61,30 @@ other = "List built-in recipe names without downloading articles"
 ["calibre.error.recipes"]
 description = "Calibre failed to return a complete catalogue"
 other = "Calibre could not list the built-in recipes"
+
+["calibre.feed-to-epub"]
+description = "Calibre feed-to-epub"
+other = "Convert a local RSS feed with embedded articles to EPUB"
+["calibre.error.feed"]
+description = "Invalid local RSS feed"
+other = "The local RSS feed is invalid or contains external resources"
+
+["calibre.error.prerequisite"]
+description = "Calibre prerequisite version failure"
+other = "Calibre 9.19.0 or newer is required"
+
+["calibre.hint.prerequisite"]
+description = "Calibre prerequisite version failure hint"
+other = "Install or upgrade calibre"
+
+["calibre.hint.feed"]
+description = "How to correct a local feed or its destination"
+other = "Use a local .xml or .rss file with embedded text, no resources and a distinct .epub destination"
+
+["calibre.text.plan-feed"]
+description = "Preview of a local feed conversion"
+other = "Would write {{.Output}} (articles: {{.Articles}}, links neutralized: {{.Links}})"
+
+["calibre.text.done-feed"]
+description = "Published local feed conversion"
+other = "Wrote {{.Output}} (articles: {{.Articles}}, links neutralized: {{.Links}})"

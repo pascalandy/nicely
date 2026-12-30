@@ -1,25 +1,28 @@
 [[facts]]
 kind = "sourced"
-statement = "Bounded scope: the graph selects both EPUB to PDF and PDF to EPUB. Extensions choose the operation. Keep layout, metadata, detection, font and debugging options at their defaults. Help and version are upkeep."
+statement = "Bounded scope selects EPUB to PDF, PDF to EPUB, built-in recipe listing, and local RSS with embedded article content to EPUB. Help and version remain upkeep. Conversion tuning stays at defaults."
 source = "sources/help.txt"
 revision = "9.19.0"
-read = "ebook-convert book.epub book.pdf --help and ebook-convert book.pdf book.epub --help"
-
-[[facts]]
-kind = "inference"
-statement = "The no-machine-output gap calls for checking the resulting file. A local synchronous conversion needs no account, payment or service. There is no batch, retry, prompt, asynchronous finish or self-update. Reject incompatible paths, malformed containers and books over 128 MiB or 512 MiB expanded."
-
-[[experiments]]
-command = "ebook-convert book.epub book.pdf followed by ebook-convert book.pdf back.epub"
-result = "Both exited zero. The returned HTML contains the words orange lighthouse from the synthetic source."
+read = "ebook-convert help and local feed evidence"
 
 [[facts]]
 kind = "sourced"
-statement = "The help lists built-in recipes locally. A web feed recipe needs the feed data. BasicNewsRecipe.parse_feeds opens the feed URL and reads the response."
+statement = "A local RSS feed can be converted when article content is embedded. The provider must reject malformed XML, empty feeds, missing embedded content, and external or relative resources before launching Calibre, while preserving article count and removing external link targets."
 source = "sources/feed.txt"
 revision = "9.19.0"
-read = "Installed calibre/web/feeds/news.py lines 1870-1876, 1886-1889 and 1899-1900, alongside sources/help.txt lines 21-23"
+read = "Local RSS proof and Opus verdict R1-R8"
+
+[[facts]]
+kind = "sourced"
+statement = "uv 0.14.0 is the approved offline launcher for Calibre because ebook-convert invokes /usr/bin/env python3 in the restricted harness. Calibre must be checked at version 9.19.0 or newer through uv before work."
+source = "sources/help.txt"
+revision = "9.19.0"
+read = "Opus verdict U1-U7 and recorded launcher proof"
 
 [[experiments]]
-command = "ebook-convert --list-recipes"
-result = "Exit 0. The local catalogue printed Available recipes: and 1149 names and a count footer. No recipe was run."
+command = "Local RSS feeds with distinct embedded articles converted offline to EPUB"
+result = "Two distinct feeds produced distinct EPUB text and article counts. Invalid, empty, old, no-link, broken, and file-resource cases are recorded in the scope evidence."
+
+[[experiments]]
+command = "uv run --offline --no-cache --no-project --no-config --no-env-file --no-python-downloads --python /usr/bin/python3 -- python ebook-convert"
+result = "Calibre version, recipe listing, and conversions succeeded with network none."

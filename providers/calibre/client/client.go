@@ -12,11 +12,15 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"golang.org/x/mod/semver"
+
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
+
+const calibreMinimum = "9.19.0"
 
 var (
 	ErrInput      = errors.New("invalid book")
@@ -33,16 +37,20 @@ type Request struct {
 
 // Result describes the checked conversion or a prerequisite failure.
 type Result struct {
-	Bytes     int64
-	Overwrite bool
-	Problem   *contract.Outcome
+	Bytes            int64
+	Overwrite        bool
+	Problem          *contract.Outcome
+	Articles         int
+	LinksNeutralized int
 }
 
 // Convert checks both paths, converts privately and publishes only a checked book.
 func (r Request) Convert(ctx context.Context, call provider.Call, manifest []byte) (Result, error) {
 	var res Result
 	p := wrap.Program{Name: "ebook-convert", Manifest: manifest}
-	if !strings.EqualFold(filepath.Ext(r.Input), "."+r.From) || !strings.EqualFold(filepath.Ext(r.Output), "."+r.To) ||
+	ext := strings.ToLower(filepath.Ext(r.Input))
+	validSource := ext == "."+r.From || (r.From == "rss" && ext == ".xml")
+	if !validSource || !strings.EqualFold(filepath.Ext(r.Output), "."+r.To) ||
 		platform.CheckRegularInput(r.Input) != nil || platform.CheckDistinctPaths(r.Input, r.Output) != nil {
 		return res, ErrInput
 	}
@@ -65,12 +73,25 @@ func (r Request) Convert(ctx context.Context, call provider.Call, manifest []byt
 		return res, err
 	}
 	src, out := filepath.Join(dir, filepath.Base(r.Input)), filepath.Join(dir, "result."+r.To)
-	book, err := readBook(r.Input, r.From)
-	if err != nil {
-		return res, ErrInput
-	}
-	if err = os.WriteFile(src, book, 0o600); err != nil {
-		return res, err
+	var feed news
+	if r.From == "rss" {
+		feed, err = readNews(r.Input)
+		if err != nil {
+			return res, ErrInput
+		}
+		src = filepath.Join(dir, "local.recipe")
+		if err = feed.stage(dir, src); err != nil {
+			return res, err
+		}
+		res.Articles, res.LinksNeutralized = len(feed.Items), feed.Links
+	} else {
+		book, err := readBook(r.Input, r.From)
+		if err != nil {
+			return res, ErrInput
+		}
+		if err = os.WriteFile(src, book, 0o600); err != nil {
+			return res, err
+		}
 	}
 	p.Args = []string{src, out}
 	p.Env = environment(dir)
@@ -78,7 +99,7 @@ func (r Request) Convert(ctx context.Context, call provider.Call, manifest []byt
 	p.DiscardStdout = true
 	var result []byte
 	produce := func(stage string) error {
-		ended, problem := wrap.Exec(ctx, call, p)
+		ended, problem := launch(ctx, call, p)
 		res.Problem = problem
 		if problem != nil || ended.Exit != 0 {
 			return errConversion
@@ -92,6 +113,9 @@ func (r Request) Convert(ctx context.Context, call provider.Call, manifest []byt
 			if err != nil {
 				return errConversion
 			}
+		}
+		if r.From == "rss" && !feed.matches(result) {
+			return errConversion
 		}
 		return os.WriteFile(stage, result, 0o600)
 	}
@@ -124,7 +148,7 @@ func environment(dir string) map[string]string {
 	}
 }
 
-// Recipes reads names only. Never pass a recipe to the conversion engine.
+// Recipes reads names only. Never pass a listed recipe to the conversion engine.
 func Recipes(ctx context.Context, call provider.Call, manifest []byte) ([]string, *contract.Outcome, error) {
 	p := wrap.Program{Name: "ebook-convert", Manifest: manifest}
 	dir, err := os.MkdirTemp("", "ncly-calibre-")
@@ -134,7 +158,7 @@ func Recipes(ctx context.Context, call provider.Call, manifest []byte) ([]string
 	defer func() { _ = os.RemoveAll(dir) }()
 	p.Env = environment(dir)
 	p.Args = []string{"--list-recipes"}
-	ended, problem := wrap.Exec(ctx, call, p)
+	ended, problem := launch(ctx, call, p)
 	if problem != nil {
 		return nil, problem, nil
 	}
@@ -151,4 +175,31 @@ func Recipes(ctx context.Context, call provider.Call, manifest []byte) ([]string
 		names[i] = name
 	}
 	return names, nil, nil
+}
+
+// launch runs the Arch script through uv so its python3 interpreter is available
+// in the restricted provider environment. The calibre path is still discovered
+// and checked by the SDK, while its version is verified by the actual launcher.
+func launch(ctx context.Context, call provider.Call, p wrap.Program) (wrap.Ended, *contract.Outcome) {
+	found, problem := wrap.Check(ctx, call, p)
+	if problem != nil {
+		return wrap.Ended{}, problem
+	}
+	base := []string{"run", "--offline", "--no-cache", "--no-project", "--no-config", "--no-env-file", "--no-python-downloads", "--python", "/usr/bin/python3", "--", "python", found.Path}
+	probe := p
+	probe.Name, probe.DiscardStdout, probe.Timeout = "uv", false, wrap.ProbeLimit
+	probe.Args = append(base, "--version")
+	ended, problem := wrap.Exec(ctx, call, probe)
+	if problem != nil && (problem.Signal != 0 || len(problem.Errors) > 0 && problem.Errors[0].Code == contract.PrereqMissing) {
+		return ended, problem
+	}
+	line, _, _ := strings.Cut(string(ended.Stdout), "\n")
+	version, prefix := strings.CutPrefix(line, "ebook-convert (calibre ")
+	version, suffix := strings.CutSuffix(version, ")")
+	if problem != nil || ended.Exit != 0 || !prefix || !suffix || strings.ContainsAny(version, "+-") || semver.Canonical("v"+version) != "v"+version || semver.Compare("v"+version, "v"+calibreMinimum) < 0 {
+		out := provider.Fail(call, contract.PrereqMissing, "calibre.error.prerequisite", "calibre.hint.prerequisite", nil)
+		return wrap.Ended{}, &out
+	}
+	p.Name, p.Args = "uv", append(base, p.Args...)
+	return wrap.Exec(ctx, call, p)
 }

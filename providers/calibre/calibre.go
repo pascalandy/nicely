@@ -1,4 +1,4 @@
-// Package calibre converts books between EPUB and PDF.
+// Package calibre converts local books and RSS feeds and lists recipes.
 package calibre
 
 import (
@@ -25,6 +25,7 @@ var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: sk
 	"calibre epub-to-pdf":  convert("epub", "pdf"),
 	"calibre pdf-to-epub":  convert("pdf", "epub"),
 	"calibre list-recipes": recipes,
+	"calibre feed-to-epub": convert("rss", "epub"),
 }}
 
 func convert(from, to string) provider.Handler {
@@ -46,6 +47,9 @@ func convert(from, to string) provider.Handler {
 		case res.Problem != nil:
 			return *res.Problem
 		case errors.Is(err, client.ErrInput):
+			if from == "rss" {
+				return provider.Fail(call, "CALIBRE_INPUT_INVALID", "calibre.error.feed", "calibre.hint.feed", nil)
+			}
 			return provider.Fail(call, "CALIBRE_INPUT_INVALID", "calibre.error.invalid", "calibre.hint.invalid", nil)
 		case errors.Is(err, client.ErrOutput):
 			return provider.Fail(call, "CALIBRE_OUTPUT_CONFLICT", "calibre.error.conflict", "calibre.hint.conflict", nil)
@@ -61,7 +65,16 @@ func convert(from, to string) provider.Handler {
 			data["bytes_written"] = res.Bytes
 			data["overwrite"] = res.Overwrite
 		}
-		provider.PrintLine(call, call.Printer.T(text, map[string]any{"Output": provider.Display(r.Output)}))
+		params := map[string]any{"Output": provider.Display(r.Output)}
+		if from == "rss" {
+			data["articles"], data["links_neutralized"] = res.Articles, res.LinksNeutralized
+			params["Articles"], params["Links"] = res.Articles, res.LinksNeutralized
+			text = "calibre.text.done-feed"
+			if r.DryRun {
+				text = "calibre.text.plan-feed"
+			}
+		}
+		provider.PrintLine(call, call.Printer.T(text, params))
 		return contract.Outcome{Data: data}
 	}
 }

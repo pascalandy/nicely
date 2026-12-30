@@ -1,11 +1,11 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "c778dc9171a5044714c7e6313dbb2c1b74e8c3ba0f835b5ed5d2f0cd5b3c8cd0"
+inventory_sha256 = "8fda3d291d91367e7bc1eed417c6dcd7eadc13b4e7dd0e2bacda695d1c8b257c"
 request = "all"
-previous_sha256 = "7d7b4ae2ae8ac4008b5a31b72611db75053329508c35306012fd86e56f0cfed6"
-approval = "Pascal: « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » Alfred, v7.md règle 1: Corriger une liste figée pour la rendre plus complète ou plus exacte, sans jamais retirer une fonction, si Neon approuve. Neon high R1 approved adding list-recipes and recording feed-recipe."
+previous_sha256 = "e460b5c60539ebcb6ac512d78f18db11d388d1a41a0afdf0799ea08ee00a3aa5"
+approval = "1a) Oui, j’autorise Opus low pour ces deux ajouts à Calibre, avec preuves et sans retrait de fonction (90 %)."
 
 [[waves]]
 id = 1
 chosen = "all"
-selected = ["epub-to-pdf", "pdf-to-epub", "list-recipes"]
+selected = ["epub-to-pdf", "pdf-to-epub", "list-recipes", "feed-to-epub"]

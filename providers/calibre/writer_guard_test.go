@@ -8,6 +8,7 @@ import (
 )
 
 func TestWriterGuard(t *testing.T) {
+	providertest.CompetingWriter(t, Provider, "calibre feed-to-epub", "out.epub", feedCall)
 	providertest.CompetingWriter(t, Provider, "calibre epub-to-pdf", "out.pdf", writerBook("epub", "pdf"))
 	providertest.CompetingWriter(t, Provider, "calibre pdf-to-epub", "out.epub", writerBook("pdf", "epub"))
 }

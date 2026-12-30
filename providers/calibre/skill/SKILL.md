@@ -1,11 +1,13 @@
 ---
 name: calibre
-description: Convert between EPUB and PDF or list built-in Calibre recipes.
+description: Convert EPUB, PDF and local RSS feeds or list built-in Calibre recipes.
 ---
 
 # calibre
 
-Use Calibre 9.19.0 or newer locally without an account, key or payment.
+Use Calibre 9.19.0 or newer with uv 0.14.0 or newer on Arch Linux.
+The offline launcher needs the Python ebook-convert script and `/usr/bin/python3`.
+Doctor checks for the script. Each command checks its version through uv.
 Use trusted books only. Conversion may change pagination, fonts and layout.
 Books must fit within 128 MiB and EPUB contents within 512 MiB expanded.
 Scanned PDFs may need OCR first. Check the text in the resulting book.
@@ -26,3 +28,19 @@ remote feeds need downloads. This command only lists recipes.
 
 A successful conversion returns `verified: true` after checking the structure
 of the rendered book. This does not measure fidelity to the original.
+
+## Read a local RSS feed offline
+
+Run `ncly calibre feed-to-epub feed.xml news.epub --dry-run` first.
+Remove `--dry-run` to publish. Use a single RSS channel in a local .xml or .rss
+file. The file may be 8 MiB and contain 1 to 100,000 titled items. Each item
+needs embedded text in description or content:encoded. The latter takes
+precedence. Links and dates are optional. Old entries stay in feed order.
+
+The command reduces basic HTML to text and normalizes whitespace. It refuses
+images, media, styles, scripts, frames and unsupported markup or extensions.
+It discards feed URLs and replaces item URLs with about:blank. The field
+`links_neutralized` counts anchor targets removed from embedded text.
+Calibre adds today's date and "This article was downloaded by calibre from
+about:blank". No download is needed. The command checks the title and text
+of every article in reading order before reporting `articles`.

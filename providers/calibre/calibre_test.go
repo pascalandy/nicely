@@ -69,6 +69,18 @@ func tool(t *testing.T, action string) {
 	if err := os.WriteFile(filepath.Join(dir, "ebook-convert"), []byte(script), 0o700); err != nil {
 		t.Fatal(err)
 	}
+	uv := `#!/bin/sh
+if [ "$1" = --version ]; then echo 'uv 0.14.0'; exit; fi
+for arg in run --offline --no-cache --no-project --no-config --no-env-file --no-python-downloads --python /usr/bin/python3 -- python; do
+  [ "$1" = "$arg" ] || exit 2
+  shift
+done
+[ "$1" = "$PATH/ebook-convert" ] || exit 2
+exec "$@"
+`
+	if err := os.WriteFile(filepath.Join(dir, "uv"), []byte(uv), 0o700); err != nil {
+		t.Fatal(err)
+	}
 	t.Setenv("PATH", dir)
 }
 
@@ -111,4 +123,35 @@ func TestCancel(t *testing.T) {
 	tool(t, ": > '"+marker+"'; exec /bin/sleep 60")
 	call := newCall(t, "epub-to-pdf", flags{"force": "true"}, writeFile(t, dir+"/x.epub", fixture(t, "book.epub")), writeFile(t, dir+"/old.pdf", "old"))
 	providertest.Cancels(t, registry(t), providertest.CancelCase{Marker: marker, Signal: syscall.SIGINT, Want: contract.Verdict{Lead: contract.Interrupted, Exit: contract.ExitInterrupted}, Paths: []string{dir}}, func(ctx context.Context) contract.Outcome { return Provider.Handlers[call.Path](ctx, call) })
+}
+
+func TestPrerequisites(t *testing.T) {
+	for _, name := range []string{"uv", "ebook-convert", "9.18.99", "9.19.0junk", "10.0", "unknown", "9.19.1", "10.0.0", "failed", "overflow"} {
+		t.Run(name, func(t *testing.T) {
+			tool(t, "exit 1")
+			dir := os.Getenv("PATH")
+			if name == "uv" || name == "ebook-convert" {
+				must(t, os.Remove(filepath.Join(dir, name)))
+			} else {
+				probe := "echo 'ebook-convert (calibre " + name + ")'"
+				switch name {
+				case "failed":
+					probe = "exit 17"
+				case "overflow":
+					probe = "/bin/head -c 1100000 /dev/zero"
+				}
+				writeFile(t, filepath.Join(dir, "ebook-convert"), "#!/bin/sh\nif [ \"$1\" = --version ]; then "+probe+"; exit; fi\nprintf 'Available recipes:\\n\\tOne\\n1 recipes available\\n'\n")
+			}
+			c := newCall(t, "list-recipes", nil, "", "")
+			c.Args = nil
+			if name == "9.19.1" || name == "10.0.0" {
+				check(t, c, "", 0)
+				return
+			}
+			check(t, c, contract.PrereqMissing, 78)
+			d := t.TempDir()
+			c = newCall(t, "epub-to-pdf", nil, writeFile(t, d+"/book.epub", fixture(t, "book.epub")), d+"/out.pdf")
+			providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, d)
+		})
+	}
 }

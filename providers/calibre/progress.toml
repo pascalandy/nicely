@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
-selection_sha256 = "e460b5c60539ebcb6ac512d78f18db11d388d1a41a0afdf0799ea08ee00a3aa5"
+selection_sha256 = "9bb580b1410e78669ed8755c4ae60710ddbd866bb558be5e257e2ea4cdec51df"
 
 [[jobs]]
 id = "epub-to-pdf"
@@ -54,3 +54,13 @@ flags = []
 status = "out-of-scope"
 reason = "excluded-by-human"
 quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[jobs]]
+id = "feed-to-epub"
+source = "local RSS input.xml output.epub"
+flags = []
+class = "command"
+wave = 1
+command = "calibre feed-to-epub"
+status = "implemented"
+owner = "author"

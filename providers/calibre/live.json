@@ -5,7 +5,10 @@
     "old.pdf": "b2xk",
     "bad.epub": "YmFk",
     "old.epub": "b2xk",
-    "bad.pdf": "YmFk"
+    "bad.pdf": "YmFk",
+    "feed.xml": "PHJzcyB2ZXJzaW9uPSIyLjAiIHhtbG5zOmNvbnRlbnQ9Imh0dHA6Ly9wdXJsLm9yZy9yc3MvMS4wL21vZHVsZXMvY29udGVudC8iPjxjaGFubmVsPjx0aXRsZT5SZXZpZXc8L3RpdGxlPjxpdGVtPjx0aXRsZT5CZWFjb248L3RpdGxlPjxkZXNjcmlwdGlvbj5TdW1tYXJ5PC9kZXNjcmlwdGlvbj48Y29udGVudDplbmNvZGVkPjwhW0NEQVRBWzxwPlRoZSA8YSBocmVmPSJodHRwczovL2V4YW1wbGUuY29tIj5vcmFuZ2U8L2E+IGxpZ2h0aG91c2Ugc2hpbmVzIGFjcm9zcyB0aGUgYmF5LjwvcD5dXT48L2NvbnRlbnQ6ZW5jb2RlZD48L2l0ZW0+PC9jaGFubmVsPjwvcnNzPg==",
+    "old-feed.epub": "b2xk",
+    "bad-feed.xml": "PHJzcyB2ZXJzaW9uPSIyLjAiPjxjaGFubmVsPjx0aXRsZT5CYWQ8L3RpdGxlPjwvY2hhbm5lbD48L3Jzcz4="
   },
   "Cases": [
     {
@@ -1478,6 +1481,96 @@
               "동아일보",
               "미디어 다음 오늘의 주요 뉴스"
             ]
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub",
+          "Args": [
+            "feed-to-epub",
+            "feed.xml",
+            "feed.epub",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "verified": true,
+              "overwrite": false,
+              "articles": 1,
+              "links_neutralized": 1
+            },
+            "Files": {
+              "feed.epub": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-preview",
+          "Args": [
+            "feed-to-epub",
+            "feed.xml",
+            "feed.epub",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "verified": true,
+              "dry_run": true,
+              "overwrite": false,
+              "articles": 1,
+              "links_neutralized": 1
+            },
+            "Files": {
+              "feed.epub": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-occupied",
+          "Args": [
+            "feed-to-epub",
+            "feed.xml",
+            "old-feed.epub",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old-feed.epub": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-invalid",
+          "Args": [
+            "feed-to-epub",
+            "bad-feed.xml",
+            "feed.epub",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CALIBRE_INPUT_INVALID",
+            "Files": {
+              "feed.epub": {
+                "Exists": false
+              }
+            }
           }
         }
       ]

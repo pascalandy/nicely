@@ -2,8 +2,11 @@ format_version = 1
 contract_version = 1
 domain = "calibre"
 
+[programs.uv]
+version = "0.14.0"
+install = { pacman = ["sudo", "pacman", "-S", "uv"] }
+
 [programs.ebook-convert]
-version = "9.19.0"
 install = { pacman = ["sudo", "pacman", "-S", "calibre"] }
 
 [[errors]]
@@ -25,7 +28,7 @@ summary = "calibre.epub-to-pdf"
 examples = ["ncly calibre epub-to-pdf book.epub book.pdf --dry-run", "ncly calibre epub-to-pdf book.epub book.pdf"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["ebook-convert"] }
+requires = { bins = ["uv", "ebook-convert"] }
 args = [{ name = "input", required = true, summary = "calibre.arg.input" }, { name = "output", required = true, summary = "calibre.arg.output" }]
 flags = [{ name = "force", shorthand = "f", summary = "calibre.flag.force" }]
 
@@ -60,7 +63,7 @@ summary = "calibre.pdf-to-epub"
 examples = ["ncly calibre pdf-to-epub book.pdf book.epub --dry-run", "ncly calibre pdf-to-epub book.pdf book.epub"]
 effects = { user_writes = true, network = false, paid = false }
 modes = { dry_run = true }
-requires = { bins = ["ebook-convert"] }
+requires = { bins = ["uv", "ebook-convert"] }
 args = [{ name = "input", required = true, summary = "calibre.arg.input" }, { name = "output", required = true, summary = "calibre.arg.output" }]
 flags = [{ name = "force", shorthand = "f", summary = "calibre.flag.force" }]
 
@@ -94,7 +97,7 @@ path = "calibre list-recipes"
 summary = "calibre.list-recipes"
 examples = ["ncly calibre list-recipes --json"]
 effects = { user_writes = false, network = false, paid = false }
-requires = { bins = ["ebook-convert"] }
+requires = { bins = ["uv", "ebook-convert"] }
 
 [commands.result.schema]
 type = "object"
@@ -102,3 +105,42 @@ required = ["recipes", "count"]
 [commands.result.schema.properties]
 recipes = { type = "array", items = { type = "string" }, minItems = 1 }
 count = { type = "integer", minimum = 1 }
+
+
+[[commands]]
+path = "calibre feed-to-epub"
+summary = "calibre.feed-to-epub"
+examples = ["ncly calibre feed-to-epub feed.xml feed.epub --dry-run", "ncly calibre feed-to-epub feed.xml feed.epub"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["uv", "ebook-convert"] }
+args = [{ name = "input", required = true, summary = "calibre.arg.input" }, { name = "output", required = true, summary = "calibre.arg.output" }]
+flags = [{ name = "force", shorthand = "f", summary = "calibre.flag.force" }]
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written", "format", "overwrite", "verified", "articles", "links_neutralized"]
+[commands.result.schema.properties]
+output = { type = "string" }
+verified = { const = true }
+bytes_written = { type = "integer", minimum = 1 }
+overwrite = { type = "boolean" }
+format = { const = "epub" }
+articles = { type = "integer", minimum = 1 }
+links_neutralized = { type = "integer", minimum = 0 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "overwrite", "pending_checks", "output", "format", "verified", "articles", "links_neutralized"]
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+output = { type = "string" }
+verified = { const = true }
+format = { const = "epub" }
+articles = { type = "integer", minimum = 1 }
+links_neutralized = { type = "integer", minimum = 0 }
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
