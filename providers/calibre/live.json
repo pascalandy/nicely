@@ -8,7 +8,10 @@
     "bad.pdf": "YmFk",
     "feed.xml": "PHJzcyB2ZXJzaW9uPSIyLjAiIHhtbG5zOmNvbnRlbnQ9Imh0dHA6Ly9wdXJsLm9yZy9yc3MvMS4wL21vZHVsZXMvY29udGVudC8iPjxjaGFubmVsPjx0aXRsZT5SZXZpZXc8L3RpdGxlPjxpdGVtPjx0aXRsZT5CZWFjb248L3RpdGxlPjxkZXNjcmlwdGlvbj5TdW1tYXJ5PC9kZXNjcmlwdGlvbj48Y29udGVudDplbmNvZGVkPjwhW0NEQVRBWzxwPlRoZSA8YSBocmVmPSJodHRwczovL2V4YW1wbGUuY29tIj5vcmFuZ2U8L2E+IGxpZ2h0aG91c2Ugc2hpbmVzIGFjcm9zcyB0aGUgYmF5LjwvcD5dXT48L2NvbnRlbnQ6ZW5jb2RlZD48L2l0ZW0+PC9jaGFubmVsPjwvcnNzPg==",
     "old-feed.epub": "b2xk",
-    "bad-feed.xml": "PHJzcyB2ZXJzaW9uPSIyLjAiPjxjaGFubmVsPjx0aXRsZT5CYWQ8L3RpdGxlPjwvY2hhbm5lbD48L3Jzcz4="
+    "bad-feed.xml": "PHJzcyB2ZXJzaW9uPSIyLjAiPjxjaGFubmVsPjx0aXRsZT5CYWQ8L3RpdGxlPjwvY2hhbm5lbD48L3Jzcz4=",
+    "canary.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0PlBSSVZBVEUtQ0FOQVJZPC90ZXh0Pjwvc3ZnPg==",
+    "resource.xml": "PHJzcz48Y2hhbm5lbD48dGl0bGU+TmV3czwvdGl0bGU+PGl0ZW0+PHRpdGxlPkxvY2FsPC90aXRsZT48ZGVzY3JpcHRpb24+PCFbQ0RBVEFbVGV4dDxpbWcgc3JjPSJjYW5hcnkuc3ZnIj5dXT48L2Rlc2NyaXB0aW9uPjwvaXRlbT48L2NoYW5uZWw+PC9yc3M+",
+    "truncated.xml": "PHJzcz48Y2hhbm5lbD48dGl0bGU+TmV3czwvdGl0bGU+PGl0ZW0+"
   },
   "Cases": [
     {
@@ -35,6 +38,9 @@
                 "Prefix": "255044462d"
               }
             }
+          },
+          "Equal": {
+            "format": "pdf"
           }
         },
         {
@@ -59,6 +65,9 @@
                 "Exists": false
               }
             }
+          },
+          "Equal": {
+            "format": "pdf"
           }
         },
         {
@@ -122,6 +131,9 @@
                 "Prefix": "255044462d"
               }
             }
+          },
+          "Equal": {
+            "format": "pdf"
           }
         },
         {
@@ -145,6 +157,9 @@
                 "Prefix": "504b0304"
               }
             }
+          },
+          "Equal": {
+            "format": "epub"
           }
         },
         {
@@ -169,6 +184,9 @@
                 "Exists": false
               }
             }
+          },
+          "Equal": {
+            "format": "epub"
           }
         },
         {
@@ -232,6 +250,9 @@
                 "Prefix": "504b0304"
               }
             }
+          },
+          "Equal": {
+            "format": "epub"
           }
         },
         {
@@ -1506,6 +1527,9 @@
                 "Prefix": "504b0304"
               }
             }
+          },
+          "Equal": {
+            "format": "epub"
           }
         },
         {
@@ -1532,6 +1556,9 @@
                 "Exists": false
               }
             }
+          },
+          "Equal": {
+            "format": "epub"
           }
         },
         {
@@ -1571,6 +1598,251 @@
                 "Exists": false
               }
             }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-occupied-preview",
+          "Args": [
+            "feed-to-epub",
+            "feed.xml",
+            "old-feed.epub",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old-feed.epub": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-invalid-preview",
+          "Args": [
+            "feed-to-epub",
+            "bad-feed.xml",
+            "feed.epub",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CALIBRE_INPUT_INVALID",
+            "Files": {
+              "feed.epub": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-resource",
+          "Args": [
+            "feed-to-epub",
+            "resource.xml",
+            "feed.epub",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CALIBRE_INPUT_INVALID",
+            "Files": {
+              "feed.epub": {
+                "Exists": false
+              },
+              "canary.svg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-resource-preview",
+          "Args": [
+            "feed-to-epub",
+            "resource.xml",
+            "feed.epub",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CALIBRE_INPUT_INVALID",
+            "Files": {
+              "feed.epub": {
+                "Exists": false
+              },
+              "canary.svg": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-truncated",
+          "Args": [
+            "feed-to-epub",
+            "truncated.xml",
+            "feed.epub",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CALIBRE_INPUT_INVALID",
+            "Files": {
+              "feed.epub": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-truncated-preview",
+          "Args": [
+            "feed-to-epub",
+            "truncated.xml",
+            "feed.epub",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CALIBRE_INPUT_INVALID",
+            "Files": {
+              "feed.epub": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-replace",
+          "Args": [
+            "feed-to-epub",
+            "feed.xml",
+            "old-feed.epub",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "verified": true,
+              "overwrite": true,
+              "articles": 1,
+              "links_neutralized": 1
+            },
+            "Files": {
+              "old-feed.epub": {
+                "Exists": true,
+                "Prefix": "504b0304"
+              }
+            }
+          },
+          "Equal": {
+            "format": "epub"
+          }
+        },
+        {
+          "Job": "epub-to-pdf",
+          "ID": "epub-to-pdf-replace-preview",
+          "Args": [
+            "epub-to-pdf",
+            "book.epub",
+            "old.pdf",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "verified": true,
+              "overwrite": true,
+              "dry_run": true
+            },
+            "Files": {
+              "old.pdf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          },
+          "Equal": {
+            "format": "pdf"
+          }
+        },
+        {
+          "Job": "pdf-to-epub",
+          "ID": "pdf-to-epub-replace-preview",
+          "Args": [
+            "pdf-to-epub",
+            "book.pdf",
+            "old.epub",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "verified": true,
+              "overwrite": true,
+              "dry_run": true
+            },
+            "Files": {
+              "old.epub": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          },
+          "Equal": {
+            "format": "epub"
+          }
+        },
+        {
+          "Job": "feed-to-epub",
+          "ID": "feed-to-epub-replace-preview",
+          "Args": [
+            "feed-to-epub",
+            "feed.xml",
+            "old-feed.epub",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "verified": true,
+              "overwrite": true,
+              "articles": 1,
+              "links_neutralized": 1,
+              "dry_run": true
+            },
+            "Files": {
+              "old-feed.epub": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          },
+          "Equal": {
+            "format": "epub"
           }
         }
       ]

@@ -33,7 +33,7 @@ of the rendered book. This does not measure fidelity to the original.
 
 Run `ncly calibre feed-to-epub feed.xml news.epub --dry-run` first.
 Remove `--dry-run` to publish. Use a single RSS channel in a local .xml or .rss
-file. The file may be 8 MiB and contain 1 to 100,000 titled items. Each item
+file. Limit the file to 8 MiB. Give the channel a title and 1 to 100,000 titled items. Each item
 needs embedded text in description or content:encoded. The latter takes
 precedence. Links and dates are optional. Old entries stay in feed order.
 

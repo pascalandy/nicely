@@ -12,9 +12,9 @@ wave = 1
 command = "calibre epub-to-pdf"
 status = "tested"
 owner = "author"
-
 tool_version = "9.19.0"
 evidence = "live.json#epub-to-pdf"
+
 [[jobs]]
 id = "pdf-to-epub"
 source = "ebook-convert input.pdf output.epub"
@@ -24,9 +24,9 @@ wave = 1
 command = "calibre pdf-to-epub"
 status = "tested"
 owner = "author"
-
 tool_version = "9.19.0"
 evidence = "live.json#pdf-to-epub"
+
 [[jobs]]
 id = "help"
 source = "ebook-convert"
@@ -50,9 +50,9 @@ wave = 1
 command = "calibre list-recipes"
 status = "tested"
 owner = "author"
-
 tool_version = "9.19.0"
 evidence = "live.json#list-recipes"
+
 [[jobs]]
 id = "feed-recipe"
 source = "ebook-convert Name.recipe output.epub"
@@ -70,6 +70,5 @@ wave = 1
 command = "calibre feed-to-epub"
 status = "tested"
 owner = "author"
-
 tool_version = "9.19.0"
 evidence = "live.json#feed-to-epub"
