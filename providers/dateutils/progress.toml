@@ -1,0 +1,66 @@
+format_version = 1
+contract_version = 1
+skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+selection_sha256 = "93eb25ecd26a0fc4385eacb228e113605064993cc1b947d134863309ace8b6c3"
+
+[[jobs]]
+id = "date-add"
+source = "dateadd"
+flags = ["DATE", "DURATION"]
+class = "command"
+wave = 1
+command = "dateutils add"
+status = "tested"
+tool_version = "0.4.11"
+evidence = "providers/dateutils/live.json:26"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "dates-add"
+source = "dateadd"
+flags = ["DURATION"]
+class = "command"
+wave = 1
+command = "dateutils add-list"
+status = "tested"
+tool_version = "0.4.11"
+evidence = "providers/dateutils/live.json:441"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "durations-add"
+source = "dateadd"
+flags = ["DATE"]
+class = "command"
+wave = 1
+command = "dateutils add-durations"
+status = "tested"
+tool_version = "0.4.11"
+evidence = "providers/dateutils/live.json:680"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "text-add"
+source = "dateadd"
+flags = ["-S", "DURATION"]
+class = "command"
+wave = 1
+command = "dateutils add-text"
+status = "tested"
+tool_version = "0.4.11"
+evidence = "providers/dateutils/live.json:867"
+owner = "claude-opus-5.6"
+
+[[jobs]]
+id = "show-help"
+source = "dateadd"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+source = "dateadd"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"

@@ -1930,9 +1930,16 @@ command = "sudo pacman -S numbat"
 
 [tool.dateutils]
 kind = "cli"
+executable = "dateadd"
 collections = ["calc"]
 evidence = "unverified"
-status = "candidate"
+access = "open"
+status = "distilled"
+provider = "dateutils"
+
+[tool.dateutils.install.macos]
+with = "brew"
+command = "brew install dateutils"
 
 [tool.dateutils.install.linux]
 with = "pacman"

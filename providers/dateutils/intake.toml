@@ -1,0 +1,138 @@
+# Intake record for dateadd 0.4.11, one of the ten programs of dateutils.
+
+[[facts]]
+kind = "sourced"
+statement = "Identity: dateutils is a package of ten programs: dateadd, dateconv, datediff, dategrep, dateround, dateseq, datesort, datetest, datezone, and strptime. None has the name dateutils. It is free, works offline, and needs no account."
+source = "pacman -Ql dateutils"
+revision = "0.4.11-3"
+read = "the files of /usr/bin"
+
+[[facts]]
+kind = "sourced"
+statement = "Homebrew ships the package under the name dateutils, now at 0.4.12"
+source = "https://formulae.brew.sh/api/formula/dateutils.json"
+revision = "0.4.12"
+read = "the fields name and versions, on 2026-12-25"
+
+[[facts]]
+kind = "inference"
+statement = "Choice of the executable: an attempt proves one executable, and progress.md of the skill makes each other executable of a package another tool. dateadd gives what no provider gives yet: business days, lists of dates, and dates inside a text. With the duration 0d it also converts the format, the language, and the zone of a date, as dateconv does. The other nine programs are left out of this attempt. That is a limit of the attempt, not an exclusion that a human asked for"
+
+[[facts]]
+kind = "sourced"
+statement = "There are four jobs: a date and a duration, a duration with dates on standard input, a date with durations on standard input, and --sed-mode, which changes the dates inside a text"
+source = "sources/dateadd-help.txt"
+revision = "0.4.11"
+read = "the usage text and --sed-mode"
+
+[[facts]]
+kind = "sourced"
+statement = "Units are y, mo, w, d, h, m, s, and in the manual b for business days and rs for seconds with leap seconds. A sign holds for the parts that follow it. The order of the parts changes the result"
+source = "sources/dateadd-manual.txt and sources/dateadd-experiments.txt"
+revision = "0.4.11"
+read = "SPECIFYING DURATIONS, and the part Durations"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: hours on a date, days on a time, a zone on a date, and a date format on a time change nothing or print false text, with exit 0. The provider first asks dateadd to add 0d, reads which parts the value has, and refuses the call"
+source = "sources/dateadd-experiments.txt"
+revision = "0.4.11"
+read = "the part about a part that the value lacks"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: dateadd reads a value up to the first odd character, prints nothing for 20120301, and ignores a base that it cannot read. The provider accepts only the ISO forms, or closes each input format and each value with the byte 1, so that the format must read all of the value"
+source = "sources/dateadd-experiments.txt"
+revision = "0.4.11"
+read = "the part about a value read up to the first odd character"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: the result wraps around outside the years 1601 to 4095. The provider estimates each step, and accepts the years 1602 to 4094"
+source = "sources/dateadd-experiments.txt"
+revision = "0.4.11"
+read = "the part about the years"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: a zone gives a wrong offset for years after its table, such as 2070, and a value before the first change of the zone makes the later values of the same run wrong. Alone, each value of the years 1970 to 2037 agrees with GNU date. The provider accepts the years 1971 to 2036 with a zone, and starts dateadd once per value"
+source = "sources/dateadd-experiments.txt"
+revision = "0.4.11"
+read = "the part Zones"
+
+[[facts]]
+kind = "sourced"
+statement = "A date that does not exist, such as February 30, becomes the last day of its month before the sum, with exit 2 and no message. The provider gives the result with a warning"
+source = "sources/dateadd-experiments.txt"
+revision = "0.4.11"
+read = "the call with 2012-02-30"
+
+[[facts]]
+kind = "sourced"
+statement = "A zone that does not exist gives exit 1 and 'cannot find zone specified in --zone' or 'in --from-zone'"
+source = "sources/dateadd-experiments.txt"
+revision = "0.4.11"
+read = "the calls with Nope"
+
+[[facts]]
+kind = "sourced"
+statement = "An unknown locale gives English names with exit 0, and --locale makes --from-locale read English names. The provider allows only the 17 English locales shipped in dateutils' locale table, probes other locales by comparing the twelve months with English, and refuses both flags together. LOCALE_FILE replaces the table of names, so the provider removes it"
+source = "sources/dateadd-experiments.txt"
+revision = "0.4.11"
+read = "the part Locales"
+
+[[facts]]
+kind = "sourced"
+statement = "Some output forms are false or unreadable: %w and ymcw give 07 for a Sunday against the manual, %db and %dB print broken bytes, %N prints zeros, bizda prints zeros, a letter b or th after a specifier joins it, and an unknown specifier prints a percent sign. %s, jdn, and mdn move with --zone, as sources/dateadd-limits.txt shows for the last two. The provider refuses them"
+source = "sources/dateadd-experiments.txt and sources/dateadd-manual.txt"
+revision = "0.4.11"
+read = "the part about output specifiers, and FORMAT SPECS"
+
+[[facts]]
+kind = "inference"
+statement = "ldn is refused too: the Lilian day 1 is 1582-10-15, so 2026-03-02 is the day 161942, and dateadd prints 161941"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap no-machine-output: dateadd prints only text. The provider sets LC_ALL=C, expects one line for each value, validates default (unformatted) outputs against the complete ISO shape matching each input's date and time parts, validates each localized name row pair independently, and answers RUNTIME for malformed or missing lines or for any message"
+source = "sources/dateadd-experiments.txt"
+revision = "0.4.11"
+read = "the output of every call"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: from 276 business days on, a subtraction gives a date that is one to four days wrong, with exit 0. An addition is right. The provider subtracts at most 250 business days in one part, and repeats the part"
+source = "sources/dateadd-limits.txt"
+revision = "0.4.11"
+read = "the part Business days, and a comparison of 500 dates with a count day by day"
+
+[[facts]]
+kind = "sourced"
+statement = "Gap exit-lies: --sed-mode also changes 5:7, 12012-03-01, and 2012-01-31T10:61:00, drops the space before a day of one digit, and moves a time by an offset such as -05 that it leaves in the text. The client therefore finds each value itself, with a pattern made from the input formats or from its own ISO forms (including minute-precision timestamps with offsets), skips whole fractional-second tokens without matching shorter prefixes, and builds name patterns from the pairs that dateadd prints for the locale. It sends only these values to dateadd, one per line, with short offsets such as -05 or +0530 normalized to -05:00 or +05:30. A value that dateadd does not read stays as it was"
+source = "sources/dateadd-experiments.txt and sources/dateadd-limits.txt"
+revision = "0.4.11"
+read = "the parts Texts and Texts that are no dates"
+
+[[facts]]
+kind = "inference"
+statement = "Bounded scope: --quiet and --backslash-escapes are not exposed, because the provider reads each message, and a format holds no control character. --empty-mode is the flag --skip-invalid of add-list. add-text takes no zone, because a line can hold several dates, and one run with several values can give a wrong offset"
+
+[[facts]]
+kind = "inference"
+statement = "The function limits of the request do not apply: no job of dateadd downloads data or starts or contacts a server. The other gaps do not apply either, because dateadd writes no file, asks no question, and bills nothing"
+
+[[experiments]]
+command = "bash experiments.sh, whose calls and answers are in sources/dateadd-experiments.txt"
+result = "The facts above cite its parts"
+
+[[experiments]]
+command = "dateadd with 400 random days and 400 random seconds, against strftime of Perl"
+result = "No difference"
+
+[[experiments]]
+command = "dateadd -f <specifier> 0d on 3000 random times of 1941 to 2128, against GNU date"
+result = "Each specifier that the provider accepts and that GNU date has gives the same text. Only %w differs, on Sundays"
+
+[[experiments]]
+command = "ncly-dateutils add-list with 400 random times of 1973 to 2033 in Asia/Bahrain, America/Toronto, Australia/Lord_Howe, and America/Resolute, to and from UTC, against GNU date"
+result = "The same times. One local time of the repeated hour differs: dateadd takes its first occurrence, and GNU date took the second one"

@@ -11,6 +11,7 @@ This page is part of [First-party providers](../providers.md).
 | `beancount` | external | `bean-check`, `bean-doctor`, `bean-example`, `bean-format` | none | none | Check and format ledgers, generate examples and inspect transactions and missing account openings. Compare document folders with accounts | Distilled; verified with `just distill verify` |
 | `csvkit` | external | `csvclean`, `csvcut`, `csvformat`, `csvgrep`, `csvjoin`, `csvjson`, `csvlook`, `csvsort`, `csvsql`, `csvstack`, `csvstat`, `in2csv`, `sql2csv` | none | none | Clean, join, convert and analyze local tabular data | Distilled; verified with `just distill verify` |
 | `daff` | external | `daff` | none | none | Compare, patch, merge, render, trim and convert tables | Distilled |
+| `dateutils` | external | `dateadd` | none | none | Add durations to a date or time, a list of dates, a list of durations, or dates inside a text | Distilled; verified with `just distill verify` |
 | `duckdb` | external | `duckdb` | none | none | Query data files and DuckDB databases, and change, load, dump, and export them | Distilled; verified with `just distill verify` |
 | `hledger` | external | `hledger` | none | none | Check journals, import transactions and report balances and investment returns | Distilled; verified with `just distill verify` |
 | `jq` | external | `jq` | none | none | Query, transform, build, and check local JSON files with jq filters | Distilled; verified with `just distill verify` |

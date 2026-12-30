@@ -1,0 +1,201 @@
+format_version = 1
+contract_version = 1
+domain = "dateutils"
+
+[programs.dateadd]
+version = "0.4.11"
+probe = ["--version"]
+install = { brew = ["brew", "install", "dateutils"], pacman = ["sudo", "pacman", "-S", "dateutils"] }
+
+[[errors]]
+code = "DATEUTILS_FILE_NOT_FOUND"
+exit = 2
+commands = ["dateutils add-durations", "dateutils add-list", "dateutils add-text"]
+
+[[errors]]
+code = "DATEUTILS_PERMISSION_DENIED"
+exit = 2
+commands = ["dateutils add-durations", "dateutils add-list", "dateutils add-text"]
+
+[[errors]]
+code = "DATEUTILS_INVALID_TEXT"
+exit = 2
+commands = ["dateutils add-durations", "dateutils add-list", "dateutils add-text"]
+
+[[errors]]
+code = "DATEUTILS_INVALID_DATE"
+exit = 2
+
+[[errors]]
+code = "DATEUTILS_INVALID_DURATION"
+exit = 2
+
+[[errors]]
+code = "DATEUTILS_PART_MISSING"
+exit = 2
+
+[[errors]]
+code = "DATEUTILS_OUT_OF_RANGE"
+exit = 2
+
+[[errors]]
+code = "DATEUTILS_UNKNOWN_ZONE"
+exit = 2
+
+[[errors]]
+code = "DATEUTILS_UNKNOWN_LOCALE"
+exit = 2
+
+[[warnings]]
+code = "DATEUTILS_DATE_ADJUSTED"
+modes = ["run"]
+
+[[warnings]]
+code = "DATEUTILS_PART_IGNORED"
+commands = ["dateutils add-text"]
+modes = ["run"]
+
+[[commands]]
+path = "dateutils"
+summary = "dateutils.summary"
+examples = [
+  "ncly dateutils add 2026-01-31 1mo",
+  "ncly dateutils add-list dates.txt 10b --json",
+  "ncly dateutils add-text notes.md 1w",
+]
+
+[[commands]]
+path = "dateutils add"
+summary = "dateutils.command.add"
+examples = ["ncly dateutils add 2026-01-31 1mo", "ncly dateutils add 2026-03-01T09:00 90m --json", "ncly dateutils add 2026-03-01 --json -- -10b"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dateadd"] }
+args = [
+  { name = "date", required = true, summary = "dateutils.arg.date" },
+  { name = "duration", required = true, variadic = true, summary = "dateutils.arg.duration" },
+]
+flags = [
+  { name = "format", shorthand = "f", value = "format", summary = "dateutils.flag.format" },
+  { name = "input-format", shorthand = "i", value = "format", variadic = true, summary = "dateutils.flag.input_format" },
+  { name = "base", shorthand = "b", value = "date", summary = "dateutils.flag.base" },
+  { name = "locale", value = "name", summary = "dateutils.flag.locale" },
+  { name = "from-locale", value = "name", summary = "dateutils.flag.from_locale" },
+  { name = "from-zone", value = "zone", summary = "dateutils.flag.from_zone" },
+  { name = "zone", shorthand = "z", value = "zone", summary = "dateutils.flag.zone" },
+]
+flag_groups = [{ flags = ["locale", "from-locale"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["date", "duration", "result", "length", "adjusted"]
+
+[commands.result.schema.properties]
+date = { type = "string" }
+duration = { type = "string" }
+result = { type = "string" }
+length = { type = "integer", minimum = 0 }
+number = { type = "number" }
+adjusted = { type = "boolean" }
+
+[[commands]]
+path = "dateutils add-durations"
+summary = "dateutils.command.add_durations"
+examples = ["ncly dateutils add-durations 2026-01-31 durations.txt", "ncly dateutils add-durations 2026-01-31 durations.txt --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dateadd"] }
+args = [
+  { name = "date", required = true, summary = "dateutils.arg.date" },
+  { name = "durations-file", required = true, summary = "dateutils.arg.durations-file" },
+]
+flags = [
+  { name = "format", shorthand = "f", value = "format", summary = "dateutils.flag.format" },
+  { name = "input-format", shorthand = "i", value = "format", variadic = true, summary = "dateutils.flag.input_format" },
+  { name = "base", shorthand = "b", value = "date", summary = "dateutils.flag.base" },
+  { name = "locale", value = "name", summary = "dateutils.flag.locale" },
+  { name = "from-locale", value = "name", summary = "dateutils.flag.from_locale" },
+  { name = "from-zone", value = "zone", summary = "dateutils.flag.from_zone" },
+  { name = "zone", shorthand = "z", value = "zone", summary = "dateutils.flag.zone" },
+]
+flag_groups = [{ flags = ["locale", "from-locale"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["date", "file", "count", "skipped_count", "adjusted", "items"]
+
+[commands.result.schema.properties]
+date = { type = "string" }
+file = { type = "string" }
+count = { type = "integer", minimum = 0 }
+skipped_count = { type = "integer", minimum = 0 }
+adjusted = { type = "boolean" }
+last_length = { type = "integer", minimum = 0 }
+last_number = { type = "number" }
+items = { type = "array", items = { type = "object", required = ["line", "input", "result", "skipped"], properties = { line = { type = "integer", minimum = 1 }, input = { type = "string" }, result = { type = "string" }, skipped = { type = "boolean" } } } }
+
+[[commands]]
+path = "dateutils add-list"
+summary = "dateutils.command.add_list"
+examples = ["ncly dateutils add-list dates.txt 10b", "ncly dateutils add-list dates.txt 10b --skip-invalid --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dateadd"] }
+args = [
+  { name = "dates-file", required = true, summary = "dateutils.arg.dates-file" },
+  { name = "duration", required = true, variadic = true, summary = "dateutils.arg.duration" },
+]
+flags = [
+  { name = "format", shorthand = "f", value = "format", summary = "dateutils.flag.format" },
+  { name = "input-format", shorthand = "i", value = "format", variadic = true, summary = "dateutils.flag.input_format" },
+  { name = "base", shorthand = "b", value = "date", summary = "dateutils.flag.base" },
+  { name = "locale", value = "name", summary = "dateutils.flag.locale" },
+  { name = "from-locale", value = "name", summary = "dateutils.flag.from_locale" },
+  { name = "from-zone", value = "zone", summary = "dateutils.flag.from_zone" },
+  { name = "zone", shorthand = "z", value = "zone", summary = "dateutils.flag.zone" },
+  { name = "skip-invalid", summary = "dateutils.flag.skip_invalid" },
+]
+flag_groups = [{ flags = ["locale", "from-locale"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["file", "duration", "count", "skipped_count", "adjusted", "items"]
+
+[commands.result.schema.properties]
+file = { type = "string" }
+duration = { type = "string" }
+count = { type = "integer", minimum = 0 }
+skipped_count = { type = "integer", minimum = 0 }
+adjusted = { type = "boolean" }
+last_length = { type = "integer", minimum = 0 }
+last_number = { type = "number" }
+items = { type = "array", items = { type = "object", required = ["line", "input", "result", "skipped"], properties = { line = { type = "integer", minimum = 1 }, input = { type = "string" }, result = { type = "string" }, skipped = { type = "boolean" } } } }
+
+[[commands]]
+path = "dateutils add-text"
+summary = "dateutils.command.add_text"
+examples = ["ncly dateutils add-text notes.md 1w", "ncly dateutils add-text notes.md 1w --json"]
+effects = { user_writes = false, network = false, paid = false }
+requires = { bins = ["dateadd"] }
+args = [
+  { name = "text-file", required = true, summary = "dateutils.arg.text-file" },
+  { name = "duration", required = true, variadic = true, summary = "dateutils.arg.duration" },
+]
+flags = [
+  { name = "format", shorthand = "f", value = "format", summary = "dateutils.flag.format" },
+  { name = "input-format", shorthand = "i", value = "format", variadic = true, summary = "dateutils.flag.input_format" },
+  { name = "base", shorthand = "b", value = "date", summary = "dateutils.flag.base" },
+  { name = "locale", value = "name", summary = "dateutils.flag.locale" },
+  { name = "from-locale", value = "name", summary = "dateutils.flag.from_locale" },
+]
+flag_groups = [{ flags = ["locale", "from-locale"], max = 1 }]
+
+[commands.result.schema]
+type = "object"
+required = ["file", "duration", "text", "length", "date_count", "ignored_count", "adjusted"]
+
+[commands.result.schema.properties]
+file = { type = "string" }
+duration = { type = "string" }
+text = { type = "string" }
+length = { type = "integer", minimum = 0 }
+date_count = { type = "integer", minimum = 0 }
+ignored_count = { type = "integer", minimum = 0 }
+adjusted = { type = "boolean" }

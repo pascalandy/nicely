@@ -1,0 +1,1080 @@
+{
+  "Fixtures": {
+    "dates.txt": "MjAyNi0wMS0zMQoyMDI2LTAyLTI3Cg==",
+    "bad.txt": "MjAyNi0wMS0zMQpzb29uCjIwMjYtMDItMjcK",
+    "forms.txt": "MzEvMDEKMjcvMDIK",
+    "mars.txt": "MjcgZsOpdnJpZXIgMjAyNgoxIG1hcnMgMjAyNgo=",
+    "times.txt": "MjAyNi0wMi0yN1QwOTowMAoyMDI2LTAzLTAxVDIyOjAwCg==",
+    "durations.txt": "MWQKMW1vCg==",
+    "hours.txt": "MzBtCjFoCg==",
+    "text.txt": "RnJvbSAyMDI2LTAxLTMxIHRvIDIwMjYtMDItMjcuCg==",
+    "ftext.txt": "TGUgMzEvMDEgZXQgbGUgMjcvMDIuCg==",
+    "mtext.txt": "TGUgMSBtYXJzIDIwMjYsIHBhcyAxIE1hcmNoIDIwMjYuCg==",
+    "ttext.txt": "QXQgMjAyNi0wMS0zMVQxMDowMCBvciAyMDI2LTAxLTMxLgo=",
+    "empty.txt": "",
+    "blank.txt": "MWQKc29vbgo=",
+    "ids.txt": "MjAxMi0wMy0wMS0wNCAyMDEyLTAxLTMxVDEwOjYxOjAwIDIwMTItMDEtMzEgMTA6NjEgMjAxMi0wMS0zMVQxMDowMDowMC41Cg==",
+    "frac.txt": "MjAyNi0wMS0zMVQyMzozMDowMC4xMjMtMDUgMjAyNi0wMS0zMVQyMzozMDowMC41Cg==",
+    "offsets.txt": "MjAyNi0wMS0zMVQyMzozMC0wNSwgMjAyNi0wMS0zMVQyMzozMCswNTMwLCAyMDI2LTAxLTMxVDIzOjMwWiwgMjAyNi0wMS0zMVQyMzozMCswMjowMAo="
+  },
+  "Cases": [
+    {
+      "ID": "add",
+      "Assertions": [
+        {
+          "Job": "date-add",
+          "ID": "date-add",
+          "Args": [
+            "add",
+            "2026-01-31",
+            "1mo",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 20260228,
+              "adjusted": false
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-format",
+          "Args": [
+            "add",
+            "2026-03-01",
+            "1d",
+            "--format",
+            "%s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 1772409600
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-input-format",
+          "Args": [
+            "add",
+            "31/01/2026",
+            "1mo",
+            "--input-format",
+            "%d/%m/%Y",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 20260228
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-base",
+          "Args": [
+            "add",
+            "31/01",
+            "1mo",
+            "--input-format",
+            "%d/%m",
+            "--base",
+            "2024-05-05",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 20240229
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-locale",
+          "Args": [
+            "add",
+            "2026-03-01",
+            "1d",
+            "--format",
+            "%A",
+            "--locale",
+            "fr_CA",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "length": 5
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-from-locale",
+          "Args": [
+            "add",
+            "1 mars 2026",
+            "1d",
+            "--input-format",
+            "%d %B %Y",
+            "--from-locale",
+            "fr_CA",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 20260302
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-from-zone",
+          "Args": [
+            "add",
+            "2026-03-01T22:00",
+            "1h",
+            "--from-zone",
+            "America/Toronto",
+            "--format",
+            "%Y%m%d%H",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 2026030204
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-zone",
+          "Args": [
+            "add",
+            "2026-03-01T22:00",
+            "1h",
+            "--zone",
+            "Asia/Tokyo",
+            "--format",
+            "%Y%m%d%H",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 2026030208
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-business-days",
+          "Args": [
+            "add",
+            "2026-03-06",
+            "1b",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 20260309
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-many-business-days",
+          "Args": [
+            "add",
+            "2026-03-02",
+            "0d-600b",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 20231113
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-negative",
+          "Args": [
+            "add",
+            "2026-03-01",
+            "0d-14d",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 20260215
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-adjusted",
+          "Args": [
+            "add",
+            "2026-02-30",
+            "1d",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "number": 20260301,
+              "adjusted": true
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-hours",
+          "Args": [
+            "add",
+            "2026-03-01",
+            "1h",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_PART_MISSING"
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-date",
+          "Args": [
+            "add",
+            "2026-03-01x",
+            "1d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_INVALID_DATE"
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-duration",
+          "Args": [
+            "add",
+            "2026-03-01",
+            "1.5d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_INVALID_DURATION"
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-range",
+          "Args": [
+            "add",
+            "2026-03-01",
+            "5000y",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_OUT_OF_RANGE"
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-late-zone",
+          "Args": [
+            "add",
+            "2070-07-01T12:00",
+            "0d",
+            "--zone",
+            "America/Toronto",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_OUT_OF_RANGE"
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-zone",
+          "Args": [
+            "add",
+            "2026-03-01T22:00",
+            "1h",
+            "--zone",
+            "No/Where",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_UNKNOWN_ZONE"
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-from-zone",
+          "Args": [
+            "add",
+            "2026-03-01T22:00",
+            "1h",
+            "--from-zone",
+            "No/Where",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_UNKNOWN_ZONE"
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-locale",
+          "Args": [
+            "add",
+            "2026-03-01",
+            "1d",
+            "--format",
+            "%A",
+            "--locale",
+            "xx_XX",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_UNKNOWN_LOCALE"
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-format",
+          "Args": [
+            "add",
+            "2026-03-01",
+            "1d",
+            "--format",
+            "%dB",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-english-locale",
+          "Args": [
+            "add",
+            "2026-01-31",
+            "1d",
+            "--format",
+            "%B",
+            "--locale",
+            "en_GB",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "length": 8
+            }
+          }
+        },
+        {
+          "Job": "date-add",
+          "ID": "date-add-refuses-english-locale",
+          "Args": [
+            "add",
+            "2026-01-31",
+            "1d",
+            "--format",
+            "%B",
+            "--locale",
+            "en_ZZ",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_UNKNOWN_LOCALE"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "add-list",
+      "Assertions": [
+        {
+          "Job": "dates-add",
+          "ID": "dates-add",
+          "Args": [
+            "add-list",
+            "dates.txt",
+            "1mo",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 20260327,
+              "skipped_count": 0
+            }
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-format",
+          "Args": [
+            "add-list",
+            "dates.txt",
+            "1d",
+            "--format",
+            "%s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 1772236800
+            }
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-input-format",
+          "Args": [
+            "add-list",
+            "forms.txt",
+            "1d",
+            "--input-format",
+            "%d/%m",
+            "--base",
+            "2026-01-01",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 20260228
+            }
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-base",
+          "Args": [
+            "add-list",
+            "forms.txt",
+            "2d",
+            "--input-format",
+            "%d/%m",
+            "--base",
+            "2024-01-01",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 20240229
+            }
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-locale",
+          "Args": [
+            "add-list",
+            "dates.txt",
+            "3d",
+            "--format",
+            "%A",
+            "--locale",
+            "fr_CA",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_length": 5
+            }
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-from-locale",
+          "Args": [
+            "add-list",
+            "mars.txt",
+            "1d",
+            "--input-format",
+            "%d %B %Y",
+            "--from-locale",
+            "fr_CA",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 20260302
+            }
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-from-zone",
+          "Args": [
+            "add-list",
+            "times.txt",
+            "1h",
+            "--from-zone",
+            "America/Toronto",
+            "--format",
+            "%Y%m%d%H",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 2026030204
+            }
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-zone",
+          "Args": [
+            "add-list",
+            "times.txt",
+            "1h",
+            "--zone",
+            "Asia/Tokyo",
+            "--format",
+            "%Y%m%d%H",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 2026030208
+            }
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-empty-mode",
+          "Args": [
+            "add-list",
+            "bad.txt",
+            "1mo",
+            "--skip-invalid",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 20260327,
+              "skipped_count": 1
+            }
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-refuses-line",
+          "Args": [
+            "add-list",
+            "bad.txt",
+            "1mo",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_INVALID_DATE"
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-refuses-missing",
+          "Args": [
+            "add-list",
+            "none.txt",
+            "1d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_FILE_NOT_FOUND"
+          }
+        },
+        {
+          "Job": "dates-add",
+          "ID": "dates-add-refuses-empty",
+          "Args": [
+            "add-list",
+            "empty.txt",
+            "1d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_INVALID_TEXT"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "add-durations",
+      "Assertions": [
+        {
+          "Job": "durations-add",
+          "ID": "durations-add",
+          "Args": [
+            "add-durations",
+            "2026-01-31",
+            "durations.txt",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 20260228
+            }
+          }
+        },
+        {
+          "Job": "durations-add",
+          "ID": "durations-add-format",
+          "Args": [
+            "add-durations",
+            "2026-01-31",
+            "durations.txt",
+            "--format",
+            "%s",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 1772236800
+            }
+          }
+        },
+        {
+          "Job": "durations-add",
+          "ID": "durations-add-input-format",
+          "Args": [
+            "add-durations",
+            "31/01/2026",
+            "durations.txt",
+            "--input-format",
+            "%d/%m/%Y",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 20260228
+            }
+          }
+        },
+        {
+          "Job": "durations-add",
+          "ID": "durations-add-base",
+          "Args": [
+            "add-durations",
+            "31/01",
+            "durations.txt",
+            "--input-format",
+            "%d/%m",
+            "--base",
+            "2024-05-05",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 20240229
+            }
+          }
+        },
+        {
+          "Job": "durations-add",
+          "ID": "durations-add-locale",
+          "Args": [
+            "add-durations",
+            "2026-02-02",
+            "durations.txt",
+            "--format",
+            "%A",
+            "--locale",
+            "fr_CA",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_length": 5
+            }
+          }
+        },
+        {
+          "Job": "durations-add",
+          "ID": "durations-add-from-locale",
+          "Args": [
+            "add-durations",
+            "1 mars 2026",
+            "durations.txt",
+            "--input-format",
+            "%d %B %Y",
+            "--from-locale",
+            "fr_CA",
+            "--format",
+            "%Y%m%d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 20260401
+            }
+          }
+        },
+        {
+          "Job": "durations-add",
+          "ID": "durations-add-from-zone",
+          "Args": [
+            "add-durations",
+            "2026-03-01T22:00",
+            "hours.txt",
+            "--from-zone",
+            "America/Toronto",
+            "--format",
+            "%Y%m%d%H",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 2026030204
+            }
+          }
+        },
+        {
+          "Job": "durations-add",
+          "ID": "durations-add-zone",
+          "Args": [
+            "add-durations",
+            "2026-03-01T22:00",
+            "hours.txt",
+            "--zone",
+            "Asia/Tokyo",
+            "--format",
+            "%Y%m%d%H",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "count": 2,
+              "last_number": 2026030208
+            }
+          }
+        },
+        {
+          "Job": "durations-add",
+          "ID": "durations-add-refuses-line",
+          "Args": [
+            "add-durations",
+            "2026-01-31",
+            "blank.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_INVALID_DURATION"
+          }
+        }
+      ]
+    },
+    {
+      "ID": "add-text",
+      "Assertions": [
+        {
+          "Job": "text-add",
+          "ID": "text-add",
+          "Args": [
+            "add-text",
+            "text.txt",
+            "1mo",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 2,
+              "length": 31,
+              "ignored_count": 0
+            }
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-format",
+          "Args": [
+            "add-text",
+            "text.txt",
+            "1mo",
+            "--format",
+            "%-d %B %Y",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 2,
+              "length": 40
+            }
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-input-format",
+          "Args": [
+            "add-text",
+            "ftext.txt",
+            "1mo",
+            "--input-format",
+            "%d/%m",
+            "--base",
+            "2026-01-01",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 2,
+              "length": 32
+            }
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-base",
+          "Args": [
+            "add-text",
+            "ftext.txt",
+            "0d",
+            "--input-format",
+            "%d/%m",
+            "--base",
+            "2025-01-01",
+            "--format",
+            "%A",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 2,
+              "length": 26
+            }
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-locale",
+          "Args": [
+            "add-text",
+            "text.txt",
+            "2d",
+            "--format",
+            "%A",
+            "--locale",
+            "fr_CA",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 2,
+              "length": 24
+            }
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-from-locale",
+          "Args": [
+            "add-text",
+            "mtext.txt",
+            "1d",
+            "--input-format",
+            "%d %B %Y",
+            "--from-locale",
+            "fr_CA",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 1,
+              "length": 33
+            }
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-ignored",
+          "Args": [
+            "add-text",
+            "ttext.txt",
+            "1h",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 2,
+              "ignored_count": 1
+            }
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-refuses-empty",
+          "Args": [
+            "add-text",
+            "empty.txt",
+            "1d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "DATEUTILS_INVALID_TEXT"
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-no-date",
+          "Args": [
+            "add-text",
+            "ids.txt",
+            "1d",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 1,
+              "length": 73,
+              "ignored_count": 0
+            }
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-fractional",
+          "Args": [
+            "add-text",
+            "frac.txt",
+            "1h",
+            "--format",
+            "%F %T UTC",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 0,
+              "length": 49,
+              "ignored_count": 0
+            }
+          }
+        },
+        {
+          "Job": "text-add",
+          "ID": "text-add-minute-offset",
+          "Args": [
+            "add-text",
+            "offsets.txt",
+            "0d",
+            "--format",
+            "%F %T UTC",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 0,
+            "Fields": {
+              "date_count": 4,
+              "length": 99,
+              "ignored_count": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+More runs of dateadd 0.4.11, in the form of dateadd-experiments.txt
+
+# Business days
+$ dateadd 2026-03-02 -- -275b
+2025-02-10
+exit 0
+$ dateadd 2026-03-02 -- -276b
+2025-02-10
+exit 0
+$ dateadd 2026-03-02 -- -250b -26b
+2025-02-07
+exit 0
+$ dateadd 2026-03-02 -- -600b
+2023-11-10
+exit 0
+$ dateadd 2026-03-02 -- -250b -250b -100b
+2023-11-13
+exit 0
+$ dateadd 2026-03-02 600b
+2028-06-19
+exit 0
+
+# Day counts with a zone
+$ dateadd -f jdn 2026-06-01T12:00:00 0d
+2461193.000000
+exit 0
+$ dateadd -f jdn -z Asia/Tokyo 2026-06-01T12:00:00 0d
+2461193.375000
+exit 0
+$ dateadd -f mdn 2026-06-01T12:00:00 0d
+740134.500000
+exit 0
+$ dateadd -f mdn -z Asia/Tokyo 2026-06-01T12:00:00 0d
+740134.875000
+exit 0
+
+# Texts that are no dates
+stdin: 2012-03-01-04\\n
+$ dateadd -S 1d
+2012-03-01-05
+exit 0
+stdin: on\ 2012-01-31T10:00:00.5\\n
+$ dateadd -S 1h
+on 2012-01-31T11:00:00
+exit 0
+
+stdin: 2026-01-31\ 10:00:00-05\\n
+$ dateadd -S 0d
+2026-01-31T15:00:00-05
+exit 0
+stdin: 2026-01-31\ 10:00:00-05:00\\n
+$ dateadd -S 0d
+2026-01-31T15:00:00
+exit 0

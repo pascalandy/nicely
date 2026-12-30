@@ -1,0 +1,457 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "dateutils"
+executable = "dateadd"
+public_name = "dateutils"
+version = "0.4.11"
+
+[[sources]]
+id = "dateadd-help"
+kind = "help"
+revision = "0.4.11"
+location = "sources/dateadd-help.txt"
+sha256 = "1d5e3ec1ef8704bd56b1dbff545d2b2e7652b6b2ad1afed93b9fef0ea726f266"
+items = [
+  "date-add",
+  "dates-add",
+  "durations-add",
+  "text-add",
+  "date-add-format",
+  "date-add-input-format",
+  "date-add-base",
+  "date-add-locale",
+  "date-add-from-locale",
+  "date-add-from-zone",
+  "date-add-zone",
+  "dates-add-format",
+  "dates-add-input-format",
+  "dates-add-base",
+  "dates-add-locale",
+  "dates-add-from-locale",
+  "dates-add-from-zone",
+  "dates-add-zone",
+  "dates-add-empty-mode",
+  "durations-add-format",
+  "durations-add-input-format",
+  "durations-add-base",
+  "durations-add-locale",
+  "durations-add-from-locale",
+  "durations-add-from-zone",
+  "durations-add-zone",
+  "text-add-format",
+  "text-add-input-format",
+  "text-add-base",
+  "text-add-locale",
+  "text-add-from-locale",
+  "show-help",
+  "show-version",
+]
+
+[[sources]]
+id = "dateadd-manual"
+kind = "manual"
+revision = "0.4.11"
+location = "sources/dateadd-manual.txt"
+sha256 = "5e71583c55a1c93d225c3c7b822ea868b0f57bee5dc8271ea8445e933eaa582b"
+items = []
+
+[[sources]]
+id = "dateadd-experiments"
+kind = "docs"
+revision = "0.4.11"
+location = "sources/dateadd-experiments.txt"
+sha256 = "0e5dea33af52831e9e6ed01117ed8d98a782af7eaa0381f3f14965c3af2bea9f"
+items = []
+
+[[sources]]
+id = "dateadd-limits"
+kind = "docs"
+revision = "0.4.11"
+location = "sources/dateadd-limits.txt"
+sha256 = "15eac69b383cff83d202e577c7661fd34da108954417f92e07e99241f706146b"
+items = []
+
+[[jobs]]
+id = "date-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "dates-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "durations-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "text-add"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "show-help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "show-version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "date-add"
+source_id = "dateadd-help"
+kind = "operation"
+source = "dateadd"
+flags = ["DATE", "DURATION"]
+target = "result"
+job = "date-add"
+
+[[coverage]]
+id = "date-add-format"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-f", "DATE", "DURATION"]
+target = "parameter"
+job = "date-add"
+name = "format"
+assertion = "date-add-format"
+
+[[coverage]]
+id = "date-add-input-format"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-i", "DATE", "DURATION"]
+target = "parameter"
+job = "date-add"
+name = "input-format"
+assertion = "date-add-input-format"
+
+[[coverage]]
+id = "date-add-base"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-b", "DATE", "DURATION"]
+target = "parameter"
+job = "date-add"
+name = "base"
+assertion = "date-add-base"
+
+[[coverage]]
+id = "date-add-locale"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--locale", "DATE", "DURATION"]
+target = "parameter"
+job = "date-add"
+name = "locale"
+assertion = "date-add-locale"
+
+[[coverage]]
+id = "date-add-from-locale"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--from-locale", "DATE", "DURATION"]
+target = "parameter"
+job = "date-add"
+name = "from-locale"
+assertion = "date-add-from-locale"
+
+[[coverage]]
+id = "date-add-from-zone"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--from-zone", "DATE", "DURATION"]
+target = "parameter"
+job = "date-add"
+name = "from-zone"
+assertion = "date-add-from-zone"
+
+[[coverage]]
+id = "date-add-zone"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-z", "DATE", "DURATION"]
+target = "parameter"
+job = "date-add"
+name = "zone"
+assertion = "date-add-zone"
+
+[[coverage]]
+id = "dates-add"
+source_id = "dateadd-help"
+kind = "operation"
+source = "dateadd"
+flags = ["DURATION"]
+target = "result"
+job = "dates-add"
+
+[[coverage]]
+id = "dates-add-format"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-f", "DURATION"]
+target = "parameter"
+job = "dates-add"
+name = "format"
+assertion = "dates-add-format"
+
+[[coverage]]
+id = "dates-add-input-format"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-i", "DURATION"]
+target = "parameter"
+job = "dates-add"
+name = "input-format"
+assertion = "dates-add-input-format"
+
+[[coverage]]
+id = "dates-add-base"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-b", "DURATION"]
+target = "parameter"
+job = "dates-add"
+name = "base"
+assertion = "dates-add-base"
+
+[[coverage]]
+id = "dates-add-locale"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--locale", "DURATION"]
+target = "parameter"
+job = "dates-add"
+name = "locale"
+assertion = "dates-add-locale"
+
+[[coverage]]
+id = "dates-add-from-locale"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--from-locale", "DURATION"]
+target = "parameter"
+job = "dates-add"
+name = "from-locale"
+assertion = "dates-add-from-locale"
+
+[[coverage]]
+id = "dates-add-from-zone"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--from-zone", "DURATION"]
+target = "parameter"
+job = "dates-add"
+name = "from-zone"
+assertion = "dates-add-from-zone"
+
+[[coverage]]
+id = "dates-add-zone"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-z", "DURATION"]
+target = "parameter"
+job = "dates-add"
+name = "zone"
+assertion = "dates-add-zone"
+
+[[coverage]]
+id = "dates-add-empty-mode"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-E", "DURATION"]
+target = "parameter"
+job = "dates-add"
+name = "skip-invalid"
+assertion = "dates-add-empty-mode"
+
+[[coverage]]
+id = "durations-add"
+source_id = "dateadd-help"
+kind = "operation"
+source = "dateadd"
+flags = ["DATE"]
+target = "result"
+job = "durations-add"
+
+[[coverage]]
+id = "durations-add-format"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-f", "DATE"]
+target = "parameter"
+job = "durations-add"
+name = "format"
+assertion = "durations-add-format"
+
+[[coverage]]
+id = "durations-add-input-format"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-i", "DATE"]
+target = "parameter"
+job = "durations-add"
+name = "input-format"
+assertion = "durations-add-input-format"
+
+[[coverage]]
+id = "durations-add-base"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-b", "DATE"]
+target = "parameter"
+job = "durations-add"
+name = "base"
+assertion = "durations-add-base"
+
+[[coverage]]
+id = "durations-add-locale"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--locale", "DATE"]
+target = "parameter"
+job = "durations-add"
+name = "locale"
+assertion = "durations-add-locale"
+
+[[coverage]]
+id = "durations-add-from-locale"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--from-locale", "DATE"]
+target = "parameter"
+job = "durations-add"
+name = "from-locale"
+assertion = "durations-add-from-locale"
+
+[[coverage]]
+id = "durations-add-from-zone"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--from-zone", "DATE"]
+target = "parameter"
+job = "durations-add"
+name = "from-zone"
+assertion = "durations-add-from-zone"
+
+[[coverage]]
+id = "durations-add-zone"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-z", "DATE"]
+target = "parameter"
+job = "durations-add"
+name = "zone"
+assertion = "durations-add-zone"
+
+[[coverage]]
+id = "text-add"
+source_id = "dateadd-help"
+kind = "operation"
+source = "dateadd"
+flags = ["-S", "DURATION"]
+target = "result"
+job = "text-add"
+
+[[coverage]]
+id = "text-add-format"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-f", "-S", "DURATION"]
+target = "parameter"
+job = "text-add"
+name = "format"
+assertion = "text-add-format"
+
+[[coverage]]
+id = "text-add-input-format"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-i", "-S", "DURATION"]
+target = "parameter"
+job = "text-add"
+name = "input-format"
+assertion = "text-add-input-format"
+
+[[coverage]]
+id = "text-add-base"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["-b", "-S", "DURATION"]
+target = "parameter"
+job = "text-add"
+name = "base"
+assertion = "text-add-base"
+
+[[coverage]]
+id = "text-add-locale"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--locale", "-S", "DURATION"]
+target = "parameter"
+job = "text-add"
+name = "locale"
+assertion = "text-add-locale"
+
+[[coverage]]
+id = "text-add-from-locale"
+source_id = "dateadd-help"
+kind = "flag"
+source = "dateadd"
+flags = ["--from-locale", "-S", "DURATION"]
+target = "parameter"
+job = "text-add"
+name = "from-locale"
+assertion = "text-add-from-locale"
+
+[[coverage]]
+id = "show-help"
+source_id = "dateadd-help"
+kind = "operation"
+source = "dateadd"
+flags = ["--help"]
+target = "exclusion"
+job = "show-help"
+
+[[coverage]]
+id = "show-version"
+source_id = "dateadd-help"
+kind = "operation"
+source = "dateadd"
+flags = ["--version"]
+target = "exclusion"
+job = "show-version"

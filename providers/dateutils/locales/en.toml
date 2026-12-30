@@ -1,0 +1,230 @@
+# English catalog for ncly dateutils.
+
+["dateutils.summary"]
+description = "One-line summary of the dateutils provider"
+other = "Add a duration to a date, to a list of dates, or to each date in a text"
+
+["dateutils.command.add"]
+description = "Summary of dateutils add"
+other = "Add a duration to a date or a time"
+
+["dateutils.command.add_durations"]
+description = "Summary of dateutils add-durations"
+other = "Add each duration of a file to one date"
+
+["dateutils.command.add_list"]
+description = "Summary of dateutils add-list"
+other = "Add one duration to each date of a file"
+
+["dateutils.command.add_text"]
+description = "Summary of dateutils add-text"
+other = "Add a duration to each date inside a text, and print the text"
+
+["dateutils.arg.date"]
+description = "Summary of the date argument"
+other = "Date, time, or both, such as 2026-01-31, 09:30, or 2026-01-31T09:30, or now or today"
+
+["dateutils.arg.duration"]
+description = "Summary of the duration argument"
+other = "Numbers with a unit: y, mo, w, d, b (business days), h, m, s, or rs, such as 1mo 2d. Put -- before a negative one"
+
+["dateutils.arg.dates-file"]
+description = "Summary of the dates-file argument"
+other = "Path of a text file with one date per line"
+
+["dateutils.arg.durations-file"]
+description = "Summary of the durations-file argument"
+other = "Path of a text file with one duration per line"
+
+["dateutils.arg.text-file"]
+description = "Summary of the text-file argument"
+other = "Path of the text file to read. It stays unchanged"
+
+["dateutils.flag.format"]
+description = "Summary of the --format flag"
+other = "Form of the result, such as '%d/%m/%Y', or a calendar: ymd, ywd, jdn, or mdn"
+
+["dateutils.flag.input_format"]
+description = "Summary of the --input-format flag"
+other = "Form of the input, such as '%d/%m/%Y'. Repeat it to try several"
+
+["dateutils.flag.base"]
+description = "Summary of the --base flag"
+other = "Date that gives the parts which the input format lacks, instead of today"
+
+["dateutils.flag.locale"]
+description = "Summary of the --locale flag"
+other = "Language of the month and weekday names in the result, such as fr_CA"
+
+["dateutils.flag.from_locale"]
+description = "Summary of the --from-locale flag"
+other = "Language of the month and weekday names in the input, such as fr_CA"
+
+["dateutils.flag.from_zone"]
+description = "Summary of the --from-zone flag"
+other = "Time zone of the input, such as America/Toronto, instead of UTC"
+
+["dateutils.flag.zone"]
+description = "Summary of the --zone flag"
+other = "Time zone of the result, such as America/Toronto, instead of UTC"
+
+["dateutils.flag.skip_invalid"]
+description = "Summary of the --skip-invalid flag"
+other = "Give an empty result for a line that is no date, instead of a refusal"
+
+["dateutils.error.file_not_found"]
+description = "The input file is missing"
+other = "The file {{.Subject}} was not found."
+
+["dateutils.error.permission_denied"]
+description = "The input file is unreadable"
+other = "The file {{.Subject}} cannot be read."
+
+["dateutils.error.invalid_text"]
+description = "The input file is not a text that the provider accepts"
+other = "The file {{.Subject}} is empty, too large, or not plain text."
+
+["dateutils.error.invalid_date"]
+description = "A value is no date"
+other = "{{.Subject}} is not a date or a time that this call can read."
+
+["dateutils.error.invalid_date_line"]
+description = "A value is no date, in a file"
+other = "Line {{.Line}} holds a date that this call cannot read: {{.Subject}}."
+
+["dateutils.error.invalid_duration"]
+description = "A value is no duration"
+other = "{{.Subject}} is not a duration."
+
+["dateutils.error.invalid_duration_line"]
+description = "A value is no duration, in a file"
+other = "Line {{.Line}} is not a duration: {{.Subject}}."
+
+["dateutils.error.part_missing"]
+description = "The value has no date or no time, and the call needs it"
+other = "{{.Subject}} lacks the date or the time that this call needs."
+
+["dateutils.error.part_missing_line"]
+description = "The value has no date or no time, and the call needs it, in a file"
+other = "Line {{.Line}} lacks the date or the time that this call needs: {{.Subject}}."
+
+["dateutils.error.out_of_range"]
+description = "The sum leaves the years of dateadd"
+other = "{{.Subject}} takes the sum out of the years that this call supports."
+
+["dateutils.error.out_of_range_line"]
+description = "The sum leaves the years of dateadd, in a file"
+other = "Line {{.Line}} takes the sum out of the years that this call supports: {{.Subject}}."
+
+["dateutils.error.unknown_zone"]
+description = "The time zone does not exist"
+other = "The time zone {{.Subject}} is unknown."
+
+["dateutils.error.unknown_locale"]
+description = "dateadd does not know the locale"
+other = "dateadd does not know the locale {{.Subject}}."
+
+["dateutils.error.usage"]
+description = "A flag or an argument is invalid"
+other = "The value {{.Detail}} is invalid."
+
+["dateutils.error.runtime"]
+description = "dateadd failed in a way that no rule maps"
+other = "dateadd failed."
+
+["dateutils.hint.file_not_found"]
+description = "Hint for file not found"
+other = "Check the path of the file"
+
+["dateutils.hint.permission_denied"]
+description = "Hint for permission denied"
+other = "Give yourself the read permission on the file"
+
+["dateutils.hint.invalid_text"]
+description = "Hint for invalid text"
+other = "Give a UTF-8 text of at most 1 MB, without control characters. A list holds at most 10,000 lines, or 1,000 with a time zone"
+
+["dateutils.hint.invalid_date"]
+description = "Hint for invalid date"
+other = "Write the date as 2026-01-31, 09:30, or 2026-01-31T09:30:00Z, or describe it with --input-format"
+
+["dateutils.hint.invalid_duration"]
+description = "Hint for invalid duration"
+other = "Write numbers with a unit, such as 1y, 2mo, 3w, 4d, 5b, 6h, 7m, or 8s"
+
+["dateutils.hint.part_missing"]
+description = "Hint for part missing"
+other = "Hours, minutes, and seconds need a time. Days, months, and years need a date. A time zone needs both"
+
+["dateutils.hint.out_of_range"]
+description = "Hint for out of range"
+other = "Stay between the years 1602 and 4094, or between 1971 and 2036 with a time zone"
+
+["dateutils.hint.unknown_zone"]
+description = "Hint for unknown zone"
+other = "Use a name of the IANA list, such as America/Toronto, with the same capital letters"
+
+["dateutils.hint.unknown_locale"]
+description = "Hint for unknown locale"
+other = "Use a language and a country, such as fr_CA or de_DE, without an encoding"
+
+["dateutils.hint.empty"]
+description = "Hint for empty"
+other = "Give the flag a value, or remove it"
+
+["dateutils.hint.file"]
+description = "Hint for file"
+other = "Give the path of a regular file"
+
+["dateutils.hint.format"]
+description = "Hint for format"
+other = "Use a calendar name, or specifiers that ncly skill view dateutils lists, such as %Y-%m-%d"
+
+["dateutils.hint.input_format"]
+description = "Hint for input format"
+other = "Describe a whole date or time, such as %d/%m/%Y or %H:%M, with the specifiers that ncly skill view dateutils lists"
+
+["dateutils.hint.base"]
+description = "Hint for base"
+other = "Give a full date, such as 2026-01-31"
+
+["dateutils.hint.needs_input_format"]
+description = "Hint for needs input format"
+other = "Use this flag together with --input-format"
+
+["dateutils.hint.seconds_zone"]
+description = "Hint for seconds zone"
+other = "Remove --from-zone, because Unix seconds need no time zone"
+
+["dateutils.hint.format_zone"]
+description = "Hint for format zone"
+other = "Remove --zone, because %s, jdn, and mdn count from UTC"
+
+["dateutils.hint.one_locale"]
+description = "Hint for one locale"
+other = "Use one of --locale and --from-locale. For both, call twice, with a result such as 2026-01-31 in between"
+
+["dateutils.hint.needs_name"]
+description = "Hint for needs name"
+other = "Use this flag together with a --format that prints a name, such as '%A %d %B'"
+
+["dateutils.hint.runtime"]
+description = "Hint for runtime"
+other = "Run ncly doctor dateutils, then try the call again"
+
+["dateutils.hint.date_adjusted"]
+description = "Hint for date adjusted"
+other = "Check the dates of the input, such as February 30"
+
+["dateutils.hint.part_ignored"]
+description = "Hint for part ignored"
+other = "Hours, minutes, and seconds change only a value with a time. Days, months, and years change only a value with a date"
+
+["dateutils.warning.date_adjusted"]
+description = "dateadd moved a date that does not exist"
+other = "A date of the input does not exist. dateadd used the last day of its month."
+
+["dateutils.warning.part_ignored"]
+description = "Some values in the text have no time or no date, and a part of the duration needs it"
+one = "{{.Count}} value lacks the time or the date that a part of the duration needs, so this part did not change it."
+other = "{{.Count}} values lack the time or the date that a part of the duration needs, so this part did not change them."
