@@ -2,7 +2,8 @@
   "Fixtures": {
     "note.txt": "bm90ZQo=",
     "report.txt": "cmVwb3J0Cg==",
-    ".Trash-1000": "VGhpcyBmaWxlIHRha2VzIHRoZSBwbGFjZSBvZiB0aGUgdHJhc2ggZm9sZGVyIG9mIHRoZSB2b2x1bWUuCg=="
+    ".Trash-1000": "VGhpcyBmaWxlIHRha2VzIHRoZSBwbGFjZSBvZiB0aGUgdHJhc2ggZm9sZGVyIG9mIHRoZSB2b2x1bWUuCg==",
+    "folder/": ""
   },
   "Cases": [
     {
@@ -32,6 +33,11 @@
                 "Same": true
               }
             }
+          },
+          "Equal": {
+            "path": "note.txt",
+            "kind": "file",
+            "home_fallback": true
           }
         },
         {
@@ -58,6 +64,11 @@
                 "Same": true
               }
             }
+          },
+          "Equal": {
+            "path": "report.txt",
+            "kind": "file",
+            "missing": false
           }
         },
         {
@@ -101,6 +112,10 @@
                 "Same": true
               }
             }
+          },
+          "Equal": {
+            "path": "absent.txt",
+            "home_fallback": false
           }
         },
         {
@@ -144,6 +159,11 @@
                 "Same": true
               }
             }
+          },
+          "Equal": {
+            "path": "note.txt",
+            "kind": "file",
+            "home_fallback": false
           }
         },
         {
@@ -212,6 +232,86 @@
             "put",
             ".Trash-1000",
             "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TRASHCLI_PROTECTED_PATH",
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-folder-home-fallback",
+          "Args": [
+            "put",
+            "folder",
+            "--home-fallback",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "folder/": {
+                "Exists": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-dry-run-missing",
+          "Args": [
+            "put",
+            "absent.txt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TRASHCLI_FILE_NOT_FOUND",
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-dry-run-current-folder",
+          "Args": [
+            "put",
+            ".",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "note.txt": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "put",
+          "ID": "put-dry-run-trash-folder",
+          "Args": [
+            "put",
+            ".Trash-1000",
+            "--dry-run",
             "--json"
           ],
           "Expected": {

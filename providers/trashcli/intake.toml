@@ -89,3 +89,33 @@ statement = "Gaps: prompt applies to -i alone, which is out of scope as interact
 [[experiments]]
 command = "the commands of sources/trash-put-runs.txt, in a bubblewrap sandbox with its own home and volumes"
 result = "each command stands in the file with its output and its exit"
+
+[[env_vars]]
+name = "XDG_DATA_HOME"
+effect = "Selects the home trash folder as $XDG_DATA_HOME/Trash; an empty value resolves to /Trash."
+handling = "set"
+
+[[env_vars]]
+name = "HOME"
+effect = "Fallback base for ~/.local/share/Trash when XDG_DATA_HOME is unset and for path shrinking."
+handling = "passthrough"
+
+[[env_vars]]
+name = "TRASH_ENABLE_HOME_FALLBACK"
+effect = "Must be 1 to allow --home-fallback to copy files from other volumes to the home trash."
+handling = "set"
+
+[[env_vars]]
+name = "TRASH_PUT_FAKE_UID_FOR_TESTING"
+effect = "Overrides the effective UID for volume trash lookup; an empty or non-integer value crashes trash-put."
+handling = "set"
+
+[[env_vars]]
+name = "TRASH_PUT_DISABLE_SHRINK"
+effect = "When set to 1, keeps full absolute paths in -vv reports instead of replacing $HOME with ~."
+handling = "set"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale for error and diagnostic messages from Python and OS errors."
+handling = "set"

@@ -5,7 +5,7 @@ description: Move a local file, folder, or link to the trash or recycle bin inst
 
 # trashcli
 
-Use `ncly trashcli put` when the user wants a file or a folder gone but recoverable. It needs trash-cli 0.24.5.26 or newer (`ncly doctor trashcli`), and no account, key, or payment.
+Use `ncly trashcli put` when the user wants a file or a folder gone but recoverable. It needs trash-cli 0.24.5.26 or newer (`ncly doctor trashcli`), and no account, key, or payment. Run `ncly describe trashcli put --json` for exact flags, result schemas, and declared error codes.
 
 ## Before you move
 

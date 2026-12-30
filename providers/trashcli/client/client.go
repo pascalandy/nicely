@@ -113,17 +113,24 @@ func (c Client) limit(req Request, size int64) time.Duration {
 // parseTrashed reads the last two messages of -vv. A name can hold a line break, so the
 // known operand and folder delimit each value.
 func parseTrashed(operand string, stderr []byte) (Trashed, error) {
-	before, folder, ok := bytes.Cut(stderr, []byte(".\ntrash-put: '"+operand+"' trashed in "))
-	at := bytes.LastIndex(before, []byte("trash-put: .trashinfo created as "))
-	if !ok || at < 0 {
+	sep := []byte(".\ntrash-put: '" + operand + "' trashed in ")
+	sepAt := bytes.LastIndex(stderr, sep)
+	if sepAt < 0 {
+		return Trashed{}, errors.New("unknown report of trash-put")
+	}
+	before, folder := stderr[:sepAt], stderr[sepAt+len(sep):]
+	const created = "trash-put: .trashinfo created as "
+	at := bytes.LastIndex(before, []byte(created))
+	if at < 0 {
 		return Trashed{}, errors.New("unknown report of trash-put")
 	}
 	t := Trashed{
 		Folder: strings.TrimSuffix(string(folder), "\n"),
-		Record: strings.TrimPrefix(string(before[at:]), "trash-put: .trashinfo created as "),
+		Record: strings.TrimPrefix(string(before[at:]), created),
 	}
 	name, isRecord := strings.CutSuffix(filepath.Base(t.Record), recordSuffix)
-	if !isRecord || !filepath.IsAbs(t.Folder) || filepath.Dir(t.Record) != filepath.Join(t.Folder, "info") {
+	if !isRecord || name == "" || name == "." || name == ".." || !filepath.IsAbs(t.Folder) ||
+		strings.Contains(t.Folder, "\n") || filepath.Dir(t.Record) != filepath.Join(t.Folder, "info") {
 		return Trashed{}, errors.New("unknown record of trash-put")
 	}
 	t.Path = filepath.Join(t.Folder, "files", name)
@@ -148,8 +155,32 @@ func verify(target Target, t Trashed) error {
 	if err != nil {
 		return err
 	}
-	if !bytes.HasPrefix(record, []byte("[Trash Info]\nPath=")) {
-		return errors.New("the record holds no path")
+	return verifyRecord(record)
+}
+
+func verifyRecord(record []byte) error {
+	rest, ok := bytes.CutPrefix(record, []byte("[Trash Info]\n"))
+	if !ok {
+		return errors.New("the record lacks a Trash Info header")
+	}
+	var hasPath, hasDate bool
+	for line := range strings.SplitSeq(string(rest), "\n") {
+		line = strings.TrimSuffix(line, "\r")
+		if val, ok := strings.CutPrefix(line, "Path="); ok {
+			if strings.TrimSpace(val) == "" {
+				return errors.New("the record holds an empty path")
+			}
+			hasPath = true
+		}
+		if val, ok := strings.CutPrefix(line, "DeletionDate="); ok {
+			if strings.TrimSpace(val) == "" {
+				return errors.New("the record holds an empty deletion date")
+			}
+			hasDate = true
+		}
+	}
+	if !hasPath || !hasDate {
+		return errors.New("the record is incomplete")
 	}
 	return nil
 }

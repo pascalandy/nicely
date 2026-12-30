@@ -1,6 +1,7 @@
 package trashcli
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"strings"
@@ -133,9 +134,17 @@ func TestFailuresOfTheProgram(t *testing.T) {
 		{"report without a move", "note", strings.Replace(moves, "/bin/mv", "/bin/cp", 1), contract.Runtime, contract.ExitRuntime},
 		{"cut copy", "note", strings.Replace(moves, `printf '[`, `printf n > "$t/files/$b"; printf '[`, 1), contract.Runtime, contract.ExitRuntime},
 		{"empty record", "note", moves + `; : > "$t/info/$b.trashinfo"`, contract.Runtime, contract.ExitRuntime},
+		{"empty record path", "note", moves + `; printf '[Trash Info]\nPath=\nDeletionDate=2026-12-25T00:00:00\n' > "$t/info/$b.trashinfo"`, contract.Runtime, contract.ExitRuntime},
+		{"missing deletion date", "note", moves + `; printf '[Trash Info]\nPath=/x\n' > "$t/info/$b.trashinfo"`, contract.Runtime, contract.ExitRuntime},
+		{"empty deletion date", "note", moves + `; printf '[Trash Info]\nPath=/x\nDeletionDate=\n' > "$t/info/$b.trashinfo"`, contract.Runtime, contract.ExitRuntime},
+		{"trailing stderr line", "note", moves + `; echo "extra" >&2`, contract.Runtime, contract.ExitRuntime},
+		{"relative trash folder", "note", strings.Replace(moves, `"$XDG_DATA_HOME/Trash"`, `"rel/Trash"`, 1), contract.Runtime, contract.ExitRuntime},
+		{"non-trashinfo record", "note", strings.ReplaceAll(moves, ".trashinfo", ".txt"), contract.Runtime, contract.ExitRuntime},
+		{"empty trash basename", "note", strings.ReplaceAll(moves, "$b.trashinfo", ".trashinfo"), contract.Runtime, contract.ExitRuntime},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			dir := fake(t, tc.body)
+			t.Chdir(dir)
 			call := put(t, write(t, filepath.Join(dir, tc.file), "note"), "force")
 			if v := registry(t).Decide(handlePut(t.Context(), call)); v.Lead != tc.code || v.Exit != tc.exit {
 				t.Fatalf("got %+v", v)
@@ -148,4 +157,49 @@ func TestMissingProgram(t *testing.T) {
 	dir := fake(t, "")
 	call := put(t, write(t, filepath.Join(dir, "note"), "note"), "force")
 	providertest.Refuses(t, Provider, call, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, dir)
+}
+
+func TestLastTrashedLineWins(t *testing.T) {
+	prefix := `for o; do :; done
+printf "trash-put: .trashinfo created as /fake/info/note.trashinfo.\ntrash-put: '%s' trashed in /fake\n" "$o" >&2
+`
+	dir := fake(t, prefix+moves)
+	out := handlePut(t.Context(), put(t, write(t, filepath.Join(dir, "note"), "note"), "force"))
+	if len(out.Errors) != 0 {
+		t.Fatalf("unexpected error: %+v", out)
+	}
+	if got := out.Data.(fields)["trash_folder"]; got != filepath.Join(os.Getenv("XDG_DATA_HOME"), "Trash") {
+		t.Fatalf("got trash_folder %v", got)
+	}
+}
+
+func TestRefusalJSONStdoutSilent(t *testing.T) {
+	dir := fake(t, moves)
+	note, absent, reg := write(t, filepath.Join(dir, "note"), "note"), filepath.Join(dir, "absent"), registry(t)
+	for _, tc := range []struct {
+		name, path string
+		flags      []string
+		code       contract.Code
+	}{
+		{"file-not-found", absent, []string{"force"}, client.CodeFileNotFound},
+		{"confirmation-required", note, nil, contract.ConfirmationRequired},
+		{"usage-invalid", ".", []string{"force"}, contract.UsageInvalid},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var outBuf bytes.Buffer
+			call := put(t, tc.path, tc.flags...)
+			call.Stdout = &outBuf
+			if v := reg.Decide(handlePut(t.Context(), call)); v.Lead != tc.code || outBuf.Len() != 0 {
+				t.Fatalf("got %+v stdout=%q", v, outBuf.String())
+			}
+		})
+	}
+	t.Run("prereq-missing", func(t *testing.T) {
+		var outBuf bytes.Buffer
+		call := put(t, write(t, filepath.Join(fake(t, ""), "note"), "note"), "force")
+		call.Stdout = &outBuf
+		if v := reg.Decide(handlePut(t.Context(), call)); v.Lead != contract.PrereqMissing || outBuf.Len() != 0 {
+			t.Fatalf("got %+v stdout=%q", v, outBuf.String())
+		}
+	})
 }
