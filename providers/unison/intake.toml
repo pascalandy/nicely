@@ -24,6 +24,14 @@ result = "Exit 0 and the left version replaced the right."
 command = "unison a b -ui text -batch -fastcheck false -perms 0 -dontchmod"
 result = "A same-size edit with the original timestamp propagated only with fastcheck disabled. Under umask 077 a source directory and file with modes 0755 and 0644 produced modes 0700 and 0600 in the other root."
 
+[[experiments]]
+command = "unison ro_src ro_dst -ui text -batch -terse -log=false -color false"
+result = "Exit 2 with stderr lines 'Synchronization incomplete ...' and '  failed: f'."
+
+[[experiments]]
+command = "UNISON=notadir unison a b -ui text -batch -terse -log=false -color false"
+result = "Exit 3 with stderr line 'Error: Profile default not found ...'."
+
 [[env_vars]]
 name = "UNISON"
 effect = "Overrides the private directory that stores Unison profiles and archive files."

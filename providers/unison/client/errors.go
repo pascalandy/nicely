@@ -20,10 +20,23 @@ type stderrMarker struct {
 }
 
 var stderrMarkers = []stderrMarker{
-	{token: skippedPrefix, rejectOn0: true, rejectOn1: false, source: "intake.toml experiment 1 (exit 1 skipped conflict)"},
-	{token: "  failed: ", rejectOn0: true, rejectOn1: true, source: "sources/help.txt Exit Code (exit 2 transfer failure)"},
-	{token: "Fatal error:", rejectOn0: true, rejectOn1: true, source: "sources/help.txt Exit Code (exit 3 fatal failure)"},
-	{token: "Synchronization incomplete", rejectOn0: true, rejectOn1: true, source: "sources/help.txt Exit Code (exit 2 partial failure)"},
+	{token: skippedPrefix, rejectOn0: true, rejectOn1: false, source: "intake.toml experiment 1 (stderr token); sources/help.txt Exit Code (exit 1)"},
+	{token: "  failed: ", rejectOn0: true, rejectOn1: true, source: "intake.toml experiment 4 (stderr token); sources/help.txt Exit Code (exit 2)"},
+	{token: "Synchronization incomplete", rejectOn0: true, rejectOn1: true, source: "intake.toml experiment 4 (stderr token); sources/help.txt Exit Code (exit 2)"},
+	{token: "Error: ", rejectOn0: true, rejectOn1: true, source: "intake.toml experiment 5 (stderr token, exit 3); sources/help.txt Exit Code"},
+	{token: "Fatal error:", rejectOn0: true, rejectOn1: true, source: "defensive guard for Unison fatal prefix; sources/help.txt Exit Code and intake.toml fact 2"},
+}
+
+func hasContradictoryLine(stderr string, exit int) bool {
+	for line := range strings.SplitSeq(stderr, "\n") {
+		line = strings.TrimSuffix(line, "\r")
+		for _, m := range stderrMarkers {
+			if (exit == 0 && m.rejectOn0 || exit == 1 && m.rejectOn1) && strings.HasPrefix(line, m.token) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func invalidInput(call provider.Call) *contract.Outcome {
@@ -45,20 +58,16 @@ func interpret(call provider.Call, e wrap.Ended) ([]string, *contract.Outcome) {
 	switch e.Exit {
 	case 0:
 		// sources/help.txt Exit Code: 0 means complete transfer with no skips or failures.
-		for _, m := range stderrMarkers {
-			if m.rejectOn0 && strings.Contains(stderr, m.token) {
-				out = e.Malformed()
-				return nil, &out
-			}
+		if hasContradictoryLine(stderr, 0) {
+			out = e.Malformed()
+			return nil, &out
 		}
 		return []string{}, nil
 	case 1:
 		// sources/help.txt Exit Code and intake.toml: 1 means skipped items and no failures.
-		for _, m := range stderrMarkers {
-			if m.rejectOn1 && strings.Contains(stderr, m.token) {
-				out = e.Malformed()
-				return nil, &out
-			}
+		if hasContradictoryLine(stderr, 1) {
+			out = e.Malformed()
+			return nil, &out
 		}
 		items := []string{}
 		for line := range strings.SplitSeq(stderr, "\n") {

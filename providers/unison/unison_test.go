@@ -100,6 +100,11 @@ func TestOutcomesAndStderrInterpretation(t *testing.T) {
 			[]string{},
 		},
 		{
+			"marker-in-filename-exit0",
+			"printf '[BGN] Copying Fatal error: notes.txt from /a to /b\\n[END] Copying Fatal error: notes.txt from /a to /b\\n' >&2; exit 0",
+			[]string{},
+		},
+		{
 			"skipped-exit1",
 			"printf 'Synchronization complete at 10:00:00  (0 items transferred, 2 skipped, 0 failed)\\n  skipped: a (conflict)\\n  skipped: b (conflict)\\n' >&2; exit 1",
 			[]string{"a (conflict)", "b (conflict)"},
@@ -126,11 +131,13 @@ func TestOutcomesAndStderrInterpretation(t *testing.T) {
 	}{
 		{"exit0-skipped", "printf '  skipped: x (conflict)\\n' >&2; exit 0", contract.Runtime, 1},
 		{"exit0-failed", "printf '  failed: x\\n' >&2; exit 0", contract.Runtime, 1},
+		{"exit0-error", "printf 'Error: Profile default not found\\n' >&2; exit 0", contract.Runtime, 1},
 		{"exit0-fatal", "printf 'Fatal error: boom\\n' >&2; exit 0", contract.Runtime, 1},
 		{"exit0-incomplete", "printf 'Synchronization incomplete at 10:00:00\\n' >&2; exit 0", contract.Runtime, 1},
 		{"exit1-no-skipped", "exit 1", contract.Runtime, 1},
 		{"exit1-blank-skipped", "printf '  skipped: \\n' >&2; exit 1", contract.Runtime, 1},
 		{"exit1-failed", "printf '  skipped: x\\n  failed: y\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-error", "printf '  skipped: x\\nError: Profile default not found\\n' >&2; exit 1", contract.Runtime, 1},
 		{"exit1-fatal", "printf '  skipped: x\\nFatal error: boom\\n' >&2; exit 1", contract.Runtime, 1},
 		{"exit1-incomplete", "printf '  skipped: x\\nSynchronization incomplete\\n' >&2; exit 1", contract.Runtime, 1},
 		{"exit2-incomplete", "printf 'Synchronization incomplete\\n  failed: x\\n' >&2; exit 2", "UNISON_INCOMPLETE", 1},
