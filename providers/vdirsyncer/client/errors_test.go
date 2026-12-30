@@ -1,6 +1,7 @@
 package client
 
 import (
+	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"os"
@@ -41,6 +42,11 @@ func TestMalformedResponses(t *testing.T) {
 		t.Fatal("accepted a malformed mapping")
 	}
 
+	mutate := func(fn func([]byte)) []byte {
+		b := minimalSQLite(4096, 1, 4096)
+		fn(b)
+		return b
+	}
 	sqliteCases := []struct {
 		name string
 		data []byte
@@ -49,12 +55,22 @@ func TestMalformedResponses(t *testing.T) {
 		{"valid-4096", minimalSQLite(4096, 1, 4096), true},
 		{"valid-512-zero-pages", minimalSQLite(512, 0, 1024), true},
 		{"valid-65536", minimalSQLite(1, 1, 65536), true},
+		{"valid-wal-utf16le", mutate(func(b []byte) { b[18] = 2; b[19] = 2; binary.BigEndian.PutUint32(b[56:60], 2) }), true},
+		{"valid-utf16be", mutate(func(b []byte) { binary.BigEndian.PutUint32(b[56:60], 3) }), true},
 		{"too-short", []byte("SQLite format 3\x00"), false},
 		{"truncated-below-page-size", minimalSQLite(4096, 1, 512), false},
 		{"not-page-multiple", minimalSQLite(4096, 1, 5000), false},
 		{"header-pages-mismatch", minimalSQLite(4096, 2, 4096), false},
 		{"bad-page-size", minimalSQLite(3000, 1, 3000), false},
 		{"bad-magic", make([]byte, 4096), false},
+		{"zero-filled-header", zeroFilledSQLite(4096, 4096), false},
+		{"bad-write-version", mutate(func(b []byte) { b[18] = 3 }), false},
+		{"bad-read-version", mutate(func(b []byte) { b[19] = 0 }), false},
+		{"bad-max-payload", mutate(func(b []byte) { b[21] = 63 }), false},
+		{"bad-min-payload", mutate(func(b []byte) { b[22] = 31 }), false},
+		{"bad-leaf-payload", mutate(func(b []byte) { b[23] = 33 }), false},
+		{"bad-encoding-zero", mutate(func(b []byte) { binary.BigEndian.PutUint32(b[56:60], 0) }), false},
+		{"bad-encoding-four", mutate(func(b []byte) { binary.BigEndian.PutUint32(b[56:60], 4) }), false},
 	}
 	for _, tc := range sqliteCases {
 		path := filepath.Join(p.Root, "status", tc.name+".items")

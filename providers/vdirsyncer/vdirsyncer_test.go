@@ -115,7 +115,13 @@ func writeSQLiteFixture(t *testing.T) string {
 	buf := make([]byte, 4096)
 	copy(buf, "SQLite format 3\x00")
 	binary.BigEndian.PutUint16(buf[16:18], 4096)
+	buf[18] = 1
+	buf[19] = 1
+	buf[21] = 64
+	buf[22] = 32
+	buf[23] = 32
 	binary.BigEndian.PutUint32(buf[28:32], 1)
+	binary.BigEndian.PutUint32(buf[56:60], 1)
 	path := filepath.Join(t.TempDir(), "valid.items")
 	if err := os.WriteFile(path, buf, 0o600); err != nil {
 		t.Fatal(err)

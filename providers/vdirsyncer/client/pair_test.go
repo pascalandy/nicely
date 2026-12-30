@@ -14,8 +14,27 @@ func minimalSQLite(pageSize uint16, pages uint32, totalLen int) []byte {
 	if len(buf) >= 18 {
 		binary.BigEndian.PutUint16(buf[16:18], pageSize)
 	}
+	if len(buf) >= 24 {
+		buf[18] = 1
+		buf[19] = 1
+		buf[21] = 64
+		buf[22] = 32
+		buf[23] = 32
+	}
 	if len(buf) >= 32 {
 		binary.BigEndian.PutUint32(buf[28:32], pages)
+	}
+	if len(buf) >= 60 {
+		binary.BigEndian.PutUint32(buf[56:60], 1)
+	}
+	return buf
+}
+
+func zeroFilledSQLite(pageSize uint16, totalLen int) []byte {
+	buf := make([]byte, totalLen)
+	copy(buf, "SQLite format 3\x00")
+	if len(buf) >= 18 {
+		binary.BigEndian.PutUint16(buf[16:18], pageSize)
 	}
 	return buf
 }
@@ -171,11 +190,24 @@ func TestInvalidPairFiles(t *testing.T) {
 		{"right-extra", "right/extra", nil},
 		{"status-extra", "status/extra", nil},
 		{"corrupt-collections", "status/demo.collections", []byte("{bad")},
+		{"collections-invalid-utf8", "status/demo.collections", []byte("{\"collections\":[[null,[{\"collection\":null},{\"collection\":null}]]],\"cache_key\":\"\xff\"}")},
+		{"collections-trailing-tokens", "status/demo.collections", []byte(`{"collections":[[null,[{"collection":null},{"collection":null}]]],"cache_key":"abc"} {}`)},
+		{"collections-null-key", "status/demo.collections", []byte(`{"collections":[[null,[{"collection":null},{"collection":null}]]],"cache_key":null}`)},
+		{"collections-extra-key", "status/demo.collections", []byte(`{"collections":[[null,[{"collection":null},{"collection":null}]]],"cache_key":"abc","extra":1}`)},
 		{"corrupt-metadata-json", "status/demo.metadata", []byte("{bad")},
 		{"corrupt-metadata-null", "status/demo.metadata", []byte("null")},
 		{"corrupt-metadata-key", "status/demo.metadata", []byte(`{"other":"x"}`)},
+		{"metadata-null-value", "status/demo.metadata", []byte(`{"displayname":null}`)},
+		{"metadata-invalid-utf8", "status/demo.metadata", []byte("{\"displayname\":\"\xff\"}")},
+		{"metadata-number-value", "status/demo.metadata", []byte(`{"displayname":123}`)},
+		{"metadata-bool-value", "status/demo.metadata", []byte(`{"displayname":true}`)},
+		{"metadata-array-value", "status/demo.metadata", []byte(`{"displayname":["x"]}`)},
+		{"metadata-object-value", "status/demo.metadata", []byte(`{"displayname":{}}`)},
+		{"metadata-escaped-nul", "status/demo.metadata", []byte(`{"displayname":"a\u0000b"}`)},
+		{"metadata-trailing-tokens", "status/demo.metadata", []byte(`{"displayname":"x"} {}`)},
 		{"corrupt-items-sqlite", "status/demo.items", []byte("not sqlite")},
 		{"truncated-items-sqlite", "status/demo.items", minimalSQLite(4096, 2, 512)},
+		{"zero-filled-items-sqlite", "status/demo.items", zeroFilledSQLite(4096, 4096)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			root := newPairRoot(t)

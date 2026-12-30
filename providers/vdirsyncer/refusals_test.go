@@ -1,6 +1,7 @@
 package vdirsyncer
 
 import (
+	"encoding/binary"
 	"os"
 	"path/filepath"
 	"testing"
@@ -70,6 +71,30 @@ func TestRefusalsInvalidPairAndOutput(t *testing.T) {
 			_ = os.WriteFile(filepath.Join(d, "status/demo.metadata"), []byte("{bad"), 0o600)
 			return d
 		}},
+		{"status-metadata-null-value", func(t *testing.T) string {
+			d := filepath.Join(t.TempDir(), "p")
+			_ = os.MkdirAll(filepath.Join(d, "left"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "right"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "status"), 0o700)
+			_ = os.WriteFile(filepath.Join(d, "status/demo.metadata"), []byte(`{"displayname":null}`), 0o600)
+			return d
+		}},
+		{"status-metadata-invalid-utf8", func(t *testing.T) string {
+			d := filepath.Join(t.TempDir(), "p")
+			_ = os.MkdirAll(filepath.Join(d, "left"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "right"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "status"), 0o700)
+			_ = os.WriteFile(filepath.Join(d, "status/demo.metadata"), []byte("{\"displayname\":\"\xff\"}"), 0o600)
+			return d
+		}},
+		{"status-metadata-non-string", func(t *testing.T) string {
+			d := filepath.Join(t.TempDir(), "p")
+			_ = os.MkdirAll(filepath.Join(d, "left"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "right"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "status"), 0o700)
+			_ = os.WriteFile(filepath.Join(d, "status/demo.metadata"), []byte(`{"displayname":123}`), 0o600)
+			return d
+		}},
 		{"corrupt-status-items", func(t *testing.T) string {
 			d := filepath.Join(t.TempDir(), "p")
 			_ = os.MkdirAll(filepath.Join(d, "left"), 0o700)
@@ -78,12 +103,31 @@ func TestRefusalsInvalidPairAndOutput(t *testing.T) {
 			_ = os.WriteFile(filepath.Join(d, "status/demo.items"), []byte("not sqlite"), 0o600)
 			return d
 		}},
+		{"zero-filled-status-items", func(t *testing.T) string {
+			d := filepath.Join(t.TempDir(), "p")
+			_ = os.MkdirAll(filepath.Join(d, "left"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "right"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "status"), 0o700)
+			buf := make([]byte, 4096)
+			copy(buf, "SQLite format 3\x00")
+			binary.BigEndian.PutUint16(buf[16:18], 4096)
+			_ = os.WriteFile(filepath.Join(d, "status/demo.items"), buf, 0o600)
+			return d
+		}},
 		{"corrupt-status-collections", func(t *testing.T) string {
 			d := filepath.Join(t.TempDir(), "p")
 			_ = os.MkdirAll(filepath.Join(d, "left"), 0o700)
 			_ = os.MkdirAll(filepath.Join(d, "right"), 0o700)
 			_ = os.MkdirAll(filepath.Join(d, "status"), 0o700)
 			_ = os.WriteFile(filepath.Join(d, "status/demo.collections"), []byte("{bad"), 0o600)
+			return d
+		}},
+		{"status-collections-invalid-utf8", func(t *testing.T) string {
+			d := filepath.Join(t.TempDir(), "p")
+			_ = os.MkdirAll(filepath.Join(d, "left"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "right"), 0o700)
+			_ = os.MkdirAll(filepath.Join(d, "status"), 0o700)
+			_ = os.WriteFile(filepath.Join(d, "status/demo.collections"), []byte("{\"collections\":[[null,[{\"collection\":null},{\"collection\":null}]]],\"cache_key\":\"\xff\"}"), 0o600)
 			return d
 		}},
 		{"missing-parent-dotdot", func(t *testing.T) string { return "missing/../-pair" }},

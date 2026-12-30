@@ -36,7 +36,7 @@ other = "Choose a new folder outside the pair under an existing parent"
 
 ["vdirsyncer.conflict.detected"]
 description = "Local pair conflict detected"
-other = "Conflicting changes exist on both sides of the pair"
+other = "Conflicting items or metadata prevent synchronization"
 
 ["vdirsyncer.conflict.hint"]
 description = "Local pair conflict hint"

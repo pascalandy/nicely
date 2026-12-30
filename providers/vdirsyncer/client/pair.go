@@ -149,38 +149,70 @@ func validStatusFile(name, path string) bool {
 
 func validCacheFile(path string) bool {
 	data, err := os.ReadFile(path)
-	if err != nil {
+	if err != nil || !utf8.Valid(data) || bytes.IndexByte(data, 0) >= 0 {
 		return false
 	}
-	var cache struct {
-		Collections []json.RawMessage
-		Key         string `json:"cache_key"`
+	trimmed := bytes.TrimSpace(data)
+	if len(trimmed) == 0 || trimmed[0] != '{' {
+		return false
 	}
-	if json.Unmarshal(data, &cache) != nil || len(cache.Collections) != 1 || cache.Key == "" {
+	var raw map[string]json.RawMessage
+	if json.Unmarshal(data, &raw) != nil || len(raw) != 2 {
+		return false
+	}
+	keyRaw, okKey := raw["cache_key"]
+	colsRaw, okCols := raw["collections"]
+	if !okKey || !okCols {
+		return false
+	}
+	keyTrimmed := bytes.TrimSpace(keyRaw)
+	if len(keyTrimmed) == 0 || keyTrimmed[0] != '"' {
+		return false
+	}
+	var key string
+	if json.Unmarshal(keyTrimmed, &key) != nil || key == "" || !utf8.ValidString(key) || strings.IndexByte(key, 0) >= 0 {
+		return false
+	}
+	var collections []json.RawMessage
+	if json.Unmarshal(colsRaw, &collections) != nil || len(collections) != 1 {
 		return false
 	}
 	var compact bytes.Buffer
-	return json.Compact(&compact, cache.Collections[0]) == nil && compact.String() == `[null,[{"collection":null},{"collection":null}]]`
+	return json.Compact(&compact, collections[0]) == nil && compact.String() == `[null,[{"collection":null},{"collection":null}]]`
 }
 
 func parseMetadataFile(path string) (map[string]string, bool) {
 	data, err := os.ReadFile(path)
-	if err != nil {
+	if err != nil || !utf8.Valid(data) || bytes.IndexByte(data, 0) >= 0 {
 		return nil, false
 	}
-	var meta map[string]string
-	if json.Unmarshal(data, &meta) != nil || meta == nil {
+	trimmed := bytes.TrimSpace(data)
+	if len(trimmed) == 0 || trimmed[0] != '{' {
 		return nil, false
 	}
-	for key := range meta {
+	var raw map[string]json.RawMessage
+	if json.Unmarshal(data, &raw) != nil || raw == nil {
+		return nil, false
+	}
+	meta := make(map[string]string, len(raw))
+	for key, val := range raw {
 		if !isMetaName(key) {
 			return nil, false
 		}
+		v := bytes.TrimSpace(val)
+		if len(v) == 0 || v[0] != '"' {
+			return nil, false
+		}
+		var s string
+		if json.Unmarshal(v, &s) != nil || !utf8.ValidString(s) || strings.IndexByte(s, 0) >= 0 {
+			return nil, false
+		}
+		meta[key] = s
 	}
 	return meta, true
 }
 
-// validSQLiteFile verifies the SQLite 3 database header, page size, and page-aligned file size.
+// validSQLiteFile verifies the SQLite 3 database header invariants, page size, and page-aligned file size.
 func validSQLiteFile(path string) bool {
 	data, err := os.ReadFile(path)
 	if err != nil || len(data) < 100 || !bytes.HasPrefix(data, []byte("SQLite format 3\x00")) {
@@ -192,6 +224,15 @@ func validSQLiteFile(path string) bool {
 		pageSize = 65536
 	}
 	if pageSize < 512 || pageSize > 65536 || (pageSize&(pageSize-1)) != 0 {
+		return false
+	}
+	if (data[18] != 1 && data[18] != 2) || (data[19] != 1 && data[19] != 2) {
+		return false
+	}
+	if data[21] != 64 || data[22] != 32 || data[23] != 32 {
+		return false
+	}
+	if enc := binary.BigEndian.Uint32(data[56:60]); enc < 1 || enc > 3 {
 		return false
 	}
 	if len(data) < pageSize || len(data)%pageSize != 0 {
