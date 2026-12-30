@@ -20,21 +20,21 @@ id = "activate"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "audit"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "backends"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "backends-ls"
@@ -46,903 +46,903 @@ id = "backends-switch"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bin-paths"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-accounts-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-accounts-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-compose-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-compose-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-files-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-files-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-firewall-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-firewall-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-linux-systemd-units-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-linux-systemd-units-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-command-line-tools-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-command-line-tools-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-defaults-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-defaults-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-launchd-agents-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-launchd-agents-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-launchd-daemons-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-launchd-daemons-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-mise-shell-activate-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-mise-shell-activate-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-brew-tap"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-brew-untap"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-export"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-import"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-prune"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-upgrade"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-use"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-where"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-plan"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-plugins-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-plugins-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-pull-install"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-pull-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-pull-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-pull-uninstall"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-remote"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-remote-exec"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-remote-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-repos-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-repos-exec"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-repos-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-repos-update"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-secrets-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-services-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-services-remove"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-services-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-settings-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-settings-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-ssh-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-ssh-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-unapply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-user-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-user-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "cache"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "cache-clear"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "cache-path"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "cache-prune"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "cache-task"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "completion"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "config"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "config-explain"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "config-get"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "config-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "config-set"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "config-unset"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-logs"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-providers"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-providers-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-providers-restart"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-providers-start"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-providers-stop"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-prune"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-register"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-restart"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-start"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-stop"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-tui"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-urls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "deactivate"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "deps"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "deps-add"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "deps-install"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "deps-remove"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "deps-upgrade"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "doctor"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "doctor-path"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "doctor-project"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-add"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-apply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-capture"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-conflicts"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-diff"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-edit"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-exclude"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-files"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-history"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-history-describe"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-history-diff"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-history-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-history-purge"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-history-show"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-include"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-notify"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-origin"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-origin-set"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-paths"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-pull"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-recover"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-rollback"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-save"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-sync"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-track"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-unapply"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-undo"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-untrack"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-watch"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "edit"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "en"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "env"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "exec"
@@ -959,35 +959,35 @@ id = "generate-config"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-devcontainer"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-git-pre-commit"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-github-action"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-install-script"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-task-docs"
@@ -999,28 +999,28 @@ id = "generate-task-stubs"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-tool-stub"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "implode"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "install"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "install-into"
@@ -1032,49 +1032,49 @@ id = "installs"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "installs-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "installs-migrate"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "installs-select"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "latest"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "link"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "lock"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "ls"
@@ -1086,245 +1086,245 @@ id = "ls-remote"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "lsp"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "mcp"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-build"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-dev"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-eval"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-store-forget-receipt"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-store-gc"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-store-repair"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-store-setup"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-store-status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-store-teardown"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "oci-build"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "oci-push"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "oci-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "outdated"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packages"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packages-add"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packages-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packages-remove"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packages-upgrade"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packages-why"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packslip"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packslip-forget"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packslip-pins"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "patrons"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "plugins"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "plugins-install"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "plugins-link"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "plugins-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "plugins-ls-remote"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "plugins-uninstall"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "plugins-update"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "prune"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "registry"
@@ -1336,7 +1336,7 @@ id = "reshim"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "run"
@@ -1348,224 +1348,224 @@ id = "sbom"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "search"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "secrets"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "secrets-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "self-update"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "set"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "settings"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "settings-add"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "settings-get"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "settings-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "settings-set"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "settings-unset"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "shell"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "shell-alias"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "shell-alias-get"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "shell-alias-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "shell-alias-set"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "shell-alias-unset"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "skills"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "skills-add"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "skills-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "skills-remove"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "skills-sync"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "skills-upgrade"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "sponsors"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "ssh"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "status"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "sync-node"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "sync-python"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "sync-ruby"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-add"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-deps"
@@ -1577,21 +1577,21 @@ id = "tasks-edit"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-graph"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-history"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-info"
@@ -1603,7 +1603,7 @@ id = "tasks-log"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-ls"
@@ -1620,14 +1620,14 @@ id = "tasks-rm"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-set"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-validate"
@@ -1639,154 +1639,154 @@ id = "test-tool"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "token-forgejo"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "token-github"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "token-gitlab"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tool"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tool-alias"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tool-alias-get"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tool-alias-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tool-alias-set"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tool-alias-unset"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tool-stub"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "trust"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "uninstall"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "unset"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "untrust"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "unuse"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "upgrade"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "use"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "vars"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "vars-ls"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "vars-prompt"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "vars-unset"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "version"
@@ -1798,7 +1798,7 @@ id = "watch"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "where"
@@ -1810,7 +1810,7 @@ id = "which"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "help"
@@ -1822,7 +1822,7 @@ id = "fmt-flag-all"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "fmt-flag-check"
@@ -1834,714 +1834,714 @@ id = "fmt-flag-stdin"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "run-flag-affected-explain"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "run-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "run-flag-report-file"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "run-flag-matrix-json"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "run-flag-task-cache-explain"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "run-flag-task-cache-stats"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "install-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "install-flag-verify"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "use-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "use-flag-remove"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "upgrade-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "upgrade-flag-vulnerable"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "upgrade-flag-pr"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "uninstall-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "ls-flag-missing"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "ls-flag-outdated"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "ls-flag-prunable"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "config-flag-tracked-configs"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "env-flag-dotenv"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "env-flag-paths"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "env-flag-values"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-task-docs-flag-inject"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-task-docs-flag-multi"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-task-docs-flag-index"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "trust-flag-ignore"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "trust-flag-show"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "trust-flag-untrust"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "lock-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "lock-flag-check"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "lock-flag-verify"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "plugins-ls-flag-outdated"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-origin-flag-remove"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "prune-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "prune-flag-configs"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "registry-flag-security"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bin-paths-flag-bin-names"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "latest-flag-installed"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "which-flag-tool"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "which-flag-plugin"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "which-flag-version"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-flag-self-update"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "activate-flag-shims"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "backends-switch-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-accounts-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-compose-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-files-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-firewall-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-linux-systemd-units-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-command-line-tools-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-defaults-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-launchd-agents-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-macos-launchd-daemons-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-mise-shell-activate-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-brew-tap-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-brew-untap-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-import-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-prune-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-upgrade-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-packages-use-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-plugins-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-pull-install-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-remote-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-repos-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-repos-exec-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-repos-update-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-services-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-services-remove-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-settings-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-ssh-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-unapply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "bootstrap-user-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "cache-prune-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "daemons-prune-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "deps-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "deps-install-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "deps-upgrade-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-add-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-apply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-history-purge-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-pull-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-rollback-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-track-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-unapply-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "dotfiles-undo-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "edit-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "generate-config-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "implode-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "installs-migrate-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-store-gc-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-store-setup-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "nix-store-teardown-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packages-add-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packages-remove-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "packages-upgrade-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "skills-add-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "skills-upgrade-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-add-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-rm-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[jobs]]
 id = "tasks-set-flag-dry-run"
 class = "command"
 depends_on = []
 reason = "excluded-by-human"
-quote = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+quote = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 
 [[coverage]]
 id = "activate"

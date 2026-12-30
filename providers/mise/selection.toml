@@ -1,8 +1,8 @@
 format_version = 1
 contract_version = 1
-inventory_sha256 = "fea8bacf3895f421d3e545173e969f7a53125f72d2a93e8cc5beff85a99fa976"
+inventory_sha256 = "6261e5f01c8a892706545e3a51ae527ce8fe1e15cf07e25109cc59b716f13928"
 previous_sha256 = "249f5debef6c0ab278f47caa3223ccf162851d328692b8a63d79b8266305be29"
-approval = "2b : Reprendre d’abord les outils déjà commencés dans REPRISE-GENERALE-27DEC.md en autorisant leur livraison partielle pour les opérations prouvées"
+approval = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 request = "all"
 
 [[waves]]
