@@ -33,6 +33,7 @@ func TestFeedPublication(t *testing.T) {
 	c := feedCall(t, dst, `test "$1" = "$HOME/local.recipe" || exit 12
 test "$3 $4 $5" = "--flow-size 0 --keep-ligatures" || exit 17
 /bin/grep -q about:blank "$HOME/news.xml" || exit 13
+/bin/grep -Fxq "    encoding = 'utf-8'" "$1" || exit 18
 /bin/grep -q "max_articles_per_feed = 100000" "$1" || exit 16
 /bin/grep -Eq 'example.com|Summary' "$HOME/news.xml" && exit 14
 /bin/grep -Eq 'Review|Beacon' "$1" && exit 15
