@@ -18,6 +18,12 @@ install = { brew = ["brew", "install", "beancount"], uv = ["uv", "tool", "instal
 version = "3.2.3"
 install = { brew = ["brew", "install", "beancount"], uv = ["uv", "tool", "install", "beancount"] }
 
+[[errors]]
+code = "BEANCOUNT_OUTPUT_CONFLICT"
+exit = 1
+commands = ["beancount format", "beancount example"]
+modes = ["run"]
+
 [[commands]]
 path = "beancount"
 summary = "beancount.summary"

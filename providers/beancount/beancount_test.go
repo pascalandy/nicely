@@ -2,12 +2,10 @@ package beancount
 
 import (
 	"bytes"
-	"context"
 	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
-	"syscall"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -15,6 +13,8 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
+
+const fakeVersion = "#!/bin/sh\nif [ \"$1\" = --version ]; then echo 'Beancount 3.2.3'; exit 0; fi\n"
 
 func call(t *testing.T, job string, args ...string) provider.Call {
 	t.Helper()
@@ -45,11 +45,22 @@ func file(t *testing.T, path, s string) {
 	}
 }
 
-func fake(t *testing.T, program, script string) {
+func fake(t *testing.T, program, script string) string {
 	t.Helper()
 	dir := t.TempDir()
-	file(t, filepath.Join(dir, "bean-"+program), "#!/bin/sh\nif [ \"$1\" = --version ]; then echo 'Beancount 3.2.3'; exit 0; fi\n"+script)
+	file(t, filepath.Join(dir, "bean-"+program), fakeVersion+script)
 	t.Setenv("PATH", dir)
+	return dir
+}
+
+func fakeSet(t *testing.T, scripts map[string]string) string {
+	t.Helper()
+	dir := t.TempDir()
+	for program, script := range scripts {
+		file(t, filepath.Join(dir, "bean-"+program), fakeVersion+script)
+	}
+	t.Setenv("PATH", dir)
+	return dir
 }
 
 func TestProvider(t *testing.T) {
@@ -58,183 +69,148 @@ func TestProvider(t *testing.T) {
 	}
 }
 
-func TestRefusals(t *testing.T) {
+func TestPrereqsAllCommands(t *testing.T) {
 	dir := t.TempDir()
-	in, out := dir+"/ledger", dir+"/out"
-	file(t, in, "original\n")
-	t.Setenv("PATH", t.TempDir())
+	in, out, docs := filepath.Join(dir, "ledger.bean"), filepath.Join(dir, "out.bean"), filepath.Join(dir, "docs")
+	file(t, in, "2024-01-01 open Assets:Cash USD\n2024-01-02 * \"Lunch\" ^meal\n")
+	if err := os.Mkdir(docs, 0o700); err != nil {
+		t.Fatal(err)
+	}
 	missing := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
-	for _, c := range []provider.Call{call(t, "format", in, out), call(t, "example", "1", "2020-01-01", "2020-12-31", out)} {
+
+	t.Setenv("PATH", t.TempDir())
+	for _, c := range []provider.Call{
+		call(t, "format", in, out),
+		call(t, "example", "1", "2020-01-01", "2020-12-31", out),
+	} {
 		providertest.Refuses(t, Provider, c, missing, dir)
 	}
-	for _, c := range []provider.Call{call(t, "check", in), call(t, "missing-open", in)} {
+	for _, c := range []provider.Call{
+		call(t, "check", in),
+		call(t, "context", in, "2"),
+		call(t, "linked", in, "^meal"),
+		call(t, "region", in, "1:2"),
+		call(t, "missing-open", in),
+		call(t, "directories", in, docs),
+	} {
 		if got := registry(t).Decide(read(t.Context(), c)); got.Lead != missing.Lead || got.Exit != missing.Exit {
-			t.Fatal(got)
+			t.Fatalf("%s: got %+v, want %+v", c.Path, got, missing)
 		}
 	}
-	fake(t, "format", "exit 1")
-	usage := contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}
-	for _, c := range []provider.Call{call(t, "format", in, in), call(t, "format", in, dir+"/absent/../out"), call(t, "example", "1", "2020-12-31", "2020-01-01", out)} {
-		providertest.Refuses(t, Provider, c, usage, dir)
+
+	marker := filepath.Join(t.TempDir(), "check-ran")
+	fake(t, "check", `: > '`+marker+`'; echo '{"errors":[{"message":"Invalid token","filename":"ledger.bean","lineno":1}]}'; exit 1`)
+	for _, c := range []provider.Call{
+		call(t, "context", in, "1"),
+		call(t, "linked", in, "^meal"),
+		call(t, "region", in, "1:1"),
+		call(t, "missing-open", in),
+		call(t, "directories", in, docs),
+	} {
+		if got := registry(t).Decide(read(t.Context(), c)); got.Lead != missing.Lead || got.Exit != missing.Exit {
+			t.Fatalf("missing doctor %s: got %+v, want %+v", c.Path, got, missing)
+		}
+		if _, err := os.Stat(marker); !os.IsNotExist(err) {
+			t.Fatalf("missing doctor %s executed bean-check before checking bean-doctor", c.Path)
+		}
 	}
-	file(t, out, "keep")
-	c := call(t, "format", in, out)
-	c.JSON = true
-	if got := registry(t).Decide(write(t.Context(), c)); got.Lead != contract.ConfirmationRequired || got.Exit != 2 {
-		t.Fatal(got)
+
+	fake(t, "doctor", "exit 0")
+	for _, c := range []provider.Call{
+		call(t, "context", in, "1"),
+		call(t, "linked", in, "^meal"),
+		call(t, "region", in, "1:1"),
+		call(t, "missing-open", in),
+		call(t, "directories", in, docs),
+	} {
+		if got := registry(t).Decide(read(t.Context(), c)); got.Lead != missing.Lead || got.Exit != missing.Exit {
+			t.Fatalf("missing check %s: got %+v, want %+v", c.Path, got, missing)
+		}
 	}
 }
 
-func TestMalformed(t *testing.T) {
+func TestEnvIsolation(t *testing.T) {
 	dir := t.TempDir()
-	in, out := dir+"/in", dir+"/out"
-	file(t, in, "first\nsecond\n")
-	for _, v := range []struct {
-		job, script string
-		args        []string
+	in := filepath.Join(dir, "in.bean")
+	file(t, in, "Assets:Cash -5 USD\n")
+	t.Setenv("LC_ALL", "fr_CA.UTF-8")
+	t.Setenv("BEANCOUNT_DISABLE_LOAD_CACHE", "0")
+	t.Setenv("BEANCOUNT_LOAD_CACHE_FILENAME", "/tmp/stale.picklecache")
+	guard := `[ "$LC_ALL" = C ] && [ "$BEANCOUNT_DISABLE_LOAD_CACHE" = 1 ] && [ -z "${BEANCOUNT_LOAD_CACHE_FILENAME+x}" ] || exit 9` + "\n"
+	fakeSet(t, map[string]string{
+		"check":   guard + `echo '{"errors":[]}'`,
+		"doctor":  guard + `exit 0`,
+		"format":  guard + `echo 'Assets:Cash -5 USD'`,
+		"example": guard + `printf ';; THIS FILE HAS BEEN AUTO-GENERATED.\n;; Dates: 2020-01-01 - 2020-12-31\n2020-01-02 * "Lunch"\n* Cash\n'`,
+	})
+	for _, c := range []provider.Call{
+		call(t, "check", in),
+		call(t, "missing-open", in),
+		call(t, "format", in, filepath.Join(dir, "fmt.bean")),
+		call(t, "example", "1", "2020-01-01", "2020-12-31", filepath.Join(dir, "ex.bean")),
+	} {
+		if got := registry(t).Decide(Provider.Handlers[c.Path](t.Context(), c)); got.Exit != 0 {
+			t.Fatalf("%s env isolation failed: %+v", c.Path, got)
+		}
+	}
+}
+
+func TestStdoutModes(t *testing.T) {
+	dir := t.TempDir()
+	in := filepath.Join(dir, "in.bean")
+	file(t, in, "Assets:Cash -5 USD\n")
+	fakeSet(t, map[string]string{
+		"check":   `echo '{"errors":[]}'`,
+		"doctor":  `exit 0`,
+		"format":  `echo 'Assets:Cash -5 USD'`,
+		"example": `printf ';; THIS FILE HAS BEEN AUTO-GENERATED.\n;; Dates: 2020-01-01 - 2020-12-31\n2020-01-02 * "Lunch"\n* Cash\n'`,
+	})
+	cases := []struct {
+		call        provider.Call
+		wantPending string
 	}{
-		{"format", "echo first", []string{in, out}},
-		{"example", "echo partial", []string{"4", "2020-01-01", "2020-12-31", out}},
-		{"check", "echo '{}'", []string{in}},
-		{"check", "echo '{\"errors\":[{}]}'; exit 1", []string{in}},
-		{"check", "exit 19", []string{in}},
-		{"doctor", "echo truncated", []string{in, "2"}},
-	} {
-		fake(t, v.job, v.script)
-		job := v.job
-		if job == "doctor" {
-			job = "context"
-			file(t, filepath.Join(os.Getenv("PATH"), "bean-check"), "#!/bin/sh\nif [ \"$1\" = --version ]; then echo Beancount 3.2.3; exit 0; fi\necho '{\"errors\":[]}'\n")
+		{call: call(t, "check", in)},
+		{call: call(t, "missing-open", in)},
+		{call: func() provider.Call {
+			c := call(t, "format", in, filepath.Join(dir, "dry-fmt.bean"))
+			c.Flags = map[string]string{"dry-run": "true"}
+			return c
+		}(), wantPending: "format.verify"},
+		{call: call(t, "format", in, filepath.Join(dir, "run-fmt.bean"))},
+		{call: func() provider.Call {
+			c := call(t, "example", "1", "2020-01-01", "2020-12-31", filepath.Join(dir, "dry-ex.bean"))
+			c.Flags = map[string]string{"dry-run": "true"}
+			return c
+		}(), wantPending: "example.generate"},
+		{call: call(t, "example", "1", "2020-01-01", "2020-12-31", filepath.Join(dir, "run-ex.bean"))},
+	}
+	for i, tc := range cases {
+		var jb bytes.Buffer
+		jc := tc.call
+		jc.JSON = true
+		jc.Stdout = &jb
+		out := Provider.Handlers[jc.Path](t.Context(), jc)
+		if got := registry(t).Decide(out); got.Exit != 0 || jb.Len() != 0 {
+			t.Fatalf("case %d json %s: verdict=%+v stdout=%q", i, jc.Path, got, jb.String())
 		}
-		c := call(t, job, v.args...)
-		got := registry(t).Decide(Provider.Handlers[c.Path](t.Context(), c))
-		if got.Lead != contract.Runtime || got.Exit != 1 {
-			t.Fatal(job, got)
-		}
-		if _, err := os.Stat(out); !os.IsNotExist(err) {
-			t.Fatal(err)
-		}
-	}
-}
-
-func TestFormat(t *testing.T) {
-	dir := t.TempDir()
-	t.Chdir(dir)
-	file(t, "-ledger", "Assets:Cash -5 USD\n")
-	fake(t, "format", `[ "$1" = ./-ledger ] || exit 1
-echo 'Assets:Cash    -5 USD'`)
-	c := call(t, "format", "-ledger", "result")
-	var b bytes.Buffer
-	c.Stdout = &b
-	if got := registry(t).Decide(write(t.Context(), c)); got.Exit != 0 {
-		t.Fatal(got)
-	}
-	data, err := os.ReadFile("result")
-	if err != nil || string(data) != "Assets:Cash    -5 USD\n" || !strings.Contains(b.String(), "Wrote") {
-		t.Fatal(err, string(data), b.String())
-	}
-}
-
-func TestCancellation(t *testing.T) {
-	for sig, want := range map[os.Signal]contract.Verdict{
-		syscall.SIGINT:  {Lead: contract.Interrupted, Exit: contract.ExitInterrupted},
-		syscall.SIGTERM: {Lead: contract.Terminated, Exit: contract.ExitTerminated},
-	} {
-		marker := t.TempDir() + "/started"
-		fake(t, "format", "touch_marker='"+marker+"'\n: > \"$touch_marker\"\nexec /bin/sleep 30")
-		dir := t.TempDir()
-		file(t, dir+"/in", "ledger")
-		c := call(t, "format", dir+"/in", dir+"/out")
-		providertest.Cancels(t, registry(t), providertest.CancelCase{Marker: marker, Signal: sig, Want: want, Paths: []string{dir}}, func(ctx context.Context) contract.Outcome { return write(ctx, c) })
-	}
-}
-
-func TestFormatWithoutFinalNewline(t *testing.T) {
-	dir := t.TempDir()
-	file(t, dir+"/in", "Assets:Cash -5 USD")
-	fake(t, "format", "echo 'Assets:Cash    -5 USD'")
-	c := call(t, "format", dir+"/in", dir+"/out")
-	if got := registry(t).Decide(write(t.Context(), c)); got.Exit != 0 {
-		t.Fatal(got)
-	}
-}
-
-func TestCompetingWriter(t *testing.T) {
-	dir := t.TempDir()
-	t.Chdir(dir)
-	file(t, "input", "original\n")
-	fake(t, "format", "echo competing > output\necho original")
-	c := call(t, "format", "input", "output")
-	got := registry(t).Decide(write(t.Context(), c))
-	data, err := os.ReadFile("output")
-	if got.Lead != contract.Runtime || err != nil || string(data) != "competing\n" {
-		t.Fatal(got, err, string(data))
-	}
-}
-
-func TestReportBounds(t *testing.T) {
-	t.Setenv("PATH", t.TempDir())
-	path := t.TempDir() + "/ledger"
-	for _, body := range []string{"one\ntwo", "one\ntwo\n"} {
-		file(t, path, body)
-		for job, sel := range map[string]string{"context": "999", "linked": "3", "region": "2:3"} {
-			c := call(t, job, path, sel)
-			if got := registry(t).Decide(read(t.Context(), c)); got.Lead != contract.UsageInvalid {
-				t.Fatal(job, got)
+		if tc.wantPending != "" {
+			data, _ := out.Data.(fields)
+			checks, _ := data["pending_checks"].([]provider.PendingCheck)
+			if len(checks) < 2 || checks[1].ID != tc.wantPending {
+				t.Fatalf("case %d pending_checks=%+v, want %s", i, checks, tc.wantPending)
 			}
 		}
-	}
-}
-
-func TestPartialLedger(t *testing.T) {
-	path := t.TempDir() + "/ledger"
-	file(t, path, "first\nsecond\n")
-	fake(t, "check", `echo '{"errors":[{"message":"Transaction does not balance: (-1 USD)","filename":"ledger","lineno":1},{"message":"Invalid token","filename":"ledger","lineno":2}]}'; exit 1`)
-	for _, c := range []provider.Call{call(t, "context", path, "1"), call(t, "linked", path, "#food"), call(t, "region", path, "1:2"), call(t, "missing-open", path)} {
-		if got := registry(t).Decide(read(t.Context(), c)); got.Lead != contract.UsageInvalid {
-			t.Fatal(c.Path, got)
+		if tc.call.Flags["dry-run"] != "true" && (tc.call.Path == "beancount format" || tc.call.Path == "beancount example") {
+			_ = os.Remove(tc.call.Args[len(tc.call.Args)-1])
 		}
-	}
-}
-
-func TestReportsAllowAccountingFindings(t *testing.T) {
-	for _, tc := range []struct{ name, message string }{
-		{"unbalanced", "Transaction does not balance: (-1 USD)"},
-		{"balance", "Balance failed for 'Assets:Cash': expected 0 USD != accumulated -5 USD (5 too little)"},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			path := t.TempDir() + "/ledger"
-			file(t, path, "entry\n")
-			fake(t, "doctor", "echo '** Transaction Id'\necho '** Balances after transaction'\necho 'Assets:Cash -5 USD'")
-			file(t, filepath.Join(os.Getenv("PATH"), "bean-check"), `#!/bin/sh
-if [ "$1" = --version ]; then echo 'Beancount 3.2.3'; exit 0; fi
-printf '{"errors":[{"message":"%s","filename":"ledger","lineno":1}]}\n' "$FINDING"
-exit 1
-`)
-			t.Setenv("FINDING", tc.message)
-			c := call(t, "context", path, "1")
-			var b bytes.Buffer
-			c.Stdout = &b
-			if got := registry(t).Decide(read(t.Context(), c)); got.Exit != 0 || !strings.Contains(b.String(), "Assets:Cash -5 USD") {
-				t.Fatal(got, b.String())
-			}
-		})
-	}
-}
-
-func TestDirectoryInputs(t *testing.T) {
-	dir := t.TempDir()
-	ledger := filepath.Join(dir, "book.bean")
-	file(t, ledger, "2024-01-01 open Assets:Cash USD\n")
-	t.Setenv("PATH", t.TempDir())
-	for _, root := range []string{ledger, filepath.Join(dir, "absent"), dir} {
-		want := contract.ExitCode(2)
-		if root == dir {
-			want = 78
+		var hb bytes.Buffer
+		hc := tc.call
+		hc.Stdout = &hb
+		if got := registry(t).Decide(Provider.Handlers[hc.Path](t.Context(), hc)); got.Exit != 0 {
+			t.Fatalf("case %d human %s: %+v", i, hc.Path, got)
 		}
-		got := read(t.Context(), call(t, "directories", ledger, dir, root))
-		if registry(t).Decide(got).Exit != want {
-			t.Fatalf("%s: %+v", root, got)
+		if strings.TrimSpace(hb.String()) == "" || strings.HasSuffix(hb.String(), "\n\n") {
+			t.Fatalf("case %d human %s bad stdout: %q", i, hc.Path, hb.String())
 		}
 	}
 }

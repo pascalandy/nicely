@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "9c8fdae38058bc0d14aa61fd68aff8e9528f90afc59a7e23b1afcbc33cf1b0ab"
 
 [[jobs]]
@@ -10,10 +10,10 @@ flags = ["--no-cache", "--json"]
 class = "command"
 wave = 1
 command = "beancount check"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "3.2.3"
-evidence = "providers/beancount/live.json"
+evidence = "live.json#check"
 
 [[jobs]]
 id = "format"
@@ -22,10 +22,10 @@ flags = []
 class = "command"
 wave = 1
 command = "beancount format"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "3.2.3"
-evidence = "providers/beancount/live.json"
+evidence = "live.json#format"
 
 [[jobs]]
 id = "example"
@@ -34,10 +34,10 @@ flags = []
 class = "command"
 wave = 1
 command = "beancount example"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "3.2.3"
-evidence = "providers/beancount/live.json"
+evidence = "live.json#example"
 
 [[jobs]]
 id = "context"
@@ -46,10 +46,10 @@ flags = []
 class = "command"
 wave = 1
 command = "beancount context"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "3.2.3"
-evidence = "providers/beancount/live.json"
+evidence = "live.json#context"
 
 [[jobs]]
 id = "linked"
@@ -58,10 +58,10 @@ flags = []
 class = "command"
 wave = 1
 command = "beancount linked"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "3.2.3"
-evidence = "providers/beancount/live.json"
+evidence = "live.json#linked"
 
 [[jobs]]
 id = "region"
@@ -70,10 +70,10 @@ flags = []
 class = "command"
 wave = 1
 command = "beancount region"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "3.2.3"
-evidence = "providers/beancount/live.json"
+evidence = "live.json#region"
 
 [[jobs]]
 id = "missing-open"
@@ -82,10 +82,10 @@ flags = []
 class = "command"
 wave = 1
 command = "beancount missing-open"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "3.2.3"
-evidence = "providers/beancount/live.json"
+evidence = "live.json#missing-open"
 
 [[jobs]]
 id = "directories"
@@ -94,10 +94,10 @@ flags = []
 class = "command"
 wave = 2
 command = "beancount directories"
+owner = "gemini-4-neon"
 status = "tested"
-owner = "codex"
 tool_version = "3.2.3"
-evidence = "providers/beancount/live.json:589"
+evidence = "live.json#directories"
 
 [[jobs]]
 id = "in-place"

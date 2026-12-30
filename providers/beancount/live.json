@@ -27,6 +27,10 @@
               "valid": true,
               "count": 0
             }
+          },
+          "Equal": {
+            "ledger": "good.bean",
+            "diagnostics": []
           }
         },
         {
@@ -42,6 +46,9 @@
               "valid": false,
               "count": 1
             }
+          },
+          "Equal": {
+            "ledger": "bad.bean"
           }
         },
         {
@@ -60,7 +67,8 @@
             "Files": {
               "new.bean": {
                 "Exists": true,
-                "Prefix": "323032342d30312d3031206f70656e204173736574733a4361736820555344"
+                "Prefix": "323032342d30312d3031206f70656e204173736574733a4361736820555344",
+                "SHA256": "22f4e19e5739b47111a63682f91f869de508d5d3ce5dd5bc19099d49f32c5264"
               }
             }
           }
@@ -78,7 +86,8 @@
             "Files": {
               "copy.bean": {
                 "Exists": true,
-                "Prefix": "323032342d30312d3031206f70656e204173736574733a4361736820555344"
+                "Prefix": "323032342d30312d3031206f70656e204173736574733a4361736820555344",
+                "SHA256": "22f4e19e5739b47111a63682f91f869de508d5d3ce5dd5bc19099d49f32c5264"
               }
             }
           }
@@ -101,6 +110,29 @@
             "Files": {
               "new.bean": {
                 "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "format",
+          "ID": "format-dry-occupied",
+          "Args": [
+            "format",
+            "good.bean",
+            "bad.bean",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": true
+            },
+            "Files": {
+              "bad.bean": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -139,7 +171,8 @@
             "Files": {
               "bad.bean": {
                 "Exists": true,
-                "Prefix": "323032342d30312d3031206f70656e204173736574733a4361736820555344"
+                "Prefix": "323032342d30312d3031206f70656e204173736574733a4361736820555344",
+                "SHA256": "22f4e19e5739b47111a63682f91f869de508d5d3ce5dd5bc19099d49f32c5264"
               }
             }
           }
@@ -162,7 +195,8 @@
             "Files": {
               "new.bean": {
                 "Exists": true,
-                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75",
+                "SHA256": "3833bd101d52d48860ec2703d472c64ef03d28cccb39f14e91abd1657d1e6237"
               }
             }
           }
@@ -182,7 +216,8 @@
             "Files": {
               "copy.bean": {
                 "Exists": true,
-                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75",
+                "SHA256": "3833bd101d52d48860ec2703d472c64ef03d28cccb39f14e91abd1657d1e6237"
               }
             }
           }
@@ -207,6 +242,31 @@
             "Files": {
               "new.bean": {
                 "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "example",
+          "ID": "example-dry-occupied",
+          "Args": [
+            "example",
+            "42",
+            "2020-01-01",
+            "2020-12-31",
+            "bad.bean",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": true
+            },
+            "Files": {
+              "bad.bean": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -249,7 +309,8 @@
             "Files": {
               "bad.bean": {
                 "Exists": true,
-                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75",
+                "SHA256": "3833bd101d52d48860ec2703d472c64ef03d28cccb39f14e91abd1657d1e6237"
               }
             }
           }
@@ -273,7 +334,8 @@
             "Files": {
               "new.bean": {
                 "Exists": true,
-                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75",
+                "SHA256": "31dc8b89a161c02273fe1789d3560561f5fe409fdd022769eddd0315ea1193b8"
               }
             }
           }
@@ -297,7 +359,8 @@
             "Files": {
               "new.bean": {
                 "Exists": true,
-                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75",
+                "SHA256": "ea707ac854442b0b9cb9ce889090e3ca02eb559edf5fde811d4261e0e032a921"
               }
             }
           }
@@ -321,7 +384,8 @@
             "Files": {
               "new.bean": {
                 "Exists": true,
-                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75"
+                "Prefix": "3b3b202d2a2d206d6f64653a206f72673b206d6f64653a206265616e636f75",
+                "SHA256": "02dc4d6cab7570fc3090db15ee6d278a566df180c71422e9382d28bc2126edc2"
               }
             }
           }
@@ -339,6 +403,9 @@
             "Fields": {
               "lines": 37
             }
+          },
+          "Equal": {
+            "ledger": "good.bean"
           }
         },
         {
@@ -354,6 +421,9 @@
             "Fields": {
               "lines": 13
             }
+          },
+          "Equal": {
+            "ledger": "good.bean"
           }
         },
         {
@@ -369,6 +439,9 @@
             "Fields": {
               "lines": 13
             }
+          },
+          "Equal": {
+            "ledger": "good.bean"
           }
         },
         {
@@ -384,6 +457,9 @@
             "Fields": {
               "lines": 13
             }
+          },
+          "Equal": {
+            "ledger": "good.bean"
           }
         },
         {
@@ -399,6 +475,9 @@
             "Fields": {
               "lines": 13
             }
+          },
+          "Equal": {
+            "ledger": "good.bean"
           }
         },
         {
@@ -413,6 +492,10 @@
             "Fields": {
               "lines": 2
             }
+          },
+          "Equal": {
+            "ledger": "missing.bean",
+            "report": "2024-01-02 open Assets:Cash\n2024-01-02 open Expenses:Food\n"
           }
         },
         {
@@ -552,6 +635,9 @@
               "valid": false,
               "count": 1
             }
+          },
+          "Equal": {
+            "ledger": "balance.bean"
           }
         },
         {
@@ -567,6 +653,9 @@
             "Fields": {
               "lines": 38
             }
+          },
+          "Equal": {
+            "ledger": "bad.bean"
           }
         },
         {
@@ -582,6 +671,9 @@
             "Fields": {
               "lines": 37
             }
+          },
+          "Equal": {
+            "ledger": "balance.bean"
           }
         },
         {
@@ -598,6 +690,9 @@
             "Fields": {
               "lines": 2
             }
+          },
+          "Equal": {
+            "ledger": "good.bean"
           }
         },
         {
@@ -613,6 +708,10 @@
             "Fields": {
               "lines": 0
             }
+          },
+          "Equal": {
+            "ledger": "good.bean",
+            "report": ""
           }
         },
         {

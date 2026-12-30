@@ -19,3 +19,22 @@ result = "Exit 1 with one diagnostic at line 3"
 [[experiments]]
 command = "bean-check --no-cache --json balance.bean and bean-doctor context balance.bean 3"
 result = "Beancount 3.2.3 reports Balance failed for 'Assets:Cash' on line 6 when a zero balance assertion follows a -5 USD posting. Context still shows the transaction on line 3 and the -5 USD balance. The unbalanced transaction in bad.bean likewise returns context with a -1 USD residual."
+
+[[experiments]]
+command = "Inspect beancount.loader in Beancount 3.2.3 and run bean-check, bean-doctor, bean-format, and bean-example on fixtures with LC_ALL=C BEANCOUNT_DISABLE_LOAD_CACHE=1 BEANCOUNT_LOAD_CACHE_FILENAME=''"
+result = "beancount/loader.py reads BEANCOUNT_DISABLE_LOAD_CACHE (disabling pickle cache when present) and BEANCOUNT_LOAD_CACHE_FILENAME. All passing live invocations of bean-check, bean-doctor, bean-format, and bean-example emit 0 bytes on stderr, and formatted/example outputs are byte-deterministic across repeated runs."
+
+[[env_vars]]
+name = "BEANCOUNT_DISABLE_LOAD_CACHE"
+effect = "Disables the Beancount pickle load cache in beancount.loader so bean-doctor and bean-check never read stale caches or write .picklecache side-effect files."
+handling = "set"
+
+[[env_vars]]
+name = "BEANCOUNT_LOAD_CACHE_FILENAME"
+effect = "Overrides the pickle load cache filename pattern in beancount.loader when caching is active."
+handling = "strip"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Fixes subprocess locale to C for deterministic formatting and diagnostic text."
+handling = "set"

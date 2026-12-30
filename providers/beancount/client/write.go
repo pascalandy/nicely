@@ -10,12 +10,16 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
+
+// CodeOutputConflict reports a concurrent destination change after replace authorization.
+const CodeOutputConflict contract.Code = "BEANCOUNT_OUTPUT_CONFLICT"
 
 // Plan describes a checked destination and a single upstream invocation.
 type Plan struct {
@@ -29,7 +33,16 @@ type Plan struct {
 func Prepare(ctx context.Context, c provider.Call, manifest []byte, job string) (Plan, *contract.Outcome) {
 	a := c.Args
 	path := a[len(a)-1]
-	plan := Plan{Output: platform.FileOutput{Path: path}, program: wrap.Program{Name: "bean-" + job, Manifest: manifest, Input: path, Timeout: 60 * time.Second}}
+	plan := Plan{
+		Output: platform.FileOutput{Path: path},
+		program: wrap.Program{
+			Name:     "bean-" + job,
+			Manifest: manifest,
+			Input:    path,
+			Env:      programEnv(),
+			Timeout:  60 * time.Second,
+		},
+	}
 	if job == "format" {
 		if platform.CheckRegularInput(a[0]) != nil {
 			return Plan{}, failure(c, contract.UsageInvalid, "invalid", "hint", a[0])
@@ -71,7 +84,9 @@ func (p Plan) Publish(ctx context.Context, c provider.Call) (int64, *contract.Ou
 			problem = issue
 			return fs.ErrInvalid
 		}
-		if e.Exit == 0 && p.program.Name == "bean-example" && len(e.Stderr) > 0 {
+		if e.Exit == 0 && len(e.Stderr) > 0 {
+			o := e.Malformed()
+			problem = &o
 			return fs.ErrInvalid
 		}
 		if e.Exit != 0 {
@@ -89,6 +104,13 @@ func (p Plan) Publish(ctx context.Context, c provider.Call) (int64, *contract.Ou
 	if problem != nil {
 		return 0, problem
 	}
+	if errors.Is(err, fs.ErrExist) {
+		o := provider.Fail(c, contract.ConfirmationRequired, "confirm.required", "confirm.hint", map[string]any{"Path": provider.Display(p.Output.Path)})
+		return 0, &o
+	}
+	if errors.Is(err, platform.ErrOutputChanged) {
+		return 0, failure(c, CodeOutputConflict, "output-conflict", "output-conflict-hint", p.Output.Path)
+	}
 	if err != nil {
 		return 0, failure(c, contract.Runtime, "failed", "retry", p.Output.Path)
 	}
@@ -105,17 +127,26 @@ func verifyFormat(path string, r io.Reader) error {
 	for {
 		a, ea := before.ReadString('\n')
 		b, eb := after.ReadString('\n')
+		if ea != nil && !errors.Is(ea, io.EOF) {
+			return ea
+		}
+		if eb != nil && !errors.Is(eb, io.EOF) {
+			return eb
+		}
+		if !utf8.ValidString(b) {
+			return fs.ErrInvalid
+		}
 		if strings.Join(strings.Fields(a), " ") != strings.Join(strings.Fields(b), " ") {
 			return fs.ErrInvalid
 		}
-		if ea == io.EOF && a != "" && eb == nil {
+		if errors.Is(ea, io.EOF) && a != "" && eb == nil {
 			_, err := after.ReadByte()
-			if err == io.EOF {
+			if errors.Is(err, io.EOF) {
 				return nil
 			}
 			return fs.ErrInvalid
 		}
-		if ea == io.EOF && eb == io.EOF {
+		if errors.Is(ea, io.EOF) && errors.Is(eb, io.EOF) {
 			return nil
 		}
 		if ea != nil || eb != nil {
@@ -125,20 +156,29 @@ func verifyFormat(path string, r io.Reader) error {
 }
 
 func verifyExample(r io.Reader, begin, end string) error {
-	s := bufio.NewScanner(r)
+	br := bufio.NewReader(r)
 	dates, generated, posting := false, false, false
 	last := ""
-	for s.Scan() {
-		l := s.Text()
-		if l != "" {
-			last = l
+	for {
+		raw, err := br.ReadString('\n')
+		if err != nil && !errors.Is(err, io.EOF) {
+			return err
 		}
-		dates = dates || l == ";; Dates: "+begin+" - "+end
-		generated = generated || l == ";; THIS FILE HAS BEEN AUTO-GENERATED."
-		posting = posting || strings.Contains(l, " * \"")
-	}
-	if err := s.Err(); err != nil {
-		return err
+		if raw != "" {
+			if !utf8.ValidString(raw) || !strings.HasSuffix(raw, "\n") {
+				return fs.ErrInvalid
+			}
+			l := strings.TrimSuffix(strings.TrimSuffix(raw, "\n"), "\r")
+			if l != "" {
+				last = l
+			}
+			dates = dates || l == ";; Dates: "+begin+" - "+end
+			generated = generated || l == ";; THIS FILE HAS BEEN AUTO-GENERATED."
+			posting = posting || strings.Contains(l, " * \"")
+		}
+		if errors.Is(err, io.EOF) {
+			break
+		}
 	}
 	if !dates || !generated || !posting || last != "* Cash" {
 		return fs.ErrInvalid

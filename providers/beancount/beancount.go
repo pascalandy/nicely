@@ -46,7 +46,9 @@ func read(ctx context.Context, c provider.Call) contract.Outcome {
 		return contract.Outcome{Data: fields{"ledger": path, "valid": len(r.Diagnostics) == 0, "diagnostics": r.Diagnostics, "count": len(r.Diagnostics)}}
 	}
 	provider.PrintLine(c, c.Printer.T("beancount.report", data))
-	provider.PrintLine(c, strings.TrimSuffix(r.Text, "\n"))
+	if r.Text != "" {
+		provider.PrintLine(c, strings.TrimSuffix(r.Text, "\n"))
+	}
 	return contract.Outcome{Data: fields{"ledger": path, "report": r.Text, "lines": strings.Count(r.Text, "\n")}}
 }
 
@@ -60,7 +62,16 @@ func write(ctx context.Context, c provider.Call) contract.Outcome {
 	data := fields{"Path": provider.Display(path)}
 	if c.Flags["dry-run"] == "true" {
 		provider.PrintLine(c, c.Printer.T("beancount.plan", data))
-		return contract.Outcome{Data: fields{"dry_run": true, "output": path, "overwrite": plan.Occupied, "pending_checks": provider.PendingWrite(c.Printer, plan.Occupied)}}
+		pending := provider.PendingCheck{ID: "format.verify", Message: c.Printer.T("beancount.pending-format")}
+		if job == "example" {
+			pending = provider.PendingCheck{ID: "example.generate", Message: c.Printer.T("beancount.pending-example")}
+		}
+		return contract.Outcome{Data: fields{
+			"dry_run":        true,
+			"output":         path,
+			"overwrite":      plan.Occupied,
+			"pending_checks": provider.PendingWriteWith(c.Printer, plan.Occupied, pending),
+		}}
 	}
 	if plan.Occupied {
 		if c.Flags["force"] != "true" {

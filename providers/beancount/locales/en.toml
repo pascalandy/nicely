@@ -129,3 +129,19 @@ other = "Cannot read directory {{.Path}}."
 ["beancount.directory-hint"]
 description = "Beancount directory check: directory-hint"
 other = "Pass an existing directory containing account folders."
+
+["beancount.output-conflict"]
+description = "Error when an authorized destination changes concurrently during publication"
+other = "Destination {{.Path}} changed during publication."
+
+["beancount.output-conflict-hint"]
+description = "Hint when an authorized destination changes concurrently during publication"
+other = "Inspect the destination file and retry when no other writer is active."
+
+["beancount.pending-format"]
+description = "Dry-run pending check noting that formatting and token preservation run during execution"
+other = "Formatting and token-preservation checks run only when execution starts."
+
+["beancount.pending-example"]
+description = "Dry-run pending check noting that sample ledger generation and validation run during execution"
+other = "Sample ledger generation and structure verification run only when execution starts."

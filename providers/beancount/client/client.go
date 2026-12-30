@@ -32,6 +32,14 @@ type Report struct {
 	Text        string
 }
 
+func programEnv() map[string]string {
+	return map[string]string{
+		"LC_ALL":                        "C",
+		"BEANCOUNT_DISABLE_LOAD_CACHE":  "1",
+		"BEANCOUNT_LOAD_CACHE_FILENAME": "",
+	}
+}
+
 func failure(c provider.Call, code contract.Code, key, hint, path string) *contract.Outcome {
 	o := provider.Fail(c, code, "beancount."+key, "beancount."+hint, map[string]any{"Path": provider.Display(path)})
 	return &o
@@ -103,7 +111,14 @@ func reportable(ds []Diagnostic) bool {
 // Read preserves validation findings even when bean-check exits with status one.
 func Read(ctx context.Context, c provider.Call, manifest []byte, job string) (Report, *contract.Outcome) {
 	path := c.Args[0]
-	p := wrap.Program{Name: "bean-doctor", Manifest: manifest, Input: path, Timeout: 60 * time.Second, Args: []string{job, platform.FileArg(path)}}
+	p := wrap.Program{
+		Name:     "bean-doctor",
+		Manifest: manifest,
+		Input:    path,
+		Env:      programEnv(),
+		Timeout:  60 * time.Second,
+		Args:     []string{job, platform.FileArg(path)},
+	}
 	if platform.CheckRegularInput(path) != nil {
 		return Report{}, failure(c, contract.UsageInvalid, "invalid", "hint", path)
 	}
@@ -124,6 +139,14 @@ func Read(ctx context.Context, c provider.Call, manifest []byte, job string) (Re
 	check := p
 	check.Name = "bean-check"
 	check.Args = []string{"--no-cache", "--json", platform.FileArg(path)}
+	if job != "check" {
+		if _, problem := wrap.Check(ctx, c, check); problem != nil {
+			return Report{}, problem
+		}
+		if _, problem := wrap.Check(ctx, c, p); problem != nil {
+			return Report{}, problem
+		}
+	}
 	result, problem := run(ctx, c, check, "check")
 	if job == "check" || problem != nil {
 		return result, problem
@@ -141,6 +164,10 @@ func run(ctx context.Context, c provider.Call, p wrap.Program, job string) (Repo
 	}
 	if e.Exit != 0 && (job != "check" || e.Exit != 1) {
 		o := e.Failed()
+		return Report{}, &o
+	}
+	if e.Exit == 0 && len(e.Stderr) > 0 {
+		o := e.Malformed()
 		return Report{}, &o
 	}
 	if utf8.Valid(e.Stdout) {

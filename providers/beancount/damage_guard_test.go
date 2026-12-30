@@ -12,9 +12,8 @@ func TestDamageGuard(t *testing.T) {
 		dir, bin := t.TempDir(), t.TempDir()
 		file(t, dir+"/ledger.bean", "2020-01-01 open Assets:Cash USD\n")
 		file(t, bin+"/report", string(b))
-		const version = "#!/bin/sh\nif [ \"$1\" = --version ]; then echo 'Beancount 3.2.3'; exit 0; fi\n"
-		file(t, bin+"/bean-check", version+"echo '{\"errors\":[]}'\n")
-		file(t, bin+"/bean-doctor", version+"/bin/cat \"$PATH/report\"\n")
+		file(t, bin+"/bean-check", fakeVersion+"echo '{\"errors\":[]}'\n")
+		file(t, bin+"/bean-doctor", fakeVersion+"/bin/cat \"$PATH/report\"\n")
 		t.Setenv("PATH", bin)
 		return providertest.FileCase{
 			Call:       call(t, "directories", dir+"/ledger.bean", dir),
