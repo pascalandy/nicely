@@ -23,7 +23,7 @@ result = "Exit 0. The cue moved from 1 to 2 seconds. A second sample moved from 
 
 [[facts]]
 kind = "inference"
-statement = "Automatic discovery requires exactly one plain or suffixed SRT sibling. Leave --reference-stream at the upstream default and extract the first subtitle stream. Preserve durations by disabling frame rate conversion. Merged pairs use reference timing and merge refuses results that drop unpaired cues. Require shifts of at least one millisecond in either direction. Check decoded audio against reliable standalone durations. Clean cuts without a duration or decoder error can go undetected. Reject empty captions because upstream drops them."
+statement = "Automatic discovery requires exactly one plain or suffixed SRT sibling. Leave --reference-stream at the upstream default and extract the first subtitle stream. Preserve durations by disabling frame rate conversion. Merged pairs use reference timing and merge refuses results that drop unpaired cues. Require shifts of at least one millisecond in either direction. Except for extract, media checks require FFmpeg to decode every audio track even with usable embedded subtitles. For unsupported audio, extract the first subtitle track and run sync with the extracted SRT as the reference. Check decoded audio against reliable standalone durations. Clean cuts without a duration or decoder error can go undetected. Reject empty captions because upstream drops them."
 
 [[env_vars]]
 name = "FFREPORT"

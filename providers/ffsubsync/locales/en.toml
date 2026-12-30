@@ -34,6 +34,14 @@ other = "Check the file type and nonempty captions. Keep shifted times at or abo
 description = "Execution failure before publication"
 other = "Could not produce the requested file"
 
+["ffsubsync.scan"]
+description = "Media validation failed before alignment or serialization"
+other = "FFmpeg could not verify the media or decode its audio"
+
+["ffsubsync.extractFirst"]
+description = "Recovery when embedded subtitles are usable despite an unsupported audio codec"
+other = "Check for damage. If FFmpeg cannot decode the audio, use ncly ffsubsync extract and then ncly ffsubsync sync with the extracted SRT as the reference"
+
 ["ffsubsync.retry"]
 description = "Recovery hint after execution fails"
 other = "Check the reference and output directory"

@@ -41,6 +41,9 @@ func (r Request) Write(ctx context.Context, c provider.Call, m []byte) (int64, *
 				ended, out := wrap.Exec(ctx, c, wrap.Program{Name: "ffmpeg", Manifest: m, Env: environment(), Timeout: 105 * time.Second, Args: mediaArgs(ref, r.Kind)})
 				problem = out
 				if out != nil || ended.Exit != 0 || !completeMedia(ref, ended.Stderr, ended.Stdout) {
+					if r.Kind != "extract" {
+						return ErrMedia
+					}
 					return io.ErrUnexpectedEOF
 				}
 			}

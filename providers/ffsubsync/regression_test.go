@@ -209,3 +209,19 @@ func TestDroppedCue(t *testing.T) {
 		})
 	}
 }
+
+func TestUnsupportedAudioHint(t *testing.T) {
+	c := damaged("auto-detect")(t, []byte(cue)).Call
+	put(t, os.Getenv("PATH")+"/ffmpeg", []byte(`#!/bin/sh
+if [ "$1" = -version ]; then echo 'ffmpeg version n9.1'; exit 0; fi
+echo '[aist#0:0/none @ 0xabc] [error] Decoding requested, but no decoder found for: none' >&2
+exit 234
+`))
+	result := expect(t, c, contract.Verdict{Lead: contract.Runtime, Exit: 1})
+	hint := result.Errors[0].Hint
+	for _, step := range []string{"audio", "ffsubsync extract", "ffsubsync sync", "SRT"} {
+		if !strings.Contains(hint, step) {
+			t.Fatalf("missing %q in %q", step, hint)
+		}
+	}
+}

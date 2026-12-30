@@ -16,6 +16,7 @@ import (
 var ErrInput = errors.New("invalid local input")
 
 var (
+	ErrMedia   = errors.New("media integrity or audio decode failed")
 	ErrResult  = errors.New("subtitle result differs from source")
 	ErrSibling = errors.New("expected one sibling")
 )

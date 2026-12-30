@@ -10,7 +10,9 @@ Use UTF-8 SRT subtitles. Preview writes before replacing a file. For automatic m
 Use numbered cues with nonempty captions. FFsubsync collapses blank lines inside captions. Empty captions are refused because ffsubsync drops them.
 Use offsets of at least one millisecond in either direction. Choose a shift that keeps every start at or above zero. Alignment preserves durations without frame rate conversion.
 Merged pairs use reference timing. Merge refuses results that drop unpaired cues. Use sync to keep separate tracks.
-Media checks run during execution. A clean cut can go undetected without a reliable duration or decoder error. Allow space for a temporary copy of the reference.
+Media checks run during execution. Except for extract, FFmpeg must decode every audio track even when embedded subtitles are usable. If the audio codec is unsupported, run `ncly ffsubsync extract movie.mkv reference.srt`, then `ncly ffsubsync sync reference.srt late.srt aligned.srt`.
+
+A clean cut can go undetected without a reliable duration or decoder error. Allow space for a temporary copy of the reference.
 
 - Use `ncly ffsubsync sync` to align subtitles to a reference
 - Use `ncly ffsubsync auto-detect` to align the matching sibling SRT file to local media
