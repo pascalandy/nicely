@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 inventory_sha256 = "6261e5f01c8a892706545e3a51ae527ce8fe1e15cf07e25109cc59b716f13928"
-previous_sha256 = "249f5debef6c0ab278f47caa3223ccf162851d328692b8a63d79b8266305be29"
+previous_sha256 = "f4b48dad799b07de27b6a2d502aa4157e779d542452cffeb60c20764dc214540"
 approval = "1a) J’autorise la livraison partielle de mise pour ces 17 opérations et l’exclusion des 349 autres de cette PR uniquement (90 %)."
 request = "all"
 

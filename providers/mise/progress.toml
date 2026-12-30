@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
 skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
-selection_sha256 = "0bea90b66668acfd83bf8b24ab0e192d2508d0f2313b0412db0fc80079b4bb2f"
+selection_sha256 = "a5b018c5ba9ab7e7f0185c410687e6090a17fdf8e44842259bf7643d225f78d5"
 
 [[jobs]]
 id = "activate"
