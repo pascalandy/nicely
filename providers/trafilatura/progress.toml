@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "fca0a239ddec86346b6f402b367f1c816308aa420c39680438be17c3ecd393ba"
 
 [[jobs]]
@@ -10,10 +10,10 @@ source = "trafilatura"
 flags = []
 wave = 1
 command = "trafilatura extract"
-owner = "Codex"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.4.0"
-evidence = "providers/trafilatura/live.json"
+evidence = "live.json#text"
 
 [[jobs]]
 id = "markdown"
@@ -22,10 +22,10 @@ source = "trafilatura"
 flags = ["--markdown"]
 wave = 1
 command = "trafilatura extract"
-owner = "Codex"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.4.0"
-evidence = "providers/trafilatura/live.json"
+evidence = "live.json#markdown"
 
 [[jobs]]
 id = "json"
@@ -34,10 +34,10 @@ source = "trafilatura"
 flags = ["--json"]
 wave = 1
 command = "trafilatura extract"
-owner = "Codex"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.4.0"
-evidence = "providers/trafilatura/live.json"
+evidence = "live.json#json"
 
 [[jobs]]
 id = "xml"
@@ -46,10 +46,10 @@ source = "trafilatura"
 flags = ["--xml"]
 wave = 1
 command = "trafilatura extract"
-owner = "Codex"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.4.0"
-evidence = "providers/trafilatura/live.json"
+evidence = "live.json#xml"
 
 [[jobs]]
 id = "xmltei"
@@ -58,10 +58,10 @@ source = "trafilatura"
 flags = ["--xmltei"]
 wave = 1
 command = "trafilatura extract"
-owner = "Codex"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.4.0"
-evidence = "providers/trafilatura/live.json"
+evidence = "live.json#xmltei"
 
 [[jobs]]
 id = "csv"
@@ -70,10 +70,10 @@ source = "trafilatura"
 flags = ["--csv"]
 wave = 1
 command = "trafilatura extract"
-owner = "Codex"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.4.0"
-evidence = "providers/trafilatura/live.json"
+evidence = "live.json#csv"
 
 [[jobs]]
 id = "html"
@@ -82,10 +82,10 @@ source = "trafilatura"
 flags = ["--html"]
 wave = 1
 command = "trafilatura extract"
-owner = "Codex"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.4.0"
-evidence = "providers/trafilatura/live.json"
+evidence = "live.json#html"
 
 [[jobs]]
 id = "url"
@@ -207,6 +207,6 @@ flags = ["--target-language"]
 wave = 2
 command = "trafilatura extract"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "2.4.0"
-evidence = "providers/trafilatura/live.json:350"
+evidence = "live.json#target-language"

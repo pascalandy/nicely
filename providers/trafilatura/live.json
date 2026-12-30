@@ -5,7 +5,8 @@
     "empty.html": "PGh0bWw+PC9odG1sPg==",
     "table.html": "PCFET0NUWVBFIGh0bWw+CjxodG1sPjxoZWFkPjx0aXRsZT5HYXJkZW4gVGFibGU8L3RpdGxlPjwvaGVhZD4KPGJvZHk+PGFydGljbGU+CjxoMT5XaW50ZXIgZ2FyZGVuPC9oMT4KPHA+VGhlIHNpbHZlciBsZWF2ZXMgc2hlbHRlciBhIHNtYWxsIGdhcmRlbiBpbiB0aGUgZnJvc3QuIFRoZSBzbm93IGxpZXMgdGhpY2sgYWNyb3NzIHRoZSBnYXJkZW4gd2FsbCBhbmQgdGhlIHBhdGggaXMgc3RpbGwgY2xlYXIuPC9wPgo8dGFibGU+PHRyPjx0ZD48dWw+PGxpPkNlZGFyIHNlZWRzPC9saT48bGk+RnJvc3Qgbm90ZXM8L2xpPjwvdWw+PC90ZD48dGQ+SmFudWFyeSBsb2c8L3RkPjwvdHI+PC90YWJsZT4KPC9hcnRpY2xlPjwvYm9keT48L2h0bWw+Cg==",
     "comments.html": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgo8aGVhZD48dGl0bGU+RW1wdHkgUG9zdDwvdGl0bGU+PG1ldGEgbmFtZT0iYXV0aG9yIiBjb250ZW50PSJCb2IiPjwvaGVhZD4KPGJvZHk+CiAgPGFydGljbGU+PC9hcnRpY2xlPgogIDxzZWN0aW9uIGlkPSJjb21tZW50cyIgY2xhc3M9ImNvbW1lbnQtc2VjdGlvbiI+CiAgICA8ZGl2IGNsYXNzPSJjb21tZW50LWJvZHkiPjxwPkNvbW1lbnQgb25lOiB0aGlzIGlzIHB1cmVseSBhIHVzZXIgY29tbWVudCB3aXRoIG5vIGFydGljbGUgYm9keSBhdCBhbGwsIGRpc2N1c3Npbmcgd2ludGVyIHNub3cgYW5kIGJpcmRzIGluIHRoZSBjZWRhciB0cmVlLjwvcD48L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImNvbW1lbnQtYm9keSI+PHA+Q29tbWVudCB0d286IGFub3RoZXIgcmVwbHkgYmVuZWF0aCB0aGUgZW1wdHkgcG9zdCBkaXNjdXNzaW5nIHdlYXRoZXIgcGF0dGVybnMgYW5kIGZyb3N0IGFsb25nIHRoZSBnYXJkZW4gd2FsbC48L3A+PC9kaXY+CiAgPC9zZWN0aW9uPgo8L2JvZHk+CjwvaHRtbD4K",
-    "french.html": "PGh0bWw+PGhlYWQ+PHRpdGxlPlVuZSBtYXRpbsOpZSBhdSBtYXJjaMOpPC90aXRsZT48L2hlYWQ+PGJvZHk+PGFydGljbGU+PGgxPlVuZSBtYXRpbsOpZSBhdSBtYXJjaMOpPC9oMT48cD5DaGFxdWUgc2FtZWRpIG1hdGluLCBub3VzIGFsbG9ucyBhdSBtYXJjaMOpIHBvdXIgYWNoZXRlciBkdSBwYWluIGZyYWlzLCBkZXMgcG9tbWVzIGV0IGRlcyBsw6lndW1lcyBkZSBzYWlzb24uIExhIGJvdWxhbmfDqHJlIG5vdXMgcmFjb250ZSBjb21tZW50IGVsbGUgcHLDqXBhcmUgbGEgcMOidGUgZXQgbm91cyBwcm9wb3NlIGRlIGdvw7t0ZXIgdW4gbW9yY2VhdSBkZSB0YXJ0ZS48L3A+PHA+QXByw6hzIGxlcyBjb3Vyc2VzLCBub3VzIHJlbnRyb25zIHRyYW5xdWlsbGVtZW50IMOgIGxhIG1haXNvbiBlbiBsb25nZWFudCBsYSByaXZpw6hyZS4gTGVzIGVuZmFudHMgcmVnYXJkZW50IGxlcyBjYW5hcmRzIHF1aSBuYWdlbnQgZW50cmUgbGVzIHJvc2VhdXggZXQgbGVzIHDDqmNoZXVycyBhdHRlbmRlbnQgcGF0aWVtbWVudCBzdXIgbGUgcXVhaS48L3A+PC9hcnRpY2xlPjwvYm9keT48L2h0bWw+Cg=="
+    "french.html": "PGh0bWw+PGhlYWQ+PHRpdGxlPlVuZSBtYXRpbsOpZSBhdSBtYXJjaMOpPC90aXRsZT48L2hlYWQ+PGJvZHk+PGFydGljbGU+PGgxPlVuZSBtYXRpbsOpZSBhdSBtYXJjaMOpPC9oMT48cD5DaGFxdWUgc2FtZWRpIG1hdGluLCBub3VzIGFsbG9ucyBhdSBtYXJjaMOpIHBvdXIgYWNoZXRlciBkdSBwYWluIGZyYWlzLCBkZXMgcG9tbWVzIGV0IGRlcyBsw6lndW1lcyBkZSBzYWlzb24uIExhIGJvdWxhbmfDqHJlIG5vdXMgcmFjb250ZSBjb21tZW50IGVsbGUgcHLDqXBhcmUgbGEgcMOidGUgZXQgbm91cyBwcm9wb3NlIGRlIGdvw7t0ZXIgdW4gbW9yY2VhdSBkZSB0YXJ0ZS48L3A+PHA+QXByw6hzIGxlcyBjb3Vyc2VzLCBub3VzIHJlbnRyb25zIHRyYW5xdWlsbGVtZW50IMOgIGxhIG1haXNvbiBlbiBsb25nZWFudCBsYSByaXZpw6hyZS4gTGVzIGVuZmFudHMgcmVnYXJkZW50IGxlcyBjYW5hcmRzIHF1aSBuYWdlbnQgZW50cmUgbGVzIHJvc2VhdXggZXQgbGVzIHDDqmNoZXVycyBhdHRlbmRlbnQgcGF0aWVtbWVudCBzdXIgbGUgcXVhaS48L3A+PC9hcnRpY2xlPjwvYm9keT48L2h0bWw+Cg==",
+    "dir/": ""
   },
   "Cases": [
     {
@@ -23,6 +24,10 @@
             "Fields": {
               "bytes": 300
             }
+          },
+          "Equal": {
+            "format": "text",
+            "content": "Winter garden\nThe silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.\n"
           }
         },
         {
@@ -39,6 +44,10 @@
             "Fields": {
               "bytes": 308
             }
+          },
+          "Equal": {
+            "format": "markdown",
+            "content": "# Winter garden\n\nThe **silver** leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\n\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.\n"
           }
         },
         {
@@ -55,6 +64,10 @@
             "Fields": {
               "bytes": 330
             }
+          },
+          "Equal": {
+            "format": "json",
+            "content": "{\"text\": \"Winter garden\\nThe silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.\", \"comments\": \"\"}\n"
           }
         },
         {
@@ -71,6 +84,10 @@
             "Fields": {
               "bytes": 426
             }
+          },
+          "Equal": {
+            "format": "xml",
+            "content": "<doc fingerprint=\"7720d2e235f45e2e\">\n  <main>\n    <head rend=\"h1\">Winter garden</head>\n    <p>The silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.</p>\n    <p>Each morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.</p>\n  </main>\n  <comments/>\n</doc>\n"
           }
         },
         {
@@ -87,6 +104,9 @@
             "Fields": {
               "bytes": 1810
             }
+          },
+          "Equal": {
+            "format": "xmltei"
           }
         },
         {
@@ -103,6 +123,10 @@
             "Fields": {
               "bytes": 400
             }
+          },
+          "Equal": {
+            "format": "csv",
+            "content": "null\tnull\t7720d2e235f45e2e\tnull\tnull\tnull\tnull\t\"Winter garden\nThe silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.\"\tnull\tnull\tnull\tnull\tnull\tnull\tnull\tnull\tnull\tnull\r\n"
           }
         },
         {
@@ -119,6 +143,10 @@
             "Fields": {
               "bytes": 369
             }
+          },
+          "Equal": {
+            "format": "html",
+            "content": "<html>\n  <body>\n    <h1>Winter garden</h1>\n    <p>The silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.</p>\n    <p>Each morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.</p>\n  </body>\n</html>\n"
           }
         },
         {
@@ -134,6 +162,10 @@
             "Fields": {
               "bytes": 328
             }
+          },
+          "Equal": {
+            "format": "text",
+            "content": "Winter garden\nThe silver leaves shelter a [small garden](https://example.com/path) in the frost. The snow lies thick across the garden wall and the path is still clear.\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.\n"
           }
         },
         {
@@ -149,6 +181,10 @@
             "Fields": {
               "bytes": 338
             }
+          },
+          "Equal": {
+            "format": "text",
+            "content": "Winter garden\nThe silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\n![Tree](https://example.com/tree.jpg)\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.\n"
           }
         },
         {
@@ -164,6 +200,10 @@
             "Fields": {
               "bytes": 308
             }
+          },
+          "Equal": {
+            "format": "text",
+            "content": "# Winter garden\n\nThe **silver** leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\n\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.\n"
           }
         },
         {
@@ -181,6 +221,9 @@
             "Fields": {
               "bytes": 650
             }
+          },
+          "Equal": {
+            "format": "json"
           }
         },
         {
@@ -196,6 +239,10 @@
             "Fields": {
               "bytes": 345
             }
+          },
+          "Equal": {
+            "format": "text",
+            "content": "Winter garden\nThe silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.\nExplore more garden stories\n- Seeds\n- Winter\n"
           }
         },
         {
@@ -210,6 +257,10 @@
             "Fields": {
               "bytes": 177
             }
+          },
+          "Equal": {
+            "format": "text",
+            "content": "Winter garden The silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear. Cedar seeds Frost notes January log\n"
           }
         },
         {
@@ -225,6 +276,10 @@
             "Fields": {
               "bytes": 183
             }
+          },
+          "Equal": {
+            "format": "text",
+            "content": "Winter garden\nThe silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\n| Cedar seeds Frost notes | January log |\n"
           }
         },
         {
@@ -238,6 +293,62 @@
           "Expected": {
             "Exit": 2,
             "Code": "TRAFILATURA_EMPTY"
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "input-missing",
+          "Args": [
+            "extract",
+            "missing.html",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TRAFILATURA_INPUT"
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "input-dir",
+          "Args": [
+            "extract",
+            "dir",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "TRAFILATURA_INPUT"
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "precision-recall-conflict",
+          "Args": [
+            "extract",
+            "page.html",
+            "--precision",
+            "--recall",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "text",
+          "ID": "invalid-format",
+          "Args": [
+            "extract",
+            "page.html",
+            "--format",
+            "pdf",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         },
         {
@@ -359,6 +470,10 @@
             "Fields": {
               "bytes": 442
             }
+          },
+          "Equal": {
+            "format": "text",
+            "content": "Une matinée au marché\nChaque samedi matin, nous allons au marché pour acheter du pain frais, des pommes et des légumes de saison. La boulangère nous raconte comment elle prépare la pâte et nous propose de goûter un morceau de tarte.\nAprès les courses, nous rentrons tranquillement à la maison en longeant la rivière. Les enfants regardent les canards qui nagent entre les roseaux et les pêcheurs attendent patiemment sur le quai.\n"
           }
         },
         {

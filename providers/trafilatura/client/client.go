@@ -2,12 +2,7 @@
 package client
 
 import (
-	"bytes"
 	"context"
-	"encoding/csv"
-	"encoding/json"
-	"encoding/xml"
-	"errors"
 	"io"
 	"os"
 	"strings"
@@ -21,12 +16,41 @@ import (
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
+// Result holds one extracted Trafilatura document and its normalized format name.
 type Result struct{ Content, Format string }
 
+// processEnv strips Python interpreter and proxy variables before calling Trafilatura.
+// For example, PYTHONWARNINGS=error turns urllib3's PySocks DependencyWarning into exit 1.
+// Both wrap.Check and runner.Run share this map.
+var processEnv = map[string]string{
+	"PYTHONWARNINGS":     "",
+	"PYTHONPATH":         "",
+	"PYTHONSTARTUP":      "",
+	"PYTHONHOME":         "",
+	"PYTHONUSERBASE":     "",
+	"PYTHONINSPECT":      "",
+	"PYTHONDEVMODE":      "",
+	"PYTHONFAULTHANDLER": "",
+	"PYTHONCASEOK":       "",
+	"PYTHONOPTIMIZE":     "",
+	"PYTHONBREAKPOINT":   "",
+	"PYTHONMALLOC":       "",
+	"PYTHONHASHSEED":     "",
+	"http_proxy":         "",
+	"https_proxy":        "",
+	"all_proxy":          "",
+	"HTTP_PROXY":         "",
+	"HTTPS_PROXY":        "",
+	"ALL_PROXY":          "",
+	"PYTHONIOENCODING":   "utf-8",
+	"PYTHONUTF8":         "1",
+}
+
+// Extract validates inputs, checks the Trafilatura executable, runs extraction
+// with a sanitized environment, and rejects empty or malformed documents.
 func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, *contract.Outcome) {
-	fail := func(code contract.Code, key string) (Result, *contract.Outcome) {
-		o := provider.Fail(call, code, "trafilatura."+key, "trafilatura."+key+"_hint", nil)
-		return Result{}, &o
+	fail := func(err error) (Result, *contract.Outcome) {
+		return Result{}, outcomeFor(call, err)
 	}
 	format := call.Flags["format"]
 	var args []string
@@ -36,76 +60,91 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 	case "markdown", "xml", "xmltei", "json", "csv", "html":
 		args = append(args, "--"+format)
 	default:
-		return fail(contract.UsageInvalid, "invalid_format")
+		return fail(&UsageError{Key: "invalid_format"})
 	}
 	language := call.Flags["target-language"]
 	if language != "" {
 		if len(language) != 2 || language[0] < 'a' || language[0] > 'z' || language[1] < 'a' || language[1] > 'z' {
-			return fail(contract.UsageInvalid, "invalid_language")
+			return fail(&UsageError{Key: "invalid_language"})
 		}
 		args = append(args, "--target-language", language)
 	}
 	if len(call.Args) != 1 {
-		return fail(contract.UsageInvalid, "bad")
+		return fail(&UsageError{Key: "bad"})
 	}
 	if call.Flags["precision"] == "true" && call.Flags["recall"] == "true" {
-		return fail(contract.UsageInvalid, "conflict")
+		return fail(&UsageError{Key: "conflict"})
 	}
 	for _, k := range []string{"links", "images", "formatting", "with-metadata", "precision", "recall"} {
 		if call.Flags[k] == "true" {
 			args = append(args, "--"+k)
 		}
 	}
-	work, cancel := context.WithTimeout(ctx, 30*time.Second)
-	defer cancel()
-	check, o := wrap.Check(work, call, wrap.Program{Name: "trafilatura", Manifest: manifest, Timeout: 10 * time.Second})
+	// Pass the handler's ctx (not a deadline child) to wrap.Check so a probe
+	// timeout never misreads as a signal.
+	check, o := wrap.Check(ctx, call, wrap.Program{
+		Name:     "trafilatura",
+		Manifest: manifest,
+		Env:      processEnv,
+		Timeout:  10 * time.Second,
+	})
 	if o != nil {
 		return Result{}, o
 	}
 	input := call.Stdin
 	if path := call.Args[0]; path != "-" {
 		if platform.CheckRegularInput(path) != nil {
-			return fail("TRAFILATURA_INPUT", "bad")
+			return fail(&InputError{Path: path})
 		}
 		f, err := os.Open(path)
 		if err != nil {
-			return fail("TRAFILATURA_INPUT", "bad")
+			return fail(&InputError{Path: path})
 		}
 		defer func() { _ = f.Close() }()
 		input = f
 	}
+	work, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	env := runner.Environ(os.Environ(), processEnv)
 	run := func(format string, args []string, input io.Reader) (Result, *contract.Outcome) {
 		// wrap.Program has no stdin field. Use the checked path with the SDK runner.
 		out := runner.Capture{Limit: 8 << 20}
 		diagnostics := runner.Capture{Limit: 64 << 10}
-		end, err := runner.Run(work, runner.Program{Path: check.Path, Args: args, Stdin: input, Stdout: &out, Stderr: &diagnostics, Env: runner.Environ(os.Environ(), map[string]string{"PYTHONIOENCODING": "utf-8"})})
+		end, err := runner.Run(work, runner.Program{
+			Path:   check.Path,
+			Args:   args,
+			Stdin:  input,
+			Stdout: &out,
+			Stderr: &diagnostics,
+			Env:    env,
+		})
 		if ctx.Err() != nil {
 			return Result{}, &contract.Outcome{Signal: contract.StopSignal(runner.SignalOf(ctx))}
 		}
-		if err != nil || end.Exit != 0 || end.Signal != nil || out.Over() || !utf8.Valid(out.Bytes()) {
-			return fail(contract.Runtime, "failed")
+		if err != nil || end.Exit != 0 || end.Signal != nil {
+			return fail(&RuntimeError{Detail: "trafilatura process failed"})
 		}
-		// Trafilatura 2.4.0 exits successfully with unfiltered text (sources/detector.txt).
-		if language != "" {
-			if diagnostics.Over() {
-				return fail(contract.Runtime, "failed")
-			}
-			if bytes.Contains(diagnostics.Bytes(), []byte("Language detector not installed, skipping detection")) {
-				return fail(contract.PrereqMissing, "detector")
-			}
+		if stderrErr := matchStderr(diagnostics.Bytes(), language); stderrErr != nil {
+			return fail(stderrErr)
+		}
+		if language != "" && diagnostics.Over() {
+			return fail(&RuntimeError{Detail: "stderr overflow while checking language detector"})
+		}
+		if out.Over() || !utf8.Valid(out.Bytes()) {
+			return fail(&RuntimeError{Detail: "invalid or oversized stdout"})
 		}
 		content := string(out.Bytes())
 		if strings.TrimSpace(content) == "" {
-			return fail("TRAFILATURA_EMPTY", "empty")
+			return fail(&EmptyError{Format: format})
 		}
 		text, valid := article(format, content)
 		if !valid {
-			return fail(contract.Runtime, "failed")
+			return fail(&RuntimeError{Detail: "malformed " + format + " output"})
 		}
 		if strings.TrimSpace(text) == "" {
-			return fail("TRAFILATURA_EMPTY", "empty")
+			return fail(&EmptyError{Format: format})
 		}
-		return Result{content, format}, nil
+		return Result{Content: content, Format: format}, nil
 	}
 	if format != "text" && format != "markdown" {
 		return run(format, args, input)
@@ -129,97 +168,8 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 	result, failure := run(format, args, io.TeeReader(input, writer))
 	_ = writer.Close()
 	validation := <-checked
-	if failure != nil {
-		return Result{}, failure
-	}
-	if validation != nil {
-		return Result{}, validation
+	if chosen := selectFailure(failure, validation); chosen != nil {
+		return Result{}, chosen
 	}
 	return result, nil
-}
-
-func article(format, s string) (string, bool) {
-	switch format {
-	case "json":
-		var doc struct {
-			Text *string `json:"text"`
-		}
-		if json.Unmarshal([]byte(s), &doc) != nil || doc.Text == nil {
-			return "", false
-		}
-		return *doc.Text, true
-	case "csv":
-		r := csv.NewReader(strings.NewReader(s))
-		r.Comma = '\t'
-		rows, err := r.ReadAll()
-		if err != nil || len(rows) != 1 || len(rows[0]) != 18 {
-			return "", false
-		}
-		if rows[0][7] == "null" {
-			return "", true
-		}
-		return rows[0][7], true
-	case "html", "xml", "xmltei":
-		root := map[string]string{"html": "html", "xml": "doc", "xmltei": "TEI"}[format]
-		body := "body"
-		if format == "xml" {
-			body = "main"
-		}
-		d := xml.NewDecoder(strings.NewReader(s))
-		if format == "html" {
-			d.Entity = xml.HTMLEntity
-		}
-		var text strings.Builder
-		depth, inside, roots, skip := 0, 0, 0, 0
-		for {
-			token, err := d.Token()
-			if errors.Is(err, io.EOF) {
-				return text.String(), roots == 1 && depth == 0
-			}
-			if err != nil {
-				return "", false
-			}
-			switch v := token.(type) {
-			case xml.StartElement:
-				if depth == 0 {
-					roots++
-					if v.Name.Local != root {
-						return "", false
-					}
-				}
-				depth++
-				if format == "html" && v.Name.Local == "section" && attr(v, "class") == "comments" && skip == 0 {
-					skip = depth
-				}
-				if (format == "xmltei" && v.Name.Local == "div" && attr(v, "type") == "entry") || (format != "xmltei" && v.Name.Local == body) {
-					inside = depth
-				}
-			case xml.EndElement:
-				if depth == skip {
-					skip = 0
-				}
-				if depth == inside {
-					inside = 0
-				}
-				depth--
-			case xml.CharData:
-				if depth == 0 && len(bytes.TrimSpace(v)) > 0 {
-					return "", false
-				}
-				if inside > 0 && skip == 0 {
-					text.Write(v)
-				}
-			}
-		}
-	}
-	return s, true
-}
-
-func attr(element xml.StartElement, name string) string {
-	for _, a := range element.Attr {
-		if a.Name.Local == name {
-			return a.Value
-		}
-	}
-	return ""
 }

@@ -37,12 +37,13 @@ flags = [
   { name = "precision", summary = "trafilatura.precision" },
   { name = "recall", summary = "trafilatura.recall" },
 ]
+flag_groups = [{ flags = ["precision", "recall"], max = 1 }]
 
 [commands.result.schema]
 type = "object"
 required = ["content", "bytes", "format"]
 
 [commands.result.schema.properties]
-content = { type = "string" }
+content = { type = "string", minLength = 1 }
 bytes = { type = "integer", minimum = 1 }
-format = { type = "string" }
+format = { type = "string", enum = ["text", "markdown", "json", "xml", "xmltei", "csv", "html"] }

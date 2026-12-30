@@ -1,21 +1,126 @@
 [[facts]]
 kind = "sourced"
-statement = "Trafilatura reads one local HTML document on stdin. The default is text. Markdown, JSON, XML, TEI, CSV and HTML are alternative results. Links, images, formatting, metadata, precision and recall tune extraction."
+statement = "Trafilatura reads one local HTML document on stdin. The default is text. Markdown, JSON, XML, TEI, CSV and HTML are alternative results. Links, images, formatting, metadata, precision, recall and target-language tune extraction."
 source = "sources/help.txt"
 revision = "2.4.0"
 read = "Extraction and Format"
 
 [[facts]]
 kind = "sourced"
-statement = "URL and URL-list downloads, archive fallback and site discovery need network access. Directory processing duplicates extraction in batches. URL list maintenance, help and version are upkeep. Language filtering is deferred outside the requested wave. Unexposed tuning includes parallelism, progress, blacklist, URL filtering, backup and naming, directory layout, fast mode, comments, tables, metadata filtering, deduplication, configuration, TEI validation, verbosity and the output-format alias."
+statement = "URL and URL-list downloads, archive fallback and site discovery need network access. Directory processing duplicates extraction in batches. URL list maintenance, help and version are upkeep. Unexposed tuning includes parallelism, progress, blacklist, URL filtering, backup and naming, directory layout, fast mode, comments, tables, metadata filtering, deduplication, configuration, TEI validation, verbosity and the output-format alias."
 source = "sources/help.txt"
 revision = "2.4.0"
 read = "Input, Output, Navigation, Extraction and Format"
 
+[[facts]]
+kind = "sourced"
+statement = "When --target-language is passed without py3langid installed in Trafilatura's Python environment, Trafilatura 2.4.0 exits 0 with unfiltered article text and logs 'WARNING:trafilatura.utils:Language detector not installed, skipping detection' on stderr. The provider treats this warning as PREREQ_MISSING."
+source = "sources/detector.txt"
+revision = "2.4.0"
+read = "observed stdout, stderr, and exit code"
+
 [[experiments]]
 command = "trafilatura --version"
-result = "Trafilatura 2.4.0 on stdout. An optional PySocks warning on stderr also occurs on successful extractions."
+result = "Trafilatura 2.4.0 on stdout. An optional PySocks DependencyWarning on stderr also occurs on successful extractions."
+
+[[experiments]]
+command = "PYTHONWARNINGS=error trafilatura --version"
+result = "exit 1; urllib3's PySocks DependencyWarning escalates to an uncaught exception during import. Stripping PYTHONWARNINGS fixes both probe and extraction."
 
 [[experiments]]
 command = "echo '<html></html>' | trafilatura --json"
 result = "exit-lies: exit 0 and empty stdout. Reject blank results independently of stderr. Unmatched nonzero exits are runtime failures."
+
+[[experiments]]
+command = "trafilatura --target-language en < french.html (without py3langid)"
+result = "exit 0 with 442 bytes of unfiltered French text on stdout and 'WARNING:trafilatura.utils:Language detector not installed, skipping detection' on stderr (sources/detector.txt)."
+
+[[env_vars]]
+name = "PYTHONWARNINGS"
+effect = "PYTHONWARNINGS=error turns urllib3's PySocks DependencyWarning into exit 1 during both --version probe and extraction"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONPATH"
+effect = "Prepends external module paths that can shadow or inject Python code into Trafilatura"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONSTARTUP"
+effect = "Names a Python startup script inherited from the caller shell"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONHOME"
+effect = "Overrides the Python standard library location and can break the installed tool environment"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONUSERBASE"
+effect = "Redirects user site-packages lookup outside the installed tool environment"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONINSPECT"
+effect = "Forces Python into interactive inspection mode after script execution"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONDEVMODE"
+effect = "Enables Python development mode warnings and extra runtime checks"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONFAULTHANDLER"
+effect = "Alters stderr diagnostic output on fatal Python faults"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONCASEOK"
+effect = "Changes Python module import case sensitivity"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONOPTIMIZE"
+effect = "Strips assertions and alters Python bytecode optimization"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONBREAKPOINT"
+effect = "Overrides Python's breakpoint() hook"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONMALLOC"
+effect = "Changes Python's memory allocator and diagnostic output"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONHASHSEED"
+effect = "Alters Python hash randomization across runs"
+handling = "strip"
+
+[[env_vars]]
+name = "HTTP_PROXY"
+effect = "Proxy setting checked by Trafilatura downloads.py (http_proxy) and HTTP libraries; both uppercase HTTP_PROXY and lowercase http_proxy are stripped"
+handling = "strip"
+
+[[env_vars]]
+name = "HTTPS_PROXY"
+effect = "Proxy setting checked by Python HTTP libraries; both uppercase HTTPS_PROXY and lowercase https_proxy are stripped"
+handling = "strip"
+
+[[env_vars]]
+name = "ALL_PROXY"
+effect = "SOCKS/general proxy setting checked by urllib3; both uppercase ALL_PROXY and lowercase all_proxy are stripped"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONIOENCODING"
+effect = "Set to utf-8 so Trafilatura always reads and writes UTF-8 on stdio regardless of locale"
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONUTF8"
+effect = "Set to 1 to force Python UTF-8 mode across platforms"
+handling = "set"

@@ -1,17 +1,15 @@
 ---
 name: trafilatura
-description: Extract article text, links, image references and metadata from saved HTML in text, Markdown, JSON, XML, TEI, CSV or HTML.
+description: Extract article text, links, image references, and metadata from saved local HTML in text, Markdown, JSON, XML, TEI, CSV, or HTML, with optional language filtering.
 ---
 
-# Trafilatura
+# trafilatura
 
-Use `trafilatura extract` to read a local page without fetching its links or images.
-Pass a file or pipe HTML through `-`. Choose JSON with metadata for a title, author and publication date when available.
-Choose precision to reduce clutter or recall to retain more text. CSV uses tabs.
-The Nicely JSON envelope carries the selected document in `content` and its UTF-8 length in `bytes`.
-Every format requires main article text. Metadata or comments alone fail with `TRAFILATURA_EMPTY`.
-Trafilatura 2.4.0 needs no account, key, payment or network for this command.
+Requires Trafilatura 2.4.0 or newer (`ncly doctor trafilatura`) and needs no account, key, payment, or network access.
+Language filtering also requires `py3langid` in the same Python environment as Trafilatura; the version probe alone cannot confirm it.
 
-Use `--target-language fr` to keep French articles. Supply a lowercase two-letter ISO 639-1 code.
-A mismatch gives `TRAFILATURA_EMPTY`. If Trafilatura warns that it skipped detection, the command returns `PREREQ_MISSING`.
-The filter needs py3langid in the same environment as Trafilatura. The version check alone cannot confirm its presence.
+- Use `ncly trafilatura extract` to extract the main article from one local HTML file or standard input (`-`) without fetching external links or images
+- Choose JSON with metadata when you need structured fields such as title, author, and publication date alongside the body text
+- Favor precision to reduce boilerplate noise, or recall to keep more text; the two modes are mutually exclusive
+- Pages with only metadata or comments and no main article text are refused rather than returning comments alone
+- Run `ncly describe trafilatura extract --json` for flags, valid formats, error codes, and the result schema
