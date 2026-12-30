@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "8d040acddbae461478326e91f0d6d2a12b0a21c721d05cddd37fcc669eb6972f"
 
 [[jobs]]
@@ -11,9 +11,9 @@ class = "command"
 wave = 1
 command = "mupdftools render-page"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:100"
+evidence = "live.json#render-page"
 
 [[jobs]]
 id = "draw-svg"
@@ -23,9 +23,9 @@ class = "command"
 wave = 1
 command = "mupdftools draw-svg"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:358"
+evidence = "live.json#draw-svg"
 
 [[jobs]]
 id = "extract-text"
@@ -35,9 +35,9 @@ class = "command"
 wave = 1
 command = "mupdftools extract-text"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:497"
+evidence = "live.json#extract-text"
 
 [[jobs]]
 id = "read-scan"
@@ -47,9 +47,9 @@ class = "command"
 wave = 1
 command = "mupdftools read-scan"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:719"
+evidence = "live.json#read-scan"
 
 [[jobs]]
 id = "convert"
@@ -59,9 +59,9 @@ class = "command"
 wave = 1
 command = "mupdftools convert"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:900"
+evidence = "live.json#convert"
 
 [[jobs]]
 id = "trace-pages"
@@ -71,9 +71,9 @@ class = "command"
 wave = 1
 command = "mupdftools trace-pages"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:1243"
+evidence = "live.json#trace-pages"
 
 [[jobs]]
 id = "audit-size"
@@ -83,9 +83,9 @@ class = "command"
 wave = 1
 command = "mupdftools audit-size"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:1344"
+evidence = "live.json#audit-size"
 
 [[jobs]]
 id = "clean"
@@ -95,9 +95,9 @@ class = "command"
 wave = 1
 command = "mupdftools clean"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:1414"
+evidence = "live.json#clean"
 
 [[jobs]]
 id = "merge"
@@ -107,9 +107,9 @@ class = "command"
 wave = 1
 command = "mupdftools merge"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:1824"
+evidence = "live.json#merge"
 
 [[jobs]]
 id = "bake"
@@ -119,9 +119,9 @@ class = "command"
 wave = 1
 command = "mupdftools bake"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:1897"
+evidence = "live.json#bake"
 
 [[jobs]]
 id = "split-poster"
@@ -131,9 +131,9 @@ class = "command"
 wave = 1
 command = "mupdftools split-poster"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2041"
+evidence = "live.json#split-poster"
 
 [[jobs]]
 id = "recolor"
@@ -143,9 +143,9 @@ class = "command"
 wave = 1
 command = "mupdftools recolor"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2186"
+evidence = "live.json#recolor"
 
 [[jobs]]
 id = "trim"
@@ -155,9 +155,9 @@ class = "command"
 wave = 1
 command = "mupdftools trim"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:1687"
+evidence = "live.json#trim"
 
 [[jobs]]
 id = "create"
@@ -167,9 +167,9 @@ class = "command"
 wave = 1
 command = "mupdftools create"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2306"
+evidence = "live.json#create"
 
 [[jobs]]
 id = "encrypt"
@@ -179,9 +179,9 @@ class = "command"
 wave = 1
 command = "mupdftools encrypt"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2399"
+evidence = "live.json#encrypt"
 
 [[jobs]]
 id = "decrypt"
@@ -191,9 +191,9 @@ class = "command"
 wave = 1
 command = "mupdftools decrypt"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2510"
+evidence = "live.json#decrypt"
 
 [[jobs]]
 id = "sign"
@@ -203,9 +203,9 @@ class = "command"
 wave = 1
 command = "mupdftools sign"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2600"
+evidence = "live.json#sign"
 
 [[jobs]]
 id = "clear-signatures"
@@ -215,9 +215,9 @@ class = "command"
 wave = 1
 command = "mupdftools clear-signatures"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2698"
+evidence = "live.json#clear-signatures"
 
 [[jobs]]
 id = "extract-resource"
@@ -227,9 +227,9 @@ class = "command"
 wave = 1
 command = "mupdftools extract-resource"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2767"
+evidence = "live.json#extract-resource"
 
 [[jobs]]
 id = "extract-stream"
@@ -239,9 +239,9 @@ class = "command"
 wave = 1
 command = "mupdftools extract-stream"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2882"
+evidence = "live.json#extract-stream"
 
 [[jobs]]
 id = "run-script"
@@ -251,9 +251,9 @@ class = "command"
 wave = 1
 command = "mupdftools run-script"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:2957"
+evidence = "live.json#run-script"
 
 [[jobs]]
 id = "list-pages"
@@ -263,9 +263,9 @@ class = "command"
 wave = 1
 command = "mupdftools list-pages"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:3043"
+evidence = "live.json#list-pages"
 
 [[jobs]]
 id = "list-resources"
@@ -275,9 +275,9 @@ class = "command"
 wave = 1
 command = "mupdftools list-resources"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:3147"
+evidence = "live.json#list-resources"
 
 [[jobs]]
 id = "list-layers"
@@ -287,9 +287,9 @@ class = "command"
 wave = 1
 command = "mupdftools list-layers"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:3200"
+evidence = "live.json#list-layers"
 
 [[jobs]]
 id = "search"
@@ -299,9 +299,9 @@ class = "command"
 wave = 1
 command = "mupdftools search"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:3220"
+evidence = "live.json#search"
 
 [[jobs]]
 id = "show-object"
@@ -311,9 +311,9 @@ class = "command"
 wave = 1
 command = "mupdftools show-object"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:3335"
+evidence = "live.json#show-object"
 
 [[jobs]]
 id = "show-part"
@@ -323,9 +323,9 @@ class = "command"
 wave = 1
 command = "mupdftools show-part"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:3369"
+evidence = "live.json#show-part"
 
 [[jobs]]
 id = "check-signatures"
@@ -335,9 +335,9 @@ class = "command"
 wave = 1
 command = "mupdftools check-signatures"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:3486"
+evidence = "live.json#check-signatures"
 
 [[jobs]]
 id = "fingerprint-pages"
@@ -347,9 +347,9 @@ class = "command"
 wave = 1
 command = "mupdftools fingerprint-pages"
 status = "tested"
-owner = "claude-opus-5-6"
+owner = "gemini-4-neon"
 tool_version = "1.28.7"
-evidence = "providers/mupdftools/live.json:3536"
+evidence = "live.json#fingerprint-pages"
 
 [[jobs]]
 id = "show-usage"

@@ -52,7 +52,14 @@ func writing(run writer) provider.Handler {
 		shown := fields{"Input": provider.Display(result.Inputs[0]), "Output": provider.Display(result.Output)}
 		if dry {
 			data["dry_run"], data["overwrite"] = true, result.Overwrite
-			data["pending_checks"] = provider.PendingWrite(call.Printer, result.Overwrite)
+			if call.Path == "mupdftools run-script" {
+				data["pending_checks"] = provider.PendingWriteWith(call.Printer, result.Overwrite, provider.PendingCheck{
+					ID:      "script.execution",
+					Message: call.Printer.T("mupdftools.pending.script_execution"),
+				})
+			} else {
+				data["pending_checks"] = provider.PendingWrite(call.Printer, result.Overwrite)
+			}
 			provider.PrintLine(call, call.Printer.T("mupdftools.text.planned", shown))
 			return contract.Outcome{Data: data}
 		}

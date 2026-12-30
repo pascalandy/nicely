@@ -10,6 +10,7 @@ Install it with `brew install mupdf-tools` on macOS, or `sudo pacman -S mupdf-to
 
 No command changes its input. A command that writes makes one file, and asks before it replaces one.
 Run it with `--dry-run` first. The dry run makes and checks the whole result, but saves nothing. Only `run-script` does not run then.
+Run `ncly describe mupdftools <command> --json` for exact flags, numeric bounds, error codes, and result schemas.
 
 ## See and convert
 

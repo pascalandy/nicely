@@ -804,6 +804,10 @@ other = "Wrote {{.Output}} from {{.Input}} ({{.Size}})."
 description = "Human output of a dry run"
 other = "Planned {{.Output}} from {{.Input}}."
 
+["mupdftools.pending.script_execution"]
+description = "Dry-run pending check noting that run-script executes the JavaScript and verifies its output only during a real run"
+other = "Script execution and output verification run only when the command executes."
+
 ["mupdftools.text.count"]
 description = "Human output after a list"
 one = "{{.Count}} result in {{.Input}}."

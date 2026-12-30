@@ -199,3 +199,13 @@ statement = "Each error line of MuPDF names its class. A format, syntax, library
 source = "sources/mutool-damage.txt"
 revision = "1.28.7"
 read = "E-CLASSES and E-BLANK"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale-dependent formatting of mutool text diagnostics and outputs"
+handling = "set"
+
+[[env_vars]]
+name = "TESSDATA_PREFIX"
+effect = "Overrides the directory where mutool looks for Tesseract OCR traineddata files (sources/mutool-help-render.txt, sources/mutool-manual-3.txt)"
+handling = "passthrough"
