@@ -57,7 +57,7 @@ func readBook(dir string, seen map[string]bool) (book, error) {
 			return nil, fs.ErrInvalid
 		}
 		data, err := os.ReadFile(dir + "/" + name)
-		if err != nil || !card(data) || strings.Contains(strings.ReplaceAll(string(data), "\r\n", ""), "\r") {
+		if err != nil || !card(data) {
 			return nil, fs.ErrInvalid
 		}
 		id := identifier(string(data))
@@ -82,38 +82,59 @@ func (b book) write(dir string) error {
 	return nil
 }
 
-// Resolve aliases before checking ancestry or publishing a result.
+// Resolve aliases with OS symlink semantics before checking ancestry or publishing.
 func canonicalDir(path string) string {
 	if path == "" || path == "-" {
 		return ""
 	}
-	for _, part := range strings.Split(path, "/") {
-		if part == ".." {
-			return ""
-		}
-	}
-	abs, err := filepath.Abs(path)
+	resolved, err := filepath.EvalSymlinks(path)
 	if err != nil {
 		return ""
 	}
-	resolved, err := filepath.EvalSymlinks(abs)
+	abs, err := filepath.Abs(resolved)
 	if err != nil {
 		return ""
 	}
-	info, err := os.Stat(resolved)
+	abs, err = filepath.EvalSymlinks(abs)
+	if err != nil {
+		return ""
+	}
+	info, err := os.Stat(abs)
 	if err != nil || !info.IsDir() {
 		return ""
 	}
-	return resolved
+	return abs
+}
+
+func trimBookEntry(path string) string {
+	for path != "/" {
+		trimmed := strings.TrimRight(path, "/")
+		if trimmed == "" {
+			return "/"
+		}
+		if before, ok := strings.CutSuffix(trimmed, "/."); ok {
+			path = before
+			if path == "" {
+				return "/"
+			}
+			continue
+		}
+		return trimmed
+	}
+	return path
 }
 
 func bookDir(path string) string {
-	// Clean trailing slashes and dots so Lstat sees the book entry itself.
-	info, err := os.Lstat(filepath.Clean(path))
+	if path == "" || path == "-" {
+		return ""
+	}
+	// Strip only trailing slashes and /. so Lstat inspects the book entry without collapsing "..".
+	trimmed := trimBookEntry(path)
+	info, err := os.Lstat(trimmed)
 	if err != nil || !info.IsDir() {
 		return ""
 	}
-	return canonicalDir(path)
+	return canonicalDir(trimmed)
 }
 
 func inside(path, root string) bool {
@@ -142,9 +163,6 @@ func books(ctx context.Context, c provider.Call, p wrap.Program, op string) (Res
 		return r, invalid(c)
 	}
 	dest := filepath.Join(parent, name)
-	if _, err := os.Lstat(dest); !errors.Is(err, fs.ErrNotExist) {
-		return r, invalid(c)
-	}
 	src := bookDir(args[0])
 	if src == "" || inside(dest, src) {
 		return r, invalid(c)
@@ -165,6 +183,11 @@ func books(ctx context.Context, c provider.Call, p wrap.Program, op string) (Res
 		if err != nil {
 			return r, invalid(c)
 		}
+	}
+	if _, err := os.Lstat(dest); err == nil {
+		return r, outputExists(c)
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return r, invalid(c)
 	}
 	if c.Flags["force"] != "true" {
 		o := provider.Fail(c, contract.ConfirmationRequired, "khard.confirm", "khard.confirm_hint", nil)
@@ -268,7 +291,7 @@ func publishBooks(c provider.Call, parent, dest, op string, a, b book) *contract
 	}
 	if err := move(stage+"/result", dest); err != nil {
 		if errors.Is(err, fs.ErrExist) {
-			return invalid(c)
+			return outputExists(c)
 		}
 		return failure(c)
 	}

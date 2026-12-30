@@ -26,8 +26,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 24
             }
+          },
+          "Equal": {
+            "text": "test-a\tTest Alpha\tLocal\n"
           }
         },
         {
@@ -40,8 +44,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 171
             }
+          },
+          "Equal": {
+            "text": "BEGIN:VCARD\nVERSION:3.0\nUID:test-a\nN:Alpha;Test;;;\nFN:Test Alpha\nEMAIL:alpha@example.invalid\nTEL:+12025550101\nADR:;;1 Rue Exemple;VilleTest;;;ZZ\nBDAY:1990-12-03\nEND:VCARD\n"
           }
         },
         {
@@ -54,8 +62,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 298
             }
+          },
+          "Equal": {
+            "text": "Name: Test Alpha\nFull name: Test Alpha\nKind: individual\nAddress book: Local\nKind: individual\nGeneral:\n    Birthday: 12/03/90\nPhone\n    voice: +12025550101\nE-Mail\n    internet: alpha@example.invalid\nAddress\n    home: \n        1 Rue Exemple\n        VilleTest\n        ZZ\nMiscellaneous\n    UID: test-a\n"
           }
         },
         {
@@ -68,8 +80,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 3299
             }
+          },
+          "Equal": {
+            "text": "# Contact template for khard version 0.22.0\n# Name: Test Alpha\n# Vcard version: 3.0\n\n# Every contact must contain a formatted name, it will be autofilled\n# from the full name below if not given.\nFormatted name: Test Alpha\n\n# kind (requires vcard 4.0)\n# one of: individual, group, org, location, application, device\nKind: individual\n\n# name components\n# every entry may contain a string or a list of strings\n# format:\n#   First name : name1\n#   Additional :\n#       - name2\n#       - name3\n#   Last name  : name4\nPrefix:\nFirst name: Test\nAdditional:\nLast name: Alpha\nSuffix:\n\n# nickname\n# may contain a string or a list of strings\nNickname:\n\n# important dates\n# Formats:\n#   vcard 3.0 and 4.0: yyyy-mm-dd or yyyy-mm-ddTHH:MM:SS\n#   vcard 4.0 only: --mm-dd or text= string value\n# anniversary\nAnniversary:\n# birthday\nBirthday: '1990-12-03'\n\n# organisation\n# format:\n#   Organisation : company\n# or\n#   Organisation :\n#       - company1\n#       - company2\n# or\n#   Organisation :\n#       -\n#           - company\n#           - unit\nOrganisation:\n\n# organisation title and role\n# every entry may contain a string or a list of strings\n#\n# title at organisation\n# example usage: research scientist\nTitle:\n# role at organisation\n# example usage: project leader\nRole:\n\n# phone numbers\n# format:\n#   Phone:\n#       type1, type2: number\n#       type3:\n#           - number1\n#           - number2\n#       custom: number\n# allowed types:\n#   vcard 3.0: At least one of bbs, car, cell, fax, home, isdn, msg, modem,\n#                              pager, pcs, pref, video, voice, work\n#   vcard 4.0: At least one of home, work, pref, text, voice, fax, cell, video,\n#                              pager, textphone\n#   Alternatively you may use a single custom label (only letters).\n#   But beware, that not all address book clients will support custom labels.\nPhone:\n    voice: '+12025550101'\n\n# email addresses\n# format like phone numbers above\n# allowed types:\n#   vcard 3.0: At least one of home, internet, pref, work, x400\n#   vcard 4.0: At least one of home, internet, pref, work\n#   Alternatively you may use a single custom label (only letters).\nEmail:\n    internet: alpha@example.invalid\n\n# impp handles\n# format like phone numbers above\nImpp:\n    xmpp:\n    irc:\n\n# post addresses\n# allowed types:\n#   vcard 3.0: At least one of dom, intl, home, parcel, postal, pref, work\n#   vcard 4.0: At least one of home, pref, work\n#   Alternatively you may use a single custom label (only letters).\nAddress:\n    home:\n        Box:\n        Extended:\n        Street: 1 Rue Exemple\n        Code:\n        City: VilleTest\n        Region:\n        Country: ZZ\n\n# categories or tags\n# format:\n#   Categories : single category\n# or\n#   Categories :\n#       - category1\n#       - category2\nCategories:\n\n# web pages\n# may contain a string or a list of strings\nWebpage:\n\n# private objects\n# define your own private objects in the vcard section of your khard config file\n# example:\n#   [vcard]\n#   private_objects = Jabber, Skype, Twitter\n# these objects are stored with a leading \"X-\" before the object name in the\n# vcard files.\n# every entry may contain a string or a list of strings\nPrivate:\n\n# notes\n# may contain a string or a list of strings\n# for multi-line notes use:\n#   Note : |\n#       line one\n#       line two\nNote:\n\n"
           }
         },
         {
@@ -83,12 +99,13 @@
           ],
           "Expected": {
             "Fields": {
-              "overwrite": false
+              "overwrite": false,
+              "bytes": 171
             },
             "Files": {
               "out.vcf": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643415244"
+                "SHA256": "fce830c7179441e2a219cf60021de26607013813431cfefc764b3717c27f3836"
               }
             }
           }
@@ -143,8 +160,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 3440
             }
+          },
+          "Equal": {
+            "text": "# Contact template for khard version 0.22.0\n#\n# Use this yaml formatted template to create a new contact:\n#   either with: khard new -a address_book -i template.yaml\n#   or with: cat template.yaml | khard new -a address_book\n\n# Every contact must contain a formatted name, it will be autofilled\n# from the full name below if not given.\nFormatted name : \n\n# kind (requires vcard 4.0)\n# one of: individual, group, org, location, application, device\nKind : \n\n# name components\n# every entry may contain a string or a list of strings\n# format:\n#   First name : name1\n#   Additional :\n#       - name2\n#       - name3\n#   Last name  : name4\nPrefix     : \nFirst name : \nAdditional : \nLast name  : \nSuffix     : \n\n# nickname\n# may contain a string or a list of strings\nNickname : \n\n# important dates\n# Formats:\n#   vcard 3.0 and 4.0: yyyy-mm-dd or yyyy-mm-ddTHH:MM:SS\n#   vcard 4.0 only: --mm-dd or text= string value\n# anniversary\nAnniversary : \n# birthday\nBirthday : \n\n# organisation\n# format:\n#   Organisation : company\n# or\n#   Organisation :\n#       - company1\n#       - company2\n# or\n#   Organisation :\n#       -\n#           - company\n#           - unit\nOrganisation : \n\n# organisation title and role\n# every entry may contain a string or a list of strings\n#\n# title at organisation\n# example usage: research scientist\nTitle : \n# role at organisation\n# example usage: project leader\nRole  : \n\n# phone numbers\n# format:\n#   Phone:\n#       type1, type2: number\n#       type3:\n#           - number1\n#           - number2\n#       custom: number\n# allowed types:\n#   vcard 3.0: At least one of bbs, car, cell, fax, home, isdn, msg, modem,\n#                              pager, pcs, pref, video, voice, work\n#   vcard 4.0: At least one of home, work, pref, text, voice, fax, cell, video,\n#                              pager, textphone\n#   Alternatively you may use a single custom label (only letters).\n#   But beware, that not all address book clients will support custom labels.\nPhone :\n    cell : \n    home : \n\n# email addresses\n# format like phone numbers above\n# allowed types:\n#   vcard 3.0: At least one of home, internet, pref, work, x400\n#   vcard 4.0: At least one of home, internet, pref, work\n#   Alternatively you may use a single custom label (only letters).\nEmail :\n    home : \n    work : \n\n# impp handles\n# format like phone numbers above\nImpp  :\n    xmpp : \n    irc  : \n\n# post addresses\n# allowed types:\n#   vcard 3.0: At least one of dom, intl, home, parcel, postal, pref, work\n#   vcard 4.0: At least one of home, pref, work\n#   Alternatively you may use a single custom label (only letters).\nAddress :\n    home :\n        Box      : \n        Extended : \n        Street   : \n        Code     : \n        City     : \n        Region   : \n        Country  : \n\n# categories or tags\n# format:\n#   Categories : single category\n# or\n#   Categories :\n#       - category1\n#       - category2\nCategories : \n\n# web pages\n# may contain a string or a list of strings\nWebpage : \n\n# private objects\n# define your own private objects in the vcard section of your khard config file\n# example:\n#   [vcard]\n#   private_objects = Jabber, Skype, Twitter\n# these objects are stored with a leading \"X-\" before the object name in the\n# vcard files.\n# every entry may contain a string or a list of strings\nPrivate : \n\n# notes\n# may contain a string or a list of strings\n# for multi-line notes use:\n#   Note : |\n#       line one\n#       line two\nNote : \n\n"
           }
         },
         {
@@ -157,8 +178,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 22
             }
+          },
+          "Equal": {
+            "text": "1990.12.03\tTest Alpha\n"
           }
         },
         {
@@ -171,8 +196,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 42
             }
+          },
+          "Equal": {
+            "text": "alpha@example.invalid\tTest Alpha\tinternet\n"
           }
         },
         {
@@ -185,8 +214,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 30
             }
+          },
+          "Equal": {
+            "text": "+12025550101\tTest Alpha\tvoice\n"
           }
         },
         {
@@ -199,8 +232,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 135
             }
+          },
+          "Equal": {
+            "text": "{'box': '', 'extended': '', 'street': '1 Rue Exemple', 'code': '', 'city': 'VilleTest', 'region': '', 'country': 'ZZ'}\tTest Alpha\thome\n"
           }
         },
         {
@@ -337,8 +374,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 6
             }
+          },
+          "Equal": {
+            "text": "Local\n"
           }
         },
         {
@@ -351,8 +392,12 @@
           ],
           "Expected": {
             "Fields": {
-              "found": true
+              "found": true,
+              "bytes": 13
             }
+          },
+          "Equal": {
+            "text": "./book/a.vcf\n"
           }
         },
         {
@@ -369,6 +414,9 @@
               "found": false,
               "bytes": 0
             }
+          },
+          "Equal": {
+            "text": ""
           }
         },
         {
@@ -510,15 +558,15 @@
               },
               "result/source/b.vcf": {
                 "Exists": true,
-                "Prefix": "424547494e3a56434152440d0a56455253494f4e3a332e300d0a5549443a7465"
+                "SHA256": "6ce30c38474d8f079c5231d4dce44a6f84466571d3d841afabd0a2929e9c9620"
               },
               "result/target/test-alpha.vcf": {
                 "Exists": true,
-                "Prefix": "424547494e3a56434152440d0a56455253494f4e3a332e300d0a5549443a7465"
+                "SHA256": "d6e06e342a6d7475fec143e95071d6125fd9c2c909b442350797fcc7af892a1c"
               },
               "result/target/g.vcf": {
                 "Exists": true,
-                "Prefix": "424547494e3a56434152440d0a56455253494f4e3a332e300d0a5549443a7465"
+                "SHA256": "c86554d081cf681fd1587c064cb22cafcb376a6e8274a922855a01b7e074402f"
               }
             }
           }
@@ -562,6 +610,18 @@
             "Exit": 2,
             "Code": "CONFIRMATION_REQUIRED",
             "Files": {
+              "source/a.vcf": {
+                "Exists": true,
+                "Same": true
+              },
+              "source/b.vcf": {
+                "Exists": true,
+                "Same": true
+              },
+              "target/g.vcf": {
+                "Exists": true,
+                "Same": true
+              },
               "result/": {
                 "Exists": false
               }
@@ -582,7 +642,31 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "USAGE_INVALID",
+            "Code": "KHARD_OUTPUT_EXISTS",
+            "Files": {
+              "occupied.vcf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "move",
+          "ID": "move-occupied-plan",
+          "Args": [
+            "move",
+            "source",
+            "target",
+            "Alpha",
+            "occupied.vcf",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "KHARD_OUTPUT_EXISTS",
             "Files": {
               "occupied.vcf": {
                 "Exists": true,
@@ -670,7 +754,7 @@
               },
               "result/b.vcf": {
                 "Exists": true,
-                "Prefix": "424547494e3a56434152440d0a56455253494f4e3a332e300d0a5549443a7465"
+                "SHA256": "6ce30c38474d8f079c5231d4dce44a6f84466571d3d841afabd0a2929e9c9620"
               }
             }
           }
@@ -712,6 +796,14 @@
             "Exit": 2,
             "Code": "CONFIRMATION_REQUIRED",
             "Files": {
+              "source/a.vcf": {
+                "Exists": true,
+                "Same": true
+              },
+              "source/b.vcf": {
+                "Exists": true,
+                "Same": true
+              },
               "result/": {
                 "Exists": false
               }
@@ -731,7 +823,30 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "USAGE_INVALID",
+            "Code": "KHARD_OUTPUT_EXISTS",
+            "Files": {
+              "occupied.vcf": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "remove",
+          "ID": "remove-occupied-plan",
+          "Args": [
+            "remove",
+            "source",
+            "Alpha",
+            "occupied.vcf",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "KHARD_OUTPUT_EXISTS",
             "Files": {
               "occupied.vcf": {
                 "Exists": true,

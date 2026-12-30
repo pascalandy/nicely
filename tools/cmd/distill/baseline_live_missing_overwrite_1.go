@@ -204,8 +204,6 @@ inkscape plain
 inkscape vector
 jpegoptim compress
 jpegoptim strip
-khard move
-khard remove
 lame decode
 libheif frames
 libheif tiles

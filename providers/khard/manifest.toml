@@ -6,6 +6,12 @@ domain = "khard"
 version = "0.22.0"
 install = { brew = ["brew", "install", "khard"], pacman = ["sudo", "pacman", "-S", "khard"] }
 
+[[errors]]
+code = "KHARD_OUTPUT_EXISTS"
+exit = 2
+commands = ["khard move", "khard remove"]
+modes = ["run", "dry_run"]
+
 [[commands]]
 path = "khard"
 summary = "khard.summary"

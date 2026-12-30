@@ -33,3 +33,37 @@ statement = "Malformed YAML, a scalar, a missing contact name or organisation, a
 source = "sources/captures.txt"
 revision = "0.22.0"
 read = "Local new and list probes with synthetic inputs"
+
+[[experiments]]
+command = "khard -c khard.conf new -a Target -i person.yaml"
+result = "Exit 0 with a valid vCard file and benign stderr: Wrapping unversioned vCard object, setting version to 3.0."
+
+[[env_vars]]
+name = "KHARD_CONFIG"
+effect = "Overrides the default configuration file path in khard/config.py when -c is omitted."
+handling = "strip"
+
+[[env_vars]]
+name = "XDG_CONFIG_HOME"
+effect = "Sets the base directory for the default configuration file in khard/config.py when -c and KHARD_CONFIG are unset."
+handling = "strip"
+
+[[env_vars]]
+name = "EDITOR"
+effect = "Selects the default editor in khard/config.py when [general] editor is unset in configuration."
+handling = "strip"
+
+[[env_vars]]
+name = "MERGE_EDITOR"
+effect = "Selects the default merge editor in khard/config.py when [general] merge_editor is unset in configuration."
+handling = "strip"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale formatting via locale.setlocale(locale.LC_ALL, '') in khard/config.py; pinned to C for deterministic output."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONUTF8"
+effect = "Forces UTF-8 text I/O in Python under LC_ALL=C; pinned to 1."
+handling = "set"

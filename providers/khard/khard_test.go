@@ -263,9 +263,9 @@ func TestMoveIntegrity(t *testing.T) {
 	c.Args = []string{src, dst, "Alice", dir + "/result"}
 	c.Flags = map[string]string{"force": "true"}
 	for _, change := range []string{
-		`/bin/sed -i 's/Alice/Eve/' "$root/target/test.vcf"`,
-		`/bin/sed -i 's/UID:test/UID:other/' "$root/target/test.vcf"`,
-		`/bin/sed -i 's/Bob/Eve/' "$root/target/kept.vcf"`,
+		`printf 'BEGIN:VCARD\nVERSION:3.0\nUID:test\nFN:Eve\nEND:VCARD\n' > "$root/target/test.vcf"`,
+		`printf 'BEGIN:VCARD\nVERSION:3.0\nUID:other\nFN:Alice\nEND:VCARD\n' > "$root/target/test.vcf"`,
+		`printf 'BEGIN:VCARD\nVERSION:3.0\nUID:keep\nFN:Eve\nEND:VCARD\n' > "$root/target/kept.vcf"`,
 	} {
 		fake(t, `root=${2%/*}
 if [ "$3" = filename ]; then echo "$root/source/a.vcf"; exit 0; fi

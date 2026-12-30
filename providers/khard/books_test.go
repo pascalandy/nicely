@@ -4,6 +4,7 @@ import (
 	"os"
 	"testing"
 
+	"github.com/pascalandy/nicely/providers/khard/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
@@ -67,7 +68,8 @@ esac`)
 				c.Args = a
 				providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, root)
 			}
-			refuse(args(src, out))
+			c.Args = args(src, out)
+			providertest.Refuses(t, Provider, c, contract.Verdict{Lead: client.CodeOutputExists, Exit: 2}, root)
 			refuse(args(src, root+"/source/nested"))
 			refuse(args(alias+"/linked/", alias+"/new"))
 			refuse(args(src, alias+"/linked"))

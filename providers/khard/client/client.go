@@ -18,6 +18,9 @@ import (
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
+// CodeOutputExists reports that a destination directory for move or remove already exists.
+const CodeOutputExists contract.Code = "KHARD_OUTPUT_EXISTS"
+
 type Result struct {
 	Text, Output string
 	Bytes        int64
@@ -29,6 +32,11 @@ func invalid(c provider.Call) *contract.Outcome {
 	return &o
 }
 
+func outputExists(c provider.Call) *contract.Outcome {
+	o := provider.Fail(c, CodeOutputExists, "khard.output_exists", "khard.output_exists_hint", nil)
+	return &o
+}
+
 func failure(c provider.Call) *contract.Outcome {
 	o := provider.Fail(c, contract.Runtime, "khard.failure", "khard.retry", nil)
 	return &o
@@ -36,7 +44,19 @@ func failure(c provider.Call) *contract.Outcome {
 
 func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contract.Outcome) {
 	var r Result
-	p := wrap.Program{Name: "khard", Manifest: manifest, Timeout: 30 * time.Second, Env: map[string]string{"LC_ALL": "C", "PYTHONUTF8": "1"}}
+	p := wrap.Program{
+		Name:     "khard",
+		Manifest: manifest,
+		Timeout:  30 * time.Second,
+		Env: map[string]string{
+			"KHARD_CONFIG":    "",
+			"XDG_CONFIG_HOME": "",
+			"EDITOR":          "",
+			"MERGE_EDITOR":    "",
+			"LC_ALL":          "C",
+			"PYTHONUTF8":      "1",
+		},
+	}
 	if _, problem := wrap.Check(ctx, c, p); problem != nil {
 		return r, problem
 	}
@@ -80,21 +100,45 @@ func Run(ctx context.Context, c provider.Call, manifest []byte) (Result, *contra
 	return r, nil
 }
 
-func failed(c provider.Call, e wrap.Ended) *contract.Outcome {
-	// sources/captures.txt
-	if e.Exit == 1 && bytes.Contains(e.Stderr, []byte(" to the address book ")) && bytes.Contains(e.Stderr, []byte(" is not a directory")) {
-		return invalid(c)
-	}
-	if c.Path == "khard new" && e.Exit == 1 && bytes.Contains(e.Stderr, []byte("You must either enter a name or an organisation")) {
-		return invalid(c)
-	}
-	for _, pattern := range []struct {
-		exit int
-		text string
-	}{{1, "Error: Could not parse file "}, {3, "Error in config file:"}} {
-		if e.Exit == pattern.exit && bytes.Contains(e.Stderr, []byte(pattern.text)) {
-			return invalid(c)
+type stderrRule struct {
+	path  string
+	exit  int
+	parts []string
+}
+
+// Each row cites its capture in providers/khard/sources/captures.txt (khard 0.22.0).
+var stderrRules = []stderrRule{
+	// sources/captures.txt: "The path missing to the address book Local is not a directory" (exit 1)
+	{exit: 1, parts: []string{" to the address book ", " is not a directory"}},
+	// sources/captures.txt: "You must either enter a name or an organisation" (khard new, exit 1)
+	{path: "khard new", exit: 1, parts: []string{"You must either enter a name or an organisation"}},
+	// sources/captures.txt: "Error: Could not parse file /tmp/badcard/Vide/broken.vcf" (exit 1)
+	{exit: 1, parts: []string{"Error: Could not parse file "}},
+	// sources/captures.txt: "Error in config file: Invalid line ..." (exit 3)
+	{exit: 3, parts: []string{"Error in config file:"}},
+}
+
+func matchesStderr(stderr []byte, parts []string) bool {
+	for _, part := range parts {
+		if !bytes.Contains(stderr, []byte(part)) {
+			return false
 		}
+	}
+	return true
+}
+
+func isInvalidStderr(path string, exit int, stderr []byte) bool {
+	for _, rule := range stderrRules {
+		if (rule.path == "" || rule.path == path) && exit == rule.exit && matchesStderr(stderr, rule.parts) {
+			return true
+		}
+	}
+	return false
+}
+
+func failed(c provider.Call, e wrap.Ended) *contract.Outcome {
+	if isInvalidStderr(c.Path, e.Exit, e.Stderr) {
+		return invalid(c)
 	}
 	o := e.Failed()
 	return &o
@@ -122,7 +166,7 @@ func report(op, text string) bool {
 func card(data []byte) bool {
 	s := strings.ToUpper(strings.ReplaceAll(string(data), "\r\n", "\n"))
 	s = strings.TrimSuffix(s, "\n")
-	return utf8.Valid(data) && !strings.ContainsRune(s, 0) && strings.HasPrefix(s, "BEGIN:VCARD\n") && strings.HasSuffix(s, "\nEND:VCARD") && strings.Count(s, "BEGIN:VCARD") == 1 && strings.Count(s, "END:VCARD") == 1 && strings.Contains(s, "\nVERSION:") && (strings.Contains(s, "\nFN:") || strings.Contains(s, "\nFN;"))
+	return utf8.Valid(data) && !strings.ContainsRune(s, 0) && !strings.ContainsRune(s, '\r') && strings.HasPrefix(s, "BEGIN:VCARD\n") && strings.HasSuffix(s, "\nEND:VCARD") && strings.Count(s, "BEGIN:VCARD") == 1 && strings.Count(s, "END:VCARD") == 1 && strings.Contains(s, "\nVERSION:") && (strings.Contains(s, "\nFN:") || strings.Contains(s, "\nFN;"))
 }
 
 func publish(c provider.Call, out platform.FileOutput, data []byte) (int64, *contract.Outcome) {

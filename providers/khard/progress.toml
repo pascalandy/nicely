@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "a0ef99f01d108837cc35eebe24eedb545471e7d5f5540b533c05c372da3b9767"
 
 [[jobs]]
@@ -9,11 +9,11 @@ source = "khard list"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard list"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#list"
 
 [[jobs]]
 id = "show"
@@ -21,11 +21,11 @@ source = "khard show"
 flags = ["--format", "vcard"]
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard show"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#show"
 
 [[jobs]]
 id = "pretty"
@@ -33,11 +33,11 @@ source = "khard show"
 flags = ["--format", "pretty"]
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard pretty"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#pretty"
 
 [[jobs]]
 id = "yaml"
@@ -45,11 +45,11 @@ source = "khard show"
 flags = ["--format", "yaml"]
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard yaml"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#yaml"
 
 [[jobs]]
 id = "export"
@@ -57,11 +57,11 @@ source = "khard show"
 flags = ["--output-file"]
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard export"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#export"
 
 [[jobs]]
 id = "template"
@@ -69,11 +69,11 @@ source = "khard template"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard template"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#template"
 
 [[jobs]]
 id = "birthdays"
@@ -81,11 +81,11 @@ source = "khard birthdays"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard birthdays"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#birthdays"
 
 [[jobs]]
 id = "email"
@@ -93,11 +93,11 @@ source = "khard email"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard email"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#email"
 
 [[jobs]]
 id = "phone"
@@ -105,11 +105,11 @@ source = "khard phone"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard phone"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#phone"
 
 [[jobs]]
 id = "postaddress"
@@ -117,11 +117,11 @@ source = "khard postaddress"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard postaddress"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#postaddress"
 
 [[jobs]]
 id = "new"
@@ -129,11 +129,11 @@ source = "khard new"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard new"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#new"
 
 [[jobs]]
 id = "add-email"
@@ -162,11 +162,11 @@ source = "khard copy"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard copy"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#copy"
 
 [[jobs]]
 id = "move"
@@ -174,11 +174,11 @@ source = "khard move"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard move"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#move"
 
 [[jobs]]
 id = "remove"
@@ -186,11 +186,11 @@ source = "khard remove"
 flags = ["--force"]
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard remove"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#remove"
 
 [[jobs]]
 id = "addressbooks"
@@ -198,11 +198,11 @@ source = "khard addressbooks"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard addressbooks"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#addressbooks"
 
 [[jobs]]
 id = "filename"
@@ -210,11 +210,11 @@ source = "khard filename"
 flags = []
 class = "command"
 wave = 1
-owner = "codex"
+owner = "gemini-4-neon"
 command = "khard filename"
 status = "tested"
 tool_version = "0.22.0"
-evidence = "providers/khard/live.json"
+evidence = "live.json#filename"
 
 [[jobs]]
 id = "help"
