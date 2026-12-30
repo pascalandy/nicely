@@ -4,7 +4,6 @@ package khal
 import (
 	"context"
 	"embed"
-	"fmt"
 	"strings"
 
 	"github.com/pascalandy/nicely/providers/khal/client"
@@ -27,22 +26,10 @@ var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: sk
 
 type fields = map[string]any
 
-func finishError(call provider.Call, r client.Result, problem *contract.Outcome) contract.Outcome {
-	if len(r.Outputs) > 0 {
-		problem.Data = fields{"outputs": r.Outputs, "count": r.Count, "overwrite": r.Overwrite, "output": r.Outputs[0], "timezone": "UTC"}
-		if !call.JSON && call.Stderr != nil {
-			for _, path := range r.Outputs {
-				_, _ = fmt.Fprintln(call.Stderr, call.Printer.T("khal.saved", fields{"Path": provider.Display(path)}))
-			}
-		}
-	}
-	return *problem
-}
-
 func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	r, problem := (client.Client{Manifest: manifest}).Run(ctx, call)
 	if problem != nil {
-		return finishError(call, r, problem)
+		return *problem
 	}
 	data := fields{"count": r.Count}
 	if call.Path != "khal printcalendars" {

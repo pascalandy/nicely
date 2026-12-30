@@ -74,11 +74,12 @@ func TestPreviewShapes(t *testing.T) {
 	c.Path = "khal printics"
 	c.Args = []string{root + "/event.ics"}
 	fake(t, `echo "0 events found in $6"`)
+	reg := registry(t)
 	for _, data := range []string{"", "junk", sample[:40]} {
 		put(t, c.Args[0], data)
 		o := handle(t.Context(), c)
-		if len(o.Errors) != 1 || o.Errors[0].Code != contract.UsageInvalid {
-			t.Fatal(o)
+		if got := reg.Decide(o); got.Lead != contract.UsageInvalid || got.Exit != 2 {
+			t.Fatalf("data %q: got %+v, want USAGE_INVALID/2", data, got)
 		}
 	}
 	put(t, c.Args[0], "BEGIN:VCALENDAR\nVERSION:2.0\nEND:VCALENDAR\n")
@@ -100,6 +101,10 @@ func TestImportDiagnostics(t *testing.T) {
 	}{
 		{"DURATION:NOTADURATION", "icalendar.error.BrokenCalendarProperty: broken DURATION", contract.UsageInvalid, 2},
 		{"RRULE:FREQ=NEVER;COUNT=2", "  File /usr/lib/dateutil/rrule.py\nValueError: invalid FREQ", contract.UsageInvalid, 2},
+		{"SUMMARY:Bad", "  File \"icalendar/parser/content_line.py\", line 223, in raw_parts\nValueError: invalid content line", contract.UsageInvalid, 2},
+		{"SUMMARY:Bad", "critical: An error occurred when trying to import the file from start.ics", contract.UsageInvalid, 2},
+		{"SUMMARY:Valid", "  File \"/usr/lib/icalendar/parser.py\", line 10\nKeyError: missing", contract.Runtime, 1},
+		{"SUMMARY:Valid", "ValueError: unrelated error", contract.Runtime, 1},
 		{"SUMMARY:Valid", "PermissionError: cannot write index", contract.Runtime, 1},
 	} {
 		put(t, c.Args[1], strings.Replace(sample, "END:VEVENT", tc.property+"\nEND:VEVENT", 1))

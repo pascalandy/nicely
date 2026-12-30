@@ -7,7 +7,7 @@ read = "Command help, ikhal help and companion inventory"
 
 [[facts]]
 kind = "inference"
-statement = "Use explicit directories and UTC. Keep logging, formatting and other tuning switches private. Import into temporary storage in both modes and publish one file per UID only after checking every destination. A later publication failure reports files already saved. No account, billing or remote job is involved."
+statement = "Use explicit directories and UTC. Keep logging, formatting and other tuning switches private. Import into temporary storage in both modes, verify destination UID ownership, and stage all outputs before publishing atomically so a collision rolls back the whole batch. No account, billing or remote job is involved."
 
 [[facts]]
 kind = "sourced"
@@ -36,8 +36,8 @@ command = "ncly khal import batch batch.ics --json"
 result = "The BOM-prefixed invitation, all-day holiday and recurring series produced three paths. The saved files retained the alarm, time zone and recurrence change."
 
 [[experiments]]
-command = "go test ./providers/khal/... -run 'TestLateWriter|TestLinkedPaths|TestInvalidWrites|TestPartialPublication'"
-result = "A competing write survived, including with force. A late collision reported the first saved path. Regular input links, leading dashes and link/.. worked under umask 077. Missing parents, loops, files as folders and overlong components were refused."
+command = "go test ./providers/khal/... -run 'TestLateWriter|TestLinkedPaths|TestInvalidWrites|TestAtomicBatchPublication|TestMultiFileLateCollision|TestUIDMismatch'"
+result = "A competing write survived, including with force. A late batch collision rolled back so zero partial files remained. Unrelated, multi-UID, or damaged occupied destinations were refused with KHAL_UID_MISMATCH even with force. Regular input links, leading dashes and link/.. worked under umask 077. Missing parents, loops, files as folders and overlong components were refused."
 
 [[experiments]]
 command = "khal -c cfg import --batch -a local event.ics"

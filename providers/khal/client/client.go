@@ -269,10 +269,16 @@ func (r *Result) decode(op string, data []byte) bool {
 		r.Count, _ = strconv.Atoi(parts[1])
 		return r.Count == 0 && len(r.Text) == len(parts[0]) || r.Count > 0 && len(r.Text) > len(parts[0])
 	}
+	type wireEvent struct {
+		UID   *string `json:"uid"`
+		Title *string `json:"title"`
+		Start *string `json:"start"`
+		End   *string `json:"end"`
+	}
 	r.Events = []Event{}
 	d := json.NewDecoder(bytes.NewReader(data))
 	for i := 0; ; i++ {
-		var batch []Event
+		var batch []wireEvent
 		err := d.Decode(&batch)
 		if errors.Is(err, io.EOF) {
 			return i > 0 || op == "search"
@@ -281,11 +287,17 @@ func (r *Result) decode(op string, data []byte) bool {
 			return false
 		}
 		for _, ev := range batch {
-			if ev.UID == "" || ev.Start == "" || ev.End == "" {
+			if ev.UID == nil || ev.Title == nil || ev.Start == nil || ev.End == nil ||
+				*ev.UID == "" || *ev.Start == "" || *ev.End == "" {
 				return false
 			}
+			r.Events = append(r.Events, Event{
+				UID:   *ev.UID,
+				Title: *ev.Title,
+				Start: *ev.Start,
+				End:   *ev.End,
+			})
 		}
-		r.Events = append(r.Events, batch...)
 		r.Count = len(r.Events)
 	}
 }

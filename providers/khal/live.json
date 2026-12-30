@@ -18,7 +18,9 @@
     "empty.ics": "",
     "junk.ics": "anVuawo=",
     "batch/": "",
-    "occupied/weekly.ics": "a2VlcA==",
+    "occupied/weekly.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6d2Vla2x5DQpEVFNUQVJUOjIwMjYxMjI1VDEzMDAwMFoNCkRURU5EOjIwMjYxMjI1VDE0MDAwMFoNClNVTU1BUlk6RXhpc3RpbmcNCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
+    "collision/incoming.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpTVU1NQVJZOldvcmtzaG9wDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "collision/run-42.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpTVU1NQVJZOldvcmtzaG9wDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
     "calendars/My Calendar/": "",
     "duration.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVVJBVElPTjpOT1RBRFVSQVRJT04NClNVTU1BUlk6V29ya3Nob3ANCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
     "rule.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpSUlVMRTpGUkVRPU5FVkVSO0NPVU5UPWFiYw0KU1VNTUFSWTpXb3Jrc2hvcA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K",
@@ -883,6 +885,98 @@
           "Expected": {
             "Exit": 2,
             "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-uid-mismatch",
+          "Args": [
+            "import",
+            "collision",
+            "event.ics",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "KHAL_UID_MISMATCH",
+            "Files": {
+              "collision/incoming.ics": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-uid-mismatch-dry",
+          "Args": [
+            "import",
+            "collision",
+            "event.ics",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "KHAL_UID_MISMATCH",
+            "Files": {
+              "collision/incoming.ics": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-uid-mismatch",
+          "Args": [
+            "new",
+            "collision",
+            "run-42",
+            "2026-12-25 10:00",
+            "2026-12-25 11:00",
+            "Planning",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "KHAL_UID_MISMATCH",
+            "Files": {
+              "collision/run-42.ics": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-uid-mismatch-dry",
+          "Args": [
+            "new",
+            "collision",
+            "run-42",
+            "2026-12-25 10:00",
+            "2026-12-25 11:00",
+            "Planning",
+            "--force",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "KHAL_UID_MISMATCH",
+            "Files": {
+              "collision/run-42.ics": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         }
       ]

@@ -24,21 +24,22 @@ func put(t *testing.T, path, data string) {
 }
 
 func TestLateWriter(t *testing.T) {
+	reg := registry(t)
 	for _, replace := range []bool{false, true} {
 		dir := t.TempDir()
 		name := dir + "/meeting.ics"
 		c := testCall(t, dir)
 		c.Flags = map[string]string{"force": "true"}
-		want := contract.ConfirmationRequired
+		want := contract.Verdict{Lead: contract.ConfirmationRequired, Exit: 2}
 		if replace {
-			put(t, name, "old")
-			want = "KHAL_OUTPUT_CONFLICT"
+			put(t, name, sample)
+			want = contract.Verdict{Lead: "KHAL_OUTPUT_CONFLICT", Exit: 1}
 		}
 		fake(t, "echo late > '"+name+"'\n"+copyEvent)
 		o := handle(t.Context(), c)
 		data, err := os.ReadFile(name)
-		if len(o.Errors) != 1 || o.Errors[0].Code != want || err != nil || string(data) != "late\n" {
-			t.Fatal(o, err, string(data))
+		if got := reg.Decide(o); got != want || err != nil || string(data) != "late\n" {
+			t.Fatalf("replace=%v: got %+v (want %+v), err=%v, data=%q", replace, got, want, err, string(data))
 		}
 	}
 }
@@ -133,6 +134,7 @@ func TestDrift(t *testing.T) {
 		t.Fatal(err)
 	}
 	fake(t, "echo 'unexpected response'")
+	reg := registry(t)
 	for op, args := range map[string][]string{
 		"list": {dir, "2026-12-25", "2026-12-25"}, "at": {dir, "2026-12-25 10:00"}, "calendar": {dir, "2026-12-25", "2026-12-25"}, "search": {dir, "x"}, "printics": {dir + "/source"}, "printcalendars": {dir}, "import": {dir, dir + "/source"}, "new": testCall(t, dir).Args,
 	} {
@@ -140,8 +142,8 @@ func TestDrift(t *testing.T) {
 		c.Path = "khal " + op
 		c.Args = args
 		o := handle(t.Context(), c)
-		if len(o.Errors) != 1 || o.Errors[0].Code != contract.Runtime {
-			t.Fatal(op, o)
+		if got := reg.Decide(o); got.Lead != contract.Runtime || got.Exit != 1 {
+			t.Fatalf("%s: got %+v, want RUNTIME/1", op, got)
 		}
 	}
 }
@@ -149,6 +151,7 @@ func TestDrift(t *testing.T) {
 func TestInvalidReads(t *testing.T) {
 	dir := t.TempDir()
 	fake(t, "exit 9")
+	reg := registry(t)
 	for op, args := range map[string][]string{
 		"list": {dir, "2026-12-26", "2026-12-25"}, "calendar": {dir, "invalid", "2026-12-25"}, "at": {dir, "invalid"}, "printics": {dir + "/missing"}, "search": {dir + "/missing", "x"}, "printcalendars": {dir},
 	} {
@@ -156,8 +159,8 @@ func TestInvalidReads(t *testing.T) {
 		c.Path = "khal " + op
 		c.Args = args
 		o := handle(t.Context(), c)
-		if len(o.Errors) != 1 || o.Errors[0].Code != contract.UsageInvalid {
-			t.Fatal(op, o)
+		if got := reg.Decide(o); got.Lead != contract.UsageInvalid || got.Exit != 2 {
+			t.Fatalf("%s: got %+v, want USAGE_INVALID/2", op, got)
 		}
 	}
 }

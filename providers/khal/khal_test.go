@@ -47,19 +47,20 @@ func TestRefusals(t *testing.T) {
 	c.Args[1] = "../escape"
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
 	c.Args[1] = "meeting"
-	if err := os.WriteFile(dir+"/meeting.ics", []byte("keep"), 0o600); err != nil {
+	if err := os.WriteFile(dir+"/meeting.ics", []byte(sample), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.ConfirmationRequired, Exit: 2}, dir)
 }
 
 func TestMalformed(t *testing.T) {
+	reg := registry(t)
 	for _, script := range []string{"exit 0", "exit 9"} {
 		fake(t, script)
 		dir := t.TempDir()
 		o := handle(t.Context(), testCall(t, dir))
-		if len(o.Errors) != 1 || o.Errors[0].Code != contract.Runtime {
-			t.Fatal(o)
+		if got := reg.Decide(o); got.Lead != contract.Runtime || got.Exit != 1 {
+			t.Fatalf("%s: got %+v, want RUNTIME/1", script, got)
 		}
 		if files, err := os.ReadDir(dir); err != nil || len(files) != 0 {
 			t.Fatal(files, err)

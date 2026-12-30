@@ -136,28 +136,23 @@ func readCalendar(path string) ([]byte, error) {
 	return bytes.TrimPrefix(data, []byte("\ufeff")), err
 }
 
-// Khal 0.14.1 can report a normal input diagnostic or propagate the
-// calendar decoder's exception. printics alone does not expand RRULE.
+// Khal 0.14.1 can report a normal import diagnostic or propagate an
+// icalendar.error or ValueError from icalendar or dateutil/rrule.py.
 // See sources/calendar-runs.txt and intake.toml. Unrelated failures stay RUNTIME.
 func inputFailure(stderr []byte) bool {
 	text := strings.TrimSpace(string(stderr))
-	if strings.Contains(text, "error occurred when trying to import") || strings.Contains(text, "Error when trying to import") ||
-		strings.Contains(text, "Unsupported recurrence.") || strings.Contains(text, "Recurrence defined but will never occur.") {
+	if strings.Contains(text, "error occurred when trying to import") || strings.Contains(text, "Error when trying to import") {
 		return true
 	}
 	last := text[strings.LastIndexByte(text, '\n')+1:]
 	if strings.HasPrefix(last, "icalendar.error.") {
 		return true
 	}
-	if !strings.Contains(text, "/icalendar/") && !strings.Contains(text, "/dateutil/rrule.py") && !strings.Contains(text, "/khal/icalendar.py") && !strings.Contains(text, "/khal/khalendar/event.py") {
+	if !strings.Contains(text, "icalendar/") && !strings.Contains(text, "dateutil/rrule.py") {
 		return false
 	}
 	kind, _, _ := strings.Cut(last, ":")
-	switch kind {
-	case "ValueError", "KeyError", "TypeError", "OverflowError", "IndexError", "AttributeError", "UnicodeDecodeError":
-		return true
-	}
-	return false
+	return kind == "ValueError"
 }
 
 // parseSkipped reads Khal's exit-0 stderr for documented skipped-file warnings

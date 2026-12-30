@@ -12,6 +12,11 @@ exit = 2
 commands = ["khal new", "khal import"]
 
 [[errors]]
+code = "KHAL_UID_MISMATCH"
+exit = 2
+commands = ["khal new", "khal import"]
+
+[[errors]]
 code = "KHAL_OUTPUT_CONFLICT"
 exit = 1
 commands = ["khal new", "khal import"]

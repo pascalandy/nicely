@@ -27,7 +27,7 @@ func TestHardLinkedDestinations(t *testing.T) {
 		plans = append(plans, destination{out: platform.FileOutput{Path: path, Replace: true}, data: []byte("new"), old: previous{info: info, data: []byte("old")}})
 	}
 	time.Sleep(20 * time.Millisecond)
-	if _, problem := publishAll(provider.Call{}, plans); problem != nil {
+	if _, problem := publishAll(t.Context(), provider.Call{}, dir, plans); problem != nil {
 		t.Fatal(problem.Errors)
 	}
 	for _, name := range []string{first, second} {

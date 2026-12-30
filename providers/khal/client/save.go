@@ -4,9 +4,10 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"io"
 	"io/fs"
 	"os"
+	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -25,6 +26,7 @@ type destination struct {
 	out  platform.FileOutput
 	data []byte
 	old  previous
+	uid  string
 }
 
 // Capture the original directory before Khal chooses output names. A
@@ -74,8 +76,14 @@ func (d *destination) check(ctx context.Context, call provider.Call) *contract.O
 	if call.Path == "khal import" && platform.CheckDistinctPaths(call.Args[1], path) != nil {
 		return invalid(call, "alias")
 	}
-	if d.old.info != nil && !d.old.info.Mode().IsRegular() {
-		return invalid(call, "output")
+	if d.old.info != nil {
+		if !d.old.info.Mode().IsRegular() {
+			return invalid(call, "output")
+		}
+		oldUIDs := components(d.old.data)
+		if len(oldUIDs) != 1 || oldUIDs[d.uid] == 0 {
+			return refusal(call, "KHAL_UID_MISMATCH", "mismatch", path)
+		}
 	}
 	if !d.unchanged() {
 		if d.old.info == nil {
@@ -98,31 +106,6 @@ func (d *destination) check(ctx context.Context, call provider.Call) *contract.O
 	}
 	if err != nil {
 		return invalid(call, "output")
-	}
-	return nil
-}
-
-func (d destination) publish(call provider.Call) *contract.Outcome {
-	_, err := d.out.Publish(func(stage string) error {
-		// FileOutput now guards against further changes through the rename.
-		if !d.unchanged() {
-			return platform.ErrOutputChanged
-		}
-		return os.WriteFile(stage, d.data, 0o600)
-	}, func(src io.Reader) error {
-		got, err := io.ReadAll(src)
-		if err != nil || !bytes.Equal(got, d.data) {
-			return fs.ErrInvalid
-		}
-		return nil
-	})
-	switch {
-	case errors.Is(err, fs.ErrExist):
-		return occupied(call, d.out.Path)
-	case errors.Is(err, platform.ErrOutputChanged):
-		return refusal(call, "KHAL_OUTPUT_CONFLICT", "conflict", d.out.Path)
-	case err != nil:
-		return fail(call, contract.Runtime)
 	}
 	return nil
 }
@@ -190,26 +173,76 @@ func save(ctx context.Context, call provider.Call, p wrap.Program, temp string, 
 	if problem != nil {
 		return r, problem
 	}
-	return publishAll(call, plans)
+	return publishAll(ctx, call, call.Args[0], plans)
 }
 
-func publishAll(call provider.Call, plans []destination) (Result, *contract.Outcome) {
+func publishAll(ctx context.Context, call provider.Call, folder string, plans []destination) (Result, *contract.Outcome) {
 	var r Result
-	for i, d := range plans {
-		if call.Flags["dry-run"] != "true" {
-			if problem := d.publish(call); problem != nil {
-				return r, problem
-			}
-			if platform.HasLinks(d.old.info) {
-				for j := i + 1; j < len(plans); j++ {
-					next := &plans[j]
-					next.old.info = platform.AfterReplace(next.out.Path, next.old.info, d.old.info)
-				}
-			}
-		}
+	for _, d := range plans {
 		r.Outputs = append(r.Outputs, d.out.Path)
 		r.Overwrite = r.Overwrite || d.out.Replace
 		r.Count++
+	}
+	if call.Flags["dry-run"] == "true" {
+		return r, nil
+	}
+	physical, err := filepath.EvalSymlinks(folder)
+	if err != nil {
+		return Result{}, fail(call, contract.Runtime)
+	}
+	stageDir, err := os.MkdirTemp(physical, ".ncly-khal-*")
+	if err != nil {
+		return Result{}, fail(call, contract.Runtime)
+	}
+	defer platform.CleanupStage(ctx, stageDir)
+
+	staged := make([]platform.StagedFile, 0, len(plans))
+	replaced := make(map[string]bool, len(plans))
+	for i, d := range plans {
+		stagePath := filepath.Join(stageDir, strconv.Itoa(i)+".ics")
+		if err := os.WriteFile(stagePath, d.data, 0o666); err != nil {
+			return Result{}, fail(call, contract.Runtime)
+		}
+		got, err := os.ReadFile(stagePath)
+		if err != nil || !bytes.Equal(got, d.data) {
+			return Result{}, fail(call, contract.Runtime)
+		}
+		if err := platform.PreserveGeneratedMode(stagePath, d.out.Path, d.old.info); err != nil {
+			return Result{}, fail(call, contract.Runtime)
+		}
+		if d.old.info != nil {
+			replaced[d.out.Path] = true
+		}
+		staged = append(staged, platform.StagedFile{
+			Stage:  stagePath,
+			Path:   d.out.Path,
+			Before: d.old.info,
+		})
+	}
+	for _, d := range plans {
+		if !d.unchanged() {
+			if d.old.info == nil {
+				return Result{}, occupied(call, d.out.Path)
+			}
+			return Result{}, refusal(call, "KHAL_OUTPUT_CONFLICT", "conflict", d.out.Path)
+		}
+	}
+	if err := platform.PublishStaged(ctx, staged...); err != nil {
+		path := folder
+		var pathErr *os.PathError
+		if errors.As(err, &pathErr) && pathErr.Path != "" {
+			path = pathErr.Path
+		}
+		switch {
+		case errors.As(err, new(*platform.RecoveryError)):
+			return Result{}, fail(call, contract.Runtime)
+		case errors.Is(err, fs.ErrExist) && !replaced[path]:
+			return Result{}, occupied(call, path)
+		case errors.Is(err, platform.ErrOutputChanged):
+			return Result{}, refusal(call, "KHAL_OUTPUT_CONFLICT", "conflict", path)
+		default:
+			return Result{}, fail(call, contract.Runtime)
+		}
 	}
 	return r, nil
 }
@@ -236,7 +269,9 @@ func destinations(ctx context.Context, call provider.Call, dir string, expected 
 		if err != nil || len(got) != 1 {
 			return nil, fail(call, contract.Runtime)
 		}
-		for uid, n := range got {
+		var uid string
+		for k, n := range got {
+			uid = k
 			if expected[uid] != n {
 				return nil, fail(call, contract.Runtime)
 			}
@@ -247,7 +282,7 @@ func destinations(ctx context.Context, call provider.Call, dir string, expected 
 				}
 			}
 		}
-		d := destination{platform.FileOutput{Path: call.Args[0] + "/" + name}, data, files[name]}
+		d := destination{out: platform.FileOutput{Path: call.Args[0] + "/" + name}, data: data, old: files[name], uid: uid}
 		if problem := d.check(ctx, call); problem != nil {
 			return nil, problem
 		}

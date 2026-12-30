@@ -3,10 +3,8 @@ package khal
 import (
 	"bytes"
 	"os"
-	"strings"
 	"testing"
 
-	"github.com/pascalandy/nicely/providers/khal/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
@@ -40,14 +38,18 @@ func TestExitZeroStderrHandling(t *testing.T) {
 		}
 	}
 
-	// Import exit 0 with recurrence warning maps to USAGE_INVALID without writing.
+	// Import exit 0 with cited import diagnostic maps to USAGE_INVALID without writing.
 	dest := t.TempDir()
-	src := t.TempDir() + "/until.ics"
+	src := t.TempDir() + "/bad.ics"
 	put(t, src, sample)
-	fake(t, copyEvent+"\necho 'warning: meeting.ics: Unsupported recurrence. UNTIL is before DTSTART.' >&2\necho 'warning: This event will not be available in khal.' >&2\nexit 0")
+	fake(t, copyEvent+"\necho 'warning: Error when trying to import the event meeting' >&2\nexit 0")
 	c := testCall(t, dest)
 	c.Path, c.Args = "khal import", []string{dest, src}
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dest)
+
+	// Import exit 0 with unrecognized stderr stays RUNTIME without writing.
+	fake(t, copyEvent+"\necho 'warning: meeting.ics: Unsupported recurrence. UNTIL is before DTSTART.' >&2\necho 'warning: This event will not be available in khal.' >&2\nexit 0")
+	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.Runtime, Exit: 1}, dest)
 
 	// Read exit 0 accepts documented Python traceback followed by Skipping local/<file>.ics.
 	fake(t, `printf '%s\n' \
@@ -115,8 +117,14 @@ func TestSilentStdoutOnErrors(t *testing.T) {
 	cSearch.Path, cSearch.Args = "khal search", []string{dir, "  "}
 	check("usage", cSearch, contract.UsageInvalid, 2)
 
-	put(t, dir+"/meeting.ics", "keep")
+	put(t, dir+"/meeting.ics", sample)
 	check("confirm", testCall(t, dir), contract.ConfirmationRequired, 2)
+
+	mismatchDir := t.TempDir()
+	put(t, mismatchDir+"/meeting.ics", "damaged")
+	cMismatch := testCall(t, mismatchDir)
+	cMismatch.Flags = map[string]string{"force": "true"}
+	check("mismatch", cMismatch, "KHAL_UID_MISMATCH", 2)
 
 	dupDir := t.TempDir()
 	put(t, dupDir+"/other.ics", sample)
@@ -128,7 +136,7 @@ func TestSilentStdoutOnErrors(t *testing.T) {
 	for _, jsonMode := range []bool{true, false} {
 		confDir := t.TempDir()
 		target := confDir + "/meeting.ics"
-		put(t, target, "old")
+		put(t, target, sample)
 		fake(t, "echo late > '"+target+"'\n"+copyEvent)
 		var stdout, stderr bytes.Buffer
 		cConf := testCall(t, confDir)
@@ -138,25 +146,6 @@ func TestSilentStdoutOnErrors(t *testing.T) {
 		got := reg.Decide(o)
 		if got.Lead != "KHAL_OUTPUT_CONFLICT" || got.Exit != 1 || stdout.Len() != 0 {
 			t.Fatalf("conflict (json=%v): verdict=%+v stdout=%q", jsonMode, got, stdout.String())
-		}
-	}
-
-	// Partial publication failure must keep stdout empty in both JSON and human modes.
-	for _, jsonMode := range []bool{true, false} {
-		var stdout, stderr bytes.Buffer
-		cPart := testCall(t, dir)
-		cPart.JSON, cPart.Stdout, cPart.Stderr = jsonMode, &stdout, &stderr
-		partial := client.Result{Outputs: []string{dir + "/first.ics"}, Count: 1}
-		problem := provider.Fail(cPart, contract.ConfirmationRequired, "confirm.required", "confirm.hint", map[string]any{"Path": dir + "/second.ics"})
-		o := finishError(cPart, partial, &problem)
-		if stdout.Len() != 0 {
-			t.Fatalf("partial (json=%v): expected empty stdout, got %q", jsonMode, stdout.String())
-		}
-		if !jsonMode && !strings.Contains(stderr.String(), "first.ics") {
-			t.Fatalf("partial human mode: expected saved path on stderr, got %q", stderr.String())
-		}
-		if data, ok := o.Data.(fields); !ok || data["output"] != dir+"/first.ics" {
-			t.Fatalf("partial (json=%v): missing data %+v", jsonMode, o.Data)
 		}
 	}
 }

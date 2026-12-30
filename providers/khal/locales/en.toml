@@ -215,6 +215,14 @@ other = "The event UID is already stored in {{.Path}}."
 description = "Khal duplicate hint"
 other = "Resolve the duplicate UID or choose a different identifier."
 
+["khal.error.mismatch"]
+description = "Khal UID mismatch error"
+other = "{{.Path}} does not hold a single event with the matching UID."
+
+["khal.hint.mismatch"]
+description = "Khal UID mismatch hint"
+other = "Inspect the existing file or choose a different event identifier before retrying."
+
 ["khal.utc"]
 description = "Time zone of calendar output"
 other = "Time zone: UTC"

@@ -11,9 +11,26 @@ func TestDays(t *testing.T) {
 [{"uid":"a","title":"Trip","start":"2026-12-24","end":"2026-12-26"}]`)) || r.Count != 1 || r.Events[0].Title != "Trip" {
 		t.Fatal(r)
 	}
-	for _, bad := range []string{"null", "[{}]", "[] [", ""} {
+	if !r.decode("list", []byte(`[{"uid":"a","title":"","start":"2026-12-24","end":"2026-12-26"}]`)) || r.Count != 1 || r.Events[0].Title != "" {
+		t.Fatalf("explicit empty title should be preserved: %+v", r)
+	}
+	for _, bad := range []string{
+		"null",
+		"[{}]",
+		"[null]",
+		"[] [",
+		"",
+		`[{"uid":"a","start":"2026-12-24","end":"2026-12-26"}]`,
+		`[{"uid":"a","title":null,"start":"2026-12-24","end":"2026-12-26"}]`,
+		`[{"title":"Trip","start":"2026-12-24","end":"2026-12-26"}]`,
+		`[{"uid":null,"title":"Trip","start":"2026-12-24","end":"2026-12-26"}]`,
+		`[{"uid":"a","title":"Trip","end":"2026-12-26"}]`,
+		`[{"uid":"a","title":"Trip","start":null,"end":"2026-12-26"}]`,
+		`[{"uid":"a","title":"Trip","start":"2026-12-24"}]`,
+		`[{"uid":"a","title":"Trip","start":"2026-12-24","end":null}]`,
+	} {
 		if r.decode("list", []byte(bad)) {
-			t.Fatal(bad)
+			t.Fatalf("expected decode to reject %s", bad)
 		}
 	}
 }
