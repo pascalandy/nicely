@@ -32,6 +32,14 @@ result = "Exit 2 with stderr lines 'Synchronization incomplete ...' and '  faile
 command = "UNISON=notadir unison a b -ui text -batch -terse -log=false -color false"
 result = "Exit 3 with stderr line 'Error: Profile default not found ...'."
 
+[[experiments]]
+command = "unison a b -ui text -batch -terse -log=false -confirmbigdel=true -nodeletion a -nodeletion b -fastcheck false -perms 0 -dontchmod -color false"
+result = "Mixed transfer and conflict exited 1 with [CONFLICT]/[BGN]/[END] before 'Synchronization complete at HH:MM:SS  (1 item transferred, 1 skipped, 0 failed)' and '  skipped: conflict (contents changed on both sides)'."
+
+[[experiments]]
+command = "unison e f -ui text -batch -terse -log=false -confirmbigdel=true -nodeletion e -nodeletion f -fastcheck false -perms 0 -dontchmod -color false -prefer f"
+result = "Replacing e/dir/keep with file f/dir exited 1 with 'Synchronization complete at HH:MM:SS  (0 items transferred, 1 skipped, 0 failed)' and '  skipped: dir (would delete a file with nodeletion or nodeletionpartial set)'. Both roots kept their files."
+
 [[env_vars]]
 name = "UNISON"
 effect = "Overrides the private directory that stores Unison profiles and archive files."

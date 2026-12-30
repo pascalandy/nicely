@@ -2,7 +2,10 @@
 package client
 
 import (
+	"cmp"
 	"context"
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -12,6 +15,8 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
+
+var errUnsafeEntryName = errors.New("entry name contains line break")
 
 // Plan holds a validated local Unison invocation and its state folder.
 type Plan struct {
@@ -24,7 +29,7 @@ func resolveRoot(s string) string {
 		return ""
 	}
 	path, err := filepath.EvalSymlinks(s)
-	if err != nil {
+	if err != nil || strings.ContainsAny(path, "\x00\r\n") {
 		return ""
 	}
 	info, err := os.Stat(path)
@@ -89,11 +94,33 @@ func prepareBase(ctx context.Context, call provider.Call, manifest []byte, left,
 	return Plan{program: p, state: state}, a, b, nil
 }
 
+// hasLineBreakEntry walks root without following symlinks and reports any entry
+// name containing CR or LF. Unreadable directories are skipped for Unison.
+func hasLineBreakEntry(root string) bool {
+	info, err := os.Lstat(root)
+	if err != nil || !info.IsDir() {
+		return false
+	}
+	err = filepath.WalkDir(root, func(path string, d fs.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return nil
+		}
+		if path != root && strings.ContainsAny(d.Name(), "\r\n") {
+			return errUnsafeEntryName
+		}
+		return nil
+	})
+	return errors.Is(err, errUnsafeEntryName)
+}
+
 // PrepareSync validates two local roots and prepares a two-way synchronization plan.
 func PrepareSync(ctx context.Context, call provider.Call, manifest []byte, left, right string) (Plan, *contract.Outcome) {
-	plan, _, _, bad := prepareBase(ctx, call, manifest, left, right)
+	plan, a, b, bad := prepareBase(ctx, call, manifest, left, right)
 	if bad != nil {
 		return Plan{}, bad
+	}
+	if hasLineBreakEntry(a) || hasLineBreakEntry(b) {
+		return Plan{}, invalidInput(call)
 	}
 	return plan, nil
 }
@@ -113,17 +140,23 @@ func PreparePrefer(ctx context.Context, call provider.Call, manifest []byte, lef
 	default:
 		return Plan{}, invalidInput(call)
 	}
+	if hasLineBreakEntry(a) || hasLineBreakEntry(b) {
+		return Plan{}, invalidInput(call)
+	}
 	plan.program.Args = append(plan.program.Args, "-prefer", winner)
 	return plan, nil
 }
 
 // PreparePath validates two local roots and one relative path selector.
 func PreparePath(ctx context.Context, call provider.Call, manifest []byte, left, right, relative string) (Plan, *contract.Outcome) {
-	plan, _, _, bad := prepareBase(ctx, call, manifest, left, right)
+	plan, a, b, bad := prepareBase(ctx, call, manifest, left, right)
 	if bad != nil {
 		return Plan{}, bad
 	}
 	if !validRelative(relative) {
+		return Plan{}, invalidInput(call)
+	}
+	if hasLineBreakEntry(filepath.Join(a, relative)) || hasLineBreakEntry(filepath.Join(b, relative)) {
 		return Plan{}, invalidInput(call)
 	}
 	plan.program.Args = append(plan.program.Args, "-path", relative)
@@ -139,5 +172,5 @@ func (p Plan) Run(ctx context.Context, call provider.Call) ([]string, *contract.
 	if bad != nil {
 		return nil, bad
 	}
-	return interpret(call, e)
+	return interpret(call, e, cmp.Or(p.program.OutputLimit, wrap.OutputLimit))
 }

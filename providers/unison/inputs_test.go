@@ -51,6 +51,14 @@ func TestEnvAndFlags(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	wantA, err := filepath.EvalSymlinks(c.Args[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantB, err := filepath.EvalSymlinks(c.Args[1])
+	if err != nil {
+		t.Fatal(err)
+	}
 	wantState := filepath.Join(home, ".ncly-unison")
 
 	envCheck := `
@@ -59,6 +67,15 @@ test "${UNISONBACKUPDIR+set}" = "" || exit 92
 test "$UNISON" = "` + wantState + `" || exit 93
 test "$LC_ALL" = "C" || exit 94
 test "$NO_COLOR" = "1" || exit 95
+found_a=0; found_b=0; prev=""
+for arg do
+  if [ "$prev" = "-nodeletion" ]; then
+    [ "$arg" = "` + wantA + `" ] && found_a=1
+    [ "$arg" = "` + wantB + `" ] && found_b=1
+  fi
+  prev="$arg"
+done
+test "$found_a" = 1 && test "$found_b" = 1 || exit 90
 case "$*" in
   *"-fastcheck false -perms 0 -dontchmod -color false"*) ;;
   *) exit 96 ;;
@@ -232,4 +249,57 @@ esac`)
 	providertest.Refuses(t, Provider, c2, want, c2.Args...)
 	t.Setenv("HOME", "")
 	providertest.Refuses(t, Provider, c2, want, c2.Args...)
+}
+
+func TestLineBreakEntryNamesRefused(t *testing.T) {
+	invalid := contract.Verdict{Lead: "UNISON_INVALID_INPUT", Exit: 2}
+	names := []string{"one\n  skipped: two", "one\rtwo"}
+
+	for _, name := range names {
+		for _, inRight := range []bool{false, true} {
+			c := setup(t)
+			c.Flags["force"] = "true"
+			fake(t, "exit 3")
+			a, b := c.Args[0], c.Args[1]
+			target := a
+			if inRight {
+				target = b
+			}
+			sub := filepath.Join(target, "sub")
+			if err := os.Mkdir(sub, 0o700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(sub, name), []byte("x"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			for _, tc := range []struct {
+				path string
+				args []string
+			}{
+				{"unison sync", []string{a, b}},
+				{"unison prefer", []string{a, b, "left"}},
+				{"unison path", []string{a, b, "sub"}},
+			} {
+				call := c
+				call.Path = tc.path
+				call.Args = tc.args
+				providertest.Refuses(t, Provider, call, invalid, a, b)
+			}
+		}
+	}
+
+	c := setup(t)
+	c.Flags["force"] = "true"
+	fake(t, "exit 0")
+	locked := filepath.Join(c.Args[0], "locked")
+	if err := os.Mkdir(locked, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(locked, 0o000); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(locked, 0o700) })
+	if out := dispatch(t.Context(), c); len(out.Errors) != 0 {
+		t.Fatalf("unreadable subdir should not fail pre-check: %+v", out.Errors)
+	}
 }

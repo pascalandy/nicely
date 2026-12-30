@@ -3,7 +3,9 @@
     "a/x": "eA==",
     "b/y": "eQ==",
     "c/z": "bA==",
-    "d/z": "cg=="
+    "d/z": "cg==",
+    "e/dir/keep": "a2VlcA==",
+    "f/dir": "ZmlsZQ=="
   },
   "Cases": [
     {
@@ -359,6 +361,38 @@
           "Equal": {
             "items": [
               "z (contents changed on both sides)"
+            ]
+          }
+        },
+        {
+          "Job": "prefer",
+          "ID": "prefer-nodeletion",
+          "Args": [
+            "prefer",
+            "e",
+            "f",
+            "right",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "skipped": 1
+            },
+            "Files": {
+              "e/dir/keep": {
+                "Exists": true,
+                "Same": true
+              },
+              "f/dir": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          },
+          "Equal": {
+            "items": [
+              "dir (would delete a file with nodeletion or nodeletionpartial set)"
             ]
           }
         }

@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -101,13 +102,18 @@ func TestOutcomesAndStderrInterpretation(t *testing.T) {
 		},
 		{
 			"marker-in-filename-exit0",
-			"printf '[BGN] Copying Fatal error: notes.txt from /a to /b\\n[END] Copying Fatal error: notes.txt from /a to /b\\n' >&2; exit 0",
+			"printf '[BGN] Copying Error: notes.txt from /a to /b\\n[END] Copying Error: notes.txt from /a to /b\\n' >&2; exit 0",
 			[]string{},
 		},
 		{
 			"skipped-exit1",
 			"printf 'Synchronization complete at 10:00:00  (0 items transferred, 2 skipped, 0 failed)\\n  skipped: a (conflict)\\n  skipped: b (conflict)\\n' >&2; exit 1",
 			[]string{"a (conflict)", "b (conflict)"},
+		},
+		{
+			"mixed-transfer-and-skip-exit1",
+			"printf '[CONFLICT] Skipping conflict\\n  contents changed on both sides\\n[BGN] Copying copyme from /a to /b\\n[END] Copying copyme\\nSynchronization complete at 10:00:00  (1 item transferred, 1 skipped, 0 failed)\\n  skipped: conflict (contents changed on both sides)\\n' >&2; exit 1",
+			[]string{"conflict (contents changed on both sides)"},
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -123,6 +129,11 @@ func TestOutcomesAndStderrInterpretation(t *testing.T) {
 		})
 	}
 
+	overflowLine := "  skipped: " + strings.Repeat("a", 200) + " (contents changed on both sides)\\n"
+	overflowScript := "s='" + overflowLine + "'; i=0; while [ $i -lt 13 ]; do s=\"$s$s\"; i=$((i+1)); done; " +
+		"printf 'Synchronization complete at 10:00:00  (0 items transferred, 8192 skipped, 0 failed)\\n' >&2; " +
+		"printf \"$s\" >&2; exit 1"
+
 	for _, tc := range []struct {
 		name     string
 		script   string
@@ -132,16 +143,22 @@ func TestOutcomesAndStderrInterpretation(t *testing.T) {
 		{"exit0-skipped", "printf '  skipped: x (conflict)\\n' >&2; exit 0", contract.Runtime, 1},
 		{"exit0-failed", "printf '  failed: x\\n' >&2; exit 0", contract.Runtime, 1},
 		{"exit0-error", "printf 'Error: Profile default not found\\n' >&2; exit 0", contract.Runtime, 1},
-		{"exit0-fatal", "printf 'Fatal error: boom\\n' >&2; exit 0", contract.Runtime, 1},
 		{"exit0-incomplete", "printf 'Synchronization incomplete at 10:00:00\\n' >&2; exit 0", contract.Runtime, 1},
-		{"exit1-no-skipped", "exit 1", contract.Runtime, 1},
-		{"exit1-blank-skipped", "printf '  skipped: \\n' >&2; exit 1", contract.Runtime, 1},
-		{"exit1-failed", "printf '  skipped: x\\n  failed: y\\n' >&2; exit 1", contract.Runtime, 1},
-		{"exit1-error", "printf '  skipped: x\\nError: Profile default not found\\n' >&2; exit 1", contract.Runtime, 1},
-		{"exit1-fatal", "printf '  skipped: x\\nFatal error: boom\\n' >&2; exit 1", contract.Runtime, 1},
-		{"exit1-incomplete", "printf '  skipped: x\\nSynchronization incomplete\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-no-summary", "printf '  skipped: x (conflict)\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-empty", "exit 1", contract.Runtime, 1},
+		{"exit1-zero-skipped", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 0 skipped, 0 failed)\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-summary-failed", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 1 failed)\\n  skipped: x\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-dup-summary", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: x\\nSynchronization complete at 10:00:01  (0 items transferred, 1 skipped, 0 failed)\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-count-mismatch", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 4000 skipped, 0 failed)\\n  skipped: a (conflict)\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-output-limit", overflowScript, contract.Runtime, 1},
+		{"exit1-fabricated-skip", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: one\\n  skipped: two (contents changed on both sides)\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-stray-line", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: one\\ntwo (contents changed on both sides)\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-blank-skipped", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: \\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-failed", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: x\\n  failed: y\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-error", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: x\\nError: Profile default not found\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-incomplete", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: x\\nSynchronization incomplete\\n' >&2; exit 1", contract.Runtime, 1},
 		{"exit2-incomplete", "printf 'Synchronization incomplete\\n  failed: x\\n' >&2; exit 2", "UNISON_INCOMPLETE", 1},
-		{"exit3-fatal", "printf 'Fatal error: bad\\n' >&2; exit 3", contract.Runtime, 1},
+		{"exit3-error", "printf 'Error: Profile default not found\\n' >&2; exit 3", contract.Runtime, 1},
 		{"exit42-unknown", "exit 42", contract.Runtime, 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -154,7 +171,7 @@ func TestOutcomesAndStderrInterpretation(t *testing.T) {
 func TestStdoutModes(t *testing.T) {
 	c := setup(t)
 	c.Flags["force"] = "true"
-	fake(t, "printf '  skipped: note (conflict)\\n' >&2; exit 1")
+	fake(t, "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: note (conflict)\\n' >&2; exit 1")
 
 	for _, dry := range []string{"true", "false"} {
 		t.Run("json-dry-"+dry, func(t *testing.T) {

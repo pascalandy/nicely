@@ -28,7 +28,7 @@ other = "Check the folders and synchronization arguments"
 
 ["unison.hint"]
 description = "Unison hint message"
-other = "Use separate local folders, left or right for a preference, and a relative path without parent steps"
+other = "Use separate local folders, left or right for a preference, and a relative path without parent steps. Remove line breaks from entry names in the synced scope."
 
 ["unison.partial"]
 description = "Unison partial message"
