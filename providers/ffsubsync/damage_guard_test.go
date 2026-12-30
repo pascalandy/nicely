@@ -2,18 +2,21 @@ package ffsubsync
 
 import (
 	"encoding/base64"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
+
+const shifted = "1\n00:00:02,000 --> 00:00:03,000\nCafé"
 
 func TestDamageGuard(t *testing.T) {
 	whole := []byte(cue)
 	providertest.DamagedFile(t, Provider, "ffsubsync sync", whole, damaged("sync"))
 	providertest.DamagedFile(t, Provider, "ffsubsync auto-detect", whole, damaged("auto-detect"))
 	providertest.DamagedFile(t, Provider, "ffsubsync overwrite", whole, damaged("overwrite"))
-	providertest.DamagedFile(t, Provider, "ffsubsync merge", whole, damaged("merge"))
-	providertest.DamagedFile(t, Provider, "ffsubsync offset", whole, damaged("offset"))
+	providertest.DamagedFile(t, Provider, "ffsubsync merge", []byte(cue+"\nCafé"), damaged("merge"))
+	providertest.DamagedFile(t, Provider, "ffsubsync offset", []byte(shifted), damaged("offset"))
 	providertest.DamagedFile(t, Provider, "ffsubsync extract", whole, damaged("extract"))
 	providertest.DamagedFile(t, Provider, "ffsubsync serialize", decode(t, speech), damaged("serialize"))
 	providertest.DamagedFile(t, Provider, "ffsubsync test-case", decode(t, archive), damaged("test-case"))
@@ -28,9 +31,12 @@ func damaged(kind string) func(*testing.T, []byte) providertest.FileCase {
 		ref := put(t, dir+"/reference.srt", []byte(cue))
 		media := put(t, dir+"/input.mkv", []byte("\x1aE\xdf\xa3synthetic media"))
 		target := "aligned.srt"
-		trailing := "Text appended to a final SRT cue is part of its caption"
+		trailing := ""
 		switch kind {
 		case "auto-detect", "extract":
+			if kind == "extract" {
+				trailing = "Extract has no source SRT to compare with the final caption"
+			}
 			c.Args = []string{media, out}
 		case "overwrite":
 			c.Args = []string{ref, input}
@@ -38,11 +44,11 @@ func damaged(kind string) func(*testing.T, []byte) providertest.FileCase {
 		case "serialize":
 			c.Args = []string{ref, dir + "/out.npz"}
 			target = "reference.npz"
-			trailing = ""
 		case "test-case":
+			put(t, ref, []byte(strings.ReplaceAll(cue, "Café", "Sample 1")))
+			put(t, input, []byte(strings.ReplaceAll(shifted, "Café", "Sample 2")))
 			c.Args = []string{ref, input, dir + "/out.tar.gz"}
 			target = "case.tar.gz"
-			trailing = ""
 		case "sync", "merge":
 			c.Args = []string{ref, input, out}
 		}

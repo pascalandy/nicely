@@ -8,8 +8,6 @@ import (
 	"os"
 	"regexp"
 	"strconv"
-	"strings"
-	"unicode/utf8"
 )
 
 const limit = 32 << 20
@@ -20,39 +18,6 @@ func readBounded(r io.Reader) ([]byte, error) {
 		return nil, ErrInput
 	}
 	return b, nil
-}
-
-func validFile(path string) bool {
-	f, err := os.Open(path)
-	if err != nil {
-		return false
-	}
-	defer func() { _ = f.Close() }()
-	b, err := readBounded(f)
-	return err == nil && subtitle(b)
-}
-
-var timing = regexp.MustCompile(`^([0-9]{2,}:[0-5][0-9]:[0-5][0-9],[0-9]{3}) --> ([0-9]{2,}:[0-5][0-9]:[0-5][0-9],[0-9]{3})$`)
-
-func subtitle(b []byte) bool {
-	if !utf8.Valid(b) || bytes.IndexByte(b, 0) >= 0 {
-		return false
-	}
-	s := strings.ReplaceAll(strings.TrimPrefix(string(b), "\ufeff"), "\r\n", "\n")
-	for _, block := range strings.Split(strings.TrimSpace(s), "\n\n") {
-		lines := strings.SplitN(block, "\n", 3)
-		if len(lines) != 3 || strings.TrimSpace(lines[2]) == "" || strings.Contains(lines[2], "-->") {
-			return false
-		}
-		if _, err := strconv.ParseUint(lines[0], 10, 32); err != nil {
-			return false
-		}
-		m := timing.FindStringSubmatch(lines[1])
-		if m == nil || len(m[1]) > len(m[2]) || len(m[1]) == len(m[2]) && m[1] >= m[2] {
-			return false
-		}
-	}
-	return true
 }
 
 func mediaHeader(path string) bool {
@@ -80,16 +45,16 @@ func validCache(path string) bool {
 func (r Request) verify(in io.Reader) error {
 	b, err := readBounded(in)
 	if err != nil {
-		return err
+		return ErrResult
 	}
 	switch r.Kind {
 	case "serialize":
 		return cache(b)
 	case "test-case":
-		return checkArchive(b)
+		return r.checkArchive(b)
 	default:
-		if !subtitle(b) {
-			return ErrInput
+		if !r.matches(b) {
+			return ErrResult
 		}
 	}
 	return nil

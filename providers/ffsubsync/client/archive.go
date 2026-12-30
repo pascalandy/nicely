@@ -8,11 +8,12 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 )
 
 // Keep the replay inputs and result, dropping the dated folder and host-specific log.
-func diagnostic(dir, stage string) error {
+func (r Request) diagnostic(dir, stage string) error {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return err
@@ -30,7 +31,7 @@ func diagnostic(dir, stage string) error {
 		if err != nil {
 			return err
 		}
-		data, err := archiveFiles(b)
+		data, err := r.archiveFiles(b)
 		if err != nil {
 			return err
 		}
@@ -39,15 +40,15 @@ func diagnostic(dir, stage string) error {
 	return io.ErrUnexpectedEOF
 }
 
-func checkArchive(b []byte) error {
-	canonical, err := archiveFiles(b)
+func (r Request) checkArchive(b []byte) error {
+	canonical, err := r.archiveFiles(b)
 	if err != nil || !bytes.Equal(canonical, b) {
 		return ErrInput
 	}
 	return nil
 }
 
-func archiveFiles(b []byte) ([]byte, error) {
+func (r Request) archiveFiles(b []byte) ([]byte, error) {
 	gz, err := gzip.NewReader(bytes.NewReader(b))
 	if err != nil {
 		return nil, err
@@ -87,7 +88,7 @@ func archiveFiles(b []byte) ([]byte, error) {
 				return nil, ErrInput
 			}
 		case "reference.srt", "input.srt", "aligned.srt":
-			if !subtitle(data) {
+			if len(parseCues(data)) == 0 {
 				return nil, ErrInput
 			}
 		default:
@@ -97,6 +98,9 @@ func archiveFiles(b []byte) ([]byte, error) {
 	}
 	if files["input.srt"] == nil || files["aligned.srt"] == nil || files["reference.srt"] == nil && files["reference.npz"] == nil {
 		return nil, ErrInput
+	}
+	if !slices.Equal(parseCues(files["input.srt"]), r.input) || !r.matches(files["aligned.srt"]) || !slices.Equal(parseCues(files["reference.srt"]), r.reference) {
+		return nil, ErrResult
 	}
 	var buf bytes.Buffer
 	w := gzip.NewWriter(&buf)

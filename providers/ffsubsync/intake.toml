@@ -20,3 +20,12 @@ result = "Exit 1. FFmpeg n9.1 lacks the optional whisper filter, even with a loc
 [[experiments]]
 command = "ffsubsync -i 1.srt --apply-offset-seconds 1 -o out.srt"
 result = "Exit 0. The cue moved from 1 to 2 seconds. A second sample moved from 2 to 3 seconds."
+
+[[facts]]
+kind = "inference"
+statement = "Automatic discovery requires exactly one plain or suffixed SRT sibling. Leave --reference-stream at the upstream default and extract the first subtitle stream. Preserve durations by disabling frame rate conversion. Merged pairs use reference timing. Reject empty captions because upstream drops them."
+
+[[env_vars]]
+name = "FFREPORT"
+effect = "Writes a diagnostic log outside the declared destination, including during version probes."
+handling = "strip"

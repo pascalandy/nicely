@@ -15,7 +15,14 @@ import (
 
 var ErrInput = errors.New("invalid local input")
 
+var (
+	ErrResult  = errors.New("subtitle result differs from source")
+	ErrSibling = errors.New("expected one sibling")
+)
+
 type Request struct {
+	Media                  bool
+	input, reference       []cue
 	Kind, Reference, Input string
 	Seconds                float64
 	Output                 platform.FileOutput
@@ -49,7 +56,11 @@ func Plan(c provider.Call) (Request, error) {
 		}
 		r.Seconds = v
 	case "auto-detect":
-		r.Input = strings.TrimSuffix(a[0], filepath.Ext(a[0])) + ".srt"
+		var err error
+		r.Input, err = sibling(a[0])
+		if err != nil {
+			return r, err
+		}
 	case "serialize":
 		ext = ".npz"
 	case "extract":
@@ -68,10 +79,12 @@ func Plan(c provider.Call) (Request, error) {
 		}
 		switch strings.ToLower(filepath.Ext(r.Reference)) {
 		case ".srt":
-			if r.Kind == "extract" || r.Kind == "auto-detect" || !validFile(r.Reference) {
+			r.reference = readCues(r.Reference)
+			if r.Kind == "extract" || r.Kind == "auto-detect" || len(r.reference) == 0 {
 				return r, ErrInput
 			}
 		case ".wav", ".mkv", ".mp4", ".webm", ".mka", ".flac", ".mp3", ".mov", ".avi", ".m4a":
+			r.Media = true
 			if r.Kind == "merge" || !mediaHeader(r.Reference) {
 				return r, ErrInput
 			}
@@ -84,8 +97,17 @@ func Plan(c provider.Call) (Request, error) {
 		}
 	}
 	if r.Input != "" {
-		if !strings.EqualFold(filepath.Ext(r.Input), ".srt") || platform.CheckRegularInput(r.Input) != nil || !validFile(r.Input) {
+		if !strings.EqualFold(filepath.Ext(r.Input), ".srt") || platform.CheckRegularInput(r.Input) != nil {
 			return r, ErrInput
+		}
+		r.input = readCues(r.Input)
+		if len(r.input) == 0 {
+			return r, ErrInput
+		}
+		for _, item := range r.input {
+			if float64(item.start)+r.Seconds*1000 < 0 {
+				return r, ErrInput
+			}
 		}
 		if r.Kind != "overwrite" && platform.CheckDistinctPaths(r.Input, r.Output.Path) != nil {
 			return r, os.ErrInvalid
@@ -97,4 +119,31 @@ func Plan(c provider.Call) (Request, error) {
 		return r, os.ErrInvalid
 	}
 	return r, nil
+}
+
+func sibling(path string) (string, error) {
+	dir, name := filepath.Split(path)
+	prefix := strings.TrimSuffix(name, filepath.Ext(name)) + "."
+	folder := dir
+	if folder == "" {
+		folder = "."
+	}
+	entries, err := os.ReadDir(folder)
+	if err != nil {
+		return "", ErrSibling
+	}
+	var match string
+	for _, e := range entries {
+		n := e.Name()
+		if !e.IsDir() && strings.HasPrefix(n, prefix) && strings.EqualFold(filepath.Ext(n), ".srt") {
+			if match != "" {
+				return "", ErrSibling
+			}
+			match = dir + n
+		}
+	}
+	if match == "" {
+		return "", ErrSibling
+	}
+	return match, nil
 }

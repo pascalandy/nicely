@@ -49,8 +49,12 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 		if problem := r.Check(ctx, c, manifest); problem != nil {
 			return *problem
 		}
+		var extra []provider.PendingCheck
+		if r.Media {
+			extra = append(extra, provider.PendingCheck{ID: "media.decode", Message: c.Printer.T("ffsubsync.media", nil)})
+		}
 		provider.PrintLine(c, c.Printer.T("ffsubsync.plan", text))
-		return contract.Outcome{Data: map[string]any{"dry_run": true, "output": output, "overwrite": r.Output.Replace, "pending_checks": provider.PendingWrite(c.Printer, r.Output.Replace)}}
+		return contract.Outcome{Data: map[string]any{"dry_run": true, "output": output, "overwrite": r.Output.Replace, "pending_checks": provider.PendingWriteWith(c.Printer, r.Output.Replace, extra...)}}
 	}
 	if r.Output.Replace && c.Flags["force"] != "true" {
 		if ok, out := provider.ConfirmOverwrite(ctx, c, output); !ok {
@@ -70,12 +74,16 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 
 func failure(c provider.Call, err error) contract.Outcome {
 	switch {
+	case errors.Is(err, client.ErrSibling):
+		return provider.Fail(c, "FFSUBSYNC_INVALID_INPUT", "ffsubsync.sibling", "ffsubsync.choose", nil)
+	case errors.Is(err, client.ErrResult):
+		return provider.Fail(c, contract.Runtime, "ffsubsync.loss", "ffsubsync.retry", nil)
 	case errors.Is(err, client.ErrInput):
 		return provider.Fail(c, "FFSUBSYNC_INVALID_INPUT", "ffsubsync.invalid", "ffsubsync.fix", nil)
 	case errors.Is(err, os.ErrInvalid):
 		return provider.Fail(c, contract.UsageInvalid, "ffsubsync.usage", "ffsubsync.change", nil)
 	case errors.Is(err, os.ErrExist):
-		return provider.Fail(c, contract.ConfirmationRequired, "ffsubsync.usage", "ffsubsync.change", nil)
+		return provider.Fail(c, contract.ConfirmationRequired, "ffsubsync.occupied", "ffsubsync.change", nil)
 	default:
 		return provider.Fail(c, contract.Runtime, "ffsubsync.failed", "ffsubsync.retry", nil)
 	}

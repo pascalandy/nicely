@@ -1,91 +1,111 @@
 ["ffsubsync.summary"]
-description = "ffsubsync summary text"
+description = "Provider overview in command discovery"
 other = "Synchronize and shift local subtitles"
 
 ["ffsubsync.reference"]
-description = "ffsubsync reference text"
+description = "Reference argument for alignment or extraction"
 other = "Local reference file"
 
 ["ffsubsync.input"]
-description = "ffsubsync input text"
+description = "Source captions argument"
 other = "UTF-8 SubRip file"
 
 ["ffsubsync.output"]
-description = "ffsubsync output text"
+description = "Path to the file to publish"
 other = "Destination file"
 
 ["ffsubsync.seconds"]
-description = "ffsubsync seconds text"
+description = "Signed offset argument"
 other = "Nonzero shift in seconds"
 
 ["ffsubsync.force"]
-description = "ffsubsync force text"
+description = "Confirmation flag for existing files"
 other = "Allow replacement of the destination"
 
 ["ffsubsync.invalid"]
-description = "ffsubsync invalid text"
+description = "Input validation failure"
 other = "Cannot read the supplied input"
 
 ["ffsubsync.fix"]
-description = "ffsubsync fix text"
-other = "Check the file type, cue times and text"
+description = "Recovery hint for rejected input"
+other = "Check the file type and nonempty captions. Keep shifted times at or above zero"
 
 ["ffsubsync.failed"]
-description = "ffsubsync failed text"
+description = "Execution failure before publication"
 other = "Could not produce the requested file"
 
 ["ffsubsync.retry"]
-description = "ffsubsync retry text"
+description = "Recovery hint after execution fails"
 other = "Check the reference and output directory"
 
 ["ffsubsync.plan"]
-description = "ffsubsync plan text"
+description = "Dry run with quoted destination"
 other = "Would write {{.Path}}"
 
 ["ffsubsync.done"]
-description = "ffsubsync done text"
+description = "Success with quoted destination"
 other = "Wrote {{.Path}}"
 
 ["ffsubsync.usage"]
-description = "ffsubsync usage text"
+description = "Invalid path or offset argument"
 other = "Invalid destination or shift"
 
 ["ffsubsync.change"]
-description = "ffsubsync change text"
+description = "Usage recovery hint"
 other = "Check the destination path and command arguments"
 
 ["ffsubsync.sync"]
-description = "ffsubsync sync text"
+description = "Align explicit subtitles"
 other = "Align subtitles to a reference"
 
 ["ffsubsync.auto-detect"]
-description = "ffsubsync auto-detect text"
+description = "Find a single matching subtitle file"
 other = "Align the matching sibling SRT file to local media"
 
 ["ffsubsync.overwrite"]
-description = "ffsubsync overwrite text"
+description = "Replace the input after alignment"
 other = "Align and replace a subtitle file"
 
 ["ffsubsync.merge"]
-description = "ffsubsync merge text"
+description = "Combine two SRT tracks"
 other = "Combine aligned cues with reference subtitles"
 
 ["ffsubsync.offset"]
-description = "ffsubsync offset text"
+description = "Apply a constant time shift"
 other = "Shift all cue times by a fixed delay"
 
 ["ffsubsync.extract"]
-description = "ffsubsync extract text"
+description = "Select the first subtitle stream"
 other = "Extract the first embedded subtitle track"
 
 ["ffsubsync.serialize"]
-description = "ffsubsync serialize text"
+description = "Save a reusable speech cache"
 other = "Cache reference speech activity in NPZ format"
 
 ["ffsubsync.test-case"]
-description = "ffsubsync test-case text"
+description = "Build a diagnostic replay archive"
 other = "Package subtitles and speech data for diagnosis"
 
 ["ffsubsync.inplace"]
 description = "Subtitle file read and replaced by overwrite"
 other = "Existing UTF-8 SRT file to align in place"
+
+["ffsubsync.media"]
+description = "Pending media validation in a dry run"
+other = "Check media integrity and decode the required stream"
+
+["ffsubsync.sibling"]
+description = "Automatic selection found zero or multiple files"
+other = "Cannot identify a single matching SRT file"
+
+["ffsubsync.choose"]
+description = "Recovery hint for ambiguous subtitle selection"
+other = "Keep one matching sibling or select the input with sync"
+
+["ffsubsync.loss"]
+description = "Staged output failed verification"
+other = "The result is incomplete or changed the captions. No file was published"
+
+["ffsubsync.occupied"]
+description = "Another writer created the destination"
+other = "The destination now exists"
