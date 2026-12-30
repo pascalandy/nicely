@@ -88,7 +88,11 @@ func TestCommands(t *testing.T) {
 			c := call(t, tc.command, tc.flags)
 			c.Flags["dry-run"] = "true"
 			plan := run(t, c)
-			if len(plan.Errors) != 0 || plan.Data.(fields)["dry_run"] != true || len(plan.Data.(fields)["pending_checks"].([]provider.PendingCheck)) != 1 {
+			wantChecks := 1
+			if strings.HasPrefix(tc.command, "copy ") || strings.HasPrefix(tc.command, "simulate ") {
+				wantChecks = 2
+			}
+			if len(plan.Errors) != 0 || plan.Data.(fields)["dry_run"] != true || len(plan.Data.(fields)["pending_checks"].([]provider.PendingCheck)) != wantChecks {
 				t.Fatalf("%+v", plan)
 			}
 			if !maps.Equal(before, snapshot(t, dir)) {

@@ -116,6 +116,10 @@ other = "Start each filled sector with its position, sector number, and status"
 description = "Text of a dry run of copy, resume, or simulate"
 other = "Plan: rescue {{.Selected}} of {{.Input}} to {{.Image}}, with the map {{.Map}}."
 
+["ddrescue.pending.readability"]
+description = "Dry-run pending check noting that input readability and rescued image verification run only during execution"
+other = "Input readability and rescued image and map verification run only when the rescue executes."
+
 ["ddrescue.text.rescue_complete"]
 description = "Text after a complete rescue"
 other = "Rescued all {{.Rescued}} of {{.Input}} to {{.Image}}. The map is {{.Map}}."

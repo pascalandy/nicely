@@ -2,6 +2,7 @@
 package client
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -54,6 +55,9 @@ func (c Client) run(ctx context.Context, options []string, files ...string) erro
 	}
 	if ended.Exit != 0 {
 		return failed(fmt.Errorf("ddrescue ended with exit %d: %.300s", ended.Exit, ended.Stderr))
+	}
+	if len(bytes.TrimSpace(ended.Stderr)) > 0 {
+		return failed(fmt.Errorf("ddrescue wrote to stderr on exit 0: %.300s", ended.Stderr))
 	}
 	return nil
 }

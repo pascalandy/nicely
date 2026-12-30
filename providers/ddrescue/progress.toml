@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "0301c7c32aec6d572ff6d37c95e991c35c5560a6b46d8b9696e8f011909e43d6"
 
 [[jobs]]
@@ -12,8 +12,8 @@ wave = 1
 command = "ddrescue copy"
 status = "tested"
 tool_version = "1.30"
-owner = "claude-opus-5.6"
-evidence = "providers/ddrescue/live.json"
+owner = "gemini-4-neon"
+evidence = "live.json#copy"
 
 [[jobs]]
 id = "copy-area"
@@ -24,8 +24,8 @@ wave = 1
 command = "ddrescue copy"
 status = "tested"
 tool_version = "1.30"
-owner = "claude-opus-5.6"
-evidence = "providers/ddrescue/live.json"
+owner = "gemini-4-neon"
+evidence = "live.json#copy-area"
 
 [[jobs]]
 id = "copy-domain"
@@ -36,8 +36,8 @@ wave = 1
 command = "ddrescue copy"
 status = "tested"
 tool_version = "1.30"
-owner = "claude-opus-5.6"
-evidence = "providers/ddrescue/live.json"
+owner = "gemini-4-neon"
+evidence = "live.json#copy-domain"
 
 [[jobs]]
 id = "resume"
@@ -48,8 +48,8 @@ wave = 1
 command = "ddrescue resume"
 status = "tested"
 tool_version = "1.30"
-owner = "claude-opus-5.6"
-evidence = "providers/ddrescue/live.json"
+owner = "gemini-4-neon"
+evidence = "live.json#resume"
 
 [[jobs]]
 id = "simulate"
@@ -60,8 +60,8 @@ wave = 1
 command = "ddrescue simulate"
 status = "tested"
 tool_version = "1.30"
-owner = "claude-opus-5.6"
-evidence = "providers/ddrescue/live.json"
+owner = "gemini-4-neon"
+evidence = "live.json#simulate"
 
 [[jobs]]
 id = "fill"
@@ -72,8 +72,8 @@ wave = 1
 command = "ddrescue fill"
 status = "tested"
 tool_version = "1.30"
-owner = "claude-opus-5.6"
-evidence = "providers/ddrescue/live.json"
+owner = "gemini-4-neon"
+evidence = "live.json#fill"
 
 [[jobs]]
 id = "generate"
@@ -84,8 +84,8 @@ wave = 1
 command = "ddrescue generate"
 status = "tested"
 tool_version = "1.30"
-owner = "claude-opus-5.6"
-evidence = "providers/ddrescue/live.json"
+owner = "gemini-4-neon"
+evidence = "live.json#generate"
 
 [[jobs]]
 id = "copy-within"
@@ -96,8 +96,8 @@ wave = 1
 command = "ddrescue copy-within"
 status = "tested"
 tool_version = "1.30"
-owner = "claude-opus-5.6"
-evidence = "providers/ddrescue/live.json"
+owner = "gemini-4-neon"
+evidence = "live.json#copy-within"
 
 [[jobs]]
 id = "ask-first"

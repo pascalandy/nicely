@@ -33,8 +33,6 @@ daff merge
 daff patch
 daff render
 daff trim
-ddrescue copy-within
-ddrescue simulate
 duplicity cleanup
 duplicity expire
 duplicity prune

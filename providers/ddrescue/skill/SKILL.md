@@ -39,3 +39,5 @@ Copy the first one with its map as the domain. Then resume the same image and ne
 - `simulate` stops at the last good block of the test map, so it does not simulate a bad end
 - `DDRESCUE_FILES_MISMATCH` means that the files are not from the same rescue. Never force a way around it
 - After `fill`, a value of `unmapped_bytes` over zero means that the map does not describe the end of the image. That is normal after a copy with `--full-size`. Otherwise the map can be cut
+
+Run `ncly describe ddrescue copy --json` (or another subcommand) for flags and result schemas.

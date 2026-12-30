@@ -67,9 +67,9 @@ args = [
   { name = "map", required = true, summary = "ddrescue.arg.map" },
 ]
 flags = [
-  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
-  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
-  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", summary = "ddrescue.flag.output_position" },
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", minimum = 0, default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", minimum = 1, summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", minimum = 0, maximum = 1000000000000, summary = "ddrescue.flag.output_position" },
   { name = "domain", shorthand = "m", value = "map", summary = "ddrescue.flag.domain" },
   { name = "full-size", shorthand = "x", summary = "ddrescue.flag.full_size" },
   { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
@@ -126,10 +126,10 @@ args = [
   { name = "map", required = true, summary = "ddrescue.arg.old_map" },
 ]
 flags = [
-  { name = "retries", shorthand = "r", value = "number", type = "integer", default = 1, summary = "ddrescue.flag.retries" },
-  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
-  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
-  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", summary = "ddrescue.flag.output_position" },
+  { name = "retries", shorthand = "r", value = "number", type = "integer", minimum = 0, maximum = 10, default = 1, summary = "ddrescue.flag.retries" },
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", minimum = 0, default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", minimum = 1, summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", minimum = 0, maximum = 1000000000000, summary = "ddrescue.flag.output_position" },
   { name = "domain", shorthand = "m", value = "map", summary = "ddrescue.flag.domain" },
   { name = "full-size", shorthand = "x", summary = "ddrescue.flag.full_size" },
   { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
@@ -246,9 +246,9 @@ args = [
   { name = "map", required = true, summary = "ddrescue.arg.new_map" },
 ]
 flags = [
-  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
-  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
-  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", summary = "ddrescue.flag.output_position" },
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", minimum = 0, default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", minimum = 1, summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", minimum = 0, maximum = 1000000000000, summary = "ddrescue.flag.output_position" },
   { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
 ]
 
@@ -304,9 +304,9 @@ args = [
 flags = [
   { name = "status", shorthand = "t", value = "status", required = true, variadic = true, values = ["bad", "unscraped", "untrimmed", "untried", "rescued"], summary = "ddrescue.flag.status" },
   { name = "location", shorthand = "l", summary = "ddrescue.flag.location" },
-  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
-  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
-  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", summary = "ddrescue.flag.output_position" },
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", minimum = 0, default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", minimum = 1, summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", minimum = 0, maximum = 1000000000000, summary = "ddrescue.flag.output_position" },
   { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
 ]
 
@@ -362,9 +362,9 @@ args = [
   { name = "output", required = true, summary = "ddrescue.arg.output" },
 ]
 flags = [
-  { name = "position", shorthand = "i", value = "bytes", type = "integer", default = 0, summary = "ddrescue.flag.position" },
-  { name = "size", shorthand = "s", value = "bytes", type = "integer", summary = "ddrescue.flag.size" },
-  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", required = true, summary = "ddrescue.flag.output_position" },
+  { name = "position", shorthand = "i", value = "bytes", type = "integer", minimum = 0, default = 0, summary = "ddrescue.flag.position" },
+  { name = "size", shorthand = "s", value = "bytes", type = "integer", minimum = 1, summary = "ddrescue.flag.size" },
+  { name = "output-position", shorthand = "o", value = "bytes", type = "integer", minimum = 0, maximum = 1000000000000, required = true, summary = "ddrescue.flag.output_position" },
   { name = "force", shorthand = "f", summary = "ddrescue.flag.force" },
 ]
 

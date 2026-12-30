@@ -151,14 +151,14 @@ func area(call provider.Call) (client.Area, error) {
 }
 
 // planned gives the answer of a dry run.
-func planned(call provider.Call, text string, creates, replaces bool, data fields) contract.Outcome {
+func planned(call provider.Call, text string, creates, replaces bool, data fields, extra ...provider.PendingCheck) contract.Outcome {
 	provider.PrintLine(call, text)
 	data["dry_run"], data["overwrite"] = true, replaces
 	checks := provider.PendingWrite(call.Printer, replaces)
 	if creates && replaces {
 		checks = append(checks, provider.PendingWrite(call.Printer, false)...)
 	}
-	data["pending_checks"] = checks
+	data["pending_checks"] = append(checks, extra...)
 	return contract.Outcome{Data: data}
 }
 
@@ -194,7 +194,14 @@ func handleRescue(ctx context.Context, call provider.Call) contract.Outcome {
 		"Rescued": call.Printer.Size(res.Rescued), "Bad": call.Printer.Size(res.Bad), "Pending": call.Printer.Size(res.Pending), "Areas": res.BadAreas,
 	}
 	if r.DryRun {
-		return planned(call, call.Printer.T("ddrescue.text.rescue_plan", text), res.Creates, res.Replaces, data)
+		var extra []provider.PendingCheck
+		if !r.Resume {
+			extra = append(extra, provider.PendingCheck{
+				ID:      "rescue.readability",
+				Message: call.Printer.T("ddrescue.pending.readability"),
+			})
+		}
+		return planned(call, call.Printer.T("ddrescue.text.rescue_plan", text), res.Creates, res.Replaces, data, extra...)
 	}
 	addCounts(data, res.Counts)
 	data["new_bytes"], data["image_bytes"] = res.New, res.ImageBytes

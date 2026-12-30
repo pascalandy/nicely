@@ -25,7 +25,12 @@ func TestSecondCopy(t *testing.T) {
 }
 
 func TestPendingChecksOfTwoOutputs(t *testing.T) {
-	for command, want := range map[string]string{"copy in new new.map": "link", "copy in half new.map": "rename link", "copy in new half.map": "rename link", "copy in half half.map": "rename"} {
+	for command, want := range map[string]string{
+		"copy in new new.map":   "link rescue.readability",
+		"copy in half new.map":  "rename link rescue.readability",
+		"copy in new half.map":  "rename link rescue.readability",
+		"copy in half half.map": "rename rescue.readability",
+	} {
 		folder(t)
 		fake(t, "1.30", "exit 1")
 		out := run(t, call(t, command, flags{"force": "true", "dry-run": "true"}))

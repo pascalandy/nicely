@@ -41,7 +41,8 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "534543544f522d3020534543544f522d"
+                "Prefix": "534543544f522d3020534543544f522d",
+                "SHA256": "c0e2e7f8fff0684b5f085b465324b04aa4a98e3a02fde5b34a03720840751f2e"
               },
               "new.map": {
                 "Exists": true,
@@ -72,7 +73,8 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "534543544f522d3020534543544f522d"
+                "Prefix": "534543544f522d3020534543544f522d",
+                "SHA256": "5fabb6c0f29f36b2b6216173907e8a723e08a8ffd50bfaf60f9055ee3bb7ba77"
               },
               "new.map": {
                 "Exists": true,
@@ -105,7 +107,8 @@
             "Files": {
               "kept.img": {
                 "Exists": true,
-                "Prefix": "534543544f522d3020534543544f522d"
+                "Prefix": "534543544f522d3020534543544f522d",
+                "SHA256": "c0e2e7f8fff0684b5f085b465324b04aa4a98e3a02fde5b34a03720840751f2e"
               },
               "new.map": {
                 "Exists": true,
@@ -260,7 +263,8 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "0000000000000000000000000000000000000000000000000000000000000000"
+                "Prefix": "0000000000000000000000000000000000000000000000000000000000000000",
+                "SHA256": "89b452c743db02bb44632bbb1bfabf5c704918e7e8e53aea418dd3e29b343872"
               },
               "new.map": {
                 "Exists": true,
@@ -293,7 +297,8 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "534543544f522d3220534543544f522d"
+                "Prefix": "534543544f522d3220534543544f522d",
+                "SHA256": "6ee82f6e66ab887796edbf294622ea64cfc4ad5c69423fe1ccabb81ca6611901"
               },
               "new.map": {
                 "Exists": true,
@@ -349,7 +354,8 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "0000000000000000000000000000000000000000000000000000000000000000"
+                "Prefix": "0000000000000000000000000000000000000000000000000000000000000000",
+                "SHA256": "aafcf2eade4a266e53b7f429aeef78d95ad464b7053f218ef64bd484c713de8a"
               },
               "new.map": {
                 "Exists": true,
@@ -436,7 +442,8 @@
             "Files": {
               "part.img": {
                 "Exists": true,
-                "Prefix": "534543544f522d3020534543544f522d"
+                "Prefix": "534543544f522d3020534543544f522d",
+                "SHA256": "c0e2e7f8fff0684b5f085b465324b04aa4a98e3a02fde5b34a03720840751f2e"
               },
               "rescue.map": {
                 "Exists": true,
@@ -611,11 +618,37 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "534543544f522d3020534543544f522d"
+                "Prefix": "534543544f522d3020534543544f522d",
+                "SHA256": "71a04abf31b999230af963aeed4508dbe084be65f3cb544c1ab3c27ad21c7be5"
               },
               "new.map": {
                 "Exists": true,
                 "Prefix": "23204d617066696c652e204372656174656420627920474e55"
+              }
+            }
+          }
+        },
+        {
+          "Job": "simulate",
+          "ID": "simulate-occupied",
+          "Args": [
+            "simulate",
+            "in.img",
+            "rescue.map",
+            "kept.img",
+            "new.map",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.img": {
+                "Exists": true,
+                "Same": true
+              },
+              "new.map": {
+                "Exists": false
               }
             }
           }
@@ -787,7 +820,8 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "4241442142414421424144214241442142414421424144214241442142414421"
+                "Prefix": "4241442142414421424144214241442142414421424144214241442142414421",
+                "SHA256": "0baad5b0a2a2a5ee7d43ee0ecebbc5c2ee3490a63c59ad2414b0117d644eb578"
               },
               "in.img": {
                 "Exists": true,
@@ -822,7 +856,8 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "0a2320706f736974696f6e203078303030303030303020736563746f72203078"
+                "Prefix": "0a2320706f736974696f6e203078303030303030303020736563746f72203078",
+                "SHA256": "ef84d9e235353c9ddc59cbab869a89292531fda3ef5fa79f21178a615d70c12c"
               }
             }
           }
@@ -923,7 +958,8 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "534543544f522d3220534543544f522d"
+                "Prefix": "534543544f522d3220534543544f522d",
+                "SHA256": "faaa6e0d94064419fa31d8beb61c3ac6665d849f5f18a26b65ac5c6e6c780ac8"
               },
               "in.img": {
                 "Exists": true,
@@ -953,7 +989,30 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "534543544f522d3020534543544f522d"
+                "Prefix": "534543544f522d3020534543544f522d",
+                "SHA256": "947e38fefa4cc6618b0618f64816a644870653dca336d0797bab13eac506cf6d"
+              }
+            }
+          }
+        },
+        {
+          "Job": "copy-within",
+          "ID": "copy-within-occupied",
+          "Args": [
+            "copy-within",
+            "in.img",
+            "kept.img",
+            "--output-position",
+            "100",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.img": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -1052,7 +1111,8 @@
             "Files": {
               "new.img": {
                 "Exists": true,
-                "Prefix": "534543544f522d3020534543544f522d"
+                "Prefix": "534543544f522d3020534543544f522d",
+                "SHA256": "45adeda42ec41f53ae18307a80cdedc996cc8fe227b85559e893868d615fb862"
               }
             }
           }
