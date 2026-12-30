@@ -9,7 +9,13 @@ import (
 	"os"
 )
 
-const kdbxSignature = "\x03\xd9\xa2\x9a\x67\xfb\x4b\xb5"
+const (
+	kdbxSignature   = "\x03\xd9\xa2\x9a\x67\xfb\x4b\xb5"
+	kdbxEndOfHeader = "\r\n\r\n"
+
+	kdbx3Required uint16 = 1<<2 | 1<<3 | 1<<4 | 1<<5 | 1<<6 | 1<<7 | 1<<8 | 1<<9 | 1<<10
+	kdbx4Required uint16 = 1<<2 | 1<<3 | 1<<4 | 1<<7 | 1<<11
+)
 
 var (
 	cipherAES      = [16]byte{0x31, 0xc1, 0xf2, 0xe6, 0xbf, 0x71, 0x43, 0x50, 0xbe, 0x58, 0x05, 0x21, 0x6a, 0xfc, 0x5a, 0xff}
@@ -57,22 +63,41 @@ func parseCipher(id [16]byte) (block16, chacha, ok bool) {
 }
 
 func validIV(ivSize uint32, chacha bool) bool {
-	if ivSize == 0 {
-		return true
-	}
 	if chacha {
 		return ivSize == 12
 	}
 	return ivSize == 16
 }
 
+func recordField(seen *uint16, id byte) bool {
+	bit := uint16(1) << id
+	if *seen&bit != 0 {
+		return false
+	}
+	*seen |= bit
+	return true
+}
+
+func validEndOfHeader(r io.Reader, size int64) bool {
+	if size != 4 {
+		return false
+	}
+	var eoh [4]byte
+	if _, err := io.ReadFull(r, eoh[:]); err != nil {
+		return false
+	}
+	return string(eoh[:]) == kdbxEndOfHeader
+}
+
 func validKDBX3(r io.Reader, fileSize int64) bool {
 	offset := int64(12)
-	var seenCipher, seenMasterSeed, block16, chacha bool
+	var seen uint16
+	var block16, chacha bool
 	var ivSize uint32
 	var fh [3]byte
 	var cid [16]byte
-	var comp [4]byte
+	var u32 [4]byte
+	var u64 [8]byte
 	for {
 		if _, err := io.ReadFull(r, fh[:]); err != nil {
 			return false
@@ -85,17 +110,21 @@ func validKDBX3(r io.Reader, fileSize int64) bool {
 		}
 		switch id {
 		case 0:
-			if _, err := io.CopyN(io.Discard, r, size); err != nil {
+			if !validEndOfHeader(r, size) {
 				return false
 			}
 			offset += size
 			rem := fileSize - offset
-			if !seenCipher || !seenMasterSeed || !validIV(ivSize, chacha) || rem <= 0 {
+			if seen&kdbx3Required != kdbx3Required || !validIV(ivSize, chacha) || rem <= 0 {
 				return false
 			}
 			return !block16 || rem%16 == 0
+		case 1:
+			if _, err := io.CopyN(io.Discard, r, size); err != nil {
+				return false
+			}
 		case 2:
-			if size != 16 {
+			if !recordField(&seen, id) || size != 16 {
 				return false
 			}
 			if _, err := io.ReadFull(r, cid[:]); err != nil {
@@ -106,38 +135,29 @@ func validKDBX3(r io.Reader, fileSize int64) bool {
 			if !ok {
 				return false
 			}
-			seenCipher = true
 		case 3:
-			if size != 4 {
+			if !recordField(&seen, id) || size != 4 {
 				return false
 			}
-			if _, err := io.ReadFull(r, comp[:]); err != nil || binary.LittleEndian.Uint32(comp[:]) > 1 {
+			if _, err := io.ReadFull(r, u32[:]); err != nil || binary.LittleEndian.Uint32(u32[:]) > 1 {
 				return false
 			}
-		case 4:
-			if size != 32 {
-				return false
-			}
-			if _, err := io.CopyN(io.Discard, r, size); err != nil {
-				return false
-			}
-			seenMasterSeed = true
-		case 5, 8, 9:
-			if size != 32 {
+		case 4, 5, 8, 9:
+			if !recordField(&seen, id) || size != 32 {
 				return false
 			}
 			if _, err := io.CopyN(io.Discard, r, size); err != nil {
 				return false
 			}
 		case 6:
-			if size != 8 {
+			if !recordField(&seen, id) || size != 8 {
 				return false
 			}
-			if _, err := io.CopyN(io.Discard, r, size); err != nil {
+			if _, err := io.ReadFull(r, u64[:]); err != nil || binary.LittleEndian.Uint64(u64[:]) == 0 {
 				return false
 			}
 		case 7:
-			if size != 16 && size != 12 {
+			if !recordField(&seen, id) || (size != 16 && size != 12) {
 				return false
 			}
 			if _, err := io.CopyN(io.Discard, r, size); err != nil {
@@ -145,16 +165,18 @@ func validKDBX3(r io.Reader, fileSize int64) bool {
 			}
 			ivSize = uint32(size)
 		case 10:
-			if size != 4 {
+			if !recordField(&seen, id) || size != 4 {
 				return false
 			}
-			if _, err := io.CopyN(io.Discard, r, size); err != nil {
+			if _, err := io.ReadFull(r, u32[:]); err != nil {
+				return false
+			}
+			streamID := binary.LittleEndian.Uint32(u32[:])
+			if streamID != 2 && streamID != 3 {
 				return false
 			}
 		default:
-			if _, err := io.CopyN(io.Discard, r, size); err != nil {
-				return false
-			}
+			return false
 		}
 		offset += size
 	}
@@ -162,11 +184,12 @@ func validKDBX3(r io.Reader, fileSize int64) bool {
 
 func validKDBX4(f, r io.Reader, hasher hash.Hash, fileSize int64) bool {
 	offset := int64(12)
-	var seenCipher, seenMasterSeed, seenKDF, chacha bool
+	var seen uint16
+	var chacha bool
 	var ivSize uint32
 	var fh [5]byte
 	var cid [16]byte
-	var comp [4]byte
+	var u32 [4]byte
 	for {
 		if _, err := io.ReadFull(r, fh[:]); err != nil {
 			return false
@@ -179,11 +202,11 @@ func validKDBX4(f, r io.Reader, hasher hash.Hash, fileSize int64) bool {
 		}
 		switch id {
 		case 0:
-			if _, err := io.CopyN(io.Discard, r, size); err != nil {
+			if !validEndOfHeader(r, size) {
 				return false
 			}
 			offset += size
-			if !seenCipher || !seenMasterSeed || !seenKDF || !validIV(ivSize, chacha) || fileSize-offset <= 64 {
+			if seen&kdbx4Required != kdbx4Required || !validIV(ivSize, chacha) || fileSize-offset <= 64 {
 				return false
 			}
 			var stored [32]byte
@@ -191,8 +214,12 @@ func validKDBX4(f, r io.Reader, hasher hash.Hash, fileSize int64) bool {
 				return false
 			}
 			return bytes.Equal(hasher.Sum(nil), stored[:])
+		case 1, 12:
+			if _, err := io.CopyN(io.Discard, r, size); err != nil {
+				return false
+			}
 		case 2:
-			if size != 16 {
+			if !recordField(&seen, id) || size != 16 {
 				return false
 			}
 			if _, err := io.ReadFull(r, cid[:]); err != nil {
@@ -203,24 +230,22 @@ func validKDBX4(f, r io.Reader, hasher hash.Hash, fileSize int64) bool {
 			if !ok {
 				return false
 			}
-			seenCipher = true
 		case 3:
-			if size != 4 {
+			if !recordField(&seen, id) || size != 4 {
 				return false
 			}
-			if _, err := io.ReadFull(r, comp[:]); err != nil || binary.LittleEndian.Uint32(comp[:]) > 1 {
+			if _, err := io.ReadFull(r, u32[:]); err != nil || binary.LittleEndian.Uint32(u32[:]) > 1 {
 				return false
 			}
 		case 4:
-			if size != 32 {
+			if !recordField(&seen, id) || size != 32 {
 				return false
 			}
 			if _, err := io.CopyN(io.Discard, r, size); err != nil {
 				return false
 			}
-			seenMasterSeed = true
 		case 7:
-			if size != 16 && size != 12 {
+			if !recordField(&seen, id) || (size != 16 && size != 12) {
 				return false
 			}
 			if _, err := io.CopyN(io.Discard, r, size); err != nil {
@@ -228,17 +253,14 @@ func validKDBX4(f, r io.Reader, hasher hash.Hash, fileSize int64) bool {
 			}
 			ivSize = uint32(size)
 		case 11:
-			if size == 0 {
+			if !recordField(&seen, id) || size == 0 {
 				return false
 			}
 			if _, err := io.CopyN(io.Discard, r, size); err != nil {
 				return false
 			}
-			seenKDF = true
 		default:
-			if _, err := io.CopyN(io.Discard, r, size); err != nil {
-				return false
-			}
+			return false
 		}
 		offset += size
 	}

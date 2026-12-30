@@ -12,20 +12,61 @@ import (
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
-func validKDBX4() []byte {
+type rawField struct {
+	id   byte
+	data []byte
+}
+
+func kdbx3Raw(omit byte, eoh []byte) []byte {
+	fields := []rawField{
+		{2, []byte{0x31, 0xc1, 0xf2, 0xe6, 0xbf, 0x71, 0x43, 0x50, 0xbe, 0x58, 0x05, 0x21, 0x6a, 0xfc, 0x5a, 0xff}},
+		{3, []byte{1, 0, 0, 0}},
+		{4, make([]byte, 32)},
+		{5, make([]byte, 32)},
+		{6, []byte{1, 0, 0, 0, 0, 0, 0, 0}},
+		{7, make([]byte, 16)},
+		{8, make([]byte, 32)},
+		{9, make([]byte, 32)},
+		{10, []byte{2, 0, 0, 0}},
+	}
+	var b bytes.Buffer
+	b.WriteString("\x03\xd9\xa2\x9a\x67\xfb\x4b\xb5\x01\x00\x03\x00")
+	write := func(id byte, data []byte) {
+		b.WriteByte(id)
+		_ = binary.Write(&b, binary.LittleEndian, uint16(len(data)))
+		b.Write(data)
+	}
+	for _, f := range fields {
+		if f.id != omit {
+			write(f.id, f.data)
+		}
+	}
+	write(0, eoh)
+	b.Write(make([]byte, 16))
+	return b.Bytes()
+}
+
+func kdbx4Raw(omit byte, eoh []byte) []byte {
+	fields := []rawField{
+		{2, []byte{0x31, 0xc1, 0xf2, 0xe6, 0xbf, 0x71, 0x43, 0x50, 0xbe, 0x58, 0x05, 0x21, 0x6a, 0xfc, 0x5a, 0xff}},
+		{3, []byte{1, 0, 0, 0}},
+		{4, make([]byte, 32)},
+		{7, make([]byte, 16)},
+		{11, []byte{1, 2, 3, 4}},
+	}
 	var hdr bytes.Buffer
 	hdr.WriteString("\x03\xd9\xa2\x9a\x67\xfb\x4b\xb5\x01\x00\x04\x00")
-	field := func(id byte, data []byte) {
+	write := func(id byte, data []byte) {
 		hdr.WriteByte(id)
 		_ = binary.Write(&hdr, binary.LittleEndian, uint32(len(data)))
 		hdr.Write(data)
 	}
-	field(2, []byte{0x31, 0xc1, 0xf2, 0xe6, 0xbf, 0x71, 0x43, 0x50, 0xbe, 0x58, 0x05, 0x21, 0x6a, 0xfc, 0x5a, 0xff})
-	field(3, []byte{1, 0, 0, 0})
-	field(4, make([]byte, 32))
-	field(7, make([]byte, 16))
-	field(11, []byte{1, 2, 3, 4})
-	field(0, []byte("\r\n\r\n"))
+	for _, f := range fields {
+		if f.id != omit {
+			write(f.id, f.data)
+		}
+	}
+	write(0, eoh)
 	sum := sha256.Sum256(hdr.Bytes())
 	var out bytes.Buffer
 	out.Write(hdr.Bytes())
@@ -33,6 +74,10 @@ func validKDBX4() []byte {
 	out.Write(make([]byte, 32))
 	out.Write(make([]byte, 16))
 	return out.Bytes()
+}
+
+func validKDBX4() []byte {
+	return kdbx4Raw(0, []byte("\r\n\r\n"))
 }
 
 func TestDiagnosticRegressions(t *testing.T) {
@@ -96,13 +141,38 @@ func TestFramingPreparationAgreement(t *testing.T) {
 	badSHA4 := validKDBX4()
 	badSHA4[len(badSHA4)-16-32-1] ^= 0xff
 
+	eoh := []byte("\r\n\r\n")
+	mutatedEOHLen := bytes.Clone(base3)
+	// EndOfHeader in validKDBX3 sits 23 bytes before the end (3-byte header + 4-byte EOH + 16-byte payload).
+	mutatedEOHLen[len(mutatedEOHLen)-22] = 20
+
 	cases := map[string][]byte{
-		"kdbx3-truncated-20":     base3[:20],
-		"kdbx3-offset-13-17":     mutated13,
-		"kdbx3-aes-unaligned":    base3[:len(base3)-1],
-		"non-kdbx-bytes":         []byte("plain text file"),
-		"kdbx4-corrupted-sha256": badSHA4,
-		"kdbx4-truncated-header": validKDBX4()[:24],
+		"kdbx3-truncated-20":             base3[:20],
+		"kdbx3-offset-13-17":             mutated13,
+		"kdbx3-aes-unaligned":            base3[:len(base3)-1],
+		"kdbx3-missing-cipher":           kdbx3Raw(2, eoh),
+		"kdbx3-missing-compression":      kdbx3Raw(3, eoh),
+		"kdbx3-missing-master-seed":      kdbx3Raw(4, eoh),
+		"kdbx3-missing-transform-seed":   kdbx3Raw(5, eoh),
+		"kdbx3-missing-transform-rounds": kdbx3Raw(6, eoh),
+		"kdbx3-missing-encryption-iv":    kdbx3Raw(7, eoh),
+		"kdbx3-missing-protected-stream": kdbx3Raw(8, eoh),
+		"kdbx3-missing-stream-start":     kdbx3Raw(9, eoh),
+		"kdbx3-missing-inner-stream-id":  kdbx3Raw(10, eoh),
+		"kdbx3-eoh-len-4-to-20":          mutatedEOHLen,
+		"kdbx3-eoh-len-0":                kdbx3Raw(0, nil),
+		"kdbx3-eoh-wrong-content":        kdbx3Raw(0, []byte("AAAA")),
+		"non-kdbx-bytes":                 []byte("plain text file"),
+		"kdbx4-corrupted-sha256":         badSHA4,
+		"kdbx4-truncated-header":         validKDBX4()[:24],
+		"kdbx4-missing-cipher":           kdbx4Raw(2, eoh),
+		"kdbx4-missing-compression":      kdbx4Raw(3, eoh),
+		"kdbx4-missing-master-seed":      kdbx4Raw(4, eoh),
+		"kdbx4-missing-encryption-iv":    kdbx4Raw(7, eoh),
+		"kdbx4-missing-kdf-parameters":   kdbx4Raw(11, eoh),
+		"kdbx4-eoh-len-20":               kdbx4Raw(0, make([]byte, 20)),
+		"kdbx4-eoh-len-0":                kdbx4Raw(0, nil),
+		"kdbx4-eoh-wrong-content":        kdbx4Raw(0, []byte("AAAA")),
 	}
 	for name, raw := range cases {
 		t.Run(name, func(t *testing.T) {
