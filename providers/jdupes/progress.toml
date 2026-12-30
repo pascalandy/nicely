@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "1a742ecd7db081a1956dfeff6d5668f1597a58af3348d703969521f18ace3b69"
 
 [[jobs]]
@@ -11,9 +11,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes find"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
+evidence = "live.json#find"
 
 [[jobs]]
 id = "summary"
@@ -23,9 +23,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes summary"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
+evidence = "live.json#summary"
 
 [[jobs]]
 id = "report"
@@ -35,9 +35,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes report"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
+evidence = "live.json#report"
 
 [[jobs]]
 id = "check"
@@ -47,9 +47,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes check"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
+evidence = "live.json#check"
 
 [[jobs]]
 id = "unique"
@@ -59,9 +59,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes unique"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
+evidence = "live.json#unique"
 
 [[jobs]]
 id = "dedupe"
@@ -71,9 +71,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes dedupe"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
+evidence = "live.json#dedupe"
 
 [[jobs]]
 id = "index"
@@ -83,9 +83,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes index"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
+evidence = "live.json#index"
 
 [[jobs]]
 id = "clean"
@@ -95,9 +95,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes clean"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
+evidence = "live.json#clean"
 
 [[jobs]]
 id = "backup"
@@ -107,9 +107,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes backup"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/live.json"
+evidence = "live.json#backup"
 
 [[jobs]]
 id = "delete"
@@ -127,9 +127,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes hardlink"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/operations_test.go:51"
+evidence = "live.json#hardlink"
 
 [[jobs]]
 id = "symlink"
@@ -147,9 +147,9 @@ class = "command"
 wave = 1
 status = "tested"
 command = "jdupes split"
-owner = "Codex"
+owner = "gemini-4-neon"
 tool_version = "1.31.3"
-evidence = "providers/jdupes/operations_test.go:51"
+evidence = "live.json#split"
 
 [[jobs]]
 id = "help"

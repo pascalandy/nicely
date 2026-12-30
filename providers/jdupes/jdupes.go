@@ -123,14 +123,19 @@ func change(ctx context.Context, call provider.Call, c client.Client, m client.M
 		return failure(call, err)
 	}
 	msg := call.Printer.T("jdupes.effect."+action, fields{"Total": m.Duplicates})
-	provider.PrintLine(call, msg)
 	if call.Flags["dry-run"] == "true" {
+		provider.PrintLine(call, msg)
 		return contract.Outcome{Data: fields{"dry_run": true, "duplicates": m.Duplicates, "pending_checks": []provider.PendingCheck{{ID: "filesystem." + action, Message: msg}}}}
 	}
-	if call.Flags["force"] != "true" && m.Duplicates > 0 {
+	if call.Flags["force"] != "true" {
 		yes := false
 		if call.Mode == contract.Interactive {
-			yes, err = tui.Confirm(ctx, call.Stdin, call.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{Question: call.Printer.T("jdupes.proceed", nil), Choices: call.Printer.T("confirm.choices", nil), Yes: call.Printer.T("confirm.yes", nil)})
+			yes, err = tui.Confirm(ctx, call.Stdin, call.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
+				Question: call.Printer.T("jdupes.proceed", nil),
+				Facts:    []tui.Fact{{Label: call.Printer.T("jdupes.effect_label", nil), Value: msg}},
+				Choices:  call.Printer.T("confirm.choices", nil),
+				Yes:      call.Printer.T("confirm.yes", nil),
+			})
 			if err != nil {
 				return failure(call, err)
 			}
@@ -160,6 +165,7 @@ func database(ctx context.Context, call provider.Call, c client.Client) contract
 	}
 	data := fields{"output": output}
 	var pending []provider.PendingCheck
+	var planLines []string
 	for _, out := range []*platform.FileOutput{&d.Output, d.Backup} {
 		if out == nil {
 			continue
@@ -184,7 +190,7 @@ func database(ctx context.Context, call provider.Call, c client.Client) contract
 			return failure(call, client.ErrInput)
 		}
 		if call.Flags["dry-run"] == "true" {
-			provider.PrintLine(call, call.Printer.T("jdupes.plan", fields{"Path": provider.Display(out.Path)}))
+			planLines = append(planLines, call.Printer.T("jdupes.plan", fields{"Path": provider.Display(out.Path)}))
 			check := provider.PendingWrite(call.Printer, out.Replace)[0]
 			if out == d.Backup {
 				check.ID = "backup." + check.ID
@@ -193,13 +199,21 @@ func database(ctx context.Context, call provider.Call, c client.Client) contract
 		}
 	}
 	if call.Flags["dry-run"] == "true" {
+		for _, line := range planLines {
+			provider.PrintLine(call, line)
+		}
 		data["dry_run"] = true
 		data["pending_checks"] = append(pending, provider.PendingCheck{ID: "database.verify", Message: call.Printer.T("jdupes.verify", nil)})
 		return contract.Outcome{Data: data}
 	}
 	n, err := d.Publish(ctx, call)
 	if errors.Is(err, fs.ErrExist) {
-		return occupied(call, output)
+		path := output
+		var pe *os.PathError
+		if errors.As(err, &pe) && pe.Path != "" {
+			path = pe.Path
+		}
+		return occupied(call, path)
 	}
 	if err != nil {
 		return failure(call, err)

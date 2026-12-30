@@ -160,9 +160,11 @@ func (d Database) Publish(ctx context.Context, call provider.Call) (int, error) 
 			return err
 		}
 		// See sources/database.txt and the -qY experiment in intake.toml.
-		for _, line := range strings.Split(strings.TrimSpace(string(end.Stderr)), "\n") {
-			if !strings.HasPrefix(line, "notice: hashdb is experimental.") && !strings.HasPrefix(line, "notice: new hash database '") && !strings.HasPrefix(line, "hashdb: backed up '") {
-				return errResult
+		if diag := strings.TrimSpace(string(end.Stderr)); diag != "" {
+			for _, line := range strings.Split(diag, "\n") {
+				if !strings.HasPrefix(line, "notice: hashdb is experimental.") && !strings.HasPrefix(line, "notice: new hash database '") && !strings.HasPrefix(line, "hashdb: backed up '") {
+					return errResult
+				}
 			}
 		}
 		return nil

@@ -5,6 +5,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
@@ -21,15 +22,15 @@ func (c *Client) Check(ctx context.Context, call provider.Call) error {
 	if len(c.Folders) == 0 {
 		return ErrInput
 	}
-	if size := call.Flags["min-size"]; size != "" {
+	if size, ok := call.Flags["min-size"]; ok {
 		n, err := strconv.ParseInt(size, 10, 64)
 		if err != nil || n <= 0 {
 			return ErrMinimum
 		}
 		c.Options = append(c.Options, "-X", "size+=:"+strconv.FormatInt(n, 10))
 	}
-	if ext := call.Flags["extension"]; ext != "" {
-		if strings.ContainsAny(ext, "./:\r\n") {
+	if ext, ok := call.Flags["extension"]; ok {
+		if !validExtensions(ext) {
 			return ErrExtension
 		}
 		c.Options = append(c.Options, "-X", "onlyext:"+ext)
@@ -118,4 +119,21 @@ func (c Client) load(path string) ([]byte, error) {
 		return nil, ErrInput
 	}
 	return data, nil
+}
+
+func validExtensions(ext string) bool {
+	if ext == "" || strings.ContainsAny(ext, "./:") {
+		return false
+	}
+	for _, part := range strings.Split(ext, ",") {
+		if part == "" {
+			return false
+		}
+		for _, r := range part {
+			if unicode.IsSpace(r) || unicode.IsControl(r) {
+				return false
+			}
+		}
+	}
+	return true
 }

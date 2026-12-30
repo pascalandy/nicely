@@ -118,7 +118,7 @@ func (c Client) read(ctx context.Context, call provider.Call, opts ...string) ([
 	if diag != "" {
 		return nil, errResult
 	}
-	if string(end.Stdout) == "No duplicates found.\n" {
+	if opts[0] != "-u" && string(end.Stdout) == "No duplicates found.\n" {
 		return nil, nil
 	}
 	body, ok := bytes.CutSuffix(end.Stdout, []byte{0, '\n'})

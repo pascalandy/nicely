@@ -22,7 +22,7 @@ args = [
 ]
 flags = [
   { name = "recursive", summary = "jdupes.recursive" },
-  { name = "min-size", value = "bytes", type = "integer", summary = "jdupes.minimum" },
+  { name = "min-size", value = "bytes", type = "integer", minimum = 1, summary = "jdupes.minimum" },
   { name = "extension", value = "extensions", summary = "jdupes.extension" },
   { name = "one-file-system", summary = "jdupes.device" },
   { name = "database", value = "path", summary = "jdupes.database" },
@@ -47,7 +47,7 @@ args = [
 ]
 flags = [
   { name = "recursive", summary = "jdupes.recursive" },
-  { name = "min-size", value = "bytes", type = "integer", summary = "jdupes.minimum" },
+  { name = "min-size", value = "bytes", type = "integer", minimum = 1, summary = "jdupes.minimum" },
   { name = "extension", value = "extensions", summary = "jdupes.extension" },
   { name = "one-file-system", summary = "jdupes.device" },
   { name = "database", value = "path", summary = "jdupes.database" },
@@ -73,7 +73,7 @@ args = [
 ]
 flags = [
   { name = "recursive", summary = "jdupes.recursive" },
-  { name = "min-size", value = "bytes", type = "integer", summary = "jdupes.minimum" },
+  { name = "min-size", value = "bytes", type = "integer", minimum = 1, summary = "jdupes.minimum" },
   { name = "extension", value = "extensions", summary = "jdupes.extension" },
   { name = "one-file-system", summary = "jdupes.device" },
   { name = "database", value = "path", summary = "jdupes.database" },
@@ -100,7 +100,7 @@ args = [
 ]
 flags = [
   { name = "recursive", summary = "jdupes.recursive" },
-  { name = "min-size", value = "bytes", type = "integer", summary = "jdupes.minimum" },
+  { name = "min-size", value = "bytes", type = "integer", minimum = 1, summary = "jdupes.minimum" },
   { name = "extension", value = "extensions", summary = "jdupes.extension" },
   { name = "one-file-system", summary = "jdupes.device" },
   { name = "database", value = "path", summary = "jdupes.database" },
@@ -125,7 +125,7 @@ args = [
 ]
 flags = [
   { name = "recursive", summary = "jdupes.recursive" },
-  { name = "min-size", value = "bytes", type = "integer", summary = "jdupes.minimum" },
+  { name = "min-size", value = "bytes", type = "integer", minimum = 1, summary = "jdupes.minimum" },
   { name = "extension", value = "extensions", summary = "jdupes.extension" },
   { name = "one-file-system", summary = "jdupes.device" },
   { name = "database", value = "path", summary = "jdupes.database" },
@@ -152,7 +152,7 @@ args = [
 flags = [
   { name = "recursive", summary = "jdupes.recursive" },
   { name = "force", summary = "jdupes.force" },
-  { name = "min-size", value = "bytes", type = "integer", summary = "jdupes.minimum" },
+  { name = "min-size", value = "bytes", type = "integer", minimum = 1, summary = "jdupes.minimum" },
   { name = "extension", value = "extensions", summary = "jdupes.extension" },
   { name = "one-file-system", summary = "jdupes.device" },
 ]
@@ -312,7 +312,7 @@ args = [
 flags = [
   { name = "recursive", summary = "jdupes.recursive" },
   { name = "force", summary = "jdupes.force" },
-  { name = "min-size", value = "bytes", type = "integer", summary = "jdupes.minimum" },
+  { name = "min-size", value = "bytes", type = "integer", minimum = 1, summary = "jdupes.minimum" },
   { name = "extension", value = "extensions", summary = "jdupes.extension" },
   { name = "one-file-system", summary = "jdupes.device" },
 ]
@@ -351,7 +351,7 @@ args = [
 flags = [
   { name = "recursive", summary = "jdupes.recursive" },
   { name = "force", summary = "jdupes.force" },
-  { name = "min-size", value = "bytes", type = "integer", summary = "jdupes.minimum" },
+  { name = "min-size", value = "bytes", type = "integer", minimum = 1, summary = "jdupes.minimum" },
   { name = "extension", value = "extensions", summary = "jdupes.extension" },
   { name = "one-file-system", summary = "jdupes.device" },
 ]

@@ -110,6 +110,10 @@ other = "Rename affected files or choose another folder."
 description = "jdupes proceed message"
 other = "Proceed with these changes?"
 
+["jdupes.effect_label"]
+description = "Label for the planned change in the interactive confirmation"
+other = "Effect"
+
 ["jdupes.force_hint"]
 description = "jdupes force_hint message"
 other = "Review the dry run and pass --force to approve these changes."

@@ -252,12 +252,6 @@ inkscape outline
 inkscape page
 inkscape plain
 inkscape vector
-jdupes backup
-jdupes clean
-jdupes dedupe
-jdupes hardlink
-jdupes index
-jdupes split
 jpegoptim compress
 jpegoptim strip
 khard move
