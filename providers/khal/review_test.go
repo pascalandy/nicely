@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	copyEvent = `/bin/cp "$8" "${3%/*}/events/meeting.ics"`
+	copyEvent = `/bin/cp "$9" "${3%/*}/events/meeting.ics"`
 	sample    = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:meeting\nDTSTART:20261225T100000Z\nEND:VEVENT\nEND:VCALENDAR\n"
 )
 

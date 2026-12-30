@@ -58,3 +58,114 @@ result = "Preview succeeded but import expanded the invalid recurrence and raise
 [[experiments]]
 command = "khal -c names printcalendars"
 result = "Quoted calendar sections preserve names containing accents and spaces. The provider reports names containing line breaks separately."
+
+[[experiments]]
+command = "timeout 4 khal --no-color -c cfg import --batch -a local int0.ics"
+result = "RRULE:FREQ=DAILY;INTERVAL=0 (and VTIMEZONE RRULE:FREQ=YEARLY;INTERVAL=0) hung until timeout (exit 124). INTERVAL=-1 exited 1 with dateutil ValueError. COUNT=0 and UNTIL<DTSTART exited 0 with 'This event will not be available in khal.' on stderr. The client rejects non-positive or non-integer INTERVAL/COUNT before running Khal and rejects unexpected exit-0 stderr."
+
+[[experiments]]
+command = "khal --no-color -c cfg search --json all -- '' and '   '"
+result = "Empty query returned every event with broken start-style formatting and whitespace returned empty output; blank queries are rejected before running Khal with USAGE_INVALID."
+
+[[experiments]]
+command = "env -i PATH=/usr/local/bin:/usr/bin HOME=$T XDG_CONFIG_HOME=$T XDG_DATA_HOME=$T XDG_CACHE_HOME=$T LC_ALL=C COLUMNS=1000000 TZ=UTC PYTHONNOUSERSITE=1 PYTHONPATH='' PYTHONHOME='' PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONSTARTUP='' PYTHONINSPECT='' PYTHONWARNINGS='' NO_COLOR=1 CLICOLOR_FORCE='' FORCE_COLOR='' khal --no-color -c cfg list --json all -- 2026-12-25 2026-12-25"
+result = "Exit 0 with deterministic UTC JSON output under full Python, color, locale, and XDG/HOME isolation."
+
+[[experiments]]
+command = "ncly-khal import (repeated twice across a 2-second gap for import, replace, and batch fixtures)"
+result = "Every written file had identical SHA-256 bytes across runs; ncly-khal new embeds current UTC DTSTAMP so its digest varies by second."
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale formatting and date/day names in Khal output."
+handling = "set"
+
+[[env_vars]]
+name = "COLUMNS"
+effect = "Controls Click terminal line wrapping for JSON and text output."
+handling = "set"
+
+[[env_vars]]
+name = "TZ"
+effect = "Controls default timezone interpretation in Python and Khal."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONNOUSERSITE"
+effect = "Prevents user site-packages from altering Khal's Python runtime."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONUTF8"
+effect = "Forces UTF-8 mode in Python independent of ambient locale."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONIOENCODING"
+effect = "Forces UTF-8 encoding on Python standard streams."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONPATH"
+effect = "Could inject arbitrary Python modules into Khal."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONHOME"
+effect = "Could redirect Python standard library lookup."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONSTARTUP"
+effect = "Could execute ambient startup code in Python."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONINSPECT"
+effect = "Could force interactive Python inspection on exit."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONWARNINGS"
+effect = "Could emit warning lines to stderr on exit 0."
+handling = "strip"
+
+[[env_vars]]
+name = "NO_COLOR"
+effect = "Disables ANSI color escape codes in Click/Khal output."
+handling = "set"
+
+[[env_vars]]
+name = "CLICOLOR_FORCE"
+effect = "Could force ANSI color output despite --no-color."
+handling = "strip"
+
+[[env_vars]]
+name = "FORCE_COLOR"
+effect = "Could force ANSI color output in Click."
+handling = "strip"
+
+[[env_vars]]
+name = "HOME"
+effect = "Default fallback for Khal configuration and cache paths."
+handling = "set"
+
+[[env_vars]]
+name = "XDG_CONFIG_HOME"
+effect = "Default directory for user Khal configuration files."
+handling = "set"
+
+[[env_vars]]
+name = "XDG_DATA_HOME"
+effect = "Default directory for user Khal calendar data."
+handling = "set"
+
+[[env_vars]]
+name = "XDG_CACHE_HOME"
+effect = "Default directory for Khal's SQLite index database."
+handling = "set"
+
+[[disabled_protections]]
+feature = "interactive-import-prompt"
+flag = "--batch"
+reason = "Disable interactive confirmation prompts during private temp-storage import; the provider enforces destination checks, duplicate UID detection, and confirmation or --force before publication."

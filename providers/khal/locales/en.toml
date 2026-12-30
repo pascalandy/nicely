@@ -173,7 +173,15 @@ other = "Invalid iCalendar data."
 
 ["khal.hint.damaged"]
 description = "Khal damaged hint"
-other = "Check calendar boundaries, event UIDs and dates. Import requires at least one event with a valid time range."
+other = "Check calendar boundaries, event UIDs, dates and recurrence rules. Import requires at least one event with a valid time range."
+
+["khal.error.query"]
+description = "Khal query error"
+other = "Search query is empty."
+
+["khal.hint.query"]
+description = "Khal query hint"
+other = "Provide non-empty text to search for."
 
 ["khal.error.alias"]
 description = "Khal alias error"

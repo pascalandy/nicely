@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "98cfaa936dfa6be3bf4cff121c5b4fdf488c823f"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "6fe480782ed2a035022401d6325acc22c0dcf7fb09e87702d4adb4b57526d063"
 
 [[jobs]]
@@ -11,9 +11,9 @@ class = "command"
 wave = 1
 command = "khal list"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "0.14.1"
-evidence = "providers/khal/live.json:32"
+evidence = "live.json#list"
 
 [[jobs]]
 id = "at"
@@ -23,9 +23,9 @@ class = "command"
 wave = 1
 command = "khal at"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "0.14.1"
-evidence = "providers/khal/live.json:49"
+evidence = "live.json#at"
 
 [[jobs]]
 id = "search"
@@ -35,9 +35,9 @@ class = "command"
 wave = 1
 command = "khal search"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "0.14.1"
-evidence = "providers/khal/live.json:65"
+evidence = "live.json#search"
 
 [[jobs]]
 id = "new"
@@ -47,9 +47,9 @@ class = "command"
 wave = 1
 command = "khal new"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "0.14.1"
-evidence = "providers/khal/live.json:127"
+evidence = "live.json#new"
 
 [[jobs]]
 id = "import"
@@ -59,9 +59,9 @@ class = "command"
 wave = 1
 command = "khal import"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "0.14.1"
-evidence = "providers/khal/live.json:199"
+evidence = "live.json#import"
 
 [[jobs]]
 id = "printics"
@@ -71,9 +71,9 @@ class = "command"
 wave = 1
 command = "khal printics"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "0.14.1"
-evidence = "providers/khal/live.json:113"
+evidence = "live.json#printics"
 
 [[jobs]]
 id = "printcalendars"
@@ -83,9 +83,9 @@ class = "command"
 wave = 1
 command = "khal printcalendars"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "0.14.1"
-evidence = "providers/khal/live.json:98"
+evidence = "live.json#printcalendars"
 
 [[jobs]]
 id = "calendar"
@@ -95,9 +95,9 @@ class = "command"
 wave = 1
 command = "khal calendar"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "0.14.1"
-evidence = "providers/khal/live.json:81"
+evidence = "live.json#calendar"
 
 [[jobs]]
 id = "interactive"

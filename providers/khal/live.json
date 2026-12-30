@@ -21,7 +21,8 @@
     "occupied/weekly.ics": "a2VlcA==",
     "calendars/My Calendar/": "",
     "duration.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVVJBVElPTjpOT1RBRFVSQVRJT04NClNVTU1BUlk6V29ya3Nob3ANCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
-    "rule.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpSUlVMRTpGUkVRPU5FVkVSO0NPVU5UPWFiYw0KU1VNTUFSWTpXb3Jrc2hvcA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K"
+    "rule.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6bWVldGluZw0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpSUlVMRTpGUkVRPU5FVkVSO0NPVU5UPWFiYw0KU1VNTUFSWTpXb3Jrc2hvcA0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K",
+    "int0.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5UDQpVSUQ6aW50MA0KRFRTVEFSVDoyMDI2MTIyNVQxMDAwMDBaDQpEVEVORDoyMDI2MTIyNVQxMTAwMDBaDQpSUlVMRTpGUkVRPURBSUxZO0lOVEVSVkFMPTANClNVTU1BUlk6WmVybw0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K"
   },
   "Cases": [
     {
@@ -42,6 +43,26 @@
               "count": 2,
               "complete": false
             }
+          },
+          "Equal": {
+            "events": [
+              {
+                "uid": "meeting",
+                "title": "Workshop",
+                "start": "2026-12-25 10:00",
+                "end": "2026-12-25 11:00"
+              },
+              {
+                "uid": "second",
+                "title": "Second",
+                "start": "2026-12-26 10:00",
+                "end": "2026-12-26 11:00"
+              }
+            ],
+            "skipped": [
+              "bad.ics"
+            ],
+            "timezone": "UTC"
           }
         },
         {
@@ -58,6 +79,20 @@
               "count": 1,
               "complete": false
             }
+          },
+          "Equal": {
+            "events": [
+              {
+                "uid": "meeting",
+                "title": "Workshop",
+                "start": "2026-12-25 10:00",
+                "end": "2026-12-25 11:00"
+              }
+            ],
+            "skipped": [
+              "bad.ics"
+            ],
+            "timezone": "UTC"
           }
         },
         {
@@ -74,6 +109,20 @@
               "count": 1,
               "complete": false
             }
+          },
+          "Equal": {
+            "events": [
+              {
+                "uid": "meeting",
+                "title": "Workshop",
+                "start": "2026-12-25 10:00",
+                "end": "2026-12-25 11:00"
+              }
+            ],
+            "skipped": [
+              "bad.ics"
+            ],
+            "timezone": "UTC"
           }
         },
         {
@@ -91,6 +140,13 @@
               "count": 14,
               "complete": false
             }
+          },
+          "Equal": {
+            "skipped": [
+              "bad.ics"
+            ],
+            "timezone": "UTC",
+            "text": "Mo Tu We Th Fr Sa Su     Friday, 2026-12-25\nDec 30  1  2  3  4  5  6     10:00-11:00 Workshop\n     7  8  9 10 11 12 13     Saturday, 2026-12-26\n    14 15 16 17 18 19 20     10:00-11:00 Second\n    21 22 23 24 25 26 27     \nJan 28 29 30 31  1  2  3     \n     4  5  6  7  8  9 10     \n    11 12 13 14 15 16 17     \n    18 19 20 21 22 23 24     \n    25 26 27 28 29 30 31     \nFeb  1  2  3  4  5  6  7     \n     8  9 10 11 12 13 14     \n    15 16 17 18 19 20 21     \n    22 23 24 25 26 27 28"
           }
         },
         {
@@ -106,6 +162,10 @@
               "count": 3,
               "complete": true
             }
+          },
+          "Equal": {
+            "skipped": [],
+            "text": "My Calendar\nfamily\nwork"
           }
         },
         {
@@ -120,6 +180,10 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "timezone": "UTC",
+            "text": "1 events found in event.ics\n2026-12-25 10:00-2026-12-25 11:00 Workshop"
           }
         },
         {
@@ -145,6 +209,13 @@
                 "Prefix": "424547494e3a5643414c454e444152"
               }
             }
+          },
+          "Equal": {
+            "output": "work/run-42.ics",
+            "outputs": [
+              "work/run-42.ics"
+            ],
+            "timezone": "UTC"
           }
         },
         {
@@ -169,6 +240,20 @@
                 "Exists": false
               }
             }
+          },
+          "Equal": {
+            "dry_run": true,
+            "output": "work/run-42.ics",
+            "outputs": [
+              "work/run-42.ics"
+            ],
+            "timezone": "UTC",
+            "pending_checks": [
+              {
+                "id": "publication.link",
+                "message": "Publication requires creating the destination without replacing an existing file."
+              }
+            ]
           }
         },
         {
@@ -211,9 +296,17 @@
             "Files": {
               "work/incoming.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "c2de5ac92e97bacd8327761b74a143d0785b810a1a1d66f5335147a0706c5f80"
               }
             }
+          },
+          "Equal": {
+            "output": "work/incoming.ics",
+            "outputs": [
+              "work/incoming.ics"
+            ],
+            "timezone": "UTC"
           }
         },
         {
@@ -235,6 +328,20 @@
                 "Exists": false
               }
             }
+          },
+          "Equal": {
+            "dry_run": true,
+            "output": "work/incoming.ics",
+            "outputs": [
+              "work/incoming.ics"
+            ],
+            "timezone": "UTC",
+            "pending_checks": [
+              {
+                "id": "publication.link",
+                "message": "Publication requires creating the destination without replacing an existing file."
+              }
+            ]
           }
         },
         {
@@ -289,9 +396,17 @@
             "Files": {
               "work/meeting.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "490187d5bdc4b11341b9b823c3e1c531db9a2dd57a63873d2e733e8e9293e448"
               }
             }
+          },
+          "Equal": {
+            "output": "work/meeting.ics",
+            "outputs": [
+              "work/meeting.ics"
+            ],
+            "timezone": "UTC"
           }
         },
         {
@@ -309,6 +424,20 @@
               "count": 1,
               "complete": false
             }
+          },
+          "Equal": {
+            "events": [
+              {
+                "uid": "meeting",
+                "title": "Workshop",
+                "start": "2026-12-25 10:00",
+                "end": "2026-12-25 11:00"
+              }
+            ],
+            "skipped": [
+              "bad.ics"
+            ],
+            "timezone": "UTC"
           }
         },
         {
@@ -323,6 +452,10 @@
             "Fields": {
               "count": 0
             }
+          },
+          "Equal": {
+            "timezone": "UTC",
+            "text": "0 events found in none.ics"
           }
         },
         {
@@ -337,6 +470,10 @@
             "Fields": {
               "count": 3
             }
+          },
+          "Equal": {
+            "timezone": "UTC",
+            "text": "3 events found in batch.ics\n2026-12-25 15:00-2026-12-25 16:00 Invitation ⏰\n2026-12-26-2026-12-26 Holiday\n2026-12-25 13:00-2026-12-25 14:00 Review ⟳"
           }
         },
         {
@@ -395,17 +532,29 @@
             "Files": {
               "batch/holiday.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "c6b2e38c5f7fabb8e2f28cb80b5d070be1a9744155ba98c9bbafd07f8f029c10"
               },
               "batch/weekly.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "09ad769c70fe16534ff0cc41035e818f5828bfc1a17f97daf39e87de1d17ebd6"
               },
               "batch/b28d2ba1a607e1649b077568c4af92be494cf3aa.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "0c249e98e7b9464295c3d643c5e36af22ef3395bd75fff61b38b9f4f42703ebf"
               }
             }
+          },
+          "Equal": {
+            "output": "batch/b28d2ba1a607e1649b077568c4af92be494cf3aa.ics",
+            "outputs": [
+              "batch/b28d2ba1a607e1649b077568c4af92be494cf3aa.ics",
+              "batch/holiday.ics",
+              "batch/weekly.ics"
+            ],
+            "timezone": "UTC"
           }
         },
         {
@@ -490,6 +639,22 @@
                 "Exists": false
               }
             }
+          },
+          "Equal": {
+            "dry_run": true,
+            "output": "batch/b28d2ba1a607e1649b077568c4af92be494cf3aa.ics",
+            "outputs": [
+              "batch/b28d2ba1a607e1649b077568c4af92be494cf3aa.ics",
+              "batch/holiday.ics",
+              "batch/weekly.ics"
+            ],
+            "timezone": "UTC",
+            "pending_checks": [
+              {
+                "id": "publication.link",
+                "message": "Publication requires creating the destination without replacing an existing file."
+              }
+            ]
           }
         },
         {
@@ -623,6 +788,95 @@
             "import",
             "batch",
             "rule.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "new",
+          "ID": "new-replace",
+          "Args": [
+            "new",
+            "work",
+            "meeting",
+            "2026-12-25 10:00",
+            "2026-12-25 11:00",
+            "Planning",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1,
+              "overwrite": true
+            },
+            "Files": {
+              "work/meeting.ics": {
+                "Exists": true,
+                "Prefix": "424547494e3a5643414c454e444152"
+              }
+            }
+          },
+          "Equal": {
+            "output": "work/meeting.ics",
+            "outputs": [
+              "work/meeting.ics"
+            ],
+            "timezone": "UTC"
+          }
+        },
+        {
+          "Job": "search",
+          "ID": "search-empty",
+          "Args": [
+            "search",
+            "work",
+            "   ",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "printics",
+          "ID": "preview-interval-zero",
+          "Args": [
+            "printics",
+            "int0.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-interval-zero",
+          "Args": [
+            "import",
+            "batch",
+            "int0.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "invalid-interval-zero-dry",
+          "Args": [
+            "import",
+            "batch",
+            "int0.ics",
             "--dry-run",
             "--json"
           ],

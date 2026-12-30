@@ -41,7 +41,7 @@ required = ["count", "events", "timezone", "complete", "skipped"]
 timezone = { type = "string" }
 complete = { type = "boolean" }
 skipped = { type = "array", items = { type = "string" } }
-count = { type = "integer" }
+count = { type = "integer", minimum = 0 }
 events = { type = "array", items = { "$ref" = "#/$defs/event" } }
 
 [commands.result.schema."$defs".event]
@@ -68,7 +68,7 @@ required = ["count", "events", "timezone", "complete", "skipped"]
 timezone = { type = "string" }
 complete = { type = "boolean" }
 skipped = { type = "array", items = { type = "string" } }
-count = { type = "integer" }
+count = { type = "integer", minimum = 0 }
 events = { type = "array", items = { "$ref" = "#/$defs/event" } }
 
 [commands.result.schema."$defs".event]
@@ -95,7 +95,7 @@ required = ["count", "events", "timezone", "complete", "skipped"]
 timezone = { type = "string" }
 complete = { type = "boolean" }
 skipped = { type = "array", items = { type = "string" } }
-count = { type = "integer" }
+count = { type = "integer", minimum = 0 }
 events = { type = "array", items = { "$ref" = "#/$defs/event" } }
 
 [commands.result.schema."$defs".event]
@@ -123,7 +123,7 @@ required = ["count", "text", "timezone", "complete", "skipped"]
 timezone = { type = "string" }
 complete = { type = "boolean" }
 skipped = { type = "array", items = { type = "string" } }
-count = { type = "integer" }
+count = { type = "integer", minimum = 0 }
 text = { type = "string" }
 
 [[commands]]
@@ -143,7 +143,7 @@ required = ["count", "text", "complete", "skipped"]
 [commands.result.schema.properties]
 complete = { type = "boolean" }
 skipped = { type = "array", items = { type = "string" } }
-count = { type = "integer" }
+count = { type = "integer", minimum = 0 }
 text = { type = "string" }
 
 [[commands]]
@@ -162,7 +162,7 @@ required = ["count", "text", "timezone"]
 
 [commands.result.schema.properties]
 timezone = { type = "string" }
-count = { type = "integer" }
+count = { type = "integer", minimum = 0 }
 text = { type = "string" }
 
 [[commands]]
@@ -188,7 +188,7 @@ required = ["count", "output", "overwrite", "timezone", "outputs"]
 [commands.result.schema.properties]
 timezone = { type = "string" }
 outputs = { type = "array", items = { type = "string" } }
-count = { type = "integer" }
+count = { type = "integer", minimum = 1 }
 output = { type = "string" }
 overwrite = { type = "boolean" }
 
@@ -229,7 +229,7 @@ required = ["count", "output", "overwrite", "timezone", "outputs"]
 [commands.result.schema.properties]
 timezone = { type = "string" }
 outputs = { type = "array", items = { type = "string" } }
-count = { type = "integer" }
+count = { type = "integer", minimum = 1 }
 output = { type = "string" }
 overwrite = { type = "boolean" }
 

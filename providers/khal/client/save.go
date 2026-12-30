@@ -168,7 +168,7 @@ func save(ctx context.Context, call provider.Call, p wrap.Program, temp string, 
 	if os.WriteFile(input, data, 0o600) != nil {
 		return r, fail(call, contract.Runtime)
 	}
-	p.Args = append(p.Args, "import", "--batch", "-a", "local", input)
+	p.Args = append(p.Args, "import", "--batch", "-a", "local", "--", platform.FileArg(input))
 	end, problem := wrap.Exec(ctx, call, p)
 	if problem != nil {
 		return r, problem
@@ -179,6 +179,12 @@ func save(ctx context.Context, call provider.Call, p wrap.Program, temp string, 
 		}
 		o := end.Failed()
 		return r, &o
+	}
+	if len(bytes.TrimSpace(end.Stderr)) > 0 {
+		if inputFailure(end.Stderr) {
+			return r, invalid(call, "damaged")
+		}
+		return r, fail(call, contract.Runtime)
 	}
 	plans, problem := destinations(ctx, call, temp+"/events", expected, files)
 	if problem != nil {

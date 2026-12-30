@@ -70,9 +70,35 @@ func fail(call provider.Call, code contract.Code) *contract.Outcome {
 	return refusal(call, code, "runtime", "")
 }
 
+func khalEnv(home string) map[string]string {
+	env := map[string]string{
+		"LC_ALL":           "C",
+		"COLUMNS":          "1000000",
+		"TZ":               "UTC",
+		"PYTHONNOUSERSITE": "1",
+		"PYTHONUTF8":       "1",
+		"PYTHONIOENCODING": "utf-8",
+		"PYTHONPATH":       "",
+		"PYTHONHOME":       "",
+		"PYTHONSTARTUP":    "",
+		"PYTHONINSPECT":    "",
+		"PYTHONWARNINGS":   "",
+		"NO_COLOR":         "1",
+		"CLICOLOR_FORCE":   "",
+		"FORCE_COLOR":      "",
+	}
+	if home != "" {
+		env["HOME"] = home
+		env["XDG_CONFIG_HOME"] = home
+		env["XDG_DATA_HOME"] = home
+		env["XDG_CACHE_HOME"] = home
+	}
+	return env
+}
+
 func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.Outcome) {
-	// A repeat rule such as INTERVAL=0 makes Khal count for ever.
-	p := wrap.Program{Name: "khal", Timeout: 2 * time.Minute, Manifest: c.Manifest, Env: map[string]string{"LC_ALL": "C", "COLUMNS": "1000000", "TZ": "UTC"}}
+	// Pre-validation rejects INTERVAL=0; the timeout bounds any other hang.
+	p := wrap.Program{Name: "khal", Timeout: 2 * time.Minute, Manifest: c.Manifest, Env: khalEnv("")}
 	var r Result
 	op := strings.TrimPrefix(call.Path, "khal ")
 	if _, problem := wrap.Check(ctx, call, p); problem != nil {
@@ -91,6 +117,7 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 		return r, fail(call, contract.Runtime)
 	}
 	defer func() { _ = os.RemoveAll(temp) }()
+	p.Env = khalEnv(temp)
 
 	args := call.Args
 	dir := temp + "/events"
@@ -140,6 +167,10 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 			return r, invalid(call, "date")
 		}
 		args = append([]string{args[0]}, strings.Fields(args[1])...)
+	case "search":
+		if strings.TrimSpace(args[1]) == "" || strings.ContainsRune(args[1], '\x00') {
+			return r, invalid(call, "query")
+		}
 	case "printics":
 		data, err := readCalendar(args[0])
 		if err != nil {
@@ -154,7 +185,7 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 		if os.WriteFile(input, data, 0o600) != nil {
 			return r, fail(call, contract.Runtime)
 		}
-		cmd = append(cmd, platform.FileArg(input))
+		cmd = append(cmd, "--", platform.FileArg(input))
 	}
 	if op == "list" || op == "at" || op == "search" {
 		cmd = append(cmd, "--json", "all")
@@ -175,18 +206,19 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 		o := end.Failed()
 		return r, &o
 	}
-	if op != "printics" && op != "printcalendars" {
-		r.Skipped = []string{}
-		// sources/calendar-runs.txt: an index failure can still exit zero.
-		for line := range strings.SplitSeq(string(end.Stderr), "\n") {
-			if file, ok := strings.CutPrefix(line, "warning: Skipping local/"); ok {
-				name, _, ok := strings.Cut(file, ".ics:")
-				if !ok {
-					return r, fail(call, contract.Runtime)
-				}
-				r.Skipped = append(r.Skipped, name+".ics")
+	if op == "printics" || op == "printcalendars" {
+		if len(bytes.TrimSpace(end.Stderr)) > 0 {
+			if op == "printics" && inputFailure(end.Stderr) {
+				return r, invalid(call, "damaged")
 			}
+			return r, fail(call, contract.Runtime)
 		}
+	} else {
+		skipped, ok := parseSkipped(end.Stderr)
+		if !ok {
+			return r, fail(call, contract.Runtime)
+		}
+		r.Skipped = skipped
 	}
 	if !r.decode(op, end.Stdout) || op == "printics" && r.Count != previewCount {
 		o := end.Malformed()

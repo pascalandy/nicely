@@ -73,7 +73,7 @@ func TestPreviewShapes(t *testing.T) {
 	c := testCall(t, root)
 	c.Path = "khal printics"
 	c.Args = []string{root + "/event.ics"}
-	fake(t, `echo "0 events found in $5"`)
+	fake(t, `echo "0 events found in $6"`)
 	for _, data := range []string{"", "junk", sample[:40]} {
 		put(t, c.Args[0], data)
 		o := handle(t.Context(), c)
@@ -99,7 +99,7 @@ func TestImportDiagnostics(t *testing.T) {
 		exit                 contract.ExitCode
 	}{
 		{"DURATION:NOTADURATION", "icalendar.error.BrokenCalendarProperty: broken DURATION", contract.UsageInvalid, 2},
-		{"RRULE:FREQ=NEVER;COUNT=abc", "  File /usr/lib/dateutil/rrule.py\nValueError: invalid FREQ", contract.UsageInvalid, 2},
+		{"RRULE:FREQ=NEVER;COUNT=2", "  File /usr/lib/dateutil/rrule.py\nValueError: invalid FREQ", contract.UsageInvalid, 2},
 		{"SUMMARY:Valid", "PermissionError: cannot write index", contract.Runtime, 1},
 	} {
 		put(t, c.Args[1], strings.Replace(sample, "END:VEVENT", tc.property+"\nEND:VEVENT", 1))

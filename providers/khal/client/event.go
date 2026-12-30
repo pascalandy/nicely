@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"os"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 )
@@ -89,12 +91,41 @@ func components(data []byte) map[string]int {
 				}
 				uid = value
 			}
+		case "RRULE", "EXRULE":
+			if !validRule(value) {
+				return nil
+			}
 		}
 	}
 	if len(stack) != 0 {
 		return nil
 	}
 	return counts
+}
+
+// validRule rejects non-positive or non-integer INTERVAL and COUNT parts before
+// Khal expands recurrences, because INTERVAL=0 makes Khal 0.14.1 hang forever.
+func validRule(value string) bool {
+	seen := false
+	for part := range strings.SplitSeq(value, ";") {
+		part = strings.TrimSpace(part)
+		if part == "" {
+			continue
+		}
+		key, val, ok := strings.Cut(part, "=")
+		if !ok {
+			return false
+		}
+		seen = true
+		switch strings.ToUpper(strings.TrimSpace(key)) {
+		case "INTERVAL", "COUNT":
+			n, err := strconv.Atoi(strings.TrimSpace(val))
+			if err != nil || n <= 0 {
+				return false
+			}
+		}
+	}
+	return seen
 }
 
 func readCalendar(path string) ([]byte, error) {
@@ -107,10 +138,11 @@ func readCalendar(path string) ([]byte, error) {
 
 // Khal 0.14.1 can report a normal input diagnostic or propagate the
 // calendar decoder's exception. printics alone does not expand RRULE.
-// See sources/calendar-runs.txt. An unrelated program failure stays RUNTIME.
+// See sources/calendar-runs.txt and intake.toml. Unrelated failures stay RUNTIME.
 func inputFailure(stderr []byte) bool {
 	text := strings.TrimSpace(string(stderr))
-	if strings.Contains(text, "error occurred when trying to import") || strings.Contains(text, "Error when trying to import") {
+	if strings.Contains(text, "error occurred when trying to import") || strings.Contains(text, "Error when trying to import") ||
+		strings.Contains(text, "Unsupported recurrence.") || strings.Contains(text, "Recurrence defined but will never occur.") {
 		return true
 	}
 	last := text[strings.LastIndexByte(text, '\n')+1:]
@@ -126,4 +158,91 @@ func inputFailure(stderr []byte) bool {
 		return true
 	}
 	return false
+}
+
+// parseSkipped reads Khal's exit-0 stderr for documented skipped-file warnings
+// and their preceding Python tracebacks. Any other stderr fails with RUNTIME.
+// See sources/calendar-runs.txt and intake.toml.
+func parseSkipped(stderr []byte) ([]string, bool) {
+	trimmed := strings.TrimSpace(string(stderr))
+	if trimmed == "" {
+		return []string{}, true
+	}
+	lines := strings.Split(strings.ReplaceAll(trimmed, "\r\n", "\n"), "\n")
+	var skipped, pending []string
+	for i := 0; i < len(lines); i++ {
+		line := lines[i]
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+		if file, ok := strings.CutPrefix(line, "warning: Skipping local/"); ok {
+			name, _, ok := strings.Cut(file, ".ics:")
+			if !ok || name == "" || strings.Contains(name, "/") || !validTraceback(pending) {
+				return nil, false
+			}
+			pending = nil
+			skipped = append(skipped, name+".ics")
+			continue
+		}
+		if line == "warning: This event will not be available in khal." {
+			if len(pending) > 0 || len(skipped) == 0 {
+				return nil, false
+			}
+			continue
+		}
+		if file, ok := strings.CutPrefix(line, "warning: "); ok {
+			if name, _, ok := strings.Cut(file, ".ics:"); ok && name != "" && !strings.ContainsAny(name, "/ \t") &&
+				i+1 < len(lines) && lines[i+1] == "warning: This event will not be available in khal." {
+				if !validTraceback(pending) {
+					return nil, false
+				}
+				pending = nil
+				skipped = append(skipped, name+".ics")
+				i++
+				continue
+			}
+		}
+		pending = append(pending, line)
+	}
+	if len(pending) > 0 || len(skipped) == 0 {
+		return nil, false
+	}
+	return skipped, true
+}
+
+func validTraceback(lines []string) bool {
+	for _, line := range lines {
+		switch line {
+		case "Unknown exception happened.",
+			"Traceback (most recent call last):",
+			"The above exception was the direct cause of the following exception:",
+			"During handling of the above exception, another exception occurred:":
+			continue
+		}
+		if strings.HasPrefix(line, " ") || strings.HasPrefix(line, "\t") {
+			continue
+		}
+		kind, _, _ := strings.Cut(line, ":")
+		if !isPythonException(kind) {
+			return false
+		}
+	}
+	return true
+}
+
+func isPythonException(name string) bool {
+	if name == "" || strings.ContainsAny(name, " \t") {
+		return false
+	}
+	parts := strings.Split(name, ".")
+	last := parts[len(parts)-1]
+	if last == "" || !unicode.IsUpper(rune(last[0])) {
+		return false
+	}
+	for _, r := range name {
+		if r != '.' && r != '_' && !unicode.IsLetter(r) && !unicode.IsDigit(r) {
+			return false
+		}
+	}
+	return true
 }
