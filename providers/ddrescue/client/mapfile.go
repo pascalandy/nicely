@@ -35,12 +35,35 @@ func mapInt(word string) (int64, bool) {
 	return n, err == nil
 }
 
+func isASCIISpace(b byte) bool {
+	return b == ' ' || b == '\t' || b == '\v' || b == '\f' || b == '\r'
+}
+
+// asciiFields splits a map line on C isspace() bytes, excluding '\n'.
+// GNU ddrescue parses mapfiles in the C locale and rejects Unicode spaces like U+00A0.
+func asciiFields(line string) []string {
+	var words []string
+	for i := 0; i < len(line); {
+		for i < len(line) && isASCIISpace(line[i]) {
+			i++
+		}
+		start := i
+		for i < len(line) && !isASCIISpace(line[i]) {
+			i++
+		}
+		if start < i {
+			words = append(words, line[start:i])
+		}
+	}
+	return words
+}
+
 // parseMap reads a map with the rules of the chapter Mapfile structure. It joins neighbors of one status, as ddrescue does.
 func parseMap(data []byte) ([]Block, error) {
 	var blocks []Block
 	status := false
 	for i, line := range strings.Split(string(data), "\n") {
-		words := strings.Fields(line)
+		words := asciiFields(line)
 		for n, word := range words {
 			if word[0] == '#' {
 				words = words[:n]
@@ -87,7 +110,7 @@ func statusLine(words []string) bool {
 		return false
 	}
 	if len(words) == 3 {
-		if pass, err := strconv.Atoi(words[2]); err != nil || pass < 1 {
+		if pass, err := strconv.ParseInt(words[2], 10, 32); err != nil || pass < 1 {
 			return false
 		}
 	}
@@ -121,8 +144,9 @@ func readLimited(path string) ([]byte, error) {
 	return data, err
 }
 
-// cleanMap reads a new map and removes the comment with the command line, which names private paths.
-// A line end in a path spreads this comment over several lines and breaks the map.
+// cleanMap reads a new map and removes the command-line and timestamp comments.
+// A line end in a path spreads the command line over several lines and breaks the map.
+// Removing start and current timestamps keeps the cleaned map deterministic across runs.
 func cleanMap(path string) ([]Block, error) {
 	data, err := readLimited(path)
 	if err != nil {
@@ -135,6 +159,7 @@ func cleanMap(path string) ([]Block, error) {
 		}
 		data = append(data[:start:start], data[start+size:]...)
 	}
+	data = stripTimeComments(data)
 	blocks, err := parseMap(data)
 	if err != nil {
 		return nil, failed(fmt.Errorf("the new map is not valid: %w", err))
@@ -143,6 +168,24 @@ func cleanMap(path string) ([]Block, error) {
 		return nil, failed(err)
 	}
 	return blocks, nil
+}
+
+func stripTimeComments(data []byte) []byte {
+	var out bytes.Buffer
+	out.Grow(len(data))
+	for len(data) > 0 {
+		line := data
+		if nl := bytes.IndexByte(data, '\n'); nl >= 0 {
+			line, data = data[:nl+1], data[nl+1:]
+		} else {
+			data = nil
+		}
+		if bytes.HasPrefix(line, []byte("# Start time:")) || bytes.HasPrefix(line, []byte("# Current time:")) {
+			continue
+		}
+		out.Write(line)
+	}
+	return out.Bytes()
 }
 
 // withStatus gives the parts of a map whose status is one of the given characters.

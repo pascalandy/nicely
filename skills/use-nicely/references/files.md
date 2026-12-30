@@ -2,7 +2,7 @@
 
 | Provider | Tasks |
 |---|---|
-| `ddrescue` | Recover data from a damaged file or disk image. Resume a partial copy. |
+| `ddrescue` | Recover data from a damaged file, disk image, area, or domain. Resume and retry bad areas, or simulate read errors. Rebuild a lost map, mark bad areas with fill data, or copy a range within a file. |
 | `detox` | Clean filenames, preview renames, and inspect cleaning sequences. |
 | `duf` | Show free disk space, inodes, and mounts. |
 | `duplicity` | Make full or incremental backups on local disk, inspect and verify archives, recover earlier files, or prune a copy. |

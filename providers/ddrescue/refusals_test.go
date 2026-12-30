@@ -123,7 +123,23 @@ func TestRefusals(t *testing.T) {
 }
 
 func TestInvalidMaps(t *testing.T) {
-	for _, content := range []string{"", "garbage\n", "0 + 1\n", "0 + 1\n0 512 +\n600 424 -\n", "0 + 1\n0 512 +\n512 51", "0 + 1\n0 512 x\n", "0 + 1\n0 5_12 +\n", "\x00", "0 + 1\n0 512 + 7\n"} {
+	for _, content := range []string{
+		"",
+		"garbage\n",
+		"0 + 1\n",
+		"0 + 1\n0 512 +\n600 424 -\n",
+		"0 + 1\n0 512 +\n512 51",
+		"0 + 1\n0 512 x\n",
+		"0 + 1\n0 5_12 +\n",
+		"\x00",
+		"0 + 1\n0 512 + 7\n",
+		"0 + 1\n0\u00a0512 +\n",
+		"0\u00a0+ 1\n0 512 +\n",
+		"\u00a0# comment\n0 + 1\n0 512 +\n",
+		"0 + 1\n0\u0085512 +\n",
+		"0 + 2147483648\n0 512 +\n",
+		"0 + 0x1\n0 512 +\n",
+	} {
 		for _, command := range []string{"resume in half broken", "simulate in broken new new.map", "fill zeros broken mark new", "copy in new new.map"} {
 			dir := folder(t)
 			write(t, "broken", content)

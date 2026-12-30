@@ -37,7 +37,7 @@ func registry(t *testing.T) contract.Registry {
 
 // The fake ddrescue saves its options in the file seen, then runs a body with the files in $in, $out, and $map.
 const (
-	head     = "# Mapfile. Created by GNU ddrescue version 1.30\\n# Command line: ddrescue secret\\nplace\\n# Start time: now\\n0x0 + 1\\n"
+	head     = "# Mapfile. Created by GNU ddrescue version 1.30\\n# Command line: ddrescue secret\\nplace\\n# Start time:   2026-12-30 13:35:58\\n# Current time: 2026-12-30 13:35:59\\n0x0 + 1\\n"
 	allGood  = "/bin/cat \"$in\" > \"$out\"; printf '" + head + "0x0 0x400 +\\n' > \"$map\""
 	badTail  = "/usr/bin/head -c 512 \"$in\" > \"$out\"; printf '" + head + "0x0 0x200 +\\n0x200 0x100 -\\n0x300 0x100 *\\n' > \"$map\""
 	onlyMap  = "printf '" + head + "0x0 0x200 +\\n0x200 0x200 ?\\n' > \"$map\""

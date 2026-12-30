@@ -129,8 +129,13 @@ func TestCommands(t *testing.T) {
 				if err != nil || info.Mode().Perm()&0o077 != 0 {
 					t.Errorf("%s: %v %v", path, info, err)
 				}
-				if strings.HasSuffix(path, ".map") && strings.Contains(read(t, path), "secret") {
-					t.Errorf("%s keeps the command line", path)
+				if strings.HasSuffix(path, ".map") {
+					gotMap := read(t, path)
+					for _, forbidden := range []string{"secret", "# Command line:", "# Start time:", "# Current time:"} {
+						if strings.Contains(gotMap, forbidden) {
+							t.Errorf("%s keeps %q", path, forbidden)
+						}
+					}
 				}
 			}
 		})

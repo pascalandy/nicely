@@ -23,19 +23,74 @@ func TestParseMap(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(blocks, want) {
 		t.Fatalf("%v %v", blocks, err)
 	}
-	for _, text := range []string{"0 +\n0 8 +\n", "0 + 1\n9 8 +\n"} {
+	for _, text := range []string{
+		"0 +\n0 8 +\n",
+		"0 + 1\n9 8 +\n",
+		"0 + 2147483647\n0 512 +\n",
+		"0 + +1\n0 512 +\n",
+		"0 + 09\n0 512 +\n",
+		"\t# tabbed comment\n0\t+\t1\r\n0\t512\v+\f\r\n",
+	} {
 		if _, err := parseMap([]byte(text)); err != nil {
 			t.Errorf("%q: %v", text, err)
 		}
 	}
 	for _, text := range []string{
-		"", "# only\n", "0 + 1\n", "0 ! 1\n0 8 +\n", "0 + 0\n0 8 +\n", "x + 1\n0 8 +\n", "0 + 1 1\n0 8 +\n", "0\n0 8 +\n",
+		"", "# only\n", "0 + 1\n", "0 ! 1\n0 8 +\n", "0 + 0\n0 8 +\n", "0 + -1\n0 8 +\n", "0 + 2147483648\n0 512 +\n", "0 + 0x1\n0 512 +\n", "0 + 1_000\n0 512 +\n",
+		"0 + 1\n0\u00a0512 +\n", "0\u00a0+ 1\n0 512 +\n", "\u00a0# comment\n0 + 1\n0 512 +\n", "0 + 1\n0\u0085512 +\n", "0 + 1\u00a0\n0 512 +\n", "0 + 1\n0 512 +\u00a0\n",
+		"x + 1\n0 8 +\n", "0 + 1 1\n0 8 +\n", "0\n0 8 +\n",
 		"0 + 1\n0 8\n", "0 + 1\n0 8 ++\n", "0 + 1\n0 8 x\n", "0 + 1\n0 0 +\n", "0 + 1\n-1 8 +\n", "0 + 1\n0 0b1 +\n", "0 + 1\n0 0o7 +\n", "0 + 1\n0 09 +\n",
 		"0 + 1\n0 8 +\n9 8 -\n", "0 + 1\n0 8 +\n7 8 -\n", "0 + 1\n9223372036854775807 1 +\n", "0 + 1\n0 9223372036854775808 +\n",
 	} {
 		if blocks, err := parseMap([]byte(text)); err == nil {
 			t.Errorf("%q gives %v", text, blocks)
 		}
+	}
+}
+
+func TestCleanMap(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "out.map")
+	raw := strings.Join([]string{
+		"# Mapfile. Created by GNU ddrescue version 1.30",
+		"# Command line: ddrescue -- /private/line",
+		"end /private/out /private/out.map",
+		"# Start time:   2026-12-30 13:35:58",
+		"# Current time: 2026-12-30 13:35:59",
+		"# Finished",
+		"# current_pos  current_status  current_pass",
+		"0x00000000     +               1",
+		"#      pos        size  status",
+		"0x00000000  0x00000200  +",
+		"0x00000200  0x00000200  -",
+		"",
+	}, "\n")
+	if err := os.WriteFile(path, []byte(raw), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	blocks, err := cleanMap(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantBlocks := []Block{{Range{0, 0x200}, '+'}, {Range{0x200, 0x400}, '-'}}
+	if !reflect.DeepEqual(blocks, wantBlocks) {
+		t.Fatalf("blocks = %v, want %v", blocks, wantBlocks)
+	}
+	got, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantText := strings.Join([]string{
+		"# Mapfile. Created by GNU ddrescue version 1.30",
+		"# Finished",
+		"# current_pos  current_status  current_pass",
+		"0x00000000     +               1",
+		"#      pos        size  status",
+		"0x00000000  0x00000200  +",
+		"0x00000200  0x00000200  -",
+		"",
+	}, "\n")
+	if string(got) != wantText {
+		t.Fatalf("cleaned map =\n%s\nwant =\n%s", got, wantText)
 	}
 }
 

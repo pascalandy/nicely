@@ -185,3 +185,24 @@ func TestJSONModeCleanStdout(t *testing.T) {
 		}
 	}
 }
+
+func TestMapBoundaryAcceptance(t *testing.T) {
+	// GNU ddrescue 1.30 accepts ASCII whitespace (tab, CR, VT, FF) and signed 32-bit pass 2147483647.
+	for _, content := range []string{
+		"0 + 2147483647\n0 512 +\n512 512 -\n",
+		"\t# tabbed header\r\n0\t+\t1\r\n0\t512\t+\r\n512\v512\f-\r\n",
+	} {
+		for _, command := range []string{"resume in half boundary.map", "simulate in boundary.map new new.map", "fill zeros boundary.map mark new", "copy in new new.map"} {
+			folder(t)
+			write(t, "boundary.map", content)
+			fake(t, "1.30", "echo reached >&2; exit 1")
+			c := call(t, command, flags{"force": "true", "status": "bad", "dry-run": "true"})
+			if strings.HasPrefix(command, "copy") {
+				c.Flags["domain"] = "boundary.map"
+			}
+			if out := run(t, c); len(out.Errors) != 0 {
+				t.Fatalf("%s on %q: unexpected dry-run errors: %+v", command, content, out.Errors)
+			}
+		}
+	}
+}
