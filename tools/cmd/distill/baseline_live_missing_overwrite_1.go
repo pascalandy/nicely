@@ -233,10 +233,6 @@ go work-use
 go work-vendor
 gphoto2 file delete
 gphoto2 folder delete
-gpsbabel filter
-gpsbabel last-position
-gpsbabel merge
-gpsbabel tag-photo
 handbrake encode
 handbrake preset write
 handbrake queue run

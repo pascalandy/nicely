@@ -99,6 +99,10 @@ flags = [
   { name = "allow-loss", summary = "gpsbabel.flag.allow_loss" },
   { name = "force", shorthand = "f", summary = "gpsbabel.flag.force" },
 ]
+flag_groups = [
+  { flags = ["from", "from-style"], max = 1 },
+  { flags = ["to", "to-style"], max = 1 },
+]
 
 [commands.result.schema]
 type = "object"
@@ -179,6 +183,10 @@ flags = [
   { name = "short-names", shorthand = "s", summary = "gpsbabel.flag.short_names" },
   { name = "allow-loss", summary = "gpsbabel.flag.allow_loss" },
   { name = "force", shorthand = "f", summary = "gpsbabel.flag.force" },
+]
+flag_groups = [
+  { flags = ["from", "from-style"], max = 1 },
+  { flags = ["to", "to-style"], max = 1 },
 ]
 
 [commands.result.schema]
@@ -262,6 +270,10 @@ flags = [
   { name = "allow-loss", summary = "gpsbabel.flag.allow_loss" },
   { name = "force", shorthand = "f", summary = "gpsbabel.flag.force" },
 ]
+flag_groups = [
+  { flags = ["from", "from-style"], max = 1 },
+  { flags = ["to", "to-style"], max = 1 },
+]
 
 [commands.result.schema]
 type = "object"
@@ -334,8 +346,9 @@ flags = [
   { name = "from-style", value = "file", summary = "gpsbabel.flag.from_style" },
   { name = "input-option", value = "option", variadic = true, summary = "gpsbabel.flag.input_option" },
   { name = "data", value = "kind", default = "all", values = ["all", "waypoints", "tracks", "routes"], summary = "gpsbabel.flag.data" },
-  { name = "limit", shorthand = "l", value = "number", type = "integer", default = 100, summary = "gpsbabel.flag.limit" },
+  { name = "limit", shorthand = "l", value = "number", type = "integer", default = 100, minimum = 0, maximum = 10000, summary = "gpsbabel.flag.limit" },
 ]
+flag_groups = [{ flags = ["from", "from-style"], max = 1 }]
 
 [commands.result.schema]
 type = "object"
@@ -376,7 +389,7 @@ args = [
 flags = [
   { name = "from", shorthand = "i", value = "format", summary = "gpsbabel.flag.from" },
   { name = "name", value = "text", summary = "gpsbabel.flag.photo_name" },
-  { name = "frame", value = "seconds", type = "integer", default = 10, summary = "gpsbabel.flag.frame" },
+  { name = "frame", value = "seconds", type = "integer", default = 10, minimum = 0, maximum = 86400, summary = "gpsbabel.flag.frame" },
   { name = "offset", value = "offset", summary = "gpsbabel.flag.offset" },
   { name = "force", shorthand = "f", summary = "gpsbabel.flag.force" },
 ]

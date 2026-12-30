@@ -61,7 +61,8 @@
             "Files": {
               "o.csv": {
                 "Exists": true,
-                "Prefix": "34352e30303030302c202d37332e30303030302c206364656c7461"
+                "Prefix": "34352e30303030302c202d37332e30303030302c206364656c7461",
+                "SHA256": "5e023ec367df8e452855f1b5b65d59b556d05c42b968b13e973d4bade31c4d38"
               }
             }
           }
@@ -113,7 +114,8 @@
             "Files": {
               "o.gdb": {
                 "Exists": true,
-                "Prefix": "4d73526366"
+                "Prefix": "4d73526366",
+                "SHA256": "8808fd4cea18e2c9c27abb51b7a0b8e6a409e60c62f0543c43c064acb04521d1"
               }
             }
           }
@@ -138,7 +140,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "6364656c74610a63616c7068610a636361726f6c0a63627261766f0a"
+                "Prefix": "6364656c74610a63616c7068610a636361726f6c0a63627261766f0a",
+                "SHA256": "a01aea77473ef6d435d71618e5762baf35800ec83fa741642801af75e0e1a2e0"
               }
             }
           }
@@ -165,7 +168,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "323032342d30352d30315430383a30303a30305a"
+                "Prefix": "323032342d30352d30315430383a30303a30305a",
+                "SHA256": "68c0702e504fcb404e07415c06ae3655f4ca5d1df34c0170b95a5f9d88585c66"
               }
             }
           }
@@ -190,7 +194,8 @@
             "Files": {
               "o.geojson": {
                 "Exists": true,
-                "Prefix": "7b"
+                "Prefix": "7b",
+                "SHA256": "ae3abf77ad3360f0cf6d9eefa8949b0c29ca6a7e3c34b2e61307d16bdfdcfa7d"
               }
             }
           }
@@ -215,7 +220,8 @@
             "Files": {
               "o.csv": {
                 "Exists": true,
-                "Prefix": "34352e30303030302c202d37332e30303030302c2064656c74610a"
+                "Prefix": "34352e30303030302c202d37332e30303030302c2064656c74610a",
+                "SHA256": "758a1b00f75161e99014282e9260fd7080ff655371fa9961f202498dbcb11621"
               }
             }
           }
@@ -285,7 +291,8 @@
             "Files": {
               "o.geojson": {
                 "Exists": true,
-                "Prefix": "7b"
+                "Prefix": "7b",
+                "SHA256": "a21234f36be4dd3c9d6db9402460fdc2f30c5398579c49982318f67df2c5d3c3"
               }
             }
           }
@@ -510,7 +517,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "31302e300a32302e300a33302e300a34302e300a"
+                "Prefix": "31302e300a32302e300a33302e300a34302e300a",
+                "SHA256": "5a8483648c23b289b9ef1a56c9650e16ee672f7ad8588c2d8fc3c5ec075d9cc6"
               }
             }
           }
@@ -532,19 +540,23 @@
             "Files": {
               "o.shp": {
                 "Exists": true,
-                "Prefix": "0000270a"
+                "Prefix": "0000270a",
+                "SHA256": "0944af7aad5f39c4f98739d615473d39d0dbef342e9a62c7475ec4fc5114ebf8"
               },
               "o.shx": {
                 "Exists": true,
-                "Prefix": "0000270a"
+                "Prefix": "0000270a",
+                "SHA256": "78df600f466e7bb248b98df0f9f73ffea7b274b9717886a91e06972b9d8d670b"
               },
               "o.dbf": {
                 "Exists": true,
-                "Prefix": "03"
+                "Prefix": "03",
+                "SHA256": "d239193b3372e61142e704d8e272d6f33c144f6753afc5eb2aa2a3c42b38bffc"
               },
               "o.cpg": {
                 "Exists": true,
-                "Prefix": "5554462d38"
+                "Prefix": "5554462d38",
+                "SHA256": "146d6789ffe033a5297c1ad046e6a62ee35319b86b021444f05b6ea2aa8a1f4a"
               }
             }
           }
@@ -570,19 +582,23 @@
             "Files": {
               "o1": {
                 "Exists": true,
-                "Prefix": "64656c746120"
+                "Prefix": "64656c746120",
+                "SHA256": "10d06b98ad2ea46052691d3aea7a72bc16e00047eb2b44214ef836eeb5856eac"
               },
               "o2": {
                 "Exists": true,
-                "Prefix": "616c70686120"
+                "Prefix": "616c70686120",
+                "SHA256": "fdfed36ad1f1ee4372c21122c05f83af1e6430d7796194e404e742f1d19774e5"
               },
               "o3": {
                 "Exists": true,
-                "Prefix": "6361726f6c20"
+                "Prefix": "6361726f6c20",
+                "SHA256": "d1228adb818b4fb12891af40c4c86bdc14cd5a74f6cd775ff62bfe876736d089"
               },
               "o4": {
                 "Exists": true,
-                "Prefix": "627261766f20"
+                "Prefix": "627261766f20",
+                "SHA256": "5ed9a1e6a184c10546c7be0f6928820c6011ac263356ad38c962b951fa9e8468"
               }
             }
           }
@@ -659,6 +675,27 @@
           }
         },
         {
+          "Job": "merge-files",
+          "ID": "merge-refuse-occupied",
+          "Args": [
+            "merge",
+            "kept.gpx",
+            "w.gpx",
+            "t.gpx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.gpx": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
           "Job": "show-points",
           "ID": "show-points",
           "Args": [
@@ -680,6 +717,36 @@
               "west": -73.03,
               "east": -72.99
             }
+          },
+          "Equal": {
+            "input": "all.gpx",
+            "messages": [],
+            "points": [
+              {
+                "kind": "waypoint",
+                "name": "delta",
+                "latitude": 45,
+                "longitude": -73,
+                "altitude": 10,
+                "time": "2024-05-01T10:00:00Z"
+              },
+              {
+                "kind": "waypoint",
+                "name": "alpha",
+                "latitude": 45.01,
+                "longitude": -73.01,
+                "altitude": 20,
+                "time": "2024-05-01T10:01:00Z"
+              },
+              {
+                "kind": "waypoint",
+                "name": "carol",
+                "latitude": 45.02,
+                "longitude": -73.02,
+                "altitude": 30,
+                "time": "2024-05-01T10:02:00Z"
+              }
+            ]
           }
         },
         {
@@ -714,7 +781,8 @@
             "Files": {
               "o.jpg": {
                 "Exists": true,
-                "Prefix": "ffd8ffe1"
+                "Prefix": "ffd8ffe1",
+                "SHA256": "931708abf71ea287714664e11c93487caebd08a9f97ef351d13cd17098fc0cdf"
               }
             }
           }
@@ -739,7 +807,8 @@
             "Files": {
               "o.jpg": {
                 "Exists": true,
-                "Prefix": "ffd8ffe1"
+                "Prefix": "ffd8ffe1",
+                "SHA256": "58e0c0c322960b5370e848639225600a263ddea219094fd8287bd50259f1f022"
               }
             }
           }
@@ -766,7 +835,8 @@
             "Files": {
               "o.jpg": {
                 "Exists": true,
-                "Prefix": "ffd8ffe1"
+                "Prefix": "ffd8ffe1",
+                "SHA256": "c94bfed202b2bda5b0dda05fa82cbab4bf7020c808b95a135e5c895dacab3053"
               }
             }
           }
@@ -813,7 +883,8 @@
             "Files": {
               "o.jpg": {
                 "Exists": true,
-                "Prefix": "ffd8ffe1"
+                "Prefix": "ffd8ffe1",
+                "SHA256": "42e9063cddf2e2976b96825bac27973588e3c9e5df2e6a9ace1d456b1f270958"
               }
             }
           }
@@ -857,6 +928,27 @@
             "Files": {
               "o.jpg": {
                 "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "tag-photo",
+          "ID": "tag-photo-refuse-occupied",
+          "Args": [
+            "tag-photo",
+            "photo.jpg",
+            "t.gpx",
+            "kept.gpx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.gpx": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -907,6 +999,26 @@
           }
         },
         {
+          "Job": "last-position",
+          "ID": "last-position-refuse-occupied",
+          "Args": [
+            "last-position",
+            "log.nmea",
+            "kept.gpx",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.gpx": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
           "Job": "list-formats",
           "ID": "list-formats",
           "Args": [
@@ -931,6 +1043,149 @@
             "Fields": {
               "format_count": 1
             }
+          },
+          "Equal": {
+            "formats": [
+              {
+                "name": "kml",
+                "description": "Google Earth (Keyhole) Markup Language",
+                "extensions": [
+                  "kml"
+                ],
+                "reads": [
+                  "waypoints",
+                  "tracks",
+                  "routes"
+                ],
+                "writes": [
+                  "waypoints",
+                  "tracks",
+                  "routes"
+                ],
+                "options": [
+                  {
+                    "name": "deficon",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Default icon name"
+                  },
+                  {
+                    "name": "lines",
+                    "type": "boolean",
+                    "default": "1",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Export linestrings for tracks and routes"
+                  },
+                  {
+                    "name": "points",
+                    "type": "boolean",
+                    "default": "1",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Export placemarks for tracks and routes"
+                  },
+                  {
+                    "name": "line_width",
+                    "type": "integer",
+                    "default": "6",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Width of lines, in pixels"
+                  },
+                  {
+                    "name": "line_color",
+                    "type": "string",
+                    "default": "99ffac59",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Line color, specified in hex AABBGGRR"
+                  },
+                  {
+                    "name": "floating",
+                    "type": "boolean",
+                    "default": "0",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Altitudes are absolute and not clamped to ground"
+                  },
+                  {
+                    "name": "extrude",
+                    "type": "boolean",
+                    "default": "0",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Draw extrusion line from trackpoint to ground"
+                  },
+                  {
+                    "name": "track",
+                    "type": "boolean",
+                    "default": "0",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Write KML track (default = 0)"
+                  },
+                  {
+                    "name": "trackdata",
+                    "type": "boolean",
+                    "default": "1",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Include extended data for trackpoints (default = 1)"
+                  },
+                  {
+                    "name": "trackdirection",
+                    "type": "boolean",
+                    "default": "0",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Indicate direction of travel in track icons (default = 0)"
+                  },
+                  {
+                    "name": "units",
+                    "type": "string",
+                    "default": "s",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Units used when writing comments ('s'tatute, 'm'etric,' 'n'autical, 'a'viation)"
+                  },
+                  {
+                    "name": "labels",
+                    "type": "boolean",
+                    "default": "1",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Display labels on track and routepoints  (default = 1)"
+                  },
+                  {
+                    "name": "max_position_points",
+                    "type": "integer",
+                    "default": "0",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Retain at most this number of position points  (0 = unlimited)"
+                  },
+                  {
+                    "name": "rotate_colors",
+                    "type": "float",
+                    "default": "",
+                    "minimum": "0",
+                    "maximum": "360",
+                    "description": "Rotate colors for tracks and routes (default automatic)"
+                  },
+                  {
+                    "name": "prec",
+                    "type": "integer",
+                    "default": "6",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Precision of coordinates, number of decimals"
+                  }
+                ]
+              }
+            ]
           }
         },
         {
@@ -971,6 +1226,160 @@
             "Fields": {
               "filter_count": 1
             }
+          },
+          "Equal": {
+            "filters": [
+              {
+                "name": "track",
+                "description": "Manipulate track lists",
+                "options": [
+                  {
+                    "name": "move",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Correct trackpoint timestamps by a delta"
+                  },
+                  {
+                    "name": "pack",
+                    "type": "boolean",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Pack all tracks into one"
+                  },
+                  {
+                    "name": "split",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Split by date or time interval"
+                  },
+                  {
+                    "name": "sdistance",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Split by distance"
+                  },
+                  {
+                    "name": "merge",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Merge multiple tracks for the same way"
+                  },
+                  {
+                    "name": "name",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Use only track(s) where title matches given name"
+                  },
+                  {
+                    "name": "start",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Use only track points after or at this timestamp"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Use only track points before or at this timestamp"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Basic title for new track(s)"
+                  },
+                  {
+                    "name": "fix",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Synthesize GPS fixes (PPS, DGPS, 3D, 2D, NONE)"
+                  },
+                  {
+                    "name": "course",
+                    "type": "boolean",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Synthesize course"
+                  },
+                  {
+                    "name": "speed",
+                    "type": "boolean",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Synthesize speed"
+                  },
+                  {
+                    "name": "seg2trk",
+                    "type": "boolean",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Split track at segment boundaries into multiple tracks"
+                  },
+                  {
+                    "name": "trk2seg",
+                    "type": "boolean",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Merge tracks inserting segment separators at boundaries"
+                  },
+                  {
+                    "name": "segment",
+                    "type": "boolean",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "segment tracks with abnormally long gaps"
+                  },
+                  {
+                    "name": "faketime",
+                    "type": "string",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Add specified timestamp to each trackpoint"
+                  },
+                  {
+                    "name": "discard",
+                    "type": "boolean",
+                    "default": "",
+                    "minimum": "",
+                    "maximum": "",
+                    "description": "Discard track points without timestamps during merge"
+                  },
+                  {
+                    "name": "minimum_points",
+                    "type": "integer",
+                    "default": "",
+                    "minimum": "0",
+                    "maximum": "50",
+                    "description": "Discard tracks with fewer than these points"
+                  }
+                ]
+              }
+            ]
           }
         },
         {
@@ -1018,7 +1427,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "64656c74610a616c7068610a"
+                "Prefix": "64656c74610a616c7068610a",
+                "SHA256": "bc485c66643b37dfa48fac1abb9b04b6e25b4ddd9aec7d01a2afa403fcdb6971"
               }
             }
           }
@@ -1043,7 +1453,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "6361726f6c0a627261766f0a"
+                "Prefix": "6361726f6c0a627261766f0a",
+                "SHA256": "ae5ae070b819feafb7703d52c02cc4b97c0d363f7d8a98e22bda9c4e222872b5"
               }
             }
           }
@@ -1112,7 +1523,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "64656c74610a616c7068610a"
+                "Prefix": "64656c74610a616c7068610a",
+                "SHA256": "bc485c66643b37dfa48fac1abb9b04b6e25b4ddd9aec7d01a2afa403fcdb6971"
               }
             }
           }
@@ -1160,7 +1572,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "6361726f6c0a627261766f0a"
+                "Prefix": "6361726f6c0a627261766f0a",
+                "SHA256": "ae5ae070b819feafb7703d52c02cc4b97c0d363f7d8a98e22bda9c4e222872b5"
               }
             }
           }
@@ -1210,7 +1623,8 @@
             "Files": {
               "o.csv": {
                 "Exists": true,
-                "Prefix": "34352e30313030302c202d37332e30303030302c2063616c706861"
+                "Prefix": "34352e30313030302c202d37332e30303030302c2063616c706861",
+                "SHA256": "089c285a0811bd2b84df6a60b477bf3bc076b0db089a40e17e0d0b4f2e5993f2"
               }
             }
           }
@@ -1281,7 +1695,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "627261766f0a6361726f6c0a"
+                "Prefix": "627261766f0a6361726f6c0a",
+                "SHA256": "4a75a4cd7b76ef45abd0c2f65f575dc716412bf3113867bfe3d22a02a2348ffc"
               }
             }
           }
@@ -1306,7 +1721,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "64656c74610a"
+                "Prefix": "64656c74610a",
+                "SHA256": "673953e0ad7fc53247f4feadc2c2d4506396840d1f8796526f48d47333ac7652"
               }
             }
           }
@@ -1331,7 +1747,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "627261766f0a"
+                "Prefix": "627261766f0a",
+                "SHA256": "5da8f23decf397b13f4f55b6fb8a61936238bfe08ed9d901132974f1beccc45c"
               }
             }
           }
@@ -1379,7 +1796,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "64656c74610a616c7068610a"
+                "Prefix": "64656c74610a616c7068610a",
+                "SHA256": "bc485c66643b37dfa48fac1abb9b04b6e25b4ddd9aec7d01a2afa403fcdb6971"
               }
             }
           }
@@ -1404,7 +1822,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "6361726f6c0a627261766f0a"
+                "Prefix": "6361726f6c0a627261766f0a",
+                "SHA256": "ae5ae070b819feafb7703d52c02cc4b97c0d363f7d8a98e22bda9c4e222872b5"
               }
             }
           }
@@ -1429,7 +1848,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "627261766f0a"
+                "Prefix": "627261766f0a",
+                "SHA256": "5da8f23decf397b13f4f55b6fb8a61936238bfe08ed9d901132974f1beccc45c"
               }
             }
           }
@@ -1456,7 +1876,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "627261766f0a6361726f6c0a"
+                "Prefix": "627261766f0a6361726f6c0a",
+                "SHA256": "4a75a4cd7b76ef45abd0c2f65f575dc716412bf3113867bfe3d22a02a2348ffc"
               }
             }
           }
@@ -1616,7 +2037,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "31352e300a32352e300a33352e300a34352e300a"
+                "Prefix": "31352e300a32352e300a33352e300a34352e300a",
+                "SHA256": "15064a9b1bcb50c9ae24b264520a837f46bb1884c4743474802adb780cf0f39b"
               }
             }
           }
@@ -1641,7 +2063,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "302e300a31302e300a32302e300a33302e300a"
+                "Prefix": "302e300a31302e300a32302e300a33302e300a",
+                "SHA256": "5598d72c2e804658fb71918d254ae334561de7441569c866f4fe11918fec5a57"
               }
             }
           }
@@ -1666,7 +2089,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "34302e300a35302e300a36302e300a"
+                "Prefix": "34302e300a35302e300a36302e300a",
+                "SHA256": "ce3ac585b4cc24acdca5a53d7fa72484f6d65b78971ecf534f9a70b39523dc39"
               }
             }
           }
@@ -1739,7 +2163,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "323032342d30352d30315431313a30303a30305a0a"
+                "Prefix": "323032342d30352d30315431313a30303a30305a0a",
+                "SHA256": "6541d99b9b469e3bf5e274a06bb5388a7b1c2f67885887913094f084280d3c26"
               }
             }
           }
@@ -1931,7 +2356,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "646770730a646770730a"
+                "Prefix": "646770730a646770730a",
+                "SHA256": "0b84652ea652f58cfe49b62f9cd5ed68b7a334ea98cac4e72e019ef7865e6f38"
               }
             }
           }
@@ -1956,7 +2382,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "2c0a302c0a302c0a"
+                "Prefix": "2c0a302c0a302c0a",
+                "SHA256": "ed6b15815ea768ffae8fa0ec471716f632f7412693fb1b0dbf3a62a2b6c79bc4"
               }
             }
           }
@@ -1981,7 +2408,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "2c0a2c312e38"
+                "Prefix": "2c0a2c312e38",
+                "SHA256": "031a3fcc8aa1fa7e5129b88e93fa478441afd1470fb88989f8b6e1304d08b4e3"
               }
             }
           }
@@ -2079,7 +2507,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "323031302d30372d30355432303a30303a30305a0a323031302d30372d303554"
+                "Prefix": "323031302d30372d30355432303a30303a30305a0a323031302d30372d303554",
+                "SHA256": "0a829b1d5eb82d21dad8a29cb12447b83ba920fb78cd253b07fc5aaf89342785"
               }
             }
           }
@@ -2173,7 +2602,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "616c7068610a627261766f0a6361726f6c0a64656c74610a"
+                "Prefix": "616c7068610a627261766f0a6361726f6c0a64656c74610a",
+                "SHA256": "361c546987dc49c1e4e837570886f1aa91a66f07410f4070156f8bccef4e4be1"
               }
             }
           }
@@ -2198,7 +2628,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "616c7068610a627261766f0a6361726f6c0a"
+                "Prefix": "616c7068610a627261766f0a6361726f6c0a",
+                "SHA256": "361c546987dc49c1e4e837570886f1aa91a66f07410f4070156f8bccef4e4be1"
               }
             }
           }
@@ -2223,7 +2654,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "4743410a4743420a"
+                "Prefix": "4743410a4743420a",
+                "SHA256": "f85232855c8dae13b6da5d8a868425b9e5f888a8578133ab5ef8f70ffb77e292"
               }
             }
           }
@@ -2248,7 +2680,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "616c7068610a627261766f0a"
+                "Prefix": "616c7068610a627261766f0a",
+                "SHA256": "361c546987dc49c1e4e837570886f1aa91a66f07410f4070156f8bccef4e4be1"
               }
             }
           }
@@ -2275,7 +2708,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "64656c74610a616c7068610a"
+                "Prefix": "64656c74610a616c7068610a",
+                "SHA256": "f43a70b30c857bda79fd8f75ee0414facac8f4bb3e067d403934e3840cf191cb"
               }
             }
           }
@@ -2302,7 +2736,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "5a6564700a5a6564710a416265700a"
+                "Prefix": "5a6564700a5a6564710a416265700a",
+                "SHA256": "afd4a4fc5e1446ef49a0886cf90b422eaf0b95d171a63d115a864cb424e8d3e2"
               }
             }
           }
@@ -2327,7 +2762,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "416265700a416265710a5a6564700a"
+                "Prefix": "416265700a416265710a5a6564700a",
+                "SHA256": "09870cc0e44cf73b3c1c1ac86c7ac88479edc9b0c4d4df2a512dc5e265d52710"
               }
             }
           }
@@ -2352,7 +2788,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "416265700a416265710a5a6564700a"
+                "Prefix": "416265700a416265710a5a6564700a",
+                "SHA256": "09870cc0e44cf73b3c1c1ac86c7ac88479edc9b0c4d4df2a512dc5e265d52710"
               }
             }
           }
@@ -2379,7 +2816,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "323032342d30352d30315431303a30303a30305a0a"
+                "Prefix": "323032342d30352d30315431303a30303a30305a0a",
+                "SHA256": "c19fd508cd7cd81b90a6f10fc7ec6809cd26cb6d26547d2505fd532ae8b6b5e8"
               }
             }
           }
@@ -2404,7 +2842,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "323032342d30352d30325431303a30333a30305a0a"
+                "Prefix": "323032342d30352d30325431303a30333a30305a0a",
+                "SHA256": "d2f37864b9b1fd3e8c33344b991eb6844a0a78121b1a880925f6a14784c608ed"
               }
             }
           }
@@ -2429,7 +2868,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "323032342d30352d30325431303a30333a30305a0a"
+                "Prefix": "323032342d30352d30325431303a30333a30305a0a",
+                "SHA256": "d2f37864b9b1fd3e8c33344b991eb6844a0a78121b1a880925f6a14784c608ed"
               }
             }
           }
@@ -2575,7 +3015,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "610a620a630a"
+                "Prefix": "610a620a630a",
+                "SHA256": "880553fca8fcea94e325ee2cfb48e5a985cc797f39a14cc6d3cedecfeb2ae4d2"
               }
             }
           }
@@ -2600,7 +3041,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "610a610a630a"
+                "Prefix": "610a610a630a",
+                "SHA256": "8259cd7ce8205fff57b9e9546769fb481b7108221ac69017547fb8935c4fe74d"
               }
             }
           }
@@ -2625,7 +3067,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "620a630a"
+                "Prefix": "620a630a",
+                "SHA256": "bb9ead4c391dab4c05bd498dafac47a54f8b212625f2124a911202cc6ea61d27"
               }
             }
           }
@@ -2650,7 +3093,8 @@
             "Files": {
               "o.csv": {
                 "Exists": true,
-                "Prefix": "34362e30303030302c202d37332e30303030302c2061"
+                "Prefix": "34362e30303030302c202d37332e30303030302c2061",
+                "SHA256": "ed8ad664ce1c25ca568337974f6c145421a0b39979caf5fb344fc650db72a568"
               }
             }
           }
@@ -2699,7 +3143,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "610a630a"
+                "Prefix": "610a630a",
+                "SHA256": "b72cf6d7918130f75347ff0f8b6e9fde004ee6d7fc26af90a349707207f72750"
               }
             }
           }
@@ -2724,7 +3169,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "630a"
+                "Prefix": "630a",
+                "SHA256": "a3a5e715f0cc574a73c3f9bebb6bc24f32ffd5b67b387244c2c909da779a1478"
               }
             }
           }
@@ -2980,7 +3426,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "64656c74610a6361726f6c0a627261766f0a"
+                "Prefix": "64656c74610a6361726f6c0a627261766f0a",
+                "SHA256": "53d2da3143a9303ee36e28b37557c35db6ef02c4246bb7a9e63e418e337877eb"
               }
             }
           }
@@ -3005,7 +3452,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "64656c74610a6361726f6c0a627261766f0a"
+                "Prefix": "64656c74610a6361726f6c0a627261766f0a",
+                "SHA256": "53d2da3143a9303ee36e28b37557c35db6ef02c4246bb7a9e63e418e337877eb"
               }
             }
           }
@@ -3030,7 +3478,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "64656c74610a6361726f6c0a627261766f0a"
+                "Prefix": "64656c74610a6361726f6c0a627261766f0a",
+                "SHA256": "53d2da3143a9303ee36e28b37557c35db6ef02c4246bb7a9e63e418e337877eb"
               }
             }
           }
@@ -3148,7 +3597,8 @@
             "Files": {
               "o.csv": {
                 "Exists": true,
-                "Prefix": "34352e30303032352c202d37332e30303032352c"
+                "Prefix": "34352e30303032352c202d37332e30303032352c",
+                "SHA256": "efbd79565d60a32db7b63f35bedccd48fb77376cb4fd815af974f273f5a27c04"
               }
             }
           }
@@ -3448,7 +3898,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "72330a72320a72310a72300a"
+                "Prefix": "72330a72320a72310a72300a",
+                "SHA256": "8d99709f627637e36e0fa909489ee80a0b58a7f41c93b74b3071396987f874c5"
               }
             }
           }
@@ -3678,7 +4129,30 @@
             "Files": {
               "o.csv": {
                 "Exists": true,
-                "Prefix": "2d37332e30303030302c2034352e30303030302c206364656c7461"
+                "Prefix": "2d37332e30303030302c2034352e30303030302c206364656c7461",
+                "SHA256": "bc1384aecedd1e3b5fbeac15f53006dcdd9b2a9475eeca5e104db2770c84c981"
+              }
+            }
+          }
+        },
+        {
+          "Job": "filter-swap",
+          "ID": "filter-refuse-occupied",
+          "Args": [
+            "filter",
+            "w.gpx",
+            "kept.gpx",
+            "--step",
+            "swap",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept.gpx": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -3800,7 +4274,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "52505430310a52505430320a"
+                "Prefix": "52505430310a52505430320a",
+                "SHA256": "5431ef8a97a604270a119c29936a6e371089d1a601f6ad30c8c35a930878d753"
               }
             }
           }
@@ -3825,7 +4300,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "54313030310a"
+                "Prefix": "54313030310a",
+                "SHA256": "7889e702ecb40079d4a1c481c132c0c68ba5e1ec8df0866d6acbbe185960b933"
               }
             }
           }
@@ -3874,7 +4350,8 @@
             "Files": {
               "o.txt": {
                 "Exists": true,
-                "Prefix": "0a0a0a"
+                "Prefix": "0a0a0a",
+                "SHA256": "d088784b7ecb87f1ea17e6f982fa968ffefcc07b79de6ecc548fc00242868da6"
               }
             }
           }

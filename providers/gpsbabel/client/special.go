@@ -6,6 +6,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"regexp"
 	"slices"
@@ -216,7 +217,9 @@ func lastPlace(data []byte) (Point, error) {
 	}
 	lon, lonErr := strconv.ParseFloat(strings.TrimSpace(parts[0]), 64)
 	lat, latErr := strconv.ParseFloat(strings.TrimSpace(parts[1]), 64)
-	if lonErr != nil || latErr != nil {
+	if lonErr != nil || latErr != nil ||
+		math.IsNaN(lat) || math.IsInf(lat, 0) || lat < -90 || lat > 90 ||
+		math.IsNaN(lon) || math.IsInf(lon, 0) || lon < -180 || lon > 180 {
 		return p, bad
 	}
 	p.Latitude, p.Longitude = lat, lon

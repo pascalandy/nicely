@@ -9,6 +9,8 @@ GPSBabel 1.10.0 or newer is required. It is free, works offline, and needs no ac
 
 This provider works on files. It does not talk to a GPS receiver. When the data is still on a device, ask the user to copy its files first.
 
+Run `ncly describe gpsbabel <command> --json` for a command's flags, result schema, and declared error codes.
+
 ## Choose a command
 
 - Use `ncly gpsbabel show` first on an unknown file. It counts the waypoints, routes, and tracks, and gives the bounds

@@ -69,6 +69,8 @@ func TestRefusals(t *testing.T) {
 		{"tag-photo p.jpg w.gpx new.jpg", flags{"frame": "-1"}, tag, usage},
 		{"tag-photo p.jpg w.gpx new.jpg", flags{"name": "a,b"}, tag, usage},
 		{"convert w.gpx kept.gpx", nil, "", confirm},
+		{"merge kept.gpx w.gpx t.gpx", nil, "", confirm},
+		{"filter w.gpx kept.gpx", flags{"step": "swap"}, "", confirm},
 		{"tag-photo p.jpg w.gpx kept.gpx", nil, tag, confirm},
 		{"last-position log.nmea kept.gpx", nil, last, confirm},
 		{"convert bad.gpx new.gpx", nil, "", client.CodeInvalidInput},

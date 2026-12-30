@@ -3,7 +3,9 @@ package client
 import (
 	"encoding/xml"
 	"errors"
+	"fmt"
 	"io"
+	"math"
 	"os"
 	"strconv"
 )
@@ -101,11 +103,18 @@ func (c *Counts) add(tag string, e element, keep int) error {
 	if err := errors.Join(latErr, lonErr); err != nil {
 		return failed(err)
 	}
+	if math.IsNaN(lat) || math.IsInf(lat, 0) || lat < -90 || lat > 90 ||
+		math.IsNaN(lon) || math.IsInf(lon, 0) || lon < -180 || lon > 180 {
+		return failed(fmt.Errorf("gpsbabel wrote out-of-range coordinates (%v, %v)", lat, lon))
+	}
 	p.Latitude, p.Longitude = lat, lon
 	if e.Ele != "" {
 		ele, err := strconv.ParseFloat(e.Ele, 64)
 		if err != nil {
 			return failed(err)
+		}
+		if math.IsNaN(ele) || math.IsInf(ele, 0) {
+			return failed(fmt.Errorf("gpsbabel wrote a non-finite altitude (%v)", ele))
 		}
 		p.Altitude = &ele
 		if ele != 0 {

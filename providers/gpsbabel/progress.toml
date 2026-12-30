@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "2d9a3ca6e553d5933001fac9a94a3bad207c4b4c"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "3b8c33084369304b89e4ff4c7ad2540ac13be67d677a6e85e6de4186136ce1ae"
 
 [[jobs]]
@@ -11,9 +11,9 @@ class = "command"
 wave = 1
 command = "gpsbabel convert"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:42"
+evidence = "live.json#convert-waypoints"
 
 [[jobs]]
 id = "convert-tracks"
@@ -23,9 +23,9 @@ class = "command"
 wave = 1
 command = "gpsbabel convert"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:71"
+evidence = "live.json#convert-tracks"
 
 [[jobs]]
 id = "convert-routes"
@@ -35,9 +35,9 @@ class = "command"
 wave = 1
 command = "gpsbabel convert"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:97"
+evidence = "live.json#convert-routes"
 
 [[jobs]]
 id = "convert-custom-style"
@@ -47,9 +47,9 @@ class = "command"
 wave = 1
 command = "gpsbabel convert"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:473"
+evidence = "live.json#convert-custom-style"
 
 [[jobs]]
 id = "convert-shapefile"
@@ -59,9 +59,9 @@ class = "command"
 wave = 1
 command = "gpsbabel convert"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:520"
+evidence = "live.json#convert-shapefile"
 
 [[jobs]]
 id = "split-text"
@@ -71,9 +71,9 @@ class = "command"
 wave = 1
 command = "gpsbabel convert"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:554"
+evidence = "live.json#split-text"
 
 [[jobs]]
 id = "merge-files"
@@ -83,9 +83,9 @@ class = "command"
 wave = 1
 command = "gpsbabel merge"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:592"
+evidence = "live.json#merge-files"
 
 [[jobs]]
 id = "show-points"
@@ -95,9 +95,9 @@ class = "command"
 wave = 1
 command = "gpsbabel show"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:663"
+evidence = "live.json#show-points"
 
 [[jobs]]
 id = "tag-photo"
@@ -107,9 +107,9 @@ class = "command"
 wave = 1
 command = "gpsbabel tag-photo"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:700"
+evidence = "live.json#tag-photo"
 
 [[jobs]]
 id = "last-position"
@@ -119,9 +119,9 @@ class = "command"
 wave = 1
 command = "gpsbabel last-position"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:866"
+evidence = "live.json#last-position"
 
 [[jobs]]
 id = "list-formats"
@@ -131,9 +131,9 @@ class = "command"
 wave = 1
 command = "gpsbabel formats"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:911"
+evidence = "live.json#list-formats"
 
 [[jobs]]
 id = "list-filters"
@@ -143,9 +143,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filters"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:951"
+evidence = "live.json#list-filters"
 
 [[jobs]]
 id = "filter-arc"
@@ -155,9 +155,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:1074"
+evidence = "live.json#filter-arc"
 
 [[jobs]]
 id = "filter-bend"
@@ -167,9 +167,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:3978"
+evidence = "live.json#filter-bend"
 
 [[jobs]]
 id = "filter-discard"
@@ -179,9 +179,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:2757"
+evidence = "live.json#filter-discard"
 
 [[jobs]]
 id = "filter-duplicate"
@@ -191,9 +191,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:2536"
+evidence = "live.json#filter-duplicate"
 
 [[jobs]]
 id = "filter-height"
@@ -203,9 +203,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:1601"
+evidence = "live.json#filter-height"
 
 [[jobs]]
 id = "filter-interpolate"
@@ -215,9 +215,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:1508"
+evidence = "live.json#filter-interpolate"
 
 [[jobs]]
 id = "filter-nuketypes"
@@ -227,9 +227,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:2439"
+evidence = "live.json#filter-nuketypes"
 
 [[jobs]]
 id = "filter-polygon"
@@ -239,9 +239,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:978"
+evidence = "live.json#filter-polygon"
 
 [[jobs]]
 id = "filter-position"
@@ -251,9 +251,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:2660"
+evidence = "live.json#filter-position"
 
 [[jobs]]
 id = "filter-radius"
@@ -263,9 +263,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:1266"
+evidence = "live.json#filter-radius"
 
 [[jobs]]
 id = "filter-resample"
@@ -275,9 +275,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:3064"
+evidence = "live.json#filter-resample"
 
 [[jobs]]
 id = "filter-reverse"
@@ -287,9 +287,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:3433"
+evidence = "live.json#filter-reverse"
 
 [[jobs]]
 id = "filter-simplify"
@@ -299,9 +299,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:3479"
+evidence = "live.json#filter-simplify"
 
 [[jobs]]
 id = "filter-sort"
@@ -311,9 +311,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:2158"
+evidence = "live.json#filter-sort"
 
 [[jobs]]
 id = "filter-stack"
@@ -323,9 +323,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:3158"
+evidence = "live.json#filter-stack"
 
 [[jobs]]
 id = "filter-swap"
@@ -335,9 +335,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:3663"
+evidence = "live.json#filter-swap"
 
 [[jobs]]
 id = "filter-track"
@@ -347,9 +347,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:1676"
+evidence = "live.json#filter-track"
 
 [[jobs]]
 id = "filter-transform"
@@ -359,9 +359,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:3688"
+evidence = "live.json#filter-transform"
 
 [[jobs]]
 id = "filter-validate"
@@ -371,9 +371,9 @@ class = "command"
 wave = 1
 command = "gpsbabel filter"
 status = "tested"
-owner = "claude-opus-5.6"
+owner = "gemini-4-neon"
 tool_version = "1.10.0"
-evidence = "providers/gpsbabel/live.json:3884"
+evidence = "live.json#filter-validate"
 
 [[jobs]]
 id = "device-download"

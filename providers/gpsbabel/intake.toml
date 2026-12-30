@@ -120,3 +120,18 @@ result = "geojson drops routes, garmin_fit drops lone waypoints, shape keeps one
 [[experiments]]
 command = "gpsbabel -T -i nmea -f - -o kml -F big.kml with 2000 points (405 kB)"
 result = "10 seconds. An empty input ends after 3 seconds"
+
+[[env_vars]]
+name = "QT_FORCE_STDERR_LOGGING"
+effect = "Forces Qt log messages from gpsbabel onto stderr instead of the system journal when stderr is not a terminal"
+handling = "set"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Fixes the C.UTF-8 locale so gpsbabel formats numbers and messages consistently regardless of the host locale"
+handling = "set"
+
+[[env_vars]]
+name = "TZ"
+effect = "Fixes UTC so day-based track splits and photo timestamps without an explicit offset behave deterministically"
+handling = "set"
