@@ -38,6 +38,9 @@
               "number": 20260228,
               "adjusted": false
             }
+          },
+          "Equal": {
+            "result": "20260228"
           }
         },
         {
@@ -56,6 +59,9 @@
             "Fields": {
               "number": 1772409600
             }
+          },
+          "Equal": {
+            "result": "1772409600"
           }
         },
         {
@@ -76,6 +82,9 @@
             "Fields": {
               "number": 20260228
             }
+          },
+          "Equal": {
+            "result": "20260228"
           }
         },
         {
@@ -98,6 +107,9 @@
             "Fields": {
               "number": 20240229
             }
+          },
+          "Equal": {
+            "result": "20240229"
           }
         },
         {
@@ -118,6 +130,9 @@
             "Fields": {
               "length": 5
             }
+          },
+          "Equal": {
+            "result": "lundi"
           }
         },
         {
@@ -140,6 +155,9 @@
             "Fields": {
               "number": 20260302
             }
+          },
+          "Equal": {
+            "result": "20260302"
           }
         },
         {
@@ -160,6 +178,9 @@
             "Fields": {
               "number": 2026030204
             }
+          },
+          "Equal": {
+            "result": "2026030204"
           }
         },
         {
@@ -180,6 +201,9 @@
             "Fields": {
               "number": 2026030208
             }
+          },
+          "Equal": {
+            "result": "2026030208"
           }
         },
         {
@@ -198,6 +222,9 @@
             "Fields": {
               "number": 20260309
             }
+          },
+          "Equal": {
+            "result": "20260309"
           }
         },
         {
@@ -216,6 +243,9 @@
             "Fields": {
               "number": 20231113
             }
+          },
+          "Equal": {
+            "result": "20231113"
           }
         },
         {
@@ -234,6 +264,9 @@
             "Fields": {
               "number": 20260215
             }
+          },
+          "Equal": {
+            "result": "20260215"
           }
         },
         {
@@ -253,6 +286,9 @@
               "number": 20260301,
               "adjusted": true
             }
+          },
+          "Equal": {
+            "result": "20260301"
           }
         },
         {
@@ -411,6 +447,9 @@
             "Fields": {
               "length": 8
             }
+          },
+          "Equal": {
+            "result": "February"
           }
         },
         {
@@ -454,6 +493,22 @@
               "last_number": 20260327,
               "skipped_count": 0
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "2026-01-31",
+                "line": 1,
+                "result": "20260228",
+                "skipped": false
+              },
+              {
+                "input": "2026-02-27",
+                "line": 2,
+                "result": "20260327",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -473,6 +528,22 @@
               "count": 2,
               "last_number": 1772236800
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "2026-01-31",
+                "line": 1,
+                "result": "1769904000",
+                "skipped": false
+              },
+              {
+                "input": "2026-02-27",
+                "line": 2,
+                "result": "1772236800",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -496,6 +567,22 @@
               "count": 2,
               "last_number": 20260228
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "31/01",
+                "line": 1,
+                "result": "20260201",
+                "skipped": false
+              },
+              {
+                "input": "27/02",
+                "line": 2,
+                "result": "20260228",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -519,6 +606,22 @@
               "count": 2,
               "last_number": 20240229
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "31/01",
+                "line": 1,
+                "result": "20240202",
+                "skipped": false
+              },
+              {
+                "input": "27/02",
+                "line": 2,
+                "result": "20240229",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -540,6 +643,22 @@
               "count": 2,
               "last_length": 5
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "2026-01-31",
+                "line": 1,
+                "result": "mardi",
+                "skipped": false
+              },
+              {
+                "input": "2026-02-27",
+                "line": 2,
+                "result": "lundi",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -563,6 +682,22 @@
               "count": 2,
               "last_number": 20260302
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "27 février 2026",
+                "line": 1,
+                "result": "20260228",
+                "skipped": false
+              },
+              {
+                "input": "1 mars 2026",
+                "line": 2,
+                "result": "20260302",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -584,6 +719,22 @@
               "count": 2,
               "last_number": 2026030204
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "2026-02-27T09:00",
+                "line": 1,
+                "result": "2026022715",
+                "skipped": false
+              },
+              {
+                "input": "2026-03-01T22:00",
+                "line": 2,
+                "result": "2026030204",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -605,6 +756,22 @@
               "count": 2,
               "last_number": 2026030208
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "2026-02-27T09:00",
+                "line": 1,
+                "result": "2026022719",
+                "skipped": false
+              },
+              {
+                "input": "2026-03-01T22:00",
+                "line": 2,
+                "result": "2026030208",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -626,6 +793,28 @@
               "last_number": 20260327,
               "skipped_count": 1
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "2026-01-31",
+                "line": 1,
+                "result": "20260228",
+                "skipped": false
+              },
+              {
+                "input": "soon",
+                "line": 2,
+                "result": "",
+                "skipped": true
+              },
+              {
+                "input": "2026-02-27",
+                "line": 3,
+                "result": "20260327",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -692,6 +881,22 @@
               "count": 2,
               "last_number": 20260228
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "1d",
+                "line": 1,
+                "result": "20260201",
+                "skipped": false
+              },
+              {
+                "input": "1mo",
+                "line": 2,
+                "result": "20260228",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -711,6 +916,22 @@
               "count": 2,
               "last_number": 1772236800
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "1d",
+                "line": 1,
+                "result": "1769904000",
+                "skipped": false
+              },
+              {
+                "input": "1mo",
+                "line": 2,
+                "result": "1772236800",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -732,6 +953,22 @@
               "count": 2,
               "last_number": 20260228
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "1d",
+                "line": 1,
+                "result": "20260201",
+                "skipped": false
+              },
+              {
+                "input": "1mo",
+                "line": 2,
+                "result": "20260228",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -755,6 +992,22 @@
               "count": 2,
               "last_number": 20240229
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "1d",
+                "line": 1,
+                "result": "20240201",
+                "skipped": false
+              },
+              {
+                "input": "1mo",
+                "line": 2,
+                "result": "20240229",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -776,6 +1029,22 @@
               "count": 2,
               "last_length": 5
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "1d",
+                "line": 1,
+                "result": "mardi",
+                "skipped": false
+              },
+              {
+                "input": "1mo",
+                "line": 2,
+                "result": "lundi",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -799,6 +1068,22 @@
               "count": 2,
               "last_number": 20260401
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "1d",
+                "line": 1,
+                "result": "20260302",
+                "skipped": false
+              },
+              {
+                "input": "1mo",
+                "line": 2,
+                "result": "20260401",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -820,6 +1105,22 @@
               "count": 2,
               "last_number": 2026030204
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "30m",
+                "line": 1,
+                "result": "2026030203",
+                "skipped": false
+              },
+              {
+                "input": "1h",
+                "line": 2,
+                "result": "2026030204",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -841,6 +1142,22 @@
               "count": 2,
               "last_number": 2026030208
             }
+          },
+          "Equal": {
+            "items": [
+              {
+                "input": "30m",
+                "line": 1,
+                "result": "2026030207",
+                "skipped": false
+              },
+              {
+                "input": "1h",
+                "line": 2,
+                "result": "2026030208",
+                "skipped": false
+              }
+            ]
           }
         },
         {
@@ -878,6 +1195,9 @@
               "length": 31,
               "ignored_count": 0
             }
+          },
+          "Equal": {
+            "text": "From 2026-02-28 to 2026-03-27.\n"
           }
         },
         {
@@ -897,6 +1217,9 @@
               "date_count": 2,
               "length": 40
             }
+          },
+          "Equal": {
+            "text": "From 28 February 2026 to 27 March 2026.\n"
           }
         },
         {
@@ -918,6 +1241,9 @@
               "date_count": 2,
               "length": 32
             }
+          },
+          "Equal": {
+            "text": "Le 2026-02-28 et le 2026-03-27.\n"
           }
         },
         {
@@ -941,6 +1267,9 @@
               "date_count": 2,
               "length": 26
             }
+          },
+          "Equal": {
+            "text": "Le Friday et le Thursday.\n"
           }
         },
         {
@@ -962,6 +1291,9 @@
               "date_count": 2,
               "length": 24
             }
+          },
+          "Equal": {
+            "text": "From lundi to dimanche.\n"
           }
         },
         {
@@ -983,6 +1315,9 @@
               "date_count": 1,
               "length": 33
             }
+          },
+          "Equal": {
+            "text": "Le 2026-03-02, pas 1 March 2026.\n"
           }
         },
         {
@@ -1000,6 +1335,9 @@
               "date_count": 2,
               "ignored_count": 1
             }
+          },
+          "Equal": {
+            "text": "At 2026-01-31T11:00:00 or 2026-01-31.\n"
           }
         },
         {
@@ -1032,6 +1370,9 @@
               "length": 73,
               "ignored_count": 0
             }
+          },
+          "Equal": {
+            "text": "2012-03-01-04 2012-01-31T10:61:00 2012-02-01 10:61 2012-01-31T10:00:00.5\n"
           }
         },
         {
@@ -1052,6 +1393,9 @@
               "length": 49,
               "ignored_count": 0
             }
+          },
+          "Equal": {
+            "text": "2026-01-31T23:30:00.123-05 2026-01-31T23:30:00.5\n"
           }
         },
         {
@@ -1072,6 +1416,9 @@
               "length": 99,
               "ignored_count": 0
             }
+          },
+          "Equal": {
+            "text": "2026-02-01 04:30:00 UTC, 2026-01-31 18:00:00 UTC, 2026-01-31 23:30:00 UTC, 2026-01-31 21:30:00 UTC\n"
           }
         }
       ]

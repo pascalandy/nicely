@@ -1,7 +1,7 @@
 format_version = 1
 contract_version = 1
-skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
-selection_sha256 = "93eb25ecd26a0fc4385eacb228e113605064993cc1b947d134863309ace8b6c3"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
+selection_sha256 = "80ccc5cb519e978d3ff038f3b27f6b83f4bf925f3ec7e2a38d4f0b3661ebabb8"
 
 [[jobs]]
 id = "date-add"
@@ -12,7 +12,7 @@ wave = 1
 command = "dateutils add"
 status = "tested"
 tool_version = "0.4.11"
-evidence = "providers/dateutils/live.json:26"
+evidence = "live.json#date-add"
 owner = "claude-opus-5.6"
 
 [[jobs]]
@@ -24,7 +24,7 @@ wave = 1
 command = "dateutils add-list"
 status = "tested"
 tool_version = "0.4.11"
-evidence = "providers/dateutils/live.json:441"
+evidence = "live.json#dates-add"
 owner = "claude-opus-5.6"
 
 [[jobs]]
@@ -36,7 +36,7 @@ wave = 1
 command = "dateutils add-durations"
 status = "tested"
 tool_version = "0.4.11"
-evidence = "providers/dateutils/live.json:680"
+evidence = "live.json#durations-add"
 owner = "claude-opus-5.6"
 
 [[jobs]]
@@ -48,7 +48,7 @@ wave = 1
 command = "dateutils add-text"
 status = "tested"
 tool_version = "0.4.11"
-evidence = "providers/dateutils/live.json:867"
+evidence = "live.json#text-add"
 owner = "claude-opus-5.6"
 
 [[jobs]]
