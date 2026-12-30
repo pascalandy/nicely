@@ -8,7 +8,9 @@
     "until/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ7VkFMVUU9REFURToyMDI2MTIyMQ0KRFVFO1ZBTFVFPURBVEU6MjAyNjEyMjINClJSVUxFOkZSRVE9REFJTFk7VU5USUw9MjAyNjEyMjMNClNUQVRVUzpORUVEUy1BQ1RJT04NCkVORDpWVE9ETw0KRU5EOlZDQUxFTkRBUg0K",
     "count-utc/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ6MjAyNjEyMjFUMDU0OTM0Wg0KRFVFOjIwMjYxMjIyVDA1NDkzNFoNClJSVUxFOkZSRVE9REFJTFk7Q09VTlQ9Mw0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo=",
     "one-utc/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ6MjAyNjEyMjFUMDU0OTM0Wg0KRFVFOjIwMjYxMjIyVDA1NDkzNFoNClJSVUxFOkZSRVE9REFJTFk7Q09VTlQ9MQ0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo=",
-    "until-utc/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ6MjAyNjEyMjFUMDU0OTM1Wg0KRFVFOjIwMjYxMjIyVDA1NDkzNVoNClJSVUxFOkZSRVE9REFJTFk7VU5USUw9MjAyNjEyMjNUMDU0OTM1Wg0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo="
+    "until-utc/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRlINCkJFR0lOOlZUT0RPDQpVSUQ6MDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxDQpEVFNUQU1QOjIwMjYwMTAxVDAwMDAwMFoNClNVTU1BUlk6TG90IEENCkRUU1RBUlQ6MjAyNjEyMjFUMDU0OTM1Wg0KRFVFOjIwMjYxMjIyVDA1NDkzNVoNClJSVUxFOkZSRVE9REFJTFk7VU5USUw9MjAyNjEyMjNUMDU0OTM1Wg0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo=",
+    "kept/A/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGFza3MvL0VODQpCRUdJTjpWVE9ETw0KVUlEOmENCkRUU1RBTVA6MjAyNjAxMDFUMDAwMDAwWg0KU1VNTUFSWTpUZWENClNUQVRVUzpORUVEUy1BQ1RJT04NCkVORDpWVE9ETw0KRU5EOlZDQUxFTkRBUg0K",
+    "malformed/A/bad.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGFza3MvL0VODQpCRUdJTjpWVE9ETw0KVUlEOmJhZA0KRFRTVEFNUDoyMDI2MDEwMVQwMDAwMDBaDQpEVFNUQVJUOk5PVEFEQVRFDQpTVU1NQVJZOkJhZA0KU1RBVFVTOk5FRURTLUFDVElPTg0KRU5EOlZUT0RPDQpFTkQ6VkNBTEVOREFSDQo="
   },
   "Limits": {
     "RunSeconds": 900
@@ -29,6 +31,11 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "entries": [
+              "A/a.ics\tTea"
+            ]
           }
         },
         {
@@ -43,6 +50,12 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "entries": [
+              "A",
+              "B"
+            ]
           }
         },
         {
@@ -58,6 +71,11 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "entries": [
+              "{\n    \"categories\": [],\n    \"completed\": false,\n    \"completed_at\": null,\n    \"description\": \"\",\n    \"due\": null,\n    \"id\": 1,\n    \"list\": \"A\",\n    \"list_colour\": null,\n    \"location\": \"\",\n    \"percent\": 0,\n    \"priority\": 0,\n    \"recurring\": false,\n    \"start\": null,\n    \"summary\": \"Tea\"\n}"
+            ]
           }
         },
         {
@@ -73,6 +91,11 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "entries": [
+              "tasks/A/a.ics"
+            ]
           }
         },
         {
@@ -97,7 +120,8 @@
               },
               "out/A/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "adf2915f7d75fbed200018c4acd78c2e8d69556214f9bf3e158a786ab519cc4e"
               },
               "out/B/task-1.ics": {
                 "Exists": true,
@@ -132,7 +156,8 @@
               },
               "out/A/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "adf2915f7d75fbed200018c4acd78c2e8d69556214f9bf3e158a786ab519cc4e"
               },
               "out/A/task-1.ics": {
                 "Exists": true,
@@ -167,7 +192,8 @@
               },
               "out/A/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "adf2915f7d75fbed200018c4acd78c2e8d69556214f9bf3e158a786ab519cc4e"
               },
               "out/B/task-1.ics": {
                 "Exists": true,
@@ -376,7 +402,8 @@
               },
               "out/A/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "adf2915f7d75fbed200018c4acd78c2e8d69556214f9bf3e158a786ab519cc4e"
               },
               "out/B/task-1.ics": {
                 "Exists": true,
@@ -410,7 +437,8 @@
               },
               "out/A/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "adf2915f7d75fbed200018c4acd78c2e8d69556214f9bf3e158a786ab519cc4e"
               },
               "out/B/task-1.ics": {
                 "Exists": true,
@@ -483,7 +511,8 @@
               },
               "out/B/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "adf2915f7d75fbed200018c4acd78c2e8d69556214f9bf3e158a786ab519cc4e"
               }
             },
             "Fields": {
@@ -513,7 +542,8 @@
               },
               "out/B/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e444152"
+                "Prefix": "424547494e3a5643414c454e444152",
+                "SHA256": "adf2915f7d75fbed200018c4acd78c2e8d69556214f9bf3e158a786ab519cc4e"
               }
             },
             "Fields": {
@@ -1034,6 +1064,101 @@
           "Expected": {
             "Exit": 2,
             "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "delete",
+          "ID": "delete-occupied-unconfirmed",
+          "Args": [
+            "delete",
+            "tasks",
+            "kept",
+            "A/a.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept/A/a.ics": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "flush",
+          "ID": "flush-occupied-unconfirmed",
+          "Args": [
+            "flush",
+            "finished",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept/A/a.ics": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "list",
+          "ID": "list-malformed",
+          "Args": [
+            "list",
+            "malformed",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "done-malformed",
+          "Args": [
+            "done",
+            "malformed",
+            "out",
+            "A/bad.ics",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "done",
+          "ID": "done-malformed-plan",
+          "Args": [
+            "done",
+            "malformed",
+            "out",
+            "A/bad.ics",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
             "Files": {
               "out/": {
                 "Exists": false

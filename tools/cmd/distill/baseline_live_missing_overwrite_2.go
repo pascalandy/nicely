@@ -75,8 +75,6 @@ tmsu merge
 tmsu rename
 tmsu repair
 tmsu untag
-todoman delete
-todoman flush
 todotxtcli delete
 todotxtcli move
 todotxtcli remove-term

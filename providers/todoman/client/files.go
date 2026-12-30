@@ -78,20 +78,24 @@ func parent(path string) string {
 	return p
 }
 
-func destination(input, output string) error {
-	if _, err := os.Lstat(output); err == nil {
-		return fs.ErrExist
-	} else if !errors.Is(err, fs.ErrNotExist) {
-		return err
-	}
+func destinationShape(input, output string) error {
 	_, name := filepath.Split(output)
 	a, err := os.Stat(strings.TrimRight(input, "/") + "/..")
 	if err != nil {
 		return err
 	}
 	b, err := os.Stat(parent(output))
-	if err != nil || !os.SameFile(a, b) || name == "" || name == "-" {
+	if err != nil || !os.SameFile(a, b) || name == "" || name == "-" || name == "." || name == ".." {
 		return fs.ErrInvalid
+	}
+	return nil
+}
+
+func destinationOccupied(output string) error {
+	if _, err := os.Lstat(output); err == nil {
+		return fs.ErrExist
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return err
 	}
 	return nil
 }

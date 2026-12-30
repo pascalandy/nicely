@@ -9,6 +9,98 @@ read = "Version, root and all subcommand help"
 kind = "inference"
 statement = "Use private Python configuration and a new cache per call. Bind IDs to paths before acting. Expose one task per call, explicit priority and location for edits and a destination list for creation and transfers. Keep date, category, description, sorting, filtering, presentation and interactive options internal or unset. Save one fresh calendar tree atomically, so a retry cannot append duplicates."
 
+[[facts]]
+kind = "sourced"
+statement = "Malformed .ics files such as DTSTART:NOTADATE cause todo --porcelain list --status ANY to print 'Failed to read entry <path>.' with a Python ValueError traceback on stderr and exit 0 with empty JSON stdout []. Todoman also reads TODOMAN_CONFIG, any TODOMAN_* option via Click auto_envvar_prefix='TODOMAN', $XDG_CACHE_HOME (plus XDG config/data paths), EDITOR for raw editing, and standard Python and locale variables."
+source = "isolated todo 4.7.0 experiments and /usr/lib/python3.14/site-packages/todoman/"
+revision = "4.7.0"
+read = "__main__.py, cli.py, configuration.py, model.py, widgets.py, and malformed .ics stderr capture"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale formatting and Python/Click error text"
+handling = "set"
+
+[[env_vars]]
+name = "TZ"
+effect = "Controls local timezone conversion for task dates and timestamps"
+handling = "set"
+
+[[env_vars]]
+name = "HOME"
+effect = "Resolves user home directory for config and cache fallbacks"
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONNOUSERSITE"
+effect = "Prevents Python from loading user site-packages into todo"
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONDONTWRITEBYTECODE"
+effect = "Prevents Python from writing .pyc bytecode files"
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONPATH"
+effect = "Prepends directories to Python module search path"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONHOME"
+effect = "Overrides standard Python library location"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONSTARTUP"
+effect = "Names a Python startup script"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONWARNINGS"
+effect = "Controls Python warning emission on stderr"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONUSERBASE"
+effect = "Overrides Python user base directory"
+handling = "strip"
+
+[[env_vars]]
+name = "TODOMAN_CONFIG"
+effect = "Overrides config file path in todoman/cli.py (all TODOMAN_* vars are stripped via auto_envvar_prefix)"
+handling = "strip"
+
+[[env_vars]]
+name = "XDG_CONFIG_HOME"
+effect = "Overrides XDG config directory searched by todoman"
+handling = "strip"
+
+[[env_vars]]
+name = "XDG_CACHE_HOME"
+effect = "Expanded for default cache_path in todoman/configuration.py"
+handling = "strip"
+
+[[env_vars]]
+name = "XDG_DATA_HOME"
+effect = "Overrides XDG data directory for user environment isolation"
+handling = "strip"
+
+[[env_vars]]
+name = "EDITOR"
+effect = "External editor used by raw editing and interactive widgets"
+handling = "strip"
+
+[[disabled_protections]]
+feature = "delete-prompt"
+reason = "Nicely enforces --force or interactive tui.Confirm before invoking todo delete --yes."
+flag = "--yes"
+
+[[disabled_protections]]
+feature = "flush-prompt"
+reason = "Nicely enforces --force or interactive tui.Confirm before invoking todo flush --yes."
+flag = "--yes"
+
 [[experiments]]
 command = "todo --porcelain copy, move, delete, path and list --status ANY"
 result = "V22 synthetic suite: copy can return null ID, move the old list, delete two documents and path plain text. Read back files and list instead of trusting mutation output."
@@ -16,3 +108,7 @@ result = "V22 synthetic suite: copy can return null ID, move the old list, delet
 [[experiments]]
 command = "todo --porcelain done followed by list --status ANY"
 result = "V22 DATE and UTC boundary runs: daily COUNT=3 left a fourth task, COUNT=1 generated an undated task and UNTIL lost DUE. Refuse recurring completion before mutation."
+
+[[experiments]]
+command = "todo --config <private> --porcelain --color never list --status ANY (malformed A/bad.ics with DTSTART:NOTADATE)"
+result = "exit 0; stdout: []; stderr starts with 'Failed to read entry <path>/lists/A/bad.ics.' and ValueError: Wrong date format NOTADATE."

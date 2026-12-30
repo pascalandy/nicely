@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -13,6 +14,32 @@ import (
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
+func cleanEnv() map[string]string {
+	env := map[string]string{
+		"LC_ALL":                  "C",
+		"TZ":                      "UTC",
+		"PYTHONNOUSERSITE":        "1",
+		"PYTHONDONTWRITEBYTECODE": "1",
+		"TODOMAN_CONFIG":          "",
+		"XDG_CONFIG_HOME":         "",
+		"XDG_CACHE_HOME":          "",
+		"XDG_DATA_HOME":           "",
+		"PYTHONPATH":              "",
+		"PYTHONHOME":              "",
+		"PYTHONSTARTUP":           "",
+		"PYTHONWARNINGS":          "",
+		"PYTHONUSERBASE":          "",
+		"EDITOR":                  "",
+	}
+	for _, entry := range os.Environ() {
+		name, _, _ := strings.Cut(entry, "=")
+		if strings.HasPrefix(name, "TODOMAN_") {
+			env[name] = ""
+		}
+	}
+	return env
+}
+
 type session struct {
 	ctx     context.Context
 	call    provider.Call
@@ -21,7 +48,7 @@ type session struct {
 	problem *contract.Outcome
 }
 
-func (s *session) run(args ...string) []byte {
+func (s *session) run(preparing bool, args ...string) []byte {
 	if s.problem != nil {
 		return nil
 	}
@@ -34,7 +61,7 @@ func (s *session) run(args ...string) []byte {
 		return nil
 	}
 	if end.Exit != 0 || len(end.Stderr) != 0 {
-		out := end.Failed()
+		out := mapStderr(s.call, end, preparing)
 		s.problem = &out
 		return nil
 	}
@@ -53,9 +80,9 @@ func (t task) valid() bool {
 }
 
 // Cache IDs change across invocations. Resolve each against the actual staged file.
-func (s *session) read(d calendar) (map[string]task, bool) {
+func (s *session) read(d calendar, preparing bool) (map[string]task, bool) {
 	var rows []task
-	if json.Unmarshal(s.run("list", "--status", "ANY"), &rows) != nil || rows == nil || len(rows) != len(d.files) {
+	if json.Unmarshal(s.run(preparing, "list", "--status", "ANY"), &rows) != nil || rows == nil || len(rows) != len(d.files) {
 		return nil, false
 	}
 	result := map[string]task{}
@@ -63,7 +90,7 @@ func (s *session) read(d calendar) (map[string]task, bool) {
 		if !t.valid() {
 			return nil, false
 		}
-		path := strings.TrimSuffix(string(s.run("path", strconv.Itoa(t.ID))), "\n")
+		path := strings.TrimSuffix(string(s.run(preparing, "path", strconv.Itoa(t.ID))), "\n")
 		key, ok := strings.CutPrefix(path, s.dir+"/lists/")
 		if !ok || d.files[key] == "" || !strings.HasPrefix(key, t.List+"/") || result[key].ID != 0 {
 			return nil, false
@@ -77,7 +104,7 @@ func (s *session) display(op, key string, d calendar, rows map[string]task) ([]s
 	lines := []string{}
 	switch op {
 	case "lists":
-		if json.Unmarshal(s.run("lists"), &lines) != nil || len(lines) != len(d.lists) {
+		if json.Unmarshal(s.run(false, "lists"), &lines) != nil || len(lines) != len(d.lists) {
 			return nil, false
 		}
 		seen := map[string]bool{}
@@ -90,7 +117,7 @@ func (s *session) display(op, key string, d calendar, rows map[string]task) ([]s
 	case "path":
 		lines = append(lines, s.call.Args[0]+"/"+key)
 	case "show":
-		b := s.run("show", strconv.Itoa(rows[key].ID))
+		b := s.run(false, "show", strconv.Itoa(rows[key].ID))
 		var t task
 		if json.Unmarshal(b, &t) != nil || !t.valid() || t.ID != rows[key].ID || t.List != rows[key].List {
 			return nil, false

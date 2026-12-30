@@ -46,7 +46,7 @@ var recurrence = regexp.MustCompile(`(?im)^RRULE[:;]`)
 
 // Run prepares both modes from the same calendar and publishes only verified changes.
 func Run(ctx context.Context, call provider.Call, manifest []byte, op string) (Result, *contract.Outcome) {
-	s := session{ctx: ctx, call: call, prog: wrap.Program{Name: "todo", Manifest: manifest, Env: map[string]string{"LC_ALL": "C", "TZ": "UTC", "PYTHONPATH": "", "PYTHONNOUSERSITE": "1", "PYTHONDONTWRITEBYTECODE": "1"}}}
+	s := session{ctx: ctx, call: call, prog: wrap.Program{Name: "todo", Manifest: manifest, Env: cleanEnv()}}
 	if _, problem := wrap.Check(ctx, call, s.prog); problem != nil {
 		return Result{}, problem
 	}
@@ -59,9 +59,7 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, op string) (R
 	var r Result
 	if op != "list" && op != "lists" && op != "show" && op != "path" {
 		r.Output, args = args[0], args[1:]
-		if err = destination(input, r.Output); errors.Is(err, fs.ErrExist) {
-			return s.occupied()
-		} else if err != nil {
+		if err = destinationShape(input, r.Output); err != nil {
 			return s.bad()
 		}
 	}
@@ -81,6 +79,13 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, op string) (R
 			return s.fail(contract.ConfirmationRequired, "confirm", "allow")
 		}
 	}
+	if r.Output != "" {
+		if err = destinationOccupied(r.Output); errors.Is(err, fs.ErrExist) {
+			return s.occupied()
+		} else if err != nil {
+			return s.bad()
+		}
+	}
 	s.dir, err = os.MkdirTemp("", "todoman-")
 	if err != nil {
 		return s.failed()
@@ -92,7 +97,7 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, op string) (R
 	if os.Mkdir(root, 0o700) != nil || data.save(root) != nil || os.WriteFile(s.dir+"/config.py", []byte(config), 0o600) != nil {
 		return s.failed()
 	}
-	rows, ok := s.read(data)
+	rows, ok := s.read(data, true)
 	if !ok {
 		return s.failed()
 	}
@@ -114,7 +119,7 @@ func Run(ctx context.Context, call provider.Call, manifest []byte, op string) (R
 }
 
 func (s *session) transform(r Result, c change, data calendar, rows map[string]task) (Result, *contract.Outcome) {
-	s.run(c.args(rows[c.key])...)
+	s.run(false, c.args(rows[c.key])...)
 	if s.problem != nil {
 		return s.failed()
 	}
@@ -122,7 +127,7 @@ func (s *session) transform(r Result, c change, data calendar, rows map[string]t
 	if err != nil {
 		return s.failed()
 	}
-	now, ok := s.read(after)
+	now, ok := s.read(after, false)
 	if !ok || !c.verify(data, after, rows, now) {
 		return s.failed()
 	}

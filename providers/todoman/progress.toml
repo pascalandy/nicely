@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "1da6ff58eac95f378ed687e4e332d51859cbd135e309767448bcc0dc90ef6916"
 
 [[jobs]]
@@ -12,8 +12,8 @@ wave = 1
 command = "todoman list"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#list"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "lists"
@@ -24,8 +24,8 @@ wave = 1
 command = "todoman lists"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#lists"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "show"
@@ -36,8 +36,8 @@ wave = 1
 command = "todoman show"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#show"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "path"
@@ -48,8 +48,8 @@ wave = 1
 command = "todoman path"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#path"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "new"
@@ -60,8 +60,8 @@ wave = 1
 command = "todoman new"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#new"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "edit"
@@ -72,8 +72,8 @@ wave = 1
 command = "todoman edit"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#edit"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "copy"
@@ -84,8 +84,8 @@ wave = 1
 command = "todoman copy"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#copy"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "move"
@@ -96,8 +96,8 @@ wave = 1
 command = "todoman move"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#move"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "done"
@@ -108,8 +108,8 @@ wave = 1
 command = "todoman done"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#done"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "cancel"
@@ -120,8 +120,8 @@ wave = 1
 command = "todoman cancel"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#cancel"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "delete"
@@ -132,8 +132,8 @@ wave = 1
 command = "todoman delete"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#delete"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "flush"
@@ -144,8 +144,8 @@ wave = 1
 command = "todoman flush"
 status = "tested"
 tool_version = "4.7.0"
-evidence = "providers/todoman/live.json"
-owner = "codex"
+evidence = "live.json#flush"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "repl"

@@ -100,7 +100,7 @@ args = [
   { name = "input", required = true, summary = "todoman.input" },
   { name = "output", required = true, summary = "todoman.output" },
   { name = "destination", required = true, summary = "todoman.destination" },
-  { name = "priority", required = true, summary = "todoman.priority" },
+  { name = "priority", type = "integer", minimum = 0, maximum = 9, required = true, summary = "todoman.priority" },
   { name = "summarytext", required = true, summary = "todoman.summarytext" },
 ]
 
@@ -135,7 +135,7 @@ args = [
   { name = "input", required = true, summary = "todoman.input" },
   { name = "output", required = true, summary = "todoman.output" },
   { name = "task", required = true, summary = "todoman.task" },
-  { name = "priority", required = true, summary = "todoman.priority" },
+  { name = "priority", type = "integer", minimum = 0, maximum = 9, required = true, summary = "todoman.priority" },
   { name = "location", required = true, summary = "todoman.location" },
 ]
 

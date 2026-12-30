@@ -6,6 +6,7 @@ description: List, locate, inspect, create, edit, copy, move, complete, cancel a
 # Todoman
 
 Use local calendar folders without an account, sync service or payment. The program is `todo` from Todoman 4.7.0.
+Run `ncly describe todoman <command> --json` for arguments, flags, and result schemas.
 
 - Use `lists` for list names and `list` for all tasks, including finished tasks. Entries start with the relative file path and a tab
 - Use that path for `show` to read details or `path` to locate the source file. Ignore temporary numeric IDs
