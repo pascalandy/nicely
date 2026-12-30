@@ -35,6 +35,9 @@
               "lines": 4,
               "bytes": 50
             }
+          },
+          "Equal": {
+            "report": "assets:cash\nassets:fund\nincome:gain\nincome:salary\n"
           }
         },
         {
@@ -50,6 +53,9 @@
               "lines": 1,
               "bytes": 2
             }
+          },
+          "Equal": {
+            "report": "A\n"
           }
         },
         {
@@ -65,6 +71,9 @@
               "lines": 2,
               "bytes": 8
             }
+          },
+          "Equal": {
+            "report": "EUR\nUSD\n"
           }
         },
         {
@@ -80,6 +89,9 @@
               "lines": 3,
               "bytes": 23
             }
+          },
+          "Equal": {
+            "report": "Fund\nGain\nShop | Start\n"
           }
         },
         {
@@ -109,6 +121,9 @@
               "lines": 3,
               "bytes": 16
             }
+          },
+          "Equal": {
+            "report": "Fund\nGain\nStart\n"
           }
         },
         {
@@ -124,6 +139,9 @@
               "lines": 3,
               "bytes": 15
             }
+          },
+          "Equal": {
+            "report": "Fund\nGain\nShop\n"
           }
         },
         {
@@ -139,6 +157,9 @@
               "lines": 1,
               "bytes": 23
             }
+          },
+          "Equal": {
+            "report": "P 2024-01-01 EUR 2 USD\n"
           }
         },
         {
@@ -168,6 +189,9 @@
               "lines": 1,
               "bytes": 8
             }
+          },
+          "Equal": {
+            "report": "project\n"
           }
         },
         {
@@ -183,6 +207,9 @@
               "lines": 12,
               "bytes": 228
             }
+          },
+          "Equal": {
+            "report": "2024-01-01 (A) Shop | Start  ; project: blue\n    assets:cash           100 USD\n    income:salary\n\n2024-01-02 Fund\n    assets:fund          50 USD\n    assets:cash\n\n2024-02-02 Gain\n    assets:fund           5 USD\n    income:gain\n\n"
           }
         },
         {
@@ -199,6 +226,9 @@
               "lines": 3,
               "bytes": 207
             }
+          },
+          "Equal": {
+            "report": "Transactions in assets:cash and subaccounts:\n2024-01-01 Shop | Start         in:salary                  100 USD       100 USD\n2024-01-02 Fund                 as:fund                    -50 USD        50 USD\n"
           }
         },
         {
@@ -214,6 +244,9 @@
               "lines": 4,
               "bytes": 328
             }
+          },
+          "Equal": {
+            "report": "2024-01-01 Deposit     as:épargne    9000000000000000 USD   9000000000000000 USD\n                       as:épargne    9000000000000000 USD  18000000000000000 USD\n                       as:épargne    9000000000000000 USD  27000000000000000 USD\n                       éq:base     -27000000000000000 USD                      0\n"
           }
         },
         {
@@ -229,6 +262,9 @@
               "lines": 17,
               "bytes": 446
             }
+          },
+          "Equal": {
+            "report": "Balance Sheet 2024-02-02\n\n             || 2024-02-02 \n=============++============\n Assets      ||            \n-------------++------------\n assets:cash ||     50 USD \n assets:fund ||     55 USD \n-------------++------------\n             ||    105 USD \n=============++============\n Liabilities ||            \n-------------++------------\n-------------++------------\n             ||          0 \n=============++============\n Net:        ||    105 USD \n"
           }
         },
         {
@@ -244,6 +280,9 @@
               "lines": 22,
               "bytes": 598
             }
+          },
+          "Equal": {
+            "report": "Balance Sheet With Equity 2024-02-02\n\n             || 2024-02-02 \n=============++============\n Assets      ||            \n-------------++------------\n assets:cash ||     50 USD \n assets:fund ||     55 USD \n-------------++------------\n             ||    105 USD \n=============++============\n Liabilities ||            \n-------------++------------\n-------------++------------\n             ||          0 \n=============++============\n Equity      ||            \n-------------++------------\n-------------++------------\n             ||          0 \n=============++============\n Net:        ||    105 USD \n"
           }
         },
         {
@@ -259,6 +298,9 @@
               "lines": 9,
               "bytes": 323
             }
+          },
+          "Equal": {
+            "report": "Cashflow Statement 2024-01-01..2024-02-02\n\n             || 2024-01-01..2024-02-02 \n=============++========================\n Cash flows  ||                        \n-------------++------------------------\n assets:cash ||                 50 USD \n-------------++------------------------\n             ||                 50 USD \n"
           }
         },
         {
@@ -274,6 +316,9 @@
               "lines": 17,
               "bytes": 671
             }
+          },
+          "Equal": {
+            "report": "Income Statement 2024-01-01..2024-02-02\n\n               || 2024-01-01..2024-02-02 \n===============++========================\n Revenues      ||                        \n---------------++------------------------\n income:gain   ||                  5 USD \n income:salary ||                100 USD \n---------------++------------------------\n               ||                105 USD \n===============++========================\n Expenses      ||                        \n---------------++------------------------\n---------------++------------------------\n               ||                      0 \n===============++========================\n Net:          ||                105 USD \n"
           }
         },
         {
@@ -289,6 +334,9 @@
               "lines": 8,
               "bytes": 239
             }
+          },
+          "Equal": {
+            "report": "             450 USD  assets:cash\n              10 ABC  assets:fund\n            -500 USD  equity:initial\n              25 USD  expenses:food\n             -75 USD  income:pay\n--------------------\n              10 ABC\n            -100 USD  \n"
           }
         },
         {
@@ -306,6 +354,9 @@
               "lines": 6,
               "bytes": 591
             }
+          },
+          "Equal": {
+            "report": "+---++------------+------------++---------------+----------+-------------+--------++-------++------------+----------+\n|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |    PnL ||   IRR || TWR/period | TWR/year |\n+===++============+============++===============+==========+=============+========++=======++============+==========+\n| 1 || 2023-01-01 | 2023-12-31 ||             0 | 1060 USD |    1150 USD | 90 USD || 8.85% ||      9.00% |    9.00% |\n+---++------------+------------++---------------+----------+-------------+--------++-------++------------+----------+\n\n"
           }
         },
         {
@@ -321,6 +372,9 @@
               "lines": 33,
               "bytes": 402
             }
+          },
+          "Equal": {
+            "report": "2024-01-01 **\n2024-01-02 **\n2024-01-03 \n2024-01-04 \n2024-01-05 \n2024-01-06 \n2024-01-07 \n2024-01-08 \n2024-01-09 \n2024-01-10 \n2024-01-11 \n2024-01-12 \n2024-01-13 \n2024-01-14 \n2024-01-15 \n2024-01-16 \n2024-01-17 \n2024-01-18 \n2024-01-19 \n2024-01-20 \n2024-01-21 \n2024-01-22 \n2024-01-23 \n2024-01-24 \n2024-01-25 \n2024-01-26 \n2024-01-27 \n2024-01-28 \n2024-01-29 \n2024-01-30 \n2024-01-31 \n2024-02-01 \n2024-02-02 **\n"
           }
         },
         {
@@ -352,6 +406,9 @@
               "lines": 18,
               "bytes": 424
             }
+          },
+          "Equal": {
+            "report": "2024-01-01 (A) Shop | Start  ; project: blue\n    assets:cash           100 USD\n    (memo)                      1\n    income:salary\n    (memo)                      1\n\n2024-01-02 Fund\n    assets:fund          50 USD\n    (memo)                    1\n    assets:cash\n    (memo)                    1\n\n2024-02-02 Gain\n    assets:fund           5 USD\n    (memo)                    1\n    income:gain\n    (memo)                    1\n\n"
           }
         },
         {
@@ -367,6 +424,9 @@
               "lines": 0,
               "bytes": 0
             }
+          },
+          "Equal": {
+            "report": ""
           }
         },
         {
@@ -383,6 +443,9 @@
             "Fields": {
               "lines": 12
             }
+          },
+          "Equal": {
+            "report": "These transactions are in the first file only:\n\n2024-01-01 (A) Shop | Start  ; project: blue\n    assets:cash           100 USD\n    income:salary        -100 USD\n\n2024-01-02 Fund\n    assets:fund          50 USD\n    assets:cash         -50 USD\n\nThese transactions are in the second file only:\n\n"
           }
         },
         {
@@ -399,6 +462,9 @@
               "lines": 5,
               "bytes": 52
             }
+          },
+          "Equal": {
+            "report": "assets:cash\nassets:fund\nincome:gain\nincome:salary\nA\n"
           }
         },
         {
@@ -415,7 +481,8 @@
             "Files": {
               "result.journal": {
                 "Exists": true,
-                "Prefix": "3b20626173656c696e650a0a323032342d30312d3031202841292053686f7020"
+                "Prefix": "3b20626173656c696e650a0a323032342d30312d3031202841292053686f7020",
+                "SHA256": "8d2f5b406fc3e9897519ee0f38e0a31969444cb1c60dfe8519747a45373a6b83"
               }
             },
             "Fields": {
@@ -468,6 +535,77 @@
           }
         },
         {
+          "Job": "import",
+          "ID": "import-overwrite",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "a.journal",
+            "kept",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Prefix": "3b20626173656c696e650a0a323032342d30312d3031202841292053686f7020",
+                "SHA256": "8d2f5b406fc3e9897519ee0f38e0a31969444cb1c60dfe8519747a45373a6b83"
+              }
+            },
+            "Fields": {
+              "bytes_written": 287
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-plan-overwrite",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "a.journal",
+            "kept",
+            "--dry-run",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": true
+            },
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "import",
+          "ID": "import-plan-occupied",
+          "Args": [
+            "import",
+            "baseline.journal",
+            "a.journal",
+            "kept",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
           "Job": "values",
           "ID": "values",
           "Args": [
@@ -480,6 +618,9 @@
               "lines": 1,
               "bytes": 5
             }
+          },
+          "Equal": {
+            "report": "blue\n"
           }
         },
         {
@@ -495,6 +636,9 @@
               "lines": 2,
               "bytes": 48
             }
+          },
+          "Equal": {
+            "report": "P 2024-01-01 EUR 2 USD\nP 2024-01-01 USD 0.5 EUR\n"
           }
         },
         {
@@ -510,6 +654,9 @@
               "lines": 3,
               "bytes": 78
             }
+          },
+          "Equal": {
+            "report": "              70 USD  assets:fund\n--------------------\n              70 USD  \n"
           }
         },
         {
@@ -525,6 +672,9 @@
               "lines": 10,
               "bytes": 495
             }
+          },
+          "Equal": {
+            "report": "Budget performance in 2024-01-01..2024-02-15:\n\n               ||               2024-01-01..2024-02-15 \n===============++======================================\n <unbudgeted>  ||         -575 USD                     \n assets        ||  10 ABC, 450 USD [         -160 USD] \n assets:cash   ||          450 USD [-281% of -160 USD] \n expenses:food ||           25 USD [  16% of  160 USD] \n---------------++--------------------------------------\n               || 10 ABC, -100 USD [                0] \n"
           }
         },
         {
@@ -540,6 +690,9 @@
               "lines": 8,
               "bytes": 256
             }
+          },
+          "Equal": {
+            "report": "                   4  assets:cash\n                   2  assets:clearing\n                   1  assets:fund\n                   1  equity:initial\n                   1  expenses:food\n                   1  income:pay\n--------------------\n                  10  \n"
           }
         },
         {
@@ -555,6 +708,9 @@
               "lines": 7,
               "bytes": 218
             }
+          },
+          "Equal": {
+            "report": "             450 USD  assets:cash\n             170 USD  assets:fund\n            -500 USD  equity:initial\n              25 USD  expenses:food\n             -75 USD  income:pay\n--------------------\n              70 USD  \n"
           }
         },
         {
@@ -645,7 +801,8 @@
             "Files": {
               "result.journal": {
                 "Exists": true,
-                "Prefix": "323032342d30322d30320a"
+                "Prefix": "323032342d30322d30320a",
+                "SHA256": "4e9d90678e05dbb96ceb87a2df373fda21bd2e045edbd444032bf4076aea77c7"
               }
             },
             "Fields": {
@@ -696,6 +853,74 @@
           }
         },
         {
+          "Job": "catchup",
+          "ID": "catchup-overwrite",
+          "Args": [
+            "catchup",
+            "a.journal",
+            "kept",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Prefix": "323032342d30322d30320a",
+                "SHA256": "4e9d90678e05dbb96ceb87a2df373fda21bd2e045edbd444032bf4076aea77c7"
+              }
+            },
+            "Fields": {
+              "bytes_written": 11
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-plan-overwrite",
+          "Args": [
+            "catchup",
+            "a.journal",
+            "kept",
+            "--dry-run",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "dry_run": true,
+              "overwrite": true
+            },
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "catchup",
+          "ID": "catchup-plan-occupied",
+          "Args": [
+            "catchup",
+            "a.journal",
+            "kept",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "kept": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
           "Job": "new",
           "ID": "new",
           "Args": [
@@ -709,6 +934,9 @@
               "lines": 4,
               "bytes": 65
             }
+          },
+          "Equal": {
+            "report": "2024-02-02 Gain\n    assets:fund           5 USD\n    income:gain\n\n"
           }
         },
         {
@@ -724,6 +952,9 @@
               "lines": 4,
               "bytes": 329
             }
+          },
+          "Equal": {
+            "report": "2024-01-01 Deposit     as:épargne     9000000000000000 USD  9000000000000000 USD\n                       as:épargne     9000000000000000 USD  9000000000000000 USD\n                       as:épargne     9000000000000000 USD  9000000000000000 USD\n                       équité:base  -27000000000000000 USD                     0\n"
           }
         },
         {
@@ -740,6 +971,9 @@
               "lines": 2,
               "bytes": 162
             }
+          },
+          "Equal": {
+            "report": "2024-01-01 Shop | Start         income:salary             -100 USD      -100 USD\n2024-02-02 Gain                 income:gain                 -5 USD      -105 USD\n"
           }
         },
         {
@@ -756,6 +990,9 @@
               "lines": 4,
               "bytes": 98
             }
+          },
+          "Equal": {
+            "report": "2024-01-01 (A) Shop | Start  ; project: blue\n    assets:cash           100 USD\n    income:salary\n\n"
           }
         },
         {
@@ -772,6 +1009,9 @@
               "lines": 1,
               "bytes": 81
             }
+          },
+          "Equal": {
+            "report": "2024-01-02 Fund                 assets:fund                 50 USD             0\n"
           }
         },
         {
@@ -804,6 +1044,9 @@
               "lines": 33,
               "bytes": 2349
             }
+          },
+          "Equal": {
+            "report": "\nIRR cash flow for 2023-01-01 - 2023-12-31\n+------------++-----------+\n|            ||    Amount |\n+============++===========+\n| 2023-01-01 ||   200 USD |\n| 2023-01-01 || -1200 USD |\n| 2023-08-01 ||   -40 USD |\n| 2023-12-31 ||    10 USD |\n| 2023-12-31 ||   -30 USD |\n| 2024-01-01 ||  1150 USD |\n+------------++-----------+\n\n\nTWR cash flow entries and subperiod rates for period 2023-01-01 - 2023-12-31\n+---++-----------------+---------------++----------------+---------------------------------+------------+----------+----------------------++-------------------+\n|   || Subperiod start | Cashflow date || Value at start | Value before cashflow (inc PnL) | PnL on day | Cashflow | Value after cashflow || Subperiod rate, % |\n+===++=================+===============++================+=================================+============+==========+======================++===================+\n| 1 ||      2023-01-01 |    2023-01-01 ||              0 |                               0 |          0 |     1000 |                 1000 ||              0.00 |\n| 2 ||      2023-01-01 |    2023-08-01 ||           1000 |                            1090 |          0 |       40 |                 1130 ||              9.00 |\n| 3 ||      2023-08-01 |    2023-12-31 ||           1130 |                            1130 |          0 |       20 |                 1150 ||              0.00 |\n| 4 ||      2023-12-31 |    2024-01-01 ||           1150 |                            1150 |          0 |        0 |                 1150 ||              0.00 |\n+---++-----------------+---------------++----------------+---------------------------------+------------+----------+----------------------++-------------------+\nTotal period TWR: 9.00%.\nPeriod: 1.00 years.\nAnnualized TWR: 9.00%\n\n+---++------------+------------++---------------+----------+-------------+--------++-------++------------+----------+\n|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |    PnL ||   IRR || TWR/period | TWR/year |\n+===++============+============++===============+==========+=============+========++=======++============+==========+\n| 1 || 2023-01-01 | 2023-12-31 ||             0 | 1060 USD |    1150 USD | 90 USD || 8.85% ||      9.00% |    9.00% |\n+---++------------+------------++---------------+----------+-------------+--------++-------++------------+----------+\n\n"
           }
         },
         {
@@ -821,6 +1064,9 @@
               "lines": 6,
               "bytes": 596
             }
+          },
+          "Equal": {
+            "report": "+---++------------+------------++---------------+----------+-------------+--------++--------++------------+----------+\n|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |    PnL ||    IRR || TWR/period | TWR/year |\n+===++============+============++===============+==========+=============+========++========++============+==========+\n| 1 || 2023-01-01 | 2023-12-31 ||             0 |  210 USD |     260 USD | 50 USD || 25.00% ||     25.00% |   25.00% |\n+---++------------+------------++---------------+----------+-------------+--------++--------++------------+----------+\n\n"
           }
         },
         {
@@ -838,6 +1084,9 @@
               "lines": 6,
               "bytes": 601
             }
+          },
+          "Equal": {
+            "report": "+---++------------+------------++---------------+----------+-------------+---------++--------++------------+----------+\n|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |     PnL ||    IRR || TWR/period | TWR/year |\n+===++============+============++===============+==========+=============+=========++========++============+==========+\n| 1 || 2023-01-01 | 2023-12-31 ||             0 | 1020 USD |    1150 USD | 130 USD || 13.00% ||     13.00% |   13.00% |\n+---++------------+------------++---------------+----------+-------------+---------++--------++------------+----------+\n\n"
           }
         },
         {
@@ -854,6 +1103,9 @@
               "lines": 18,
               "bytes": 706
             }
+          },
+          "Equal": {
+            "report": "2024-01-01 (A) Shop | Start  ; project: blue\n    assets:cash                                         100 USD\n    (memo:deliberately-long-account-for-review)               1\n    income:salary\n    (memo:deliberately-long-account-for-review)               1\n\n2024-01-02 Fund\n    assets:fund                                          50 USD\n    (memo:deliberately-long-account-for-review)               1\n    assets:cash\n    (memo:deliberately-long-account-for-review)               1\n\n2024-02-02 Gain\n    assets:fund                                           5 USD\n    (memo:deliberately-long-account-for-review)               1\n    income:gain\n    (memo:deliberately-long-account-for-review)               1\n\n"
           }
         },
         {
@@ -977,6 +1229,9 @@
               "lines": 0,
               "bytes": 0
             }
+          },
+          "Equal": {
+            "report": ""
           }
         },
         {
@@ -1283,6 +1538,50 @@
                 "Exists": false
               }
             }
+          }
+        },
+        {
+          "Job": "aregister",
+          "ID": "aregister-missing",
+          "Args": [
+            "aregister",
+            "a.journal",
+            "assets:missing",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "roi",
+          "ID": "roi-no-investment",
+          "Args": [
+            "roi",
+            "returns.journal",
+            "assets:missing",
+            "income:gain",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "roi",
+          "ID": "roi-overlap-pnl",
+          "Args": [
+            "roi",
+            "returns.journal",
+            "assets:fund",
+            "",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "HLEDGER_INVALID_INPUT"
           }
         }
       ]

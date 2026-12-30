@@ -27,7 +27,11 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	c := client.Client{Manifest: manifest}
 	r := c.Run(ctx, call, call.Flags["force"] == "true")
 	if r.Code == contract.ConfirmationRequired {
-		ok, denied := provider.ConfirmOverwrite(ctx, call, call.Args[len(call.Args)-1])
+		confirmCall := call
+		if call.Flags["dry-run"] == "true" {
+			confirmCall.Mode = contract.NonInteractive
+		}
+		ok, denied := provider.ConfirmOverwrite(ctx, confirmCall, call.Args[len(call.Args)-1])
 		if !ok {
 			return denied
 		}

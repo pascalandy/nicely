@@ -58,35 +58,84 @@ func TestProvider(t *testing.T) {
 	}
 }
 
+func assertVerdict(t *testing.T, call provider.Call, want contract.Verdict) {
+	t.Helper()
+	for _, jsonMode := range []bool{false, true} {
+		c := call
+		c.JSON = jsonMode
+		var buf bytes.Buffer
+		c.Stdout = &buf
+		v := registry(t).Decide(handle(t.Context(), c))
+		if v.Lead != want.Lead || v.Exit != want.Exit {
+			t.Fatalf("json=%v: got %+v, want %+v", jsonMode, v, want)
+		}
+		if jsonMode && buf.Len() != 0 {
+			t.Fatalf("json mode wrote stdout: %q", buf.String())
+		}
+	}
+}
+
 func TestRefusals(t *testing.T) {
 	src := write(t, "data.journal", "; sample\n")
-	call := provider.Call{Path: "hledger catchup", Args: []string{src, src}, Printer: testPrinter(t)}
+	call := provider.Call{Path: "hledger catchup", Args: []string{src, src + ".out"}, Printer: testPrinter(t)}
 	t.Setenv("PATH", t.TempDir())
-	call.Args[1] = src + ".out"
-	providertest.Refuses(t, Provider, call, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, filepath.Dir(src))
+	prereq := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
+	providertest.Refuses(t, Provider, call, prereq, filepath.Dir(src))
+	assertVerdict(t, call, prereq)
 	fake(t, "exit 8")
 	call.Args[1] = src
-	providertest.Refuses(t, Provider, call, contract.Verdict{Lead: client.Invalid, Exit: contract.ExitUsage}, filepath.Dir(src))
+	invalid := contract.Verdict{Lead: client.Invalid, Exit: contract.ExitUsage}
+	providertest.Refuses(t, Provider, call, invalid, filepath.Dir(src))
+	assertVerdict(t, call, invalid)
 }
 
 func TestReports(t *testing.T) {
 	src := write(t, "book", "; entries\n")
-	var buf bytes.Buffer
-	call := provider.Call{Path: "hledger accounts", Args: []string{src}, Printer: testPrinter(t), Stdout: &buf}
+	printer := testPrinter(t)
 	fake(t, "echo assets")
-	out := handle(t.Context(), call)
-	if len(out.Errors) != 0 || buf.String() != "assets\n" {
-		t.Fatalf("%+v %q", out, buf.String())
+	var plain, quiet bytes.Buffer
+	out := handle(t.Context(), provider.Call{Path: "hledger accounts", Args: []string{src}, Printer: printer, Stdout: &plain})
+	if len(out.Errors) != 0 || plain.String() != "assets\n" {
+		t.Fatalf("%+v %q", out, plain.String())
 	}
-	for _, body := range []string{"printf partial", "exit 1", "printf '\\000\\n'"} {
+	out = handle(t.Context(), provider.Call{Path: "hledger accounts", Args: []string{src}, JSON: true, Printer: printer, Stdout: &quiet})
+	if len(out.Errors) != 0 || quiet.Len() != 0 {
+		t.Fatalf("%+v %q", out, quiet.String())
+	}
+	fake(t, "exit 0")
+	plain.Reset()
+	quiet.Reset()
+	out = handle(t.Context(), provider.Call{Path: "hledger check", Args: []string{src}, Printer: printer, Stdout: &plain})
+	if len(out.Errors) != 0 || plain.String() == "" {
+		t.Fatalf("%+v %q", out, plain.String())
+	}
+	out = handle(t.Context(), provider.Call{Path: "hledger check", Args: []string{src}, JSON: true, Printer: printer, Stdout: &quiet})
+	if len(out.Errors) != 0 || quiet.Len() != 0 {
+		t.Fatalf("%+v %q", out, quiet.String())
+	}
+	call := provider.Call{Path: "hledger accounts", Args: []string{src}, Printer: printer}
+	runtime := contract.Verdict{Lead: contract.Runtime, Exit: 1}
+	for _, body := range []string{
+		"printf partial",
+		"exit 1",
+		"echo 'hledger: Error: Equation for Internal Rate of Return (IRR) can not be solved.' >&2; exit 1",
+		"printf '\\000\\n'",
+		"printf '\\377\\n'",
+	} {
 		fake(t, body)
-		if v := registry(t).Decide(handle(t.Context(), call)); v.Lead != contract.Runtime || v.Exit != 1 {
-			t.Fatal(v)
-		}
+		assertVerdict(t, call, runtime)
 	}
-	fake(t, "echo 'hledger: Error: unexpected input' >&2; exit 1")
-	if v := registry(t).Decide(handle(t.Context(), call)); v.Lead != client.Invalid || v.Exit != 2 {
-		t.Fatal(v)
+	fake(t, "echo unexpected")
+	assertVerdict(t, provider.Call{Path: "hledger check", Args: []string{src}, Printer: printer}, runtime)
+	invalid := contract.Verdict{Lead: client.Invalid, Exit: 2}
+	for _, msg := range []string{
+		"unexpected input",
+		`aregister needs an ACCTPAT argument to select an account, but "assets:missing" did not match any account.`,
+		"No relevant transactions found. Check your investments query",
+		"Need some transactions classed as investment and not pnl, but the pnl query matches any transaction - will be unable to compute the rates of return",
+	} {
+		fake(t, "echo 'hledger: Error: "+msg+"' >&2; exit 1")
+		assertVerdict(t, call, invalid)
 	}
 }
 

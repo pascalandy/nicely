@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "6e1cc7068bfa8e7242461db449a35f6b744db35f5330fa5d28cda32f28244af2"
 
 [[jobs]]
@@ -13,7 +13,7 @@ wave = 1
 owner = "author"
 command = "hledger accounts"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#accounts"
 
 [[jobs]]
 id = "codes"
@@ -25,7 +25,7 @@ wave = 1
 owner = "author"
 command = "hledger codes"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#codes"
 
 [[jobs]]
 id = "commodities"
@@ -37,7 +37,7 @@ wave = 1
 owner = "author"
 command = "hledger commodities"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#commodities"
 
 [[jobs]]
 id = "descriptions"
@@ -49,7 +49,7 @@ wave = 1
 owner = "author"
 command = "hledger descriptions"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#descriptions"
 
 [[jobs]]
 id = "files"
@@ -61,7 +61,7 @@ wave = 1
 owner = "author"
 command = "hledger files"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#files"
 
 [[jobs]]
 id = "notes"
@@ -73,7 +73,7 @@ wave = 1
 owner = "author"
 command = "hledger notes"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#notes"
 
 [[jobs]]
 id = "payees"
@@ -85,7 +85,7 @@ wave = 1
 owner = "author"
 command = "hledger payees"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#payees"
 
 [[jobs]]
 id = "prices"
@@ -97,7 +97,7 @@ wave = 1
 owner = "author"
 command = "hledger prices"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#prices"
 
 [[jobs]]
 id = "stats"
@@ -109,7 +109,7 @@ wave = 1
 owner = "author"
 command = "hledger stats"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#stats"
 
 [[jobs]]
 id = "tags"
@@ -121,7 +121,7 @@ wave = 1
 owner = "author"
 command = "hledger tags"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#tags"
 
 [[jobs]]
 id = "print"
@@ -133,7 +133,7 @@ wave = 1
 owner = "author"
 command = "hledger print"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#print"
 
 [[jobs]]
 id = "aregister"
@@ -145,7 +145,7 @@ wave = 1
 owner = "author"
 command = "hledger aregister"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#aregister"
 
 [[jobs]]
 id = "register"
@@ -157,7 +157,7 @@ wave = 1
 owner = "author"
 command = "hledger register"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#register"
 
 [[jobs]]
 id = "balancesheet"
@@ -169,7 +169,7 @@ wave = 1
 owner = "author"
 command = "hledger balancesheet"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#balancesheet"
 
 [[jobs]]
 id = "balancesheetequity"
@@ -181,7 +181,7 @@ wave = 1
 owner = "author"
 command = "hledger balancesheetequity"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#balancesheetequity"
 
 [[jobs]]
 id = "cashflow"
@@ -193,7 +193,7 @@ wave = 1
 owner = "author"
 command = "hledger cashflow"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#cashflow"
 
 [[jobs]]
 id = "incomestatement"
@@ -205,7 +205,7 @@ wave = 1
 owner = "author"
 command = "hledger incomestatement"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#incomestatement"
 
 [[jobs]]
 id = "balance"
@@ -217,7 +217,7 @@ wave = 1
 owner = "author"
 command = "hledger balance"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#balance"
 
 [[jobs]]
 id = "roi"
@@ -229,7 +229,7 @@ wave = 1
 owner = "author"
 command = "hledger roi"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#roi"
 
 [[jobs]]
 id = "activity"
@@ -241,7 +241,7 @@ wave = 1
 owner = "author"
 command = "hledger activity"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#activity"
 
 [[jobs]]
 id = "close"
@@ -253,7 +253,7 @@ wave = 1
 owner = "author"
 command = "hledger close"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#close"
 
 [[jobs]]
 id = "rewrite"
@@ -265,7 +265,7 @@ wave = 1
 owner = "author"
 command = "hledger rewrite"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#rewrite"
 
 [[jobs]]
 id = "check"
@@ -277,7 +277,7 @@ wave = 1
 owner = "author"
 command = "hledger check"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#check"
 
 [[jobs]]
 id = "diff"
@@ -289,7 +289,7 @@ wave = 1
 owner = "author"
 command = "hledger diff"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#diff"
 
 [[jobs]]
 id = "run"
@@ -301,7 +301,7 @@ wave = 1
 owner = "author"
 command = "hledger run"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#run"
 
 [[jobs]]
 id = "import"
@@ -313,7 +313,7 @@ wave = 1
 owner = "author"
 command = "hledger import"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#import"
 
 [[jobs]]
 id = "values"
@@ -325,7 +325,7 @@ wave = 1
 owner = "author"
 command = "hledger values"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#values"
 
 [[jobs]]
 id = "reverse"
@@ -337,7 +337,7 @@ wave = 1
 owner = "author"
 command = "hledger reverse"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#reverse"
 
 [[jobs]]
 id = "gain"
@@ -349,7 +349,7 @@ wave = 1
 owner = "author"
 command = "hledger gain"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#gain"
 
 [[jobs]]
 id = "budget"
@@ -361,7 +361,7 @@ wave = 1
 owner = "author"
 command = "hledger budget"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#budget"
 
 [[jobs]]
 id = "count"
@@ -373,7 +373,7 @@ wave = 1
 owner = "author"
 command = "hledger count"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#count"
 
 [[jobs]]
 id = "valuechange"
@@ -385,7 +385,7 @@ wave = 1
 owner = "author"
 command = "hledger valuechange"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#valuechange"
 
 [[jobs]]
 id = "clopen"
@@ -397,7 +397,7 @@ wave = 1
 owner = "author"
 command = "hledger clopen"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#clopen"
 
 [[jobs]]
 id = "open"
@@ -409,7 +409,7 @@ wave = 1
 owner = "author"
 command = "hledger open"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#open"
 
 [[jobs]]
 id = "assign"
@@ -421,7 +421,7 @@ wave = 1
 owner = "author"
 command = "hledger assign"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#assign"
 
 [[jobs]]
 id = "assert"
@@ -433,7 +433,7 @@ wave = 1
 owner = "author"
 command = "hledger assert"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#assert"
 
 [[jobs]]
 id = "retain"
@@ -445,7 +445,7 @@ wave = 1
 owner = "author"
 command = "hledger retain"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#retain"
 
 [[jobs]]
 id = "catchup"
@@ -457,7 +457,7 @@ wave = 1
 owner = "author"
 command = "hledger catchup"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#catchup"
 
 [[jobs]]
 id = "new"
@@ -469,7 +469,7 @@ wave = 1
 owner = "author"
 command = "hledger new"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#new"
 
 [[jobs]]
 id = "average"
@@ -481,7 +481,7 @@ wave = 1
 owner = "author"
 command = "hledger average"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#average"
 
 [[jobs]]
 id = "related"
@@ -493,7 +493,7 @@ wave = 1
 owner = "author"
 command = "hledger related"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#related"
 
 [[jobs]]
 id = "match-transaction"
@@ -505,7 +505,7 @@ wave = 1
 owner = "author"
 command = "hledger match-transaction"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#match-transaction"
 
 [[jobs]]
 id = "match-posting"
@@ -517,7 +517,7 @@ wave = 1
 owner = "author"
 command = "hledger match-posting"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#match-posting"
 
 [[jobs]]
 id = "patch"
@@ -529,7 +529,7 @@ wave = 1
 owner = "author"
 command = "hledger patch"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#patch"
 
 [[jobs]]
 id = "cashflows"
@@ -541,7 +541,7 @@ wave = 1
 owner = "author"
 command = "hledger cashflows"
 tool_version = "1.52.4"
-evidence = "providers/hledger/live.json"
+evidence = "live.json#cashflows"
 
 [[jobs]]
 id = "commands"

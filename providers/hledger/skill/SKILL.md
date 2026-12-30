@@ -10,6 +10,7 @@ Use run with comma-separated report names such as accounts,codes. Choose base re
 Import and catchup require at least one transaction in the new batch. Import starts a fresh batch. Give it only transactions still to import. It writes a merged copy and leaves both inputs unchanged.
 Catchup saves the latest dates separately. New takes one date and treats one transaction on that date as already seen. It can repeat entries when several transactions share that date.
 Use dry runs before writing. Review generated entries before incorporating them.
+Run `ncly describe hledger <command> --json` for arguments, flags, result schemas, and error codes.
 
 - Use `ncly hledger accounts` to list accounts
 - Use `ncly hledger codes` to list transaction codes

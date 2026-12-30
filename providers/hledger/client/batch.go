@@ -22,11 +22,29 @@ func batch(ctx context.Context, call provider.Call, p wrap.Program, job string, 
 		if _, err := time.Parse(time.DateOnly, a[1]); err != nil {
 			return Result{Code: Invalid}
 		}
-		return prepare(ctx, call, p, job)
+		data, ok := readJournal(a[0])
+		if !ok {
+			return Result{Code: Invalid}
+		}
+		return prepare(ctx, call, p, job, nil, data)
+	}
+	var initial []byte
+	src := a[0]
+	if job == "import" {
+		src = a[1]
+		var ok bool
+		initial, ok = readJournal(a[0])
+		if !ok {
+			return Result{Code: Invalid}
+		}
+	}
+	data, ok := readJournal(src)
+	if !ok {
+		return Result{Code: Invalid}
 	}
 	out := platform.FileOutput{Path: a[len(a)-1], Replace: force}
-	for _, src := range a[:len(a)-1] {
-		if platform.CheckDistinctPaths(src, out.Path) != nil {
+	for _, in := range a[:len(a)-1] {
+		if platform.CheckDistinctPaths(in, out.Path) != nil {
 			return Result{Code: Invalid}
 		}
 	}
@@ -34,14 +52,14 @@ func batch(ctx context.Context, call provider.Call, p wrap.Program, job string, 
 		return outputError(err)
 	}
 	if call.Flags["dry-run"] == "true" {
-		r := prepare(ctx, call, p, job)
-		_, err := os.Stat(out.Path)
+		r := prepare(ctx, call, p, job, initial, data)
+		_, err := os.Lstat(out.Path)
 		r.Overwrite = err == nil
 		return r
 	}
 	var r Result
 	size, err := out.Publish(func(stage string) error {
-		r = prepare(ctx, call, p, job)
+		r = prepare(ctx, call, p, job, initial, data)
 		if r.Failure != nil || r.Code != "" {
 			return fs.ErrInvalid
 		}
@@ -75,7 +93,7 @@ func outputError(err error) Result {
 	}
 }
 
-func prepare(ctx context.Context, call provider.Call, p wrap.Program, job string) Result {
+func prepare(ctx context.Context, call provider.Call, p wrap.Program, job string, initial, content []byte) Result {
 	a := call.Args
 	// Keep hledger's implicit .latest writes next to disposable copies.
 	dir, err := os.MkdirTemp("", "hledger-")
@@ -86,21 +104,7 @@ func prepare(ctx context.Context, call provider.Call, p wrap.Program, job string
 	main := filepath.Join(dir, "main.journal")
 	data := filepath.Join(dir, "data.journal")
 	marker := filepath.Join(dir, ".latest.data.journal")
-	src := a[0]
-	var initial []byte
-	if job == "import" {
-		src = a[1]
-		var ok bool
-		initial, ok = readJournal(a[0])
-		if !ok {
-			return Result{Code: Invalid}
-		}
-	}
-	b, ok := readJournal(src)
-	if !ok {
-		return Result{Code: Invalid}
-	}
-	if os.WriteFile(data, b, 0o600) != nil || os.WriteFile(main, initial, 0o600) != nil {
+	if os.WriteFile(data, content, 0o600) != nil || os.WriteFile(main, initial, 0o600) != nil {
 		return Result{Code: contract.Runtime}
 	}
 	if job == "new" {

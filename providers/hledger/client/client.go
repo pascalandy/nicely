@@ -149,6 +149,9 @@ func inputDiagnostic(s string) bool {
 		case strings.HasPrefix(line, "unexpected "), strings.HasPrefix(line, "This is not a valid date,"),
 			strings.HasPrefix(line, "This regular expression is invalid or unsupported,"),
 			strings.HasPrefix(line, "Balance assertion failed in "),
+			strings.HasPrefix(line, "aregister needs an ACCTPAT argument to select an account,"),
+			strings.HasPrefix(line, "No relevant transactions found. Check your investments query"),
+			strings.HasPrefix(line, "Need some transactions classed as investment and not pnl,"),
 			strings.HasSuffix(strings.TrimSpace(line), "transaction is unbalanced."):
 			return true
 		}

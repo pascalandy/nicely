@@ -5,3 +5,6 @@ This transaction is unbalanced.
 Balance assertion failed in assets:cash
 hledger: Error: This regular expression is invalid or unsupported, please correct it:
 no new transactions found in empty
+hledger: Error: aregister needs an ACCTPAT argument to select an account, but "assets:missing" did not match any account.
+hledger: Error: No relevant transactions found. Check your investments query
+hledger: Error: Need some transactions classed as investment and not pnl, but the pnl query matches any transaction - will be unable to compute the rates of return

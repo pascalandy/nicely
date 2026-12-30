@@ -20,9 +20,56 @@ result = "Exit 1 with hledger: Error: and unexpected input. Map journal diagnost
 command = "hledger import -f empty.journal data.journal"
 result = "Exit 0, three transactions appended and .latest.data.journal contains 2024-02-02."
 
+[[experiments]]
+command = "hledger aregister --no-conf --color=no --pager=no -f journal:a.journal assets:missing"
+result = "Exit 1 with hledger: Error: aregister needs an ACCTPAT argument to select an account, but \"assets:missing\" did not match any account."
+
+[[experiments]]
+command = "hledger roi --no-conf --color=no --pager=no -f journal:returns.journal --investment=assets:missing --profit-loss=income:gain"
+result = "Exit 1 with hledger: Error: No relevant transactions found. Check your investments query"
+
+[[experiments]]
+command = "hledger roi --no-conf --color=no --pager=no -f journal:returns.journal --investment=assets:fund --profit-loss="
+result = "Exit 1 with hledger: Error: Need some transactions classed as investment and not pnl, but the pnl query matches any transaction - will be unable to compute the rates of return"
+
 [[facts]]
 kind = "sourced"
-statement = "Invalid dates, unbalanced postings, failed balance assertions, parse errors and invalid regular expressions are input errors. Import and catchup require transactions. Both modes prepare the batch in a private directory before any publication."
+statement = "Invalid dates, unbalanced postings, failed balance assertions, parse errors, invalid regular expressions, unmatched aregister accounts, missing roi investment matches, and overlapping or empty roi profit-loss queries are input errors. Import and catchup require transactions. Both modes prepare the batch in a private directory before any publication."
 source = "sources/diagnostics"
 revision = "1.52.4"
-read = "Diagnostic lines from check, aregister and an empty import"
+read = "Diagnostic lines from check, aregister, roi and an empty import"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale-dependent formatting and text encoding in hledger output."
+handling = "set"
+
+[[env_vars]]
+name = "LEDGER_FILE"
+effect = "Selects a default journal file when -f is omitted; cleared so every call uses explicit -f journal:<path>."
+handling = "strip"
+
+[[env_vars]]
+name = "HLEDGER_CONFIG"
+effect = "Selects a config file that can inject options; cleared alongside --no-conf."
+handling = "strip"
+
+[[env_vars]]
+name = "PAGER"
+effect = "Selects the pager program for long output; set to cat alongside --pager=no."
+handling = "set"
+
+[[env_vars]]
+name = "NO_COLOR"
+effect = "Disables ANSI color when set; ignored because every call passes --color=no."
+handling = "ignored"
+
+[[env_vars]]
+name = "LESS"
+effect = "Passes default options to less when paging; ignored because every call passes --pager=no."
+handling = "ignored"
+
+[[env_vars]]
+name = "HLEDGER_LESS"
+effect = "Overrides LESS options when paging with less; ignored because every call passes --pager=no."
+handling = "ignored"
