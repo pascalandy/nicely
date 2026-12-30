@@ -78,8 +78,6 @@ tmsu untag
 todotxtcli delete
 todotxtcli move
 todotxtcli remove-term
-unison path
-unison sync
 uv build all
 uv build sdist
 uv build wheel

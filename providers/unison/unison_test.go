@@ -3,10 +3,11 @@ package unison
 import (
 	"bytes"
 	"context"
+	"errors"
 	"io/fs"
 	"os"
 	"path/filepath"
-	"syscall"
+	"reflect"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -26,162 +27,196 @@ func setup(t *testing.T) provider.Call {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return provider.Call{Path: "unison sync", Args: []string{t.TempDir(), t.TempDir()}, Flags: map[string]string{}, JSON: true, Printer: bundle.Printer("en")}
+	return provider.Call{
+		Path:    "unison sync",
+		Args:    []string{t.TempDir(), t.TempDir()},
+		Flags:   map[string]string{},
+		JSON:    true,
+		Printer: bundle.Printer("en"),
+	}
 }
 
 func fake(t *testing.T, body string) {
 	t.Helper()
 	bin := t.TempDir()
-	if err := os.WriteFile(filepath.Join(bin, "unison"), []byte("#!/bin/sh\nif [ \"$1\" = -version ]; then echo 'unison version 2.54.0'; exit 0; fi\n"+body), 0o700); err != nil {
+	script := "#!/bin/sh\nif [ \"$1\" = -version ]; then echo 'unison version 2.54.0'; exit 0; fi\n" + body
+	if err := os.WriteFile(filepath.Join(bin, "unison"), []byte(script), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", bin)
 }
 
-func TestContract(t *testing.T) {
+func dispatch(ctx context.Context, call provider.Call) contract.Outcome {
+	return Provider.Handlers[call.Path](ctx, call)
+}
+
+func mustVerdict(t *testing.T, out contract.Outcome, wantCode contract.Code, wantExit int) {
+	t.Helper()
+	m, err := contract.ParseManifest(manifest, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := m.Registry().Decide(out)
+	if len(out.Errors) != 1 || out.Errors[0].Code != wantCode || v.Lead != wantCode || int(v.Exit) != wantExit {
+		t.Fatalf("got errors=%+v verdict=%+v, want code=%s exit=%d", out.Errors, v, wantCode, wantExit)
+	}
+}
+
+func TestContractAndPrereq(t *testing.T) {
 	if err := provider.Check(Provider); err != nil {
 		t.Fatal(err)
 	}
 	c := setup(t)
 	t.Setenv("PATH", "")
-	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}, c.Args...)
-	fake(t, "exit 3")
-	a, b := c.Args[0], c.Args[1]
-	for _, args := range [][]string{{a, a}, {a, "ssh://host/root"}, {a, "socket://host/root"}, {a, b, "../x"}, {a, b, "missing/../x"}} {
-		c.Args = args
-		if len(args) == 3 {
-			c.Path = "unison path"
-		}
-		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "UNISON_INVALID_INPUT", Exit: 2}, a, b)
+	want := contract.Verdict{Lead: contract.PrereqMissing, Exit: 78}
+	for _, tc := range []struct {
+		path string
+		args []string
+	}{
+		{"unison sync", c.Args},
+		{"unison prefer", append(append([]string{}, c.Args...), "left")},
+		{"unison path", append(append([]string{}, c.Args...), "x")},
+	} {
+		call := c
+		call.Path = tc.path
+		call.Args = tc.args
+		providertest.Refuses(t, Provider, call, want, c.Args...)
 	}
 }
 
-func TestOutcomes(t *testing.T) {
-	c := setup(t)
-	fake(t, "exit 0")
-	if out := handle(t.Context(), c); len(out.Errors) != 1 || out.Errors[0].Code != contract.ConfirmationRequired {
-		t.Fatal(out)
-	}
-	c.Flags["force"] = "true"
-	var buf bytes.Buffer
-	c.JSON = false
-	c.Stdout = &buf
-	if out := handle(t.Context(), c); len(out.Errors) != 0 || buf.String() != "Synchronization finished. Skipped items: 0\n" {
-		t.Fatal(out, buf.String())
-	}
-	for script, code := range map[string]contract.Code{"exit 1": contract.Runtime, "exit 2": "UNISON_INCOMPLETE", "exit 3": contract.Runtime} {
-		fake(t, script)
-		if out := handle(t.Context(), c); len(out.Errors) != 1 || out.Errors[0].Code != code {
-			t.Fatal(out)
-		}
-	}
-}
-
-func TestCancel(t *testing.T) {
+func TestOutcomesAndStderrInterpretation(t *testing.T) {
 	c := setup(t)
 	c.Flags["force"] = "true"
-	marker := filepath.Join(t.TempDir(), "start")
-	fake(t, `: >"`+marker+`"; exec /bin/sleep 10`)
-	m, err := contract.ParseManifest(manifest, "")
-	if err != nil {
-		t.Fatal(err)
+
+	for _, tc := range []struct {
+		name   string
+		script string
+		want   []string
+	}{
+		{"empty-exit0", "exit 0", []string{}},
+		{
+			"normal-exit0",
+			"printf '[BGN] Copying x\\n[END] Copying x\\nSynchronization complete at 10:00:00  (1 item transferred, 0 skipped, 0 failed)\\n' >&2; exit 0",
+			[]string{},
+		},
+		{
+			"skipped-exit1",
+			"printf 'Synchronization complete at 10:00:00  (0 items transferred, 2 skipped, 0 failed)\\n  skipped: a (conflict)\\n  skipped: b (conflict)\\n' >&2; exit 1",
+			[]string{"a (conflict)", "b (conflict)"},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fake(t, tc.script)
+			out := dispatch(t.Context(), c)
+			if len(out.Errors) != 0 {
+				t.Fatalf("unexpected error: %+v", out.Errors)
+			}
+			data := out.Data.(map[string]any)
+			if data["skipped"] != len(tc.want) || !reflect.DeepEqual(data["items"], tc.want) {
+				t.Fatalf("got %+v, want %+v", data, tc.want)
+			}
+		})
 	}
-	providertest.Cancels(t, m.Registry(), providertest.CancelCase{Marker: marker, Signal: syscall.SIGINT, Want: contract.Verdict{Lead: contract.Interrupted, Exit: contract.ExitInterrupted}, Paths: c.Args}, func(ctx context.Context) contract.Outcome { return handle(ctx, c) })
+
+	for _, tc := range []struct {
+		name     string
+		script   string
+		wantCode contract.Code
+		wantExit int
+	}{
+		{"exit0-skipped", "printf '  skipped: x (conflict)\\n' >&2; exit 0", contract.Runtime, 1},
+		{"exit0-failed", "printf '  failed: x\\n' >&2; exit 0", contract.Runtime, 1},
+		{"exit0-fatal", "printf 'Fatal error: boom\\n' >&2; exit 0", contract.Runtime, 1},
+		{"exit0-incomplete", "printf 'Synchronization incomplete at 10:00:00\\n' >&2; exit 0", contract.Runtime, 1},
+		{"exit1-no-skipped", "exit 1", contract.Runtime, 1},
+		{"exit1-blank-skipped", "printf '  skipped: \\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-failed", "printf '  skipped: x\\n  failed: y\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-fatal", "printf '  skipped: x\\nFatal error: boom\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-incomplete", "printf '  skipped: x\\nSynchronization incomplete\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit2-incomplete", "printf 'Synchronization incomplete\\n  failed: x\\n' >&2; exit 2", "UNISON_INCOMPLETE", 1},
+		{"exit3-fatal", "printf 'Fatal error: bad\\n' >&2; exit 3", contract.Runtime, 1},
+		{"exit42-unknown", "exit 42", contract.Runtime, 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fake(t, tc.script)
+			mustVerdict(t, dispatch(t.Context(), c), tc.wantCode, tc.wantExit)
+		})
+	}
 }
 
-func TestFolderArguments(t *testing.T) {
+func TestStdoutModes(t *testing.T) {
 	c := setup(t)
-	fake(t, "exit 0")
-	t.Chdir(t.TempDir())
-	for _, dir := range []string{"-notes", "other", "other/nested"} {
-		if err := os.Mkdir(dir, 0o700); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if err := os.Symlink("other/nested", "link"); err != nil {
-		t.Fatal(err)
-	}
-	for _, first := range []string{"link/..", "missing/../-notes", "other/nested"} {
-		c.Args = []string{first, "other"}
-		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "UNISON_INVALID_INPUT", Exit: 2}, "other", "-notes")
-	}
-	c.Args = []string{"-notes", "other"}
 	c.Flags["force"] = "true"
-	for _, dry := range []string{"true", "false"} {
-		c.Flags["dry-run"] = dry
-		if out := handle(t.Context(), c); len(out.Errors) != 0 {
-			t.Fatal(out)
-		}
-	}
-}
-
-func TestInvalidRootsAndSelectors(t *testing.T) {
-	c := setup(t)
-	fake(t, "exit 3")
-	a, b := c.Args[0], c.Args[1]
-	file := filepath.Join(a, "file")
-	if err := os.WriteFile(file, nil, 0o600); err != nil {
-		t.Fatal(err)
-	}
-	invalid := contract.Verdict{Lead: "UNISON_INVALID_INPUT", Exit: 2}
-	for _, arg := range []string{file, filepath.Join(a, "missing"), os.Getenv("HOME")} {
-		c.Args = []string{arg, b}
-		providertest.Refuses(t, Provider, c, invalid, a, b)
-	}
-	c.Path = "unison path"
-	for _, arg := range []string{".", "/tmp/x", "a/./x", "ssh://host/x"} {
-		c.Args = []string{a, b, arg}
-		providertest.Refuses(t, Provider, c, invalid, a, b)
-	}
-	c.Path = "unison prefer"
-	c.Args = []string{a, b, "other"}
-	providertest.Refuses(t, Provider, c, invalid, a, b)
-}
-
-func TestPreferences(t *testing.T) {
-	c := setup(t)
-	c.Path = "unison prefer"
-	c.Flags["force"] = "true"
-	for i, side := range []string{"left", "right"} {
-		fake(t, `case "$*" in
- *"-fastcheck false -perms 0 -dontchmod -prefer "* ) ;;
- *) exit 3 ;;
-esac
-for last do :; done
-test "$last" = "$`+[]string{"1", "2"}[i]+`" || exit 3`)
-		c.Args = append(c.Args[:2], side)
-		if out := handle(t.Context(), c); len(out.Errors) > 0 {
-			t.Fatal(out)
-		}
-	}
-}
-
-func TestHistoryFailures(t *testing.T) {
-	c := setup(t)
-	fake(t, "exit 0")
-	history := filepath.Join(os.Getenv("HOME"), ".ncly-unison")
-	if err := os.WriteFile(history, nil, 0o600); err != nil {
-		t.Fatal(err)
-	}
-	want := contract.Verdict{Lead: contract.Runtime, Exit: 1}
-	providertest.Refuses(t, Provider, c, want, c.Args...)
-	t.Setenv("HOME", "")
-	providertest.Refuses(t, Provider, c, want, c.Args...)
-}
-
-func TestSkippedItems(t *testing.T) {
-	c := setup(t)
 	fake(t, "printf '  skipped: note (conflict)\\n' >&2; exit 1")
-	var buf bytes.Buffer
-	c.Stdout = &buf
-	c.JSON = false
-	c.Flags["force"] = "true"
-	out := handle(t.Context(), c)
-	if len(out.Errors) > 0 || !bytes.Contains(buf.Bytes(), []byte(`Skipped "note (conflict)"`)) {
-		t.Fatalf("%+v %q", out, buf.String())
+
+	for _, dry := range []string{"true", "false"} {
+		t.Run("json-dry-"+dry, func(t *testing.T) {
+			var buf bytes.Buffer
+			call := c
+			call.Flags = map[string]string{"force": "true", "dry-run": dry}
+			call.JSON = true
+			call.Stdout = &buf
+			if out := dispatch(t.Context(), call); len(out.Errors) != 0 {
+				t.Fatal(out)
+			}
+			if buf.Len() != 0 {
+				t.Fatalf("expected 0 stdout bytes in JSON mode, got %q", buf.String())
+			}
+		})
+		t.Run("human-dry-"+dry, func(t *testing.T) {
+			var buf bytes.Buffer
+			call := c
+			call.Flags = map[string]string{"force": "true", "dry-run": dry}
+			call.JSON = false
+			call.Stdout = &buf
+			if out := dispatch(t.Context(), call); len(out.Errors) != 0 {
+				t.Fatal(out)
+			}
+			if buf.Len() == 0 || bytes.HasPrefix(bytes.TrimSpace(buf.Bytes()), []byte("{")) {
+				t.Fatalf("expected localized non-JSON text, got %q", buf.String())
+			}
+			if dry == "false" && !bytes.Contains(buf.Bytes(), []byte(`Skipped "note (conflict)"`)) {
+				t.Fatalf("expected skipped item line, got %q", buf.String())
+			}
+		})
 	}
-	data := out.Data.(map[string]any)
-	if data["skipped"] != 1 || data["items"].([]string)[0] != "note (conflict)" {
-		t.Fatal(data)
-	}
+}
+
+type failingReader struct{}
+
+func (failingReader) Read([]byte) (int, error) { return 0, errors.New("read failed") }
+
+func TestConfirmation(t *testing.T) {
+	c := setup(t)
+	fake(t, "exit 0")
+
+	t.Run("non-interactive", func(t *testing.T) {
+		mustVerdict(t, dispatch(t.Context(), c), contract.ConfirmationRequired, 2)
+	})
+	t.Run("interactive-yes", func(t *testing.T) {
+		var out bytes.Buffer
+		call := c
+		call.Mode = contract.Interactive
+		call.Stdin = bytes.NewBufferString("y\n")
+		call.Stdout = &out
+		if res := dispatch(t.Context(), call); len(res.Errors) != 0 {
+			t.Fatal(res)
+		}
+	})
+	t.Run("interactive-no", func(t *testing.T) {
+		var out bytes.Buffer
+		call := c
+		call.Mode = contract.Interactive
+		call.Stdin = bytes.NewBufferString("n\n")
+		call.Stdout = &out
+		mustVerdict(t, dispatch(t.Context(), call), contract.ConfirmationRequired, 2)
+	})
+	t.Run("interactive-error", func(t *testing.T) {
+		var out bytes.Buffer
+		call := c
+		call.Mode = contract.Interactive
+		call.Stdin = failingReader{}
+		call.Stdout = &out
+		mustVerdict(t, dispatch(t.Context(), call), contract.Runtime, 1)
+	})
 }

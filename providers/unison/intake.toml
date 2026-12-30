@@ -23,3 +23,28 @@ result = "Exit 0 and the left version replaced the right."
 [[experiments]]
 command = "unison a b -ui text -batch -fastcheck false -perms 0 -dontchmod"
 result = "A same-size edit with the original timestamp propagated only with fastcheck disabled. Under umask 077 a source directory and file with modes 0755 and 0644 produced modes 0700 and 0600 in the other root."
+
+[[env_vars]]
+name = "UNISON"
+effect = "Overrides the private directory that stores Unison profiles and archive files."
+handling = "set"
+
+[[env_vars]]
+name = "UNISONLOCALHOSTNAME"
+effect = "Overrides the local hostname used when computing Unison archive identities."
+handling = "strip"
+
+[[env_vars]]
+name = "UNISONBACKUPDIR"
+effect = "Overrides the centralized backup directory before the backupdir preference."
+handling = "strip"
+
+[[env_vars]]
+name = "NO_COLOR"
+effect = "Disables default ANSI color output in text UI mode."
+handling = "set"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale formatting for text UI status and error messages."
+handling = "set"

@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "561a0e2813d534deacf0320e8171c4f097752013f9828a6f79d1238bcb633dcf"
 
 [[jobs]]
@@ -10,10 +10,10 @@ flags = ["-batch"]
 class = "command"
 wave = 1
 command = "unison sync"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.54.0"
-evidence = "providers/unison/live.json:14"
+evidence = "live.json#sync"
 
 [[jobs]]
 id = "prefer"
@@ -22,10 +22,10 @@ flags = ["-prefer"]
 class = "command"
 wave = 1
 command = "unison prefer"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.54.0"
-evidence = "providers/unison/live.json:80"
+evidence = "live.json#prefer"
 
 [[jobs]]
 id = "path"
@@ -34,10 +34,10 @@ flags = ["-path"]
 class = "command"
 wave = 1
 command = "unison path"
-owner = "astra"
+owner = "gemini-4-neon"
 status = "tested"
 tool_version = "2.54.0"
-evidence = "providers/unison/live.json:147"
+evidence = "live.json#path"
 
 [[jobs]]
 id = "graphic"

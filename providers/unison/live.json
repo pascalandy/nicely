@@ -26,13 +26,18 @@
             "Files": {
               "b/x": {
                 "Exists": true,
-                "Prefix": "78"
+                "Prefix": "78",
+                "SHA256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
               },
               "a/y": {
                 "Exists": true,
-                "Prefix": "79"
+                "Prefix": "79",
+                "SHA256": "a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"
               }
             }
+          },
+          "Equal": {
+            "items": []
           }
         },
         {
@@ -47,13 +52,21 @@
           ],
           "Expected": {
             "Fields": {
-              "dry_run": true
+              "dry_run": true,
+              "overwrite": true
             },
             "Files": {
               "b/x": {
                 "Exists": false
+              },
+              "a/y": {
+                "Exists": false
               }
             }
+          },
+          "Equal": {
+            "left": "a",
+            "right": "b"
           }
         },
         {
@@ -61,16 +74,41 @@
           "ID": "sync-refuse",
           "Args": [
             "sync",
-            "a",
-            "b",
+            "c",
+            "d",
             "--json"
           ],
           "Expected": {
             "Exit": 2,
             "Code": "CONFIRMATION_REQUIRED",
             "Files": {
-              "b/x": {
-                "Exists": false
+              "c/z": {
+                "Exists": true,
+                "Same": true
+              },
+              "d/z": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-invalid",
+          "Args": [
+            "sync",
+            "a",
+            "a",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "UNISON_INVALID_INPUT",
+            "Files": {
+              "a/x": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -93,9 +131,17 @@
             "Files": {
               "c/z": {
                 "Exists": true,
-                "Prefix": "72"
+                "Prefix": "72",
+                "SHA256": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+              },
+              "d/z": {
+                "Exists": true,
+                "Same": true
               }
             }
+          },
+          "Equal": {
+            "items": []
           }
         },
         {
@@ -111,14 +157,23 @@
           ],
           "Expected": {
             "Fields": {
-              "dry_run": true
+              "dry_run": true,
+              "overwrite": true
             },
             "Files": {
               "c/z": {
                 "Exists": true,
                 "Same": true
+              },
+              "d/z": {
+                "Exists": true,
+                "Same": true
               }
             }
+          },
+          "Equal": {
+            "left": "c",
+            "right": "d"
           }
         },
         {
@@ -136,6 +191,35 @@
             "Code": "CONFIRMATION_REQUIRED",
             "Files": {
               "c/z": {
+                "Exists": true,
+                "Same": true
+              },
+              "d/z": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "prefer",
+          "ID": "prefer-invalid",
+          "Args": [
+            "prefer",
+            "c",
+            "d",
+            "other",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "c/z": {
+                "Exists": true,
+                "Same": true
+              },
+              "d/z": {
                 "Exists": true,
                 "Same": true
               }
@@ -160,12 +244,16 @@
             "Files": {
               "b/x": {
                 "Exists": true,
-                "Prefix": "78"
+                "Prefix": "78",
+                "SHA256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
               },
               "a/y": {
                 "Exists": false
               }
             }
+          },
+          "Equal": {
+            "items": []
           }
         },
         {
@@ -181,13 +269,21 @@
           ],
           "Expected": {
             "Fields": {
-              "dry_run": true
+              "dry_run": true,
+              "overwrite": true
             },
             "Files": {
               "b/x": {
                 "Exists": false
+              },
+              "a/y": {
+                "Exists": false
               }
             }
+          },
+          "Equal": {
+            "left": "a",
+            "right": "b"
           }
         },
         {
@@ -195,14 +291,39 @@
           "ID": "path-refuse",
           "Args": [
             "path",
-            "a",
-            "b",
-            "x",
+            "c",
+            "d",
+            "z",
             "--json"
           ],
           "Expected": {
             "Exit": 2,
             "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "c/z": {
+                "Exists": true,
+                "Same": true
+              },
+              "d/z": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "path",
+          "ID": "path-invalid",
+          "Args": [
+            "path",
+            "a",
+            "b",
+            "ssh://host/x",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "UNISON_INVALID_INPUT",
             "Files": {
               "b/x": {
                 "Exists": false
@@ -234,6 +355,11 @@
                 "Same": true
               }
             }
+          },
+          "Equal": {
+            "items": [
+              "z (contents changed on both sides)"
+            ]
           }
         }
       ]

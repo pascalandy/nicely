@@ -68,7 +68,7 @@ requires = { bins = ["unison"] }
 args = [
   { name = "left", required = true, summary = "unison.left" },
   { name = "right", required = true, summary = "unison.right" },
-  { name = "side", required = true, summary = "unison.side" },
+  { name = "side", required = true, values = ["left", "right"], summary = "unison.side" },
 ]
 flags = [{ name = "force", shorthand = "f", summary = "unison.force" }]
 
