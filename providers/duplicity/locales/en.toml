@@ -12,7 +12,7 @@ other = "Local folder to back up or compare"
 
 ["duplicity.arg.output"]
 description = "Duplicity arg output message"
-other = "New folder outside the inputs"
+other = "Destination folder outside the inputs"
 
 ["duplicity.arg.epoch"]
 description = "Duplicity arg epoch message"
@@ -28,7 +28,7 @@ other = "Remove chains older than this Unix time in seconds"
 
 ["duplicity.flag.force"]
 description = "Duplicity flag force message"
-other = "Authorize removal from the new repository copy"
+other = "Authorize removal from the copy and replacement of an existing output folder"
 
 ["duplicity.flag.exclude"]
 description = "Duplicity flag exclude message"
@@ -52,11 +52,11 @@ other = "Use local folders with distinct outputs, plain backup files and positiv
 
 ["duplicity.occupied"]
 description = "Duplicity occupied message"
-other = "The destination already exists"
+other = "The destination already exists or changed"
 
 ["duplicity.new"]
 description = "Duplicity new message"
-other = "Choose an unused folder name"
+other = "Choose an unused folder name, or retry if the destination changed"
 
 ["duplicity.failed"]
 description = "Duplicity failed message"
@@ -70,13 +70,25 @@ other = "Check the backup chain, permissions, available space and source content
 description = "Duplicity plan message"
 other = "Would create {{.Output}}"
 
+["duplicity.plan_replace"]
+description = "Duplicity dry-run message when replacing an existing destination folder"
+other = "Would replace {{.Output}}"
+
 ["duplicity.pending"]
 description = "Duplicity pending message"
 other = "Run Duplicity, validate the result and publish the new folder"
 
+["duplicity.pending_replace"]
+description = "Duplicity dry-run pending check message when replacing an existing destination folder"
+other = "Run Duplicity, validate the result and replace the destination folder"
+
 ["duplicity.done"]
 description = "Duplicity done message"
 other = "Created {{.Output}}"
+
+["duplicity.replaced"]
+description = "Duplicity success message after replacing an existing destination folder"
+other = "Replaced {{.Output}}"
 
 ["duplicity.report"]
 description = "Duplicity report message"
@@ -86,9 +98,17 @@ other = "{{.Report}}"
 description = "Duplicity confirm message"
 other = "Removing backups from the new copy requires confirmation"
 
+["duplicity.confirm_replace"]
+description = "Duplicity confirmation refusal message when replacing an existing destination folder"
+other = "Removing backups and replacing {{.Output}} requires confirmation"
+
 ["duplicity.authorize"]
 description = "Duplicity authorize message"
 other = "Review the dry run and add --force to authorize removal from the copy"
+
+["duplicity.authorize_replace"]
+description = "Duplicity confirmation hint when replacing an existing destination folder"
+other = "Review the dry run and add --force to authorize removal and replace the folder"
 
 ["duplicity.command.backup"]
 description = "Duplicity command backup message"

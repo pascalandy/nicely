@@ -23,7 +23,8 @@ var (
 
 type Plan struct {
 	Operation, Repository, Source, Output, Value, Pattern, Path, Time string
-	Retention                                                         bool
+	Retention, Replace                                                bool
+	Before                                                            fs.FileInfo
 }
 
 var operations = map[string]string{
@@ -50,6 +51,17 @@ func directory(s string) (string, error) {
 		return "", ErrInvalid
 	}
 	return abs, nil
+}
+
+func overlaps(a, b string) bool {
+	if a == "" || b == "" {
+		return false
+	}
+	if a == b {
+		return true
+	}
+	return strings.HasPrefix(a, strings.TrimSuffix(b, "/")+"/") ||
+		strings.HasPrefix(b, strings.TrimSuffix(a, "/")+"/")
 }
 
 func number(s string) bool {
@@ -121,25 +133,37 @@ func Prepare(c provider.Call) (Plan, error) {
 	if v == "status" || v == "list" || v == "verify" {
 		return p, nil
 	}
-	out := strings.TrimRight(c.Args[len(c.Args)-1], "/")
-	if _, err = os.Lstat(out); err == nil {
-		return p, ErrOccupied
-	} else if !errors.Is(err, fs.ErrNotExist) {
+	rawOut := c.Args[len(c.Args)-1]
+	if rawOut == "" || strings.Contains(rawOut, "://") {
 		return p, ErrInvalid
 	}
+	out := strings.TrimRight(rawOut, "/")
 	parent, name := filepath.Split(out)
+	if name == "" || name == "-" || name == "." || name == ".." || strings.ContainsAny(name, "?#%\r\n\t") {
+		return p, ErrInvalid
+	}
 	if parent == "" {
 		parent = "."
 	}
 	dir, err := directory(parent)
-	if err != nil || name == "" || name == "-" || name == "." || name == ".." {
+	if err != nil {
 		return p, ErrInvalid
 	}
 	p.Output = filepath.Join(dir, name)
 	for _, input := range []string{p.Repository, p.Source} {
-		if input != "" && strings.HasPrefix(p.Output, strings.TrimSuffix(input, "/")+"/") {
+		if overlaps(p.Output, input) {
 			return p, ErrInvalid
 		}
+	}
+	info, err := os.Lstat(p.Output)
+	if err == nil {
+		if !p.Retention || info.Mode().Type() != fs.ModeDir {
+			return p, ErrOccupied
+		}
+		p.Replace = true
+		p.Before = info
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return p, ErrInvalid
 	}
 	return p, nil
 }

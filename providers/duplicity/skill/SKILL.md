@@ -6,8 +6,9 @@ description: Make local full and incremental backups, inspect chains, list saved
 # Duplicity
 
 Use Duplicity 3.2.2 or newer on trusted local folders. It checks GnuPG at startup, so gpg 2.4.9 or newer must be available. No account or payment is needed.
+Run `ncly describe duplicity <command> --json` for each command's flags, arguments, and result schemas.
 Backups are **unencrypted**. Keep the repository on protected storage.
-Every write creates a new folder. Allow space for a complete repository copy and dry-run first.
+Backup and restore commands write only to a new folder outside their inputs. Allow space for a complete repository copy and dry-run first.
 Keep the previous folder until you have verified the new one.
 Allow temporary space for a full restore during verification and backups without exclusions.
 An exclusion skips that comparison. Check the restored selection separately.
@@ -17,6 +18,6 @@ An exclusion skips that comparison. Check the restored selection separately.
 - Use `ncly duplicity status` to inspect chains and `ncly duplicity list` for saved paths
 - Use `ncly duplicity verify` to compare actual file contents. A mismatch fails the command. Timestamps and permissions are ignored
 - Use `ncly duplicity restore` to recover a folder, optionally at an earlier Unix time or for one relative path. A selected path appears under its basename. Restored files and folders keep only owner permissions
-- Use `ncly duplicity cleanup` for orphaned volumes, `ncly duplicity prune` to keep recent full chains, `ncly duplicity trim` to drop only older increments, or `ncly duplicity expire` for a Unix time cutoff. Each requires force for execution and removes files only from the new copy
+- Use `ncly duplicity cleanup` for orphaned volumes, `ncly duplicity prune` to keep recent full chains, `ncly duplicity trim` to drop only older increments, or `ncly duplicity expire` for a Unix time cutoff. Each requires confirmation or force and removes files only from the separate copy. When authorized, it can also replace an existing destination folder outside the repository
 
-The count is the number of backup sets for status, paths for list, compared entries for verify, or top-level entries in a new folder.
+The count is the number of backup sets for status, paths for list, compared entries for verify, or top-level entries in the written folder.

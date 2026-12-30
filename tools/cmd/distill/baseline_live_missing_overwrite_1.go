@@ -33,10 +33,6 @@ daff merge
 daff patch
 daff render
 daff trim
-duplicity cleanup
-duplicity expire
-duplicity prune
-duplicity trim
 editly compose
 editly render
 exiftool copy

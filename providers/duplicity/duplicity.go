@@ -51,12 +51,25 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 	out := c.Args[len(c.Args)-1]
 	display := fields{"Output": provider.Display(out)}
 	if c.Flags["dry-run"] == "true" {
-		provider.PrintLine(c, c.Printer.T("duplicity.plan", display))
-		pending := []provider.PendingCheck{{ID: "duplicity.run", Message: c.Printer.T("duplicity.pending")}}
+		planKey, pendingKey := "duplicity.plan", "duplicity.pending"
+		if p.Replace {
+			planKey, pendingKey = "duplicity.plan_replace", "duplicity.pending_replace"
+		}
+		provider.PrintLine(c, c.Printer.T(planKey, display))
+		pending := []provider.PendingCheck{{ID: "duplicity.run", Message: c.Printer.T(pendingKey)}}
 		return contract.Outcome{Data: fields{"dry_run": true, "output": out, "pending_checks": pending}}
 	}
 	if p.Retention && c.Flags["force"] != "true" {
-		return provider.Fail(c, contract.ConfirmationRequired, "duplicity.confirm", "duplicity.authorize", nil)
+		if c.Mode == contract.Interactive {
+			if ok, denied := provider.ConfirmOverwrite(ctx, c, out); !ok {
+				return denied
+			}
+		} else {
+			if p.Replace {
+				return provider.Fail(c, contract.ConfirmationRequired, "duplicity.confirm_replace", "duplicity.authorize_replace", display)
+			}
+			return provider.Fail(c, contract.ConfirmationRequired, "duplicity.confirm", "duplicity.authorize", nil)
+		}
 	}
 	r, bad, err := tool.Run(ctx, c, p)
 	if bad != nil {
@@ -69,7 +82,11 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 		provider.PrintLine(c, c.Printer.T("duplicity.report", fields{"Report": provider.Display(r.Report)}))
 		return contract.Outcome{Data: fields{"report": r.Report, "count": r.Count}}
 	}
-	provider.PrintLine(c, c.Printer.T("duplicity.done", display))
+	doneKey := "duplicity.done"
+	if p.Replace {
+		doneKey = "duplicity.replaced"
+	}
+	provider.PrintLine(c, c.Printer.T(doneKey, display))
 	data := fields{"output": out, "count": r.Count}
 	if p.Source != "" {
 		data["source_entries"] = r.SourceEntries

@@ -1,6 +1,7 @@
 {
   "Fixtures": {
     "empty/": "",
+    "kept/sentinel": "a2VwdAo=",
     "ignored/a.tmp": "aWdub3Jl",
     "ignored/item": "aGVsbG8K",
     "bad/item": "YmFk",
@@ -200,15 +201,15 @@
             "Files": {
               "out/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "ee7824b166147cbf8cc1c5292bc0a3e21806e677df020ededb9ca8c4c6183116"
               },
               "out/duplicity-full.20231114T221320Z.manifest": {
                 "Exists": true,
-                "Prefix": "486f7374"
+                "SHA256": "cad6da6a808c845bad492b779cd75d6d7fde22abae8711ae62fefe849ad4d05d"
               },
               "out/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "b9b22d10ec0c03ab2a3e5caad77e0ab19511a4229e3114f45e0f3134316c7dc0"
               },
               "out/duplicity-inc.20231114T221320Z.to.20231114T221640Z.manifest": {
                 "Exists": true,
@@ -264,11 +265,11 @@
             "Files": {
               "out/item": {
                 "Exists": true,
-                "Prefix": "6368616e6765640a"
+                "SHA256": "7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1"
               },
               "out/keep": {
                 "Exists": true,
-                "Prefix": "737461626c650a"
+                "SHA256": "2b92ea252be0fbc26f70317cdaa7b6411ea634b50d55338cd8c495e4dbf25d1d"
               }
             }
           }
@@ -311,15 +312,15 @@
             "Files": {
               "out/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "ee7824b166147cbf8cc1c5292bc0a3e21806e677df020ededb9ca8c4c6183116"
               },
               "out/duplicity-full.20231114T221320Z.manifest": {
                 "Exists": true,
-                "Prefix": "486f7374"
+                "SHA256": "cad6da6a808c845bad492b779cd75d6d7fde22abae8711ae62fefe849ad4d05d"
               },
               "out/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "b9b22d10ec0c03ab2a3e5caad77e0ab19511a4229e3114f45e0f3134316c7dc0"
               }
             }
           }
@@ -365,6 +366,59 @@
           }
         },
         {
+          "Job": "cleanup",
+          "ID": "cleanup-refuse-occupied",
+          "Args": [
+            "cleanup",
+            "chain",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept/sentinel": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "cleanup",
+          "ID": "cleanup-replace",
+          "Args": [
+            "cleanup",
+            "chain",
+            "kept",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            },
+            "Files": {
+              "kept/sentinel": {
+                "Exists": false
+              },
+              "kept/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
+                "Exists": true,
+                "SHA256": "ee7824b166147cbf8cc1c5292bc0a3e21806e677df020ededb9ca8c4c6183116"
+              },
+              "kept/duplicity-full.20231114T221320Z.manifest": {
+                "Exists": true,
+                "SHA256": "cad6da6a808c845bad492b779cd75d6d7fde22abae8711ae62fefe849ad4d05d"
+              },
+              "kept/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
+                "Exists": true,
+                "SHA256": "b9b22d10ec0c03ab2a3e5caad77e0ab19511a4229e3114f45e0f3134316c7dc0"
+              }
+            }
+          }
+        },
+        {
           "Job": "remove-all-but-n-full",
           "ID": "remove-all-but-n-full",
           "Args": [
@@ -382,15 +436,15 @@
             "Files": {
               "out/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "7631d3475fddf68c500cec8c998d28e07457e98752e8ffb58cfb38e8f53fadf9"
               },
               "out/duplicity-full.20231114T221640Z.manifest": {
                 "Exists": true,
-                "Prefix": "486f7374"
+                "SHA256": "a591d2459bd87d36ed566c9c13d1bd0d2f1dfcd844bff212ea37939c3f820a3f"
               },
               "out/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "7db216a86678675a07d006c62fbba65583d5965179169f73c6322b38dec1c3ee"
               }
             }
           }
@@ -438,6 +492,61 @@
           }
         },
         {
+          "Job": "remove-all-but-n-full",
+          "ID": "remove-all-but-n-full-refuse-occupied",
+          "Args": [
+            "prune",
+            "clean",
+            "1",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept/sentinel": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "remove-all-but-n-full",
+          "ID": "remove-all-but-n-full-replace",
+          "Args": [
+            "prune",
+            "clean",
+            "1",
+            "kept",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            },
+            "Files": {
+              "kept/sentinel": {
+                "Exists": false
+              },
+              "kept/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
+                "Exists": true,
+                "SHA256": "7631d3475fddf68c500cec8c998d28e07457e98752e8ffb58cfb38e8f53fadf9"
+              },
+              "kept/duplicity-full.20231114T221640Z.manifest": {
+                "Exists": true,
+                "SHA256": "a591d2459bd87d36ed566c9c13d1bd0d2f1dfcd844bff212ea37939c3f820a3f"
+              },
+              "kept/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
+                "Exists": true,
+                "SHA256": "7db216a86678675a07d006c62fbba65583d5965179169f73c6322b38dec1c3ee"
+              }
+            }
+          }
+        },
+        {
           "Job": "remove-all-inc-of-but-n-full",
           "ID": "remove-all-inc-of-but-n-full",
           "Args": [
@@ -455,27 +564,27 @@
             "Files": {
               "out/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "ee7824b166147cbf8cc1c5292bc0a3e21806e677df020ededb9ca8c4c6183116"
               },
               "out/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "7631d3475fddf68c500cec8c998d28e07457e98752e8ffb58cfb38e8f53fadf9"
               },
               "out/duplicity-full.20231114T221320Z.manifest": {
                 "Exists": true,
-                "Prefix": "486f7374"
+                "SHA256": "cad6da6a808c845bad492b779cd75d6d7fde22abae8711ae62fefe849ad4d05d"
               },
               "out/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "b9b22d10ec0c03ab2a3e5caad77e0ab19511a4229e3114f45e0f3134316c7dc0"
               },
               "out/duplicity-full.20231114T221640Z.manifest": {
                 "Exists": true,
-                "Prefix": "486f7374"
+                "SHA256": "a591d2459bd87d36ed566c9c13d1bd0d2f1dfcd844bff212ea37939c3f820a3f"
               },
               "out/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "7db216a86678675a07d006c62fbba65583d5965179169f73c6322b38dec1c3ee"
               }
             }
           }
@@ -523,6 +632,73 @@
           }
         },
         {
+          "Job": "remove-all-inc-of-but-n-full",
+          "ID": "remove-all-inc-of-but-n-full-refuse-occupied",
+          "Args": [
+            "trim",
+            "clean",
+            "1",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept/sentinel": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "remove-all-inc-of-but-n-full",
+          "ID": "remove-all-inc-of-but-n-full-replace",
+          "Args": [
+            "trim",
+            "clean",
+            "1",
+            "kept",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 6
+            },
+            "Files": {
+              "kept/sentinel": {
+                "Exists": false
+              },
+              "kept/duplicity-full-signatures.20231114T221320Z.sigtar.gz": {
+                "Exists": true,
+                "SHA256": "ee7824b166147cbf8cc1c5292bc0a3e21806e677df020ededb9ca8c4c6183116"
+              },
+              "kept/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
+                "Exists": true,
+                "SHA256": "7631d3475fddf68c500cec8c998d28e07457e98752e8ffb58cfb38e8f53fadf9"
+              },
+              "kept/duplicity-full.20231114T221320Z.manifest": {
+                "Exists": true,
+                "SHA256": "cad6da6a808c845bad492b779cd75d6d7fde22abae8711ae62fefe849ad4d05d"
+              },
+              "kept/duplicity-full.20231114T221320Z.vol1.difftar.gz": {
+                "Exists": true,
+                "SHA256": "b9b22d10ec0c03ab2a3e5caad77e0ab19511a4229e3114f45e0f3134316c7dc0"
+              },
+              "kept/duplicity-full.20231114T221640Z.manifest": {
+                "Exists": true,
+                "SHA256": "a591d2459bd87d36ed566c9c13d1bd0d2f1dfcd844bff212ea37939c3f820a3f"
+              },
+              "kept/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
+                "Exists": true,
+                "SHA256": "7db216a86678675a07d006c62fbba65583d5965179169f73c6322b38dec1c3ee"
+              }
+            }
+          }
+        },
+        {
           "Job": "remove-older-than",
           "ID": "remove-older-than",
           "Args": [
@@ -540,15 +716,15 @@
             "Files": {
               "out/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "7631d3475fddf68c500cec8c998d28e07457e98752e8ffb58cfb38e8f53fadf9"
               },
               "out/duplicity-full.20231114T221640Z.manifest": {
                 "Exists": true,
-                "Prefix": "486f7374"
+                "SHA256": "a591d2459bd87d36ed566c9c13d1bd0d2f1dfcd844bff212ea37939c3f820a3f"
               },
               "out/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
                 "Exists": true,
-                "Prefix": "1f8b"
+                "SHA256": "7db216a86678675a07d006c62fbba65583d5965179169f73c6322b38dec1c3ee"
               }
             }
           }
@@ -596,6 +772,61 @@
           }
         },
         {
+          "Job": "remove-older-than",
+          "ID": "remove-older-than-refuse-occupied",
+          "Args": [
+            "expire",
+            "clean",
+            "1700000150",
+            "kept",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept/sentinel": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Code": "CONFIRMATION_REQUIRED",
+            "Exit": 2
+          }
+        },
+        {
+          "Job": "remove-older-than",
+          "ID": "remove-older-than-replace",
+          "Args": [
+            "expire",
+            "clean",
+            "1700000150",
+            "kept",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 3
+            },
+            "Files": {
+              "kept/sentinel": {
+                "Exists": false
+              },
+              "kept/duplicity-full-signatures.20231114T221640Z.sigtar.gz": {
+                "Exists": true,
+                "SHA256": "7631d3475fddf68c500cec8c998d28e07457e98752e8ffb58cfb38e8f53fadf9"
+              },
+              "kept/duplicity-full.20231114T221640Z.manifest": {
+                "Exists": true,
+                "SHA256": "a591d2459bd87d36ed566c9c13d1bd0d2f1dfcd844bff212ea37939c3f820a3f"
+              },
+              "kept/duplicity-full.20231114T221640Z.vol1.difftar.gz": {
+                "Exists": true,
+                "SHA256": "7db216a86678675a07d006c62fbba65583d5965179169f73c6322b38dec1c3ee"
+              }
+            }
+          }
+        },
+        {
           "Job": "collection-status",
           "ID": "collection-status",
           "Args": [
@@ -621,6 +852,9 @@
             "Fields": {
               "count": 3
             }
+          },
+          "Equal": {
+            "report": ".\nitem\nkeep"
           }
         },
         {
@@ -641,9 +875,30 @@
             "Files": {
               "out/item": {
                 "Exists": true,
-                "Prefix": "6368616e6765640a"
+                "SHA256": "7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1"
               }
             }
+          }
+        },
+        {
+          "Job": "restore",
+          "ID": "restore-missing-path",
+          "Args": [
+            "restore",
+            "clean",
+            "out",
+            "--path",
+            "nope",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            },
+            "Code": "DUPLICITY_INVALID",
+            "Exit": 2
           }
         },
         {
@@ -664,11 +919,11 @@
             "Files": {
               "out/item": {
                 "Exists": true,
-                "Prefix": "66697273740a"
+                "SHA256": "b640e840b19d378660b32fb51ae18d67dccb4a8596a29e7bd72c1b2ae5928f41"
               },
               "out/keep": {
                 "Exists": true,
-                "Prefix": "737461626c650a"
+                "SHA256": "2b92ea252be0fbc26f70317cdaa7b6411ea634b50d55338cd8c495e4dbf25d1d"
               }
             }
           }
@@ -700,6 +955,9 @@
             "Fields": {
               "count": 3
             }
+          },
+          "Equal": {
+            "report": "Synchronizing remote metadata to local cache...\nCopying duplicity-full-signatures.20231114T221640Z.sigtar.gz to local cache.\nCopying duplicity-full.20231114T221640Z.manifest to local cache.\nLast full backup date: Tue Nov 14 22:16:40 2023\nVerify complete: 3 file(s) compared, 0 difference(s) found."
           }
         },
         {

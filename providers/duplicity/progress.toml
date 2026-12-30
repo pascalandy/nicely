@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "0acc2475e202e3db7cfa7049985ecb7fbf20a358"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "8bd3f42aa31d0d75978beb133ef09169098913876b341ca2acad9c372bb989ed"
 
 [[jobs]]
@@ -12,8 +12,8 @@ wave = 1
 command = "duplicity backup"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:42"
-owner = "codex"
+evidence = "live.json#backup"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "full"
@@ -24,8 +24,8 @@ wave = 1
 command = "duplicity full"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:131"
-owner = "codex"
+evidence = "live.json#full"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "incremental"
@@ -36,8 +36,8 @@ wave = 1
 command = "duplicity incremental"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:186"
-owner = "codex"
+evidence = "live.json#incremental"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "collection-status"
@@ -48,8 +48,8 @@ wave = 1
 command = "duplicity status"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:600"
-owner = "codex"
+evidence = "live.json#collection-status"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "list-current-files"
@@ -60,8 +60,8 @@ wave = 1
 command = "duplicity list"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:614"
-owner = "codex"
+evidence = "live.json#list-current-files"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "restore"
@@ -72,8 +72,8 @@ wave = 1
 command = "duplicity restore"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:253"
-owner = "codex"
+evidence = "live.json#restore"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "verify"
@@ -84,8 +84,8 @@ wave = 1
 command = "duplicity verify"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:692"
-owner = "codex"
+evidence = "live.json#verify"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "cleanup"
@@ -96,8 +96,8 @@ wave = 1
 command = "duplicity cleanup"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:299"
-owner = "codex"
+evidence = "live.json#cleanup"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "remove-all-but-n-full"
@@ -108,8 +108,8 @@ wave = 1
 command = "duplicity prune"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:369"
-owner = "codex"
+evidence = "live.json#remove-all-but-n-full"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "remove-all-inc-of-but-n-full"
@@ -120,8 +120,8 @@ wave = 1
 command = "duplicity trim"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:442"
-owner = "codex"
+evidence = "live.json#remove-all-inc-of-but-n-full"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "remove-older-than"
@@ -132,8 +132,8 @@ wave = 1
 command = "duplicity expire"
 status = "tested"
 tool_version = "3.2.2"
-evidence = "providers/duplicity/live.json:527"
-owner = "codex"
+evidence = "live.json#remove-older-than"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "show-help"

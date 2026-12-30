@@ -27,3 +27,85 @@ result = "An edit in the same modification second yielded an empty increment. Fo
 [[experiments]]
 command = "gpg --version"
 result = "gpg (GnuPG) 2.4.9. Duplicity 3.2.2 cli_main.py constructs GPGProfile before parsing options. Its gpg.py invokes gpg --version even for unencrypted repositories."
+
+[[experiments]]
+command = "duplicity restore --no-encryption --archive-dir /tmp/cache --path-to-restore=nope file:///tmp/clean /tmp/out/nope"
+result = "Exit 19; stderr: 'nope not found in archive - no files restored.'; stdout still ends with 'Duplicity backup complete.'."
+
+[[experiments]]
+command = "duplicity restore --no-encryption --archive-dir /tmp/cache file:///tmp/corrupt_repo /tmp/out"
+result = "Exit 21; stderr reports 'Invalid data - SHA1 hash mismatch for file: duplicity-full.20231114T221320Z.vol1.difftar.gz'; mapped to RUNTIME (exit 1)."
+
+[[experiments]]
+command = "duplicity <all-11-commands> --no-encryption --archive-dir /tmp/cache ... (clean exit-0 probe under LC_ALL=C TZ=UTC0)"
+result = "All 11 commands (backup, full, incremental, collection-status, list-current-files, verify, restore, cleanup, remove-all-but-n-full, remove-all-inc-of-but-n-full, remove-older-than) exit 0 with 0 bytes on stderr. Non-empty stderr on exit 0 is treated as an error."
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls localized output messages and date formatting parsed by the client."
+handling = "set"
+
+[[env_vars]]
+name = "TZ"
+effect = "Controls timezone rendering in status and listing timestamps."
+handling = "set"
+
+[[env_vars]]
+name = "HOME"
+effect = "Fallback root for Duplicity and GnuPG default cache and configuration paths."
+handling = "set"
+
+[[env_vars]]
+name = "TMPDIR"
+effect = "Primary temporary directory used by Duplicity and Python tempfile."
+handling = "set"
+
+[[env_vars]]
+name = "TEMP"
+effect = "Fallback temporary directory consulted by Python tempfile."
+handling = "set"
+
+[[env_vars]]
+name = "TMP"
+effect = "Fallback temporary directory consulted by Python tempfile."
+handling = "set"
+
+[[env_vars]]
+name = "XDG_CACHE_HOME"
+effect = "Default parent of Duplicity archive_dir in duplicity/config.py."
+handling = "set"
+
+[[env_vars]]
+name = "XDG_CONFIG_HOME"
+effect = "Default parent of Duplicity config_dir in duplicity/config.py."
+handling = "set"
+
+[[env_vars]]
+name = "GNUPGHOME"
+effect = "Isolates GnuPG startup probe state from the user's real keyring."
+handling = "set"
+
+[[env_vars]]
+name = "PASSPHRASE"
+effect = "Encryption passphrase consulted by duplicity/dup_main.py; unused for unencrypted local runs."
+handling = "strip"
+
+[[env_vars]]
+name = "SIGN_PASSPHRASE"
+effect = "Signing passphrase consulted by duplicity/dup_main.py; unused for unencrypted local runs."
+handling = "strip"
+
+[[env_vars]]
+name = "BACKEND_PASSWORD"
+effect = "Backend credential consulted by duplicity/backend.py; unused for local file URLs."
+handling = "strip"
+
+[[env_vars]]
+name = "FTP_PASSWORD"
+effect = "Deprecated backend credential alias in duplicity/backend.py that triggers a warning if set."
+handling = "strip"
+
+[[env_vars]]
+name = "PYDEVD"
+effect = "Enables remote debugger attachment in duplicity/util.py when set in the caller environment."
+handling = "strip"

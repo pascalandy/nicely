@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 	"golang.org/x/sys/unix"
@@ -25,7 +26,20 @@ type (
 )
 
 func (c Client) program() wrap.Program {
-	return wrap.Program{Name: "duplicity", Manifest: c.Manifest, Env: map[string]string{"LC_ALL": "C", "TZ": "UTC0", "PASSPHRASE": "", "SIGN_PASSPHRASE": ""}, OutputLimit: 16 << 20}
+	return wrap.Program{
+		Name:     "duplicity",
+		Manifest: c.Manifest,
+		Env: map[string]string{
+			"LC_ALL":           "C",
+			"TZ":               "UTC0",
+			"PASSPHRASE":       "",
+			"SIGN_PASSPHRASE":  "",
+			"BACKEND_PASSWORD": "",
+			"FTP_PASSWORD":     "",
+			"PYDEVD":           "",
+		},
+		OutputLimit: 16 << 20,
+	}
 }
 
 func (c Client) Check(ctx context.Context, call provider.Call) *contract.Outcome {
@@ -80,6 +94,14 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 		return result, nil, err
 	}
 	defer func() { _ = os.RemoveAll(work) }()
+	xdgCache := filepath.Join(work, "xdg-cache")
+	xdgConfig := filepath.Join(work, "xdg-config")
+	gnupg := filepath.Join(work, "gnupg")
+	for _, dir := range []string{xdgCache, xdgConfig, gnupg} {
+		if err = os.Mkdir(dir, 0o700); err != nil {
+			return result, nil, err
+		}
+	}
 	stage := filepath.Join(work, "result")
 	if p.Output != "" {
 		err = os.Mkdir(stage, 0o700)
@@ -93,13 +115,18 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 	program := c.program()
 	program.Env["HOME"] = work
 	program.Env["TMPDIR"] = work
+	program.Env["TEMP"] = work
+	program.Env["TMP"] = work
+	program.Env["XDG_CACHE_HOME"] = xdgCache
+	program.Env["XDG_CONFIG_HOME"] = xdgConfig
+	program.Env["GNUPGHOME"] = gnupg
 	program.Args = p.arguments(filepath.Join(work, "cache"), stage)
 	ended, failure := wrap.Exec(ctx, call, program)
 	if failure != nil {
 		return result, failure, nil
 	}
-	if ended.Exit != 0 {
-		return result, nil, errFailed
+	if ended.Exit != 0 || strings.TrimSpace(string(ended.Stderr)) != "" {
+		return result, nil, mapStderr(ended.Stderr)
 	}
 	text := strings.TrimSpace(string(ended.Stdout))
 	const end = "Duplicity backup complete."
@@ -135,26 +162,48 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 			return result, bad, err
 		}
 	}
-	if p.Operation == "restore" {
-		if p.Path != "" && result.Count != 1 {
-			return result, nil, errFailed
-		}
-		if err = privateRestore(ctx, stage); err != nil {
-			return result, nil, err
-		}
+	if p.Operation == "restore" && p.Path != "" && result.Count != 1 {
+		return result, nil, errFailed
 	}
-	if err = os.Mkdir(p.Output, 0o700); errors.Is(err, fs.ErrExist) {
-		return result, nil, ErrOccupied
-	}
-	if err != nil {
+	if err = privateTree(ctx, stage); err != nil {
 		return result, nil, err
 	}
-	// stagedreplace: The preceding exclusive mkdir reserves the empty restore directory.
-	if err = unix.Rename(stage, p.Output); err != nil {
-		_ = os.Remove(p.Output)
+	if err = publishDir(stage, work, p); err != nil {
 		return result, nil, err
 	}
 	return result, nil, nil
+}
+
+func publishDir(stage, work string, p Plan) error {
+	if !p.Replace {
+		if err := os.Mkdir(p.Output, 0o700); errors.Is(err, fs.ErrExist) {
+			return ErrOccupied
+		} else if err != nil {
+			return err
+		}
+		// stagedreplace: The preceding exclusive mkdir reserves the empty output directory.
+		if err := unix.Rename(stage, p.Output); err != nil {
+			_ = os.Remove(p.Output)
+			return err
+		}
+		return nil
+	}
+	current, err := os.Lstat(p.Output)
+	if err != nil || current.Mode().Type() != fs.ModeDir || !platform.Unchanged(p.Before, current) {
+		return ErrOccupied
+	}
+	old := filepath.Join(work, "old")
+	// stagedreplace: Replacement was authorized and p.Output is unchanged since preparation; park it in work for rollback.
+	if err := unix.Rename(p.Output, old); err != nil {
+		return err
+	}
+	// stagedreplace: Move the verified staged directory into the vacated authorized destination.
+	if err := unix.Rename(stage, p.Output); err != nil {
+		// stagedreplace: Roll back the original directory when replacing p.Output fails.
+		_ = unix.Rename(old, p.Output)
+		return err
+	}
+	return nil
 }
 
 var (
@@ -205,15 +254,15 @@ func checkContents(ctx context.Context, call provider.Call, program wrap.Program
 	if bad != nil {
 		return bad, nil
 	}
-	if recovered.Exit != 0 || !strings.HasSuffix(strings.TrimSpace(string(recovered.Stdout)), "Duplicity backup complete.") {
-		return nil, errFailed
+	if recovered.Exit != 0 || strings.TrimSpace(string(recovered.Stderr)) != "" || !strings.HasSuffix(strings.TrimSpace(string(recovered.Stdout)), "Duplicity backup complete.") {
+		return nil, mapStderr(recovered.Stderr)
 	}
 	return nil, compare(ctx, target, source)
 }
 
 // Duplicity reapplies archived modes even under umask 077. Restrict the
-// restored tree before publication, without changing symlink targets.
-func privateRestore(ctx context.Context, stage string) error {
+// staged tree to owner permissions before publication without changing symlink targets.
+func privateTree(ctx context.Context, stage string) error {
 	return filepath.WalkDir(stage, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
