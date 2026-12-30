@@ -4,8 +4,6 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/binary"
-	"encoding/xml"
-	"errors"
 	"hash/crc32"
 	"io"
 	"io/fs"
@@ -13,7 +11,6 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"unicode/utf8"
 )
 
 const (
@@ -196,38 +193,6 @@ func verifyLocalHeader(data []byte, cdOffset uint64, localOff uint32, cdFlags, c
 	return zipSpan{}, fs.ErrInvalid
 }
 
-func verifyOOXML(data []byte, expectedEntries int) error {
-	zr, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
-	if err != nil || len(zr.File) != expectedEntries {
-		return fs.ErrInvalid
-	}
-	var hasContentTypes, hasRootRels, hasWorkbook bool
-	for _, f := range zr.File {
-		plain, err := readZIPMember(f)
-		if err != nil {
-			return err
-		}
-		switch strings.ToLower(f.Name) {
-		case "[content_types].xml":
-			hasContentTypes = len(plain) > 0
-		case "_rels/.rels":
-			hasRootRels = len(plain) > 0
-		case "xl/workbook.xml":
-			hasWorkbook = len(plain) > 0
-		}
-		ext := strings.ToLower(filepath.Ext(f.Name))
-		if ext == ".xml" || ext == ".rels" {
-			if err := verifyStrictXML(plain); err != nil {
-				return err
-			}
-		}
-	}
-	if !hasContentTypes || !hasRootRels || !hasWorkbook {
-		return fs.ErrInvalid
-	}
-	return nil
-}
-
 func readZIPMember(f *zip.File) ([]byte, error) {
 	rc, err := f.Open()
 	if err != nil {
@@ -241,30 +206,4 @@ func readZIPMember(f *zip.File) ([]byte, error) {
 		return nil, fs.ErrInvalid
 	}
 	return plain, nil
-}
-
-func verifyStrictXML(data []byte) error {
-	if len(data) == 0 || !utf8.Valid(data) {
-		return fs.ErrInvalid
-	}
-	body := bytes.TrimPrefix(data, []byte("\xef\xbb\xbf"))
-	dec := xml.NewDecoder(bytes.NewReader(body))
-	dec.Strict = true
-	sawElement := false
-	for {
-		tok, err := dec.Token()
-		if errors.Is(err, io.EOF) {
-			break
-		}
-		if err != nil {
-			return fs.ErrInvalid
-		}
-		if _, ok := tok.(xml.StartElement); ok {
-			sawElement = true
-		}
-	}
-	if !sawElement {
-		return fs.ErrInvalid
-	}
-	return nil
 }

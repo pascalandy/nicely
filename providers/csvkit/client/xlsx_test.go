@@ -30,7 +30,7 @@ func liveFixtureBytes(t *testing.T, name string) []byte {
 	return b
 }
 
-func rebuildZIPWithTruncatedMember(t *testing.T, src []byte, target string) []byte {
+func rebuildZIP(t *testing.T, src []byte, transform func(name string, plain []byte) ([]byte, bool)) []byte {
 	t.Helper()
 	zr, err := zip.NewReader(bytes.NewReader(src), int64(len(src)))
 	if err != nil {
@@ -38,7 +38,6 @@ func rebuildZIPWithTruncatedMember(t *testing.T, src []byte, target string) []by
 	}
 	var out bytes.Buffer
 	zw := zip.NewWriter(&out)
-	found := false
 	for _, f := range zr.File {
 		rc, err := f.Open()
 		if err != nil {
@@ -49,25 +48,38 @@ func rebuildZIPWithTruncatedMember(t *testing.T, src []byte, target string) []by
 		if err != nil {
 			t.Fatal(err)
 		}
-		if f.Name == target {
-			found = true
-			plain = plain[:len(plain)/2]
+		updated, keep := transform(f.Name, plain)
+		if !keep {
+			continue
 		}
 		w, err := zw.Create(f.Name)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := w.Write(plain); err != nil {
+		if _, err := w.Write(updated); err != nil {
 			t.Fatal(err)
 		}
 	}
 	if err := zw.Close(); err != nil {
 		t.Fatal(err)
 	}
+	return out.Bytes()
+}
+
+func rebuildZIPWithTruncatedMember(t *testing.T, src []byte, target string) []byte {
+	t.Helper()
+	found := false
+	out := rebuildZIP(t, src, func(name string, plain []byte) ([]byte, bool) {
+		if name == target {
+			found = true
+			return plain[:len(plain)/2], true
+		}
+		return plain, true
+	})
 	if !found {
 		t.Fatalf("member %q not found", target)
 	}
-	return out.Bytes()
+	return out
 }
 
 func TestVerifyXLSXValidFixtures(t *testing.T) {

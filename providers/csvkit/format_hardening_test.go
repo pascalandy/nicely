@@ -34,7 +34,7 @@ func liveFixture(t *testing.T, name string) []byte {
 	return b
 }
 
-func truncateZIPMember(t *testing.T, src []byte, target string) []byte {
+func rebuildZIP(t *testing.T, src []byte, transform func(name string, plain []byte) ([]byte, bool)) []byte {
 	t.Helper()
 	zr, err := zip.NewReader(bytes.NewReader(src), int64(len(src)))
 	if err != nil {
@@ -52,14 +52,15 @@ func truncateZIPMember(t *testing.T, src []byte, target string) []byte {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if f.Name == target {
-			plain = plain[:len(plain)/2]
+		updated, keep := transform(f.Name, plain)
+		if !keep {
+			continue
 		}
 		w, err := zw.Create(f.Name)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := w.Write(plain); err != nil {
+		if _, err := w.Write(updated); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -67,6 +68,16 @@ func truncateZIPMember(t *testing.T, src []byte, target string) []byte {
 		t.Fatal(err)
 	}
 	return out.Bytes()
+}
+
+func truncateZIPMember(t *testing.T, src []byte, target string) []byte {
+	t.Helper()
+	return rebuildZIP(t, src, func(name string, plain []byte) ([]byte, bool) {
+		if name == target {
+			return plain[:len(plain)/2], true
+		}
+		return plain, true
+	})
 }
 
 func TestExportIntegrityCheck(t *testing.T) {
@@ -155,6 +166,30 @@ func TestXLSXValidationInHandlers(t *testing.T) {
 	for _, f := range zr.File {
 		mutations["xml-"+filepath.Base(f.Name)] = truncateZIPMember(t, book, f.Name)
 	}
+	mutations["omit-sheet2"] = rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+		return plain, name != "xl/worksheets/sheet2.xml"
+	})
+	mutations["omit-workbook-rels"] = rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+		return plain, name != "xl/_rels/workbook.xml.rels"
+	})
+	mutations["sheet1-extra-root"] = rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+		if name == "xl/worksheets/sheet1.xml" {
+			return append(append([]byte(nil), plain...), []byte("<extra/>")...), true
+		}
+		return plain, true
+	})
+	mutations["app-extra-root"] = rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+		if name == "docProps/app.xml" {
+			return append(append([]byte(nil), plain...), []byte("<extra/>")...), true
+		}
+		return plain, true
+	})
+	mutations["sheet1-trailing-text"] = rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+		if name == "xl/worksheets/sheet1.xml" {
+			return append(append([]byte(nil), plain...), []byte("junk")...), true
+		}
+		return plain, true
+	})
 
 	dest := filepath.Join(dir, "out.txt")
 	fake(t, "in2csv", `printf 'Sheet\n'`)
