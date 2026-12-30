@@ -36,21 +36,21 @@ modes = { dry_run = true }
 requires = { bins = ["cwebp", "dwebp"] }
 args = [{ name = "input", required = true, summary = "cwebp.input" }, { name = "output", required = true, summary = "cwebp.output" }]
 flags = [
-  { name = "quality", value = "number", type = "integer", summary = "cwebp.quality" },
+  { name = "quality", value = "number", type = "integer", minimum = 0, maximum = 100, default = 75, summary = "cwebp.quality" },
   { name = "lossless", summary = "cwebp.lossless" },
   { name = "crop", value = "value", type = "string", summary = "cwebp.crop" },
   { name = "resize", value = "value", type = "string", summary = "cwebp.resize" },
   { name = "no-alpha", summary = "cwebp.no-alpha" },
-  { name = "near-lossless", value = "number", type = "integer", summary = "cwebp.near-lossless" },
+  { name = "near-lossless", value = "number", type = "integer", minimum = 0, maximum = 100, summary = "cwebp.near-lossless" },
   { name = "blend", value = "value", type = "string", summary = "cwebp.blend" },
-  { name = "metadata", value = "value", type = "string", summary = "cwebp.metadata" },
+  { name = "metadata", value = "value", type = "string", values = ["none", "all", "exif", "icc", "xmp"], summary = "cwebp.metadata" },
   { name = "yuv", value = "value", type = "string", summary = "cwebp.yuv" },
   { name = "force", summary = "cwebp.force" },
 ]
 [commands.result.schema]
 type = "object"
 required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -70,7 +70,7 @@ args = [{ name = "input", required = true, summary = "cwebp.input" }]
 [commands.result.schema]
 type = "object"
 required = ["input", "bytes", "psnr"]
-properties = { input = { type = "string" }, bytes = { type = "integer" }, psnr = { type = "number" } }
+properties = { input = { type = "string" }, bytes = { type = "integer", minimum = 1 }, psnr = { type = "number" } }
 
 [[commands]]
 path = "cwebp dump"
@@ -86,7 +86,7 @@ flags = [
 [commands.result.schema]
 type = "object"
 required = ["input", "output", "bytes_written"]
-properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer" } }
+properties = { input = { type = "string" }, output = { type = "string" }, bytes_written = { type = "integer", minimum = 1 } }
 [commands.result.dry_run_schema]
 type = "object"
 required = ["dry_run", "input", "output", "pending_checks"]
@@ -102,11 +102,11 @@ summary = "cwebp.map"
 examples = ["ncly cwebp map sample.png 1"]
 effects = { user_writes = false, network = false, paid = false }
 requires = { bins = ["cwebp"] }
-args = [{ name = "input", required = true, summary = "cwebp.input" }, { name = "mode", required = true, summary = "cwebp.mode" }]
+args = [{ name = "input", required = true, summary = "cwebp.input" }, { name = "mode", required = true, type = "integer", minimum = 1, maximum = 6, summary = "cwebp.mode" }]
 [commands.result.schema]
 type = "object"
 required = ["input", "rows", "blocks"]
-properties = { input = { type = "string" }, rows = { type = "integer" }, blocks = { type = "string" } }
+properties = { input = { type = "string" }, rows = { type = "integer", minimum = 1 }, blocks = { type = "string", minLength = 1 } }
 
 [[commands]]
 path = "cwebp psnr"

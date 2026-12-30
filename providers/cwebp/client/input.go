@@ -16,7 +16,10 @@ import (
 	"github.com/pascalandy/nicely/sdk/platform"
 )
 
-var invalid = &InvalidError{errors.New("invalid encoder parameters")}
+var (
+	invalid    = &InvalidError{errors.New("invalid encoder parameters")}
+	blendColor = regexp.MustCompile("^[0-9a-fA-F]{6}$")
+)
 
 func numbers(value string, count int) ([]string, error) {
 	parts := strings.Split(value, ",")
@@ -77,7 +80,7 @@ func prepare(input string, f map[string]string) ([]string, error) {
 		args = append(args, "-noalpha")
 	}
 	if v := f["blend"]; v != "" {
-		if f["no-alpha"] == "true" || !regexp.MustCompile("^[0-9a-fA-F]{6}$").MatchString(v) {
+		if f["no-alpha"] == "true" || !blendColor.MatchString(v) {
 			return nil, invalid
 		}
 		args = append(args, "-blend_alpha", "0x"+v)
@@ -149,12 +152,27 @@ func checkWebP(r io.Reader) error {
 		if _, err := io.ReadFull(r, h[:8]); err != nil {
 			return err
 		}
-		length := int64(binary.LittleEndian.Uint32(h[4:]))
-		length += length % 2
-		if length+8 > size || string(h[:4]) == "ANIM" {
+		rawLen := int64(binary.LittleEndian.Uint32(h[4:]))
+		length := rawLen + rawLen%2
+		fourCC := string(h[:4])
+		if length+8 > size || fourCC == "ANIM" || fourCC == "ANMF" {
 			return errors.New("invalid still image chunk")
 		}
-		if string(h[:4]) == "VP8 " || string(h[:4]) == "VP8L" {
+		if fourCC == "VP8X" {
+			if rawLen != 10 {
+				return errors.New("invalid VP8X chunk")
+			}
+			var vp8x [10]byte
+			if _, err := io.ReadFull(r, vp8x[:]); err != nil {
+				return err
+			}
+			if vp8x[0]&0x02 != 0 {
+				return errors.New("animated WebP is not supported")
+			}
+			size -= 8 + length
+			continue
+		}
+		if fourCC == "VP8 " || fourCC == "VP8L" {
 			if seen || length < 6 {
 				return errors.New("invalid image payload")
 			}

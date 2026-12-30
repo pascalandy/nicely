@@ -48,7 +48,11 @@ func (c Client) run(ctx context.Context, call provider.Call, input string, args 
 
 // Write keeps both the WebP and planar dump private until verified.
 func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Result, error) {
-	args, err := prepare(r.Input, call.Flags)
+	var flags map[string]string
+	if !r.Dump {
+		flags = call.Flags
+	}
+	args, err := prepare(r.Input, flags)
 	if err != nil {
 		return Result{}, err
 	}
@@ -98,7 +102,13 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		if problem != nil {
 			return &WrapError{Outcome: *problem}
 		}
-		return decoded(ended, width, height)
+		if err := decoded(ended, width, height); err != nil {
+			return err
+		}
+		if shouldVerifyLossless(flags) {
+			return c.verifyLosslessPNG(ctx, call, r.Input, stage)
+		}
+		return nil
 	}, func(reader io.Reader) error {
 		if r.Dump {
 			return checkPGM(reader, width, height, alpha)

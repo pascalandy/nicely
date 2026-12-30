@@ -39,7 +39,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "d9df88dafe2965895f2b174e9b27702656e6c2fa0c73206319a96e0b31aa5e10"
               }
             }
           }
@@ -103,7 +104,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "9600027c1547f38cee2e0591cbeaa3461c07505134308ad64c3920a35166f9c2"
               }
             }
           }
@@ -125,7 +127,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "752f1de3a67578356018c73e094beeb1baaa94c2da1172f18e36f3b9be4ec038"
               }
             }
           }
@@ -148,7 +151,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "012aed0351d7cd6c6006ef173c4bdbb48d02128736ddeb71aabe60d9c1c4c4de"
               }
             }
           }
@@ -171,7 +175,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "004c575d8d3cbe60c9bffc1e382f96b6bac985df233fe3529ff74585c8ab6461"
               }
             }
           }
@@ -193,7 +198,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "1cc1a8ec0a12a6d3e8f3a313cd394f35c45919f562b62f5581b8d3f289425804"
               }
             }
           }
@@ -216,7 +222,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "ed723c767c07c641c41e7d8d0de7253170b17608f9edbd362b6eff03e34d04e0"
               }
             }
           }
@@ -239,7 +246,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "613075ade636b7957b96cceffd1cef0750542881c39002886dae712a215bf843"
               }
             }
           }
@@ -262,7 +270,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "7f587655670f1d940b4ead85af86383595bbf9506a20e04549c0c8c06a9678d9"
               }
             }
           }
@@ -285,7 +294,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "b58a7659b5e23a39a88ab224fe13a1ba68baa2b2ac55e564b25336ec2ec291dd"
               }
             }
           }
@@ -307,7 +317,8 @@
             "Files": {
               "old.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "592e2c243204218bbaaf8c9647a31ba131c8fb4a44326783e6d44f1785e2f1d5"
               }
             }
           }
@@ -396,7 +407,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "f2bd2b91747e0fb5ee2b43cbf40d01ec2bc8231b2fbd2d3e02218dbcc9a178b9"
               }
             }
           }
@@ -436,7 +448,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "152b3a2a7398ab7e42cbf37e2c9388704046055fdf4d1bfda026ae0586ef5f76"
               }
             }
           }
@@ -476,7 +489,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "2210602bd017499084eefebcdb4d4948d5ceb6bc378be354fc40d302bfcd4794"
               }
             }
           }
@@ -516,7 +530,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "76b62973dda575f5cc4c7ac9e548489508f9d9c77545bab8c8b52b50e612e42a"
               }
             }
           }
@@ -556,7 +571,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "f85f7f191ff2127282eaff29ac1f4e6adfa6d8a975091f0128be1a8b184eeeb6"
               }
             }
           }
@@ -596,7 +612,8 @@
             "Files": {
               "out.webp": {
                 "Exists": true,
-                "Prefix": "52494646"
+                "Prefix": "52494646",
+                "SHA256": "592e2c243204218bbaaf8c9647a31ba131c8fb4a44326783e6d44f1785e2f1d5"
               }
             }
           }
@@ -619,6 +636,90 @@
               }
             }
           }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-dry-occupied",
+          "Args": [
+            "encode",
+            "a.png",
+            "old.webp",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.webp": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-invalid-dry",
+          "Args": [
+            "encode",
+            "bad.bin",
+            "out.webp",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CWEBP_INVALID_MEDIA",
+            "Files": {
+              "out.webp": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-crop-invalid",
+          "Args": [
+            "encode",
+            "a.png",
+            "out.webp",
+            "--crop",
+            "0,0,999,999",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.webp": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "encode",
+          "ID": "encode-crop-invalid-dry",
+          "Args": [
+            "encode",
+            "a.png",
+            "out.webp",
+            "--crop",
+            "0,0,999,999",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "out.webp": {
+                "Exists": false
+              }
+            }
+          }
         }
       ]
     },
@@ -633,11 +734,11 @@
             "a.png",
             "--json"
           ],
-          "Expected": {
-            "Fields": {
-              "bytes": 1144,
-              "psnr": 36.21
-            }
+          "Expected": {},
+          "Equal": {
+            "input": "a.png",
+            "bytes": 1144,
+            "psnr": 36.21
           }
         },
         {
@@ -674,7 +775,8 @@
             "Files": {
               "planes.pgm": {
                 "Exists": true,
-                "Prefix": "50350a33322036300a3235350a"
+                "Prefix": "50350a33322036300a3235350a",
+                "SHA256": "3b5d5a869faeb4207e40a1733b74f9e1071c01a2cc692f9c1f55f6de1731dfd1"
               }
             }
           }
@@ -733,6 +835,50 @@
             "Exit": 2,
             "Code": "CWEBP_INVALID_MEDIA"
           }
+        },
+        {
+          "Job": "dump",
+          "ID": "dump-force",
+          "Args": [
+            "dump",
+            "a.png",
+            "old.webp",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "bytes_written": 1933
+            },
+            "Files": {
+              "old.webp": {
+                "Exists": true,
+                "Prefix": "50350a33322036300a3235350a",
+                "SHA256": "3b5d5a869faeb4207e40a1733b74f9e1071c01a2cc692f9c1f55f6de1731dfd1"
+              }
+            }
+          }
+        },
+        {
+          "Job": "dump",
+          "ID": "dump-dry-occupied",
+          "Args": [
+            "dump",
+            "a.png",
+            "old.webp",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "old.webp": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
         }
       ]
     },
@@ -748,10 +894,11 @@
             "1",
             "--json"
           ],
-          "Expected": {
-            "Fields": {
-              "rows": 2
-            }
+          "Expected": {},
+          "Equal": {
+            "input": "a.png",
+            "rows": 2,
+            "blocks": "++\n++"
           }
         },
         {
@@ -767,6 +914,20 @@
             "Exit": 2,
             "Code": "CWEBP_INVALID_MEDIA"
           }
+        },
+        {
+          "Job": "map",
+          "ID": "map-invalid-mode",
+          "Args": [
+            "map",
+            "a.png",
+            "7",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
         }
       ]
     },
@@ -781,10 +942,10 @@
             "a.png",
             "--json"
           ],
-          "Expected": {
-            "Fields": {
-              "total": 32.81
-            }
+          "Expected": {},
+          "Equal": {
+            "input": "a.png",
+            "total": 32.81
           }
         },
         {
@@ -813,10 +974,10 @@
             "a.png",
             "--json"
           ],
-          "Expected": {
-            "Fields": {
-              "total": 24.15
-            }
+          "Expected": {},
+          "Equal": {
+            "input": "a.png",
+            "total": 24.15
           }
         },
         {
@@ -845,10 +1006,10 @@
             "a.png",
             "--json"
           ],
-          "Expected": {
-            "Fields": {
-              "total": 37.71
-            }
+          "Expected": {},
+          "Equal": {
+            "input": "a.png",
+            "total": 37.71
           }
         },
         {

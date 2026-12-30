@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "be1b9ed170d296f8d0e4df858f3bb81bcaf35095"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "f987c295deeb49f2d1652bd9c633f72079c9964abbc5f3be6479757fd0397bef"
 
 [[jobs]]
@@ -11,9 +11,9 @@ class = "command"
 wave = 1
 command = "cwebp encode"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "1.6.0"
-evidence = "providers/cwebp/live.json:27"
+evidence = "live.json#encode"
 
 [[jobs]]
 id = "estimate"
@@ -23,9 +23,9 @@ class = "command"
 wave = 1
 command = "cwebp estimate"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "1.6.0"
-evidence = "providers/cwebp/live.json:629"
+evidence = "live.json#estimate"
 
 [[jobs]]
 id = "dump"
@@ -35,9 +35,9 @@ class = "command"
 wave = 1
 command = "cwebp dump"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "1.6.0"
-evidence = "providers/cwebp/live.json:662"
+evidence = "live.json#dump"
 
 [[jobs]]
 id = "map"
@@ -47,9 +47,9 @@ class = "command"
 wave = 1
 command = "cwebp map"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "1.6.0"
-evidence = "providers/cwebp/live.json:743"
+evidence = "live.json#map"
 
 [[jobs]]
 id = "psnr"
@@ -59,9 +59,9 @@ class = "command"
 wave = 1
 command = "cwebp psnr"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "1.6.0"
-evidence = "providers/cwebp/live.json:777"
+evidence = "live.json#psnr"
 
 [[jobs]]
 id = "ssim"
@@ -71,9 +71,9 @@ class = "command"
 wave = 1
 command = "cwebp ssim"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "1.6.0"
-evidence = "providers/cwebp/live.json:809"
+evidence = "live.json#ssim"
 
 [[jobs]]
 id = "lsim"
@@ -83,9 +83,9 @@ class = "command"
 wave = 1
 command = "cwebp lsim"
 status = "tested"
-owner = "codex"
+owner = "gemini-4-neon"
 tool_version = "1.6.0"
-evidence = "providers/cwebp/live.json:841"
+evidence = "live.json#lsim"
 
 [[jobs]]
 id = "show-help"

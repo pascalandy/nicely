@@ -16,6 +16,8 @@ import (
 var (
 	errMalformed  = errors.New("unexpected encoder report")
 	dimensionLine = regexp.MustCompile(`(?m)^Dimension: (\d+) x (\d+)(?: \(with alpha\))?$`)
+	estimateLine  = regexp.MustCompile(`^\d+ +\d+\.\d+$`)
+	metricLine    = regexp.MustCompile(`^([A-Z]+): B:\d+\.\d+ G:\d+\.\d+ R:\d+\.\d+ A:\d+\.\d+ +Total:(\d+\.\d+)$`)
 )
 
 func dimensions(log []byte) (int, int, error) {
@@ -94,7 +96,7 @@ func parse(log []byte, verb, mode string) (MeasureResult, error) {
 	var result MeasureResult
 	text := strings.TrimSpace(string(log))
 	if verb == "estimate" {
-		if !regexp.MustCompile(`^\d+ +\d+\.\d+$`).MatchString(text) {
+		if !estimateLine.MatchString(text) {
 			return result, errMalformed
 		}
 		if _, err := fmt.Sscan(text, &result.Bytes, &result.Total); err != nil || result.Bytes <= 0 {
@@ -122,7 +124,7 @@ func parse(log []byte, verb, mode string) (MeasureResult, error) {
 		return MeasureResult{Rows: rows, Blocks: strings.Join(blocks, "\n")}, nil
 	}
 	line := lines[len(lines)-1]
-	m := regexp.MustCompile(`^([A-Z]+): B:\d+\.\d+ G:\d+\.\d+ R:\d+\.\d+ A:\d+\.\d+ +Total:(\d+\.\d+)$`).FindStringSubmatch(line)
+	m := metricLine.FindStringSubmatch(line)
 	if len(m) != 3 || m[1] != strings.ToUpper(verb) {
 		return result, errMalformed
 	}
