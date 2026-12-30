@@ -20,10 +20,7 @@ func TestOutputUmask077(t *testing.T) {
 	t.Run("os-writefile-export", func(t *testing.T) {
 		c, r := fixture(t)
 		dir := filepath.Dir(c.Args[0])
-		src := filepath.Join(dir, "input.kdbx")
-		if err := os.WriteFile(src, []byte("kdbx"), 0o600); err != nil {
-			t.Fatal(err)
-		}
+		src := writeValidDB(t, filepath.Join(dir, "input.kdbx"))
 		if err := os.Chmod(src, 0o644); err != nil {
 			t.Fatal(err)
 		}
@@ -46,10 +43,7 @@ func TestOutputUmask077(t *testing.T) {
 	t.Run("wrapped-program-output", func(t *testing.T) {
 		c, r := fixture(t)
 		dir := filepath.Dir(c.Args[0])
-		src := filepath.Join(dir, "input.kdbx")
-		if err := os.WriteFile(src, []byte("kdbx"), 0o600); err != nil {
-			t.Fatal(err)
-		}
+		src := writeValidDB(t, filepath.Join(dir, "input.kdbx"))
 		if err := os.Chmod(src, 0o644); err != nil {
 			t.Fatal(err)
 		}
@@ -73,8 +67,9 @@ func TestOutputUmask077(t *testing.T) {
 func TestDiagnosticsOnExitZero(t *testing.T) {
 	t.Run("normal-warning-succeeds-without-leak", func(t *testing.T) {
 		c, r := fixture(t)
+		db := writeValidDB(t, filepath.Join(filepath.Dir(c.Args[0]), "base.kdbx"))
 		c.Path = "keepassxc show"
-		c.Args = []string{c.Flags["password-file"], "Test", "Title"}
+		c.Args = []string{db, "Test", "Title"}
 		fake(t, `printf 'Insert password to unlock\n' >&2; printf 'Test\n'`)
 		for _, jsonMode := range []bool{true, false} {
 			var buf bytes.Buffer
@@ -141,8 +136,9 @@ func TestTwoModeStdoutPurity(t *testing.T) {
 	}
 
 	readCall, _ := fixture(t)
+	readDB := writeValidDB(t, filepath.Join(filepath.Dir(readCall.Args[0]), "base.kdbx"))
 	readCall.Path = "keepassxc show"
-	readCall.Args = []string{readCall.Flags["password-file"], "Test", "Title"}
+	readCall.Args = []string{readDB, "Test", "Title"}
 	fake(t, `printf 'Test\n'`)
 	check("read", readCall, 0)
 
@@ -243,16 +239,17 @@ func TestAllErrorCodesBothModes(t *testing.T) {
 			script string
 			want   contract.Verdict
 		}{
-			{"unlock", "echo 'Invalid credentials were provided' >&2; exit 1", contract.Verdict{Lead: "KEEPASSXC_UNLOCK_FAILED", Exit: contract.ExitUsage}},
-			{"not-found", "echo 'Could not find entry with path' >&2; exit 1", contract.Verdict{Lead: "KEEPASSXC_NOT_FOUND", Exit: contract.ExitUsage}},
-			{"name-exists", "echo 'already exists' >&2; exit 1", contract.Verdict{Lead: "KEEPASSXC_NAME_EXISTS", Exit: contract.ExitUsage}},
+			{"unlock", "echo 'Error while reading the database: Invalid credentials were provided, please try again.' >&2; exit 1", contract.Verdict{Lead: "KEEPASSXC_UNLOCK_FAILED", Exit: contract.ExitUsage}},
+			{"not-found", "echo 'Could not find entry with path Missing.' >&2; exit 1", contract.Verdict{Lead: "KEEPASSXC_NOT_FOUND", Exit: contract.ExitUsage}},
+			{"name-exists", "echo 'Group Group already exists!' >&2; exit 1", contract.Verdict{Lead: "KEEPASSXC_NAME_EXISTS", Exit: contract.ExitUsage}},
 			{"runtime", "echo 'unexpected failure' >&2; exit 1", contract.Verdict{Lead: contract.Runtime, Exit: 1}},
 		}
 		for _, tc := range cases {
 			t.Run(tc.name, func(t *testing.T) {
 				c, r := fixture(t)
+				db := writeValidDB(t, filepath.Join(filepath.Dir(c.Args[0]), "base.kdbx"))
 				c.Path = "keepassxc db-info"
-				c.Args = []string{c.Flags["password-file"]}
+				c.Args = []string{db}
 				fake(t, tc.script)
 				assertBothJSONModes(t, c, r, tc.want)
 			})
@@ -260,8 +257,9 @@ func TestAllErrorCodesBothModes(t *testing.T) {
 		t.Run("empty-attachment", func(t *testing.T) {
 			c, r := fixture(t)
 			out := c.Args[0]
+			db := writeValidDB(t, filepath.Join(filepath.Dir(out), "base.kdbx"))
 			c.Path = "keepassxc attachment-export"
-			c.Args = []string{c.Flags["password-file"], "Test", "zero", out}
+			c.Args = []string{db, "Test", "zero", out}
 			fake(t, `: > "$6"`)
 			assertBothJSONModes(t, c, r, contract.Verdict{Lead: "KEEPASSXC_EMPTY_ATTACHMENT", Exit: contract.ExitUsage})
 			if _, err := os.Stat(out); !os.IsNotExist(err) {

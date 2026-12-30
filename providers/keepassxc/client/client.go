@@ -120,10 +120,10 @@ func (c *Client) Prepare(file string) error {
 			return invalid
 		}
 	}
-	if c.job != "db-create" && c.job != "import" && truncated(c.args[0]) {
+	if c.job != "db-create" && c.job != "import" && invalidDatabase(c.args[0]) {
 		return invalid
 	}
-	if (c.job == "merge" || c.job == "merge-preview") && truncated(c.args[1]) {
+	if (c.job == "merge" || c.job == "merge-preview") && invalidDatabase(c.args[1]) {
 		return invalid
 	}
 	if c.job == "import" {
@@ -155,23 +155,96 @@ func (c *Client) Prepare(file string) error {
 	return nil
 }
 
-// These fragments come from the failure experiments in intake.toml and sources/{errors,attachment-runs}.txt.
+// These anchored shapes come from the failure experiments in intake.toml and sources/{errors,attachment-runs}.txt.
 var diagnostics = []struct {
-	pattern string
-	code    contract.Code
+	prefix, contains, suffix string
+	code                     contract.Code
 }{
-	{"Invalid credentials were provided", Unlock},
-	{"Could not find entry with path", Missing},
-	{"No results for that search term", Missing},
-	{"Failed to read database file", contract.UsageInvalid},
-	{"Error while reading the database:", contract.UsageInvalid},
-	{"not found.", Missing},
-	{"Could not find group with path", Missing},
-	{"Could not find attachment with name", Missing},
-	{"unknown attribute", Missing},
-	{"has no TOTP set up", Missing},
-	{"already exists", Collision},
-	{"Could not create entry with path", Collision},
+	{prefix: "Error while reading the database: Invalid credentials were provided", code: Unlock},
+	{prefix: "Error while reading the database: Failed to read database file", code: contract.UsageInvalid},
+	{prefix: "Error while reading the database:", code: contract.UsageInvalid},
+	{prefix: "Could not find entry with path ", code: Missing},
+	{prefix: "No results for that search term", code: Missing},
+	{prefix: "Could not find group with path ", code: Missing},
+	{prefix: "Could not find attachment with name ", code: Missing},
+	{prefix: "ERROR: unknown attribute ", code: Missing},
+	{prefix: "Entry with path ", suffix: " has no TOTP set up.", code: Missing},
+	{prefix: "Group ", suffix: " not found.", code: Missing},
+	{prefix: "Entry ", suffix: " not found.", code: Missing},
+	{prefix: "Could not create entry with path ", code: Collision},
+	{prefix: "Group ", suffix: " already exists!", code: Collision},
+	{prefix: "Attachment ", contains: " already exists for entry ", code: Collision},
+}
+
+func classifyDiagnostic(stderr []byte, args []string) contract.Code {
+	for raw := range strings.SplitSeq(string(stderr), "\n") {
+		line := stripPrompts(raw, args)
+		if line == "" {
+			continue
+		}
+		for _, d := range diagnostics {
+			rest, ok := strings.CutPrefix(line, d.prefix)
+			if !ok {
+				continue
+			}
+			if d.suffix != "" && !strings.HasSuffix(rest, d.suffix) {
+				continue
+			}
+			if d.contains != "" && !strings.Contains(rest, d.contains) {
+				continue
+			}
+			return d.code
+		}
+	}
+	return contract.Runtime
+}
+
+func stripPrompts(line string, args []string) string {
+	for {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			return ""
+		}
+		if rest, ok := strings.CutPrefix(line, "Enter password to encrypt database (optional):"); ok {
+			line = rest
+			continue
+		}
+		if rest, ok := strings.CutPrefix(line, "Repeat password:"); ok {
+			line = rest
+			continue
+		}
+		var rest string
+		var ok bool
+		if rest, ok = strings.CutPrefix(line, "Enter password to unlock "); !ok {
+			rest, ok = strings.CutPrefix(line, "Insert password to unlock ")
+		}
+		if !ok {
+			return line
+		}
+		if next, stripped := cutArgPrompt(rest, args); stripped {
+			line = next
+			continue
+		}
+		if strings.HasSuffix(line, ":") {
+			return ""
+		}
+		return line
+	}
+}
+
+func cutArgPrompt(rest string, args []string) (string, bool) {
+	best := -1
+	for _, arg := range args {
+		for _, cand := range []string{arg, strings.TrimPrefix(arg, "./")} {
+			if cand != "" && len(cand) > best && strings.HasPrefix(rest, cand+":") {
+				best = len(cand)
+			}
+		}
+	}
+	if best < 0 {
+		return "", false
+	}
+	return rest[best+1:], true
 }
 
 // wrap.Run closes stdin. Only runner receives the finite password lines.
@@ -184,12 +257,7 @@ func (c *Client) run(input string, args ...string) ([]byte, error) {
 		return nil, broken
 	}
 	if r.Exit != 0 {
-		for _, d := range diagnostics {
-			if strings.Contains(string(diag.Bytes()), d.pattern) {
-				return nil, Failure{d.code}
-			}
-		}
-		return nil, broken
+		return nil, Failure{classifyDiagnostic(diag.Bytes(), args)}
 	}
 	return out.Bytes(), nil
 }

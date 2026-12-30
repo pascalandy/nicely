@@ -3,6 +3,7 @@ package keepassxc
 import (
 	"bytes"
 	"context"
+	"encoding/binary"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -15,6 +16,31 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
+
+func validKDBX3() []byte {
+	var b bytes.Buffer
+	b.WriteString("\x03\xd9\xa2\x9a\x67\xfb\x4b\xb5\x01\x00\x03\x00")
+	field := func(id byte, data []byte) {
+		b.WriteByte(id)
+		_ = binary.Write(&b, binary.LittleEndian, uint16(len(data)))
+		b.Write(data)
+	}
+	field(2, []byte{0x31, 0xc1, 0xf2, 0xe6, 0xbf, 0x71, 0x43, 0x50, 0xbe, 0x58, 0x05, 0x21, 0x6a, 0xfc, 0x5a, 0xff})
+	field(3, []byte{1, 0, 0, 0})
+	field(4, make([]byte, 32))
+	field(7, make([]byte, 16))
+	field(0, []byte("\r\n\r\n"))
+	b.Write(make([]byte, 16))
+	return b.Bytes()
+}
+
+func writeValidDB(t *testing.T, path string) string {
+	t.Helper()
+	if err := os.WriteFile(path, validKDBX3(), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
 
 func TestProvider(t *testing.T) {
 	if err := provider.Check(Provider); err != nil {
@@ -66,25 +92,27 @@ func TestRefusals(t *testing.T) {
 	c.Args[0] = dir + "/gone/../new"
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, dir)
 	c.Path = "keepassxc db-info"
-	c.Args[0] = c.Flags["password-file"]
+	c.Args[0] = writeValidDB(t, filepath.Join(dir, "base.kdbx"))
 	for diagnostic, want := range map[string]contract.Verdict{
-		"Invalid credentials were provided":               {Lead: "KEEPASSXC_UNLOCK_FAILED", Exit: 2},
-		"Could not find entry with path":                  {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
-		"No results for that search term":                 {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
-		"Failed to read database file":                    {Lead: "USAGE_INVALID", Exit: 2},
-		"Error while reading the database: No root group": {Lead: "USAGE_INVALID", Exit: 2},
-		"Group G not found.":                              {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
-		"Could not find group with path":                  {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
-		"Could not find attachment with name":             {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
-		"unknown attribute":                               {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
-		"has no TOTP set up":                              {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
-		"already exists":                                  {Lead: "KEEPASSXC_NAME_EXISTS", Exit: 2},
-		"Could not create entry with path":                {Lead: "KEEPASSXC_NAME_EXISTS", Exit: 2},
-		"unknown":                                         {Lead: contract.Runtime, Exit: 1},
+		"Error while reading the database: Invalid credentials were provided, please try again.": {Lead: "KEEPASSXC_UNLOCK_FAILED", Exit: 2},
+		"Could not find entry with path Missing.":                                                {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
+		"No results for that search term.":                                                       {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
+		"Error while reading the database: Failed to read database file.":                        {Lead: "USAGE_INVALID", Exit: 2},
+		"Error while reading the database: No root group":                                        {Lead: "USAGE_INVALID", Exit: 2},
+		"Group G not found.":                             {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
+		"Entry E not found.":                             {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
+		"Could not find group with path Nope.":           {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
+		"Could not find attachment with name nope.":      {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
+		"ERROR: unknown attribute Nope.":                 {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
+		"Entry with path Test has no TOTP set up.":       {Lead: "KEEPASSXC_NOT_FOUND", Exit: 2},
+		"Group Group already exists!":                    {Lead: "KEEPASSXC_NAME_EXISTS", Exit: 2},
+		"Attachment note already exists for entry Test.": {Lead: "KEEPASSXC_NAME_EXISTS", Exit: 2},
+		"Could not create entry with path Test.":         {Lead: "KEEPASSXC_NAME_EXISTS", Exit: 2},
+		"unknown":                                        {Lead: contract.Runtime, Exit: 1},
 	} {
 		fake(t, "echo '"+diagnostic+"' >&2; exit 1")
 		if got := r.Decide(handle(t.Context(), c)); got != want {
-			t.Fatalf("%+v want %+v", got, want)
+			t.Fatalf("%q: %+v want %+v", diagnostic, got, want)
 		}
 	}
 }

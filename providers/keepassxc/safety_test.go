@@ -60,8 +60,9 @@ func TestBadInputs(t *testing.T) {
 func TestBinaryAttachment(t *testing.T) {
 	c, r := fixture(t)
 	out := c.Args[0]
+	db := writeValidDB(t, filepath.Join(filepath.Dir(out), "base.kdbx"))
 	c.Path = "keepassxc attachment-export"
-	c.Args = []string{c.Flags["password-file"], "e", "n", out}
+	c.Args = []string{db, "e", "n", out}
 	fake(t, `[ "$2" = -- ] || exit 1; : > "$6"`)
 	if got := r.Decide(handle(t.Context(), c)); got.Lead != "KEEPASSXC_EMPTY_ATTACHMENT" || got.Exit != 2 {
 		t.Fatal(got)
@@ -81,8 +82,9 @@ func TestInvalidCreationPaths(t *testing.T) {
 			t.Run(job+path, func(t *testing.T) {
 				c, _ := fixture(t)
 				fake(t, "exit 99")
+				db := writeValidDB(t, filepath.Join(filepath.Dir(c.Args[0]), "base.kdbx"))
 				c.Path = "keepassxc " + job
-				c.Args = []string{c.Flags["password-file"], path, c.Args[0]}
+				c.Args = []string{db, path, c.Args[0]}
 				providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: 2}, filepath.Dir(c.Args[2]))
 			})
 		}
