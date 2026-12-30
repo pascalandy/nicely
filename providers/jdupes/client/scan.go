@@ -8,6 +8,7 @@ import (
 	"errors"
 	"math"
 	"os"
+	"path/filepath"
 	"strings"
 	"syscall"
 	"unicode/utf8"
@@ -19,12 +20,14 @@ import (
 )
 
 type Client struct {
-	Manifest  []byte
-	Folders   []string
-	Recursive bool
-	Options   []string
-	Seed      []byte
-	Files     map[string]os.FileInfo
+	Manifest   []byte
+	Folders    []string
+	Recursive  bool
+	Options    []string
+	MinSize    int64
+	Extensions []string
+	Seed       []byte
+	Files      map[string]os.FileInfo
 }
 type Failure struct{ Outcome contract.Outcome }
 
@@ -119,7 +122,7 @@ func (c Client) read(ctx context.Context, call provider.Call, opts ...string) ([
 		return nil, errResult
 	}
 	// jdupes -qu0 prints "No duplicates found.\n" when no eligible files remain (empty folder, 0-byte only, or filtered out).
-	if string(end.Stdout) == "No duplicates found.\n" && (opts[0] != "-u" || len(c.Files) == 0 || len(c.Options) > 0) {
+	if string(end.Stdout) == "No duplicates found.\n" && (opts[0] != "-u" || !c.hasEligibleFiles()) {
 		return nil, nil
 	}
 	body, ok := bytes.CutSuffix(end.Stdout, []byte{0, '\n'})
@@ -230,4 +233,50 @@ func (c Client) Unique(ctx context.Context, call provider.Call) ([]string, error
 		}
 	}
 	return paths, nil
+}
+
+func (c Client) hasEligibleFiles() bool {
+	for path, info := range c.Files {
+		if c.MinSize > 0 && info.Size() < c.MinSize {
+			continue
+		}
+		if len(c.Extensions) > 0 && !matchesExtension(path, c.Extensions) {
+			continue
+		}
+		return true
+	}
+	return false
+}
+
+func matchesExtension(path string, exts []string) bool {
+	ext := filepath.Ext(path)
+	if len(ext) <= 1 {
+		return false
+	}
+	ext = ext[1:]
+	for _, want := range exts {
+		if asciiEqualFold(ext, want) {
+			return true
+		}
+	}
+	return false
+}
+
+func asciiEqualFold(a, b string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range len(a) {
+		ca, cb := a[i], b[i]
+		if ca >= 'A' && ca <= 'Z' {
+			ca += 'a' - 'A'
+		}
+		if cb >= 'A' && cb <= 'Z' {
+			cb += 'a' - 'A'
+		}
+		if ca != cb {
+			return false
+		}
+	}
+	return true
 }

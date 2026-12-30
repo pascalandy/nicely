@@ -168,13 +168,16 @@ func TestForceReplaceConflictReturnsRuntime(t *testing.T) {
 
 func TestUniqueEmptyAndFilteredEmpty(t *testing.T) {
 	fixture(t)
-	if err := os.Mkdir("empty", 0o700); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Mkdir("zero", 0o700); err != nil {
-		t.Fatal(err)
+	for _, dir := range []string{"empty", "zero", "mixed", "upper", "combo"} {
+		if err := os.Mkdir(dir, 0o700); err != nil {
+			t.Fatal(err)
+		}
 	}
 	file(t, "zero/empty.txt", "")
+	file(t, "mixed/c.txt", "hi")
+	file(t, "upper/C.TXT", "hi")
+	file(t, "combo/big.bin", "123456")
+	file(t, "combo/small.txt", "1")
 	fake(t, "echo 'No duplicates found.'")
 
 	for _, tc := range []struct {
@@ -185,8 +188,8 @@ func TestUniqueEmptyAndFilteredEmpty(t *testing.T) {
 		{"empty dir", "empty", nil},
 		{"only zero-byte file", "zero", nil},
 		{"filtered by min-size", "tree", map[string]string{"min-size": "99999"}},
-		{"filtered by extension", "tree", map[string]string{"extension": "zzz"}},
-		{"filtered by one-file-system", "tree", map[string]string{"one-file-system": "true"}},
+		{"filtered by extension", "mixed", map[string]string{"extension": "zzz"}},
+		{"filtered by min-size and extension", "combo", map[string]string{"min-size": "5", "extension": "txt"}},
 	} {
 		call := invocation(t, "unique", tc.dir)
 		for k, v := range tc.flags {
@@ -208,15 +211,35 @@ func TestUniqueEmptyAndFilteredEmpty(t *testing.T) {
 		}
 	}
 
-	// Nonempty unfiltered directory receiving "No duplicates found." must still fail as RUNTIME.
-	call := invocation(t, "unique", "tree")
-	var stdout bytes.Buffer
-	call.Stdout = &stdout
-	out := handle(t.Context(), call)
-	if got := registry(t).Decide(out); got.Lead != contract.Runtime || got.Exit != 1 {
-		t.Fatalf("unfiltered nonempty unique fallback: got %+v", got)
-	}
-	if stdout.Len() != 0 {
-		t.Fatalf("unfiltered nonempty unique fallback leaked stdout %q", stdout.String())
+	// Any eligible file remaining must reject "No duplicates found." as RUNTIME in plain and JSON modes.
+	for _, tc := range []struct {
+		name  string
+		dir   string
+		flags map[string]string
+	}{
+		{"no options", "tree", nil},
+		{"min-size eligible", "tree", map[string]string{"min-size": "1"}},
+		{"extension txt vs c.txt", "mixed", map[string]string{"extension": "txt"}},
+		{"extension TXT vs c.txt", "mixed", map[string]string{"extension": "TXT"}},
+		{"extension txt vs C.TXT", "upper", map[string]string{"extension": "txt"}},
+		{"extension TXT vs C.TXT", "upper", map[string]string{"extension": "TXT"}},
+		{"one-file-system eligible", "tree", map[string]string{"one-file-system": "true"}},
+	} {
+		for _, jsonMode := range []bool{false, true} {
+			call := invocation(t, "unique", tc.dir)
+			call.JSON = jsonMode
+			for k, v := range tc.flags {
+				call.Flags[k] = v
+			}
+			var stdout bytes.Buffer
+			call.Stdout = &stdout
+			out := handle(t.Context(), call)
+			if got := registry(t).Decide(out); got.Lead != contract.Runtime || got.Exit != 1 {
+				t.Fatalf("%s json=%t: got %+v", tc.name, jsonMode, got)
+			}
+			if stdout.Len() != 0 {
+				t.Fatalf("%s json=%t: leaked stdout %q", tc.name, jsonMode, stdout.String())
+			}
+		}
 	}
 }

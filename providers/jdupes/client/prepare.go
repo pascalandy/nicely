@@ -27,12 +27,14 @@ func (c *Client) Check(ctx context.Context, call provider.Call) error {
 		if err != nil || n <= 0 {
 			return ErrMinimum
 		}
+		c.MinSize = n
 		c.Options = append(c.Options, "-X", "size+=:"+strconv.FormatInt(n, 10))
 	}
 	if ext, ok := call.Flags["extension"]; ok {
 		if !validExtensions(ext) {
 			return ErrExtension
 		}
+		c.Extensions = strings.Split(ext, ",")
 		c.Options = append(c.Options, "-X", "onlyext:"+ext)
 	}
 	if call.Flags["one-file-system"] == "true" {
