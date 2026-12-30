@@ -73,3 +73,37 @@ statement = "Rebuilding foreign keys can lose triggers. Probe views and virtual 
 source = "sources/effects.txt"
 revision = "4.4"
 read = "35 dependency trials, unused columns, user triggers, pre-existing failures, constraint indexes and every write command with count triggers where applicable"
+
+[[experiments]]
+command = "PYTHONPATH=<dir-with-shadow-sqlite_utils.py> sqlite-utils --version"
+result = "RuntimeError from shadowed sqlite_utils.py; sqlite-utils inherits Python environment variables when not isolated."
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale formatting and Click/Python error messages."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONUTF8"
+effect = "Forces UTF-8 mode in Python I/O independently of LC_ALL=C."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONNOUSERSITE"
+effect = "Prevents user site-packages modules or plugins from altering sqlite-utils."
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONPATH"
+effect = "Prepends directories to Python sys.path and can shadow sqlite_utils."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONWARNINGS"
+effect = "Emits Python warning lines on stderr that can clutter diagnostics."
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONINSPECT"
+effect = "Enters an interactive Python prompt after script completion."
+handling = "strip"

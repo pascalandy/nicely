@@ -59,7 +59,7 @@ args = [
 ]
 flags = [
   { name = "param", variadic = true, value = "text", summary = "sqliteutils.flag.param" },
-  { name = "format", value = "text", summary = "sqliteutils.flag.format" },
+  { name = "format", value = "text", values = ["json", "csv", "tsv", "nl", "table"], summary = "sqliteutils.flag.format" },
 ]
 
 [commands.result.schema]
@@ -129,7 +129,7 @@ args = [
 ]
 
 flags = [
-  { name = "format", value = "text", summary = "sqliteutils.flag.format" },
+  { name = "format", value = "text", values = ["json", "csv", "tsv", "nl", "table"], summary = "sqliteutils.flag.format" },
   { name = "param", variadic = true, value = "text", summary = "sqliteutils.flag.param" },
   { name = "file", value = "text", variadic = true, summary = "sqliteutils.flag.file" },
 ]
@@ -203,6 +203,10 @@ flags = [
   { name = "nl", summary = "sqliteutils.flag.nl" },
   { name = "force", summary = "sqliteutils.force" },
 ]
+flag_groups = [
+  { flags = ["csv", "tsv", "nl"], max = 1 },
+  { flags = ["ignore", "replace"], max = 1 },
+]
 
 [commands.result.schema]
 type = "object"
@@ -258,6 +262,9 @@ flags = [
   { name = "nl", summary = "sqliteutils.flag.nl" },
   { name = "pk", value = "text", summary = "sqliteutils.flag.pk" },
   { name = "force", summary = "sqliteutils.force" },
+]
+flag_groups = [
+  { flags = ["csv", "tsv", "nl"], max = 1 },
 ]
 
 [commands.result.schema]
@@ -356,6 +363,9 @@ flags = [
   { name = "nl", summary = "sqliteutils.flag.nl" },
   { name = "force", summary = "sqliteutils.force" },
 ]
+flag_groups = [
+  { flags = ["csv", "tsv", "nl"], max = 1 },
+]
 
 [commands.result.schema]
 type = "object"
@@ -397,9 +407,9 @@ args = [
 ]
 
 flags = [
-  { name = "format", value = "text", summary = "sqliteutils.flag.format" },
-  { name = "offset", value = "text", summary = "sqliteutils.flag.offset" },
-  { name = "limit", value = "text", summary = "sqliteutils.flag.limit" },
+  { name = "format", value = "text", values = ["json", "csv", "tsv", "nl", "table"], summary = "sqliteutils.flag.format" },
+  { name = "offset", value = "number", type = "integer", minimum = 0, summary = "sqliteutils.flag.offset" },
+  { name = "limit", value = "number", type = "integer", minimum = 0, summary = "sqliteutils.flag.limit" },
   { name = "column", value = "text", variadic = true, summary = "sqliteutils.flag.column" },
 ]
 
@@ -1359,9 +1369,9 @@ args = [
 ]
 
 flags = [
-  { name = "format", value = "text", summary = "sqliteutils.flag.format" },
-  { name = "offset", value = "text", summary = "sqliteutils.flag.offset" },
-  { name = "limit", value = "text", summary = "sqliteutils.flag.limit" },
+  { name = "format", value = "text", values = ["json", "csv", "tsv", "nl", "table"], summary = "sqliteutils.flag.format" },
+  { name = "offset", value = "number", type = "integer", minimum = 0, summary = "sqliteutils.flag.offset" },
+  { name = "limit", value = "number", type = "integer", minimum = 0, summary = "sqliteutils.flag.limit" },
   { name = "column", value = "text", variadic = true, summary = "sqliteutils.flag.column" },
 ]
 

@@ -67,7 +67,7 @@ func (r Request) run(ctx context.Context, job string) (Result, error) {
 	for key, values := range call.Lists {
 		call.Lists[key] = slices.Clone(values)
 	}
-	s := session{ctx: ctx, call: call, job: job, program: wrap.Program{Name: "sqlite-utils", Manifest: r.Manifest, Timeout: 45 * time.Second, OutputLimit: 8000000, Env: map[string]string{"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONNOUSERSITE": "1"}}}
+	s := session{ctx: ctx, call: call, job: job, program: wrap.Program{Name: "sqlite-utils", Manifest: r.Manifest, Timeout: 45 * time.Second, OutputLimit: 8000000, Env: map[string]string{"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONNOUSERSITE": "1", "PYTHONPATH": "", "PYTHONWARNINGS": "", "PYTHONINSPECT": ""}}}
 	switch s.job {
 	case "query", "memory", "rows", "tables", "views", "schema", "indexes", "triggers", "analyze-tables", "search", "dump":
 	default:

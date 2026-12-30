@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "754a201426b6dfaea94f72edf0b67daeae7453da75a48feb31a7791645b57aa0"
 
 [[jobs]]
@@ -12,8 +12,8 @@ wave = 1
 command = "sqliteutils query"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#query"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "execute"
@@ -24,8 +24,8 @@ wave = 1
 command = "sqliteutils execute"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#execute"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "memory"
@@ -36,8 +36,8 @@ wave = 1
 command = "sqliteutils memory"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#memory"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "save"
@@ -48,8 +48,8 @@ wave = 1
 command = "sqliteutils save"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#save"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "insert"
@@ -60,8 +60,8 @@ wave = 1
 command = "sqliteutils insert"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#insert"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "upsert"
@@ -72,8 +72,8 @@ wave = 1
 command = "sqliteutils upsert"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#upsert"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "insert-files"
@@ -84,8 +84,8 @@ wave = 1
 command = "sqliteutils insert-files"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#insert-files"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "bulk"
@@ -96,8 +96,8 @@ wave = 1
 command = "sqliteutils bulk"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#bulk"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "rows"
@@ -108,8 +108,8 @@ wave = 1
 command = "sqliteutils rows"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#rows"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "tables"
@@ -120,8 +120,8 @@ wave = 1
 command = "sqliteutils tables"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#tables"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "views"
@@ -132,8 +132,8 @@ wave = 1
 command = "sqliteutils views"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#views"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "schema"
@@ -144,8 +144,8 @@ wave = 1
 command = "sqliteutils schema"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#schema"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "indexes"
@@ -156,8 +156,8 @@ wave = 1
 command = "sqliteutils indexes"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#indexes"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "triggers"
@@ -168,8 +168,8 @@ wave = 1
 command = "sqliteutils triggers"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#triggers"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "analyze-tables"
@@ -180,8 +180,8 @@ wave = 1
 command = "sqliteutils analyze-tables"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#analyze-tables"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "create-database"
@@ -192,8 +192,8 @@ wave = 1
 command = "sqliteutils create-database"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#create-database"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "create-table"
@@ -204,8 +204,8 @@ wave = 1
 command = "sqliteutils create-table"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#create-table"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "create-view"
@@ -216,8 +216,8 @@ wave = 1
 command = "sqliteutils create-view"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#create-view"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "create-index"
@@ -228,8 +228,8 @@ wave = 1
 command = "sqliteutils create-index"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#create-index"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "transform"
@@ -240,8 +240,8 @@ wave = 1
 command = "sqliteutils transform"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#transform"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "extract"
@@ -252,8 +252,8 @@ wave = 1
 command = "sqliteutils extract"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#extract"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "add-column"
@@ -264,8 +264,8 @@ wave = 1
 command = "sqliteutils add-column"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#add-column"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "add-foreign-key"
@@ -276,8 +276,8 @@ wave = 1
 command = "sqliteutils add-foreign-key"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#add-foreign-key"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "add-foreign-keys"
@@ -288,8 +288,8 @@ wave = 1
 command = "sqliteutils add-foreign-keys"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#add-foreign-keys"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "index-foreign-keys"
@@ -300,8 +300,8 @@ wave = 1
 command = "sqliteutils index-foreign-keys"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#index-foreign-keys"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "rename-table"
@@ -312,8 +312,8 @@ wave = 1
 command = "sqliteutils rename-table"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#rename-table"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "duplicate"
@@ -324,8 +324,8 @@ wave = 1
 command = "sqliteutils duplicate"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#duplicate"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "drop-table"
@@ -336,8 +336,8 @@ wave = 1
 command = "sqliteutils drop-table"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#drop-table"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "drop-view"
@@ -348,8 +348,8 @@ wave = 1
 command = "sqliteutils drop-view"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#drop-view"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "drop-index"
@@ -360,8 +360,8 @@ wave = 1
 command = "sqliteutils drop-index"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#drop-index"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "enable-fts"
@@ -372,8 +372,8 @@ wave = 1
 command = "sqliteutils enable-fts"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#enable-fts"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "populate-fts"
@@ -384,8 +384,8 @@ wave = 1
 command = "sqliteutils populate-fts"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#populate-fts"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "rebuild-fts"
@@ -396,8 +396,8 @@ wave = 1
 command = "sqliteutils rebuild-fts"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#rebuild-fts"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "disable-fts"
@@ -408,8 +408,8 @@ wave = 1
 command = "sqliteutils disable-fts"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#disable-fts"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "search"
@@ -420,8 +420,8 @@ wave = 1
 command = "sqliteutils search"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#search"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "enable-counts"
@@ -432,8 +432,8 @@ wave = 1
 command = "sqliteutils enable-counts"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#enable-counts"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "reset-counts"
@@ -444,8 +444,8 @@ wave = 1
 command = "sqliteutils reset-counts"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#reset-counts"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "optimize"
@@ -456,8 +456,8 @@ wave = 1
 command = "sqliteutils optimize"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#optimize"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "analyze"
@@ -468,8 +468,8 @@ wave = 1
 command = "sqliteutils analyze"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#analyze"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "vacuum"
@@ -480,8 +480,8 @@ wave = 1
 command = "sqliteutils vacuum"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#vacuum"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "enable-wal"
@@ -492,8 +492,8 @@ wave = 1
 command = "sqliteutils enable-wal"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#enable-wal"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "disable-wal"
@@ -504,8 +504,8 @@ wave = 1
 command = "sqliteutils disable-wal"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#disable-wal"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "dump"
@@ -516,8 +516,8 @@ wave = 1
 command = "sqliteutils dump"
 status = "tested"
 tool_version = "4.4"
-evidence = "providers/sqliteutils/live.json"
-owner = "Codex"
+evidence = "live.json#dump"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "convert"

@@ -56,6 +56,18 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "id": 1,
+                "name": "Apple"
+              },
+              {
+                "id": 2,
+                "name": "Berry"
+              }
+            ]
           }
         }
       ]
@@ -78,6 +90,14 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "id": 1,
+                "name": "Apple"
+              }
+            ]
           }
         }
       ]
@@ -101,6 +121,9 @@
               "count": 2,
               "text_bytes": 24
             }
+          },
+          "Equal": {
+            "result": "id,name\n1,Apple\n2,Berry\n"
           }
         }
       ]
@@ -126,7 +149,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "f65cc1bb399193cc78607119c3b8b10e1f8b14b3ebe4e4f43aab6b6b0cbd84ad"
               }
             }
           }
@@ -178,6 +202,18 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "id": "1",
+                "name": "Apple"
+              },
+              {
+                "id": "2",
+                "name": "Berry"
+              }
+            ]
           }
         }
       ]
@@ -201,7 +237,8 @@
             "Files": {
               "new.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "f62c4b2420b2f180c1e2bb544480bc3e0cda877a2b2c85bd95aeb99619613069"
               }
             }
           }
@@ -257,7 +294,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3870f61b94ea618a9f0153cc85730d0c877e9329a90c38672df7ef1a5e064784"
               }
             }
           }
@@ -321,7 +359,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "570e09454bbe1363248e4c3d3d877022e0e68ef937e9bee6fdc3dd6018ffbefb"
               }
             }
           }
@@ -352,7 +391,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3870f61b94ea618a9f0153cc85730d0c877e9329a90c38672df7ef1a5e064784"
               }
             }
           }
@@ -383,7 +423,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3870f61b94ea618a9f0153cc85730d0c877e9329a90c38672df7ef1a5e064784"
               }
             }
           }
@@ -414,7 +455,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3870f61b94ea618a9f0153cc85730d0c877e9329a90c38672df7ef1a5e064784"
               }
             }
           }
@@ -444,7 +486,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "62d8b8fb08f1ffbd949cacb168c982adf1a3bcfd6c6652ddff94d10ad4015a38"
               }
             }
           }
@@ -508,7 +551,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "d44df6e92c6ca707a7542aa279e7b817fcf9f019cd13ac99f9cd2613f4e1c238"
               }
             }
           }
@@ -538,7 +582,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "e69f723aff75f341ece843714f01a27172fbe47814b8eb53b34450f0c70d1999"
               }
             }
           }
@@ -599,7 +644,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3870f61b94ea618a9f0153cc85730d0c877e9329a90c38672df7ef1a5e064784"
               }
             }
           }
@@ -653,6 +699,18 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "id": 1,
+                "name": "Apple"
+              },
+              {
+                "id": 2,
+                "name": "Berry"
+              }
+            ]
           }
         }
       ]
@@ -672,6 +730,19 @@
             "Fields": {
               "count": 3
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "table": "items"
+              },
+              {
+                "table": "parents"
+              },
+              {
+                "table": "children"
+              }
+            ]
           }
         }
       ]
@@ -691,6 +762,13 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "view": "fruits"
+              }
+            ]
           }
         }
       ]
@@ -710,6 +788,9 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "result": "CREATE TABLE \"items\" (\n   \"id\" INTEGER PRIMARY KEY,\n   \"name\" TEXT\n);\nCREATE TABLE \"parents\" (\n   \"id\" INTEGER PRIMARY KEY\n);\nCREATE TABLE \"children\" (\n   \"first\" INTEGER,\n   \"second\" INTEGER\n);\n"
           }
         }
       ]
@@ -729,6 +810,30 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "cid": 1,
+                "coll": "BINARY",
+                "desc": 0,
+                "index_name": "idx_items_name",
+                "key": 1,
+                "name": "name",
+                "seqno": 0,
+                "table": "items"
+              },
+              {
+                "cid": 0,
+                "coll": "BINARY",
+                "desc": 0,
+                "index_name": "sqlite_autoindex__counts_1",
+                "key": 1,
+                "name": "table",
+                "seqno": 0,
+                "table": "_counts"
+              }
+            ]
           }
         }
       ]
@@ -748,6 +853,40 @@
             "Fields": {
               "count": 6
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "name": "items_counts_insert",
+                "sql": "CREATE TRIGGER \"items_counts_insert\" AFTER INSERT ON \"items\"\nBEGIN\n    INSERT OR REPLACE INTO \"_counts\"\n    VALUES (\n        'items',\n        COALESCE(\n            (SELECT count FROM \"_counts\" WHERE \"table\" = 'items'),\n        0\n        ) + 1\n    );\nEND",
+                "table": "items"
+              },
+              {
+                "name": "items_counts_delete",
+                "sql": "CREATE TRIGGER \"items_counts_delete\" AFTER DELETE ON \"items\"\nBEGIN\n    INSERT OR REPLACE INTO \"_counts\"\n    VALUES (\n        'items',\n        COALESCE(\n            (SELECT count FROM \"_counts\" WHERE \"table\" = 'items'),\n        0\n        ) - 1\n    );\nEND",
+                "table": "items"
+              },
+              {
+                "name": "parents_counts_insert",
+                "sql": "CREATE TRIGGER \"parents_counts_insert\" AFTER INSERT ON \"parents\"\nBEGIN\n    INSERT OR REPLACE INTO \"_counts\"\n    VALUES (\n        'parents',\n        COALESCE(\n            (SELECT count FROM \"_counts\" WHERE \"table\" = 'parents'),\n        0\n        ) + 1\n    );\nEND",
+                "table": "parents"
+              },
+              {
+                "name": "parents_counts_delete",
+                "sql": "CREATE TRIGGER \"parents_counts_delete\" AFTER DELETE ON \"parents\"\nBEGIN\n    INSERT OR REPLACE INTO \"_counts\"\n    VALUES (\n        'parents',\n        COALESCE(\n            (SELECT count FROM \"_counts\" WHERE \"table\" = 'parents'),\n        0\n        ) - 1\n    );\nEND",
+                "table": "parents"
+              },
+              {
+                "name": "children_counts_insert",
+                "sql": "CREATE TRIGGER \"children_counts_insert\" AFTER INSERT ON \"children\"\nBEGIN\n    INSERT OR REPLACE INTO \"_counts\"\n    VALUES (\n        'children',\n        COALESCE(\n            (SELECT count FROM \"_counts\" WHERE \"table\" = 'children'),\n        0\n        ) + 1\n    );\nEND",
+                "table": "children"
+              },
+              {
+                "name": "children_counts_delete",
+                "sql": "CREATE TRIGGER \"children_counts_delete\" AFTER DELETE ON \"children\"\nBEGIN\n    INSERT OR REPLACE INTO \"_counts\"\n    VALUES (\n        'children',\n        COALESCE(\n            (SELECT count FROM \"_counts\" WHERE \"table\" = 'children'),\n        0\n        ) - 1\n    );\nEND",
+                "table": "children"
+              }
+            ]
           }
         }
       ]
@@ -768,6 +907,30 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "column": "id",
+                "least_common": null,
+                "most_common": null,
+                "num_blank": 0,
+                "num_distinct": 2,
+                "num_null": 0,
+                "table": "items",
+                "total_rows": 2
+              },
+              {
+                "column": "name",
+                "least_common": null,
+                "most_common": null,
+                "num_blank": 0,
+                "num_distinct": 2,
+                "num_null": 0,
+                "table": "items",
+                "total_rows": 2
+              }
+            ]
           }
         }
       ]
@@ -790,7 +953,8 @@
             "Files": {
               "new.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "6a2256e5a8817692280d0bb20780e3db04da5ce34c5f8cf72bdb5567b5e353cc"
               }
             }
           }
@@ -848,7 +1012,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "50160fbb77acef7c382d564724a3f30b6ff119599f83dcc3b1a16b549132f28e"
               }
             }
           }
@@ -917,7 +1082,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "440cb260a5b276c6186a0070e4ce0ac35f48fb9eb7045c77e86358946071a57b"
               }
             }
           }
@@ -945,7 +1111,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "50b94747927cdc815651d378ba4ff1ac713210fe58fbdd4ca0754161b3e38661"
               }
             }
           }
@@ -1002,7 +1169,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "82c2c53bfaedebc02bbfafebaa28bdf3480ce24c7317fb99af36df5b5e4ea91f"
               }
             }
           }
@@ -1061,7 +1229,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "11758dde31f921d7d30060cd0c93594389a3579e9dbad9169918a0f988f9e857"
               }
             }
           }
@@ -1122,7 +1291,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "307ddb42e7105e36474d616764d48acfa5483c9b83c480aa2d3537c7527e0b7f"
               }
             }
           }
@@ -1152,7 +1322,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "11758dde31f921d7d30060cd0c93594389a3579e9dbad9169918a0f988f9e857"
               }
             }
           }
@@ -1182,7 +1353,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "362d00c17bd89865db7ccdc1bdb8b04e3b2cc0165736f5cf7949cd727644096b"
               }
             }
           }
@@ -1213,7 +1385,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3f936ef44dcadf2c7f99263d9119e09309a03fa3d5b50624521da586df7be939"
               }
             }
           }
@@ -1241,7 +1414,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "bbb8f3b51e836d3d8017d710f3271cec38d51ae7c84b1816556f07aee2d246ce"
               }
             }
           }
@@ -1300,7 +1474,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "2ca0ce674ecf2ef070e6e840db6a2d2559b1e5c8d0f0fc541a74d3952f4a90cc"
               }
             }
           }
@@ -1361,7 +1536,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "0f84ed67c01b593fdf093f2947f2a3c3f047c6ab4d2e6c4681382545a1507042"
               }
             }
           }
@@ -1426,7 +1602,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "ebf167ebab6e1b5f3ac7af2a7c74634ff1512ec6aaf978b2619b292827ef5cf1"
               }
             }
           }
@@ -1487,7 +1664,8 @@
             "Files": {
               "fk.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "9a2409e9c5fbfce3b8066029c99c3efa2e2f6277da92ca28a2133d16ae9d9184"
               }
             }
           }
@@ -1542,7 +1720,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "507d29b7c61f349108830bd150b73f09461d9f7f203515ef73b9c9b6b15f7eac"
               }
             }
           }
@@ -1599,7 +1778,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "6d1b468d7763bea68fa260485397cb3139f045eb28bade81da7368dcb28cc774"
               }
             }
           }
@@ -1655,7 +1835,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "9a421e19e82fea7400f023de9277f1b2a793e7a3303ca1ede850d2e5d2d686e5"
               }
             }
           }
@@ -1710,7 +1891,8 @@
             "Files": {
               "meta.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "8a3a292af7a75351412942663aebb9a2ad2715337030d5f3ee991401bd218ad9"
               }
             }
           }
@@ -1766,7 +1948,8 @@
             "Files": {
               "meta.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "83638a12b4d0889e449be4221ee251859dfc07ba3c2b8fd5011350bb130fe686"
               }
             }
           }
@@ -1823,7 +2006,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "8d71aa66ce85c18b910e2c619e608f370a54a020fcf9c4c028cd7243fa49b59b"
               }
             }
           }
@@ -1880,7 +2064,8 @@
             "Files": {
               "fts.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "afad8ac4753ea0d30cdabf9a85d7b000488f9fd711e9b31a238699e854cfc840"
               }
             }
           }
@@ -1936,7 +2121,8 @@
             "Files": {
               "fts.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "c32ddbbf9375c9ac86d37e01062399116e02094c0fb6b3e564ae7a86f01de7f8"
               }
             }
           }
@@ -1991,7 +2177,8 @@
             "Files": {
               "fts.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "ad0f37d8b3187972196ac1487de1a2c06e0a35393f394d599cd74ab74f2c596f"
               }
             }
           }
@@ -2043,6 +2230,15 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "rows": [
+              {
+                "id": 1,
+                "name": "Apple",
+                "rowid": 1
+              }
+            ]
           }
         }
       ]
@@ -2066,7 +2262,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "a0e98a01176eafcf75ce4668b02e092157bb7aca827d1db10e19e664531230bb"
               }
             }
           }
@@ -2119,7 +2316,8 @@
             "Files": {
               "meta.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "975ace19b1a06bdd6390fe1112d6f4a992b06893137fb4fc682946647d7d94ae"
               }
             }
           }
@@ -2172,7 +2370,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "7e17a97744f66ae4f9dd2e99db8a764af08f718f8ac57950c8c5762c4607c23a"
               }
             }
           }
@@ -2225,7 +2424,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "6f7949ba731042ce180e83c6e7ac704ae4c71c6cf37dd86caf2233f5300ce5c2"
               }
             }
           }
@@ -2278,7 +2478,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "7e17a97744f66ae4f9dd2e99db8a764af08f718f8ac57950c8c5762c4607c23a"
               }
             }
           }
@@ -2331,7 +2532,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "f13deac0dbdfd800d7936bf75d248959de5d56767c8bc8966cd1e31855e15d1e"
               }
             }
           }
@@ -2384,7 +2586,8 @@
             "Files": {
               "wal.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "d0099d4a22d92f98f676554401d6cbdab50b2dd06aa2379d89ceedff52aff8db"
               }
             }
           }
@@ -2433,6 +2636,9 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "result": "BEGIN TRANSACTION;\nCREATE TABLE \"children\" (\n   \"first\" INTEGER,\n   \"second\" INTEGER\n);\nCREATE TABLE \"items\" (\n   \"id\" INTEGER PRIMARY KEY,\n   \"name\" TEXT\n);\nINSERT INTO \"items\" VALUES(1,'Apple');\nINSERT INTO \"items\" VALUES(2,'Berry');\nCREATE TABLE \"parents\" (\n   \"id\" INTEGER PRIMARY KEY\n);\nINSERT INTO \"parents\" VALUES(1);\nINSERT INTO \"parents\" VALUES(2);\nCOMMIT;\n"
           }
         }
       ]
@@ -2547,7 +2753,13 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "CONFIRMATION_REQUIRED"
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         }
       ]
@@ -2566,7 +2778,13 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "CONFIRMATION_REQUIRED"
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         }
       ]
@@ -2903,7 +3121,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "cf48ef39d4f3ad95232ad7c5de7b13be1bc47e4cd5a96d4ede21d36717bb5148"
               }
             }
           }
@@ -2933,7 +3152,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "355250bc84d143a5c0a8b54fbf3a668bc9e65d03ee6dc96737570486ba7c8106"
               }
             }
           }
@@ -2963,7 +3183,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "ad96d25f041188e05abee3e8272be4a248446e53dd648d25792f8d5eba083d6d"
               }
             }
           }
@@ -3024,7 +3245,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "8c4484c35b56064fd9a2a2e452bc3fb135e92c7636ac978c30d56c6192966c00"
               }
             }
           }
@@ -3056,7 +3278,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "ec013ffc134f3464919c38697948b9c1cf25d7fbf06ec00e73d76f832b93124c"
               }
             }
           }
@@ -3087,7 +3310,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "519ed8ef7caf6657371032b8301903bd0624cd3a30a9ff48b652885540c8f810"
               }
             }
           }
@@ -3117,7 +3341,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3870f61b94ea618a9f0153cc85730d0c877e9329a90c38672df7ef1a5e064784"
               }
             }
           }
@@ -3147,7 +3372,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3870f61b94ea618a9f0153cc85730d0c877e9329a90c38672df7ef1a5e064784"
               }
             }
           }
@@ -3177,7 +3403,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3870f61b94ea618a9f0153cc85730d0c877e9329a90c38672df7ef1a5e064784"
               }
             }
           }
@@ -3207,7 +3434,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "127edff6630c7f869ffdf0f62eb76b640286917b40da9f7ecd22268abf082742"
               }
             }
           }
@@ -3237,7 +3465,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "127edff6630c7f869ffdf0f62eb76b640286917b40da9f7ecd22268abf082742"
               }
             }
           }
@@ -3267,7 +3496,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "127edff6630c7f869ffdf0f62eb76b640286917b40da9f7ecd22268abf082742"
               }
             }
           }
@@ -3651,7 +3881,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "e148575216b18f46db4b3d3372bbdc5f591391c1e44adaf65e5e07f98b24cfec"
               }
             }
           }
@@ -4105,7 +4336,8 @@
             "Files": {
               "base.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3870f61b94ea618a9f0153cc85730d0c877e9329a90c38672df7ef1a5e064784"
               }
             }
           }
@@ -4741,7 +4973,8 @@
             "Files": {
               "index.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "0f732673cfb78ff83e371bdc733b48110ce594d51c81461518b139e9300a135d"
               }
             }
           }
@@ -4770,7 +5003,8 @@
             "Files": {
               "index.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "2c762a4b237e67d77374a9e5a9bc848993a8a8f161473eb0538db415c93df10e"
               }
             }
           }
@@ -4797,7 +5031,8 @@
             "Files": {
               "index.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "9e605f5e14c565ffcd82f9b5e020912c5f6a280bbef6b22e305958da69eb858a"
               }
             }
           }
@@ -4825,7 +5060,8 @@
             "Files": {
               "index.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "d8726633b9159472990d1ebd92521be22894bde8d0dd065264307a94dc2cbda5"
               }
             }
           }
@@ -4898,7 +5134,8 @@
             "Files": {
               "view.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "874509f613755360fcfc60bde7eaebc91809c170bfe7f6594f47629eb6300954"
               }
             }
           }
@@ -4946,7 +5183,8 @@
             "Files": {
               "view.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "e5c202a59e24ffdff4feb3cc91e1422415dd8d0dd74d1f5b4e6b2076f36322d0"
               }
             }
           }
@@ -5039,7 +5277,8 @@
             "Files": {
               "trigger.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "2a51ef72948544fda06240d4f80bf38ed363aadb8db7132578b70b2d53c82e85"
               }
             }
           }
@@ -5067,7 +5306,8 @@
             "Files": {
               "trigger.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "9182014296572508c6c5c1c0e6c532077fb7382782dff11acca6f35778aa4017"
               }
             }
           }
@@ -5118,7 +5358,8 @@
             "Files": {
               "foreign.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "cb4a65201361d496a675da2e043e9bcfe9ba56a458a61a5a95192222eda6cb2c"
               }
             }
           }
@@ -5147,7 +5388,8 @@
             "Files": {
               "foreign.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "8c759f411324cffe5c2a26aa495438b7bc404f3e3c3233b73e381f25b055c52a"
               }
             }
           }
@@ -5174,7 +5416,8 @@
             "Files": {
               "foreign.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "d510ea773d81d77f789cfe07bf2dad1cf3ac9fcb495b9074858c3ea5775e01af"
               }
             }
           }
@@ -5202,7 +5445,8 @@
             "Files": {
               "foreign.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "1198ebb39fefc91ff49deb23b313434f41aca154085c577c16059e2831e292e5"
               }
             }
           }
@@ -5253,7 +5497,8 @@
             "Files": {
               "unique.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "4eb9b2206aa3210686a3693d60f726d3f0107d0c29405e79aff04b7a549bccca"
               }
             }
           }
@@ -5282,7 +5527,8 @@
             "Files": {
               "unique.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "4296674f8cd4a0294afaf20239312f261a86b44f6aa3d32b7d2728735a59f53e"
               }
             }
           }
@@ -5309,7 +5555,8 @@
             "Files": {
               "unique.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "918c57ed45a59244c41bf075918090606099eb84c5a05fc72c56cb7600abe882"
               }
             }
           }
@@ -5337,7 +5584,8 @@
             "Files": {
               "unique.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "5a6af65a7c39141dbe3882db195aaced842fdcdcd9fd0813db0b5f450afb2f8c"
               }
             }
           }
@@ -5410,7 +5658,8 @@
             "Files": {
               "depfts.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "5e7536150841c1af0eaa87e4d619796880cc9f22d4d967bfdf7cf3f8753ebdb9"
               }
             }
           }
@@ -5524,7 +5773,8 @@
             "Files": {
               "incoming.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "650eced4ff0faf29949d30ce9907112e47d1d12ac65d6e3d85d7139a5b5d001f"
               }
             }
           }
@@ -5572,7 +5822,8 @@
             "Files": {
               "incoming.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "1a762fe97a8524ce8ab968e01a60815a31eabdd3e5a56ab2f6648d3dbb0de6c9"
               }
             }
           }
@@ -5601,7 +5852,8 @@
             "Files": {
               "unused.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "215a9c6d0be9143dc65cf7d63a61dffab3434faa6aaeaf19b774c33d6948f4ca"
               }
             }
           }
@@ -5630,7 +5882,8 @@
             "Files": {
               "unused.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "8e04de9ce8b0a98b8fadc90be9e44775ecc37c6b9f99b387b8738232b803c123"
               }
             }
           }
@@ -5659,7 +5912,8 @@
             "Files": {
               "unused.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "87e22c20703286dabb9711666b89428dbdfeed987bf15d635c300ec8e078a18f"
               }
             }
           }
@@ -5773,7 +6027,8 @@
             "Files": {
               "invalid.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "0bf97e9f0783dffccebc467557a7803f4369cc3bbbaf805635584970f4aa8513"
               }
             }
           }
@@ -5800,7 +6055,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3897f6e76bce1a994d9d386480a1d425fc40b1204e3f01a21913ffabfcfe5351"
               }
             }
           }
@@ -5826,7 +6082,8 @@
             "Files": {
               "new.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "f62c4b2420b2f180c1e2bb544480bc3e0cda877a2b2c85bd95aeb99619613069"
               }
             }
           }
@@ -5854,7 +6111,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "fd6076685921cc9669de6286de3d7506aaac9567e1671d22c13ecd59425e0dde"
               }
             }
           }
@@ -5882,7 +6140,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "3e13c6a1dc06018e2eb18a102a64d23893602984e7ee3a90f8ee403a9a8b979c"
               }
             }
           }
@@ -5910,7 +6169,8 @@
             "Files": {
               "files.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "4dc7efa4ec5eeb374188ca05bf0138e6e95c9dbb718ada749440c1ea3827fa26"
               }
             }
           }
@@ -5938,7 +6198,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "fd6076685921cc9669de6286de3d7506aaac9567e1671d22c13ecd59425e0dde"
               }
             }
           }
@@ -5963,7 +6224,8 @@
             "Files": {
               "new.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "6a2256e5a8817692280d0bb20780e3db04da5ce34c5f8cf72bdb5567b5e353cc"
               }
             }
           }
@@ -5994,7 +6256,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "5308c6366f63f01503f12b2d8d0486ebdac35e915ef34fd8efa738ca780d35d2"
               }
             }
           }
@@ -6022,7 +6285,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "202a89bd8c9c317a07cb66bb84159c1245b56bd391a6ae2ac6a3887a00b25241"
               }
             }
           }
@@ -6050,7 +6314,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "939859e49cf7b89e9363a4f78fd7db8b533bffa4ed48481ed40287f57a6840dd"
               }
             }
           }
@@ -6122,7 +6387,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "b9cc177e7739ce8571d35ed47d075e336988abdb458da120b88d590990447424"
               }
             }
           }
@@ -6198,7 +6464,8 @@
             "Files": {
               "countsfk.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "20c8403f343d7dfd0be081207c53844e75493eaaac58291562f257c2bc70925d"
               }
             }
           }
@@ -6226,7 +6493,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "76b9db2db7ab87db05fd20c5648cb136ffb3b9a04848e46c97d40775c9dd153f"
               }
             }
           }
@@ -6254,7 +6522,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "4ccd644b5dfec5b3cca0e83344beea6e05c191bcb55f44f3520b1fe0968b2169"
               }
             }
           }
@@ -6281,7 +6550,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "09031482a016a61b01bd8a57fa8be310769c0e81c377f85baff34b07aafe11e9"
               }
             }
           }
@@ -6308,7 +6578,8 @@
             "Files": {
               "countsmeta.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "8a3a292af7a75351412942663aebb9a2ad2715337030d5f3ee991401bd218ad9"
               }
             }
           }
@@ -6336,7 +6607,8 @@
             "Files": {
               "countsmeta.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "83638a12b4d0889e449be4221ee251859dfc07ba3c2b8fd5011350bb130fe686"
               }
             }
           }
@@ -6364,7 +6636,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "4ddc1dbeb5d3bcf8390debfc172d39bc6da0361c714ac34e8294c1e021c76d29"
               }
             }
           }
@@ -6392,7 +6665,8 @@
             "Files": {
               "countsfts.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "0802dd3ea83945f55a211403c044f5f5696b73293ca7b524406654e9a3edfb48"
               }
             }
           }
@@ -6419,7 +6693,8 @@
             "Files": {
               "countsfts.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "80be368d93c0d2a4b759113814d3f8f51a1f2c3be5d7e4483fb6e4dfc37e2467"
               }
             }
           }
@@ -6446,7 +6721,8 @@
             "Files": {
               "countsfts.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "1eacb03b3bdcf2add70e4b95e96d6c5d380ab1f502875bdde5ab12998377a8ac"
               }
             }
           }
@@ -6472,7 +6748,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "e6f8257274244275ce14e1b65500c654b16e72cf2af52c43ff99c43a23f0b9a5"
               }
             }
           }
@@ -6498,7 +6775,8 @@
             "Files": {
               "countsmeta.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "975ace19b1a06bdd6390fe1112d6f4a992b06893137fb4fc682946647d7d94ae"
               }
             }
           }
@@ -6524,7 +6802,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "42fa18918c6658d72ab52d17c6edce60a7e9bf1eff9ce2e361ad7632a359cd2e"
               }
             }
           }
@@ -6550,7 +6829,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "8fd34590997e6fbd62f0d5414b59531524cf83a0f798b890cb8f7e5527f2a42a"
               }
             }
           }
@@ -6576,7 +6856,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "42fa18918c6658d72ab52d17c6edce60a7e9bf1eff9ce2e361ad7632a359cd2e"
               }
             }
           }
@@ -6602,7 +6883,8 @@
             "Files": {
               "countsbase.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "e48c98d5b6afaea0fdd1f6aa788d13437a8a3f9752537dfdbf6c152174ed86a0"
               }
             }
           }
@@ -6628,7 +6910,8 @@
             "Files": {
               "countswal.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "ce9ddf8f4816ebd0ca19487f5c4f7c5712b3de3cc3c2b7dca9be3ef7f3293933"
               }
             }
           }
@@ -6764,7 +7047,8 @@
             "Files": {
               "gap.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "28beb0d234d28bce1bc09993b2c0a0b3a192c1b5356741cb289525f21fc9e30f"
               }
             }
           }
@@ -6790,7 +7074,8 @@
             "Files": {
               "gap.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "28beb0d234d28bce1bc09993b2c0a0b3a192c1b5356741cb289525f21fc9e30f"
               }
             }
           }
@@ -6819,7 +7104,8 @@
             "Files": {
               "gap.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "77ff3d0d1b86ea2391d3e1bade130a40d1b3a0b032c9527819ce1024f0fc90bf"
               }
             }
           }
@@ -6847,7 +7133,8 @@
             "Files": {
               "gap.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "837786673c5ca8bd20fc46f76c6cd00a094e2eb75b4ee640d81c51fc48c53bbe"
               }
             }
           }
@@ -6874,7 +7161,756 @@
             "Files": {
               "gap.db": {
                 "Exists": true,
-                "Prefix": "53514c69746520666f726d6174203300"
+                "Prefix": "53514c69746520666f726d6174203300",
+                "SHA256": "415e5424813ad9a3e58405477af6a22026ce29a913ec994d77822d7770441180"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "add-column-confirm",
+      "Assertions": [
+        {
+          "Job": "add-column",
+          "ID": "add-column-confirm",
+          "Args": [
+            "add-column",
+            "base.db",
+            "items",
+            "color",
+            "text",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "add-foreign-key-confirm",
+      "Assertions": [
+        {
+          "Job": "add-foreign-key",
+          "ID": "add-foreign-key-confirm",
+          "Args": [
+            "add-foreign-key",
+            "base.db",
+            "children",
+            "first",
+            "parents",
+            "id",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "add-foreign-keys-confirm",
+      "Assertions": [
+        {
+          "Job": "add-foreign-keys",
+          "ID": "add-foreign-keys-confirm",
+          "Args": [
+            "add-foreign-keys",
+            "base.db",
+            "children",
+            "first",
+            "parents",
+            "id",
+            "children",
+            "second",
+            "parents",
+            "id",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "analyze-confirm",
+      "Assertions": [
+        {
+          "Job": "analyze",
+          "ID": "analyze-confirm",
+          "Args": [
+            "analyze",
+            "base.db",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "bulk-confirm",
+      "Assertions": [
+        {
+          "Job": "bulk",
+          "ID": "bulk-confirm",
+          "Args": [
+            "bulk",
+            "base.db",
+            "insert into items values (:id,:name)",
+            "more.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "create-index-confirm",
+      "Assertions": [
+        {
+          "Job": "create-index",
+          "ID": "create-index-confirm",
+          "Args": [
+            "create-index",
+            "base.db",
+            "items",
+            "name",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "create-table-confirm",
+      "Assertions": [
+        {
+          "Job": "create-table",
+          "ID": "create-table-confirm",
+          "Args": [
+            "create-table",
+            "base.db",
+            "notes",
+            "id",
+            "integer",
+            "name",
+            "text",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "create-view-confirm",
+      "Assertions": [
+        {
+          "Job": "create-view",
+          "ID": "create-view-confirm",
+          "Args": [
+            "create-view",
+            "base.db",
+            "fruits",
+            "select * from items",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "disable-fts-confirm",
+      "Assertions": [
+        {
+          "Job": "disable-fts",
+          "ID": "disable-fts-confirm",
+          "Args": [
+            "disable-fts",
+            "fts.db",
+            "items",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "fts.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "disable-wal-confirm",
+      "Assertions": [
+        {
+          "Job": "disable-wal",
+          "ID": "disable-wal-confirm",
+          "Args": [
+            "disable-wal",
+            "wal.db",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "wal.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "drop-index-confirm",
+      "Assertions": [
+        {
+          "Job": "drop-index",
+          "ID": "drop-index-confirm",
+          "Args": [
+            "drop-index",
+            "meta.db",
+            "items",
+            "idx_items_name",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "meta.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "drop-table-confirm",
+      "Assertions": [
+        {
+          "Job": "drop-table",
+          "ID": "drop-table-confirm",
+          "Args": [
+            "drop-table",
+            "base.db",
+            "items",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "drop-view-confirm",
+      "Assertions": [
+        {
+          "Job": "drop-view",
+          "ID": "drop-view-confirm",
+          "Args": [
+            "drop-view",
+            "meta.db",
+            "fruits",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "meta.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "duplicate-confirm",
+      "Assertions": [
+        {
+          "Job": "duplicate",
+          "ID": "duplicate-confirm",
+          "Args": [
+            "duplicate",
+            "base.db",
+            "items",
+            "produce",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "enable-counts-confirm",
+      "Assertions": [
+        {
+          "Job": "enable-counts",
+          "ID": "enable-counts-confirm",
+          "Args": [
+            "enable-counts",
+            "base.db",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "enable-fts-confirm",
+      "Assertions": [
+        {
+          "Job": "enable-fts",
+          "ID": "enable-fts-confirm",
+          "Args": [
+            "enable-fts",
+            "base.db",
+            "items",
+            "name",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "enable-wal-confirm",
+      "Assertions": [
+        {
+          "Job": "enable-wal",
+          "ID": "enable-wal-confirm",
+          "Args": [
+            "enable-wal",
+            "base.db",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "execute-confirm",
+      "Assertions": [
+        {
+          "Job": "execute",
+          "ID": "execute-confirm",
+          "Args": [
+            "execute",
+            "base.db",
+            "update items set name='Pear' where id=1",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "extract-confirm",
+      "Assertions": [
+        {
+          "Job": "extract",
+          "ID": "extract-confirm",
+          "Args": [
+            "extract",
+            "base.db",
+            "items",
+            "name",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "index-foreign-keys-confirm",
+      "Assertions": [
+        {
+          "Job": "index-foreign-keys",
+          "ID": "index-foreign-keys-confirm",
+          "Args": [
+            "index-foreign-keys",
+            "fk.db",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "fk.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "insert-confirm",
+      "Assertions": [
+        {
+          "Job": "insert",
+          "ID": "insert-confirm",
+          "Args": [
+            "insert",
+            "base.db",
+            "items",
+            "more.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "insert-files-confirm",
+      "Assertions": [
+        {
+          "Job": "insert-files",
+          "ID": "insert-files-confirm",
+          "Args": [
+            "insert-files",
+            "base.db",
+            "docs",
+            "fruit.csv",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "optimize-confirm",
+      "Assertions": [
+        {
+          "Job": "optimize",
+          "ID": "optimize-confirm",
+          "Args": [
+            "optimize",
+            "base.db",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "populate-fts-confirm",
+      "Assertions": [
+        {
+          "Job": "populate-fts",
+          "ID": "populate-fts-confirm",
+          "Args": [
+            "populate-fts",
+            "fts.db",
+            "items",
+            "name",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "fts.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "rebuild-fts-confirm",
+      "Assertions": [
+        {
+          "Job": "rebuild-fts",
+          "ID": "rebuild-fts-confirm",
+          "Args": [
+            "rebuild-fts",
+            "fts.db",
+            "items",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "fts.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "rename-table-confirm",
+      "Assertions": [
+        {
+          "Job": "rename-table",
+          "ID": "rename-table-confirm",
+          "Args": [
+            "rename-table",
+            "base.db",
+            "items",
+            "produce",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "reset-counts-confirm",
+      "Assertions": [
+        {
+          "Job": "reset-counts",
+          "ID": "reset-counts-confirm",
+          "Args": [
+            "reset-counts",
+            "meta.db",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "meta.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "transform-confirm",
+      "Assertions": [
+        {
+          "Job": "transform",
+          "ID": "transform-confirm",
+          "Args": [
+            "transform",
+            "base.db",
+            "items",
+            "--rename",
+            "name:title",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ID": "upsert-confirm",
+      "Assertions": [
+        {
+          "Job": "upsert",
+          "ID": "upsert-confirm",
+          "Args": [
+            "upsert",
+            "base.db",
+            "items",
+            "update.json",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "base.db": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
