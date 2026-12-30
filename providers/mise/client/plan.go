@@ -65,8 +65,9 @@ func environment(root string) map[string]string {
 }
 
 var (
-	name    = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]*$`)
-	release = regexp.MustCompile(`^[0-9]+(\.[0-9]+){1,3}$`)
+	name     = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]*$`)
+	taskName = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_:-]*$`)
+	release  = regexp.MustCompile(`^[0-9]+(\.[0-9]+){1,3}$`)
 )
 
 func regular(path string) bool {
@@ -89,7 +90,7 @@ func valid(c provider.Call) bool {
 	case "mise install-into":
 		return len(a) == 4 && name.MatchString(a[0]) && release.MatchString(a[1]) && a[2] != "" && regular(pluginScript(a[2], "install")) && regular(pluginScript(a[2], "list-all"))
 	case "mise tasks info", "mise tasks deps", "mise tasks plan", "mise run":
-		return len(a) == 3 && regular(a[0]) && name.MatchString(a[1])
+		return len(a) == 3 && regular(a[0]) && taskName.MatchString(a[1])
 	default:
 		return len(a) == 2 && regular(a[0])
 	}

@@ -6,7 +6,8 @@
     "plugin/bin/list-all": "IyEvYmluL3NoCmVjaG8gMS4wLjAK",
     "baddep.toml": "W3Rhc2tzLmFdCmRlcGVuZHMgPSBbIm1pc3NpbmciXQpydW4gPSAiZWNobyBhIgo=",
     "formatted.toml": "W3Rhc2tzLmdyZWV0XQpkZXNjcmlwdGlvbiA9ICJHcmVldCBvZmZsaW5lIgpydW4gPSAiZWNobyBsb2NhbC10YXNrIgo=",
-    "taken": "a2VlcAo="
+    "taken": "a2VlcAo=",
+    "colon.toml": "W3Rhc2tzLiJidWlsZDpjc3MiXQpkZXNjcmlwdGlvbiA9ICJCdWlsZCBDU1MiCnJ1biA9ICJlY2hvIGJ1aWxkLWNzcyIK"
   },
   "Cases": [
     {
@@ -1104,6 +1105,31 @@
           },
           "Equal": {
             "result": "local-task\n"
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-colon-task",
+          "Args": [
+            "run",
+            "colon.toml",
+            "build:css",
+            "exported",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 1
+            },
+            "Files": {
+              "exported": {
+                "Exists": true
+              }
+            }
+          },
+          "Equal": {
+            "result": "build-css\n"
           }
         },
         {

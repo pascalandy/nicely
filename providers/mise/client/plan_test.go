@@ -145,3 +145,16 @@ func TestInstallEdgeCasesAndPermissions(t *testing.T) {
 		}
 	})
 }
+
+func TestTaskNameValidation(t *testing.T) {
+	for _, name := range []string{"greet", "build:css", "build:css:watch", "a_b-c"} {
+		if !taskName.MatchString(name) {
+			t.Errorf("task name %q rejected", name)
+		}
+	}
+	for _, name := range []string{"-build:css", ":build", "", "build/css", "build css"} {
+		if taskName.MatchString(name) {
+			t.Errorf("invalid task name %q accepted", name)
+		}
+	}
+}

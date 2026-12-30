@@ -3,6 +3,7 @@ package mise
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -90,6 +91,21 @@ func guardCall(t *testing.T, command, output string) provider.Call {
 		Printer: testPrinter(t),
 		Flags:   map[string]string{"force": "true"},
 		JSON:    true,
+	}
+}
+
+func TestColonTaskNameAcceptedByTaskCommands(t *testing.T) {
+	installFakeMise(t, strings.ReplaceAll(guardMiseScript, "greet", "build:css"))
+	fx := makeFixtures(t)
+	for _, command := range []string{"mise tasks info", "mise tasks deps", "mise tasks plan", "mise run"} {
+		t.Run(command, func(t *testing.T) {
+			out := filepath.Join(t.TempDir(), "out")
+			c := provider.Call{Path: command, Args: []string{fx.config, "build:css", out}, Printer: testPrinter(t), Flags: map[string]string{"force": "true"}, JSON: true}
+			v := registry(t).Decide(Provider.Handlers[command](t.Context(), c))
+			if v.Exit != 0 {
+				t.Fatalf("%s rejected colon task: %+v", command, v)
+			}
+		})
 	}
 }
 
