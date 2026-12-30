@@ -36,7 +36,7 @@ type Client struct{ Manifest []byte }
 type Options struct {
 	NoAudio, NoCSS, NoFrames, NoFonts, NoImages, NoJS, NoVideo bool
 	BaseDir                                                    string
-	UnwrapNoscript, Isolate, AllowMissing                      bool
+	HasBaseDir, UnwrapNoscript, Isolate, AllowMissing          bool
 }
 
 // Request describes one page to save.
@@ -163,7 +163,7 @@ func (c Client) Save(ctx context.Context, call provider.Call, r Request) (Result
 		return Result{}, err
 	}
 	r.Input = input
-	if r.BaseDir != "" {
+	if r.HasBaseDir || r.BaseDir != "" {
 		dir, err := resolveBaseDir(r.BaseDir)
 		if err != nil {
 			return Result{}, err

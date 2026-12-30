@@ -74,6 +74,7 @@ missing_assets = { type = "integer", minimum = 0 }
 remote_assets = { type = "integer", minimum = 0 }
 local_links = { type = "integer", minimum = 0 }
 replaced_characters = { type = "integer", minimum = 0 }
+unwrapped_noscripts = { type = "integer", minimum = 0 }
 
 [commands.result.dry_run_schema]
 type = "object"
@@ -98,6 +99,7 @@ missing_assets = { type = "integer", minimum = 0 }
 remote_assets = { type = "integer", minimum = 0 }
 local_links = { type = "integer", minimum = 0 }
 replaced_characters = { type = "integer", minimum = 0 }
+unwrapped_noscripts = { type = "integer", minimum = 0 }
 
 [commands.result.dry_run_schema."$defs".check]
 type = "object"

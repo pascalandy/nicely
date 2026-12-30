@@ -57,8 +57,9 @@ func failure(call provider.Call, err error) contract.Outcome {
 
 func save(ctx context.Context, call provider.Call) contract.Outcome {
 	on := func(name string) bool { return call.Flags[name] == "true" }
+	baseDir, hasBaseDir := call.Flags["base-dir"]
 	r := client.Request{Input: call.Args[0], Output: call.Args[1], DryRun: on("dry-run"), Force: on("force"), Options: client.Options{
-		BaseDir: call.Flags["base-dir"], UnwrapNoscript: on("unwrap-noscript"),
+		BaseDir: baseDir, HasBaseDir: hasBaseDir, UnwrapNoscript: on("unwrap-noscript"),
 		NoAudio: on("no-audio"), NoCSS: on("no-css"), NoFrames: on("no-frames"), NoFonts: on("no-fonts"), NoImages: on("no-images"),
 		NoJS: on("no-js"), NoVideo: on("no-video"), Isolate: on("isolate"), AllowMissing: on("allow-missing"),
 	}}
@@ -81,7 +82,7 @@ func save(ctx context.Context, call provider.Call) contract.Outcome {
 		"images": res.Images, "styles": res.Styles, "scripts": res.Scripts, "fonts": res.Fonts,
 		"frames": res.Frames, "audio": res.Audio, "videos": res.Videos,
 		"missing_assets": res.Missing + res.Left, "remote_assets": res.Remote, "local_links": res.LocalLinks,
-		"replaced_characters": res.Replaced,
+		"replaced_characters": res.Replaced, "unwrapped_noscripts": res.UnwrappedNoscripts,
 	}
 	text := "monolith.text.done"
 	if r.DryRun {

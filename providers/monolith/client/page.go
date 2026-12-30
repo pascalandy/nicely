@@ -18,6 +18,8 @@ type Contents struct {
 	Remote, Left int
 	// LocalLinks counts the links to files of this computer, and Replaced the characters that monolith could not read.
 	LocalLinks, Replaced int
+	// UnwrappedNoscripts counts top-level noscript elements unwrapped into comment-delimited markup.
+	UnwrappedNoscripts int
 
 	firstLeft, policy, baseHref string
 	topNoscripts                int
@@ -94,13 +96,24 @@ func (c *Contents) markup(raw []byte, top bool) bool {
 	z := html.NewTokenizer(bytes.NewReader(raw))
 	var inside, media string
 	closed := false
+	openUnwrapped := 0
 	for {
 		kind := z.Next()
 		switch kind {
 		case html.ErrorToken:
 			return closed
 		case html.CommentToken:
-			closed = closed && bytes.HasSuffix(z.Raw(), []byte("-->"))
+			comment := z.Raw()
+			closed = closed && bytes.HasSuffix(comment, []byte("-->"))
+			if top {
+				switch {
+				case bytes.Equal(comment, []byte("<!--noscript-->")):
+					openUnwrapped++
+				case bytes.Equal(comment, []byte("<!--/noscript-->")) && openUnwrapped > 0:
+					openUnwrapped--
+					c.UnwrappedNoscripts++
+				}
+			}
 		case html.TextToken:
 			text := z.Raw()
 			if len(bytes.TrimSpace(text)) == 0 {

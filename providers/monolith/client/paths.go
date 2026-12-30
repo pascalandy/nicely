@@ -27,7 +27,7 @@ func inputPath(raw string) (string, error) {
 
 // resolveBaseDir validates a local base directory before resolving symlinks and making it absolute.
 func resolveBaseDir(raw string) (string, error) {
-	if !utf8.ValidString(raw) || strings.Contains(raw, "://") {
+	if raw == "" || !utf8.ValidString(raw) || strings.Contains(raw, "://") {
 		return "", invalid("base", "expected a local directory")
 	}
 	info, err := os.Stat(raw)

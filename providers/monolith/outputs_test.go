@@ -25,9 +25,9 @@ func TestSave(t *testing.T) {
 		flags  flags
 		counts fields
 	}{
-		"page":     {flags{}, fields{"embedded_files": 8, "images": 4, "styles": 2, "scripts": 1, "fonts": 1, "frames": 1, "audio": 1, "videos": 1, "isolated": false}},
-		"bare":     {all, fields{"embedded_files": 0, "images": 0, "styles": 0, "scripts": 0, "fonts": 0, "frames": 0, "audio": 0, "videos": 0, "isolated": false}},
-		"isolated": {flags{"isolate": "true"}, fields{"embedded_files": 8, "images": 4, "isolated": true}},
+		"page":     {flags{}, fields{"embedded_files": 8, "images": 4, "styles": 2, "scripts": 1, "fonts": 1, "frames": 1, "audio": 1, "videos": 1, "isolated": false, "unwrapped_noscripts": 0}},
+		"bare":     {all, fields{"embedded_files": 0, "images": 0, "styles": 0, "scripts": 0, "fonts": 0, "frames": 0, "audio": 0, "videos": 0, "isolated": false, "unwrapped_noscripts": 0}},
+		"isolated": {flags{"isolate": "true"}, fields{"embedded_files": 8, "images": 4, "isolated": true, "unwrapped_noscripts": 0}},
 	} {
 		dir := t.TempDir()
 		output := filepath.Join(dir, "x.html")
@@ -151,11 +151,19 @@ func TestUnwrapNoscriptIframe(t *testing.T) {
 	input := writeFile(t, filepath.Join(dir, "a.html"), "<noscript><p>top</p></noscript>")
 	out := filepath.Join(dir, "out.html")
 	tool(t, answer(`<!--noscript--><p>top</p><!--/noscript--><iframe src="data:text/html;base64,PGh0bWw+PGJvZHk+PG5vc2NyaXB0PjxwPmluPC9wPjwvbm9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4="></iframe>`))
-	if v, _ := run(t, newCall(t, flags{"unwrap-noscript": "true", "dry-run": "true"}, input, out)); v.Exit != 0 {
-		t.Fatalf("dry run: %+v", v)
+	if v, plan := run(t, newCall(t, flags{"unwrap-noscript": "true", "dry-run": "true"}, input, out)); v.Exit != 0 || plan["unwrapped_noscripts"] != 1 {
+		t.Fatalf("dry run: %+v %v", v, plan)
 	}
-	if v, _ := run(t, newCall(t, flags{"unwrap-noscript": "true"}, input, out)); v.Exit != 0 {
-		t.Fatalf("run: %+v", v)
+	if v, data := run(t, newCall(t, flags{"unwrap-noscript": "true"}, input, out)); v.Exit != 0 || data["unwrapped_noscripts"] != 1 {
+		t.Fatalf("run: %+v %v", v, data)
+	}
+	outOff := filepath.Join(dir, "off.html")
+	tool(t, answer(`<noscript><p>top</p></noscript>`))
+	if v, plan := run(t, newCall(t, flags{"dry-run": "true"}, input, outOff)); v.Exit != 0 || plan["unwrapped_noscripts"] != 0 {
+		t.Fatalf("dry run without unwrap: %+v %v", v, plan)
+	}
+	if v, data := run(t, newCall(t, nil, input, outOff)); v.Exit != 0 || data["unwrapped_noscripts"] != 0 {
+		t.Fatalf("run without unwrap: %+v %v", v, data)
 	}
 }
 

@@ -49,6 +49,7 @@ func TestRefusals(t *testing.T) {
 		"no folder":        {"a.html", "none/x.html", nil, contract.UsageInvalid},
 		"input as output":  {"a.html", "a.html", force, contract.UsageInvalid},
 		"link to input":    {"a.html", "alias.html", force, contract.UsageInvalid},
+		"base-dir empty":   {"a.html", "x.html", flags{"base-dir": ""}, contract.UsageInvalid},
 		"base-dir file":    {"a.html", "x.html", flags{"base-dir": filepath.Join(dir, "a.txt")}, contract.UsageInvalid},
 		"base-dir missing": {"a.html", "x.html", flags{"base-dir": dir + "/missing/../real"}, contract.UsageInvalid},
 		"base-dir url":     {"a.html", "x.html", flags{"base-dir": "https://example.com/"}, contract.UsageInvalid},

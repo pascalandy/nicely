@@ -4,6 +4,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/pascalandy/nicely/sdk/contract"
 )
 
 func TestLocalFileURL(t *testing.T) {
@@ -23,7 +25,7 @@ func TestLocalFileURL(t *testing.T) {
 		t.Fatal(v)
 	}
 	v, _ = run(t, newCall(t, flags{"force": "true"}, "file://"+path, input))
-	if v.Exit != 2 {
+	if v.Lead != contract.UsageInvalid || v.Exit != contract.ExitUsage {
 		t.Fatal(v)
 	}
 }
@@ -47,7 +49,7 @@ func TestRefuseFileAuthority(t *testing.T) {
 	} {
 		out := save(t.Context(), newCall(t, nil, raw, filepath.Join(t.TempDir(), "out.html")))
 		v := registry(t).Decide(out)
-		if v.Exit != 2 || len(out.Errors) != 1 || !strings.Contains(out.Errors[0].Hint, "file:///") {
+		if v.Lead != contract.UsageInvalid || v.Exit != contract.ExitUsage || len(out.Errors) != 1 || !strings.Contains(out.Errors[0].Hint, "file:///") {
 			t.Errorf("%s: %+v", raw, v)
 		}
 	}

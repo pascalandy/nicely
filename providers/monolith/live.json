@@ -31,6 +31,7 @@
   "web.html": "PGh0bWw+PGJvZHk+PGltZyBzcmM9Imh0dHBzOi8vZXhhbXBsZS5jb20vYS5wbmciPjxhIGhyZWY9InBhZ2UuaHRtbCI+cGFnZTwvYT48YSBocmVmPSJodHRwczovL2V4YW1wbGUuY29tLyI+d2ViPC9hPjwvYm9keT48L2h0bWw+Cg==",
   "relative.html": "PCFkb2N0eXBlIGh0bWw+PGh0bWw+PGJvZHk+PGEgaHJlZj0icmVhZC5odG1sIj5SZWFkPC9hPjxpbWcgc3JjPSJvbmx5LnBuZyI+PC9ib2R5PjwvaHRtbD4=",
   "fallback.html": "PCFkb2N0eXBlIGh0bWw+PGh0bWw+PGJvZHk+PG5vc2NyaXB0PjxwPkZhbGxiYWNrPC9wPjwvbm9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4=",
+  "fallback-media.html": "PCFkb2N0eXBlIGh0bWw+PGh0bWw+PGJvZHk+PG5vc2NyaXB0PjxwPkZhbGxiYWNrPC9wPjxpbWcgc3JjPSJyZWQucG5nIj48L25vc2NyaXB0PjwvYm9keT48L2h0bWw+",
   "assets/only.png": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP4z8CAFWEXHbQSACj/P8Fu7N9hAAAAAElFTkSuQmCC",
   "sub/outside.html": "PGh0bWw+PGJvZHk+PGlmcmFtZSBzcmM9Ii4uL2ZhbGxiYWNrLmh0bWwiPjwvaWZyYW1lPjwvYm9keT48L2h0bWw+Cg=="
  },
@@ -1352,11 +1353,54 @@
      }
     },
     {
+     "Job": "rebase-page",
+     "ID": "rebase-page-empty",
+     "Args": [
+      "save",
+      "relative.html",
+      "out.html",
+      "--base-dir",
+      "",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      },
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
+     "Job": "rebase-page",
+     "ID": "rebase-page-empty-dry",
+     "Args": [
+      "save",
+      "relative.html",
+      "out.html",
+      "--base-dir",
+      "",
+      "--dry-run",
+      "--json"
+     ],
+     "Expected": {
+      "Exit": 2,
+      "Files": {
+       "out.html": {
+        "Exists": false
+       }
+      },
+      "Code": "USAGE_INVALID"
+     }
+    },
+    {
      "Job": "unwrap-noscript",
      "ID": "unwrap-noscript",
      "Args": [
       "save",
-      "fallback.html",
+      "fallback-media.html",
       "out.html",
       "--unwrap-noscript",
       "--json"
@@ -1373,6 +1417,9 @@
        }
       },
       "Fields": {
+       "unwrapped_noscripts": 1,
+       "images": 1,
+       "embedded_files": 1,
        "missing_assets": 0
       }
      }
@@ -1382,7 +1429,7 @@
      "ID": "unwrap-noscript-dry",
      "Args": [
       "save",
-      "fallback.html",
+      "fallback-media.html",
       "out.html",
       "--unwrap-noscript",
       "--dry-run",
@@ -1396,9 +1443,40 @@
        }
       },
       "Fields": {
+       "unwrapped_noscripts": 1,
+       "images": 1,
+       "embedded_files": 1,
        "missing_assets": 0,
        "dry_run": true,
        "overwrite": false
+      }
+     }
+    },
+    {
+     "Job": "unwrap-noscript",
+     "ID": "unwrap-noscript-off",
+     "Args": [
+      "save",
+      "fallback-media.html",
+      "out.html",
+      "--json"
+     ],
+     "Equal": {
+      "output": "out.html"
+     },
+     "Expected": {
+      "Exit": 0,
+      "Files": {
+       "out.html": {
+        "Exists": true,
+        "Prefix": "3c212d2d2053617665642066726f6d206c6f63616c20736f7572636520617420"
+       }
+      },
+      "Fields": {
+       "unwrapped_noscripts": 0,
+       "images": 1,
+       "embedded_files": 1,
+       "missing_assets": 0
       }
      }
     },

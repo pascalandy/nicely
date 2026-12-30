@@ -43,10 +43,13 @@ func TestVerify(t *testing.T) {
 func TestVerifyUnwrapAndBase(t *testing.T) {
 	const head = "<!-- Saved from local source at 2026-01-01T00:00:00Z using monolith v2.10.1 -->\n"
 	iframeNS := `<html><head></head><body><!--noscript--><p>top</p><!--/noscript--><iframe src="data:text/html;base64,PGh0bWw+PGJvZHk+PG5vc2NyaXB0PjxwPmluPC9wPjwvbm9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4="></iframe><iframe srcdoc="&lt;noscript&gt;&lt;p&gt;in&lt;/p&gt;&lt;/noscript&gt;"></iframe></body></html>` + "\n"
-	if _, err := (Request{Options: Options{UnwrapNoscript: true}}).verify([]byte(head+iframeNS), nil, runLog{}); err != nil {
-		t.Fatalf("iframe noscript should pass: %v", err)
+	if got, err := (Request{Options: Options{UnwrapNoscript: true}}).verify([]byte(head+iframeNS), nil, runLog{}); err != nil || got.UnwrappedNoscripts != 1 {
+		t.Fatalf("iframe noscript should pass with UnwrappedNoscripts=1: got=%+v err=%v", got, err)
 	}
 	topNS := `<html><body><noscript><p>still wrapped</p></noscript></body></html>` + "\n"
+	if got, err := (Request{}).verify([]byte(head+topNS), nil, runLog{}); err != nil || got.UnwrappedNoscripts != 0 {
+		t.Fatalf("wrapped noscript without flag should report UnwrappedNoscripts=0: got=%+v err=%v", got, err)
+	}
 	if _, err := (Request{Options: Options{UnwrapNoscript: true}}).verify([]byte(head+topNS), nil, runLog{}); err == nil {
 		t.Error("top-level noscript passed with UnwrapNoscript")
 	}
@@ -88,28 +91,30 @@ func TestArguments(t *testing.T) {
 func TestContents(t *testing.T) {
 	const png = "data:image/png;base64,AAAA"
 	for text, want := range map[string]Contents{
-		`<img src="` + png + `" srcset="` + png + ` 1x, https://example.com/a.png 2x, b.png">`:              {Images: 2, Remote: 1, Left: 1},
-		`<img src="` + emptyImage + `rest"><img src=""><use href="#a"/><img>`:                               {},
-		`<link rel="shortcut icon" href="` + png + `"><body background="` + png + `">`:                      {Images: 2},
-		`<link rel="stylesheet" href="data:text/css;base64,aDF7fQ=="><style>a{}</style><style></style>`:     {Styles: 2},
-		`<link rel="canonical" href="file:///a"><a href="FILE:///b">b</a><form action="file:///c"></form>`:  {LocalLinks: 3},
-		`<script src="data:text/plain,a"></script><script>a("<img src='b.png'>")</script><script></script>`: {Scripts: 2},
-		`<audio><source src="data:audio/mpeg,a"></audio><video><source src="data:video/mp4,a"></video>`:     {Audio: 1, Videos: 1},
-		`<video src="data:video/mp4,a" poster="` + png + `"><track src="a.vtt"></video>`:                    {Videos: 1, Images: 1, Left: 1},
-		`<iframe src="data:text/html;base64,PGltZyBzcmM9ImEucG5nIj4="></iframe><iframe src=""></iframe>`:    {Frames: 1, Left: 1},
-		`<iframe srcdoc="&lt;img src=a.png&gt;"></iframe><noscript><img src="b.png"></noscript>`:            {Frames: 1, Left: 2},
-		`<object data="//example.com/a"></object><embed src="mailto:a"><input type="IMAGE" src="a.png">`:    {Remote: 1, Left: 1},
-		`<svg><image xlink:href="` + png + `"/></svg><template><img src="a.png"></template>`:                {Images: 1, Left: 1},
-		`<p style="background:url(&quot;` + png + `&quot;)">&#65533;�</p>`:                                  {Images: 1, Replaced: 2},
-		`<style>/* url("a.png") */ @namespace url(http://www.w3.org/); a{content:"url(b.png)"}</style>`:     {Styles: 1},
-		`<style>@import "https://example.com/a.css";@import url("data:text/css,b");</style>`:                {Styles: 2, Remote: 1},
-		`<style>@font-face{src:url("data:;base64,AA==")} a{src:url("` + png + `");b:url(#c)}</style>`:       {Styles: 1, Fonts: 1, Images: 1},
+		`<img src="` + png + `" srcset="` + png + ` 1x, https://example.com/a.png 2x, b.png">`:                  {Images: 2, Remote: 1, Left: 1},
+		`<img src="` + emptyImage + `rest"><img src=""><use href="#a"/><img>`:                                   {},
+		`<link rel="shortcut icon" href="` + png + `"><body background="` + png + `">`:                          {Images: 2},
+		`<link rel="stylesheet" href="data:text/css;base64,aDF7fQ=="><style>a{}</style><style></style>`:         {Styles: 2},
+		`<link rel="canonical" href="file:///a"><a href="FILE:///b">b</a><form action="file:///c"></form>`:      {LocalLinks: 3},
+		`<script src="data:text/plain,a"></script><script>a("<img src='b.png'>")</script><script></script>`:     {Scripts: 2},
+		`<audio><source src="data:audio/mpeg,a"></audio><video><source src="data:video/mp4,a"></video>`:         {Audio: 1, Videos: 1},
+		`<video src="data:video/mp4,a" poster="` + png + `"><track src="a.vtt"></video>`:                        {Videos: 1, Images: 1, Left: 1},
+		`<iframe src="data:text/html;base64,PGltZyBzcmM9ImEucG5nIj4="></iframe><iframe src=""></iframe>`:        {Frames: 1, Left: 1},
+		`<iframe srcdoc="&lt;img src=a.png&gt;"></iframe><noscript><img src="b.png"></noscript>`:                {Frames: 1, Left: 2},
+		`<object data="//example.com/a"></object><embed src="mailto:a"><input type="IMAGE" src="a.png">`:        {Remote: 1, Left: 1},
+		`<svg><image xlink:href="` + png + `"/></svg><template><img src="a.png"></template>`:                    {Images: 1, Left: 1},
+		`<p style="background:url(&quot;` + png + `&quot;)">&#65533;�</p>`:                                      {Images: 1, Replaced: 2},
+		`<style>/* url("a.png") */ @namespace url(http://www.w3.org/); a{content:"url(b.png)"}</style>`:         {Styles: 1},
+		`<style>@import "https://example.com/a.css";@import url("data:text/css,b");</style>`:                    {Styles: 2, Remote: 1},
+		`<style>@font-face{src:url("data:;base64,AA==")} a{src:url("` + png + `");b:url(#c)}</style>`:           {Styles: 1, Fonts: 1, Images: 1},
+		`<!--noscript--><p>Fallback</p><img src="` + png + `"><!--/noscript-->`:                                 {Images: 1, UnwrappedNoscripts: 1},
+		`<!--/noscript--><!--noscript--><iframe srcdoc="&lt;!--noscript--&gt;&lt;!--/noscript--&gt;"></iframe>`: {Frames: 1},
 	} {
 		var got Contents
 		got.page([]byte(text), nil)
 		got = Contents{
 			Images: got.Images, Styles: got.Styles, Scripts: got.Scripts, Fonts: got.Fonts, Frames: got.Frames, Audio: got.Audio, Videos: got.Videos,
-			Remote: got.Remote, Left: got.Left, LocalLinks: got.LocalLinks, Replaced: got.Replaced,
+			Remote: got.Remote, Left: got.Left, LocalLinks: got.LocalLinks, Replaced: got.Replaced, UnwrappedNoscripts: got.UnwrappedNoscripts,
 		}
 		if !same(got, want) {
 			t.Errorf("%s\ngot  %+v\nwant %+v", text, got, want)
@@ -123,8 +128,8 @@ func TestContents(t *testing.T) {
 }
 
 func same(a, b Contents) bool {
-	list := func(c Contents) [11]int {
-		return [11]int{c.Images, c.Styles, c.Scripts, c.Fonts, c.Frames, c.Audio, c.Videos, c.Remote, c.Left, c.LocalLinks, c.Replaced}
+	list := func(c Contents) [12]int {
+		return [12]int{c.Images, c.Styles, c.Scripts, c.Fonts, c.Frames, c.Audio, c.Videos, c.Remote, c.Left, c.LocalLinks, c.Replaced, c.UnwrappedNoscripts}
 	}
 	return list(a) == list(b)
 }
