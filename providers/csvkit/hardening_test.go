@@ -68,37 +68,102 @@ func TestDelimitOptionsAndErrors(t *testing.T) {
 }
 
 func TestFixedAndFromKeyErrors(t *testing.T) {
-	c, _ := fixture(t, "fixed")
+	c, r := fixture(t, "fixed")
 	dir := filepath.Dir(c.Args[0])
 	fixed := filepath.Join(dir, "fixed.txt")
-	badSchema := filepath.Join(dir, "bad.csv")
-	goodSchema := filepath.Join(dir, "good.csv")
+	dest := filepath.Join(dir, "out.csv")
 	if err := os.WriteFile(fixed, []byte("Rome007\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(badSchema, []byte("foo,bar\n1,2\n"), 0o600); err != nil {
+	fake(t, "in2csv", `printf 'city,id\nRome,007\n'`)
+	badSchemas := map[string]string{
+		"missing-headers":  "foo,bar\n1,2\n",
+		"header-only":      "column,start,length\n",
+		"zero-length":      "column,start,length\nx,1,0\n",
+		"negative-length":  "column,start,length\nx,1,-1\n",
+		"zero-start":       "column,start,length\nx,0,2\n",
+		"bad-start":        "column,start,length\nx,a,2\n",
+		"bad-length":       "column,start,length\nx,1,x\n",
+		"empty-column":     "column,start,length\n,1,2\n",
+		"duplicate-column": "column,start,length\ncity,1,4\ncity,5,3\n",
+		"malformed-row":    "column,start,length\ncity,1\n",
+		"out-of-bounds":    "column,start,length\nx,1,100\n",
+	}
+	for name, body := range badSchemas {
+		schema := filepath.Join(dir, name+".csv")
+		if err := os.WriteFile(schema, []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		c.Args = []string{fixed, schema}
+		c.Flags = map[string]string{"output": dest}
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: client.CodeInput, Exit: 2}, dir)
+		dry := c
+		dry.Flags = map[string]string{"output": dest, "dry-run": "true"}
+		if got := r.Decide(handle(t.Context(), dry)); got.Lead != client.CodeInput || got.Exit != 2 {
+			t.Fatalf("%s dry-run: %+v", name, got)
+		}
+	}
+
+	validSchema := filepath.Join(dir, "valid.csv")
+	if err := os.WriteFile(validSchema, []byte("column,start,length\ncity,1,4\nid,5,3\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(goodSchema, []byte("column,start,length\ncity,x,4\n"), 0o600); err != nil {
-		t.Fatal(err)
+	for name, body := range map[string][]byte{
+		"empty-input":      []byte(""),
+		"whitespace-input": []byte("   \n"),
+		"short-second":     []byte("Rome007\nLima\n"),
+		"blank-interior":   []byte("Rome007\n\nLima008\n"),
+		"invalid-utf8":     {0xff, 0xfe, 'a', 'b', 'c', 'd', 'e', '\n'},
+	} {
+		in := filepath.Join(dir, name+".txt")
+		if err := os.WriteFile(in, body, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		c.Args = []string{in, validSchema}
+		c.Flags = map[string]string{"output": dest}
+		providertest.Refuses(t, Provider, c, contract.Verdict{Lead: client.CodeInput, Exit: 2}, dir)
 	}
-	fake(t, "in2csv", `exit 1`)
-	c.Args = []string{fixed, badSchema}
-	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: client.CodeInput, Exit: 2}, dir)
+	for name, body := range map[string][]byte{
+		"bom-line":     []byte("\xef\xbb\xbfRome007\n"),
+		"crlf-multi":   []byte("Rome007\r\nLima008\r\n"),
+		"unicode-rune": []byte("Été!007\n"),
+	} {
+		in := filepath.Join(dir, name+".txt")
+		if err := os.WriteFile(in, body, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		c.Args = []string{in, validSchema}
+		c.Flags = nil
+		if got := r.Decide(handle(t.Context(), c)); got.Exit != 0 {
+			t.Fatalf("%s: %+v", name, got)
+		}
+	}
 
-	fake(t, "in2csv", `echo "ValueError: Error reading schema at line 2: invalid literal for int()" >&2; exit 1`)
-	c.Args = []string{fixed, goodSchema}
-	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: client.CodeInput, Exit: 2}, dir)
-
-	fk, _ := fixture(t, "from-key")
+	fk, fkReg := fixture(t, "from-key")
 	fkDir := filepath.Dir(fk.Args[0])
 	nested := filepath.Join(fkDir, "nested.json")
 	if err := os.WriteFile(nested, []byte(`{"rows":[{"id":"1"}]}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	fk.Args = []string{nested, "missing"}
-	fake(t, "in2csv", `echo "KeyError: 'missing'" >&2; exit 1`)
+	fk.Args = []string{nested, "Worksheet absent"}
+	fake(t, "in2csv", `echo "KeyError: 'Worksheet absent'" >&2; exit 1`)
 	providertest.Refuses(t, Provider, fk, contract.Verdict{Lead: client.CodeInput, Exit: 2}, fkDir)
+	fkDry := fk
+	fkDry.Flags = map[string]string{"dry-run": "true"}
+	if got := fkReg.Decide(handle(t.Context(), fkDry)); got.Lead != client.CodeInput || got.Exit != 2 {
+		t.Fatalf("from-key dry-run: %+v", got)
+	}
+
+	sh, shReg := fixture(t, "sheet")
+	shDir := filepath.Dir(sh.Args[0])
+	sh.Args = append(sh.Args, "Worksheet absent")
+	fake(t, "in2csv", `echo "KeyError: 'Worksheet absent does not exist.'" >&2; exit 1`)
+	providertest.Refuses(t, Provider, sh, contract.Verdict{Lead: client.CodeSheet, Exit: 2}, shDir)
+	shDry := sh
+	shDry.Flags = map[string]string{"dry-run": "true"}
+	if got := shReg.Decide(handle(t.Context(), shDry)); got.Lead != client.CodeSheet || got.Exit != 2 {
+		t.Fatalf("sheet dry-run: %+v", got)
+	}
 }
 
 func TestStderrOnExitZero(t *testing.T) {

@@ -6,8 +6,10 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -37,21 +39,22 @@ const (
 var stderrRules = []struct {
 	pattern string
 	code    contract.Code
+	paths   []string
 }{
-	{"ColumnIdentifierError:", CodeInput},
-	{"need to escape, but no escapechar set", CodeInput},
-	{"must exist in the schema file", CodeInput},
-	{"Error reading schema at line ", CodeInput},
-	{"PatternError:", CodeRegex},
-	{"is not unique in the key column", CodeKey},
-	{"no such table:", CodeSQL},
-	{"no such column:", CodeSQL},
-	{"syntax error", CodeSQL},
-	{"JSONDecodeError:", CodeJSON},
-	{"BadZipFile:", CodeWorkbook},
-	{"Worksheet ", CodeSheet},
-	{"KeyError:", CodeInput},
-	{"Your file is not \"utf-8-sig\" encoded", CodeEncoding},
+	{"ColumnIdentifierError:", CodeInput, nil},
+	{"need to escape, but no escapechar set", CodeInput, nil},
+	{"must exist in the schema file", CodeInput, nil},
+	{"Error reading schema at line ", CodeInput, nil},
+	{"PatternError:", CodeRegex, nil},
+	{"is not unique in the key column", CodeKey, nil},
+	{"no such table:", CodeSQL, nil},
+	{"no such column:", CodeSQL, nil},
+	{"syntax error", CodeSQL, nil},
+	{"JSONDecodeError:", CodeJSON, nil},
+	{"BadZipFile:", CodeWorkbook, nil},
+	{"Worksheet ", CodeSheet, []string{"csvkit sheet", "csvkit sheets", "csvkit workbook"}},
+	{"KeyError:", CodeInput, nil},
+	{"Your file is not \"utf-8-sig\" encoded", CodeEncoding, nil},
 }
 
 func failure(call provider.Call, code contract.Code) *contract.Outcome {
@@ -77,25 +80,109 @@ func validGroups(v string) bool {
 	return len(parts) == 2 && strings.TrimSpace(parts[0]) != "" && strings.TrimSpace(parts[1]) != ""
 }
 
-func validFixedSchema(path string) bool {
+func parseFixedSchema(path string) (int, bool) {
 	b, err := os.ReadFile(path)
 	if err != nil || !utf8.Valid(b) {
-		return false
+		return 0, false
 	}
 	rd := csv.NewReader(bytes.NewReader(bytes.TrimPrefix(b, []byte("\xef\xbb\xbf"))))
 	header, err := rd.Read()
 	if err != nil {
+		return 0, false
+	}
+	colIdx, startIdx, lenIdx := -1, -1, -1
+	for i, col := range header {
+		switch col {
+		case "column":
+			if colIdx >= 0 {
+				return 0, false
+			}
+			colIdx = i
+		case "start":
+			if startIdx >= 0 {
+				return 0, false
+			}
+			startIdx = i
+		case "length":
+			if lenIdx >= 0 {
+				return 0, false
+			}
+			lenIdx = i
+		}
+	}
+	if colIdx < 0 || startIdx < 0 || lenIdx < 0 {
+		return 0, false
+	}
+	seenCols := map[string]bool{}
+	rows, maxEnd := 0, 0
+	oneBased := false
+	for {
+		row, err := rd.Read()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			return 0, false
+		}
+		name := strings.TrimSpace(row[colIdx])
+		if name == "" || seenCols[name] {
+			return 0, false
+		}
+		seenCols[name] = true
+		start, err := strconv.Atoi(strings.TrimSpace(row[startIdx]))
+		if err != nil || start < 1 {
+			return 0, false
+		}
+		length, err := strconv.Atoi(strings.TrimSpace(row[lenIdx]))
+		if err != nil || length < 1 {
+			return 0, false
+		}
+		if rows == 0 {
+			oneBased = start == 1
+		}
+		offset := start
+		if oneBased {
+			offset = start - 1
+		}
+		if length > math.MaxInt-offset {
+			return 0, false
+		}
+		if end := offset + length; end > maxEnd {
+			maxEnd = end
+		}
+		rows++
+	}
+	return maxEnd, rows > 0
+}
+
+func validFixed(inputPath, schemaPath string) bool {
+	maxEnd, ok := parseFixedSchema(schemaPath)
+	if !ok {
 		return false
 	}
-	seen := map[string]bool{}
-	for _, col := range header {
-		seen[col] = true
+	b, err := os.ReadFile(inputPath)
+	if err != nil || !utf8.Valid(b) {
+		return false
 	}
-	return seen["column"] && seen["start"] && seen["length"]
+	b = bytes.TrimPrefix(b, []byte("\xef\xbb\xbf"))
+	if len(bytes.TrimSpace(b)) == 0 {
+		return false
+	}
+	for raw := range bytes.Lines(b) {
+		line := bytes.TrimSuffix(raw, []byte("\n"))
+		line = bytes.TrimSuffix(line, []byte("\r"))
+		if bytes.IndexByte(line, '\r') >= 0 || utf8.RuneCount(line) < maxEnd {
+			return false
+		}
+	}
+	return true
 }
 
 func upstream(call provider.Call, stderr []byte) *contract.Outcome {
 	for _, rule := range stderrRules {
+		if len(rule.paths) > 0 && !slices.Contains(rule.paths, call.Path) {
+			continue
+		}
 		if bytes.Contains(stderr, []byte(rule.pattern)) {
 			return failure(call, rule.code)
 		}

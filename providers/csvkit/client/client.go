@@ -69,12 +69,8 @@ func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Request,
 			return r, invalid(call)
 		}
 		switch key {
-		case "input", "other", "list":
+		case "input", "other", "list", "schema":
 			if platform.CheckRegularInput(v) != nil {
-				return r, invalid(call)
-			}
-		case "schema":
-			if platform.CheckRegularInput(v) != nil || !validFixedSchema(v) {
 				return r, invalid(call)
 			}
 		case "dialect":
@@ -105,6 +101,9 @@ func Prepare(ctx context.Context, call provider.Call, manifest []byte) (Request,
 	}
 	input := r.Values["input"]
 	if other := r.Values["other"]; other != "" && separator(input) != separator(other) {
+		return r, invalid(call)
+	}
+	if call.Path == "csvkit fixed" && !validFixed(r.Values["input"], r.Values["schema"]) {
 		return r, invalid(call)
 	}
 	if op.Program != "sql2csv" && (op.Program != "in2csv" || call.Path == "csvkit convert" && (strings.EqualFold(filepath.Ext(input), ".csv") || separator(input) == '\t')) {

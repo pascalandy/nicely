@@ -139,13 +139,19 @@ func TestDiagnosticRules(t *testing.T) {
 		"syntax error":                          client.CodeSQL,
 		"JSONDecodeError:":                      client.CodeJSON,
 		"BadZipFile:":                           client.CodeWorkbook,
-		"KeyError: Worksheet absent":            client.CodeSheet,
+		"KeyError: Worksheet absent":            client.CodeInput,
 		`Your file is not "utf-8-sig" encoded`:  client.CodeEncoding,
 	} {
 		fake(t, "csvcut", "echo '"+pattern+"' >&2; exit 1")
 		if got := r.Decide(handle(t.Context(), c)); got.Lead != code || got.Exit != 2 {
 			t.Fatal(pattern, got)
 		}
+	}
+	sheet, _ := fixture(t, "sheet")
+	sheet.Args = append(sheet.Args, "absent")
+	fake(t, "in2csv", "echo 'KeyError: Worksheet absent' >&2; exit 1")
+	if got := r.Decide(handle(t.Context(), sheet)); got.Lead != client.CodeSheet || got.Exit != 2 {
+		t.Fatal(got)
 	}
 }
 
