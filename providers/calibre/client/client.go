@@ -94,6 +94,14 @@ func (r Request) Convert(ctx context.Context, call provider.Call, manifest []byt
 		}
 	}
 	p.Args = []string{src, out}
+	switch r.From {
+	case "pdf":
+		// Automatic header detection discards repetitive lines at page boundaries.
+		p.Args = append(p.Args, "--pdf-header-skip", "0", "--pdf-footer-skip", "0")
+	case "rss":
+		// Keep each article in one flow, even without paragraph boundaries.
+		p.Args = append(p.Args, "--flow-size", "0", "--keep-ligatures")
+	}
 	p.Env = environment(dir)
 	p.Input = r.Input
 	p.DiscardStdout = true

@@ -31,7 +31,9 @@ func TestFeedPublication(t *testing.T) {
 	dir := t.TempDir()
 	dst := dir + "/book.epub"
 	c := feedCall(t, dst, `test "$1" = "$HOME/local.recipe" || exit 12
+test "$3 $4 $5" = "--flow-size 0 --keep-ligatures" || exit 17
 /bin/grep -q about:blank "$HOME/news.xml" || exit 13
+/bin/grep -q "max_articles_per_feed = 100000" "$1" || exit 16
 /bin/grep -Eq 'example.com|Summary' "$HOME/news.xml" && exit 14
 /bin/grep -Eq 'Review|Beacon' "$1" && exit 15
 `)
@@ -74,7 +76,7 @@ func TestFeedRefusals(t *testing.T) {
 	writeFile(t, os.Getenv("PATH")+"/ebook-convert", "#!/bin/sh\n: > '"+marker+"'\nexit 1\n")
 	canary := writeFile(t, dir+"/canary.svg", "PRIVATE")
 	bad := []string{rssStart + rssEnd, rssStart + "<item>", rssStart + rssEntry + rssEnd + "junk", rssStart + "<item><title>Link only</title><link>https://example.com</link></item>" + rssEnd, "<!DOCTYPE rss>" + rssStart + rssEntry + rssEnd}
-	for _, s := range []string{"", "<img src='file://" + canary + "'>", "<IMG SRC=https://example.com>", "<img src='http://example.com'>", "<iframe src='page'>", "<video poster='x'>", "<style>@import 'x'</style>", "<div style='background:url(x)'>x</div>", "<script>x</script>", "<audio src='a'>", "<svg><use href='#x'/></svg>"} {
+	for _, s := range []string{"", "keep <b lost forever", "keep <!-- lost", "keep <b title='lost>", "<b unknown='x'>text</b>", "a&#7;b", "<img src='file://" + canary + "'>", "<IMG SRC=https://example.com>", "<img src='http://example.com'>", "<iframe src='page'>", "<video poster='x'>", "<style>@import 'x'</style>", "<div style='background:url(x)'>x</div>", "<script>x</script>", "<audio src='a'>", "<svg><use href='#x'/></svg>"} {
 		bad = append(bad, rssStart+"<item><title>Invalid</title><description><![CDATA["+s+"]]></description></item>"+rssEnd)
 	}
 	for _, doc := range bad {
@@ -83,5 +85,27 @@ func TestFeedRefusals(t *testing.T) {
 	}
 	if _, err := os.Stat(marker); !os.IsNotExist(err) {
 		t.Fatal("launched on invalid feed")
+	}
+}
+
+func TestFeedBoundaries(t *testing.T) {
+	const item = "<item><title>T</title><description>x</description></item>"
+	dir := t.TempDir()
+	tool(t, "exit 99")
+	for name, doc := range map[string]string{
+		"too many":        rssStart + strings.Repeat(item, 100001) + rssEnd,
+		"channel":         strings.Replace(rssStart, "Review", " ", 1) + item + rssEnd,
+		"title":           rssStart + strings.Replace(item, ">T<", "> <", 1) + rssEnd,
+		"channel bracket": strings.Replace(rssStart, "Review", "A &lt; B", 1) + item + rssEnd,
+		"title bracket":   rssStart + strings.Replace(item, ">T<", ">A &gt; B<", 1) + rssEnd,
+		"extension":       rssStart + `<atom:link xmlns:atom="http://www.w3.org/2005/Atom"/>` + item + rssEnd,
+	} {
+		t.Run(name, func(t *testing.T) {
+			if len(doc) > 8<<20 {
+				t.Fatal("fixture exceeds byte limit")
+			}
+			c := newCall(t, "feed-to-epub", nil, writeFile(t, dir+"/feed.xml", doc), dir+"/out.epub")
+			check(t, c, "CALIBRE_INPUT_INVALID", 2)
+		})
 	}
 }

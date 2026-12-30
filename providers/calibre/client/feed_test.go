@@ -59,3 +59,17 @@ func TestFeedTargets(t *testing.T) {
 		t.Fatal(body, links, err)
 	}
 }
+
+func TestFeedText(t *testing.T) {
+	for _, tc := range []struct{ raw, want string }{
+		{"5 < 6 &amp; 7 &gt; 4", "5 < 6 & 7 > 4"},
+		{"keep <!-- complete --> this", "keep this"},
+		{"hi 😀 ﬁ soft&shy;hyphen zero&#8203;width &amp;copy;", "hi 😀 ﬁ softhyphen zerowidth &copy;"},
+		{strings.Repeat("<p>word</p>", 60000), strings.TrimSpace(strings.Repeat("word ", 60000))},
+	} {
+		body, links, err := articleText(tc.raw)
+		if err != nil || links != 0 || body != tc.want {
+			t.Errorf("got %d bytes, %d links, %v, want %d bytes", len(body), links, err, len(tc.want))
+		}
+	}
+}

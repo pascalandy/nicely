@@ -99,7 +99,12 @@ func TestBooks(t *testing.T) {
 		tool(t, "echo broken > \"$2\"")
 		providertest.Refuses(t, Provider, call, contract.Verdict{Lead: contract.Runtime, Exit: 1}, dir)
 		valid := writeFile(t, t.TempDir()+"/result", fixture(t, "book."+to))
-		tool(t, "/bin/cp '"+valid+"' \"$2\"")
+		action := "/bin/cp '" + valid + "' \"$2\""
+		if from == "pdf" {
+			action = `test "$3 $4 $5 $6" = "--pdf-header-skip 0 --pdf-footer-skip 0" || exit 18
+` + action
+		}
+		tool(t, action)
 		conflict := newCall(t, from+"-to-"+to, nil, src, dir+"/absent/out."+to)
 		providertest.Refuses(t, Provider, conflict, contract.Verdict{Lead: "CALIBRE_INPUT_INVALID", Exit: 2}, dir)
 		bad := newCall(t, from+"-to-"+to, nil, writeFile(t, dir+"/bad."+from, "broken"), dst)

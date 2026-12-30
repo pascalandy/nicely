@@ -10,6 +10,7 @@ The offline launcher needs the Python ebook-convert script and `/usr/bin/python3
 Doctor checks for the script. Each command checks its version through uv.
 Use trusted books only. Conversion may change pagination, fonts and layout.
 Books must fit within 128 MiB and EPUB contents within 512 MiB expanded.
+PDF conversion keeps page headers and footers to protect repeated lines.
 Scanned PDFs may need OCR first. Check the text in the resulting book.
 
 Run `ncly calibre epub-to-pdf book.epub book.pdf --dry-run` or
@@ -44,3 +45,10 @@ It discards feed URLs and replaces item URLs with about:blank. The field
 Calibre adds today's date and "This article was downloaded by calibre from
 about:blank". No download is needed. The command checks the title and text
 of every article in reading order before reporting `articles`.
+
+Keep angle brackets out of channel and item titles. Article text can include
+comparisons such as 5 < 6. Escape literal HTML entities once for HTML and
+again for XML outside CDATA. The command rejects truncated tags, unfinished
+comments and non-whitespace control characters in article text.
+It removes soft hyphens and zero-width spaces and preserves ligatures.
+Each article stays in one HTML file. Some readers struggle with large articles.

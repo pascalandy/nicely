@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"golang.org/x/net/html"
 )
@@ -23,6 +24,7 @@ source = Path.home() / 'news.xml'
 class Local(BasicNewsRecipe):
     title = ElementTree.parse(source).findtext('channel/title')
     feeds = [(title, source.as_uri())]
+    encoding = 'utf-8'
     use_embedded_content = True
     auto_cleanup = False
     no_stylesheets = True
@@ -47,6 +49,13 @@ type sourceItem struct {
 }
 
 func compact(s string) string { return strings.Join(strings.Fields(s), " ") }
+
+// Calibre removes discretionary hyphens and zero-width spaces from visible text.
+var invisible = strings.NewReplacer("\u00ad", "", "\u200b", "")
+
+func feedText(s string) string {
+	return compact(invisible.Replace(s))
+}
 
 func readNews(name string) (news, error) {
 	var n news
@@ -74,7 +83,7 @@ func readNews(name string) (news, error) {
 	if len(ch.Titles) != 1 || len(ch.Items) == 0 || len(ch.Items) > 100000 {
 		return n, ErrInput
 	}
-	n.Title = compact(ch.Titles[0])
+	n.Title = feedText(ch.Titles[0])
 	if n.Title == "" || strings.ContainsAny(n.Title, "<>") {
 		return n, ErrInput
 	}
@@ -82,7 +91,7 @@ func readNews(name string) (news, error) {
 		if len(it.Titles) != 1 || len(it.Summaries) > 1 || len(it.Contents) > 1 {
 			return n, ErrInput
 		}
-		a := article{Title: compact(it.Titles[0]), Link: "about:blank"}
+		a := article{Title: feedText(it.Titles[0]), Link: "about:blank"}
 		if a.Title == "" || strings.ContainsAny(a.Title, "<>") {
 			return n, ErrInput
 		}
@@ -189,14 +198,18 @@ func articleText(raw string) (string, int, error) {
 		kind := z.Next()
 		switch kind {
 		case html.ErrorToken:
-			s := compact(b.String())
-			if !errors.Is(z.Err(), io.EOF) || s == "" || strings.ContainsAny(s, "<>") {
+			s := feedText(b.String())
+			if !errors.Is(z.Err(), io.EOF) || s == "" || len(z.Raw()) != 0 || strings.IndexFunc(s, unicode.IsControl) >= 0 {
 				return "", 0, ErrInput
 			}
 			return s, count, nil
 		case html.TextToken:
 			b.Write(z.Text())
 		case html.CommentToken:
+			// The tokenizer also emits a comment token at EOF without a terminator.
+			if !bytes.HasPrefix(z.Raw(), []byte("<!--")) || !bytes.HasSuffix(z.Raw(), []byte("-->")) {
+				return "", 0, ErrInput
+			}
 		case html.StartTagToken, html.SelfClosingTagToken, html.EndTagToken:
 			tok := z.Token()
 			switch tok.Data {
@@ -230,6 +243,13 @@ func (n news) stage(dir, recipe string) error {
 		Version string   `xml:"version,attr"`
 		Channel news     `xml:"channel"`
 	}{Version: "2.0", Channel: n}
+	// Feed readers interpret item fields as HTML after decoding the XML.
+	doc.Channel.Items = make([]article, len(n.Items))
+	for i, item := range n.Items {
+		item.Title = html.EscapeString(item.Title)
+		item.Body = html.EscapeString(item.Body)
+		doc.Channel.Items[i] = item
+	}
 	b, err := xml.Marshal(doc)
 	if err != nil {
 		return err
