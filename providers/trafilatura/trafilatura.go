@@ -28,5 +28,12 @@ func extract(ctx context.Context, call provider.Call) contract.Outcome {
 		return *failure
 	}
 	provider.PrintLine(call, strings.TrimSuffix(result.Content, "\n"))
-	return contract.Outcome{Data: map[string]any{"content": result.Content, "format": result.Format, "bytes": len(result.Content)}}
+	data := map[string]any{"content": result.Content, "format": result.Format, "bytes": len(result.Content)}
+	if result.Text != "" {
+		data["text"] = result.Text
+	}
+	if result.Metadata != nil {
+		data["metadata"] = result.Metadata
+	}
+	return contract.Outcome{Data: data}
 }

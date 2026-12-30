@@ -16,8 +16,14 @@ import (
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
-// Result holds one extracted Trafilatura document and its normalized format name.
-type Result struct{ Content, Format string }
+// Result holds one extracted Trafilatura document, its normalized format name,
+// and optional deterministic text and metadata parsed from structured formats.
+type Result struct {
+	Content  string
+	Format   string
+	Text     string
+	Metadata *Metadata
+}
 
 // processEnv strips Python interpreter and proxy variables before calling Trafilatura.
 // For example, PYTHONWARNINGS=error turns urllib3's PySocks DependencyWarning into exit 1.
@@ -80,17 +86,8 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 			args = append(args, "--"+k)
 		}
 	}
-	// Pass the handler's ctx (not a deadline child) to wrap.Check so a probe
-	// timeout never misreads as a signal.
-	check, o := wrap.Check(ctx, call, wrap.Program{
-		Name:     "trafilatura",
-		Manifest: manifest,
-		Env:      processEnv,
-		Timeout:  10 * time.Second,
-	})
-	if o != nil {
-		return Result{}, o
-	}
+	// Validate and open file inputs before probing the executable so invalid
+	// inputs are refused with TRAFILATURA_INPUT rather than PREREQ_MISSING.
 	input := call.Stdin
 	if path := call.Args[0]; path != "-" {
 		if platform.CheckRegularInput(path) != nil {
@@ -102,6 +99,17 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 		}
 		defer func() { _ = f.Close() }()
 		input = f
+	}
+	// Pass the handler's ctx (not a deadline child) to wrap.Check so a probe
+	// timeout never misreads as a signal.
+	check, o := wrap.Check(ctx, call, wrap.Program{
+		Name:     "trafilatura",
+		Manifest: manifest,
+		Env:      processEnv,
+		Timeout:  10 * time.Second,
+	})
+	if o != nil {
+		return Result{}, o
 	}
 	work, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
@@ -137,14 +145,19 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 		if strings.TrimSpace(content) == "" {
 			return fail(&EmptyError{Format: format})
 		}
-		text, valid := article(format, content)
+		parsed, valid := parseDocument(format, content)
 		if !valid {
 			return fail(&RuntimeError{Detail: "malformed " + format + " output"})
 		}
-		if strings.TrimSpace(text) == "" {
+		if strings.TrimSpace(parsed.Text) == "" {
 			return fail(&EmptyError{Format: format})
 		}
-		return Result{Content: content, Format: format}, nil
+		res := Result{Content: content, Format: format}
+		if format != "text" && format != "markdown" {
+			res.Text = parsed.Text
+			res.Metadata = parsed.Metadata
+		}
+		return res, nil
 	}
 	if format != "text" && format != "markdown" {
 		return run(format, args, input)

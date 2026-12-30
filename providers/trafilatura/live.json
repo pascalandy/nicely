@@ -106,7 +106,13 @@
             }
           },
           "Equal": {
-            "format": "xmltei"
+            "format": "xmltei",
+            "text": "Winter garden\nThe silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.",
+            "metadata": {
+              "title": "Winter garden",
+              "author": "Test Writer",
+              "date": "2024-01-14"
+            }
           }
         },
         {
@@ -223,7 +229,13 @@
             }
           },
           "Equal": {
-            "format": "json"
+            "format": "json",
+            "text": "Winter garden\nThe silver leaves shelter a small garden in the frost. The snow lies thick across the garden wall and the path is still clear.\nEach morning we count the birds and mark the changes in the weather. Several finches gather near the old cedar tree and search for seeds beneath the branches.",
+            "metadata": {
+              "title": "Winter garden",
+              "author": "Test Writer",
+              "date": "2024-01-14"
+            }
           }
         },
         {

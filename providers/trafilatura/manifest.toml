@@ -47,3 +47,5 @@ required = ["content", "bytes", "format"]
 content = { type = "string", minLength = 1 }
 bytes = { type = "integer", minimum = 1 }
 format = { type = "string", enum = ["text", "markdown", "json", "xml", "xmltei", "csv", "html"] }
+text = { type = "string", minLength = 1 }
+metadata = { type = "object", properties = { title = { type = "string", minLength = 1 }, author = { type = "string", minLength = 1 }, date = { type = "string", minLength = 1 } } }

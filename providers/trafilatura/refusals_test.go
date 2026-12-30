@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/trafilatura/client"
@@ -158,6 +159,42 @@ func TestRefusals(t *testing.T) {
 			if tc.name == "invalid-format" && (!strings.Contains(out.Errors[0].Message, "--format") || !strings.Contains(out.Errors[0].Hint, "xmltei")) {
 				t.Fatalf("unexpected format message/hint: %+v", out.Errors[0])
 			}
+		})
+	}
+}
+
+func TestInputValidatedBeforeProbe(t *testing.T) {
+	dir := t.TempDir()
+	subdir := filepath.Join(dir, "folder")
+	if err := os.Mkdir(subdir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	fifo := filepath.Join(dir, "pipe")
+	if err := syscall.Mkfifo(fifo, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	valid := filepath.Join(dir, "page.html")
+	if err := os.WriteFile(valid, []byte("<p>sample</p>\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		name string
+		arg  string
+		want contract.Verdict
+	}{
+		{"nonexistent", filepath.Join(dir, "missing.html"), contract.Verdict{Lead: client.CodeInput, Exit: contract.ExitUsage}},
+		{"directory", subdir, contract.Verdict{Lead: client.CodeInput, Exit: contract.ExitUsage}},
+		{"fifo", fifo, contract.Verdict{Lead: client.CodeInput, Exit: contract.ExitUsage}},
+		{"regular-file", valid, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}},
+		{"stdin", "-", contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("PATH", "")
+			assertRefusal(t, provider.Call{
+				Path:  "trafilatura extract",
+				Args:  []string{tc.arg},
+				Flags: map[string]string{"format": "json"},
+			}, tc.want, dir)
 		})
 	}
 }

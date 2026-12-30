@@ -11,5 +11,6 @@ Language filtering also requires `py3langid` in the same Python environment as T
 - Use `ncly trafilatura extract` to extract the main article from one local HTML file or standard input (`-`) without fetching external links or images
 - Choose JSON with metadata when you need structured fields such as title, author, and publication date alongside the body text
 - Favor precision to reduce boilerplate noise, or recall to keep more text; the two modes are mutually exclusive
-- Pages with only metadata or comments and no main article text are refused rather than returning comments alone
-- Run `ncly describe trafilatura extract --json` for flags, valid formats, error codes, and the result schema
+- Unreadable or non-regular inputs fail with `TRAFILATURA_INPUT`; pages with no main article text fail with `TRAFILATURA_EMPTY` rather than returning comments alone
+- Declared provider error codes live in `manifest.toml`
+- Run `ncly describe trafilatura extract --json` for flags, valid formats, and the result schema
