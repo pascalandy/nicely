@@ -7,8 +7,10 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -20,9 +22,15 @@ import (
 // trash-put retries without end when the trash refuses a new record, so each call has a bound.
 // A move on one volume is a rename. The home fallback copies, which takes more time per byte.
 const (
-	moveLimit    = 30 * time.Second
-	copyPerSec   = 1_000_000
-	recordSuffix = ".trashinfo"
+	moveLimit       = 30 * time.Second
+	copyPerSec      = 1_000_000
+	recordSuffix    = ".trashinfo"
+	trashDateLayout = "2006-01-02T15:04:05"
+)
+
+var (
+	volumeTrashName = regexp.MustCompile(`^\.Trash-[0-9]+$`)
+	uidName         = regexp.MustCompile(`^[0-9]+$`)
 )
 
 // Client runs trash-put through sdk/wrap.
@@ -118,23 +126,44 @@ func parseTrashed(operand string, stderr []byte) (Trashed, error) {
 	if sepAt < 0 {
 		return Trashed{}, errors.New("unknown report of trash-put")
 	}
-	before, folder := stderr[:sepAt], stderr[sepAt+len(sep):]
-	const created = "trash-put: .trashinfo created as "
-	at := bytes.LastIndex(before, []byte(created))
+	before := stderr[:sepAt]
+	folder := strings.TrimSuffix(string(stderr[sepAt+len(sep):]), "\n")
+	if !filepath.IsAbs(folder) || strings.Contains(folder, "\n") {
+		return Trashed{}, errors.New("unknown record of trash-put")
+	}
+	infoDir := filepath.Join(folder, "info")
+	marker := []byte("trash-put: .trashinfo created as " + infoDir + string(os.PathSeparator))
+	at := lastLinePrefix(before, marker)
 	if at < 0 {
 		return Trashed{}, errors.New("unknown report of trash-put")
 	}
-	t := Trashed{
-		Folder: strings.TrimSuffix(string(folder), "\n"),
-		Record: strings.TrimPrefix(string(before[at:]), created),
-	}
-	name, isRecord := strings.CutSuffix(filepath.Base(t.Record), recordSuffix)
-	if !isRecord || name == "" || name == "." || name == ".." || !filepath.IsAbs(t.Folder) ||
-		strings.Contains(t.Folder, "\n") || filepath.Dir(t.Record) != filepath.Join(t.Folder, "info") {
+	base := string(before[at+len(marker):])
+	if strings.Contains(base, "/") || strings.Contains(base, string(os.PathSeparator)) {
 		return Trashed{}, errors.New("unknown record of trash-put")
 	}
-	t.Path = filepath.Join(t.Folder, "files", name)
-	return t, nil
+	name, isRecord := strings.CutSuffix(base, recordSuffix)
+	if !isRecord || name == "" || name == "." || name == ".." {
+		return Trashed{}, errors.New("unknown record of trash-put")
+	}
+	return Trashed{
+		Folder: folder,
+		Path:   filepath.Join(folder, "files", name),
+		Record: filepath.Join(infoDir, base),
+	}, nil
+}
+
+// lastLinePrefix finds the last anchored occurrence of prefix in data.
+func lastLinePrefix(data, prefix []byte) int {
+	for end := len(data); ; {
+		at := bytes.LastIndex(data[:end], prefix)
+		if at < 0 {
+			return -1
+		}
+		if at == 0 || data[at-1] == '\n' {
+			return at
+		}
+		end = at + len(prefix) - 1
+	}
 }
 
 // verify compares the source, the trashed item, and its record with the report.
@@ -155,32 +184,90 @@ func verify(target Target, t Trashed) error {
 	if err != nil {
 		return err
 	}
-	return verifyRecord(record)
+	return verifyRecord(target.Operand, t.Folder, record)
 }
 
-func verifyRecord(record []byte) error {
+// verifyRecord checks the Trash Info header, decoded path, and deletion date.
+func verifyRecord(operand, folder string, record []byte) error {
 	rest, ok := bytes.CutPrefix(record, []byte("[Trash Info]\n"))
 	if !ok {
 		return errors.New("the record lacks a Trash Info header")
 	}
+	body := strings.TrimSuffix(string(rest), "\n")
 	var hasPath, hasDate bool
-	for line := range strings.SplitSeq(string(rest), "\n") {
-		line = strings.TrimSuffix(line, "\r")
-		if val, ok := strings.CutPrefix(line, "Path="); ok {
-			if strings.TrimSpace(val) == "" {
-				return errors.New("the record holds an empty path")
+	for line := range strings.SplitSeq(body, "\n") {
+		switch {
+		case strings.HasPrefix(line, "Path="):
+			if hasPath {
+				return errors.New("the record repeats Path")
+			}
+			if err := verifyRecordPath(operand, folder, strings.TrimPrefix(line, "Path=")); err != nil {
+				return err
 			}
 			hasPath = true
-		}
-		if val, ok := strings.CutPrefix(line, "DeletionDate="); ok {
-			if strings.TrimSpace(val) == "" {
-				return errors.New("the record holds an empty deletion date")
+		case strings.HasPrefix(line, "DeletionDate="):
+			if hasDate {
+				return errors.New("the record repeats DeletionDate")
+			}
+			val := strings.TrimPrefix(line, "DeletionDate=")
+			if len(val) != len(trashDateLayout) {
+				return errors.New("the record holds an invalid deletion date")
+			}
+			if _, err := time.Parse(trashDateLayout, val); err != nil {
+				return errors.New("the record holds an invalid deletion date")
 			}
 			hasDate = true
+		default:
+			return errors.New("the record holds an unexpected line")
 		}
 	}
 	if !hasPath || !hasDate {
 		return errors.New("the record is incomplete")
 	}
 	return nil
+}
+
+func verifyRecordPath(operand, folder, raw string) error {
+	if raw == "" {
+		return errors.New("the record holds an empty path")
+	}
+	decoded, err := url.PathUnescape(raw)
+	if err != nil || decoded == "" {
+		return errors.New("the record holds an invalid path")
+	}
+	if filepath.IsAbs(decoded) {
+		if decoded != operand {
+			return errors.New("the record path does not match the source")
+		}
+		return nil
+	}
+	for seg := range strings.SplitSeq(decoded, "/") {
+		if seg == "" || seg == "." || seg == ".." {
+			return errors.New("the record holds an invalid relative path")
+		}
+	}
+	top, ok := volumeTop(folder)
+	if !ok {
+		return errors.New("a relative record path requires a volume trash")
+	}
+	if filepath.Join(top, decoded) == operand {
+		return nil
+	}
+	if realTop, err := filepath.EvalSymlinks(top); err == nil && filepath.Join(realTop, decoded) == operand {
+		return nil
+	}
+	return errors.New("the record path does not match the source")
+}
+
+// volumeTop returns the volume root when folder is a volume trash directory.
+func volumeTop(folder string) (string, bool) {
+	base := filepath.Base(folder)
+	parent := filepath.Dir(folder)
+	if volumeTrashName.MatchString(base) {
+		return parent, true
+	}
+	if uidName.MatchString(base) && filepath.Base(parent) == ".Trash" {
+		return filepath.Dir(parent), true
+	}
+	return "", false
 }

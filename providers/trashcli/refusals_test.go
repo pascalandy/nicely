@@ -112,7 +112,8 @@ func TestLinkToTheTrash(t *testing.T) {
 func TestFailedFallback(t *testing.T) {
 	dir := fake(t, `echo "trash-put:  because trash dir and file to be trashed are not in the same volume, x" >&2; exit 74`)
 	call := put(t, write(t, filepath.Join(dir, "note"), "note"), "force", "home-fallback")
-	if v := registry(t).Decide(handlePut(t.Context(), call)); v.Lead != contract.Runtime {
+	want := contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}
+	if v := registry(t).Decide(handlePut(t.Context(), call)); v != want {
 		t.Fatalf("got %+v", v)
 	}
 }
@@ -189,7 +190,8 @@ func TestRefusalJSONStdoutSilent(t *testing.T) {
 			var outBuf bytes.Buffer
 			call := put(t, tc.path, tc.flags...)
 			call.Stdout = &outBuf
-			if v := reg.Decide(handlePut(t.Context(), call)); v.Lead != tc.code || outBuf.Len() != 0 {
+			want := contract.Verdict{Lead: tc.code, Exit: contract.ExitUsage}
+			if v := reg.Decide(handlePut(t.Context(), call)); v != want || outBuf.Len() != 0 {
 				t.Fatalf("got %+v stdout=%q", v, outBuf.String())
 			}
 		})
@@ -198,7 +200,8 @@ func TestRefusalJSONStdoutSilent(t *testing.T) {
 		var outBuf bytes.Buffer
 		call := put(t, write(t, filepath.Join(fake(t, ""), "note"), "note"), "force")
 		call.Stdout = &outBuf
-		if v := reg.Decide(handlePut(t.Context(), call)); v.Lead != contract.PrereqMissing || outBuf.Len() != 0 {
+		want := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
+		if v := reg.Decide(handlePut(t.Context(), call)); v != want || outBuf.Len() != 0 {
 			t.Fatalf("got %+v stdout=%q", v, outBuf.String())
 		}
 	})

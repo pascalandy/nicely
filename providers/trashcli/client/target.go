@@ -162,7 +162,7 @@ func (t Target) holdsProtected() bool {
 // trash-put itself reads an empty value as the root folder.
 func dataHome() (string, error) {
 	if data := os.Getenv("XDG_DATA_HOME"); filepath.IsAbs(data) {
-		return data, nil
+		return filepath.Clean(data), nil
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
