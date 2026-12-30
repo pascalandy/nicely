@@ -13,7 +13,7 @@
       "Assertions": [
         {
           "Job": "epub-to-pdf",
-          "ID": "epub-to-pdf-convert",
+          "ID": "epub-to-pdf",
           "Args": [
             "epub-to-pdf",
             "book.epub",
@@ -123,7 +123,7 @@
         },
         {
           "Job": "pdf-to-epub",
-          "ID": "pdf-to-epub-convert",
+          "ID": "pdf-to-epub",
           "Args": [
             "pdf-to-epub",
             "book.pdf",
@@ -314,7 +314,7 @@
           }
         },
         {
-          "ID": "local-recipes",
+          "ID": "list-recipes",
           "Job": "list-recipes",
           "Args": [
             "list-recipes",
