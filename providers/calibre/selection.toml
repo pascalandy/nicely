@@ -1,0 +1,11 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "c778dc9171a5044714c7e6313dbb2c1b74e8c3ba0f835b5ed5d2f0cd5b3c8cd0"
+request = "all"
+previous_sha256 = "7d7b4ae2ae8ac4008b5a31b72611db75053329508c35306012fd86e56f0cfed6"
+approval = "Pascal: « Pour tout ce qui est en lien avec Nicely à 85 95 % et plus tu peux toujours autoriser le merge. » « Nicely, 90% et plus, full-send » Alfred, v7.md règle 1: Corriger une liste figée pour la rendre plus complète ou plus exacte, sans jamais retirer une fonction, si Neon approuve. Neon high R1 approved adding list-recipes and recording feed-recipe."
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["epub-to-pdf", "pdf-to-epub", "list-recipes"]

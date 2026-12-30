@@ -1492,10 +1492,13 @@ issue = 529
 notes = []
 
 [tool.calibre]
+access = "open"
+executable = "ebook-convert"
 kind = "cli"
 collections = ["ebook"]
-evidence = "menu: EPUB to PDF and PDF to EPUB (Convertio, FreeConvert); CLI use unverified"
-status = "candidate"
+evidence = "ebook-convert 9.19.0: EPUB to PDF, PDF to EPUB and --list-recipes"
+status = "distilled"
+provider = "calibre"
 
 [tool.calibre.install.linux]
 with = "pacman"

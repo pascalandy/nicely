@@ -1,0 +1,104 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "calibre"
+executable = "ebook-convert"
+public_name = "calibre"
+version = "9.19.0"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "9.19.0"
+location = "sources/help.txt"
+sha256 = "7a07d42cba6b80bab1868f2ae7e621ba766914660429eb1e8b4d8257cf0cc8b7"
+items = ["epub-to-pdf", "pdf-to-epub", "help", "version", "list-recipes", "feed-recipe"]
+
+[[jobs]]
+id = "epub-to-pdf"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "pdf-to-epub"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "epub-to-pdf"
+source_id = "help"
+kind = "operation"
+source = "ebook-convert input.epub output.pdf"
+flags = []
+target = "result"
+job = "epub-to-pdf"
+
+[[coverage]]
+id = "pdf-to-epub"
+source_id = "help"
+kind = "operation"
+source = "ebook-convert input.pdf output.epub"
+flags = []
+target = "result"
+job = "pdf-to-epub"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "ebook-convert"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "ebook-convert"
+flags = ["--version"]
+target = "exclusion"
+job = "version"
+
+[[jobs]]
+id = "list-recipes"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "feed-recipe"
+class = "command"
+depends_on = []
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"
+
+[[coverage]]
+id = "list-recipes"
+source_id = "help"
+kind = "operation"
+source = "ebook-convert"
+flags = ["--list-recipes"]
+target = "result"
+job = "list-recipes"
+
+[[coverage]]
+id = "feed-recipe"
+source_id = "help"
+kind = "operation"
+source = "ebook-convert Name.recipe output.epub"
+flags = []
+target = "exclusion"
+job = "feed-recipe"

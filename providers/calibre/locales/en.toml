@@ -1,0 +1,63 @@
+["calibre.summary"]
+description = "Calibre summary"
+other = "Convert EPUB and PDF books or list built-in Calibre recipes"
+
+["calibre.arg.input"]
+description = "Calibre arg input"
+other = "Local book to convert"
+
+["calibre.arg.output"]
+description = "Calibre arg output"
+other = "Destination with the requested extension"
+
+["calibre.flag.force"]
+description = "Calibre flag force"
+other = "Replace an existing file"
+
+["calibre.text.done"]
+description = "Calibre text done"
+other = "Wrote {{.Output}}"
+
+["calibre.text.plan"]
+description = "Calibre text plan"
+other = "Would write {{.Output}}"
+
+["calibre.error.invalid"]
+description = "Calibre error invalid"
+other = "The book or its path is invalid"
+
+["calibre.hint.invalid"]
+description = "Calibre hint invalid"
+other = "Check both extensions, the source book and the destination directory"
+
+["calibre.error.conflict"]
+description = "Calibre error conflict"
+other = "The destination changed during conversion"
+
+["calibre.hint.conflict"]
+description = "Calibre hint conflict"
+other = "Choose another destination"
+
+["calibre.error.runtime"]
+description = "Calibre error runtime"
+other = "Calibre could not produce a valid book"
+
+["calibre.hint.runtime"]
+description = "Calibre hint runtime"
+other = "Check the ebook-convert installation and any source book"
+
+["calibre.epub-to-pdf"]
+description = "Calibre epub-to-pdf"
+other = "Convert a local EPUB book to PDF"
+
+["calibre.pdf-to-epub"]
+description = "Calibre pdf-to-epub"
+other = "Convert a local PDF book to EPUB"
+
+["calibre.list-recipes"]
+description = "Summary of the local recipe catalogue"
+other = "List built-in recipe names without downloading articles"
+
+["calibre.error.recipes"]
+description = "Calibre failed to return a complete catalogue"
+other = "Calibre could not list the built-in recipes"

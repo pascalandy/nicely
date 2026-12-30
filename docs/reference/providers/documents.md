@@ -8,6 +8,7 @@ This page is part of [First-party providers](../providers.md).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
+| `calibre` | external | `ebook-convert` | none | none | Convert local books from EPUB to PDF or PDF to EPUB, and list built-in recipes | Distilled |
 | `docling` | external | `docling` | none | none | Convert local office files, HTML, EPUB, CSV and text PDFs. Embed sibling PNGs or split HTML into hierarchical chunks. List model presets and inspect engine options | Distilled; verified with `just distill verify` |
 | `espeakng` | external | `espeak-ng` | none | none | List voices, render and split WAV speech, save phonemes, inspect IPA and traces, and compile English dictionaries, debug rules, tunes and phoneme tables | Distilled; verified with `just distill verify` |
 | `hunspell` | external | `hunspell` | none | none | Check, correct, and analyze the spelling of local text files, and list dictionaries | Distilled; verified with `just distill verify` |

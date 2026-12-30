@@ -1,0 +1,25 @@
+[[facts]]
+kind = "sourced"
+statement = "Bounded scope: the graph selects both EPUB to PDF and PDF to EPUB. Extensions choose the operation. Keep layout, metadata, detection, font and debugging options at their defaults. Help and version are upkeep."
+source = "sources/help.txt"
+revision = "9.19.0"
+read = "ebook-convert book.epub book.pdf --help and ebook-convert book.pdf book.epub --help"
+
+[[facts]]
+kind = "inference"
+statement = "The no-machine-output gap calls for checking the resulting file. A local synchronous conversion needs no account, payment or service. There is no batch, retry, prompt, asynchronous finish or self-update. Reject incompatible paths, malformed containers and books over 128 MiB or 512 MiB expanded."
+
+[[experiments]]
+command = "ebook-convert book.epub book.pdf followed by ebook-convert book.pdf back.epub"
+result = "Both exited zero. The returned HTML contains the words orange lighthouse from the synthetic source."
+
+[[facts]]
+kind = "sourced"
+statement = "The help lists built-in recipes locally. A web feed recipe needs the feed data. BasicNewsRecipe.parse_feeds opens the feed URL and reads the response."
+source = "sources/feed.txt"
+revision = "9.19.0"
+read = "Installed calibre/web/feeds/news.py lines 1870-1876, 1886-1889 and 1899-1900, alongside sources/help.txt lines 21-23"
+
+[[experiments]]
+command = "ebook-convert --list-recipes"
+result = "Exit 0. The local catalogue printed Available recipes: and 1149 names and a count footer. No recipe was run."

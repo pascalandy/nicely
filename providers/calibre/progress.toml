@@ -1,0 +1,56 @@
+format_version = 1
+contract_version = 1
+skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+selection_sha256 = "e460b5c60539ebcb6ac512d78f18db11d388d1a41a0afdf0799ea08ee00a3aa5"
+
+[[jobs]]
+id = "epub-to-pdf"
+source = "ebook-convert input.epub output.pdf"
+flags = []
+class = "command"
+wave = 1
+command = "calibre epub-to-pdf"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "pdf-to-epub"
+source = "ebook-convert input.pdf output.epub"
+flags = []
+class = "command"
+wave = 1
+command = "calibre pdf-to-epub"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "help"
+source = "ebook-convert"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "ebook-convert"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "list-recipes"
+source = "ebook-convert"
+flags = ["--list-recipes"]
+class = "command"
+wave = 1
+command = "calibre list-recipes"
+status = "implemented"
+owner = "author"
+
+[[jobs]]
+id = "feed-recipe"
+source = "ebook-convert Name.recipe output.epub"
+flags = []
+status = "out-of-scope"
+reason = "excluded-by-human"
+quote = "nicely ; oui, exclure toute fonction qui exige un téléchargement ou un serveur, et livrer le reste"

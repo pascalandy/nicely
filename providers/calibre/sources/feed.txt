@@ -1,0 +1,13 @@
+    def parse_feeds(self) -> list[Feed]:
+        """
+        Create a list of articles from the list of feeds returned by :meth:`BasicNewsRecipe.get_feeds`.
+        Return a list of :class:`Feed` objects.
+        """
+        feeds = self.get_feeds()
+        parsed_feeds = []
+                url = url.decode('utf-8')
+            if url.startswith('feed://'):
+                url = 'http' + url[4:]
+            self.report_progress(0, _('Fetching feed') + f' {title or url}...')
+                with closing(br.open_novisit(url, timeout=self.timeout)) as f:
+                    raw = f.read()
