@@ -15,22 +15,22 @@ import (
 
 var (
 	errMalformed  = errors.New("unexpected encoder report")
-	dimensionLine = regexp.MustCompile(`(?m)^Dimension: (\d+) x (\d+)(?: \(with alpha\))?$`)
+	dimensionLine = regexp.MustCompile(`(?m)^Dimension: (\d+) x (\d+)( \(with alpha\))?$`)
 	estimateLine  = regexp.MustCompile(`^\d+ +\d+\.\d+$`)
 	metricLine    = regexp.MustCompile(`^([A-Z]+): B:\d+\.\d+ G:\d+\.\d+ R:\d+\.\d+ A:\d+\.\d+ +Total:(\d+\.\d+)$`)
 )
 
-func dimensions(log []byte) (int, int, error) {
+func dimensions(log []byte) (int, int, bool, error) {
 	m := dimensionLine.FindAllSubmatch(log, -1)
 	if len(m) != 1 {
-		return 0, 0, errMalformed
+		return 0, 0, false, errMalformed
 	}
 	w, _ := strconv.Atoi(string(m[0][1]))
 	h, _ := strconv.Atoi(string(m[0][2]))
 	if w < 1 || h < 1 || w > 16383 || h > 16383 {
-		return 0, 0, errMalformed
+		return 0, 0, false, errMalformed
 	}
-	return w, h, nil
+	return w, h, len(m[0][3]) > 0, nil
 }
 
 func decoded(end wrap.Ended, w, h int) error {
@@ -104,7 +104,7 @@ func parse(log []byte, verb, mode string) (MeasureResult, error) {
 		}
 		return result, nil
 	}
-	w, h, err := dimensions(log)
+	w, h, _, err := dimensions(log)
 	if err != nil {
 		return result, err
 	}

@@ -115,29 +115,44 @@ func intact(f *os.File) bool {
 		if _, err := png.Decode(f); err != nil {
 			return false
 		}
-		return !animatedPNG(f)
+		return validPNG(f)
 	case bytes.HasPrefix(prefix[:n], []byte{255, 216}):
 		_, err := jpeg.Decode(f)
 		return err == nil
 	case string(prefix[:4]) == "RIFF":
 		return checkWebP(f) == nil
+	case n >= 2 && prefix[0] == 'P' && (prefix[1] == '5' || prefix[1] == '6' || prefix[1] == '7'):
+		return checkPNM(f) == nil
 	}
 	return n > 0
 }
 
-func animatedPNG(f *os.File) bool {
+func validPNG(f *os.File) bool {
+	info, err := f.Stat()
+	if err != nil {
+		return false
+	}
+	size := info.Size()
 	var chunk [8]byte
 	for offset := int64(8); ; {
-		if _, err := f.ReadAt(chunk[:], offset); err != nil {
-			return true
-		}
-		switch string(chunk[4:]) {
-		case "acTL":
-			return true
-		case "IEND":
+		if size-offset < 12 {
 			return false
 		}
-		offset += 12 + int64(binary.BigEndian.Uint32(chunk[:]))
+		if _, err := f.ReadAt(chunk[:], offset); err != nil {
+			return false
+		}
+		length := int64(binary.BigEndian.Uint32(chunk[:]))
+		if length > size-offset-12 {
+			return false
+		}
+		next := offset + 12 + length
+		switch string(chunk[4:]) {
+		case "acTL":
+			return false
+		case "IEND":
+			return length == 0 && next == size
+		}
+		offset = next
 	}
 }
 

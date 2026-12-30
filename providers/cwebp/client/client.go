@@ -2,7 +2,6 @@
 package client
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"io"
@@ -92,8 +91,7 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		if err != nil {
 			return err
 		}
-		width, height, err = dimensions(log)
-		alpha = bytes.Contains(log, []byte(" (with alpha)"))
+		width, height, alpha, err = dimensions(log)
 		if err != nil || r.Dump {
 			return err
 		}
