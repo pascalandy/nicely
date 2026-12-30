@@ -1,0 +1,330 @@
+format_version = 1
+contract_version = 1
+domain = "ffsubsync"
+
+[programs.ffsubsync]
+version = "0.5.1"
+probe = ["-v"]
+install = { uv = ["uv", "tool", "install", "ffsubsync"] }
+
+[programs.ffmpeg]
+version = "9.1"
+probe = ["-version"]
+install = { brew = ["brew", "install", "ffmpeg"], pacman = ["sudo", "pacman", "-S", "ffmpeg"] }
+
+[[errors]]
+code = "FFSUBSYNC_INVALID_INPUT"
+exit = 2
+
+[[commands]]
+path = "ffsubsync"
+summary = "ffsubsync.summary"
+examples = ["ncly ffsubsync sync reference.srt input.srt output.srt --dry-run"]
+
+[[commands]]
+path = "ffsubsync sync"
+summary = "ffsubsync.sync"
+examples = ["ncly ffsubsync sync reference.srt input.srt output.srt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffsubsync", "ffmpeg"] }
+args = [
+  { name = "reference", required = true, summary = "ffsubsync.reference" },
+  { name = "input", required = true, summary = "ffsubsync.input" },
+  { name = "output", required = true, summary = "ffsubsync.output" },
+]
+flags = [
+  { name = "force", summary = "ffsubsync.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffsubsync auto-detect"
+summary = "ffsubsync.auto-detect"
+examples = ["ncly ffsubsync auto-detect movie.mkv output.srt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffsubsync", "ffmpeg"] }
+args = [
+  { name = "reference", required = true, summary = "ffsubsync.reference" },
+  { name = "output", required = true, summary = "ffsubsync.output" },
+]
+flags = [
+  { name = "force", summary = "ffsubsync.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffsubsync overwrite"
+summary = "ffsubsync.overwrite"
+examples = ["ncly ffsubsync overwrite reference.srt input.srt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffsubsync", "ffmpeg"] }
+args = [
+  { name = "reference", required = true, summary = "ffsubsync.reference" },
+  { name = "output", required = true, summary = "ffsubsync.inplace" },
+]
+flags = [
+  { name = "force", summary = "ffsubsync.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffsubsync merge"
+summary = "ffsubsync.merge"
+examples = ["ncly ffsubsync merge reference.srt input.srt output.srt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffsubsync", "ffmpeg"] }
+args = [
+  { name = "reference", required = true, summary = "ffsubsync.reference" },
+  { name = "input", required = true, summary = "ffsubsync.input" },
+  { name = "output", required = true, summary = "ffsubsync.output" },
+]
+flags = [
+  { name = "force", summary = "ffsubsync.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffsubsync offset"
+summary = "ffsubsync.offset"
+examples = ["ncly ffsubsync offset input.srt output.srt --seconds 1 --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffsubsync", "ffmpeg"] }
+args = [
+  { name = "input", required = true, summary = "ffsubsync.input" },
+  { name = "output", required = true, summary = "ffsubsync.output" },
+]
+flags = [
+  { name = "seconds", summary = "ffsubsync.seconds", value = "seconds", type = "number", required = true, minimum = -86400, maximum = 86400 },
+  { name = "force", summary = "ffsubsync.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffsubsync extract"
+summary = "ffsubsync.extract"
+examples = ["ncly ffsubsync extract movie.mkv output.srt --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffsubsync", "ffmpeg"] }
+args = [
+  { name = "reference", required = true, summary = "ffsubsync.reference" },
+  { name = "output", required = true, summary = "ffsubsync.output" },
+]
+flags = [
+  { name = "force", summary = "ffsubsync.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffsubsync serialize"
+summary = "ffsubsync.serialize"
+examples = ["ncly ffsubsync serialize reference.srt speech.npz --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffsubsync", "ffmpeg"] }
+args = [
+  { name = "reference", required = true, summary = "ffsubsync.reference" },
+  { name = "output", required = true, summary = "ffsubsync.output" },
+]
+flags = [
+  { name = "force", summary = "ffsubsync.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }
+
+[[commands]]
+path = "ffsubsync test-case"
+summary = "ffsubsync.test-case"
+examples = ["ncly ffsubsync test-case reference.srt input.srt case.tar.gz --dry-run"]
+effects = { user_writes = true, network = false, paid = false }
+modes = { dry_run = true }
+requires = { bins = ["ffsubsync", "ffmpeg"] }
+args = [
+  { name = "reference", required = true, summary = "ffsubsync.reference" },
+  { name = "input", required = true, summary = "ffsubsync.input" },
+  { name = "output", required = true, summary = "ffsubsync.output" },
+]
+flags = [
+  { name = "force", summary = "ffsubsync.force" },
+]
+
+[commands.result.schema]
+type = "object"
+required = ["output", "bytes_written"]
+
+[commands.result.schema.properties]
+output = { type = "string" }
+bytes_written = { type = "integer", minimum = 1 }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "output", "overwrite", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+output = { type = "string" }
+overwrite = { type = "boolean" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

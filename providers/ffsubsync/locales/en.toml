@@ -1,0 +1,91 @@
+["ffsubsync.summary"]
+description = "ffsubsync summary text"
+other = "Synchronize and shift local subtitles"
+
+["ffsubsync.reference"]
+description = "ffsubsync reference text"
+other = "Local reference file"
+
+["ffsubsync.input"]
+description = "ffsubsync input text"
+other = "UTF-8 SubRip file"
+
+["ffsubsync.output"]
+description = "ffsubsync output text"
+other = "Destination file"
+
+["ffsubsync.seconds"]
+description = "ffsubsync seconds text"
+other = "Nonzero shift in seconds"
+
+["ffsubsync.force"]
+description = "ffsubsync force text"
+other = "Allow replacement of the destination"
+
+["ffsubsync.invalid"]
+description = "ffsubsync invalid text"
+other = "Cannot read the supplied input"
+
+["ffsubsync.fix"]
+description = "ffsubsync fix text"
+other = "Check the file type, cue times and text"
+
+["ffsubsync.failed"]
+description = "ffsubsync failed text"
+other = "Could not produce the requested file"
+
+["ffsubsync.retry"]
+description = "ffsubsync retry text"
+other = "Check the reference and output directory"
+
+["ffsubsync.plan"]
+description = "ffsubsync plan text"
+other = "Would write {{.Path}}"
+
+["ffsubsync.done"]
+description = "ffsubsync done text"
+other = "Wrote {{.Path}}"
+
+["ffsubsync.usage"]
+description = "ffsubsync usage text"
+other = "Invalid destination or shift"
+
+["ffsubsync.change"]
+description = "ffsubsync change text"
+other = "Check the destination path and command arguments"
+
+["ffsubsync.sync"]
+description = "ffsubsync sync text"
+other = "Align subtitles to a reference"
+
+["ffsubsync.auto-detect"]
+description = "ffsubsync auto-detect text"
+other = "Align the matching sibling SRT file to local media"
+
+["ffsubsync.overwrite"]
+description = "ffsubsync overwrite text"
+other = "Align and replace a subtitle file"
+
+["ffsubsync.merge"]
+description = "ffsubsync merge text"
+other = "Combine aligned cues with reference subtitles"
+
+["ffsubsync.offset"]
+description = "ffsubsync offset text"
+other = "Shift all cue times by a fixed delay"
+
+["ffsubsync.extract"]
+description = "ffsubsync extract text"
+other = "Extract the first embedded subtitle track"
+
+["ffsubsync.serialize"]
+description = "ffsubsync serialize text"
+other = "Cache reference speech activity in NPZ format"
+
+["ffsubsync.test-case"]
+description = "ffsubsync test-case text"
+other = "Package subtitles and speech data for diagnosis"
+
+["ffsubsync.inplace"]
+description = "Subtitle file read and replaced by overwrite"
+other = "Existing UTF-8 SRT file to align in place"

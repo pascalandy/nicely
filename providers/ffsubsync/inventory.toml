@@ -1,0 +1,162 @@
+format_version = 1
+contract_version = 1
+
+[tool]
+requested = "ffsubsync"
+executable = "ffsubsync"
+public_name = "ffsubsync"
+version = "0.5.1"
+
+[[programs]]
+executable = "ffmpeg"
+version = "9.1"
+
+[[sources]]
+id = "help"
+kind = "help"
+revision = "0.5.1"
+location = "sources/help.txt"
+sha256 = "777a91a4dd6b9e2538971b0eec20632828ca198489184d3a0e311d4daf0cefcb"
+items = ["sync", "auto-detect", "overwrite", "merge", "offset", "extract", "serialize", "test-case", "help", "version"]
+
+[[jobs]]
+id = "sync"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "auto-detect"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "overwrite"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "merge"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "offset"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "extract"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "serialize"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "test-case"
+class = "command"
+depends_on = []
+
+[[jobs]]
+id = "help"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+class = "command"
+depends_on = []
+reason = "tool-upkeep"
+
+[[coverage]]
+id = "sync"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = ["-i", "-o"]
+target = "result"
+job = "sync"
+
+[[coverage]]
+id = "auto-detect"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = []
+target = "result"
+job = "auto-detect"
+
+[[coverage]]
+id = "overwrite"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = ["--overwrite-input"]
+target = "result"
+job = "overwrite"
+
+[[coverage]]
+id = "merge"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = ["--merge-with-reference"]
+target = "result"
+job = "merge"
+
+[[coverage]]
+id = "offset"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = ["--apply-offset-seconds"]
+target = "result"
+job = "offset"
+
+[[coverage]]
+id = "extract"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = ["--extract-subs-from-stream"]
+target = "result"
+job = "extract"
+
+[[coverage]]
+id = "serialize"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = ["--serialize-speech"]
+target = "result"
+job = "serialize"
+
+[[coverage]]
+id = "test-case"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = ["--make-test-case"]
+target = "result"
+job = "test-case"
+
+[[coverage]]
+id = "help"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = ["--help"]
+target = "exclusion"
+job = "help"
+
+[[coverage]]
+id = "version"
+source_id = "help"
+kind = "operation"
+source = "ffsubsync"
+flags = ["--version"]
+target = "exclusion"
+job = "version"

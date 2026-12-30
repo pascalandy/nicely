@@ -158,7 +158,8 @@ command = "pnpm add -g editly"
 kind = "cli"
 collections = ["video"]
 evidence = "unverified"
-status = "candidate"
+status = "distilled"
+provider = "ffsubsync"
 access = "open"
 
 [tool.ffsubsync.install.macos]

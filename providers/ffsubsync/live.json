@@ -1,0 +1,859 @@
+{
+  "Fixtures": {
+    "one.srt": "MQowMDowMDowMSwwMDAgLS0+IDAwOjAwOjAyLDAwMApTYW1wbGUgMQoK",
+    "two.srt": "MQowMDowMDowMiwwMDAgLS0+IDAwOjAwOjAzLDAwMApTYW1wbGUgMgoK",
+    "movie.srt": "MQowMDowMDowMiwwMDAgLS0+IDAwOjAwOjAzLDAwMApTYW1wbGUgMgoK",
+    "movie.mkv": "GkXfo6NChoEBQveBAULygQRC84EIQoKIbWF0cm9za2FCh4EEQoWBAhhTgGcBAAAAAAAB/RFNm3TAv4Swirh8TbuLU6uEFUmpZlOsgaFNu4tTq4QWVK5rU6yB8U27jFOrhBJUw2dTrIIBNE27jFOrhBxTu2tTrIIB3OwBAAAAAAAAUwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFUmpZsu/hEQyWbwq17GDD0JATYCNTGF2ZjYzLjE2LjEwMFdBjUxhdmY2My4xNi4xMDBzpJDXIgH1nrGbAlNoLfrqm1bzRImIQJ9AAAAAAAAWVK5rvr+E53TrLK4BAAAAAAAAL9eBAXPFiPq3yMDqbxrXnIEAIrWcg3VuZIiBAIaLU19URVhUL1VURjiDgRFV7oEAElTDZ0B/v4TBe/Qxc3OgY8CAZ8iaRaOHRU5DT0RFUkSHjUxhdmY2My4xNi4xMDBzc9NjwItjxYj6t8jA6m8a12fInkWjh0VOQ09ERVJEh5FMYXZjNjMuMjQuMTAwIHNydGfIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDIuMDAwMDAwMDAwAB9DtnWev4SiIcIn54ID6KCSoYyBAAAAU2FtcGxlIDGbggPoHFO7a5y/hHDdCn67lLOCA+i3jveBAfGCAbnwgQqyggPo",
+    "bad.srt": "YnJva2VuCg==",
+    "kept.srt": "ZXhpc3Rpbmc=",
+    "kept.npz": "ZXhpc3Rpbmc=",
+    "kept.tar.gz": "ZXhpc3Rpbmc="
+  },
+  "Limits": {
+    "RunSeconds": 600
+  },
+  "Cases": [
+    {
+      "ID": "local",
+      "Assertions": [
+        {
+          "Job": "sync",
+          "ID": "sync-dry",
+          "Args": [
+            "sync",
+            "one.srt",
+            "two.srt",
+            "result.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-occupied",
+          "Args": [
+            "sync",
+            "one.srt",
+            "two.srt",
+            "kept.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept.srt": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync",
+          "Args": [
+            "sync",
+            "one.srt",
+            "two.srt",
+            "result.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": true,
+                "SHA256": "19f2250e6263604f4c3912ebdf4bdeea7c11295663f20b909a7b3494d143d8c1"
+              }
+            },
+            "Fields": {
+              "bytes_written": 42
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-invalid",
+          "Args": [
+            "sync",
+            "bad.srt",
+            "two.srt",
+            "result.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "auto-detect",
+          "ID": "auto-detect-dry",
+          "Args": [
+            "auto-detect",
+            "movie.mkv",
+            "result.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "auto-detect",
+          "ID": "auto-detect-occupied",
+          "Args": [
+            "auto-detect",
+            "movie.mkv",
+            "kept.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept.srt": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "auto-detect",
+          "ID": "auto-detect",
+          "Args": [
+            "auto-detect",
+            "movie.mkv",
+            "result.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": true,
+                "SHA256": "19f2250e6263604f4c3912ebdf4bdeea7c11295663f20b909a7b3494d143d8c1"
+              }
+            },
+            "Fields": {
+              "bytes_written": 42
+            }
+          }
+        },
+        {
+          "Job": "auto-detect",
+          "ID": "auto-detect-invalid",
+          "Args": [
+            "auto-detect",
+            "bad.srt",
+            "result.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "overwrite",
+          "ID": "overwrite-dry",
+          "Args": [
+            "overwrite",
+            "one.srt",
+            "two.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "two.srt": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "overwrite",
+          "ID": "overwrite-occupied",
+          "Args": [
+            "overwrite",
+            "one.srt",
+            "two.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "two.srt": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "overwrite",
+          "ID": "overwrite",
+          "Args": [
+            "overwrite",
+            "one.srt",
+            "two.srt",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "two.srt": {
+                "Exists": true,
+                "SHA256": "19f2250e6263604f4c3912ebdf4bdeea7c11295663f20b909a7b3494d143d8c1"
+              }
+            },
+            "Fields": {
+              "bytes_written": 42
+            }
+          }
+        },
+        {
+          "Job": "overwrite",
+          "ID": "overwrite-invalid",
+          "Args": [
+            "overwrite",
+            "bad.srt",
+            "two.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "two.srt": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-dry",
+          "Args": [
+            "merge",
+            "one.srt",
+            "two.srt",
+            "result.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-occupied",
+          "Args": [
+            "merge",
+            "one.srt",
+            "two.srt",
+            "kept.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept.srt": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge",
+          "Args": [
+            "merge",
+            "one.srt",
+            "two.srt",
+            "result.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": true,
+                "SHA256": "198c78485c4bbfb9e6cb994f84eaad0688808b7e65170c02662d587a9ee0fe76"
+              }
+            },
+            "Fields": {
+              "bytes_written": 51
+            }
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-invalid",
+          "Args": [
+            "merge",
+            "bad.srt",
+            "two.srt",
+            "result.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "offset",
+          "ID": "offset-dry",
+          "Args": [
+            "offset",
+            "one.srt",
+            "result.srt",
+            "--seconds",
+            "1",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "offset",
+          "ID": "offset-occupied",
+          "Args": [
+            "offset",
+            "one.srt",
+            "kept.srt",
+            "--seconds",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept.srt": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "offset",
+          "ID": "offset",
+          "Args": [
+            "offset",
+            "one.srt",
+            "result.srt",
+            "--seconds",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": true,
+                "SHA256": "a7b6b224becc679ca942504c0193d666268b2a6e2b9c627a04a5d1402bca1b5b"
+              }
+            },
+            "Fields": {
+              "bytes_written": 42
+            }
+          }
+        },
+        {
+          "Job": "offset",
+          "ID": "offset-invalid",
+          "Args": [
+            "offset",
+            "bad.srt",
+            "result.srt",
+            "--seconds",
+            "1",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-dry",
+          "Args": [
+            "extract",
+            "movie.mkv",
+            "result.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-occupied",
+          "Args": [
+            "extract",
+            "movie.mkv",
+            "kept.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept.srt": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract",
+          "Args": [
+            "extract",
+            "movie.mkv",
+            "result.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": true,
+                "SHA256": "2543f0a0d55119cf8b852e26bc10997213f59b5d0770dc79edb2d26bed7473a1"
+              }
+            },
+            "Fields": {
+              "bytes_written": 42
+            }
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-invalid",
+          "Args": [
+            "extract",
+            "bad.srt",
+            "result.srt",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "serialize",
+          "ID": "serialize-dry",
+          "Args": [
+            "serialize",
+            "one.srt",
+            "result.npz",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.npz": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "serialize",
+          "ID": "serialize-occupied",
+          "Args": [
+            "serialize",
+            "one.srt",
+            "kept.npz",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept.npz": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "serialize",
+          "ID": "serialize",
+          "Args": [
+            "serialize",
+            "one.srt",
+            "result.npz",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.npz": {
+                "Exists": true,
+                "SHA256": "51facb26c0331bff6ed49eb8e1ebbf4dec299162113a4ad4e4c1b201372e8933"
+              }
+            },
+            "Fields": {
+              "bytes_written": 227
+            }
+          }
+        },
+        {
+          "Job": "serialize",
+          "ID": "serialize-invalid",
+          "Args": [
+            "serialize",
+            "bad.srt",
+            "result.npz",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.npz": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "test-case",
+          "ID": "test-case-dry",
+          "Args": [
+            "test-case",
+            "one.srt",
+            "two.srt",
+            "result.tar.gz",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.tar.gz": {
+                "Exists": false
+              }
+            },
+            "Fields": {
+              "dry_run": true
+            }
+          }
+        },
+        {
+          "Job": "test-case",
+          "ID": "test-case-occupied",
+          "Args": [
+            "test-case",
+            "one.srt",
+            "two.srt",
+            "kept.tar.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "kept.tar.gz": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "CONFIRMATION_REQUIRED"
+          }
+        },
+        {
+          "Job": "test-case",
+          "ID": "test-case",
+          "Args": [
+            "test-case",
+            "one.srt",
+            "two.srt",
+            "result.tar.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.tar.gz": {
+                "Exists": true,
+                "SHA256": "642815f9b5f229ba881f0d1c9c2131a7a40e74c4cda0a6ff8667f5129b562271"
+              }
+            },
+            "Fields": {
+              "bytes_written": 188
+            }
+          }
+        },
+        {
+          "Job": "test-case",
+          "ID": "test-case-invalid",
+          "Args": [
+            "test-case",
+            "bad.srt",
+            "two.srt",
+            "result.tar.gz",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.tar.gz": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-invalid-dry",
+          "Args": [
+            "sync",
+            "bad.srt",
+            "two.srt",
+            "result.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "auto-detect",
+          "ID": "auto-detect-invalid-dry",
+          "Args": [
+            "auto-detect",
+            "bad.srt",
+            "result.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "overwrite",
+          "ID": "overwrite-invalid-dry",
+          "Args": [
+            "overwrite",
+            "bad.srt",
+            "two.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "two.srt": {
+                "Exists": true,
+                "Same": true
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "merge",
+          "ID": "merge-invalid-dry",
+          "Args": [
+            "merge",
+            "bad.srt",
+            "two.srt",
+            "result.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "offset",
+          "ID": "offset-invalid-dry",
+          "Args": [
+            "offset",
+            "bad.srt",
+            "result.srt",
+            "--seconds",
+            "1",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "extract",
+          "ID": "extract-invalid-dry",
+          "Args": [
+            "extract",
+            "bad.srt",
+            "result.srt",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.srt": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "serialize",
+          "ID": "serialize-invalid-dry",
+          "Args": [
+            "serialize",
+            "bad.srt",
+            "result.npz",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.npz": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        },
+        {
+          "Job": "test-case",
+          "ID": "test-case-invalid-dry",
+          "Args": [
+            "test-case",
+            "bad.srt",
+            "two.srt",
+            "result.tar.gz",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Files": {
+              "result.tar.gz": {
+                "Exists": false
+              }
+            },
+            "Exit": 2,
+            "Code": "FFSUBSYNC_INVALID_INPUT"
+          }
+        }
+      ]
+    }
+  ]
+}

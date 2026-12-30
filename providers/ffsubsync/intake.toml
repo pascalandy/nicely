@@ -1,0 +1,22 @@
+[[facts]]
+kind = "sourced"
+statement = "ffsubsync aligns explicit or discovered subtitles, replaces inputs, merges tracks, applies a fixed shift, extracts an embedded stream, saves speech activity and creates diagnostic archives. Help and version are upkeep."
+source = "sources/help.txt"
+revision = "0.5.1"
+read = "ffsubsync --help"
+
+[[facts]]
+kind = "inference"
+statement = "Bound local operations to UTF-8 SRT, local media and explicit output paths. Encoding, VAD (including optional Whisper model paths), PGS, duration, quality thresholds, split and segment controls, frame rate, worker count, logging, binary paths and other alignment tuning are not separate results. Avoid arbitrary executable or filter arguments."
+
+[[experiments]]
+command = "ffsubsync -i bad.srt --strict --apply-offset-seconds 1 -o out.srt"
+result = "Exit 0 with no output for broken text. Validate subtitle cues before execution and verify the staged result before publication."
+
+[[experiments]]
+command = "ffsubsync ref.wav -i 1.srt --whisper-weights model.bin -o out.srt"
+result = "Exit 1. FFmpeg n9.1 lacks the optional whisper filter, even with a local path."
+
+[[experiments]]
+command = "ffsubsync -i 1.srt --apply-offset-seconds 1 -o out.srt"
+result = "Exit 0. The cue moved from 1 to 2 seconds. A second sample moved from 2 to 3 seconds."

@@ -1,0 +1,9 @@
+format_version = 1
+contract_version = 1
+inventory_sha256 = "fc877fc865236ad9e59e79e687f94b000c8b530af2c47c41498c74e286b84fa5"
+request = "all"
+
+[[waves]]
+id = 1
+chosen = "all"
+selected = ["sync", "auto-detect", "overwrite", "merge", "offset", "extract", "serialize", "test-case"]

@@ -1,0 +1,98 @@
+format_version = 1
+contract_version = 1
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
+selection_sha256 = "ea1baed9f944547e220100ff6688309cc563bd659b8f5527ef5a239547f274c0"
+
+[[jobs]]
+id = "sync"
+source = "ffsubsync"
+flags = ["-i", "-o"]
+class = "command"
+wave = 1
+command = "ffsubsync sync"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "auto-detect"
+source = "ffsubsync"
+flags = []
+class = "command"
+wave = 1
+command = "ffsubsync auto-detect"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "overwrite"
+source = "ffsubsync"
+flags = ["--overwrite-input"]
+class = "command"
+wave = 1
+command = "ffsubsync overwrite"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "merge"
+source = "ffsubsync"
+flags = ["--merge-with-reference"]
+class = "command"
+wave = 1
+command = "ffsubsync merge"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "offset"
+source = "ffsubsync"
+flags = ["--apply-offset-seconds"]
+class = "command"
+wave = 1
+command = "ffsubsync offset"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "extract"
+source = "ffsubsync"
+flags = ["--extract-subs-from-stream"]
+class = "command"
+wave = 1
+command = "ffsubsync extract"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "serialize"
+source = "ffsubsync"
+flags = ["--serialize-speech"]
+class = "command"
+wave = 1
+command = "ffsubsync serialize"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "test-case"
+source = "ffsubsync"
+flags = ["--make-test-case"]
+class = "command"
+wave = 1
+command = "ffsubsync test-case"
+status = "implemented"
+owner = "codex"
+
+[[jobs]]
+id = "help"
+source = "ffsubsync"
+flags = ["--help"]
+status = "out-of-scope"
+reason = "tool-upkeep"
+
+[[jobs]]
+id = "version"
+source = "ffsubsync"
+flags = ["--version"]
+status = "out-of-scope"
+reason = "tool-upkeep"
