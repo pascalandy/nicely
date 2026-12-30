@@ -10,7 +10,9 @@ flags = ["-i", "-o"]
 class = "command"
 wave = 1
 command = "ffsubsync sync"
-status = "implemented"
+status = "tested"
+tool_version = "0.5.1"
+evidence = "live.json#sync"
 owner = "codex"
 
 [[jobs]]
@@ -20,7 +22,9 @@ flags = []
 class = "command"
 wave = 1
 command = "ffsubsync auto-detect"
-status = "implemented"
+status = "tested"
+tool_version = "0.5.1"
+evidence = "live.json#auto-detect"
 owner = "codex"
 
 [[jobs]]
@@ -30,7 +34,9 @@ flags = ["--overwrite-input"]
 class = "command"
 wave = 1
 command = "ffsubsync overwrite"
-status = "implemented"
+status = "tested"
+tool_version = "0.5.1"
+evidence = "live.json#overwrite"
 owner = "codex"
 
 [[jobs]]
@@ -40,7 +46,9 @@ flags = ["--merge-with-reference"]
 class = "command"
 wave = 1
 command = "ffsubsync merge"
-status = "implemented"
+status = "tested"
+tool_version = "0.5.1"
+evidence = "live.json#merge"
 owner = "codex"
 
 [[jobs]]
@@ -50,7 +58,9 @@ flags = ["--apply-offset-seconds"]
 class = "command"
 wave = 1
 command = "ffsubsync offset"
-status = "implemented"
+status = "tested"
+tool_version = "0.5.1"
+evidence = "live.json#offset"
 owner = "codex"
 
 [[jobs]]
@@ -60,7 +70,9 @@ flags = ["--extract-subs-from-stream"]
 class = "command"
 wave = 1
 command = "ffsubsync extract"
-status = "implemented"
+status = "tested"
+tool_version = "0.5.1"
+evidence = "live.json#extract"
 owner = "codex"
 
 [[jobs]]
@@ -70,7 +82,9 @@ flags = ["--serialize-speech"]
 class = "command"
 wave = 1
 command = "ffsubsync serialize"
-status = "implemented"
+status = "tested"
+tool_version = "0.5.1"
+evidence = "live.json#serialize"
 owner = "codex"
 
 [[jobs]]
@@ -80,7 +94,9 @@ flags = ["--make-test-case"]
 class = "command"
 wave = 1
 command = "ffsubsync test-case"
-status = "implemented"
+status = "tested"
+tool_version = "0.5.1"
+evidence = "live.json#test-case"
 owner = "codex"
 
 [[jobs]]
