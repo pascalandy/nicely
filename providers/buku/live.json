@@ -50,6 +50,17 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 5,
+        "url": "https://example.com/x",
+        "title": "",
+        "tags": [],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -76,6 +87,17 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/x",
+        "title": "-dash title",
+        "tags": [],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -105,6 +127,21 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 5,
+        "url": "https://example.com/x",
+        "title": "",
+        "tags": [
+         "-x",
+         "two words",
+         "work"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -130,6 +167,17 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 5,
+        "url": "https://example.com/x",
+        "title": "",
+        "tags": [],
+        "note": "a & b"
+       }
+      ]
      }
     },
     {
@@ -284,6 +332,46 @@
        "count": 4,
        "total": 4
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 2,
+        "url": "https://example.org/docs",
+        "title": "Team docs",
+        "tags": [
+         "work"
+        ],
+        "note": ""
+       },
+       {
+        "index": 3,
+        "url": "https://example.net/blank",
+        "title": "",
+        "tags": [],
+        "note": ""
+       },
+       {
+        "index": 4,
+        "url": "https://example.com/bread",
+        "title": "Bread recipe",
+        "tags": [
+         "baking",
+         "cooking"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -302,6 +390,30 @@
        "count": 2,
        "total": 2
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 4,
+        "url": "https://example.com/bread",
+        "title": "Bread recipe",
+        "tags": [
+         "baking",
+         "cooking"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -320,6 +432,36 @@
        "count": 3,
        "total": 4
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 2,
+        "url": "https://example.org/docs",
+        "title": "Team docs",
+        "tags": [
+         "work"
+        ],
+        "note": ""
+       },
+       {
+        "index": 3,
+        "url": "https://example.net/blank",
+        "title": "",
+        "tags": [],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -336,6 +478,9 @@
        "count": 0,
        "total": 0
       }
+     },
+     "Equal": {
+      "bookmarks": []
      }
     },
     {
@@ -455,6 +600,29 @@
        "count": 2,
        "total": 2
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 2,
+        "url": "https://example.org/docs",
+        "title": "Team docs",
+        "tags": [
+         "work"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -472,6 +640,9 @@
        "count": 0,
        "total": 0
       }
+     },
+     "Equal": {
+      "bookmarks": []
      }
     },
     {
@@ -490,6 +661,20 @@
        "count": 1,
        "total": 1
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       }
+      ]
      }
     },
     {
@@ -535,6 +720,20 @@
        "count": 1,
        "total": 1
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       }
+      ]
      }
     },
     {
@@ -553,6 +752,17 @@
        "count": 1,
        "total": 1
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 3,
+        "url": "https://example.net/blank",
+        "title": "",
+        "tags": [],
+        "note": ""
+       }
+      ]
      }
     }
    ]
@@ -576,6 +786,30 @@
        "count": 2,
        "total": 2
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 4,
+        "url": "https://example.com/bread",
+        "title": "Bread recipe",
+        "tags": [
+         "baking",
+         "cooking"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -621,6 +855,29 @@
        "count": 2,
        "total": 2
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 2,
+        "url": "https://example.org/docs",
+        "title": "Team docs",
+        "tags": [
+         "work"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -640,6 +897,20 @@
        "count": 1,
        "total": 1
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       }
+      ]
      }
     },
     {
@@ -657,6 +928,9 @@
        "count": 0,
        "total": 0
       }
+     },
+     "Equal": {
+      "bookmarks": []
      }
     },
     {
@@ -712,6 +986,19 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta",
+        "tags": [
+         "food"
+        ],
+        "note": "salt"
+       }
+      ]
      }
     },
     {
@@ -738,6 +1025,29 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 2,
+        "url": "https://example.org/docs",
+        "title": "",
+        "tags": [
+         "work"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -763,6 +1073,19 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 2,
+        "url": "https://example.org/docs",
+        "title": "Team docs",
+        "tags": [
+         "work"
+        ],
+        "note": "-dash note"
+       }
+      ]
      }
     },
     {
@@ -790,6 +1113,20 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 3,
+        "url": "https://example.net/blank",
+        "title": "",
+        "tags": [
+         "-x",
+         "b"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -816,6 +1153,19 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 3,
+        "url": "https://example.net/blank",
+        "title": "",
+        "tags": [
+         "italy"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -843,6 +1193,28 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 4,
+        "url": "https://example.com/bread",
+        "title": "Bread recipe",
+        "tags": [
+         "baking"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -991,6 +1363,20 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       }
+      ]
      }
     },
     {
@@ -1626,7 +2012,8 @@
       "Files": {
        "out.xbel": {
         "Exists": true,
-        "Prefix": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554"
+        "Prefix": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554",
+        "SHA256": "72a8d7a0b665d307f96c611e7cc774e3e5664e781120ef9a9f1017bf72e184d2"
        },
        "b.db": {
         "Exists": true,
@@ -1654,7 +2041,8 @@
       "Files": {
        "out.md": {
         "Exists": true,
-        "Prefix": "2d205b5061737461207265636970655d2868747470733a2f2f6578616d706c65"
+        "Prefix": "2d205b5061737461207265636970655d2868747470733a2f2f6578616d706c65",
+        "SHA256": "bcba8c46c46f0450da6f6fac7e7928bb72404e0e1f77ed73f8b734f4f0cc8569"
        },
        "b.db": {
         "Exists": true,
@@ -1682,7 +2070,8 @@
       "Files": {
        "out.org": {
         "Exists": true,
-        "Prefix": "2a205b5b68747470733a2f2f6578616d706c652e636f6d2f70617374615d5b50"
+        "Prefix": "2a205b5b68747470733a2f2f6578616d706c652e636f6d2f70617374615d5b50",
+        "SHA256": "aad5f7dd5b9287485d0a39967e9048342d3cc6bbc0d01a542746ab553780219b"
        },
        "b.db": {
         "Exists": true,
@@ -1710,7 +2099,8 @@
       "Files": {
        "out.rss": {
         "Exists": true,
-        "Prefix": "3c6665656420786d6c6e733d22687474703a2f2f7777772e77332e6f72672f32"
+        "Prefix": "3c6665656420786d6c6e733d22687474703a2f2f7777772e77332e6f72672f32",
+        "SHA256": "3ed5b518427ccaaafdb0c43342e530e7287a2b0caedada87ab379c4f072a0b69"
        },
        "b.db": {
         "Exists": true,
@@ -1766,7 +2156,8 @@
       "Files": {
        "out.atom": {
         "Exists": true,
-        "Prefix": "3c6665656420786d6c6e733d22687474703a2f2f7777772e77332e6f72672f32"
+        "Prefix": "3c6665656420786d6c6e733d22687474703a2f2f7777772e77332e6f72672f32",
+        "SHA256": "3ed5b518427ccaaafdb0c43342e530e7287a2b0caedada87ab379c4f072a0b69"
        },
        "b.db": {
         "Exists": true,
@@ -1819,7 +2210,8 @@
       "Files": {
        "links.txt": {
         "Exists": true,
-        "Prefix": "2d205b5061737461207265636970655d2868747470733a2f2f6578616d706c65"
+        "Prefix": "2d205b5061737461207265636970655d2868747470733a2f2f6578616d706c65",
+        "SHA256": "bcba8c46c46f0450da6f6fac7e7928bb72404e0e1f77ed73f8b734f4f0cc8569"
        }
       }
      }
@@ -1843,7 +2235,8 @@
       "Files": {
        "out.org": {
         "Exists": true,
-        "Prefix": "2a205b5b68747470733a2f2f6578616d706c652e636f6d2f615d5b53616c7420"
+        "Prefix": "2a205b5b68747470733a2f2f6578616d706c652e636f6d2f615d5b53616c7420",
+        "SHA256": "e6689320f93a9374f526bb0505d2f99920b6820abd02949a018a17d5e50ba2fe"
        }
       }
      }
@@ -1993,6 +2386,30 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "food",
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 4,
+        "url": "https://example.com/bread",
+        "title": "Bread recipe",
+        "tags": [
+         "baking",
+         "food"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -2019,6 +2436,19 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking"
+        ],
+        "note": "boil water"
+       }
+      ]
      }
     },
     {
@@ -2124,6 +2554,20 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.net/new",
+        "title": "New pasta",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       }
+      ]
      }
     },
     {
@@ -2280,6 +2724,17 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [],
+        "note": "boil water"
+       }
+      ]
      }
     },
     {
@@ -2502,6 +2957,26 @@
         "Same": true
        }
       }
+     },
+     "Equal": {
+      "tags": [
+       {
+        "name": "baking",
+        "count": 1
+       },
+       {
+        "name": "cooking",
+        "count": 2
+       },
+       {
+        "name": "italy",
+        "count": 1
+       },
+       {
+        "name": "work",
+        "count": 1
+       }
+      ]
      }
     },
     {
@@ -2596,6 +3071,46 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.net/blank",
+        "title": "",
+        "tags": [],
+        "note": ""
+       },
+       {
+        "index": 2,
+        "url": "https://example.com/bread",
+        "title": "Bread recipe",
+        "tags": [
+         "baking",
+         "cooking"
+        ],
+        "note": ""
+       },
+       {
+        "index": 3,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       },
+       {
+        "index": 4,
+        "url": "https://example.org/docs",
+        "title": "Team docs",
+        "tags": [
+         "work"
+        ],
+        "note": ""
+       }
+      ]
      }
     },
     {
@@ -2669,6 +3184,29 @@
         "Prefix": "53514c69746520666f726d6174203300"
        }
       }
+     },
+     "Equal": {
+      "bookmarks": [
+       {
+        "index": 1,
+        "url": "https://example.org/docs",
+        "title": "Team docs",
+        "tags": [
+         "work"
+        ],
+        "note": ""
+       },
+       {
+        "index": 2,
+        "url": "https://example.com/pasta",
+        "title": "Pasta recipe",
+        "tags": [
+         "cooking",
+         "italy"
+        ],
+        "note": "boil water"
+       }
+      ]
      }
     },
     {

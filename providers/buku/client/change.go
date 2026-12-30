@@ -79,6 +79,7 @@ func (c Client) change(ctx context.Context, call provider.Call, w Write, create 
 				return err
 			}
 		}
+		c.db = d.path
 		s, err := plan(c, dir, before)
 		if err != nil {
 			return err

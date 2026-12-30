@@ -27,6 +27,7 @@ type Client struct {
 	Manifest []byte
 
 	path        string
+	db          string
 	browserHome string
 }
 
@@ -84,7 +85,9 @@ func (c Client) run(ctx context.Context, database, subject string, allowed strin
 		Stdout: &out, Stderr: &problems,
 		Env: runner.Environ(env, map[string]string{
 			"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONIOENCODING": "", "PYTHONPATH": "", "PYTHONWARNINGS": "ignore",
-			"BUKU_COLORS": "", "COLUMNS": "200",
+			"BUKU_COLORS": "", "BUKU_DEFAULT_DBDIR": "", "BUKU_CA_CERTS": "", "NO_COLOR": "1",
+			"FIREFOX_PROFILE": "", "BROWSER": "", "EDITOR": "", "TMUX_PANE": "", "STY": "",
+			"COLUMNS": "200",
 		}),
 	})
 	text := ansi.ReplaceAllString(string(problems.Bytes()), "")

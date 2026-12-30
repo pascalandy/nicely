@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "44b7dc27e277733c4d02c730175c035750d1c052ec571e961c4f6694e7864821"
 
 [[jobs]]
@@ -13,7 +13,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:33"
+evidence = "live.json#add-bookmark"
 
 [[jobs]]
 id = "list-bookmarks"
@@ -25,7 +25,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:275"
+evidence = "live.json#list-bookmarks"
 
 [[jobs]]
 id = "search-any"
@@ -37,7 +37,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:444"
+evidence = "live.json#search-any"
 
 [[jobs]]
 id = "search-all"
@@ -49,7 +49,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:523"
+evidence = "live.json#search-all"
 
 [[jobs]]
 id = "search-regex"
@@ -61,7 +61,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:565"
+evidence = "live.json#search-regex"
 
 [[jobs]]
 id = "search-tags"
@@ -73,7 +73,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:610"
+evidence = "live.json#search-tags"
 
 [[jobs]]
 id = "update-fields"
@@ -85,7 +85,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:690"
+evidence = "live.json#update-fields"
 
 [[jobs]]
 id = "delete-bookmarks"
@@ -97,7 +97,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:974"
+evidence = "live.json#delete-bookmarks"
 
 [[jobs]]
 id = "import-bookmarks"
@@ -109,7 +109,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:1101"
+evidence = "live.json#import-bookmarks"
 
 [[jobs]]
 id = "export-bookmarks"
@@ -121,7 +121,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:1780"
+evidence = "live.json#export-bookmarks"
 
 [[jobs]]
 id = "rename-tag"
@@ -133,7 +133,7 @@ wave = 1
 status = "tested"
 owner = "distill/buku-opus-low"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:1974"
+evidence = "live.json#rename-tag"
 
 [[jobs]]
 id = "import-from-browsers"
@@ -145,7 +145,7 @@ wave = 4
 status = "tested"
 owner = "buku-local27"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:2729"
+evidence = "live.json#import-from-browsers"
 
 [[jobs]]
 id = "list-tags"
@@ -157,7 +157,7 @@ wave = 4
 status = "tested"
 owner = "buku-local27"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:2487"
+evidence = "live.json#list-tags"
 
 [[jobs]]
 id = "swap-bookmarks"
@@ -169,7 +169,7 @@ wave = 4
 status = "tested"
 owner = "buku-local27"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:2652"
+evidence = "live.json#swap-bookmarks"
 
 [[jobs]]
 id = "reorder-bookmarks"
@@ -181,7 +181,7 @@ wave = 4
 status = "tested"
 owner = "buku-local27"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:2581"
+evidence = "live.json#reorder-bookmarks"
 
 [[jobs]]
 id = "random-bookmarks"
@@ -193,7 +193,7 @@ wave = 4
 status = "tested"
 owner = "buku-local27"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:2535"
+evidence = "live.json#random-bookmarks"
 
 [[jobs]]
 id = "write-in-editor"
@@ -277,7 +277,7 @@ wave = 3
 status = "tested"
 owner = "buku-clear-local"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:2263"
+evidence = "live.json#clear-tags"
 
 [[jobs]]
 id = "bare-tag"
@@ -297,7 +297,7 @@ wave = 2
 status = "tested"
 owner = "buku-local-url"
 tool_version = "5.1"
-evidence = "providers/buku/live.json:2104"
+evidence = "live.json#update-url"
 
 [[jobs]]
 id = "update-url-without-title"

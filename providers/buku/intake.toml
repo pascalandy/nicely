@@ -174,3 +174,83 @@ statement = "Gap: --ai discovers browser profiles. Chromium import skips every s
 source = "sources/buku-help.txt and https://github.com/jarun/buku/blob/v5.1/buku.py#L2726-L2795"
 revision = "5.1"
 read = "traverse_bm_folder and load_chrome_database, checked with a synthetic Chromium Default/Bookmarks file"
+
+[[env_vars]]
+name = "BUKU_DEFAULT_DBDIR"
+effect = "Overrides the default buku database directory; read by Go locate() before passing explicit --db=, then stripped from child environment"
+handling = "strip"
+
+[[env_vars]]
+name = "BUKU_COLORS"
+effect = "Customizes buku ANSI terminal color palette"
+handling = "strip"
+
+[[env_vars]]
+name = "BUKU_CA_CERTS"
+effect = "Overrides TLS CA certificate bundle path used by buku"
+handling = "strip"
+
+[[env_vars]]
+name = "NO_COLOR"
+effect = "Disables ANSI color escape sequences in buku output"
+handling = "set"
+
+[[env_vars]]
+name = "FIREFOX_PROFILE"
+effect = "Selects a Firefox profile directory during browser auto-import (--ai)"
+handling = "strip"
+
+[[env_vars]]
+name = "BROWSER"
+effect = "Enables text-browser integration when set to a recognized browser name"
+handling = "strip"
+
+[[env_vars]]
+name = "EDITOR"
+effect = "Selects the external editor for interactive editing in buku"
+handling = "strip"
+
+[[env_vars]]
+name = "TMUX_PANE"
+effect = "Triggers tmux pane URL integration in buku"
+handling = "strip"
+
+[[env_vars]]
+name = "STY"
+effect = "Triggers GNU Screen integration in buku"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONIOENCODING"
+effect = "Overrides Python standard stream encoding"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONPATH"
+effect = "Prepends directories to Python module search path"
+handling = "strip"
+
+[[env_vars]]
+name = "PYTHONWARNINGS"
+effect = "Controls Python warning output on stderr; set to ignore"
+handling = "set"
+
+[[env_vars]]
+name = "PYTHONUTF8"
+effect = "Enables Python UTF-8 mode; set to 1"
+handling = "set"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls process locale and diagnostic messages; set to C"
+handling = "set"
+
+[[env_vars]]
+name = "COLUMNS"
+effect = "Controls output line wrapping width in buku; set to 200"
+handling = "set"
+
+[[disabled_protections]]
+feature = "interactive-confirmation"
+flag = "--tacit"
+reason = "Non-interactive provider runs suppress buku's y/n prompts on import, delete, and export; nicely enforces confirmation via --force and tui.Confirm and stages exports in private paths before atomic publication."

@@ -302,7 +302,7 @@ other = "Give valid UTF-8 text of at most 100 KB."
 
 ["buku.hint.field"]
 description = "Hint of an update without a field"
-other = "Give at least one of --title, --note, --tag, --add-tag, and --remove-tag."
+other = "Give at least one of --url (with --title), --title, --note, --tag, --add-tag, --remove-tag, or --clear-tags."
 
 ["buku.hint.rename"]
 description = "Hint of a bad rename"
@@ -359,6 +359,10 @@ other = "Dry run: nothing changed. The result would be:"
 ["buku.text.found"]
 description = "Last line of a read"
 other = "Bookmarks shown: {{.Number}} of {{.Total}}."
+
+["buku.text.tags"]
+description = "Last line of tag list"
+other = "Tags shown: {{.Number}}."
 
 ["buku.text.changed"]
 description = "Last line of a change"

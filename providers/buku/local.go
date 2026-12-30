@@ -21,6 +21,7 @@ func handleTags(ctx context.Context, call provider.Call) contract.Outcome {
 	for _, tag := range tags {
 		provider.PrintLine(call, printable(tag.Name)+" ("+strconv.Itoa(tag.Count)+")")
 	}
+	provider.PrintLine(call, call.Printer.T("buku.text.tags", fields{"Number": len(tags)}))
 	return contract.Outcome{Data: fields{"database": db, "count": len(tags), "tags": tags}}
 }
 

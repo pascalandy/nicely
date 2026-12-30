@@ -7,6 +7,7 @@ description: Save a web address as a bookmark in buku, find saved bookmarks by w
 
 The provider needs `buku` 5.1 or later. It is free, needs no account, and never opens a saved page.
 It works on the bookmarks of the user. To work on another database, pass `--database`.
+Run `ncly describe buku <command> --json` for flags and result schemas.
 
 ## Find
 

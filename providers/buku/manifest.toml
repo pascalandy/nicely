@@ -88,7 +88,7 @@ args = [
   { name = "index", variadic = true, summary = "buku.arg.index" },
 ]
 flags = [
-  { name = "limit", value = "number", type = "integer", summary = "buku.flag.limit" },
+  { name = "limit", value = "number", type = "integer", minimum = 1, summary = "buku.flag.limit" },
   { name = "database", value = "file", summary = "buku.flag.database" },
 ]
 
@@ -115,7 +115,7 @@ flags = [
   { name = "all", summary = "buku.flag.all" },
   { name = "deep", summary = "buku.flag.deep" },
   { name = "regex", summary = "buku.flag.regex" },
-  { name = "limit", value = "number", type = "integer", summary = "buku.flag.limit" },
+  { name = "limit", value = "number", type = "integer", minimum = 1, summary = "buku.flag.limit" },
   { name = "database", value = "file", summary = "buku.flag.database" },
 ]
 flag_groups = [{ flags = ["all", "regex"], max = 1 }, { flags = ["deep", "regex"], max = 1 }]
@@ -141,7 +141,7 @@ args = [
 ]
 flags = [
   { name = "all", summary = "buku.flag.all_tags" },
-  { name = "limit", value = "number", type = "integer", summary = "buku.flag.limit" },
+  { name = "limit", value = "number", type = "integer", minimum = 1, summary = "buku.flag.limit" },
   { name = "database", value = "file", summary = "buku.flag.database" },
 ]
 
@@ -216,7 +216,7 @@ flags = [
   { name = "remove-tag", value = "name", variadic = true, summary = "buku.flag.remove_tag" },
   { name = "database", value = "file", summary = "buku.flag.database" },
 ]
-flag_groups = [{ flags = ["tag", "add-tag", "remove-tag", "clear-tags"], max = 1 }]
+flag_groups = [{ flags = ["tag", "add-tag", "remove-tag", "clear-tags"], max = 1 }, { flags = ["clear-tags", "url"], max = 1 }, { flags = ["clear-tags", "title"], max = 1 }, { flags = ["clear-tags", "note"], max = 1 }]
 
 [commands.result.schema]
 type = "object"

@@ -37,7 +37,7 @@ func (c Client) Order(ctx context.Context, call provider.Call, w Write, words []
 		if len(before) == 0 {
 			return step{}, nil
 		}
-		sorted, err := c.matches(ctx, filepath.Join(dir, "work.db"), w.Database, []string{"-p", "--order", "title"})
+		sorted, err := c.matches(ctx, filepath.Join(dir, "work.db"), c.db, []string{"-p", "--order", "title"})
 		if err != nil {
 			return step{}, err
 		}
