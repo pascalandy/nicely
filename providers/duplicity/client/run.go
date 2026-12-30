@@ -11,14 +11,15 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
-	"golang.org/x/sys/unix"
 )
 
 type (
-	Client struct{ Manifest []byte }
+	Client struct {
+		Manifest []byte
+		renameFn func(string, string) error
+	}
 	Result struct {
 		Count, SourceEntries int
 		Report               string
@@ -93,7 +94,12 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 	if err != nil {
 		return result, nil, err
 	}
-	defer func() { _ = os.RemoveAll(work) }()
+	keepWork := false
+	defer func() {
+		if !keepWork {
+			_ = os.RemoveAll(work)
+		}
+	}()
 	xdgCache := filepath.Join(work, "xdg-cache")
 	xdgConfig := filepath.Join(work, "xdg-config")
 	gnupg := filepath.Join(work, "gnupg")
@@ -125,7 +131,7 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 	if failure != nil {
 		return result, failure, nil
 	}
-	if ended.Exit != 0 || strings.TrimSpace(string(ended.Stderr)) != "" {
+	if ended.Exit != 0 || len(ended.Stderr) != 0 {
 		return result, nil, mapStderr(ended.Stderr)
 	}
 	text := strings.TrimSpace(string(ended.Stdout))
@@ -168,62 +174,66 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 	if err = privateTree(ctx, stage); err != nil {
 		return result, nil, err
 	}
-	if err = publishDir(stage, work, p); err != nil {
+	if err = publishWithRename(stage, work, p, c.rename()); err != nil {
+		var recovery *RecoveryError
+		if errors.As(err, &recovery) {
+			keepWork = true
+		}
 		return result, nil, err
 	}
 	return result, nil, nil
-}
-
-func publishDir(stage, work string, p Plan) error {
-	if !p.Replace {
-		if err := os.Mkdir(p.Output, 0o700); errors.Is(err, fs.ErrExist) {
-			return ErrOccupied
-		} else if err != nil {
-			return err
-		}
-		// stagedreplace: The preceding exclusive mkdir reserves the empty output directory.
-		if err := unix.Rename(stage, p.Output); err != nil {
-			_ = os.Remove(p.Output)
-			return err
-		}
-		return nil
-	}
-	current, err := os.Lstat(p.Output)
-	if err != nil || current.Mode().Type() != fs.ModeDir || !platform.Unchanged(p.Before, current) {
-		return ErrOccupied
-	}
-	old := filepath.Join(work, "old")
-	// stagedreplace: Replacement was authorized and p.Output is unchanged since preparation; park it in work for rollback.
-	if err := unix.Rename(p.Output, old); err != nil {
-		return err
-	}
-	// stagedreplace: Move the verified staged directory into the vacated authorized destination.
-	if err := unix.Rename(stage, p.Output); err != nil {
-		// stagedreplace: Roll back the original directory when replacing p.Output fails.
-		_ = unix.Rename(old, p.Output)
-		return err
-	}
-	return nil
 }
 
 var (
 	sourceCount = regexp.MustCompile(`(?m)^SourceFiles ([0-9]+)$`)
 	sets        = regexp.MustCompile(`(?m)^Number of contained backup sets: ([0-9]+)$`)
 	compared    = regexp.MustCompile(`(?m)^Verify complete: ([0-9]+) file\(s\) compared, 0 difference\(s\) found\.$`)
-	entry       = regexp.MustCompile(`(?m)^[A-Z][a-z]{2} [A-Z][a-z]{2} [ 0-9][0-9] [0-9]{2}:[0-9]{2}:[0-9]{2} [0-9]{4} (.+)$`)
+	entry       = regexp.MustCompile(`^[A-Z][a-z]{2} [A-Z][a-z]{2} [ 0-9][0-9] [0-9]{2}:[0-9]{2}:[0-9]{2} [0-9]{4} (.+)$`)
 )
+
+func listPreamble(line string) bool {
+	return line == "" ||
+		line == "Local and Remote metadata are synchronized, no sync needed." ||
+		line == "Synchronizing remote metadata to local cache..." ||
+		(strings.HasPrefix(line, "Copying ") && strings.HasSuffix(line, " to local cache.")) ||
+		(strings.HasPrefix(line, "Deleting local ") && strings.HasSuffix(line, " (not authoritative at backend).")) ||
+		strings.HasPrefix(line, "Last full backup date: ")
+}
+
+func parseListing(text string) (Result, error) {
+	var r Result
+	body := strings.TrimSuffix(strings.TrimSuffix(text, "\n"), "\r")
+	if body == "" {
+		return r, errFailed
+	}
+	var paths []string
+	seen := map[string]struct{}{}
+	inEntries := false
+	for _, line := range strings.Split(body, "\n") {
+		if m := entry.FindStringSubmatch(line); len(m) == 2 {
+			inEntries = true
+			path := m[1]
+			if _, dup := seen[path]; dup {
+				return r, errFailed
+			}
+			seen[path] = struct{}{}
+			paths = append(paths, path)
+			continue
+		}
+		if inEntries || !listPreamble(line) {
+			return r, errFailed
+		}
+	}
+	if len(paths) == 0 {
+		return r, errFailed
+	}
+	return Result{Count: len(paths), Report: strings.Join(paths, "\n")}, nil
+}
 
 func report(op, text string) (Result, error) {
 	var r Result
 	if op == "list-current-files" {
-		var paths []string
-		for _, m := range entry.FindAllStringSubmatch(text, -1) {
-			paths = append(paths, m[1])
-		}
-		if len(paths) == 0 {
-			return r, errFailed
-		}
-		return Result{Count: len(paths), Report: strings.Join(paths, "\n")}, nil
+		return parseListing(text)
 	}
 	pattern := sets
 	if op == "verify" {
@@ -254,7 +264,7 @@ func checkContents(ctx context.Context, call provider.Call, program wrap.Program
 	if bad != nil {
 		return bad, nil
 	}
-	if recovered.Exit != 0 || strings.TrimSpace(string(recovered.Stderr)) != "" || !strings.HasSuffix(strings.TrimSpace(string(recovered.Stdout)), "Duplicity backup complete.") {
+	if recovered.Exit != 0 || len(recovered.Stderr) != 0 || !strings.HasSuffix(strings.TrimSpace(string(recovered.Stdout)), "Duplicity backup complete.") {
 		return nil, mapStderr(recovered.Stderr)
 	}
 	return nil, compare(ctx, target, source)

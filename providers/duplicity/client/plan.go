@@ -24,7 +24,7 @@ var (
 type Plan struct {
 	Operation, Repository, Source, Output, Value, Pattern, Path, Time string
 	Retention, Replace                                                bool
-	Before                                                            fs.FileInfo
+	before                                                            map[string]treeEntry
 }
 
 var operations = map[string]string{
@@ -160,8 +160,12 @@ func Prepare(c provider.Call) (Plan, error) {
 		if !p.Retention || info.Mode().Type() != fs.ModeDir {
 			return p, ErrOccupied
 		}
+		snapshot, err := snapshotTree(p.Output)
+		if err != nil {
+			return p, err
+		}
 		p.Replace = true
-		p.Before = info
+		p.before = snapshot
 	} else if !errors.Is(err, fs.ErrNotExist) {
 		return p, ErrInvalid
 	}

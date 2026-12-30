@@ -66,6 +66,14 @@ other = "Duplicity could not complete or validate the operation"
 description = "Duplicity inspect message"
 other = "Check the backup chain, permissions, available space and source contents"
 
+["duplicity.recovery"]
+description = "Duplicity failure message when replacing an existing output and rolling back both fail"
+other = "Replacing the destination failed, and the original folder remains at {{.Backup}}"
+
+["duplicity.recovery_hint"]
+description = "Duplicity recovery hint when the original destination remains in the backup folder"
+other = "Inspect {{.Backup}} and move it back to restore the original folder"
+
 ["duplicity.plan"]
 description = "Duplicity plan message"
 other = "Would create {{.Output}}"

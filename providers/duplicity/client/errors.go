@@ -2,6 +2,22 @@ package client
 
 import "strings"
 
+// RecoveryError reports that replacing an existing destination failed and
+// rolling back the parked original also failed; Backup remains on disk.
+type RecoveryError struct {
+	Backup string
+	Err    error
+}
+
+func (e *RecoveryError) Error() string {
+	if e.Err == nil {
+		return "rollback failed; backup preserved at " + e.Backup
+	}
+	return "rollback failed (" + e.Err.Error() + "); backup preserved at " + e.Backup
+}
+
+func (e *RecoveryError) Unwrap() error { return e.Err }
+
 type stderrRule struct {
 	pattern string
 	err     error

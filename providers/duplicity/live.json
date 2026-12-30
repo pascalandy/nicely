@@ -29,7 +29,10 @@
     "clean/duplicity-new-signatures.20231114T221320Z.to.20231114T221500Z.sigtar.gz": "H4sIAK5LMWsA/+3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAIA3A5reHScAKAAA",
     "base/duplicity-full-signatures.20231114T221320Z.sigtar.gz": "H4sIAK5LMWsA/+3TTWoCMRjG8dRuikJ7BW9gkkkyd9AjCIUgg5VaHSYz0IWHcedN3Lou3fQAHkJn4VdBWgpRiv/f5g0kkAdenjDxeXiZlh0Rj9xKra2nSq08njtC2UQZbayzTkiltZOibSNm2qtC6YttlNyHgR+ff/fT/T8VRsOJL6si64zK7C3OH/WCnTHn959833+iUyPaMk6cUze+/yLcOSEa9fGh9dRYzz78+6L5Nb9yLFzIof+vWZbH+eMv/Xea/l/Ccf8fl/fP1eeq21/31LVzAQAAAAAAAAAAAACA39sAguPhigAoAAA=",
     "base/duplicity-full.20231114T221320Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICBrZWVwICAKICAgIEhhc2ggU0hBMSBjZTY1OTM3ZjgyYzU4MGU1MDE4Mjc1Y2I4OTE5MTJiMTI4OTc3NDZiCkZpbGVsaXN0IDIKICAgIG5ldyAgICAgIGl0ZW0KICAgIG5ldyAgICAgIGtlZXAK",
-    "base/duplicity-full.20231114T221320Z.vol1.difftar.gz": "H4sIAK5LMWsA/+3UQQ7CIBCFYdaewhNYaIGeBw3GxqpNwftLFzVVo11hY/y/zSwgmSEvQzi7LhwusdgUIheZ1MYMVdVGTutIKFMpXWpjjRVSlVoZsTbZJpq4huj6NErnws617+/Nnf+oMObfRH/K1GMI2Gr9IX/7lH+lqpS/zDTPgz/Pf9/0Ia6WngJLue//0fsuU4/5/a9f9r/U7P83pNdvW88HAAAAAAAAAAAAAADAL7sBQFpVEwAoAAA="
+    "base/duplicity-full.20231114T221320Z.vol1.difftar.gz": "H4sIAK5LMWsA/+3UQQ7CIBCFYdaewhNYaIGeBw3GxqpNwftLFzVVo11hY/y/zSwgmSEvQzi7LhwusdgUIheZ1MYMVdVGTutIKFMpXWpjjRVSlVoZsTbZJpq4huj6NErnws617+/Nnf+oMObfRH/K1GMI2Gr9IX/7lH+lqpS/zDTPgz/Pf9/0Ia6WngJLue//0fsuU4/5/a9f9r/U7P83pNdvW88HAAAAAAAAAAAAAADAL7sBQFpVEwAoAAA=",
+    "newline/duplicity-full-signatures.20231114T221320Z.sigtar.gz": "H4sIALH1NGsA/+3TUUrDQBDG8Y1SKAriEXKDZreZ5BziCdYibUHSkE0O4Al888mLeAOhffQAPUCPUKTJgyWlBEXYhuL/9zIDuzAfDOMym7vZohwpf6JaKtJUnUrUrt+UlrEWnZok0SrSxkisQvGYaa9ypS3qKLl1E/vU/e+n9zPl5tPMllXxOLLeZjQLTuK4e//jo/2LGBVG3hK1/PP9Fy5IlLpo2uHgNvj4untfblbX275z4TRa93/14GnGH+6/brj/Uzi4//tg/fn8On+5ebvsOxcAAAAAAAAAAAAAAPi9HdO1WOMAKAAA",
+    "newline/duplicity-full.20231114T221320Z.manifest": "SG9zdG5hbWUgaG9zdC1hCkxvY2FsZGlyIC90bXAvc3JjClZvbHVtZSAxOgogICAgU3RhcnRpbmdQYXRoICAgLiAgCiAgICBFbmRpbmdQYXRoICAgICAiYVx4MGFiIiAgCiAgICBIYXNoIFNIQTEgMzAzMzliNjJhNjAxM2QxN2U0YWIyMTJiNTNjZTliMTgwYjYyNjIzOApGaWxlbGlzdCAyCiAgICBuZXcgICAgICBhCiAgICBuZXcgICAgICAiYVx4MGFiIgo=",
+    "newline/duplicity-full.20231114T221320Z.vol1.difftar.gz": "H4sIALH1NGsA/+3TTQrCMBCG4ax7Ck9gMzWTnicWwYW0xUS8vu2itAt/QIil+D6bWSQwAx9fbEMfz10q96XJxQ5q1XFKrXY5J0b0ICp15b0YK5UTMTvNdtHCLaZwHU7pQ2zC5fW/T+8bFaf8Q74dY8DeuTf5u6f523wnzf48/649FWvfgPXM/S+OuXZ80X/1Sv9/Id07+g8AAAAAAAAAAAAAwMY9AAdGZ6oAKAAA"
   },
   "Limits": {
     "RunSeconds": 600
@@ -855,6 +858,19 @@
           },
           "Equal": {
             "report": ".\nitem\nkeep"
+          }
+        },
+        {
+          "Job": "list-current-files",
+          "ID": "list-newline-ambiguous",
+          "Args": [
+            "list",
+            "newline",
+            "--json"
+          ],
+          "Expected": {
+            "Code": "RUNTIME",
+            "Exit": 1
           }
         },
         {

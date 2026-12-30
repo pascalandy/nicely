@@ -29,7 +29,10 @@ var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: sk
 type fields = map[string]any
 
 func failure(c provider.Call, err error) contract.Outcome {
+	var recovery *client.RecoveryError
 	switch {
+	case errors.As(err, &recovery):
+		return provider.Fail(c, contract.Runtime, "duplicity.recovery", "duplicity.recovery_hint", fields{"Backup": provider.DisplayPath(recovery.Backup)})
 	case errors.Is(err, client.ErrInvalid):
 		return provider.Fail(c, "DUPLICITY_INVALID", "duplicity.invalid", "duplicity.fix", nil)
 	case errors.Is(err, client.ErrOccupied):

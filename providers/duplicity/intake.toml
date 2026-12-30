@@ -40,6 +40,10 @@ result = "Exit 21; stderr reports 'Invalid data - SHA1 hash mismatch for file: d
 command = "duplicity <all-11-commands> --no-encryption --archive-dir /tmp/cache ... (clean exit-0 probe under LC_ALL=C TZ=UTC0)"
 result = "All 11 commands (backup, full, incremental, collection-status, list-current-files, verify, restore, cleanup, remove-all-but-n-full, remove-all-inc-of-but-n-full, remove-older-than) exit 0 with 0 bytes on stderr. Non-empty stderr on exit 0 is treated as an error."
 
+[[experiments]]
+command = "duplicity list-current-files --no-encryption --archive-dir /tmp/cache file:///tmp/newline (source containing 'a' and 'a\\nb')"
+result = "Exit 0 with 0 bytes on stderr; stdout emits 'a' then 'a' followed by a raw continuation line 'b'. Strict line-by-line parsing rejects non-entry lines after the first entry and duplicate paths."
+
 [[env_vars]]
 name = "LC_ALL"
 effect = "Controls localized output messages and date formatting parsed by the client."
