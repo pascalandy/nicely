@@ -44,8 +44,9 @@ func hasContradictoryLine(stderr string, exit int) bool {
 	return false
 }
 
-// parseSkipped validates the exit-1 summary line and post-summary skipped lines.
-// Sources: intake.toml experiments 1, 6, and 7.
+// parseSkipped validates the exit-1 summary line and post-summary skipped lines,
+// including multiline Unison diagnostics.
+// Sources: intake.toml experiments 1, 6, 7, and 8.
 func parseSkipped(stderr string) ([]string, bool) {
 	var items []string
 	expected := -1
@@ -66,13 +67,22 @@ func parseSkipped(stderr string) ([]string, bool) {
 		if expected < 0 || line == "" {
 			continue
 		}
-		item, ok := strings.CutPrefix(line, skippedPrefix)
-		if !ok || item == "" || strings.Contains(item, "\r") {
+		if item, ok := strings.CutPrefix(line, skippedPrefix); ok {
+			if len(items) > 0 && !strings.HasSuffix(items[len(items)-1], ")") {
+				return nil, false
+			}
+			if item == "" || strings.Contains(item, "\r") || !strings.Contains(item, " (") {
+				return nil, false
+			}
+			items = append(items, item)
+			continue
+		}
+		if len(items) == 0 || strings.HasSuffix(items[len(items)-1], ")") || strings.Contains(line, "\r") {
 			return nil, false
 		}
-		items = append(items, item)
+		items[len(items)-1] += "\n" + line
 	}
-	if expected < 0 || len(items) != expected {
+	if expected < 0 || len(items) != expected || (len(items) > 0 && !strings.HasSuffix(items[len(items)-1], ")")) {
 		return nil, false
 	}
 	return items, true
@@ -103,7 +113,7 @@ func interpret(call provider.Call, e wrap.Ended, outputLimit int) ([]string, *co
 		}
 		return []string{}, nil
 	case 1:
-		// sources/help.txt Exit Code and intake.toml experiments 1, 6, and 7: 1 means skipped items with no failures.
+		// sources/help.txt Exit Code and intake.toml experiments 1, 6, 7, and 8: 1 means skipped items with no failures.
 		if len(e.Stderr) >= outputLimit || hasContradictoryLine(stderr, 1) {
 			out = e.Malformed()
 			return nil, &out

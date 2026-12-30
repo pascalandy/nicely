@@ -113,6 +113,16 @@ func TestOutcomesAndStderrInterpretation(t *testing.T) {
 			"printf '[CONFLICT] Skipping conflict\\n  contents changed on both sides\\n[BGN] Copying copyme from /a to /b\\n[END] Copying copyme\\nSynchronization complete at 10:00:00  (1 item transferred, 1 skipped, 0 failed)\\n  skipped: conflict (contents changed on both sides)\\n' >&2; exit 1",
 			[]string{"conflict (contents changed on both sides)"},
 		},
+		{
+			"multiline-skip-exit1",
+			"printf 'Synchronization complete at 11:14:10  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: locked (Error in scanning directory:\\nPermission denied [opendir(/tmp/u/locked)])\\n' >&2; exit 1",
+			[]string{"locked (Error in scanning directory:\nPermission denied [opendir(/tmp/u/locked)])"},
+		},
+		{
+			"multiline-then-single-skip-exit1",
+			"printf 'Synchronization complete at 11:14:10  (0 items transferred, 2 skipped, 0 failed)\\n  skipped: locked (Error in scanning directory:\\nPermission denied [opendir(/tmp/u/locked)])\\n  skipped: a (conflict)\\n' >&2; exit 1",
+			[]string{"locked (Error in scanning directory:\nPermission denied [opendir(/tmp/u/locked)])", "a (conflict)"},
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			fake(t, tc.script)
@@ -151,6 +161,9 @@ func TestOutcomesAndStderrInterpretation(t *testing.T) {
 		{"exit1-output-limit", overflowScript, contract.Runtime, 1},
 		{"exit1-fabricated-skip", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: one\\n  skipped: two (contents changed on both sides)\\n' >&2; exit 1", contract.Runtime, 1},
 		{"exit1-stray-line", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: one\\ntwo (contents changed on both sides)\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-stray-after-closed-skip", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: a (conflict)\\nstray\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-unclosed-skip-eof", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: locked (Error in scanning directory:\\n' >&2; exit 1", contract.Runtime, 1},
+		{"exit1-unclosed-before-next-skip", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 2 skipped, 0 failed)\\n  skipped: locked (Error in scanning directory:\\n  skipped: a (conflict)\\n' >&2; exit 1", contract.Runtime, 1},
 		{"exit1-blank-skipped", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: \\n' >&2; exit 1", contract.Runtime, 1},
 		{"exit1-failed", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: x\\n  failed: y\\n' >&2; exit 1", contract.Runtime, 1},
 		{"exit1-error", "printf 'Synchronization complete at 10:00:00  (0 items transferred, 1 skipped, 0 failed)\\n  skipped: x\\nError: Profile default not found\\n' >&2; exit 1", contract.Runtime, 1},

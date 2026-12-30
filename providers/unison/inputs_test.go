@@ -303,3 +303,59 @@ func TestLineBreakEntryNamesRefused(t *testing.T) {
 		t.Fatalf("unreadable subdir should not fail pre-check: %+v", out.Errors)
 	}
 }
+
+func TestPathDoesNotTraverseIntermediateSymlink(t *testing.T) {
+	for _, side := range []string{"left", "right"} {
+		t.Run(side, func(t *testing.T) {
+			c := setup(t)
+			fake(t, "exit 0")
+			base := t.TempDir()
+			left := filepath.Join(base, "L")
+			right := filepath.Join(base, "R")
+			outsideSub := filepath.Join(base, "outside", "sub")
+			for _, dir := range []string{left, right, outsideSub} {
+				if err := os.MkdirAll(dir, 0o700); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := os.WriteFile(filepath.Join(outsideSub, "bad\nname"), []byte("x"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			linkRoot := left
+			if side == "right" {
+				linkRoot = right
+			}
+			if err := os.Symlink("../outside", filepath.Join(linkRoot, "link")); err != nil {
+				t.Fatal(err)
+			}
+			for _, dry := range []string{"true", "false"} {
+				call := c
+				call.Path = "unison path"
+				call.Args = []string{left, right, "link/sub"}
+				call.Flags = map[string]string{"force": "true", "dry-run": dry}
+				if out := dispatch(t.Context(), call); len(out.Errors) != 0 {
+					t.Fatalf("side=%s dry=%s unexpectedly failed: %+v", side, dry, out.Errors)
+				}
+			}
+		})
+	}
+
+	c := setup(t)
+	c.Flags["force"] = "true"
+	fake(t, "exit 3")
+	a, b := c.Args[0], c.Args[1]
+	nested := filepath.Join(a, "sub", "deep")
+	if err := os.MkdirAll(nested, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(nested, "bad\nname"), []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	invalid := contract.Verdict{Lead: "UNISON_INVALID_INPUT", Exit: 2}
+	for _, rel := range []string{"sub", "sub/deep"} {
+		call := c
+		call.Path = "unison path"
+		call.Args = []string{a, b, rel}
+		providertest.Refuses(t, Provider, call, invalid, a, b)
+	}
+}

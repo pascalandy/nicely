@@ -147,6 +147,20 @@ func PreparePrefer(ctx context.Context, call provider.Call, manifest []byte, lef
 	return plan, nil
 }
 
+// hasLineBreakUnder walks relative components inside root without following
+// symlinks, then checks the target directory for line-break entry names.
+func hasLineBreakUnder(root, relative string) bool {
+	cur := root
+	for part := range strings.SplitSeq(relative, "/") {
+		cur = filepath.Join(cur, part)
+		info, err := os.Lstat(cur)
+		if err != nil || info.Mode()&os.ModeSymlink != 0 || !info.IsDir() {
+			return false
+		}
+	}
+	return hasLineBreakEntry(cur)
+}
+
 // PreparePath validates two local roots and one relative path selector.
 func PreparePath(ctx context.Context, call provider.Call, manifest []byte, left, right, relative string) (Plan, *contract.Outcome) {
 	plan, a, b, bad := prepareBase(ctx, call, manifest, left, right)
@@ -156,7 +170,7 @@ func PreparePath(ctx context.Context, call provider.Call, manifest []byte, left,
 	if !validRelative(relative) {
 		return Plan{}, invalidInput(call)
 	}
-	if hasLineBreakEntry(filepath.Join(a, relative)) || hasLineBreakEntry(filepath.Join(b, relative)) {
+	if hasLineBreakUnder(a, relative) || hasLineBreakUnder(b, relative) {
 		return Plan{}, invalidInput(call)
 	}
 	plan.program.Args = append(plan.program.Args, "-path", relative)
