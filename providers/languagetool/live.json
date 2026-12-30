@@ -7,7 +7,9 @@
     "pair.txt": "RGFzIGlzdCBha3R1ZWxsLglUaGlzIGlzIGFjdHVhbC4K",
     "texts/sample.txt": "VGhpcyBpcyBpcyBhIHRlc3QuIFp6cXh4Lgo=",
     "lines.txt": "VGhpcyBpcyBpcyByZWQuClRoYXQgaXMgaXMgYmx1ZS4KVGhpcyBpcwppcyBhIHRlc3QuCg==",
-    "french.txt": "TGVzIGVuZmFudHMgam91ZW50IGVuc2VtYmxlIGRhbnMgbGUgamFyZGluIGRlIGxhIG1haXNvbi4K"
+    "french.txt": "TGVzIGVuZmFudHMgam91ZW50IGVuc2VtYmxlIGRhbnMgbGUgamFyZGluIGRlIGxhIG1haXNvbi4K",
+    "nul.txt": "YmFkAHRleHQK",
+    "bad-pair.txt": "bm8gdGFiIGhlcmUK"
   },
   "Cases": [
     {
@@ -25,6 +27,36 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "matches": [
+              {
+                "message": "Possible typo: you repeated a word.",
+                "offset": 5,
+                "length": 5,
+                "rule": {
+                  "id": "ENGLISH_WORD_REPEAT_RULE"
+                },
+                "replacements": [
+                  {
+                    "value": "is"
+                  }
+                ]
+              },
+              {
+                "message": "Possible spelling mistake found.",
+                "offset": 19,
+                "length": 5,
+                "rule": {
+                  "id": "MORFOLOGIK_RULE_EN_US"
+                },
+                "replacements": [
+                  {
+                    "value": "ZZX"
+                  }
+                ]
+              }
+            ]
           }
         },
         {
@@ -41,6 +73,23 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "matches": [
+              {
+                "message": "Possible typo: you repeated a word.",
+                "offset": 5,
+                "length": 5,
+                "rule": {
+                  "id": "ENGLISH_WORD_REPEAT_RULE"
+                },
+                "replacements": [
+                  {
+                    "value": "is"
+                  }
+                ]
+              }
+            ]
           }
         },
         {
@@ -54,6 +103,9 @@
             "Fields": {
               "count": 52
             }
+          },
+          "Equal": {
+            "report": "ar Arabic\nast-ES Asturian\nbe-BY Belarusian\nbr-FR Breton\nca-ES Catalan\nca-ES-balear Catalan (Balearic)\nca-ES-valencia Catalan (Valencian)\ncrh-UA Crimean Tatar\nda-DK Danish\nde German\nde-AT German (Austria)\nde-CH German (Swiss)\nde-DE German (Germany)\nde-DE-x-simple-language Simple German\nel-GR Greek\nen English\nen-AU English (Australian)\nen-CA English (Canadian)\nen-GB English (GB)\nen-NZ English (New Zealand)\nen-US English (US)\nen-ZA English (South African)\neo Esperanto\nes Spanish\nes-AR Spanish (voseo)\nfa Persian\nfr French\nfr-BE French (Belgium)\nfr-CA French (Canada)\nfr-CH French (Switzerland)\nga-IE Irish\ngl-ES Galician\nit Italian\nja-JP Japanese\nkm-KH Khmer\nnl Dutch\nnl-BE Dutch (Belgium)\npl-PL Polish\npt Portuguese\npt-AO Portuguese (Angola preAO)\npt-BR Portuguese (Brazil)\npt-MZ Portuguese (Moçambique preAO)\npt-PT Portuguese (Portugal)\nro-RO Romanian\nru-RU Russian\nsk-SK Slovak\nsl-SI Slovenian\nsv Swedish\nta-IN Tamil\ntl-PH Tagalog\nuk-UA Ukrainian\nzh-CN Chinese\n"
           }
         },
         {
@@ -68,6 +120,9 @@
             "Fields": {
               "count": 1
             }
+          },
+          "Equal": {
+            "language": "English"
           }
         },
         {
@@ -82,6 +137,9 @@
             "Fields": {
               "count": 0
             }
+          },
+          "Equal": {
+            "language": "French"
           }
         },
         {
@@ -96,6 +154,9 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "report": "<S> This[this/DT,B-NP-singular|E-NP-singular] is[be/VBZ,B-VP] is[be/VBZ,B-VP] a[a/DT,B-NP-singular] test[test/NN,E-NP-singular].[./.,</S>./PCT,O] \n<S> Zzqxx[Zzqxx/null,B-NP-singular|E-NP-singular].[./.,</S>./PCT,O] \n"
           }
         },
         {
@@ -128,7 +189,7 @@
         },
         {
           "Job": "bitext",
-          "ID": "german-source",
+          "ID": "mother",
           "Args": [
             "bitext",
             "pair.txt",
@@ -182,6 +243,9 @@
             "Fields": {
               "count": 21
             }
+          },
+          "Equal": {
+            "report": "This is a test. ZZX.\n"
           }
         },
         {
@@ -210,6 +274,9 @@
             "Fields": {
               "count": 3
             }
+          },
+          "Equal": {
+            "report": "1.) Line 1, column 6, Rule ID: ENGLISH_WORD_REPEAT_RULE premium: false prio=-1\nMessage: Possible typo: you repeated a word.\nSuggestion: is\nThis is is red. \n     ^^^^^      \n1.) Line 2, column 6, Rule ID: ENGLISH_WORD_REPEAT_RULE premium: false prio=-1\nMessage: Possible typo: you repeated a word.\nSuggestion: is\nThat is is blue. \n     ^^^^^       \n1.) Line 4, column 0, Rule ID: UPPERCASE_SENTENCE_START premium: false prio=-11\nMessage: This sentence does not start with an uppercase letter.\nSuggestion: Is\nis a test. \n^^         \nMore info: https://languagetool.org/insights/post/spelling-capital-letters/\n"
           }
         },
         {
@@ -226,13 +293,67 @@
           }
         },
         {
+          "Job": "check",
+          "ID": "bad-language",
+          "Args": [
+            "check",
+            "sample.txt",
+            "--language",
+            "zz",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "bad-encoding",
+          "Args": [
+            "check",
+            "nul.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
           "Job": "bitext",
-          "ID": "mother",
+          "ID": "bad-mother",
           "Args": [
             "bitext",
             "pair.txt",
             "--mother",
             "zz",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "bitext",
+          "ID": "bad-pair",
+          "Args": [
+            "bitext",
+            "bad-pair.txt",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
+          }
+        },
+        {
+          "Job": "tree",
+          "ID": "tree-file",
+          "Args": [
+            "tree",
+            "sample.txt",
             "--json"
           ],
           "Expected": {

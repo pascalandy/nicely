@@ -47,9 +47,17 @@ func TestProvider(t *testing.T) {
 
 func fake(t *testing.T, body string) {
 	t.Helper()
+	fakeBins(t, map[string]string{
+		"java": "echo 'openjdk 27.0.1.1'",
+		"languagetool": `if [ "$1" = "--version" ]; then echo "LanguageTool version 6.8"; exit 0; fi
+` + body,
+	})
+}
+
+func fakeBins(t *testing.T, scripts map[string]string) {
+	t.Helper()
 	dir := t.TempDir()
-	for name, script := range map[string]string{"java": "echo 'openjdk 27.0.1.1'", "languagetool": `if [ "$1" = "--version" ]; then echo "LanguageTool version 6.8"; exit 0; fi
-` + body} {
+	for name, script := range scripts {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte("#!/bin/sh\n"+script), 0o700); err != nil {
 			t.Fatal(err)
 		}
@@ -138,6 +146,7 @@ func TestInputValidation(t *testing.T) {
 		if err := os.Mkdir("locked", 0o000); err != nil {
 			t.Fatal(err)
 		}
+		defer func() { _ = os.Chmod("locked", 0o700) }()
 		call.Path = "languagetool tree"
 		call.Args = []string{"locked"}
 		refuse(t, call, usage)

@@ -5,12 +5,12 @@ domain = "languagetool"
 [programs.languagetool]
 version = "6.8"
 probe = ["--version"]
-install = { pacman = ["sudo", "pacman", "-S", "languagetool"] }
+install = { pacman = ["sudo", "pacman", "-S", "languagetool"], brew = ["brew", "install", "languagetool"] }
 
 [programs.java]
 version = "27.0.1.1"
 probe = ["--version"]
-install = { pacman = ["sudo", "pacman", "-S", "jre-openjdk"] }
+install = { pacman = ["sudo", "pacman", "-S", "jre-openjdk"], brew = ["brew", "install", "openjdk"] }
 
 [[commands]]
 path = "languagetool"

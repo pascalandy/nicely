@@ -28,3 +28,5 @@ Use only trusted folders for recursive checks. Reports can include the input tex
 Read offsets and lengths in UTF-16 code units. A successful check can still find errors.
 The count measures findings except for languages (codes), tags (sentences), unknown
 (words), profile (rules) and apply (Unicode characters including line breaks).
+
+Run `ncly describe languagetool check --json` (or any subcommand) for exact flags and result schemas.

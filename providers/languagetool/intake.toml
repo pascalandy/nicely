@@ -25,3 +25,89 @@ statement = "An unsupported language exits 1 and prints is not a language code k
 source = "sources/error.txt"
 revision = "6.8"
 read = "Start of stderr for -l zz sample.txt"
+
+[[facts]]
+kind = "sourced"
+statement = "Gaps assessment: (1) no-machine-output applies to languages, detect, tags, unknown, bitext, profile, analyze, apply, tree, and lines; compensated with UTF-8 locale pinning, strict output footers/parsers, and RUNTIME on truncation or drift. (2) exit-lies is compensated by checking unsupported-language and fatal JVM/LanguageTool exception diagnostics on stderr even when exit is 0, and rejecting empty stdout on non-empty inputs for tags and apply. (3) LanguageTool 6.8 --line-by-line still joins adjacent lines across breaks and emits no Time footer; lines isolates each non-blank line in a private temporary file and rewrites reported line numbers. (4) prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply because all selected jobs are local and read-only."
+source = "sources/help.txt, sources/error.txt, and isolated languagetool 6.8 experiments"
+revision = "6.8"
+read = "CLI options, stderr diagnostics, and observed stdout/stderr across all 11 modes"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls JVM and launcher locale encoding for UTF-8 text handling and output."
+handling = "set"
+
+[[env_vars]]
+name = "LANG"
+effect = "Fallback locale variable read when LC_ALL is unset."
+handling = "set"
+
+[[env_vars]]
+name = "JAVA_TOOL_OPTIONS"
+effect = "Injects JVM flags into every Java invocation and prints a pickup banner to stderr."
+handling = "strip"
+
+[[env_vars]]
+name = "_JAVA_OPTIONS"
+effect = "Injects JVM flags into every Java invocation and alters runtime behavior or stderr."
+handling = "strip"
+
+[[env_vars]]
+name = "JDK_JAVA_OPTIONS"
+effect = "Injects JDK launcher options into java invocations."
+handling = "strip"
+
+[[env_vars]]
+name = "CLASSPATH"
+effect = "Adds external classes or resources to the JVM classpath."
+handling = "strip"
+
+[[env_vars]]
+name = "JAVA_HOME"
+effect = "Selects the Java installation used by the Arch languagetool launcher script."
+handling = "passthrough"
+
+[[experiments]]
+command = "languagetool --version"
+result = "exit 0; stdout: LanguageTool version 6.8 (1980-02-01 00:00:00 +0000, e807fcd)"
+
+[[experiments]]
+command = "ncly-languagetool check sample.txt --json"
+result = "exit 0; count=2; deterministic JSON matches ENGLISH_WORD_REPEAT_RULE (offset 5, length 5) and MORFOLOGIK_RULE_EN_US (offset 19, length 5)"
+
+[[experiments]]
+command = "ncly-languagetool check sample.txt --language en --json"
+result = "exit 0; count=1; deterministic JSON match ENGLISH_WORD_REPEAT_RULE only"
+
+[[experiments]]
+command = "ncly-languagetool languages --json"
+result = "exit 0; count=52; deterministic 52-line code-and-name list"
+
+[[experiments]]
+command = "ncly-languagetool detect sample.txt --json && ncly-languagetool detect french.txt --json"
+result = "exit 0; language=English (count=1) and language=French (count=0); stdout includes Time footer"
+
+[[experiments]]
+command = "ncly-languagetool tags sample.txt --json && ncly-languagetool tags empty.txt --json"
+result = "exit 0; sample.txt emits 2 deterministic <S> tagged sentences; empty.txt emits empty report with count=0"
+
+[[experiments]]
+command = "ncly-languagetool apply sample.txt --json && ncly-languagetool apply empty.txt --json"
+result = "exit 0; sample.txt emits deterministic 'This is a test. ZZX.\\n' (count=21); empty.txt emits empty report with count=0"
+
+[[experiments]]
+command = "ncly-languagetool lines lines.txt --json"
+result = "exit 0; count=3; deterministic findings on lines 1, 2, and 4 with no Time footer and no cross-line false repeat between lines 3 and 4"
+
+[[experiments]]
+command = "ncly-languagetool bitext pair.txt --mother de --json"
+result = "exit 0; count=1; German false-friend rule ACTUAL triggered with Time footer"
+
+[[experiments]]
+command = "languagetool -c utf-8 --verbose -l en-US <benign-exception-prose.txt>"
+result = "exit 0; stderr prefixes user sentences with '<S> ' so anchored fatal JVM/LanguageTool exception checks do not false-positive"
+
+[[experiments]]
+command = "languagetool -c utf-8 -l zz sample.txt"
+result = "exit 1; stderr begins with java.lang.IllegalArgumentException: 'zz' is not a language code known to LanguageTool"

@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "71ddcfc3f81167baa26e1024a47ab7bd3d06af42"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "f69541c8b11060fd7f1715270a60bd56ce3aac7b7ac24aeeceb65a4935101ab7"
 
 [[jobs]]
@@ -12,8 +12,8 @@ wave = 1
 command = "languagetool check"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#check"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "languages"
@@ -24,8 +24,8 @@ wave = 1
 command = "languagetool languages"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#languages"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "detect"
@@ -36,8 +36,8 @@ wave = 1
 command = "languagetool detect"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#detect"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "tags"
@@ -48,8 +48,8 @@ wave = 1
 command = "languagetool tags"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#tags"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "unknown"
@@ -60,8 +60,8 @@ wave = 1
 command = "languagetool unknown"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#unknown"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "bitext"
@@ -72,8 +72,8 @@ wave = 1
 command = "languagetool bitext"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#bitext"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "profile"
@@ -84,8 +84,8 @@ wave = 1
 command = "languagetool profile"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#profile"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "analyze"
@@ -96,8 +96,8 @@ wave = 1
 command = "languagetool analyze"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#analyze"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "apply"
@@ -108,8 +108,8 @@ wave = 1
 command = "languagetool apply"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#apply"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "tree"
@@ -120,8 +120,8 @@ wave = 1
 command = "languagetool tree"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#tree"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "lines"
@@ -132,8 +132,8 @@ wave = 1
 command = "languagetool lines"
 status = "tested"
 tool_version = "6.8"
-evidence = "providers/languagetool/live.json"
-owner = "astra"
+evidence = "live.json#lines"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "version"

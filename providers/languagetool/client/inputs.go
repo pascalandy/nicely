@@ -18,9 +18,10 @@ import (
 )
 
 type inputs struct {
-	path  string
-	files []string
-	text  string
+	path    string
+	files   []string
+	text    string
+	hasText bool
 }
 
 func inputError(call provider.Call, path string, err error) *contract.Outcome {
@@ -86,6 +87,9 @@ func (b budget) prepare(ctx context.Context, call provider.Call, mode string) (i
 		if !utf8.Valid(data) || bytes.IndexByte(data, 0) >= 0 {
 			return in, invalid(call, "encoding", path)
 		}
+		if len(bytes.TrimSpace(data)) > 0 {
+			in.hasText = true
+		}
 		switch mode {
 		case "lines":
 			in.text = strings.ReplaceAll(strings.ReplaceAll(string(data), "\r\n", "\n"), "\r", "\n")
@@ -122,7 +126,7 @@ func (in inputs) batch(ctx context.Context, b budget, call provider.Call, p wrap
 	var total int
 	ran := false
 	add := func(path string, line int) *contract.Outcome {
-		r, problem := b.run(ctx, call, p, mode, path)
+		r, problem := b.run(ctx, call, p, mode, path, in.hasText)
 		if problem != nil {
 			return problem
 		}

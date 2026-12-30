@@ -148,16 +148,17 @@ func (b budget) read(ctx context.Context, call provider.Call, manifest []byte) (
 	if mode == "lines" || mode == "tree" {
 		return inputs.batch(ctx, b, call, program, mode)
 	}
-	return b.run(ctx, call, program, mode, inputs.path)
+	return b.run(ctx, call, program, mode, inputs.path, inputs.hasText)
 }
 
 // sources/error.txt records the unsupported language diagnostic.
-var diagnostics = struct{ unsupported, detected *regexp.Regexp }{
+var diagnostics = struct{ unsupported, detected, fatal *regexp.Regexp }{
 	regexp.MustCompile(`'([^']+)' is not a language code known to LanguageTool`),
 	regexp.MustCompile(`(?m)^Using ([^\r\n]+?) for file `),
+	regexp.MustCompile(`(?m)^(Exception in thread "|(?:java|org\.languagetool)\.[A-Za-z0-9_.$]*(?:Exception|Error):)`),
 }
 
-func (b budget) run(ctx context.Context, call provider.Call, p wrap.Program, mode, path string) (Result, *contract.Outcome) {
+func (b budget) run(ctx context.Context, call provider.Call, p wrap.Program, mode, path string, hasText bool) (Result, *contract.Outcome) {
 	if path != "" {
 		p.Args = append(p.Args, platform.FileArg(path))
 	}
@@ -171,12 +172,15 @@ func (b budget) run(ctx context.Context, call provider.Call, p wrap.Program, mod
 		return Result{}, problem
 	}
 	detail := string(ended.Stderr)
-	if ended.Exit != 0 {
-		if m := diagnostics.unsupported.FindStringSubmatch(detail); m != nil {
-			return Result{}, invalid(call, "badCode", m[1])
+	if m := diagnostics.unsupported.FindStringSubmatch(detail); m != nil {
+		return Result{}, invalid(call, "badCode", m[1])
+	}
+	if ended.Exit == 0 && !diagnostics.fatal.MatchString(detail) {
+		if result, ok := decode(mode, string(ended.Stdout), detail, hasText); ok {
+			return result, nil
 		}
-	} else if result, ok := decode(mode, string(ended.Stdout), detail); ok {
-		return result, nil
+		out := ended.Malformed()
+		return Result{}, &out
 	}
 	out := ended.Failed()
 	return Result{}, &out
@@ -187,7 +191,7 @@ var (
 	rules   = regexp.MustCompile("(?m)^Testing ([0-9]+) rules")
 )
 
-func decode(mode, text, detail string) (Result, bool) {
+func decode(mode, text, detail string, hasText bool) (Result, bool) {
 	if !utf8.ValidString(text) {
 		return Result{}, false
 	}
@@ -219,7 +223,7 @@ func decode(mode, text, detail string) (Result, bool) {
 		return r, r.Count > 0
 	case "tags":
 		r.Count = strings.Count(text, "<S> ")
-		return r, r.Count > 0 || strings.TrimSpace(text) == ""
+		return r, r.Count > 0 || (!hasText && strings.TrimSpace(text) == "")
 	case "profile":
 		match := rules.FindStringSubmatch(text)
 		if match == nil {
@@ -237,7 +241,13 @@ func decode(mode, text, detail string) (Result, bool) {
 			r.Count = 1 + strings.Count(m[1], ", ")
 		}
 	case "apply":
+		if hasText && text == "" {
+			return Result{}, false
+		}
 		r.Count = utf8.RuneCountInString(text)
+	case "lines":
+		r.Count = len(lineHeader.FindAllStringIndex(text, -1))
+		return r, text == "" || r.Count > 0
 	case "detect":
 		m := diagnostics.detected.FindStringSubmatch(detail)
 		if m == nil || !utf8.ValidString(m[1]) {
@@ -245,17 +255,15 @@ func decode(mode, text, detail string) (Result, bool) {
 		}
 		r.Language = m[1]
 		fallthrough
-	case "lines":
-		if mode == "lines" && text == "" {
-			return r, true
-		}
-		fallthrough
 	default:
 		r.Count = len(lineHeader.FindAllStringIndex(text, -1))
 		if mode == "analyze" {
+			if !utf8.ValidString(detail) {
+				return Result{}, false
+			}
 			r.Report += detail
 		}
-		return r, strings.Contains(text, "Time:") || r.Count > 0
+		return r, strings.Contains(text, "Time:")
 	}
 	return r, true
 }
