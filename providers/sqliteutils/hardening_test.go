@@ -1,6 +1,7 @@
 package sqliteutils
 
 import (
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
@@ -12,6 +13,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/i18n"
+	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/providertest"
 	"github.com/spf13/cobra"
 )
@@ -113,28 +115,11 @@ echo '[{"ok":1}]'`)
 func TestStdoutSilenceOnErrorAndPrereqModes(t *testing.T) {
 	db := fixture(t)
 	dir := filepath.Dir(db)
-	for _, jsonMode := range []bool{true, false} {
-		t.Setenv("PATH", t.TempDir())
-		c := call(t, "create-database", filepath.Join(dir, "new.db"))
-		c.JSON = jsonMode
-		f, err := os.CreateTemp(t.TempDir(), "stdout")
-		if err != nil {
-			t.Fatal(err)
-		}
-		c.Stdout = f
-		out := handle(t.Context(), c)
-		_ = f.Close()
-		b, err := os.ReadFile(f.Name())
-		if err != nil {
-			t.Fatal(err)
-		}
-		if len(b) != 0 {
-			t.Fatalf("json=%v wrote %q to stdout on PREREQ_MISSING", jsonMode, string(b))
-		}
-		if v := registry(t).Decide(out); v.Lead != contract.PrereqMissing || v.Exit != contract.ExitHuman {
-			t.Fatalf("json=%v got %+v", jsonMode, v)
-		}
-	}
+	t.Setenv("PATH", t.TempDir())
+	assertSilentFailure(t, func() provider.Call {
+		return call(t, "create-database", filepath.Join(dir, "new.db"))
+	}, contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman})
+
 	stubDir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(stubDir, "sqlite-utils"), []byte("#!/bin/sh\necho hi\n"), 0o600); err != nil {
 		t.Fatal(err)
@@ -143,8 +128,15 @@ func TestStdoutSilenceOnErrorAndPrereqModes(t *testing.T) {
 	providertest.Refuses(t, Provider, call(t, "create-database", filepath.Join(dir, "new2.db")), contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}, dir)
 
 	fake(t, `echo 'Error: no such table: nope' >&2; exit 1`)
+	assertSilentFailure(t, func() provider.Call {
+		return call(t, "query", db, "select * from nope")
+	}, contract.Verdict{Lead: "SQLITEUTILS_OBJECT_MISSING", Exit: 2})
+}
+
+func assertSilentFailure(t *testing.T, makeCall func() provider.Call, want contract.Verdict) {
+	t.Helper()
 	for _, jsonMode := range []bool{true, false} {
-		c := call(t, "query", db, "select * from nope")
+		c := makeCall()
 		c.JSON = jsonMode
 		f, err := os.CreateTemp(t.TempDir(), "stdout")
 		if err != nil {
@@ -158,10 +150,10 @@ func TestStdoutSilenceOnErrorAndPrereqModes(t *testing.T) {
 			t.Fatal(err)
 		}
 		if len(b) != 0 {
-			t.Fatalf("json=%v wrote %q to stdout on error", jsonMode, string(b))
+			t.Fatalf("json=%v wrote %q to stdout on %s", jsonMode, string(b), want.Lead)
 		}
-		if v := registry(t).Decide(out); v.Lead != "SQLITEUTILS_OBJECT_MISSING" || v.Exit != 2 {
-			t.Fatalf("json=%v got %+v", jsonMode, v)
+		if v := registry(t).Decide(out); v != want {
+			t.Fatalf("json=%v got %+v, want %+v", jsonMode, v, want)
 		}
 	}
 }
@@ -169,13 +161,19 @@ func TestStdoutSilenceOnErrorAndPrereqModes(t *testing.T) {
 func TestStderrWithExitZeroAndUmaskFrom0644Source(t *testing.T) {
 	db := fixture(t)
 	dir := filepath.Dir(db)
-	fake(t, `echo 'warning: truncated' >&2; echo 'not-json'; exit 0`)
-	for _, args := range [][]string{{"query", db, "select 1"}, {"schema", db}, {"dump", db}} {
-		got := handle(t.Context(), call(t, args[0], args[1:]...))
-		if v := registry(t).Decide(got); v.Lead != contract.Runtime || v.Exit != 1 {
-			t.Fatalf("%v: got %+v", args, v)
-		}
-	}
+	runtimeErr := contract.Verdict{Lead: contract.Runtime, Exit: 1}
+
+	// Valid stdout + exit-zero stderr warning on reads must fail with RUNTIME and 0 stdout bytes.
+	fake(t, `echo 'warning: truncated' >&2; echo '[{"ok":1}]'; exit 0`)
+	assertSilentFailure(t, func() provider.Call { return call(t, "query", db, "select 1") }, runtimeErr)
+
+	fake(t, `echo 'warning: truncated' >&2; echo 'CREATE TABLE items (id INTEGER);'; exit 0`)
+	assertSilentFailure(t, func() provider.Call { return call(t, "schema", db) }, runtimeErr)
+
+	fake(t, `echo 'warning: truncated' >&2; printf 'BEGIN TRANSACTION;\nCOMMIT;\n'; exit 0`)
+	assertSilentFailure(t, func() provider.Call { return call(t, "dump", db) }, runtimeErr)
+
+	// Valid output + exit-zero stderr warning on writes must refuse in dry-run and execution modes without publishing.
 	src := filepath.Join(dir, "source.csv")
 	if err := os.WriteFile(src, []byte("id,name\n1,Apple\n"), 0o644); err != nil {
 		t.Fatal(err)
@@ -184,6 +182,23 @@ func TestStderrWithExitZeroAndUmaskFrom0644Source(t *testing.T) {
 		t.Fatal(err)
 	}
 	outPath := filepath.Join(dir, "saved.db")
+	fake(t, `/bin/cp '`+db+`' "$4"; echo 'warning: truncated' >&2; exit 0`)
+	providertest.Refuses(t, Provider, call(t, "save", outPath, src), runtimeErr, dir)
+	assertSilentFailure(t, func() provider.Call { return call(t, "save", outPath, src) }, runtimeErr)
+	if _, err := os.Stat(outPath); !os.IsNotExist(err) {
+		t.Fatalf("expected %s to stay absent, got err=%v", outPath, err)
+	}
+
+	fake(t, `case "$1" in vacuum) echo 'warning: truncated' >&2; exit 0;; esac`)
+	providertest.Refuses(t, Provider, call(t, "vacuum", db), runtimeErr, dir)
+	assertSilentFailure(t, func() provider.Call { return call(t, "vacuum", db) }, runtimeErr)
+
+	// Malformed or truncated stdout on exit 0 (without stderr) is independently rejected.
+	fake(t, `echo 'not-json'; exit 0`)
+	for _, args := range [][]string{{"query", db, "select 1"}, {"schema", db}, {"dump", db}} {
+		assertSilentFailure(t, func() provider.Call { return call(t, args[0], args[1:]...) }, runtimeErr)
+	}
+
 	fake(t, `/bin/cp '`+db+`' "$4"`)
 	old := syscall.Umask(0o077)
 	out := handle(t.Context(), call(t, "save", outPath, src))
@@ -197,5 +212,51 @@ func TestStderrWithExitZeroAndUmaskFrom0644Source(t *testing.T) {
 	}
 	if !strings.HasSuffix(outPath, "saved.db") {
 		t.Fatal(outPath)
+	}
+}
+
+func TestMissingAndEmptyColumnType(t *testing.T) {
+	db := fixture(t)
+	dir := filepath.Dir(db)
+	runtimeErr := contract.Verdict{Lead: contract.Runtime, Exit: 1}
+
+	tableInfoFake := func(payload string) {
+		t.Helper()
+		fake(t, `case "$*" in
+ "query "*"select m.name,m.type"*) echo '[]';;
+ create-table*) exit 0;;
+ "query "*"pragma_table_info"*) echo '`+payload+`';;
+ *) exit 7;; esac`)
+	}
+
+	for _, payload := range []string{
+		`[{"name":"id","pk":1,"required":1}]`,
+		`[{"name":"id","type":null,"pk":1,"required":1}]`,
+	} {
+		tableInfoFake(payload)
+		providertest.Refuses(t, Provider, call(t, "create-table", db, "new_items", "id", "integer"), runtimeErr, dir)
+		assertSilentFailure(t, func() provider.Call {
+			return call(t, "create-table", db, "new_items", "id", "integer")
+		}, runtimeErr)
+	}
+
+	tableInfoFake(`[{"name":"id","type":"","pk":0,"required":0}]`)
+	for _, dry := range []bool{true, false} {
+		c := call(t, "create-table", db, "new_items", "id", "any")
+		if dry {
+			c.Flags["dry-run"] = "true"
+		}
+		got := handle(t.Context(), c)
+		if len(got.Errors) > 0 {
+			t.Fatalf("dry=%v create-table failed: %+v", dry, got.Errors)
+		}
+		b, err := json.Marshal(got.Data.(map[string]any)["columns"])
+		if err != nil {
+			t.Fatal(err)
+		}
+		const want = `[{"name":"id","type":"","primary_key":false,"required":false}]`
+		if string(b) != want {
+			t.Fatalf("dry=%v got %s, want %s", dry, string(b), want)
+		}
 	}
 }

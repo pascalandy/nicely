@@ -81,7 +81,8 @@ func (s *session) structure(db, table string) error {
 		return err
 	}
 	rows, err := queryRows[struct {
-		Name, Type   string
+		Name         string
+		Type         *string
 		PK, Required *int
 	}](s, db, `select name,type,pk,"notnull" as required from pragma_table_info(:tbl) order by cid`, "-p", "tbl", table)
 	if err != nil {
@@ -93,10 +94,10 @@ func (s *session) structure(db, table string) error {
 	var keys, required int64
 	var columns []Column
 	for _, row := range rows {
-		if row.Name == "" || row.PK == nil || row.Required == nil {
+		if row.Name == "" || row.Type == nil || row.PK == nil || row.Required == nil {
 			return errMalformed
 		}
-		c := Column{row.Name, row.Type, *row.PK > 0, *row.Required != 0}
+		c := Column{row.Name, *row.Type, *row.PK > 0, *row.Required != 0}
 		columns = append(columns, c)
 		if c.PrimaryKey {
 			keys++

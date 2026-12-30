@@ -143,6 +143,9 @@ func (s *session) run(args ...string) (string, error) {
 		}
 		return "", &Failure{end.Failed()}
 	}
+	if len(end.Stderr) > 0 {
+		return "", errMalformed
+	}
 	if capture.Over() {
 		return "", tooLarge
 	}
