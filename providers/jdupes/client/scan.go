@@ -118,7 +118,8 @@ func (c Client) read(ctx context.Context, call provider.Call, opts ...string) ([
 	if diag != "" {
 		return nil, errResult
 	}
-	if opts[0] != "-u" && string(end.Stdout) == "No duplicates found.\n" {
+	// jdupes -qu0 prints "No duplicates found.\n" when no eligible files remain (empty folder, 0-byte only, or filtered out).
+	if string(end.Stdout) == "No duplicates found.\n" && (opts[0] != "-u" || len(c.Files) == 0 || len(c.Options) > 0) {
 		return nil, nil
 	}
 	body, ok := bytes.CutSuffix(end.Stdout, []byte{0, '\n'})

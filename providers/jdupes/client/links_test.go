@@ -3,10 +3,18 @@ package client
 import (
 	"errors"
 	"os"
+	"syscall"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/provider"
 )
+
+type fakeDeviceInfo struct {
+	os.FileInfo
+	stat syscall.Stat_t
+}
+
+func (f fakeDeviceInfo) Sys() any { return &f.stat }
 
 func TestChangedAfterPlan(t *testing.T) {
 	for _, name := range []string{"a", "b"} {
@@ -68,5 +76,48 @@ func TestAliasAfterPlanStopsWholeBatch(t *testing.T) {
 	}
 	if !same("b", c.Files["b"]) || !same("c", c.Files["c"]) || !same("outside", c.Files["c"]) {
 		t.Fatal("batch changed before refusal")
+	}
+}
+
+func TestPlanCrossDeviceRefusal(t *testing.T) {
+	t.Chdir(t.TempDir())
+	for _, p := range []string{"a", "b"} {
+		if err := os.WriteFile(p, []byte("one"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	aInfo, err := os.Stat("a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	bInfo, err := os.Stat("b")
+	if err != nil {
+		t.Fatal(err)
+	}
+	bStat := *bInfo.Sys().(*syscall.Stat_t)
+	bStat.Dev = aInfo.Sys().(*syscall.Stat_t).Dev + 1
+	c := Client{
+		Files: map[string]os.FileInfo{
+			"a": aInfo,
+			"b": fakeDeviceInfo{FileInfo: bInfo, stat: bStat},
+		},
+	}
+	_, err = c.Plan(t.Context(), Matches{Groups: [][]string{{"a", "b"}}, Duplicates: 1}, "hardlink")
+	if !errors.Is(err, ErrDevice) {
+		t.Fatalf("got %v, want ErrDevice", err)
+	}
+	aNow, err := os.Stat("a")
+	if err != nil || !os.SameFile(aInfo, aNow) {
+		t.Fatalf("file a changed: %v", err)
+	}
+	bNow, err := os.Stat("b")
+	if err != nil || !os.SameFile(bInfo, bNow) || os.SameFile(aNow, bNow) {
+		t.Fatalf("file b changed or linked: %v", err)
+	}
+	for _, p := range []string{"a", "b"} {
+		data, err := os.ReadFile(p)
+		if err != nil || string(data) != "one" {
+			t.Fatalf("%s content changed: %v %q", p, err, string(data))
+		}
 	}
 }

@@ -22,7 +22,8 @@ type Database struct {
 }
 
 var (
-	header = regexp.MustCompile(`^jdupes hashdb:2,[0-9]+,[0-9a-f]+$`)
+	// Default jdupes uses algorithm 0 (xxHash64 v2) and rejects other algorithm IDs on load.
+	header = regexp.MustCompile(`^jdupes hashdb:2,0,[0-9a-f]+$`)
 	record = regexp.MustCompile(`^2,(?:[0-9a-f]{16},){5}(.+)$`)
 )
 

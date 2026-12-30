@@ -165,3 +165,58 @@ func TestForceReplaceConflictReturnsRuntime(t *testing.T) {
 		t.Fatalf("competing write overwritten: %v %q", err, string(data))
 	}
 }
+
+func TestUniqueEmptyAndFilteredEmpty(t *testing.T) {
+	fixture(t)
+	if err := os.Mkdir("empty", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir("zero", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	file(t, "zero/empty.txt", "")
+	fake(t, "echo 'No duplicates found.'")
+
+	for _, tc := range []struct {
+		name  string
+		dir   string
+		flags map[string]string
+	}{
+		{"empty dir", "empty", nil},
+		{"only zero-byte file", "zero", nil},
+		{"filtered by min-size", "tree", map[string]string{"min-size": "99999"}},
+		{"filtered by extension", "tree", map[string]string{"extension": "zzz"}},
+		{"filtered by one-file-system", "tree", map[string]string{"one-file-system": "true"}},
+	} {
+		call := invocation(t, "unique", tc.dir)
+		for k, v := range tc.flags {
+			call.Flags[k] = v
+		}
+		var stdout bytes.Buffer
+		call.Stdout = &stdout
+		out := handle(t.Context(), call)
+		if len(out.Errors) != 0 {
+			t.Fatalf("%s: unexpected errors %+v", tc.name, out.Errors)
+		}
+		data := out.Data.(fields)
+		paths, ok := data["paths"].([]string)
+		if !ok || len(paths) != 0 || data["count"] != 0 {
+			t.Fatalf("%s: unexpected result %+v", tc.name, data)
+		}
+		if !strings.Contains(stdout.String(), "Unique files: 0") {
+			t.Fatalf("%s: unexpected stdout %q", tc.name, stdout.String())
+		}
+	}
+
+	// Nonempty unfiltered directory receiving "No duplicates found." must still fail as RUNTIME.
+	call := invocation(t, "unique", "tree")
+	var stdout bytes.Buffer
+	call.Stdout = &stdout
+	out := handle(t.Context(), call)
+	if got := registry(t).Decide(out); got.Lead != contract.Runtime || got.Exit != 1 {
+		t.Fatalf("unfiltered nonempty unique fallback: got %+v", got)
+	}
+	if stdout.Len() != 0 {
+		t.Fatalf("unfiltered nonempty unique fallback leaked stdout %q", stdout.String())
+	}
+}

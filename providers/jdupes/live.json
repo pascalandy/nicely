@@ -1,5 +1,5 @@
 {
-  "Fixtures": {"other/c.txt": "Zm9vCg==", "other/f.bin": "eXk=", "probe/a": "YWJjCg==", "probe/b": "YWJjCg==", "probe/c": "Zm9vCg==", "probe/sub/d": "eA==", "probe/sub/e": "eA==", "empty/": "", "taken": "YQ==", "old.db": "amR1cGVzIGhhc2hkYjoyLDAsNmIyZjUyNTQKMiwwYWMzNDgyNzIyZTlmZGFlLDBhYzM0ODI3MjJlOWZkYWUsMDAwMDAwMDA2YjJmNTI1NCwwMDAwMDAwMDAwMDAwMDAyLDAwMDAwMDAwMDE1ZDQ4ZjcscHJvYmUvZ29uZQo="},
+  "Fixtures": {"other/c.txt": "Zm9vCg==", "other/f.bin": "eXk=", "probe/a": "YWJjCg==", "probe/b": "YWJjCg==", "probe/c": "Zm9vCg==", "probe/sub/d": "eA==", "probe/sub/e": "eA==", "empty/": "", "taken": "YQ==", "old.db": "amR1cGVzIGhhc2hkYjoyLDAsNmIyZjUyNTQKMiwwYWMzNDgyNzIyZTlmZGFlLDBhYzM0ODI3MjJlOWZkYWUsMDAwMDAwMDA2YjJmNTI1NCwwMDAwMDAwMDAwMDAwMDAyLDAwMDAwMDAwMDE1ZDQ4ZjcscHJvYmUvZ29uZQo=", "bad.db": "amR1cGVzIGhhc2hkYjoyLDk5OSw2YjJmNTI1NAoyLDBhYzM0ODI3MjJlOWZkYWUsMGFjMzQ4MjcyMmU5ZmRhZSwwMDAwMDAwMDZiMmY1MjU0LDAwMDAwMDAwMDAwMDAwMDIsMDAwMDAwMDAwMTVkNDhmNyxwcm9iZS9nb25lCg=="},
   "Cases": [{"ID": "local", "Assertions": [
     {"Job": "find", "ID": "find", "Args": ["find", "probe", "--json"], "Expected": {"Fields": {"sets": 1}, "Files": {"probe/a": {"Exists": true, "Same": true}, "probe/b": {"Exists": true, "Same": true}, "probe/c": {"Exists": true, "Same": true}}}, "Equal": {"groups": [["probe/a", "probe/b"]]}},
     {"Job": "find", "ID": "find-missing", "Args": ["find", "absent", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
@@ -44,6 +44,11 @@
     {"Job": "summary", "ID": "nested-summary", "Args": ["summary", "probe", "--recursive", "--json"], "Expected": {"Fields": {"sets": 2, "duplicates": 2, "bytes": 5}}},
     {"Job": "summary", "ID": "many", "Args": ["summary", "probe", "other", "--recursive", "--one-file-system", "--json"], "Expected": {"Fields": {"sets": 3, "duplicates": 3, "bytes": 9}}},
     {"Job": "summary", "ID": "minimum", "Args": ["summary", "probe", "--min-size", "5", "--json"], "Expected": {"Fields": {"sets": 0}}},
-    {"Job": "unique", "ID": "extensions", "Args": ["unique", "other", "--extension", "txt", "--json"], "Expected": {"Fields": {"count": 1}}, "Equal": {"paths": ["other/c.txt"]}}
+    {"Job": "unique", "ID": "extensions", "Args": ["unique", "other", "--extension", "txt", "--json"], "Expected": {"Fields": {"count": 1}}, "Equal": {"paths": ["other/c.txt"]}},
+    {"Job": "unique", "ID": "unique-empty", "Args": ["unique", "empty", "--json"], "Expected": {"Fields": {"count": 0}}, "Equal": {"paths": []}},
+    {"Job": "unique", "ID": "unique-min-size-empty", "Args": ["unique", "probe", "--min-size", "99", "--json"], "Expected": {"Fields": {"count": 0}}, "Equal": {"paths": []}},
+    {"Job": "unique", "ID": "unique-ext-empty", "Args": ["unique", "other", "--extension", "zzz", "--json"], "Expected": {"Fields": {"count": 0}}, "Equal": {"paths": []}},
+    {"Job": "clean", "ID": "clean-bad-alg", "Args": ["clean", "probe", "bad.db", "new.db", "--dry-run", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2, "Files": {"new.db": {"Exists": false}}}},
+    {"Job": "find", "ID": "find-bad-alg", "Args": ["find", "probe", "--database", "bad.db", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}}
   ]}]
 }
