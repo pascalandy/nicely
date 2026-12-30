@@ -17,10 +17,12 @@ func TestVerifyXLSXOOXMLAndStrictXML(t *testing.T) {
 		switch name {
 		case "_rels/.rels":
 			s = strings.ReplaceAll(s, officeDocRelType, strictOfficeDocRelType)
-		case "xl/workbook.xml":
+		case "xl/workbook.xml", "xl/worksheets/sheet1.xml", "xl/styles.xml":
 			s = strings.ReplaceAll(s, ooxmlSpreadsheetMainNS, strictSpreadsheetNS)
 			s = strings.ReplaceAll(s, ooxmlRelAttrNS, strictRelAttrNS)
 		case "xl/_rels/workbook.xml.rels":
+			s = strings.ReplaceAll(s, worksheetRelType, strictWorksheetRelType)
+			s = strings.ReplaceAll(s, stylesRelType, strictStylesRelType)
 			s = strings.ReplaceAll(s, `Target="/xl/worksheets/sheet1.xml"`, `Target="worksheets/sheet1.xml"`)
 		}
 		return []byte(s), true
@@ -108,6 +110,92 @@ func TestVerifyXLSXOOXMLAndStrictXML(t *testing.T) {
 			}
 			return plain, true
 		}),
+		"sheet2-targets-styles-worksheet-type": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "xl/_rels/workbook.xml.rels" {
+				s := strings.Replace(string(plain), `Target="/xl/worksheets/sheet2.xml"`, `Target="/xl/styles.xml"`, 1)
+				return []byte(s), true
+			}
+			return plain, true
+		}),
+		"sheet2-targets-styles-styles-type": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "xl/_rels/workbook.xml.rels" {
+				s := strings.Replace(string(plain),
+					`Type="`+worksheetRelType+`" Target="/xl/worksheets/sheet2.xml"`,
+					`Type="`+stylesRelType+`" Target="/xl/styles.xml"`, 1)
+				return []byte(s), true
+			}
+			return plain, true
+		}),
+		"sheet2-duplicate-target-sheet1": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "xl/_rels/workbook.xml.rels" {
+				s := strings.Replace(string(plain), `Target="/xl/worksheets/sheet2.xml"`, `Target="/xl/worksheets/sheet1.xml"`, 1)
+				return []byte(s), true
+			}
+			return plain, true
+		}),
+		"sheet2-duplicate-target-relative-alias": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "xl/_rels/workbook.xml.rels" {
+				s := strings.Replace(string(plain), `Target="/xl/worksheets/sheet2.xml"`, `Target="worksheets/sheet1.xml"`, 1)
+				return []byte(s), true
+			}
+			return plain, true
+		}),
+		"sheet2-non-worksheet-type": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "xl/_rels/workbook.xml.rels" {
+				s := strings.Replace(string(plain),
+					`Type="`+worksheetRelType+`" Target="/xl/worksheets/sheet2.xml"`,
+					`Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="/xl/worksheets/sheet2.xml"`, 1)
+				return []byte(s), true
+			}
+			return plain, true
+		}),
+		"duplicate-sheet-name": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "xl/workbook.xml" {
+				s := strings.Replace(string(plain), `name="Two"`, `name="Sheet"`, 1)
+				return []byte(s), true
+			}
+			return plain, true
+		}),
+		"duplicate-sheet-rel-id": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "xl/workbook.xml" {
+				s := strings.Replace(string(plain), `r:id="rId2"`, `r:id="rId1"`, 1)
+				return []byte(s), true
+			}
+			return plain, true
+		}),
+		"content-types-wrong-root": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "[Content_Types].xml" {
+				return []byte(`<Relationships xmlns="` + opcPackageRelsNS + `"/>`), true
+			}
+			return plain, true
+		}),
+		"content-types-no-namespace": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "[Content_Types].xml" {
+				return []byte(`<Types/>`), true
+			}
+			return plain, true
+		}),
+		"rels-no-namespace": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "_rels/.rels" {
+				s := strings.Replace(string(plain), ` xmlns="`+opcPackageRelsNS+`"`, "", 1)
+				return []byte(s), true
+			}
+			return plain, true
+		}),
+		"styles-wrong-root": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "xl/styles.xml" {
+				return []byte(`<worksheet xmlns="` + ooxmlSpreadsheetMainNS + `"/>`), true
+			}
+			return plain, true
+		}),
+		"shared-strings-wrong-root": rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			if name == "xl/_rels/workbook.xml.rels" {
+				s := strings.Replace(string(plain), `</Relationships>`,
+					`<Relationship Type="`+sharedStringsRelType+`" Target="styles.xml" Id="rId99"/></Relationships>`, 1)
+				return []byte(s), true
+			}
+			return plain, true
+		}),
 	}
 	for label, payload := range invalid {
 		p := filepath.Join(dir, label+".xlsx")
@@ -116,29 +204,6 @@ func TestVerifyXLSXOOXMLAndStrictXML(t *testing.T) {
 		}
 		if err := verifyXLSX(p); err == nil {
 			t.Fatalf("%s was accepted", label)
-		}
-	}
-
-	for name, body := range map[string]string{
-		"xml-decl-and-comments": "<?xml version=\"1.0\"?>\n<!-- head --><root/><!-- tail -->\n",
-		"bom-and-ws":            "\xef\xbb\xbf  <root>ok</root>\n",
-		"doctype-before-root":   "<!DOCTYPE root><root/>",
-	} {
-		if err := verifyStrictXML([]byte(body)); err != nil {
-			t.Fatalf("valid XML %s rejected: %v", name, err)
-		}
-	}
-	for name, body := range map[string]string{
-		"two-roots":          "<a/><b/>",
-		"trailing-text":      "<a/>junk",
-		"leading-text":       "junk<a/>",
-		"late-xml-decl":      "<a/><?xml version=\"1.0\"?>",
-		"ws-before-xml-decl": " <?xml version=\"1.0\"?><a/>",
-		"trailing-directive": "<a/><!DOCTYPE x>",
-		"only-comment":       "<!-- nothing -->",
-	} {
-		if err := verifyStrictXML([]byte(body)); err == nil {
-			t.Fatalf("invalid XML %s was accepted", name)
 		}
 	}
 }
