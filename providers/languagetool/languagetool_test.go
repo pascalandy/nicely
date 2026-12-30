@@ -160,6 +160,12 @@ func writeSample(t *testing.T, path, text string) {
 	}
 }
 
+const (
+	ltTime    = "Time: 1ms for 1 sentences (1000.0 sentences/sec)"
+	ltProfile = "Analyze time: 1 ms\nTesting 4 rules\nRule ID\nTotal rule time: 1 ms"
+	ltTrace   = "<S> This[DT]\n5679 rules activated for language English (US)"
+)
+
 func TestCommands(t *testing.T) {
 	t.Chdir(t.TempDir())
 	if err := os.MkdirAll("texts/child", 0o700); err != nil {
@@ -181,14 +187,14 @@ func TestCommands(t *testing.T) {
 	}{
 		{"check", "-note", `echo '{"language":{"code":"en"},"matches":[]}'`, "Matches found", 0},
 		{"languages", "", "echo 'en English'", "English", 1},
-		{"detect", "-note", "echo 'Using English for file text' >&2; echo 'Time: 1 ms'", "Detected language: English", 0},
+		{"detect", "-note", "echo 'Using English for file text' >&2; echo '" + ltTime + "'", "Detected language: English", 0},
 		{"tags", "-note", "echo '<S> This[DT]'", "This[DT]", 1},
-		{"unknown", "-note", "echo 'Unknown words: [abc]'", "abc", 1},
-		{"bitext", "-note", `case "$*" in *"-m de "*) echo 'Time: 1 ms';; *) exit 1;; esac`, "Time:", 0},
-		{"profile", "-note", "echo 'Testing 4 rules'", "4 rules", 4},
-		{"analyze", "-note", "echo 'Time: 1 ms'; echo 'trace' >&2", "trace", 0},
+		{"unknown", "-note", "printf '%s\\nUnknown words: [abc]\\n' '" + ltTime + "'", "abc", 1},
+		{"bitext", "-note", `case "$*" in *"-m de "*) echo '` + ltTime + `';; *) exit 1;; esac`, "Time:", 0},
+		{"profile", "-note", "printf '%s\\n' '" + ltProfile + "'", "4 rules", 4},
+		{"analyze", "-note", "echo '" + ltTime + "'; printf '%s\\n' '" + ltTrace + "' >&2", "5679 rules", 0},
 		{"apply", "link/../note", `[ "$file" = link/../note ] && printf 'été'`, "été", 3},
-		{"tree", "texts", "echo 'Time: 1 ms'", "texts/other", 0},
+		{"tree", "texts", "echo '" + ltTime + "'", "texts/other", 0},
 		{"lines", "texts/note", `echo '1.) Line 2, column 6, Rule ID: REPEAT'`, "Line 3, column", 2},
 	} {
 		t.Run(tc.mode, func(t *testing.T) {
@@ -227,7 +233,7 @@ for file do :; done
 func TestDetectedLanguageHuman(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "note")
 	writeSample(t, path, "A test.")
-	fake(t, "echo 'Using English for file note' >&2; echo 'Time: 1 ms'")
+	fake(t, "echo 'Using English for file note' >&2; echo '"+ltTime+"'")
 	var stdout bytes.Buffer
 	printer := localizedPrinter(t, i18n.Pseudo.String())
 	call := provider.Call{Path: "languagetool detect", Args: []string{path}, Printer: printer, Stdout: &stdout}

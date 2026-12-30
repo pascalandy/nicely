@@ -21,14 +21,14 @@ read = "Java CLI Main -h, available options"
 
 [[facts]]
 kind = "sourced"
-statement = "An unsupported language exits 1 and prints is not a language code known to LanguageTool. Other unknown failures map to RUNTIME."
+statement = "An unsupported language exits 1 and prints java.lang.IllegalArgumentException: 'zz' is not a language code known to LanguageTool. Anchored java.lang.* exceptions and errors map to RUNTIME, as do other unknown failures."
 source = "sources/error.txt"
 revision = "6.8"
 read = "Start of stderr for -l zz sample.txt"
 
 [[facts]]
 kind = "sourced"
-statement = "Gaps assessment: (1) no-machine-output applies to languages, detect, tags, unknown, bitext, profile, analyze, apply, tree, and lines; compensated with UTF-8 locale pinning, strict output footers/parsers, and RUNTIME on truncation or drift. (2) exit-lies is compensated by checking unsupported-language and fatal JVM/LanguageTool exception diagnostics on stderr even when exit is 0, and rejecting empty stdout on non-empty inputs for tags and apply. (3) LanguageTool 6.8 --line-by-line still joins adjacent lines across breaks and emits no Time footer; lines isolates each non-blank line in a private temporary file and rewrites reported line numbers. (4) prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply because all selected jobs are local and read-only."
+statement = "Gaps assessment: (1) no-machine-output applies to languages, detect, tags, unknown, bitext, profile, analyze, apply, tree, and lines; compensated with UTF-8 locale pinning, strict LanguageTool 6.8 anchored footers and parsers, and RUNTIME on truncation or drift. (2) exit-lies is compensated by checking unsupported-language and anchored java.lang.* exception/error diagnostics from sources/error.txt on stderr even when exit is 0, rejecting truncated stderr at outputLimit, and rejecting empty stdout on non-empty inputs for tags and apply. (3) LanguageTool 6.8 --line-by-line still joins adjacent lines across breaks and emits no Time footer; lines isolates each non-blank line in a private temporary file and rewrites reported line numbers. (4) prompt, create-repeats, no-finish-check, late-job, self-update, rate-limit, out-of-credit, and partial-batch do not apply because all selected jobs are local and read-only."
 source = "sources/help.txt, sources/error.txt, and isolated languagetool 6.8 experiments"
 revision = "6.8"
 read = "CLI options, stderr diagnostics, and observed stdout/stderr across all 11 modes"
@@ -86,7 +86,19 @@ result = "exit 0; count=52; deterministic 52-line code-and-name list"
 
 [[experiments]]
 command = "ncly-languagetool detect sample.txt --json && ncly-languagetool detect french.txt --json"
-result = "exit 0; language=English (count=1) and language=French (count=0); stdout includes Time footer"
+result = "exit 0; language=English (count=1) and language=French (count=0); stdout ends with 'Time: <N>ms for <M> sentences (<R> sentences/sec)'"
+
+[[experiments]]
+command = "ncly-languagetool unknown sample.txt --json && languagetool -c utf-8 --list-unknown -l en-US empty.txt"
+result = "exit 0; stdout ends with 'Time: <N>ms for <M> sentences (<R> sentences/sec)' followed by 'Unknown words: [Zzqxx]' (sample.txt, count=1) or 'Unknown words: []' (empty.txt, count=0)"
+
+[[experiments]]
+command = "ncly-languagetool profile sample.txt --json && languagetool -c utf-8 --profile -l en-US empty.txt"
+result = "exit 0; stdout includes 'Analyze time: ', 'Testing 5827 rules', 'Rule ID' table header, and ends with 'Total rule time: <N> ms'"
+
+[[experiments]]
+command = "ncly-languagetool analyze sample.txt --json && languagetool -c utf-8 --verbose -l en-US empty.txt"
+result = "exit 0; stdout ends with 'Time: <N>ms for <M> sentences (<R> sentences/sec)'; stderr includes '<S> ' tagger trace on non-empty input and ends with '<N> rules activated for language <Name>' on both sample.txt and empty.txt"
 
 [[experiments]]
 command = "ncly-languagetool tags sample.txt --json && ncly-languagetool tags empty.txt --json"
@@ -102,11 +114,11 @@ result = "exit 0; count=3; deterministic findings on lines 1, 2, and 4 with no T
 
 [[experiments]]
 command = "ncly-languagetool bitext pair.txt --mother de --json"
-result = "exit 0; count=1; German false-friend rule ACTUAL triggered with Time footer"
+result = "exit 0; count=1; German false-friend rule ACTUAL triggered; stdout ends with 'Time: <N>ms for <M> sentences (<R> sentences/sec)'"
 
 [[experiments]]
 command = "languagetool -c utf-8 --verbose -l en-US <benign-exception-prose.txt>"
-result = "exit 0; stderr prefixes user sentences with '<S> ' so anchored fatal JVM/LanguageTool exception checks do not false-positive"
+result = "exit 0; stderr prefixes user sentences with '<S> ' so anchored java.lang.* exception/error checks do not false-positive"
 
 [[experiments]]
 command = "languagetool -c utf-8 -l zz sample.txt"

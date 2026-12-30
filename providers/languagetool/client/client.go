@@ -151,11 +151,27 @@ func (b budget) read(ctx context.Context, call provider.Call, manifest []byte) (
 	return b.run(ctx, call, program, mode, inputs.path, inputs.hasText)
 }
 
-// sources/error.txt records the unsupported language diagnostic.
-var diagnostics = struct{ unsupported, detected, fatal *regexp.Regexp }{
+// Error map grounded in sources/error.txt (LanguageTool 6.8):
+// "java.lang.IllegalArgumentException: 'zz' is not a language code known to LanguageTool..."
+var diagnostics = struct{ unsupported, javaError *regexp.Regexp }{
 	regexp.MustCompile(`'([^']+)' is not a language code known to LanguageTool`),
-	regexp.MustCompile(`(?m)^Using ([^\r\n]+?) for file `),
-	regexp.MustCompile(`(?m)^(Exception in thread "|(?:java|org\.languagetool)\.[A-Za-z0-9_.$]*(?:Exception|Error):)`),
+	regexp.MustCompile(`(?m)^java\.lang\.[A-Za-z0-9_]+(?:Exception|Error):`),
+}
+
+// LanguageTool 6.8 stdout and stderr success parsers.
+var parsers = struct {
+	detected, timeFooter, unknownFooter                *regexp.Regexp
+	profileAnalyze, rules, profileTable, profileFooter *regexp.Regexp
+	analyzeFooter                                      *regexp.Regexp
+}{
+	detected:       regexp.MustCompile(`(?m)^Using ([^\r\n]+?) for file `),
+	timeFooter:     regexp.MustCompile(`(?m)^Time: [0-9]+ms for [0-9]+ sentences? \([^)\r\n]+ sentences/sec\)\r?\n?\z`),
+	unknownFooter:  regexp.MustCompile(`(?m)^Time: [0-9]+ms for [0-9]+ sentences? \([^)\r\n]+ sentences/sec\)\r?\nUnknown words: \[([^\r\n]*)\]\r?\n?\z`),
+	profileAnalyze: regexp.MustCompile(`(?m)^Analyze time: `),
+	rules:          regexp.MustCompile(`(?m)^Testing ([0-9]+) rules\r?$`),
+	profileTable:   regexp.MustCompile(`(?m)^Rule ID\b`),
+	profileFooter:  regexp.MustCompile(`(?m)^Total rule time: [0-9]+ ms\r?\n?\z`),
+	analyzeFooter:  regexp.MustCompile(`(?m)^[0-9]+ rules activated for language [^\r\n]+\r?\n?\z`),
 }
 
 func (b budget) run(ctx context.Context, call provider.Call, p wrap.Program, mode, path string, hasText bool) (Result, *contract.Outcome) {
@@ -171,11 +187,15 @@ func (b budget) run(ctx context.Context, call provider.Call, p wrap.Program, mod
 	if problem != nil {
 		return Result{}, problem
 	}
+	if len(ended.Stderr) >= outputLimit {
+		out := ended.Malformed()
+		return Result{}, &out
+	}
 	detail := string(ended.Stderr)
 	if m := diagnostics.unsupported.FindStringSubmatch(detail); m != nil {
 		return Result{}, invalid(call, "badCode", m[1])
 	}
-	if ended.Exit == 0 && !diagnostics.fatal.MatchString(detail) {
+	if ended.Exit == 0 && !diagnostics.javaError.MatchString(detail) {
 		if result, ok := decode(mode, string(ended.Stdout), detail, hasText); ok {
 			return result, nil
 		}
@@ -186,10 +206,49 @@ func (b budget) run(ctx context.Context, call provider.Call, p wrap.Program, mod
 	return Result{}, &out
 }
 
-var (
-	summary = regexp.MustCompile(`(?m)^Unknown words: \[([^\r\n]*)\]\s*\z`)
-	rules   = regexp.MustCompile("(?m)^Testing ([0-9]+) rules")
-)
+type rawCheck struct {
+	Language *struct {
+		Code *string `json:"code"`
+	} `json:"language"`
+	Matches []struct {
+		Message *string `json:"message"`
+		Offset  *int    `json:"offset"`
+		Length  *int    `json:"length"`
+		Rule    *struct {
+			ID *string `json:"id"`
+		} `json:"rule"`
+		Replacements []struct {
+			Value *string `json:"value"`
+		} `json:"replacements"`
+	} `json:"matches"`
+}
+
+func decodeCheck(text string) ([]Match, bool) {
+	var doc rawCheck
+	if json.Unmarshal([]byte(text), &doc) != nil || doc.Language == nil || doc.Language.Code == nil || *doc.Language.Code == "" || doc.Matches == nil {
+		return nil, false
+	}
+	matches := make([]Match, 0, len(doc.Matches))
+	for _, raw := range doc.Matches {
+		if raw.Message == nil || *raw.Message == "" || raw.Offset == nil || *raw.Offset < 0 || raw.Length == nil || *raw.Length < 0 ||
+			raw.Rule == nil || raw.Rule.ID == nil || *raw.Rule.ID == "" || raw.Replacements == nil {
+			return nil, false
+		}
+		m := Match{Message: *raw.Message, Offset: *raw.Offset, Length: *raw.Length}
+		m.Rule.ID = *raw.Rule.ID
+		m.Replacements = make([]struct {
+			Value string `json:"value"`
+		}, len(raw.Replacements))
+		for i, rep := range raw.Replacements {
+			if rep.Value == nil {
+				return nil, false
+			}
+			m.Replacements[i].Value = *rep.Value
+		}
+		matches = append(matches, m)
+	}
+	return matches, true
+}
 
 func decode(mode, text, detail string, hasText bool) (Result, bool) {
 	if !utf8.ValidString(text) {
@@ -198,20 +257,12 @@ func decode(mode, text, detail string, hasText bool) (Result, bool) {
 	r := Result{Report: text}
 	switch mode {
 	case "check":
-		var doc struct {
-			Matches  []Match
-			Language struct{ Code string }
-		}
-		if json.Unmarshal([]byte(text), &doc) != nil || doc.Matches == nil || doc.Language.Code == "" {
+		matches, ok := decodeCheck(text)
+		if !ok {
 			return Result{}, false
 		}
-		for _, m := range doc.Matches {
-			if m.Message == "" || m.Rule.ID == "" || m.Offset < 0 || m.Length < 0 || m.Replacements == nil {
-				return Result{}, false
-			}
-		}
-		r.Matches = doc.Matches
-		r.Count = len(doc.Matches)
+		r.Matches = matches
+		r.Count = len(matches)
 	case "languages":
 		for line := range strings.Lines(text) {
 			fields := strings.Fields(line)
@@ -225,15 +276,15 @@ func decode(mode, text, detail string, hasText bool) (Result, bool) {
 		r.Count = strings.Count(text, "<S> ")
 		return r, r.Count > 0 || (!hasText && strings.TrimSpace(text) == "")
 	case "profile":
-		match := rules.FindStringSubmatch(text)
-		if match == nil {
+		match := parsers.rules.FindStringSubmatch(text)
+		if match == nil || !parsers.profileAnalyze.MatchString(text) || !parsers.profileTable.MatchString(text) || !parsers.profileFooter.MatchString(text) {
 			return Result{}, false
 		}
 		n, err := strconv.Atoi(match[1])
 		r.Count = n
 		return r, err == nil
 	case "unknown":
-		m := summary.FindStringSubmatch(text)
+		m := parsers.unknownFooter.FindStringSubmatch(text)
 		if m == nil {
 			return Result{}, false
 		}
@@ -249,7 +300,7 @@ func decode(mode, text, detail string, hasText bool) (Result, bool) {
 		r.Count = len(lineHeader.FindAllStringIndex(text, -1))
 		return r, text == "" || r.Count > 0
 	case "detect":
-		m := diagnostics.detected.FindStringSubmatch(detail)
+		m := parsers.detected.FindStringSubmatch(detail)
 		if m == nil || !utf8.ValidString(m[1]) {
 			return Result{}, false
 		}
@@ -258,12 +309,12 @@ func decode(mode, text, detail string, hasText bool) (Result, bool) {
 	default:
 		r.Count = len(lineHeader.FindAllStringIndex(text, -1))
 		if mode == "analyze" {
-			if !utf8.ValidString(detail) {
+			if !utf8.ValidString(detail) || !parsers.analyzeFooter.MatchString(detail) || (hasText && !strings.Contains(detail, "<S> ")) {
 				return Result{}, false
 			}
 			r.Report += detail
 		}
-		return r, strings.Contains(text, "Time:")
+		return r, parsers.timeFooter.MatchString(text)
 	}
 	return r, true
 }
