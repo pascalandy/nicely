@@ -51,7 +51,7 @@ func Plan(c provider.Call) (Request, error) {
 	case "offset":
 		r.Input, r.Reference = a[0], ""
 		v, err := strconv.ParseFloat(c.Flags["seconds"], 64)
-		if err != nil || math.IsNaN(v) || v == 0 || math.Abs(v) > 86400 {
+		if err != nil || math.IsNaN(v) || math.Abs(v) < 0.001 || math.Abs(v) > 86400 {
 			return r, os.ErrInvalid
 		}
 		r.Seconds = v
@@ -105,7 +105,7 @@ func Plan(c provider.Call) (Request, error) {
 			return r, ErrInput
 		}
 		for _, item := range r.input {
-			if float64(item.start)+r.Seconds*1000 < 0 {
+			if item.start+offsetMillis(r.Seconds) < 0 {
 				return r, ErrInput
 			}
 		}

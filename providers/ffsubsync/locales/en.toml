@@ -16,7 +16,7 @@ other = "Destination file"
 
 ["ffsubsync.seconds"]
 description = "Signed offset argument"
-other = "Nonzero shift in seconds"
+other = "Shift in seconds with magnitude at least 0.001"
 
 ["ffsubsync.force"]
 description = "Confirmation flag for existing files"
@@ -68,7 +68,7 @@ other = "Align and replace a subtitle file"
 
 ["ffsubsync.merge"]
 description = "Combine two SRT tracks"
-other = "Combine aligned cues with reference subtitles"
+other = "Combine aligned subtitles. Refuse a merge that drops unpaired cues"
 
 ["ffsubsync.offset"]
 description = "Apply a constant time shift"
@@ -105,6 +105,10 @@ other = "Keep one matching sibling or select the input with sync"
 ["ffsubsync.loss"]
 description = "Staged output failed verification"
 other = "The result is incomplete or changed the captions. No file was published"
+
+["ffsubsync.recover"]
+description = "Recovery after cue verification failed"
+other = "Check for shifts before zero or unpaired merge cues. Use sync to keep tracks separate"
 
 ["ffsubsync.occupied"]
 description = "Another writer created the destination"

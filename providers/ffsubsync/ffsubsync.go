@@ -77,7 +77,7 @@ func failure(c provider.Call, err error) contract.Outcome {
 	case errors.Is(err, client.ErrSibling):
 		return provider.Fail(c, "FFSUBSYNC_INVALID_INPUT", "ffsubsync.sibling", "ffsubsync.choose", nil)
 	case errors.Is(err, client.ErrResult):
-		return provider.Fail(c, contract.Runtime, "ffsubsync.loss", "ffsubsync.retry", nil)
+		return provider.Fail(c, contract.Runtime, "ffsubsync.loss", "ffsubsync.recover", nil)
 	case errors.Is(err, client.ErrInput):
 		return provider.Fail(c, "FFSUBSYNC_INVALID_INPUT", "ffsubsync.invalid", "ffsubsync.fix", nil)
 	case errors.Is(err, os.ErrInvalid):

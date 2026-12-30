@@ -38,10 +38,9 @@ func (r Request) Write(ctx context.Context, c provider.Call, m []byte) (int64, *
 				return err
 			}
 			if r.Media {
-				ended, out := wrap.Exec(ctx, c, wrap.Program{Name: "ffmpeg", Manifest: m, Env: environment(), Timeout: 105 * time.Second, Args: []string{"-nostdin", "-v", "error", "-xerror", "-protocol_whitelist", "file", "-i", ref, "-map", "0", "-c", "copy", "-f", "null", "-"}})
+				ended, out := wrap.Exec(ctx, c, wrap.Program{Name: "ffmpeg", Manifest: m, Env: environment(), Timeout: 105 * time.Second, Args: mediaArgs(ref, r.Kind)})
 				problem = out
-				// Some truncated containers emit error diagnostics but return success.
-				if out != nil || ended.Exit != 0 || len(ended.Stderr) != 0 {
+				if out != nil || ended.Exit != 0 || !completeMedia(ref, ended.Stderr, ended.Stdout) {
 					return io.ErrUnexpectedEOF
 				}
 			}

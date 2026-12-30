@@ -8,8 +8,9 @@ description: Align local subtitles and diagnose synchronization problems.
 Use UTF-8 SRT subtitles. Preview writes before replacing a file. For automatic matching, place `movie.srt` beside `movie.mkv`. A single suffixed sibling such as `movie.fr.srt` also works. Use explicit sync if several files match.
 
 Use numbered cues with nonempty captions. FFsubsync collapses blank lines inside captions. Empty captions are refused because ffsubsync drops them.
-Choose a shift that keeps every start at or above zero. Alignment preserves durations without frame rate conversion.
-Merged pairs use reference timing. Media checks run during execution. Allow space for a temporary copy of the reference.
+Use offsets of at least one millisecond in either direction. Choose a shift that keeps every start at or above zero. Alignment preserves durations without frame rate conversion.
+Merged pairs use reference timing. Merge refuses results that drop unpaired cues. Use sync to keep separate tracks.
+Media checks run during execution. A clean cut can go undetected without a reliable duration or decoder error. Allow space for a temporary copy of the reference.
 
 - Use `ncly ffsubsync sync` to align subtitles to a reference
 - Use `ncly ffsubsync auto-detect` to align the matching sibling SRT file to local media

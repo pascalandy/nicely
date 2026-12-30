@@ -39,8 +39,10 @@ func TestPreparation(t *testing.T) {
 		providertest.Refuses(t, Provider, c, usage, d)
 	}
 	c.Args = []string{in, out}
-	c.Flags["seconds"] = "0"
-	providertest.Refuses(t, Provider, c, usage, d)
+	for _, v := range []string{"0", "0.0001", "-0.0001"} {
+		c.Flags["seconds"] = v
+		providertest.Refuses(t, Provider, c, usage, d)
+	}
 	c.Flags["seconds"] = "-2"
 	put(t, in, []byte(cue+"\n\n"+shifted))
 	providertest.Refuses(t, Provider, c, bad, d)
@@ -107,7 +109,8 @@ func TestFailedWork(t *testing.T) {
 	c.Args = []string{put(t, d+"/cut.wav", []byte("RIFFsynthetic audio")), in, out}
 	put(t, os.Getenv("PATH")+"/ffmpeg", []byte(`#!/bin/sh
 if [ "$1" = -version ]; then echo 'ffmpeg version n9.1'; exit 0; fi
-echo 'premature end' >&2
+echo progress=end
+echo '[error] premature end' >&2
 exit 0
 `))
 	expect(t, c, runtime)

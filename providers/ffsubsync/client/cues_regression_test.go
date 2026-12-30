@@ -1,0 +1,38 @@
+package client
+
+import "testing"
+
+func TestOffsetMillisRoundsMicroseconds(t *testing.T) {
+	for _, tc := range []struct {
+		seconds float64
+		want    int64
+	}{{1.001, 1001}, {1.005, 1005}, {32.007, 32007}, {64.1, 64100}, {-2.007, -2007}, {0.0001, 0}} {
+		if got := offsetMillis(tc.seconds); got != tc.want {
+			t.Errorf("offsetMillis(%v) = %d, want %d", tc.seconds, got, tc.want)
+		}
+	}
+}
+
+func TestCueOrderAndWhitespace(t *testing.T) {
+	const first = "1\n00:00:01,000 --> 00:00:02,000\nfirst"
+	const longer = "2\n00:00:01,000 --> 00:00:04,000\nlong"
+	const later = "3\n00:00:03,000 --> 00:00:04,000\nlast"
+	for _, pair := range [][2]string{
+		{first + " \t\u00a0\n", first},
+		{longer + "\n\n" + first, first + "\n\n" + longer},
+		{later + "\n\n" + first, first + "\n\n" + later},
+	} {
+		r := Request{Kind: "sync", input: parseCues([]byte(pair[0]))}
+		if !r.matches([]byte(pair[1])) {
+			t.Fatal(pair)
+		}
+	}
+}
+
+func TestDeclaredDuration(t *testing.T) {
+	d := []byte("[info]   Duration: 00:00:56.19, start: 0.025056, bitrate: 51 kb/s")
+	p := []byte("out_time_us=44957800\nprogress=end\n")
+	if completeMedia("audio.mp3", d, p) || !completeMedia("movie.mkv", d, p) {
+		t.Fatal("compare only standalone audio")
+	}
+}

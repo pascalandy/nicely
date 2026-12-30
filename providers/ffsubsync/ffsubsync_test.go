@@ -39,7 +39,7 @@ func put(t *testing.T, path string, data []byte) string {
 func fake(t *testing.T, script string) {
 	t.Helper()
 	bin := t.TempDir()
-	put(t, bin+"/ffmpeg", []byte("#!/bin/sh\necho 'ffmpeg version n9.1'\n"))
+	put(t, bin+"/ffmpeg", []byte("#!/bin/sh\necho 'ffmpeg version n9.1'\necho progress=end\n"))
 	put(t, bin+"/ffsubsync", []byte("#!/bin/sh\nif [ \"$1\" = -v ]; then echo 'ffsubsync 0.5.1'; exit 0; fi\n"+script))
 	t.Setenv("PATH", bin)
 }

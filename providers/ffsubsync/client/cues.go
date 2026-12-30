@@ -5,8 +5,10 @@ import (
 	"math"
 	"os"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 )
 
@@ -50,6 +52,7 @@ func parseCues(b []byte) []cue {
 		return nil
 	}
 	s := strings.Trim(strings.ReplaceAll(strings.TrimPrefix(string(b), "\ufeff"), "\r\n", "\n"), "\n")
+	s = strings.TrimRightFunc(s, unicode.IsSpace)
 	var cues []cue
 	for s != "" {
 		m := header.FindStringSubmatch(s)
@@ -69,7 +72,7 @@ func parseCues(b []byte) []cue {
 		cues = append(cues, item)
 		s = s[end:]
 	}
-	return cues
+	return normalizeCues(cues)
 }
 
 func (r Request) matches(b []byte) bool {
@@ -86,11 +89,12 @@ func (r Request) matches(b []byte) bool {
 	if len(result) != len(r.input) {
 		return false
 	}
-	shift := result[0].start - r.input[0].start
-	if r.Kind == "offset" && shift != int64(math.Floor(r.Seconds*1000)) {
+	input := r.input
+	shift := result[0].start - input[0].start
+	if r.Kind == "offset" && shift != offsetMillis(r.Seconds) {
 		return false
 	}
-	for i, want := range r.input {
+	for i, want := range input {
 		want.start += shift
 		want.end += shift
 		if want != result[i] {
@@ -98,6 +102,23 @@ func (r Request) matches(b []byte) bool {
 		}
 	}
 	return true
+}
+
+func offsetMillis(seconds float64) int64 {
+	return int64(math.Floor(math.RoundToEven(seconds*1_000_000) / 1_000))
+}
+
+func normalizeCues(cues []cue) []cue {
+	sort.SliceStable(cues, func(i, j int) bool {
+		if cues[i].start != cues[j].start {
+			return cues[i].start < cues[j].start
+		}
+		if cues[i].end != cues[j].end {
+			return cues[i].end < cues[j].end
+		}
+		return false
+	})
+	return cues
 }
 
 // Paired captions use the reference interval and put the reference text first.
