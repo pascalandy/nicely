@@ -13,8 +13,58 @@ revision = "0.21.0"
 read = "Installed CLI and storage modules and disposable filesystem probes"
 
 [[facts]]
+kind = "sourced"
+statement = "Config loading in vdirsyncer/cli/config.py reads VDIRSYNCER_CONFIG and XDG_CONFIG_HOME only when -c/--config is omitted, and parses config values with json.loads. Generating config string values with JSON encoding avoids escape mismatches."
+source = "isolated vdirsyncer 0.21.0 experiments"
+revision = "0.21.0"
+read = "vdirsyncer/cli/config.py lines 170 and 200-210"
+
+[[facts]]
+kind = "sourced"
+statement = "Discovery cache_key in vdirsyncer/cli/discover.py hashes [DISCOVERY_CACHE_VERSION, pair.collections, pair.config_a, pair.config_b] including filesystem storage paths, so status/demo.collections bytes depend on the staging path while its JSON structure stays deterministic."
+source = "isolated vdirsyncer 0.21.0 experiments"
+revision = "0.21.0"
+read = "vdirsyncer/cli/discover.py _get_collections_cache_key"
+
+[[facts]]
+kind = "sourced"
+statement = "Conflict and failure stderr patterns: sync item conflict (SyncConflict) exits 1 with 'One item changed on both sides.'; duplicate UID conflict (IdentConflict) exits 1 with 'contains multiple items with the same UID'; metasync metadata conflict (MetaSyncConflict) exits 1 with 'Unknown error occurred for demo: <key>' for displayname, color, or description; mass deletion guard (StorageEmpty) exits 1 with 'was completely emptied.'; corrupt status/demo.items SQLite exits 1 with 'file is not a database'."
+source = "isolated vdirsyncer 0.21.0 experiments"
+revision = "0.21.0"
+read = "vdirsyncer/cli/utils.py, vdirsyncer/metasync.py, and disposable conflict/corrupt probes"
+
+[[facts]]
+kind = "sourced"
+statement = "Corrupt status/demo.metadata JSON is silently ignored by load_status (returns {}) and status/demo.collections is overwritten by discover. All four selected commands wrap execution in @catch_errors -> sys.exit(1), so exit-lies does not trigger on normal failures; the client still guards against exit 0 with stderr error:/critical: lines and validates status files before execution."
+source = "isolated vdirsyncer 0.21.0 experiments"
+revision = "0.21.0"
+read = "vdirsyncer/cli/__init__.py, vdirsyncer/cli/tasks.py, vdirsyncer/cli/utils.py, and disposable status probes"
+
+[[facts]]
+kind = "sourced"
+statement = "Filesystem storage uses atomic_write via tempfile.mkstemp (mode 0600) for synced items, metadata files, demo.collections, and demo.metadata; SQLite creates demo.items under the process umask. Staging inside a 0700 temp directory ensures created files respect umask 077 before publication."
+source = "isolated vdirsyncer 0.21.0 experiments"
+revision = "0.21.0"
+read = "vdirsyncer/utils.py atomic_write and umask 077 probe"
+
+[[facts]]
 kind = "inference"
-statement = "Parse showconfig JSON and check generated cache and status files because progress logs are not machine output. Publish a fresh pair only on complete success. No conflict resolution or repeated metadata behavior is assumed."
+statement = "Parse showconfig JSON and check generated cache, SQLite header/page geometry, and metadata status files because progress logs are not machine output. Publish a fresh pair only on complete success. No conflict resolution winner is configured; item and metadata conflicts map to VDIRSYNCER_CONFLICT."
+
+[[env_vars]]
+name = "VDIRSYNCER_CONFIG"
+effect = "Overrides the config file path when -c/--config is omitted"
+handling = "strip"
+
+[[env_vars]]
+name = "XDG_CONFIG_HOME"
+effect = "Selects the default config directory when both -c/--config and VDIRSYNCER_CONFIG are unset"
+handling = "ignored"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale formatting of Python and Click error messages"
+handling = "set"
 
 [[experiments]]
 command = "vdirsyncer -c config repair left </dev/null"
@@ -23,3 +73,35 @@ result = "Mandatory confirmation, exit 1 without repair"
 [[experiments]]
 command = "vdirsyncer -c config discover --list demo, then sync demo and metasync demo"
 result = "One null mapping, calendar copied to right and displayname copied to right"
+
+[[experiments]]
+command = "vdirsyncer -c config sync demo (same UID modified differently on left and right)"
+result = "exit 1; stderr: error: demo: One item changed on both sides. Resolve this conflict manually, or by setting the `conflict_resolution` parameter in your config file."
+
+[[experiments]]
+command = "vdirsyncer -c config sync demo (two files with same UID in left)"
+result = "exit 1; stderr: error: demo: Storage \"left\" contains multiple items with the same UID or even content."
+
+[[experiments]]
+command = "vdirsyncer -c config metasync demo (different displayname or color on left and right)"
+result = "exit 1; stderr: error: Unknown error occurred for demo: displayname (or color)"
+
+[[experiments]]
+command = "vdirsyncer -c config sync demo (all items deleted on left after initial sync)"
+result = "exit 1; stderr: error: demo: Storage \"left\" was completely emptied. If you want to delete ALL entries on BOTH sides,then use `vdirsyncer sync --force-delete demo`."
+
+[[experiments]]
+command = "vdirsyncer -c config sync demo (corrupt status/demo.items)"
+result = "exit 1; stderr: error: Unknown error occurred for demo: file is not a database"
+
+[[experiments]]
+command = "vdirsyncer -c config metasync demo (corrupt status/demo.metadata)"
+result = "exit 0; load_status ignores invalid JSON and overwrites status/demo.metadata"
+
+[[experiments]]
+command = "vdirsyncer -c config metasync demo (displayname, color, description on left)"
+result = "exit 0; copies displayname, color, and description to right and writes JSON status/demo.metadata"
+
+[[experiments]]
+command = "umask 077 && vdirsyncer -c config discover/sync/metasync demo"
+result = "exit 0; all created files in right/ and status/ have mode 0600 (no group or other bits)"

@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "c6de21ba884e42d5d220bc8756959a77fa2b2daa"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "02d9f869cac98f8881a517ac66748969f734c238b78fb0be19f4ad3adf05c9d9"
 
 [[jobs]]
@@ -12,8 +12,8 @@ wave = 1
 command = "vdirsyncer showconfig"
 status = "tested"
 tool_version = "0.21.0"
-evidence = "providers/vdirsyncer/live.json:18"
-owner = "codex"
+evidence = "live.json#showconfig"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "discover"
@@ -24,8 +24,8 @@ wave = 1
 command = "vdirsyncer discover"
 status = "tested"
 tool_version = "0.21.0"
-evidence = "providers/vdirsyncer/live.json:47"
-owner = "codex"
+evidence = "live.json#discover"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "sync"
@@ -36,8 +36,8 @@ wave = 1
 command = "vdirsyncer sync"
 status = "tested"
 tool_version = "0.21.0"
-evidence = "providers/vdirsyncer/live.json:123"
-owner = "codex"
+evidence = "live.json#sync"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "metasync"
@@ -48,8 +48,8 @@ wave = 1
 command = "vdirsyncer metasync"
 status = "tested"
 tool_version = "0.21.0"
-evidence = "providers/vdirsyncer/live.json:245"
-owner = "codex"
+evidence = "live.json#metasync"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "repair"

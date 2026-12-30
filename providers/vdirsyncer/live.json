@@ -5,6 +5,10 @@
     "pair/left/displayname": "QWdlbmRh",
     "contacts/left/c.vcf": "QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpVSUQ6Yw0KRk46RXhhbXBsZQ0KTjpFeGFtcGxlOzs7Ow0KRU5EOlZDQVJEDQo=",
     "contacts/right/": "",
+    "conflict/left/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRU4NCkJFR0lOOlZFVkVOVA0KVUlEOmENCkRUU1RBTVA6MjAyNjAxMDFUMDAwMDAwWg0KRFRTVEFSVDoyMDI2MDIwMVQxMDAwMDBaDQpTVU1NQVJZOkxlZnQNCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==",
+    "conflict/right/a.ics": "QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL05pY2VseS8vVGVzdC8vRU4NCkJFR0lOOlZFVkVOVA0KVUlEOmENCkRUU1RBTVA6MjAyNjAxMDFUMDAwMDAwWg0KRFRTVEFSVDoyMDI2MDIwMVQxMDAwMDBaDQpTVU1NQVJZOlJpZ2h0DQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=",
+    "metaconflict/left/displayname": "TGVmdA==",
+    "metaconflict/right/displayname": "UmlnaHQ=",
     "taken": "a2VlcA==",
     "bad/left/a.ics": "QkVHSU46VkNBTEVOREFS",
     "bad/right/": ""
@@ -27,6 +31,28 @@
               "left_items": 1,
               "right_items": 1
             }
+          },
+          "Equal": {
+            "extension": ".ics"
+          }
+        },
+        {
+          "Job": "showconfig",
+          "ID": "showconfig-contacts",
+          "Args": [
+            "showconfig",
+            "contacts",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "storages": 2,
+              "left_items": 1,
+              "right_items": 0
+            }
+          },
+          "Equal": {
+            "extension": ".vcf"
           }
         },
         {
@@ -60,21 +86,25 @@
             "Files": {
               "out/left/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+                "SHA256": "3190e3a0dda9a5160ae8566c468f1c3a5c2d7c66f5a604dd7211804b963a6c51"
               },
               "out/right/b.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+                "SHA256": "e244b0516561c398789005cd8b740af3b6a1bf9a381597fdaacfa4cc541b9dcc"
               },
               "out/left/displayname": {
                 "Exists": true,
-                "Prefix": "4167656e6461"
+                "SHA256": "0fdf485f5bfd3762467100246df7a6ce45c3aa687c1645276e6e87240aa37199"
               },
               "out/status/demo.collections": {
                 "Exists": true,
                 "Prefix": "7b22636f6c6c656374696f6e73223a205b5b6e756c6c"
               }
             }
+          },
+          "Equal": {
+            "extension": ".ics",
+            "output": "out"
           }
         },
         {
@@ -89,8 +119,53 @@
           ],
           "Expected": {
             "Fields": {
-              "dry_run": true
+              "dry_run": true,
+              "left_items": 1,
+              "right_items": 1
             },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          },
+          "Equal": {
+            "extension": ".ics",
+            "output": "out"
+          }
+        },
+        {
+          "Job": "discover",
+          "ID": "discover-invalid",
+          "Args": [
+            "discover",
+            "bad",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_INVALID_PAIR",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "discover",
+          "ID": "discover-invalid-plan",
+          "Args": [
+            "discover",
+            "bad",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_INVALID_PAIR",
             "Files": {
               "out/": {
                 "Exists": false
@@ -136,15 +211,15 @@
             "Files": {
               "out/left/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+                "SHA256": "3190e3a0dda9a5160ae8566c468f1c3a5c2d7c66f5a604dd7211804b963a6c51"
               },
               "out/right/b.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+                "SHA256": "e244b0516561c398789005cd8b740af3b6a1bf9a381597fdaacfa4cc541b9dcc"
               },
               "out/left/displayname": {
                 "Exists": true,
-                "Prefix": "4167656e6461"
+                "SHA256": "0fdf485f5bfd3762467100246df7a6ce45c3aa687c1645276e6e87240aa37199"
               },
               "out/status/demo.collections": {
                 "Exists": true,
@@ -152,17 +227,21 @@
               },
               "out/right/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+                "SHA256": "3190e3a0dda9a5160ae8566c468f1c3a5c2d7c66f5a604dd7211804b963a6c51"
               },
               "out/left/b.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+                "SHA256": "e244b0516561c398789005cd8b740af3b6a1bf9a381597fdaacfa4cc541b9dcc"
               },
               "out/status/demo.items": {
                 "Exists": true,
                 "Prefix": "53514c69746520666f726d61742033"
               }
             }
+          },
+          "Equal": {
+            "extension": ".ics",
+            "output": "out"
           }
         },
         {
@@ -176,17 +255,18 @@
           ],
           "Expected": {
             "Fields": {
+              "collections": 1,
               "left_items": 1,
               "right_items": 1
             },
             "Files": {
               "out/left/c.vcf": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643415244"
+                "SHA256": "b55cd6a822589b9aef28f684033893e58fb6e3c10012aee836fb47f1ecc034ea"
               },
               "out/right/c.vcf": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643415244"
+                "SHA256": "b55cd6a822589b9aef28f684033893e58fb6e3c10012aee836fb47f1ecc034ea"
               },
               "out/status/demo.collections": {
                 "Exists": true,
@@ -197,6 +277,10 @@
                 "Prefix": "53514c69746520666f726d61742033"
               }
             }
+          },
+          "Equal": {
+            "extension": ".vcf",
+            "output": "out"
           }
         },
         {
@@ -211,8 +295,53 @@
           ],
           "Expected": {
             "Fields": {
-              "dry_run": true
+              "dry_run": true,
+              "left_items": 1,
+              "right_items": 1
             },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          },
+          "Equal": {
+            "extension": ".ics",
+            "output": "out"
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-invalid",
+          "Args": [
+            "sync",
+            "bad",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_INVALID_PAIR",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "sync",
+          "ID": "sync-invalid-plan",
+          "Args": [
+            "sync",
+            "bad",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_INVALID_PAIR",
             "Files": {
               "out/": {
                 "Exists": false
@@ -241,6 +370,25 @@
           }
         },
         {
+          "Job": "sync",
+          "ID": "sync-conflict",
+          "Args": [
+            "sync",
+            "conflict",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_CONFLICT",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
           "Job": "metasync",
           "ID": "metasync",
           "Args": [
@@ -258,15 +406,15 @@
             "Files": {
               "out/left/a.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+                "SHA256": "3190e3a0dda9a5160ae8566c468f1c3a5c2d7c66f5a604dd7211804b963a6c51"
               },
               "out/right/b.ics": {
                 "Exists": true,
-                "Prefix": "424547494e3a5643414c454e4441520d0a56455253494f4e3a322e300d0a5052"
+                "SHA256": "e244b0516561c398789005cd8b740af3b6a1bf9a381597fdaacfa4cc541b9dcc"
               },
               "out/left/displayname": {
                 "Exists": true,
-                "Prefix": "4167656e6461"
+                "SHA256": "0fdf485f5bfd3762467100246df7a6ce45c3aa687c1645276e6e87240aa37199"
               },
               "out/status/demo.collections": {
                 "Exists": true,
@@ -274,13 +422,17 @@
               },
               "out/right/displayname": {
                 "Exists": true,
-                "Prefix": "4167656e6461"
+                "SHA256": "0fdf485f5bfd3762467100246df7a6ce45c3aa687c1645276e6e87240aa37199"
               },
               "out/status/demo.metadata": {
                 "Exists": true,
-                "Prefix": "7b22646973706c61796e616d65223a20224167656e6461227d"
+                "SHA256": "e84ea86637f85112b590a4dfc05833b93f3534df5c397ba3ad44558de6edeb79"
               }
             }
+          },
+          "Equal": {
+            "extension": ".ics",
+            "output": "out"
           }
         },
         {
@@ -295,8 +447,53 @@
           ],
           "Expected": {
             "Fields": {
-              "dry_run": true
+              "dry_run": true,
+              "left_items": 1,
+              "right_items": 1
             },
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          },
+          "Equal": {
+            "extension": ".ics",
+            "output": "out"
+          }
+        },
+        {
+          "Job": "metasync",
+          "ID": "metasync-invalid",
+          "Args": [
+            "metasync",
+            "bad",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_INVALID_PAIR",
+            "Files": {
+              "out/": {
+                "Exists": false
+              }
+            }
+          }
+        },
+        {
+          "Job": "metasync",
+          "ID": "metasync-invalid-plan",
+          "Args": [
+            "metasync",
+            "bad",
+            "out",
+            "--dry-run",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_INVALID_PAIR",
             "Files": {
               "out/": {
                 "Exists": false
@@ -320,6 +517,25 @@
               "taken": {
                 "Exists": true,
                 "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "metasync",
+          "ID": "metasync-conflict",
+          "Args": [
+            "metasync",
+            "metaconflict",
+            "out",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "VDIRSYNCER_CONFLICT",
+            "Files": {
+              "out/": {
+                "Exists": false
               }
             }
           }

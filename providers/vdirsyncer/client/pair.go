@@ -3,6 +3,8 @@ package client
 
 import (
 	"bytes"
+	"encoding/binary"
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
@@ -11,12 +13,6 @@ import (
 	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/sdk/platform"
-)
-
-var (
-	ErrInput  = errors.New("invalid local pair")
-	ErrOutput = errors.New("unavailable output")
-	ErrResult = errors.New("unexpected vdirsyncer result")
 )
 
 type Pair struct {
@@ -38,6 +34,9 @@ func physical(path string) (string, error) {
 }
 
 func destination(input, output string) (string, error) {
+	if !utf8.ValidString(output) {
+		return "", ErrOutput
+	}
 	dir, name := filepath.Split(output)
 	if dir == "" {
 		dir = "."
@@ -75,40 +74,8 @@ func Inspect(path string) (Pair, error) {
 		}
 	}
 	for _, name := range []string{"left", "right", "status"} {
-		dir := filepath.Join(root, name)
-		files, err := os.ReadDir(dir)
-		if name == "status" && errors.Is(err, fs.ErrNotExist) {
-			continue
-		}
-		if err != nil {
-			return Pair{}, ErrInput
-		}
-		for _, f := range files {
-			file := filepath.Join(dir, f.Name())
-			if !f.Type().IsRegular() || platform.CheckRegularInput(file) != nil {
-				return Pair{}, ErrInput
-			}
-			if name == "status" {
-				switch f.Name() {
-				case "demo.collections", "demo.items", "demo.metadata":
-					continue
-				}
-				return Pair{}, ErrInput
-			}
-			switch f.Name() {
-			case "displayname", "color", "description":
-				continue
-			}
-			ext := filepath.Ext(file)
-			if (ext != ".ics" && ext != ".vcf") || (p.Extension != "" && p.Extension != ext) || strings.HasPrefix(f.Name(), ".") || !validItem(file, ext) {
-				return Pair{}, ErrInput
-			}
-			p.Extension = ext
-			if name == "left" {
-				p.Left++
-			} else {
-				p.Right++
-			}
+		if err := inspectSubdir(root, name, &p); err != nil {
+			return Pair{}, err
 		}
 	}
 	if p.Extension == "" {
@@ -117,15 +84,196 @@ func Inspect(path string) (Pair, error) {
 	return p, nil
 }
 
+func inspectSubdir(root, name string, p *Pair) error {
+	dir := filepath.Join(root, name)
+	files, err := os.ReadDir(dir)
+	if name == "status" && errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return ErrInput
+	}
+	for _, f := range files {
+		file := filepath.Join(dir, f.Name())
+		if !f.Type().IsRegular() || platform.CheckRegularInput(file) != nil {
+			return ErrInput
+		}
+		if name == "status" {
+			if !validStatusFile(f.Name(), file) {
+				return ErrInput
+			}
+			continue
+		}
+		if isMetaName(f.Name()) {
+			if !validMetaFile(file) {
+				return ErrInput
+			}
+			continue
+		}
+		ext := filepath.Ext(file)
+		if (ext != ".ics" && ext != ".vcf") || (p.Extension != "" && p.Extension != ext) || strings.HasPrefix(f.Name(), ".") || !validItem(file, ext) {
+			return ErrInput
+		}
+		p.Extension = ext
+		if name == "left" {
+			p.Left++
+		} else {
+			p.Right++
+		}
+	}
+	return nil
+}
+
+func isMetaName(name string) bool {
+	return name == "displayname" || name == "color" || name == "description"
+}
+
+func validMetaFile(path string) bool {
+	data, err := os.ReadFile(path)
+	return err == nil && utf8.Valid(data) && bytes.IndexByte(data, 0) < 0
+}
+
+func validStatusFile(name, path string) bool {
+	switch name {
+	case "demo.collections":
+		return validCacheFile(path)
+	case "demo.items":
+		return validSQLiteFile(path)
+	case "demo.metadata":
+		_, ok := parseMetadataFile(path)
+		return ok
+	default:
+		return false
+	}
+}
+
+func validCacheFile(path string) bool {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return false
+	}
+	var cache struct {
+		Collections []json.RawMessage
+		Key         string `json:"cache_key"`
+	}
+	if json.Unmarshal(data, &cache) != nil || len(cache.Collections) != 1 || cache.Key == "" {
+		return false
+	}
+	var compact bytes.Buffer
+	return json.Compact(&compact, cache.Collections[0]) == nil && compact.String() == `[null,[{"collection":null},{"collection":null}]]`
+}
+
+func parseMetadataFile(path string) (map[string]string, bool) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, false
+	}
+	var meta map[string]string
+	if json.Unmarshal(data, &meta) != nil || meta == nil {
+		return nil, false
+	}
+	for key := range meta {
+		if !isMetaName(key) {
+			return nil, false
+		}
+	}
+	return meta, true
+}
+
+// validSQLiteFile verifies the SQLite 3 database header, page size, and page-aligned file size.
+func validSQLiteFile(path string) bool {
+	data, err := os.ReadFile(path)
+	if err != nil || len(data) < 100 || !bytes.HasPrefix(data, []byte("SQLite format 3\x00")) {
+		return false
+	}
+	rawPageSize := binary.BigEndian.Uint16(data[16:18])
+	pageSize := int(rawPageSize)
+	if rawPageSize == 1 {
+		pageSize = 65536
+	}
+	if pageSize < 512 || pageSize > 65536 || (pageSize&(pageSize-1)) != 0 {
+		return false
+	}
+	if len(data) < pageSize || len(data)%pageSize != 0 {
+		return false
+	}
+	if pages := binary.BigEndian.Uint32(data[28:32]); pages != 0 {
+		if int64(pages)*int64(pageSize) != int64(len(data)) {
+			return false
+		}
+	}
+	return true
+}
+
 func validItem(path, ext string) bool {
 	data, err := os.ReadFile(path)
-	if err != nil || !utf8.Valid(data) {
+	if err != nil || !utf8.Valid(data) || bytes.IndexByte(data, 0) >= 0 {
 		return false
 	}
 	kind := "VCALENDAR"
 	if ext == ".vcf" {
 		kind = "VCARD"
 	}
-	lines := bytes.Split(bytes.TrimSpace(data), []byte("\n"))
-	return len(lines) > 2 && string(bytes.TrimSpace(lines[0])) == "BEGIN:"+kind && string(lines[len(lines)-1]) == "END:"+kind
+	rawLines := bytes.Split(data, []byte("\n"))
+	var stack []string
+	rootClosed := false
+	props := 0
+	for _, raw := range rawLines {
+		line := bytes.TrimSuffix(raw, []byte("\r"))
+		if len(bytes.TrimSpace(line)) == 0 {
+			continue
+		}
+		if rootClosed {
+			return false
+		}
+		if len(stack) > 0 && (line[0] == ' ' || line[0] == '\t') {
+			if props == 0 {
+				return false
+			}
+			continue
+		}
+		colon := bytes.IndexByte(line, ':')
+		if colon <= 0 {
+			return false
+		}
+		key := line[:colon]
+		val := string(bytes.TrimSpace(line[colon+1:]))
+		if len(stack) == 0 {
+			if !bytes.Equal(key, []byte("BEGIN")) || val != kind {
+				return false
+			}
+			stack = append(stack, kind)
+			continue
+		}
+		if bytes.Equal(key, []byte("BEGIN")) {
+			if ext == ".vcf" || !validComponentName(val) {
+				return false
+			}
+			stack = append(stack, val)
+		} else if bytes.Equal(key, []byte("END")) {
+			if stack[len(stack)-1] != val {
+				return false
+			}
+			stack = stack[:len(stack)-1]
+			if len(stack) == 0 {
+				rootClosed = true
+			}
+		} else {
+			props++
+		}
+	}
+	return rootClosed && len(stack) == 0 && props > 0
+}
+
+func validComponentName(name string) bool {
+	if name == "" {
+		return false
+	}
+	for i := range len(name) {
+		c := name[i]
+		if (c < 'A' || c > 'Z') && (c < '0' || c > '9') && c != '-' {
+			return false
+		}
+	}
+	return true
 }

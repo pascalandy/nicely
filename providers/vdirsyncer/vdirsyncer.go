@@ -31,12 +31,16 @@ var Provider = provider.Provider{Manifest: manifest, Locales: locales, Skill: sk
 
 func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	verb := strings.TrimPrefix(call.Path, "vdirsyncer ")
-	output := ""
-	if len(call.Args) > 1 {
-		output = call.Args[1]
+	wantArgs := 2
+	if verb == "showconfig" {
+		wantArgs = 1
 	}
-	if len(call.Args) == 0 || (verb != "showconfig" && output == "") {
-		return provider.Fail(call, contract.UsageInvalid, "vdirsyncer.pair.invalid", "vdirsyncer.pair.hint", nil)
+	if len(call.Args) != wantArgs {
+		return provider.Fail(call, contract.UsageInvalid, "vdirsyncer.usage.invalid", "vdirsyncer.usage.hint", nil)
+	}
+	output := ""
+	if wantArgs == 2 {
+		output = call.Args[1]
 	}
 	p, err := (client.Client{Manifest: manifest}).Run(ctx, call, verb, call.Args[0], output)
 	if err != nil {
@@ -48,6 +52,8 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 			return provider.Fail(call, "VDIRSYNCER_INVALID_PAIR", "vdirsyncer.pair.invalid", "vdirsyncer.pair.hint", nil)
 		case errors.Is(err, client.ErrOutput):
 			return provider.Fail(call, "VDIRSYNCER_OUTPUT_UNAVAILABLE", "vdirsyncer.output.invalid", "vdirsyncer.output.hint", nil)
+		case errors.Is(err, client.ErrConflict):
+			return provider.Fail(call, "VDIRSYNCER_CONFLICT", "vdirsyncer.conflict.detected", "vdirsyncer.conflict.hint", nil)
 		default:
 			return provider.Fail(call, contract.Runtime, "vdirsyncer.run.failed", "vdirsyncer.run.hint", nil)
 		}

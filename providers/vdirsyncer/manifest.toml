@@ -15,6 +15,11 @@ code = "VDIRSYNCER_OUTPUT_UNAVAILABLE"
 exit = 2
 commands = ["vdirsyncer discover", "vdirsyncer sync", "vdirsyncer metasync"]
 
+[[errors]]
+code = "VDIRSYNCER_CONFLICT"
+exit = 2
+commands = ["vdirsyncer sync", "vdirsyncer metasync"]
+
 [[commands]]
 path = "vdirsyncer"
 summary = "vdirsyncer.summary"

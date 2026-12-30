@@ -11,14 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
-
-type Failure struct{ Outcome contract.Outcome }
-
-func (f *Failure) Error() string { return "vdirsyncer failed" }
 
 type Client struct{ Manifest []byte }
 
@@ -53,7 +48,11 @@ func (c Client) Run(ctx context.Context, call provider.Call, verb, input, output
 	if err = os.Chmod(stage, 0o700); err != nil {
 		return Pair{}, err
 	}
-	if err = os.MkdirAll(filepath.Join(stage, "status"), 0o700); err != nil {
+	statusDir := filepath.Join(stage, "status")
+	if err = os.MkdirAll(statusDir, 0o700); err != nil {
+		return Pair{}, err
+	}
+	if err = os.Chmod(statusDir, 0o700); err != nil {
 		return Pair{}, err
 	}
 	copyPair, err := Inspect(stage)
@@ -61,7 +60,7 @@ func (c Client) Run(ctx context.Context, call provider.Call, verb, input, output
 		return Pair{}, err
 	}
 	// Require fresh discovery evidence even when the input was a previous result.
-	if err = os.Remove(filepath.Join(stage, "status/demo.collections")); err != nil && !errors.Is(err, os.ErrNotExist) {
+	if err = os.Remove(filepath.Join(statusDir, "demo.collections")); err != nil && !errors.Is(err, os.ErrNotExist) {
 		return Pair{}, err
 	}
 	if err = c.execute(ctx, call, verb, copyPair); err != nil {
@@ -94,24 +93,24 @@ func (c Client) execute(ctx context.Context, call provider.Call, verb string, p 
 	if err = os.WriteFile(cfg, p.config(), 0o600); err != nil {
 		return err
 	}
-	run := func(args ...string) ([]byte, error) {
+	run := func(step string, args ...string) ([]byte, error) {
 		end, problem := wrap.Exec(ctx, call, c.program(append([]string{"-c", cfg}, args...)...))
 		if problem != nil {
 			return nil, &Failure{*problem}
 		}
-		if end.Exit != 0 {
-			return nil, ErrResult
+		if err := mapProcessResult(step, end.Exit, end.Stderr); err != nil {
+			return nil, err
 		}
 		return end.Stdout, nil
 	}
 	if verb == "showconfig" {
-		data, err := run(verb)
+		data, err := run(verb, verb)
 		if err != nil {
 			return err
 		}
 		return p.verifyConfig(data)
 	}
-	if _, err = run("discover", "--list", "demo"); err != nil {
+	if _, err = run("discover", "discover", "--list", "demo"); err != nil {
 		return err
 	}
 	if !p.validCache() {
@@ -120,29 +119,32 @@ func (c Client) execute(ctx context.Context, call provider.Call, verb string, p 
 	if verb == "discover" {
 		return nil
 	}
-	if _, err = run(verb, "demo"); err != nil {
+	if _, err = run(verb, verb, "demo"); err != nil {
 		return err
 	}
 	if verb == "sync" {
-		data, err := os.ReadFile(filepath.Join(p.Root, "status/demo.items"))
-		if err != nil || len(data) < 512 || !bytes.HasPrefix(data, []byte("SQLite format 3\x00")) {
+		if !validSQLiteFile(filepath.Join(p.Root, "status/demo.items")) {
 			return ErrResult
 		}
 	} else {
-		data, err := os.ReadFile(filepath.Join(p.Root, "status/demo.metadata"))
-		var meta map[string]string
-		if err != nil || json.Unmarshal(data, &meta) != nil || meta == nil || !p.matchesMetadata(meta) {
+		meta, ok := parseMetadataFile(filepath.Join(p.Root, "status/demo.metadata"))
+		if !ok || !p.matchesMetadata(meta) {
 			return ErrResult
 		}
 	}
 	return nil
 }
 
+func jsonString(s string) string {
+	b, _ := json.Marshal(s)
+	return string(b)
+}
+
 func (p Pair) config() []byte {
 	var b bytes.Buffer
-	fmt.Fprintf(&b, "[general]\nstatus_path = %q\n[pair demo]\na = \"left\"\nb = \"right\"\ncollections = null\nmetadata = [\"displayname\", \"color\", \"description\"]\n", filepath.Join(p.Root, "status"))
+	fmt.Fprintf(&b, "[general]\nstatus_path = %s\n[pair demo]\na = \"left\"\nb = \"right\"\ncollections = null\nmetadata = [\"displayname\", \"color\", \"description\"]\n", jsonString(filepath.Join(p.Root, "status")))
 	for _, side := range []string{"left", "right"} {
-		fmt.Fprintf(&b, "[storage %s]\ntype = \"filesystem\"\npath = %q\nfileext = %q\n", side, filepath.Join(p.Root, side)+"/", p.Extension)
+		fmt.Fprintf(&b, "[storage %s]\ntype = \"filesystem\"\npath = %s\nfileext = %s\n", side, jsonString(filepath.Join(p.Root, side)+"/"), jsonString(p.Extension))
 	}
 	return b.Bytes()
 }
@@ -162,16 +164,7 @@ func (p Pair) verifyConfig(data []byte) error {
 }
 
 func (p Pair) validCache() bool {
-	data, err := os.ReadFile(filepath.Join(p.Root, "status/demo.collections"))
-	var cache struct {
-		Collections []json.RawMessage
-		Key         string `json:"cache_key"`
-	}
-	if err != nil || json.Unmarshal(data, &cache) != nil || len(cache.Collections) != 1 || cache.Key == "" {
-		return false
-	}
-	var compact bytes.Buffer
-	return json.Compact(&compact, cache.Collections[0]) == nil && compact.String() == `[null,[{"collection":null},{"collection":null}]]`
+	return validCacheFile(filepath.Join(p.Root, "status/demo.collections"))
 }
 
 func (p Pair) matchesMetadata(meta map[string]string) bool {

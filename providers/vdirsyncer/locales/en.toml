@@ -18,6 +18,14 @@ other = "The local collection pair is invalid"
 description = "Local pair pair hint"
 other = "Use left and right folders with only .ics or only .vcf items and supported metadata"
 
+["vdirsyncer.usage.invalid"]
+description = "Local pair usage invalid"
+other = "Unexpected number of arguments"
+
+["vdirsyncer.usage.hint"]
+description = "Local pair usage hint"
+other = "Pass an input pair to showconfig, or an input pair and a new output folder to discover, sync, or metasync"
+
 ["vdirsyncer.output.invalid"]
 description = "Local pair output invalid"
 other = "The destination is unavailable"
@@ -25,6 +33,14 @@ other = "The destination is unavailable"
 ["vdirsyncer.output.hint"]
 description = "Local pair output hint"
 other = "Choose a new folder outside the pair under an existing parent"
+
+["vdirsyncer.conflict.detected"]
+description = "Local pair conflict detected"
+other = "Conflicting changes exist on both sides of the pair"
+
+["vdirsyncer.conflict.hint"]
+description = "Local pair conflict hint"
+other = "Resolve the conflicting item or metadata manually on one side before running again"
 
 ["vdirsyncer.run.failed"]
 description = "Local pair run failed"
