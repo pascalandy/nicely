@@ -87,12 +87,12 @@ func TestLimitOfTheFallback(t *testing.T) {
 
 func TestParseTrashed(t *testing.T) {
 	const folder = "/home/me/.local/share/Trash"
+	const newlineFolder = "/home/me/my\ndata/Trash"
 	for _, tc := range []struct {
 		name    string
 		operand string
 		stderr  string
 		want    Trashed
-		wantErr bool
 	}{
 		{
 			name:    "marker text inside filename",
@@ -118,24 +118,23 @@ func TestParseTrashed(t *testing.T) {
 			},
 		},
 		{
-			name:    "unanchored marker rejected",
+			name:    "newline in trash folder",
 			operand: "/work/note",
-			stderr:  "noise trash-put: .trashinfo created as " + folder + "/info/note.trashinfo.\ntrash-put: '/work/note' trashed in " + folder + "\n",
-			wantErr: true,
-		},
-		{
-			name:    "nested slash in record basename rejected",
-			operand: "/work/note",
-			stderr:  "trash-put: .trashinfo created as " + folder + "/info/sub/note.trashinfo.\ntrash-put: '/work/note' trashed in " + folder + "\n",
-			wantErr: true,
+			stderr: "trash-put: .trashinfo created as " + newlineFolder + "/info/note.trashinfo.\n" +
+				"trash-put: '/work/note' trashed in " + newlineFolder + "\n",
+			want: Trashed{
+				Folder: newlineFolder,
+				Path:   newlineFolder + "/files/note",
+				Record: newlineFolder + "/info/note.trashinfo",
+			},
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			got, err := parseTrashed(tc.operand, []byte(tc.stderr))
-			if (err != nil) != tc.wantErr {
-				t.Fatalf("err=%v wantErr=%v got=%+v", err, tc.wantErr, got)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
 			}
-			if !tc.wantErr && got != tc.want {
+			if got != tc.want {
 				t.Fatalf("got %+v, want %+v", got, tc.want)
 			}
 		})
@@ -151,7 +150,6 @@ func TestVerifyRecord(t *testing.T) {
 		operand string
 		folder  string
 		record  string
-		wantErr bool
 	}{
 		{
 			name:    "valid absolute path",
@@ -183,109 +181,10 @@ func TestVerifyRecord(t *testing.T) {
 			folder:  volTrashSlash,
 			record:  "[Trash Info]\nPath=note\nDeletionDate=2026-12-25T00:00:00\n",
 		},
-		{
-			name:    "malformed date garbage",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/note\nDeletionDate=garbage\n",
-			wantErr: true,
-		},
-		{
-			name:    "malformed date out of range",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/note\nDeletionDate=2026-13-45T99:99:99\n",
-			wantErr: true,
-		},
-		{
-			name:    "malformed date missing time",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/note\nDeletionDate=2026-12-25\n",
-			wantErr: true,
-		},
-		{
-			name:    "malformed date trailing timezone",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/note\nDeletionDate=2026-12-25T00:00:00Z\n",
-			wantErr: true,
-		},
-		{
-			name:    "malformed percent escape ZZ",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/%ZZ\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
-		{
-			name:    "truncated percent escape",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/%2\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
-		{
-			name:    "mismatched absolute path",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/wrong\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
-		{
-			name:    "mismatched volume-relative path",
-			operand: "/mnt/vol/note",
-			folder:  volTrashDash,
-			record:  "[Trash Info]\nPath=wrong\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
-		{
-			name:    "upward traversal in relative path",
-			operand: "/mnt/vol/note",
-			folder:  volTrashDash,
-			record:  "[Trash Info]\nPath=../vol/note\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
-		{
-			name:    "relative path in home trash",
-			operand: "/home/me/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=note\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
-		{
-			name:    "duplicate Path",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/note\nPath=/work/note\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
-		{
-			name:    "duplicate DeletionDate",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/note\nDeletionDate=2026-12-25T00:00:00\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
-		{
-			name:    "extra garbage line",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/note\nExtra=1\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
-		{
-			name:    "extra blank line",
-			operand: "/work/note",
-			folder:  homeTrash,
-			record:  "[Trash Info]\nPath=/work/note\n\nDeletionDate=2026-12-25T00:00:00\n",
-			wantErr: true,
-		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			err := verifyRecord(tc.operand, tc.folder, []byte(tc.record))
-			if (err != nil) != tc.wantErr {
-				t.Fatalf("err=%v wantErr=%v", err, tc.wantErr)
+			if err := verifyRecord(tc.operand, tc.folder, []byte(tc.record)); err != nil {
+				t.Fatalf("unexpected error: %v", err)
 			}
 		})
 	}

@@ -128,7 +128,7 @@ func parseTrashed(operand string, stderr []byte) (Trashed, error) {
 	}
 	before := stderr[:sepAt]
 	folder := strings.TrimSuffix(string(stderr[sepAt+len(sep):]), "\n")
-	if !filepath.IsAbs(folder) || strings.Contains(folder, "\n") {
+	if !filepath.IsAbs(folder) {
 		return Trashed{}, errors.New("unknown record of trash-put")
 	}
 	infoDir := filepath.Join(folder, "info")

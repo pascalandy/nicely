@@ -226,3 +226,42 @@ func TestCancels(t *testing.T) {
 			func(ctx context.Context) contract.Outcome { return handlePut(ctx, put(t, note, "force")) })
 	}
 }
+
+func TestNewlineTrashFolder(t *testing.T) {
+	dir := fake(t, moves)
+	data := filepath.Join(filepath.Dir(dir), "my\ndata")
+	t.Setenv("XDG_DATA_HOME", data)
+	note := write(t, filepath.Join(dir, "note"), "hello")
+
+	dry := handlePut(t.Context(), put(t, note, "dry-run"))
+	if len(dry.Errors) != 0 {
+		t.Fatalf("dry-run failed: %+v", dry)
+	}
+	if d := dry.Data.(fields); d["dry_run"] != true || d["missing"] != false || d["kind"] != "file" || d["confirmation_required"] != true {
+		t.Fatalf("unexpected dry-run data: %+v", d)
+	}
+	if _, err := os.Lstat(note); err != nil {
+		t.Fatalf("dry-run removed source: %v", err)
+	}
+
+	out := handlePut(t.Context(), put(t, note, "force"))
+	if len(out.Errors) != 0 {
+		t.Fatalf("confirmed move failed: %+v", out)
+	}
+	wantFolder := filepath.Join(data, "Trash")
+	wantPath := filepath.Join(wantFolder, "files", "note")
+	wantRecord := filepath.Join(wantFolder, "info", "note.trashinfo")
+	d := out.Data.(fields)
+	if d["trashed"] != true || d["trash_folder"] != wantFolder || d["trashed_path"] != wantPath || d["record_path"] != wantRecord {
+		t.Fatalf("got %+v, want folder=%q path=%q record=%q", d, wantFolder, wantPath, wantRecord)
+	}
+	if _, err := os.Lstat(note); err == nil {
+		t.Fatalf("source still exists")
+	}
+	if got, err := os.ReadFile(wantPath); err != nil || string(got) != "hello" {
+		t.Fatalf("trashed content: %q %v", got, err)
+	}
+	if _, err := os.Lstat(wantRecord); err != nil {
+		t.Fatalf("missing record: %v", err)
+	}
+}
