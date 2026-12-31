@@ -120,3 +120,16 @@ func TestStatusDisallowsBounds(t *testing.T) {
 		c.Flags[i].Minimum = nil
 	}
 }
+
+func TestTrueOnlyRequiresSwitches(t *testing.T) {
+	const mixed = boundManifest + `
+flags = [{name="out", value="file"}, {name="in-place"}]
+flag_groups = [{flags=["out","in-place"], max=1, true_only=`
+	if _, err := ParseManifest([]byte(mixed+"false}]"), "demo"); err != nil {
+		t.Fatal(err)
+	}
+	_, err := ParseManifest([]byte(mixed+"true}]"), "demo")
+	if e, ok := errors.AsType[*RuleError](err); !ok || e.Rule != "extension.flag_group" {
+		t.Fatalf("expected invalid flag group, got %v", err)
+	}
+}

@@ -38,6 +38,14 @@ stderr 'Give at most one of --email, --sms.'
 exits 2 ncly shop buy apple --store north --cash --json
 stderr 'Give at least one of --bag, --box.'
 
+# The original group counts supplied switches. An opt-in minimum needs a true switch.
+exits 2 ncly shop buy apple --store north --cash --card=false --bag --json
+stderr 'Give exactly one of --cash, --card.'
+exits 2 ncly shop buy apple --store north --cash --bag=false --box=false --json
+stderr 'Give at least one of --bag, --box.'
+exits 2 ncly shop buy apple --store north --cash --bag --email --sms=false --sms --json
+stderr 'Give at most one of --email, --sms.'
+
 # A group prints its help even when it declares a required flag, because it never runs
 exec ncly shop
 stdout '^Buy things$'
@@ -51,6 +59,14 @@ pseudo stderr shop buy
 # A valid call starts the fixture, so the checks above are what stopped the others
 exec ncly shop buy apple 3 -s north --budget 2.5 --cash --email --bag --box --json
 grep '^shop buy --store=north --budget=2.5 --cash=true --email=true --bag=true --box=true -- apple 3$' ran
+
+# Each name counts once at its final value. The provider still receives explicit false.
+exec ncly shop buy apple --store north --cash=false --email=true --sms --sms=false --bag --json
+grep 'cash=false --email=true --sms=false --bag=true' ran
+exec ncly shop buy apple --store north --cash --email=false --sms=false --box --json
+exec ncly shop buy apple --store north --card --sms --sms --bag=false --bag=true --json
+exec ncly describe shop buy --json
+stdout -count=2 '"true_only":true'
 
 # The Go fixture run directly: a required argument, a required flag, a type, and a group
 exits 2 ncly-hello pick --mood calm --left --json
@@ -162,10 +178,12 @@ max = 1
 
 [[commands.flag_groups]]
 flags = ["email", "sms"]
+true_only = true
 max = 1
 
 [[commands.flag_groups]]
 flags = ["bag", "box"]
+true_only = true
 min = 1
 
 [programs.curl]
