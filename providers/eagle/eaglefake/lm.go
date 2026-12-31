@@ -25,8 +25,16 @@ func (s *Server) handleLM(w http.ResponseWriter, r *http.Request) {
 	switch r.URL.Path {
 	case "/api/v1/models":
 		s.mu.Lock()
+		hangModels := s.HangLMModels
 		models := slices.Clone(s.Models)
 		s.mu.Unlock()
+		if hangModels > 0 {
+			select {
+			case <-time.After(hangModels):
+			case <-r.Context().Done():
+				return
+			}
+		}
 		writeJSON(w, http.StatusOK, map[string]any{"models": models})
 	case "/api/v1/chat":
 		s.handleLMChat(w, r)

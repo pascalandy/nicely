@@ -58,6 +58,8 @@ type Server struct {
 	FailUpdateOnce         map[string]int
 	DropUpdateResponseOnce map[string]bool
 	HangEagle              map[string]time.Duration
+	HangLMModels           time.Duration
+	FailThumbStatus        int
 	MalformedItemGet       map[string]string
 	OnChatStart            func(callIndex int, call ChatCall)
 	OnBeforeUpdate         func(itemID string, rec *ItemRecord)
@@ -167,6 +169,8 @@ func (s *Server) ClearFaults() {
 	s.FailUpdateOnce = map[string]int{}
 	s.DropUpdateResponseOnce = map[string]bool{}
 	s.HangEagle = map[string]time.Duration{}
+	s.HangLMModels = 0
+	s.FailThumbStatus = 0
 	s.MalformedItemGet = map[string]string{}
 	s.OnChatStart = nil
 	s.OnBeforeUpdate = nil

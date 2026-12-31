@@ -128,6 +128,7 @@ type RunResult struct {
 	ReplaceExisting bool               `json:"replace_existing"`
 	Interrupted     bool               `json:"interrupted"`
 	StoppedEarly    bool               `json:"stopped_early"`
+	StopReason      string             `json:"-"`
 	Counts          RunCounts          `json:"counts"`
 	Failures        []ItemFailure      `json:"failures"`
 }

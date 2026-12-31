@@ -244,17 +244,17 @@ func (c *EagleClient) UpdateItem(ctx context.Context, id, annotation string, tag
 		return EagleItem{}, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/item/update", StatusCode: http.StatusOK, Message: "item not found during update"}
 	}
 	updated, err := decodeVerifiedItem(c.BaseURL, "/api/v2/item/update", id, trimmed)
-	if err != nil {
-		return EagleItem{}, err
-	}
-	if strings.TrimSpace(updated.Annotation) == strings.TrimSpace(annotation) && tagsMatch(updated.Tags, tags) {
+	if err == nil && strings.TrimSpace(updated.Annotation) == strings.TrimSpace(annotation) && tagsMatch(updated.Tags, tags) {
 		return *updated, nil
 	}
-	// Re-read once before failing so server normalization does not misreport a saved item.
+	// Re-read once before failing so server normalization or stripped responses do not misreport a saved item.
 	if fresh, rErr := c.GetItem(ctx, id); rErr == nil && fresh != nil {
 		if strings.TrimSpace(fresh.Annotation) == strings.TrimSpace(annotation) && tagsMatch(fresh.Tags, tags) {
 			return *fresh, nil
 		}
+	}
+	if err != nil {
+		return EagleItem{}, err
 	}
 	return EagleItem{}, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/item/update", StatusCode: http.StatusOK, Message: "Eagle update response did not match written annotation and tags"}
 }

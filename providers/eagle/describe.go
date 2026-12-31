@@ -188,7 +188,11 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 			"Remaining":        res.Counts.Remaining,
 		}))
 		if res.StoppedEarly {
-			provider.PrintLine(call, call.Printer.N("eagle.text.describe_stopped_early", res.Counts.Remaining))
+			key := "eagle.text.describe_stopped_early"
+			if res.StopReason == "deadline" {
+				key = "eagle.text.describe_stopped_deadline"
+			}
+			provider.PrintLine(call, call.Printer.N(key, res.Counts.Remaining))
 		}
 	}
 	if res.Interrupted {

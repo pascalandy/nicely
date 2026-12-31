@@ -165,6 +165,11 @@ description = "Human output line when describe stops early after repeated servic
 one = "Stopped early after repeated service failures; {{.Count}} item remains."
 other = "Stopped early after repeated service failures; {{.Count}} items remain."
 
+["eagle.text.describe_stopped_deadline"]
+description = "Human output line when describe stops early because --timeout expired"
+one = "Stopped early when --timeout expired; {{.Count}} item remains."
+other = "Stopped early when --timeout expired; {{.Count}} items remain."
+
 ["eagle.pending.eagle_write"]
 description = "Dry-run pending check noting Eagle writes happen only during execution"
 other = "Eagle item descriptions and tags are updated only during execution."

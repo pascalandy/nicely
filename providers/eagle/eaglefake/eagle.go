@@ -243,9 +243,14 @@ func (s *Server) handleItemUpdate(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleV1Thumbnail(w http.ResponseWriter, r *http.Request) {
 	id := r.URL.Query().Get("id")
 	s.mu.Lock()
+	failStatus := s.FailThumbStatus
 	rec, ok := s.Items[id]
 	lib := s.LibraryPath
 	s.mu.Unlock()
+	if failStatus != 0 {
+		writeJSON(w, failStatus, map[string]any{"status": "error", "message": "thumbnail service error"})
+		return
+	}
 	if !ok {
 		writeJSON(w, http.StatusNotFound, map[string]any{"status": "error", "message": "not found"})
 		return

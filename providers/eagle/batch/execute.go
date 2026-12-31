@@ -56,6 +56,7 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 		if ctx.Err() != nil {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 				res.StoppedEarly = true
+				res.StopReason = "deadline"
 			} else {
 				res.Interrupted = true
 			}
@@ -66,6 +67,7 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 		if ctx.Err() != nil && fail == nil && status == "interrupted" {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 				res.StoppedEarly = true
+				res.StopReason = "deadline"
 			} else {
 				res.Interrupted = true
 			}
@@ -84,9 +86,12 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 				consecutiveServiceFailures++
 				if consecutiveServiceFailures >= maxConsec {
 					res.StoppedEarly = true
+					res.StopReason = "service_failures"
 					res.Counts.Remaining = totalCandidates - (i + 1)
 					break
 				}
+			} else if fail.Stage == "infer" {
+				consecutiveServiceFailures = 0
 			}
 			continue
 		}
@@ -257,22 +262,25 @@ func retryCall[T any](ctx context.Context, retries int, backoff time.Duration, r
 	var zero T
 	var lastErr error
 	for attempt := 0; attempt <= retries; attempt++ {
-		if ctx.Err() != nil {
+		if errors.Is(ctx.Err(), context.Canceled) {
 			return zero, ctx.Err()
 		}
 		res, err := fn()
 		if err == nil {
 			return res, nil
 		}
-		if ctx.Err() != nil {
+		if errors.Is(ctx.Err(), context.Canceled) {
 			return zero, ctx.Err()
 		}
 		lastErr = err
-		if !retryable(err) || attempt == retries {
+		if ctx.Err() != nil || !retryable(err) || attempt == retries {
 			return zero, lastErr
 		}
-		if err := sleepWithContext(ctx, backoff*time.Duration(1<<attempt)); err != nil {
-			return zero, err
+		if sErr := sleepWithContext(ctx, backoff*time.Duration(1<<attempt)); sErr != nil {
+			if errors.Is(sErr, context.DeadlineExceeded) {
+				return zero, lastErr
+			}
+			return zero, sErr
 		}
 	}
 	return zero, lastErr

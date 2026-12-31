@@ -57,11 +57,15 @@ func LoadImageDataURL(
 	origPath, thumbPath := locateItemFiles(libraryPath, item)
 	needThumb := thumbPath == "" && fallbackThumb != nil &&
 		(sourceMode == "thumbnail" || (sourceMode == "auto" && (origPath == "" || !isStdlibDecodedExt(item.Ext))))
+	var thumbServiceErr error
 	if needThumb {
 		resolved, err := fallbackThumb(ctx, item.ID)
 		if err != nil {
-			if ctx.Err() != nil || isTransportOrTransientEagleErr(err) {
-				return "", err
+			if ctx.Err() != nil {
+				return "", ctx.Err()
+			}
+			if isTransportOrTransientEagleErr(err) {
+				thumbServiceErr = err
 			}
 		} else if resolved != "" {
 			thumbPath = resolved
@@ -98,6 +102,9 @@ func LoadImageDataURL(
 	}
 
 	if len(candidates) == 0 {
+		if thumbServiceErr != nil {
+			return "", thumbServiceErr
+		}
 		return "", &ImageError{ItemID: item.ID, Detail: "no readable local image or thumbnail found"}
 	}
 	var lastErr error
@@ -107,6 +114,9 @@ func LoadImageDataURL(
 			return dataURL, nil
 		}
 		lastErr = err
+	}
+	if thumbServiceErr != nil {
+		return "", thumbServiceErr
 	}
 	return "", &ImageError{ItemID: item.ID, Detail: lastErr.Error()}
 }
