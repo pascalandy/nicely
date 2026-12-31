@@ -42,3 +42,19 @@ REPLAYGAIN_TRACK_GAIN=-1.15 dB
 R128_TRACK_GAIN=-294
 _media_file.py, second pass, lines 775-860: gain = -23 - input_i, peak = 10^(input_tp/20).
 Opus stores gain rounded to signed Q7.8. Other formats use two and six decimals.
+
+Refresh probes, ffmpeg-normalize 1.47.2 and FFmpeg 9.1
+noaudio.mp4 -o noaudio.wav
+ERROR: Validation failed for the following files:
+ERROR:   - File does not contain any audio streams: noaudio.mp4
+ERROR: Validation failed for 1 file(s). Please fix the issues above and try again.
+exit=1
+badchunk.wav -o badchunk_out.wav (1s tone WAVE with data subchunk size inflated past EOF)
+(empty stderr; writes badchunk_out.wav; --print-stats reports status="normalized")
+exit=0
+FFREPORT=file=leaked.log ffmpeg-normalize a.wav --dry-run -o planned.wav
+WARNING: Dry run used, not actually running second-pass command
+exit=0 (creates leaked.log in cwd; FFREPORT also leaks during ffmpeg -version)
+FORCE_COLOR=1 ffmpeg-normalize a.wav --dry-run -o planned.wav
+\x1b[33mWARNING:\x1b[0m Dry run used, not actually running second-pass command
+exit=0

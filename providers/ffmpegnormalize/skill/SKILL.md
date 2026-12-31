@@ -1,14 +1,20 @@
 ---
 name: ffmpegnormalize
-description: Match loudness, set peak or RMS levels, normalize an album, or write ReplayGain tags to a media copy.
+description: Match loudness, set peak or RMS levels, apply a loudness preset, normalize an album, or write ReplayGain tags to a media copy.
 ---
 
 # Audio loudness
 
-Use trusted local media. Choose `ebu` for −23 LUFS, `peak` for the loudest sample, or `rms` for average power. Peak and RMS take whole dB from −99 to 0 (default −23). Choose `preset` for podcast (default), broadcast, audiobook, music, night-mode or streaming-video. These commands export 32-bit PCM WAV audio, including from a video. They reject unmeasurable audio and results more than 0.5 dB or LU from the target.
+Use trusted local media and keep the destination distinct from every input.
 
-Use `plan` to ask the tool to rehearse EBU processing without producing a file or reporting a measurement. A write's `--dry-run` checks paths and prerequisites only.
+- Use `ebu` to normalize a track to −23 LUFS using EBU R128.
+- Use `peak` to target the loudest sample level, or `rms` to target average power.
+- Use `preset` to apply a built-in loudness profile.
+- Use `plan` to rehearse EBU processing without writing a file or measuring loudness.
+- Use `album` to normalize multiple tracks together to a −3 dB peak inside a ZIP of numbered WAV files.
+- Use `replaygain` to write verified ReplayGain tags to a matching-extension copy (MP3, M4A, MP4, OGG Vorbis, or Opus) without altering audio packets.
 
-Use `album` with a destination ZIP followed by at least two tracks. It shifts them together to a −3 dB peak and stores numbered WAV files in input order. Use `replaygain` to tag a copy with the same extension (MP3, M4A, MP4, OGG Vorbis or Opus). It checks the tags and audio packets. Opus players use R128_TRACK_GAIN. The result gives gain_q8 in units of 1/256 dB. Album peak_span_db gives the difference between the highest and lowest output peaks in whole dB.
-
-Keep the output distinct from every input. Review an existing destination before authorizing replacement with `--force`.
+The WAV writers export 32-bit PCM audio, including from video inputs, and reject unmeasurable audio or off-target output.
+A writer's `--dry-run` checks paths and prerequisites only; media decoding and verification run during execution.
+Review an existing destination before authorizing replacement with `--force`.
+Run `ncly describe ffmpegnormalize <command> --json` for exact flags, value ranges, preset names, and result schemas.

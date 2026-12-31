@@ -72,11 +72,6 @@ ffmpeg video from-images
 ffmpeg video gif
 ffmpeg video scale
 ffmpeg video two-pass
-ffmpegnormalize album
-ffmpegnormalize peak
-ffmpegnormalize preset
-ffmpegnormalize replaygain
-ffmpegnormalize rms
 flac analyze
 flac decode
 gdal driver rpftoc create

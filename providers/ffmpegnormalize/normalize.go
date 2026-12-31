@@ -44,7 +44,10 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 		if dry {
 			data["dry_run"] = true
 			data["overwrite"] = r.Occupied
-			data["pending_checks"] = provider.PendingWrite(c.Printer, r.Occupied)
+			data["pending_checks"] = provider.PendingWriteWith(c.Printer, r.Occupied, provider.PendingCheck{
+				ID:      "media.validate",
+				Message: c.Printer.T("ffmpegnormalize.pending.media_validate"),
+			})
 		}
 	}
 	if !dry {

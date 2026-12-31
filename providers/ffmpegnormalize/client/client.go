@@ -97,9 +97,40 @@ func Prepare(mode string, args []string, flags map[string]string) (Request, erro
 	return r, nil
 }
 
+// sources/probes.txt records the ffmpeg-normalize stderr diagnostics mapped here.
+var stderrErrors = []struct {
+	substr []byte
+	err    error
+}{
+	{[]byte("Invalid or corrupted media file:"), ErrInvalid},
+	{[]byte("File does not contain any audio streams:"), ErrInvalid},
+	{[]byte("does not contain any audio streams"), ErrInvalid},
+}
+
+func cleanEnv(home string) map[string]string {
+	env := map[string]string{
+		"FFMPEG_PATH":        "ffmpeg",
+		"LC_ALL":             "C",
+		"NO_COLOR":           "1",
+		"FFREPORT":           "",
+		"FORCE_COLOR":        "",
+		"CLICOLOR_FORCE":     "",
+		"AV_LOG_FORCE_COLOR": "",
+	}
+	if home != "" {
+		env["HOME"] = home
+		env["XDG_CONFIG_HOME"] = home
+		env["TMP"] = home
+		env["TEMP"] = home
+		env["TMPDIR"] = home
+	}
+	return env
+}
+
 func (r Request) Check(ctx context.Context, c provider.Call, m []byte) *contract.Outcome {
+	env := cleanEnv("")
 	for _, name := range []string{"ffmpeg-normalize", "ffmpeg"} {
-		if _, problem := wrap.Check(ctx, c, wrap.Program{Name: name, Manifest: m}); problem != nil {
+		if _, problem := wrap.Check(ctx, c, wrap.Program{Name: name, Manifest: m, Env: env}); problem != nil {
 			return problem
 		}
 	}
@@ -115,16 +146,18 @@ type session struct {
 
 func (s session) exec(name string, args ...string) (wrap.Ended, error) {
 	end, problem := wrap.Exec(s.Context, s.call, wrap.Program{
-		Name: name, Manifest: s.manifest, Args: args,
-		Env: map[string]string{"HOME": s.home, "XDG_CONFIG_HOME": s.home, "FFMPEG_PATH": "ffmpeg", "LC_ALL": "C"},
+		Name: name, Manifest: s.manifest, Args: args, Env: cleanEnv(s.home),
 	})
 	if problem != nil {
 		return end, &Failure{*problem}
 	}
 	if end.Exit != 0 {
-		// sources/probes.txt records the corrupt-input diagnostic.
-		if name == "ffmpeg-normalize" && bytes.Contains(end.Stderr, []byte("Invalid or corrupted media file:")) {
-			return end, ErrInvalid
+		if name == "ffmpeg-normalize" {
+			for _, rule := range stderrErrors {
+				if bytes.Contains(end.Stderr, rule.substr) {
+					return end, rule.err
+				}
+			}
 		}
 		return end, &Failure{end.Failed()}
 	}
@@ -187,7 +220,7 @@ func (s session) normalize(r Request, inputs, outputs []string) error {
 		} `json:"ebu_pass2"`
 		Input string `json:"input_file"`
 	}
-	if json.Unmarshal(end.Stdout, &rows) != nil || len(rows) < len(inputs) {
+	if json.Unmarshal(end.Stdout, &rows) != nil || len(rows) != len(inputs) {
 		return errMalformed
 	}
 	if r.Mode == "replaygain" {

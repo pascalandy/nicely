@@ -17,7 +17,7 @@ type Levels struct {
 	gain, truePeak, trackPeak float64
 }
 
-// A WAV decoder can accept EOF before the declared RIFF boundary.
+// A WAV decoder can accept EOF before the declared RIFF or subchunk boundary.
 func completeRIFF(path string) bool {
 	f, err := os.Open(path)
 	if err != nil {
@@ -26,11 +26,59 @@ func completeRIFF(path string) bool {
 	defer func() { _ = f.Close() }()
 	var h [12]byte
 	n, _ := f.ReadAt(h[:], 0)
-	if string(h[:4]) != "RIFF" {
+	if n < 4 || string(h[:4]) != "RIFF" {
 		return true
 	}
 	info, err := f.Stat()
-	return n == 12 && err == nil && int64(binary.LittleEndian.Uint32(h[4:8]))+8 <= info.Size()
+	if n != 12 || err != nil {
+		return false
+	}
+	riffSize := int64(binary.LittleEndian.Uint32(h[4:8]))
+	if riffSize < 4 {
+		return false
+	}
+	riffEnd := riffSize + 8
+	if riffEnd > info.Size() {
+		return false
+	}
+	if string(h[8:12]) != "WAVE" {
+		return true
+	}
+	if riffEnd != info.Size() {
+		return false
+	}
+	var hasFmt, hasData bool
+	var ch [8]byte
+	for offset := int64(12); offset < riffEnd; {
+		if riffEnd-offset < 8 {
+			return false
+		}
+		if _, err := f.ReadAt(ch[:], offset); err != nil {
+			return false
+		}
+		size := int64(binary.LittleEndian.Uint32(ch[4:8]))
+		next := offset + 8 + size
+		if next > riffEnd {
+			return false
+		}
+		switch string(ch[:4]) {
+		case "fmt ":
+			if size < 16 {
+				return false
+			}
+			hasFmt = true
+		case "data":
+			if size == 0 {
+				return false
+			}
+			hasData = true
+		}
+		if size%2 == 1 && next < riffEnd {
+			next++
+		}
+		offset = next
+	}
+	return hasFmt && hasData
 }
 
 type meter struct{ peak, rms, lufs, seconds float64 }

@@ -19,3 +19,79 @@ result = "Existing output skipped with exit 0."
 [[experiments]]
 command = "ffmpeg-normalize a.wav --replaygain"
 result = "Unsupported WAV, no tags despite exit 0."
+
+[[experiments]]
+command = "ffmpeg-normalize noaudio.mp4 -o noaudio.wav"
+result = "Exits 1 with 'File does not contain any audio streams: noaudio.mp4'."
+
+[[experiments]]
+command = "ffmpeg-normalize badchunk.wav -o badchunk_out.wav"
+result = "WAV with inflated data subchunk size exits 0 and writes output unless rejected up front."
+
+[[experiments]]
+command = "FFREPORT=file=leaked.log ffmpeg-normalize a.wav --dry-run -o planned.wav"
+result = "Creates leaked.log in cwd even during --dry-run and ffmpeg -version unless FFREPORT is stripped."
+
+[[experiments]]
+command = "FORCE_COLOR=1 ffmpeg-normalize a.wav --dry-run -o planned.wav"
+result = "Injects ANSI escape sequences into stderr diagnostics unless FORCE_COLOR is stripped."
+
+[[env_vars]]
+name = "FFMPEG_PATH"
+effect = "Overrides the FFmpeg executable path invoked by ffmpeg-normalize."
+handling = "set"
+
+[[env_vars]]
+name = "HOME"
+effect = "Controls user preset discovery and home directory lookups."
+handling = "set"
+
+[[env_vars]]
+name = "XDG_CONFIG_HOME"
+effect = "Controls user preset config directory lookups in ffmpeg-normalize."
+handling = "set"
+
+[[env_vars]]
+name = "TMP"
+effect = "Controls temporary file placement for ReplayGain tagging and scratch files."
+handling = "set"
+
+[[env_vars]]
+name = "TEMP"
+effect = "Controls temporary file placement for ReplayGain tagging and scratch files."
+handling = "set"
+
+[[env_vars]]
+name = "TMPDIR"
+effect = "Controls temporary file placement for ReplayGain tagging and scratch files."
+handling = "set"
+
+[[env_vars]]
+name = "LC_ALL"
+effect = "Controls locale formatting of ffmpeg and ffmpeg-normalize diagnostics and numbers."
+handling = "set"
+
+[[env_vars]]
+name = "NO_COLOR"
+effect = "Disables ANSI color escapes in ffmpeg and ffmpeg-normalize stderr output."
+handling = "set"
+
+[[env_vars]]
+name = "FORCE_COLOR"
+effect = "Forces ANSI color escapes into ffmpeg-normalize stderr output."
+handling = "strip"
+
+[[env_vars]]
+name = "CLICOLOR_FORCE"
+effect = "Forces ANSI color escapes into subprocess terminal output."
+handling = "strip"
+
+[[env_vars]]
+name = "FFREPORT"
+effect = "Causes FFmpeg to write report log files into the working directory, even on --dry-run or -version."
+handling = "strip"
+
+[[env_vars]]
+name = "AV_LOG_FORCE_COLOR"
+effect = "Forces ANSI color escapes into FFmpeg log output."
+handling = "strip"

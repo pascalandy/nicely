@@ -73,3 +73,7 @@ other = "Keep relative track levels in a ZIP of peak-normalized WAV files"
 ["ffmpegnormalize.replaygain"]
 description = "Audio normalization replaygain message"
 other = "Write ReplayGain tags to a media copy"
+
+["ffmpegnormalize.pending.media_validate"]
+description = "Dry-run pending check message for media decoding, loudness measurement, and output verification"
+other = "Decode media, measure loudness, and verify the output during execution"
