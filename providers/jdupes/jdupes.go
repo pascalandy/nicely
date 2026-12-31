@@ -156,6 +156,9 @@ func database(ctx context.Context, call provider.Call, c client.Client) contract
 	d := client.Database{Client: c, Output: platform.FileOutput{Path: output}}
 	if call.Path != "jdupes index" {
 		d.Input = call.Args[1]
+		if d.Input == "" {
+			return failure(call, client.ErrInput)
+		}
 	}
 	if call.Path == "jdupes backup" {
 		d.Backup = &platform.FileOutput{Path: output + ".bak"}

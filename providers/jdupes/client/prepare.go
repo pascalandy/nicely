@@ -66,7 +66,7 @@ func (c *Client) Check(ctx context.Context, call provider.Call) error {
 		}
 	}
 	c.Folders = folders
-	if db := call.Flags["database"]; db != "" {
+	if db, supplied := call.Flags["database"]; supplied {
 		data, err := c.load(db)
 		if err != nil {
 			return err
