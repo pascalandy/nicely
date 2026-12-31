@@ -7,9 +7,9 @@ description: Clean, filter, sort, join and summarize CSV files, extract spreadsh
 
 Use csvkit 2.2.0 with local files. Use UTF-8 files with a header. A .tsv extension selects tabs. Other delimited inputs use commas. Use matching delimiters for both files of a join or stack. Convert other separators before use. Text is preserved by default. Use --infer for typed JSON, CSV queries or SQLite insertion. Sorting infers order only. Statistics infer values. Queries accept one SELECT without semicolons. Loaded CSV tables are named data.
 
-Inline documents are limited to 8 MiB. Pass --output for larger results. Dry-run first and use --force only to replace an existing file. Checks return passed and diagnostics. Workbook sheets are in index order. Close database writers and checkpoint journals before export.
+Inline documents are limited to 8 MiB. Pass --output for larger results. Dry-run first and use --force only to replace an existing file. Checks return passed and diagnostics. Fixed-width schemas use one-based positions when the first start is 1 and zero-based positions otherwise. Workbook sheets are in index order. A chart sheet can appear in the names list alongside data sheets. Close database writers and checkpoint journals before export.
 
-With --output, output names the saved document. Workbook files contain the ordered list of index, name and csv values. Without --output, sheets holds that list directly. The delimit command supports quote, quoting, escape, no-doublequote and terminator options. Run `ncly describe csvkit cut --json` to inspect exact flags and result schemas for a command.
+With --output, output names the saved document. Workbook files contain the ordered list of index, name and csv values. Without --output, sheets holds that list directly. The delimit command supports quote, quoting (0 through 5), escape, no-doublequote and terminator options. Run `ncly describe csvkit cut --json` to inspect exact flags and result schemas for a command.
 
 - Use `ncly csvkit columns` to list column names and indices
 - Use `ncly csvkit cut` to keep columns in the given order

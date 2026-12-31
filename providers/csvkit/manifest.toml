@@ -2309,7 +2309,8 @@ flags = [
   { name = "force", summary = "csvkit.force" },
   { name = "output", value = "value", summary = "csvkit.flag.output" },
   { name = "quote", value = "value", summary = "csvkit.flag.quote" },
-  { name = "quoting", value = "value", values = ["0", "1", "2", "3", "4", "5"], summary = "csvkit.flag.quoting" },
+  # The provider validates 0 through 5 to preserve CSVKIT_INPUT in contract v1.
+  { name = "quoting", value = "value", summary = "csvkit.flag.quoting" },
   { name = "escape", value = "value", summary = "csvkit.flag.escape" },
   { name = "no-doublequote", summary = "csvkit.flag.no_doublequote" },
   { name = "terminator", value = "value", summary = "csvkit.flag.terminator" },

@@ -17,6 +17,8 @@ func TestVerifyStrictXMLAndWhitespace(t *testing.T) {
 		}
 	}
 	for name, body := range map[string]string{
+		"duplicate":          `<a x="1" x="2"/>`,
+		"duplicate-expanded": `<a xmlns:p="urn:a" xmlns:q="urn:a"><b p:x="1" q:x="2"/></a>`,
 		"two-roots":          "<a/><b/>",
 		"trailing-text":      "<a/>junk",
 		"leading-text":       "junk<a/>",

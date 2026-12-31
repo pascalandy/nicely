@@ -207,3 +207,25 @@ func TestVerifyXLSXOOXMLAndStrictXML(t *testing.T) {
 		}
 	}
 }
+
+func TestChartSheetRelationship(t *testing.T) {
+	book := liveFixtureBytes(t, "book.xlsx")
+	for _, root := range []string{"chartsheet", "worksheet"} {
+		data := rebuildZIP(t, book, func(name string, plain []byte) ([]byte, bool) {
+			switch name {
+			case "xl/_rels/workbook.xml.rels":
+				return []byte(strings.Replace(string(plain), worksheetRelType, ooxmlRelAttrNS+"/chartsheet", 1)), true
+			case "xl/worksheets/sheet1.xml":
+				return []byte(`<` + root + ` xmlns="` + ooxmlSpreadsheetMainNS + `"/>`), true
+			}
+			return plain, true
+		})
+		p := filepath.Join(t.TempDir(), "chart.xlsx")
+		if err := os.WriteFile(p, data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := verifyXLSX(p); (err == nil) != (root == "chartsheet") {
+			t.Fatalf("chart relationship with %s: %v", root, err)
+		}
+	}
+}

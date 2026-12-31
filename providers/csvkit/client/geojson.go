@@ -95,14 +95,14 @@ func validGeometry(v any, depth int) bool {
 	case "MultiLineString":
 		return validNestedPositions(geom["coordinates"], 2)
 	case "Polygon":
-		return validNestedPositions(geom["coordinates"], 4)
+		return validRings(geom["coordinates"])
 	case "MultiPolygon":
 		polys, ok := geom["coordinates"].([]any)
 		if !ok {
 			return false
 		}
 		for _, poly := range polys {
-			if !validNestedPositions(poly, 4) {
+			if !validRings(poly) {
 				return false
 			}
 		}
@@ -149,6 +149,32 @@ func validPositionList(v any, minLen int) bool {
 	for _, item := range items {
 		if !validPosition(item) {
 			return false
+		}
+	}
+	return true
+}
+
+func validRings(v any) bool {
+	rings, ok := v.([]any)
+	if !ok {
+		return false
+	}
+	for _, ring := range rings {
+		points, ok := ring.([]any)
+		if !ok || len(points) < 4 || !validPositionList(points, 4) {
+			return false
+		}
+		first, _ := points[0].([]any)
+		last, _ := points[len(points)-1].([]any)
+		if len(first) != len(last) {
+			return false
+		}
+		for i := range first {
+			a, _ := first[i].(json.Number).Float64()
+			b, _ := last[i].(json.Number).Float64()
+			if a != b {
+				return false
+			}
 		}
 	}
 	return true

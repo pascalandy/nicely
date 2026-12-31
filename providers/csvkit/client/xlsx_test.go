@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/base64"
+	"encoding/binary"
 	"encoding/json"
 	"io"
 	"os"
@@ -190,10 +191,11 @@ func TestVerifyGeoJSONCases(t *testing.T) {
 		t.Fatalf("valid points.geojson rejected: %v", err)
 	}
 	for name, body := range map[string]string{
-		"null-geom":  `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":null,"properties":{"a":1}}]}`,
-		"point-3d":   `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[1,2,3]},"properties":{"a":2}}]}`,
-		"linestring": `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[1,2],[3,4]]},"properties":{"a":2}}]}`,
-		"no-props":   `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":null}]}`,
+		"null-geom":   `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":null,"properties":{"a":1}}]}`,
+		"closed-ring": `{"type":"FeatureCollection","features":[{"geometry":{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0.0,0]]]}}]}`,
+		"point-3d":    `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[1,2,3]},"properties":{"a":2}}]}`,
+		"linestring":  `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[1,2],[3,4]]},"properties":{"a":2}}]}`,
+		"no-props":    `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":null}]}`,
 	} {
 		p := filepath.Join(dir, name+".geojson")
 		if err := os.WriteFile(p, []byte(body), 0o600); err != nil {
@@ -204,6 +206,8 @@ func TestVerifyGeoJSONCases(t *testing.T) {
 		}
 	}
 	for name, body := range map[string]string{
+		"open-ring":       `{"type":"FeatureCollection","features":[{"geometry":{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,1]]]}}]}`,
+		"open-multi":      `{"type":"FeatureCollection","features":[{"geometry":{"type":"MultiPolygon","coordinates":[[[[0,0],[1,0],[1,1],[0,1]]]]}}]}`,
 		"point-one-coord": `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[1]},"properties":{"a":2}}]}`,
 		"point-strings":   `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":["a","b"]},"properties":{"a":2}}]}`,
 		"missing-feats":   `{"type":"FeatureCollection"}`,
@@ -219,5 +223,35 @@ func TestVerifyGeoJSONCases(t *testing.T) {
 		if err := verifyGeoJSON(p); err == nil {
 			t.Fatalf("%s was accepted", name)
 		}
+	}
+}
+
+func TestLocalZIP64Sizes(t *testing.T) {
+	// A streaming writer can reserve ZIP64 sizes even for a small member.
+	data := make([]byte, 30+1+20+3)
+	le := binary.LittleEndian
+	le.PutUint32(data, zipLocalSig)
+	le.PutUint32(data[18:], 0xffffffff)
+	le.PutUint32(data[22:], 0xffffffff)
+	le.PutUint16(data[26:], 1)
+	le.PutUint16(data[28:], 20)
+	data[30] = 'x'
+	le.PutUint16(data[31:], 1)
+	le.PutUint16(data[33:], 16)
+	le.PutUint64(data[35:], 7)
+	le.PutUint64(data[43:], 3)
+	check := func() error {
+		_, err := verifyLocalHeader(data, uint64(len(data)), 0, 0, 0, 0, 3, 7, []byte("x"))
+		return err
+	}
+	if err := check(); err != nil {
+		t.Fatal(err)
+	}
+	for _, pos := range []int{31, 33, 35, 43, 50} {
+		data[pos] ^= 1
+		if check() == nil {
+			t.Fatalf("accepted malformed ZIP64 at %d", pos)
+		}
+		data[pos] ^= 1
 	}
 }

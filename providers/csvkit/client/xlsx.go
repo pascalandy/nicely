@@ -169,6 +169,13 @@ func verifyLocalHeader(data []byte, cdOffset uint64, localOff uint32, cdFlags, c
 	if dataEnd > cdOffset {
 		return zipSpan{}, fs.ErrInvalid
 	}
+	if lhComp == 0xffffffff || lhUncomp == 0xffffffff {
+		// A writer may reserve both local sizes before it knows the final length.
+		if lhComp != 0xffffffff || lhUncomp != 0xffffffff || !validLocalZIP64(data[dataStart-lhExtraLen:dataStart], cdComp, cdUncomp) {
+			return zipSpan{}, fs.ErrInvalid
+		}
+		lhComp, lhUncomp = cdComp, cdUncomp
+	}
 	if cdFlags&zipFlagDataD == 0 {
 		if lhCRC != cdCRC || lhComp != cdComp || lhUncomp != cdUncomp {
 			return zipSpan{}, fs.ErrInvalid
@@ -191,6 +198,30 @@ func verifyLocalHeader(data []byte, cdOffset uint64, localOff uint32, cdFlags, c
 		return zipSpan{base, dataEnd + 12}, nil
 	}
 	return zipSpan{}, fs.ErrInvalid
+}
+
+func validLocalZIP64(extra []byte, compressed, plain uint32) bool {
+	found := false
+	for len(extra) != 0 {
+		if len(extra) < 4 {
+			return false
+		}
+		tag := binary.LittleEndian.Uint16(extra)
+		size := int(binary.LittleEndian.Uint16(extra[2:]))
+		extra = extra[4:]
+		if size > len(extra) {
+			return false
+		}
+		if tag == 1 {
+			if found || size != 16 || binary.LittleEndian.Uint64(extra) != uint64(plain) ||
+				binary.LittleEndian.Uint64(extra[8:]) != uint64(compressed) {
+				return false
+			}
+			found = true
+		}
+		extra = extra[size:]
+	}
+	return found
 }
 
 func readZIPMember(f *zip.File) ([]byte, error) {

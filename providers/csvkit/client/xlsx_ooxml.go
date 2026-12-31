@@ -15,14 +15,16 @@ import (
 const (
 	opcContentTypesNS          = "http://schemas.openxmlformats.org/package/2006/content-types"
 	opcPackageRelsNS           = "http://schemas.openxmlformats.org/package/2006/relationships"
-	officeDocRelType           = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
-	strictOfficeDocRelType     = "http://purl.oclc.org/ooxml/officeDocument/relationships/officeDocument"
-	worksheetRelType           = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
-	strictWorksheetRelType     = "http://purl.oclc.org/ooxml/officeDocument/relationships/worksheet"
-	stylesRelType              = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
-	strictStylesRelType        = "http://purl.oclc.org/ooxml/officeDocument/relationships/styles"
-	sharedStringsRelType       = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings"
-	strictSharedStringsRelType = "http://purl.oclc.org/ooxml/officeDocument/relationships/sharedStrings"
+	officeDocRelType           = ooxmlRelAttrNS + "/officeDocument"
+	strictOfficeDocRelType     = strictRelAttrNS + "/officeDocument"
+	worksheetRelType           = ooxmlRelAttrNS + "/worksheet"
+	chartsheetRelType          = ooxmlRelAttrNS + "/chartsheet"
+	strictWorksheetRelType     = strictRelAttrNS + "/worksheet"
+	strictChartsheetRelType    = strictRelAttrNS + "/chartsheet"
+	stylesRelType              = ooxmlRelAttrNS + "/styles"
+	strictStylesRelType        = strictRelAttrNS + "/styles"
+	sharedStringsRelType       = ooxmlRelAttrNS + "/sharedStrings"
+	strictSharedStringsRelType = strictRelAttrNS + "/sharedStrings"
 	ooxmlSpreadsheetMainNS     = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 	strictSpreadsheetNS        = "http://purl.oclc.org/ooxml/spreadsheetml/main"
 	ooxmlRelAttrNS             = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -131,7 +133,7 @@ func verifyOOXML(data []byte, expectedEntries int) error {
 	seenTargets := make(map[string]struct{}, len(sheets))
 	for _, sheet := range sheets {
 		rel, ok := wbRels[sheet.relID]
-		if !ok || !isInternalTargetMode(rel.targetMode) || !isWorksheetRelType(rel.relType) {
+		if !ok || !isInternalTargetMode(rel.targetMode) {
 			return fs.ErrInvalid
 		}
 		sheetPath, ok := resolveOOXMLTarget(wbDir, rel.target)
@@ -143,7 +145,16 @@ func verifyOOXML(data []byte, expectedEntries int) error {
 		}
 		seenTargets[sheetPath] = struct{}{}
 		sheetRoot, err := memberXMLRoot(sheetPath, members, roots)
-		if err != nil || sheetRoot.Local != "worksheet" || !isSpreadsheetMainNS(sheetRoot.Space) {
+		var wantRoot string
+		switch rel.relType {
+		case worksheetRelType, strictWorksheetRelType:
+			wantRoot = "worksheet"
+		case chartsheetRelType, strictChartsheetRelType:
+			wantRoot = "chartsheet"
+		default:
+			return fs.ErrInvalid
+		}
+		if err != nil || sheetRoot.Local != wantRoot || !isSpreadsheetMainNS(sheetRoot.Space) {
 			return fs.ErrInvalid
 		}
 	}
@@ -329,10 +340,6 @@ func isSpreadsheetMainNS(space string) bool {
 
 func isSheetRelAttrSpace(space string) bool {
 	return space == ooxmlRelAttrNS || space == strictRelAttrNS
-}
-
-func isWorksheetRelType(relType string) bool {
-	return relType == worksheetRelType || relType == strictWorksheetRelType
 }
 
 func isStylesRelType(relType string) bool {

@@ -102,6 +102,14 @@ revision = "2.2.0"
 read = "sql2csv --help"
 
 [[experiments]]
+command = "in2csv -f fixed -s zero.csv rows.txt"
+result = "A first start of 0 selects zero-based offsets. Starts 0 and 4 with lengths 4 and 3 split Rome007 into Rome and 007. A first start of 1 selects one-based offsets."
+
+[[experiments]]
+command = "python -c 'import sqlite3; print(sqlite3.sqlite_version)'"
+result = "Use SQLite 3.55.0 to reproduce the live create and insert file digests. SQLite 3.54.1 stores a different writer version in bytes 96 through 99 of the database header."
+
+[[experiments]]
 command = "csvcut -c missing a.csv"
 result = "Exit 1 with ColumnIdentifierError on stderr, saved in sources/errors.txt."
 

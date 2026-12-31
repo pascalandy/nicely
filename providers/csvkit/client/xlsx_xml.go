@@ -95,6 +95,14 @@ func verifyStrictXML(data []byte) (xml.Name, error) {
 		end := dec.InputOffset()
 		switch t := tok.(type) {
 		case xml.StartElement:
+			seenAttrs := make(map[xml.Name]struct{}, len(t.Attr))
+			for _, attr := range t.Attr {
+				key := attr.Name
+				if _, dup := seenAttrs[key]; dup {
+					return xml.Name{}, fs.ErrInvalid
+				}
+				seenAttrs[key] = struct{}{}
+			}
 			if depth == 0 {
 				roots++
 				if roots > 1 {

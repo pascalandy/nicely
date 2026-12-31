@@ -136,7 +136,7 @@ func parseFixedSchema(path string) (int, bool) {
 		}
 		seenCols[name] = true
 		start, err := strconv.Atoi(strings.TrimSpace(row[startIdx]))
-		if err != nil || start < 1 {
+		if err != nil || start < 0 {
 			return 0, false
 		}
 		length, err := strconv.Atoi(strings.TrimSpace(row[lenIdx]))
@@ -150,7 +150,7 @@ func parseFixedSchema(path string) (int, bool) {
 		if oneBased {
 			offset = start - 1
 		}
-		if length > math.MaxInt-offset {
+		if offset < 0 || length > math.MaxInt-offset {
 			return 0, false
 		}
 		if end := offset + length; end > maxEnd {

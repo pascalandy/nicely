@@ -76,12 +76,21 @@ func TestFixedAndFromKeyErrors(t *testing.T) {
 		t.Fatal(err)
 	}
 	fake(t, "in2csv", `printf 'city,id\nRome,007\n'`)
+	zero := filepath.Join(dir, "zero.csv")
+	if err := os.WriteFile(zero, []byte("column,start,length\ncity,0,4\nid,4,3\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c.Args = []string{fixed, zero}
+	if got := r.Decide(handle(t.Context(), c)); got.Exit != 0 {
+		t.Fatalf("zero-based schema: %+v", got)
+	}
 	badSchemas := map[string]string{
 		"missing-headers":  "foo,bar\n1,2\n",
 		"header-only":      "column,start,length\n",
 		"zero-length":      "column,start,length\nx,1,0\n",
 		"negative-length":  "column,start,length\nx,1,-1\n",
-		"zero-start":       "column,start,length\nx,0,2\n",
+		"negative-start":   "column,start,length\nx,-1,2\n",
+		"mixed-origin":     "column,start,length\nx,1,2\ny,0,2\n",
 		"bad-start":        "column,start,length\nx,a,2\n",
 		"bad-length":       "column,start,length\nx,1,x\n",
 		"empty-column":     "column,start,length\n,1,2\n",
