@@ -255,3 +255,44 @@ func TestLocalZIP64Sizes(t *testing.T) {
 		data[pos] ^= 1
 	}
 }
+
+func TestStreamedZIP64Descriptor(t *testing.T) {
+	for _, signed := range []bool{false, true} {
+		data := make([]byte, 54)
+		le := binary.LittleEndian
+		le.PutUint32(data, zipLocalSig)
+		le.PutUint16(data[6:], zipFlagDataD)
+		le.PutUint32(data[18:], 0xffffffff)
+		le.PutUint32(data[22:], 0xffffffff)
+		le.PutUint16(data[26:], 1)
+		le.PutUint16(data[28:], 20)
+		data[30] = 'x'
+		le.PutUint16(data[31:], 1)
+		le.PutUint16(data[33:], 16)
+		if signed {
+			data = le.AppendUint32(data, zipDataSig)
+		}
+		start := len(data)
+		data = le.AppendUint32(data, 77)
+		data = le.AppendUint64(data, 3)
+		data = le.AppendUint64(data, 7)
+		check := func() bool {
+			span, err := verifyLocalHeader(data, uint64(len(data)), 0, zipFlagDataD, 0, 77, 3, 7, []byte("x"))
+			return err == nil && span.end == uint64(len(data))
+		}
+		if !check() {
+			t.Fatalf("rejected descriptor signed=%v", signed)
+		}
+		for _, pos := range []int{35, 43, start, start + 4, start + 12, start + 19} {
+			data[pos] ^= 1
+			if check() {
+				t.Fatalf("accepted inconsistent data at %d", pos)
+			}
+			data[pos] ^= 1
+		}
+		data = data[:len(data)-1]
+		if check() {
+			t.Fatal("accepted truncated descriptor")
+		}
+	}
+}

@@ -169,9 +169,10 @@ func verifyLocalHeader(data []byte, cdOffset uint64, localOff uint32, cdFlags, c
 	if dataEnd > cdOffset {
 		return zipSpan{}, fs.ErrInvalid
 	}
-	if lhComp == 0xffffffff || lhUncomp == 0xffffffff {
+	wide := lhComp == 0xffffffff || lhUncomp == 0xffffffff
+	if wide {
 		// A writer may reserve both local sizes before it knows the final length.
-		if lhComp != 0xffffffff || lhUncomp != 0xffffffff || !validLocalZIP64(data[dataStart-lhExtraLen:dataStart], cdComp, cdUncomp) {
+		if lhComp != 0xffffffff || lhUncomp != 0xffffffff || !validLocalZIP64(data[dataStart-lhExtraLen:dataStart], cdComp, cdUncomp, cdFlags&zipFlagDataD != 0) {
 			return zipSpan{}, fs.ErrInvalid
 		}
 		lhComp, lhUncomp = cdComp, cdUncomp
@@ -185,22 +186,37 @@ func verifyLocalHeader(data []byte, cdOffset uint64, localOff uint32, cdFlags, c
 	if (lhCRC != 0 && lhCRC != cdCRC) || (lhComp != 0 && lhComp != cdComp) || (lhUncomp != 0 && lhUncomp != cdUncomp) {
 		return zipSpan{}, fs.ErrInvalid
 	}
-	if dataEnd+16 <= cdOffset && binary.LittleEndian.Uint32(data[dataEnd:]) == zipDataSig &&
-		binary.LittleEndian.Uint32(data[dataEnd+4:]) == cdCRC &&
-		binary.LittleEndian.Uint32(data[dataEnd+8:]) == cdComp &&
-		binary.LittleEndian.Uint32(data[dataEnd+12:]) == cdUncomp {
-		return zipSpan{base, dataEnd + 16}, nil
+	descriptor := data[dataEnd:cdOffset]
+	if len(descriptor) >= 4 && binary.LittleEndian.Uint32(descriptor) == zipDataSig {
+		if n := descriptorLength(descriptor[4:], wide, cdCRC, cdComp, cdUncomp); n != 0 {
+			return zipSpan{base, dataEnd + 4 + n}, nil
+		}
 	}
-	if dataEnd+12 <= cdOffset &&
-		binary.LittleEndian.Uint32(data[dataEnd:]) == cdCRC &&
-		binary.LittleEndian.Uint32(data[dataEnd+4:]) == cdComp &&
-		binary.LittleEndian.Uint32(data[dataEnd+8:]) == cdUncomp {
-		return zipSpan{base, dataEnd + 12}, nil
+	// An unsigned descriptor can have a CRC equal to the optional signature.
+	if n := descriptorLength(descriptor, wide, cdCRC, cdComp, cdUncomp); n != 0 {
+		return zipSpan{base, dataEnd + n}, nil
 	}
 	return zipSpan{}, fs.ErrInvalid
 }
 
-func validLocalZIP64(extra []byte, compressed, plain uint32) bool {
+func descriptorLength(data []byte, wide bool, crc, compressed, plain uint32) uint64 {
+	le := binary.LittleEndian
+	if len(data) < 12 || le.Uint32(data) != crc {
+		return 0
+	}
+	if wide {
+		if len(data) >= 20 && le.Uint64(data[4:]) == uint64(compressed) && le.Uint64(data[12:]) == uint64(plain) {
+			return 20
+		}
+		return 0
+	}
+	if le.Uint32(data[4:]) == compressed && le.Uint32(data[8:]) == plain {
+		return 12
+	}
+	return 0
+}
+
+func validLocalZIP64(extra []byte, compressed, plain uint32, streamed bool) bool {
 	found := false
 	for len(extra) != 0 {
 		if len(extra) < 4 {
@@ -213,8 +229,13 @@ func validLocalZIP64(extra []byte, compressed, plain uint32) bool {
 			return false
 		}
 		if tag == 1 {
-			if found || size != 16 || binary.LittleEndian.Uint64(extra) != uint64(plain) ||
-				binary.LittleEndian.Uint64(extra[8:]) != uint64(compressed) {
+			if found || size != 16 {
+				return false
+			}
+			matches := func(size uint64, want uint32) bool {
+				return size == uint64(want) || (streamed && size == 0)
+			}
+			if !matches(binary.LittleEndian.Uint64(extra), plain) || !matches(binary.LittleEndian.Uint64(extra[8:]), compressed) {
 				return false
 			}
 			found = true
