@@ -48,6 +48,9 @@
     {"Job": "unique", "ID": "unique-empty", "Args": ["unique", "empty", "--json"], "Expected": {"Fields": {"count": 0}}, "Equal": {"paths": []}},
     {"Job": "unique", "ID": "unique-min-size-empty", "Args": ["unique", "probe", "--min-size", "99", "--json"], "Expected": {"Fields": {"count": 0}}, "Equal": {"paths": []}},
     {"Job": "unique", "ID": "unique-ext-empty", "Args": ["unique", "other", "--extension", "zzz", "--json"], "Expected": {"Fields": {"count": 0}}, "Equal": {"paths": []}},
+    {"Job": "find", "ID": "find-empty-database", "Args": ["find", "probe", "--database=", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}},
+    {"Job": "clean", "ID": "clean-empty-seed", "Args": ["clean", "probe", "", "new.db", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2, "Files": {"new.db": {"Exists": false}}}},
+    {"Job": "backup", "ID": "backup-empty-seed", "Args": ["backup", "probe", "", "new.db", "--dry-run", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2, "Files": {"new.db": {"Exists": false}, "new.db.bak": {"Exists": false}}}},
     {"Job": "clean", "ID": "clean-bad-alg", "Args": ["clean", "probe", "bad.db", "new.db", "--dry-run", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2, "Files": {"new.db": {"Exists": false}}}},
     {"Job": "find", "ID": "find-bad-alg", "Args": ["find", "probe", "--database", "bad.db", "--json"], "Expected": {"Code": "USAGE_INVALID", "Exit": 2}}
   ]}]

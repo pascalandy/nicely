@@ -9,7 +9,7 @@ import (
 	"github.com/pascalandy/nicely/sdk/contract"
 )
 
-func TestIncompatibleHashDBAlgorithmRejected(t *testing.T) {
+func TestInvalidHashDBInputRejected(t *testing.T) {
 	fixture(t)
 	fake(t, "exit 99")
 	line := "2," + strings.Repeat("0000000000000001,", 5)
@@ -17,6 +17,7 @@ func TestIncompatibleHashDBAlgorithmRejected(t *testing.T) {
 		name string
 		body string
 	}{
+		{"empty path", ""},
 		{"alg 999", "jdupes hashdb:2,999,1234\n" + line + "tree/a\n"},
 		{"alg 1", "jdupes hashdb:2,1,1234\n" + line + "tree/a\n"},
 		{"alg 2", "jdupes hashdb:2,2,1234\n" + line + "tree/a\n"},
@@ -26,11 +27,15 @@ func TestIncompatibleHashDBAlgorithmRejected(t *testing.T) {
 		{"malformed record", "jdupes hashdb:2,0,1234\n2,deadbeef,tree/a\n"},
 	}
 	for _, input := range badInputs {
-		file(t, "bad.db", input.body)
+		path := ""
+		if input.body != "" {
+			path = "bad.db"
+			file(t, path, input.body)
+		}
 		for _, jsonMode := range []bool{false, true} {
 			for _, verb := range []string{"clean", "backup"} {
 				for _, dry := range []bool{true, false} {
-					call := invocation(t, verb, "tree", "bad.db", "out.db")
+					call := invocation(t, verb, "tree", path, "out.db")
 					call.JSON = jsonMode
 					if dry {
 						call.Flags["dry-run"] = "true"
@@ -48,7 +53,7 @@ func TestIncompatibleHashDBAlgorithmRejected(t *testing.T) {
 			}
 			for _, verb := range []string{"find", "summary", "report", "check", "unique"} {
 				call := invocation(t, verb, "tree")
-				call.Flags["database"] = "bad.db"
+				call.Flags["database"] = path
 				call.JSON = jsonMode
 				var stdout bytes.Buffer
 				call.Stdout = &stdout
