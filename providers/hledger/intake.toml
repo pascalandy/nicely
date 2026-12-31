@@ -32,9 +32,13 @@ result = "Exit 1 with hledger: Error: No relevant transactions found. Check your
 command = "hledger roi --no-conf --color=no --pager=no -f journal:returns.journal --investment=assets:fund --profit-loss="
 result = "Exit 1 with hledger: Error: Need some transactions classed as investment and not pnl, but the pnl query matches any transaction - will be unable to compute the rates of return"
 
+[[experiments]]
+command = "hledger roi --no-conf --color=no --pager=no -f journal:returns.journal --investment=assets:fund --profit-loss=assets:fund"
+result = "Exit 0. The identical nonempty queries yield 1150 USD cashflow, 1150 USD ending value and zero profit or loss."
+
 [[facts]]
 kind = "sourced"
-statement = "Invalid dates, unbalanced postings, failed balance assertions, parse errors, invalid regular expressions, unmatched aregister accounts, missing roi investment matches, and overlapping or empty roi profit-loss queries are input errors. Import and catchup require transactions. Both modes prepare the batch in a private directory before any publication."
+statement = "Invalid dates, unbalanced postings, failed balance assertions, parse errors, invalid regular expressions, unmatched aregister accounts, missing roi investment matches, and empty roi profit-loss queries are input errors. Import and catchup require transactions. Both modes prepare the batch in a private directory before any publication."
 source = "sources/diagnostics"
 revision = "1.52.4"
 read = "Diagnostic lines from check, aregister, roi and an empty import"
