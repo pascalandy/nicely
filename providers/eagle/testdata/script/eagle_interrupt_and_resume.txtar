@@ -1,0 +1,30 @@
+# End-to-end proof of Ctrl-C (SIGINT) mid-batch interruption followed by clean resume.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+onlyncly eagle-external exitcode
+eaglefake interrupt
+
+# Start batch in background; interrupt with SIGINT while item C3 is in flight.
+exec exitcode exit.txt ncly eagle describe --folder InterruptBatch --tag ai-described --model qwen/qwen4-35b-a3b --eagle-url $EAGLE_URL --lm-url $LM_URL --json &
+waitfile item3.started
+kill -INT
+wait
+grep '^130$' exit.txt
+! stdout .
+answer stderr INTERRUPTED
+
+# Items C1 and C2 completed and were tagged; C3 was aborted cleanly without tag or text.
+eaglecheck tagged C1 ai-described
+eaglecheck tagged C2 ai-described
+eaglecheck not-tagged C3 ai-described
+eaglecheck annotation-eq C3 ''
+eaglecheck updates 2
+
+# Clear the block and rerun the exact same command: resumes with C3, C4, C5 only.
+eagleclearfaults
+exec ncly eagle describe --folder InterruptBatch --tag ai-described --model qwen/qwen4-35b-a3b --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+answer stdout ok
+stdout '"described":3,"replaced":0,"already_tagged":2,"already_described":0,"concurrent_edit":0,"unsupported":0,"deleted":0,"failed":0,"skipped_limit":0,"remaining":0'
+eaglecheck tagged C3 ai-described
+eaglecheck tagged C4 ai-described
+eaglecheck tagged C5 ai-described
+eaglecheck updates 5

@@ -1,0 +1,277 @@
+package client
+
+import (
+	"bytes"
+	"context"
+	"encoding/base64"
+	"errors"
+	"fmt"
+	"image"
+	"image/color"
+	_ "image/gif"
+	"image/jpeg"
+	"image/png"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+const (
+	maxImageFileBytes = 64 << 20
+	maxImagePixels    = 100_000_000
+	defaultJPEGQual   = 85
+)
+
+var supportedImageExts = map[string]bool{
+	"jpg": true, "jpeg": true, "png": true, "webp": true, "gif": true,
+	"bmp": true, "tif": true, "tiff": true, "heic": true, "heif": true,
+	"avif": true, "psd": true, "raw": true, "dng": true, "cr2": true,
+	"cr3": true, "nef": true, "arw": true, "orf": true, "rw2": true,
+	"svg": true, "ico": true, "jxl": true,
+}
+
+// IsSupportedImageExt reports whether an Eagle item extension is an image format.
+func IsSupportedImageExt(ext string) bool {
+	return supportedImageExts[strings.ToLower(strings.TrimPrefix(strings.TrimSpace(ext), "."))]
+}
+
+// ImageError reports a local image resolution or decoding error for one item.
+type ImageError struct {
+	ItemID string
+	Detail string
+}
+
+func (e *ImageError) Error() string { return fmt.Sprintf("image %s: %s", e.ItemID, e.Detail) }
+
+// LoadImageDataURL reads an Eagle item's local image and returns a base64 data URL.
+func LoadImageDataURL(
+	ctx context.Context,
+	libraryPath string,
+	item EagleItem,
+	sourceMode string,
+	maxDim int,
+	fallbackThumb func(context.Context, string) (string, error),
+) (string, error) {
+	origPath, thumbPath := locateItemFiles(libraryPath, item)
+	if thumbPath == "" && fallbackThumb != nil && (sourceMode == "thumbnail" || sourceMode == "auto") {
+		if resolved, err := fallbackThumb(ctx, item.ID); err == nil && resolved != "" {
+			thumbPath = resolved
+		}
+	}
+
+	var candidates []string
+	switch sourceMode {
+	case "original":
+		if origPath != "" {
+			candidates = append(candidates, origPath)
+		}
+	case "thumbnail":
+		if thumbPath != "" {
+			candidates = append(candidates, thumbPath)
+		}
+		if origPath != "" && (item.NoThumbnail || len(candidates) == 0) {
+			candidates = append(candidates, origPath)
+		}
+	default:
+		if origPath != "" && isDirectVisionExt(item.Ext) {
+			candidates = append(candidates, origPath)
+			if thumbPath != "" && thumbPath != origPath {
+				candidates = append(candidates, thumbPath)
+			}
+		} else {
+			if thumbPath != "" {
+				candidates = append(candidates, thumbPath)
+			}
+			if origPath != "" && origPath != thumbPath {
+				candidates = append(candidates, origPath)
+			}
+		}
+	}
+
+	if len(candidates) == 0 {
+		return "", &ImageError{ItemID: item.ID, Detail: "no readable local image or thumbnail found"}
+	}
+	var lastErr error
+	for _, path := range candidates {
+		dataURL, err := encodeImageFile(path, maxDim)
+		if err == nil {
+			return dataURL, nil
+		}
+		lastErr = err
+	}
+	return "", &ImageError{ItemID: item.ID, Detail: lastErr.Error()}
+}
+
+func isDirectVisionExt(ext string) bool {
+	switch strings.ToLower(strings.TrimPrefix(strings.TrimSpace(ext), ".")) {
+	case "jpg", "jpeg", "png", "gif", "webp":
+		return true
+	default:
+		return false
+	}
+}
+
+func locateItemFiles(libraryPath string, item EagleItem) (origPath, thumbPath string) {
+	if strings.TrimSpace(libraryPath) == "" || strings.TrimSpace(item.ID) == "" {
+		return "", ""
+	}
+	infoDir := filepath.Join(libraryPath, "images", item.ID+".info")
+	entries, err := os.ReadDir(infoDir)
+	if err != nil {
+		return "", ""
+	}
+	ext := strings.ToLower(strings.TrimPrefix(strings.TrimSpace(item.Ext), "."))
+	wantOrig := strings.ToLower(item.Name + "." + ext)
+	wantThumb := strings.ToLower(item.Name + "_thumbnail.png")
+
+	var fallbackOrig, fallbackThumb string
+	for _, entry := range entries {
+		if entry.IsDir() {
+			continue
+		}
+		name := entry.Name()
+		lower := strings.ToLower(name)
+		if lower == "metadata.json" || strings.HasPrefix(lower, ".") {
+			continue
+		}
+		full := filepath.Join(infoDir, name)
+		if lower == wantThumb {
+			thumbPath = full
+			continue
+		}
+		if strings.Contains(lower, "_thumbnail.") {
+			if fallbackThumb == "" {
+				fallbackThumb = full
+			}
+			continue
+		}
+		if ext != "" && lower == wantOrig {
+			origPath = full
+			continue
+		}
+		if ext != "" && strings.HasSuffix(lower, "."+ext) && fallbackOrig == "" {
+			fallbackOrig = full
+		}
+	}
+	if origPath == "" {
+		origPath = fallbackOrig
+	}
+	if thumbPath == "" {
+		thumbPath = fallbackThumb
+	}
+	return origPath, thumbPath
+}
+
+func encodeImageFile(path string, maxDim int) (string, error) {
+	info, err := os.Lstat(path)
+	if err != nil {
+		return "", err
+	}
+	if !info.Mode().IsRegular() {
+		return "", errors.New("image path is not a regular file")
+	}
+	if info.Size() == 0 {
+		return "", errors.New("image file is empty")
+	}
+	if info.Size() > maxImageFileBytes {
+		return "", fmt.Errorf("image file exceeds %d bytes", maxImageFileBytes)
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return "", err
+	}
+	defer func() { _ = f.Close() }()
+	raw, err := io.ReadAll(io.LimitReader(f, maxImageFileBytes+1))
+	if err != nil {
+		return "", err
+	}
+	if len(raw) == 0 || int64(len(raw)) > maxImageFileBytes {
+		return "", errors.New("invalid image file size")
+	}
+	if isWebP(raw) {
+		return "data:image/webp;base64," + base64.StdEncoding.EncodeToString(raw), nil
+	}
+	cfg, format, err := image.DecodeConfig(bytes.NewReader(raw))
+	if err != nil {
+		return "", fmt.Errorf("unsupported or damaged image: %w", err)
+	}
+	if cfg.Width <= 0 || cfg.Height <= 0 || int64(cfg.Width)*int64(cfg.Height) > maxImagePixels {
+		return "", errors.New("image dimensions out of safe bounds")
+	}
+	img, _, err := image.Decode(bytes.NewReader(raw))
+	if err != nil {
+		return "", fmt.Errorf("damaged image data: %w", err)
+	}
+	if maxDim > 0 && (cfg.Width > maxDim || cfg.Height > maxDim) {
+		resized := downscaleImage(img, maxDim)
+		var buf bytes.Buffer
+		if err := jpeg.Encode(&buf, resized, &jpeg.Options{Quality: defaultJPEGQual}); err != nil {
+			return "", err
+		}
+		return "data:image/jpeg;base64," + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
+	}
+	switch format {
+	case "jpeg":
+		return "data:image/jpeg;base64," + base64.StdEncoding.EncodeToString(raw), nil
+	case "png":
+		return "data:image/png;base64," + base64.StdEncoding.EncodeToString(raw), nil
+	default:
+		var buf bytes.Buffer
+		if err := png.Encode(&buf, img); err != nil {
+			return "", err
+		}
+		return "data:image/png;base64," + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
+	}
+}
+
+func isWebP(raw []byte) bool {
+	return len(raw) >= 12 && string(raw[:4]) == "RIFF" && string(raw[8:12]) == "WEBP"
+}
+
+// downscaleImage scales img to fit within maxDim using area-averaged box sampling.
+func downscaleImage(src image.Image, maxDim int) *image.RGBA {
+	b := src.Bounds()
+	srcW, srcH := b.Dx(), b.Dy()
+	var dstW, dstH int
+	if srcW >= srcH {
+		dstW = maxDim
+		dstH = max(1, (srcH*maxDim+srcW/2)/srcW)
+	} else {
+		dstH = maxDim
+		dstW = max(1, (srcW*maxDim+srcH/2)/srcH)
+	}
+	dst := image.NewRGBA(image.Rect(0, 0, dstW, dstH))
+	for y := range dstH {
+		y0 := b.Min.Y + y*srcH/dstH
+		y1 := b.Min.Y + (y+1)*srcH/dstH
+		if y1 <= y0 {
+			y1 = y0 + 1
+		}
+		for x := range dstW {
+			x0 := b.Min.X + x*srcW/dstW
+			x1 := b.Min.X + (x+1)*srcW/dstW
+			if x1 <= x0 {
+				x1 = x0 + 1
+			}
+			var rSum, gSum, bSum, aSum, count uint64
+			for sy := y0; sy < y1; sy++ {
+				for sx := x0; sx < x1; sx++ {
+					r, g, bl, a := src.At(sx, sy).RGBA()
+					rSum += uint64(r)
+					gSum += uint64(g)
+					bSum += uint64(bl)
+					aSum += uint64(a)
+					count++
+				}
+			}
+			dst.SetRGBA(x, y, color.RGBA{
+				R: uint8((rSum / count) >> 8),
+				G: uint8((gSum / count) >> 8),
+				B: uint8((bSum / count) >> 8),
+				A: uint8((aSum / count) >> 8),
+			})
+		}
+	}
+	return dst
+}

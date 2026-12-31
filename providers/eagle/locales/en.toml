@@ -1,0 +1,261 @@
+# English catalog for ncly eagle.
+
+["eagle.summary"]
+description = "One-line summary of the eagle provider"
+other = "Inspect Eagle 4 folders and generate resumable image descriptions with LM Studio"
+
+["eagle.status.summary"]
+description = "Summary of eagle status"
+other = "Check Eagle 4 and LM Studio configuration and optional live reachability"
+
+["eagle.status.flag.live"]
+description = "Summary of status --live"
+other = "Probe the local Eagle 4 and LM Studio HTTP servers"
+
+["eagle.status.flag.timeout"]
+description = "Summary of status --timeout"
+other = "Maximum wait time for live server probes"
+
+["eagle.folders.summary"]
+description = "Summary of eagle folders"
+other = "List Eagle 4 folders with IDs, slash paths, and item counts"
+
+["eagle.describe.summary"]
+description = "Summary of eagle describe"
+other = "Generate image descriptions for one Eagle 4 folder with LM Studio"
+
+["eagle.flag.eagle_url"]
+description = "Summary of --eagle-url"
+other = "Base URL of the local Eagle 4 Web API server"
+
+["eagle.flag.lm_url"]
+description = "Summary of --lm-url"
+other = "Base URL of the local LM Studio REST API server"
+
+["eagle.flag.timeout"]
+description = "Summary of --timeout"
+other = "Optional overall deadline for the command"
+
+["eagle.describe.flag.folder"]
+description = "Summary of describe --folder"
+other = "Eagle folder ID, full slash path, or unique folder name"
+
+["eagle.describe.flag.tag"]
+description = "Summary of describe --tag"
+other = "Marker tag added after a successful description write"
+
+["eagle.describe.flag.model"]
+description = "Summary of describe --model"
+other = "LM Studio vision model key"
+
+["eagle.describe.flag.include_subfolders"]
+description = "Summary of describe --include-subfolders"
+other = "Include items from descendant subfolders of the resolved folder"
+
+["eagle.describe.flag.replace_existing"]
+description = "Summary of describe --replace-existing"
+other = "Replace existing descriptions on untagged items without keeping a backup"
+
+["eagle.describe.flag.prompt"]
+description = "Summary of describe --prompt"
+other = "System prompt text sent to LM Studio for each image"
+
+["eagle.describe.flag.prompt_file"]
+description = "Summary of describe --prompt-file"
+other = "Regular UTF-8 file containing the system prompt sent to LM Studio"
+
+["eagle.describe.flag.reasoning"]
+description = "Summary of describe --reasoning"
+other = "Reasoning effort passed to LM Studio /api/v1/chat"
+
+["eagle.describe.flag.max_tokens"]
+description = "Summary of describe --max-tokens"
+other = "Maximum output tokens generated per image"
+
+["eagle.describe.flag.temperature"]
+description = "Summary of describe --temperature"
+other = "Sampling temperature between 0 and 1"
+
+["eagle.describe.flag.max_image_dim"]
+description = "Summary of describe --max-image-dim"
+other = "Downscale decoded images whose longest edge exceeds this pixel size"
+
+["eagle.describe.flag.image_source"]
+description = "Summary of describe --image-source"
+other = "Which local image file to send: auto, original, or thumbnail"
+
+["eagle.describe.flag.request_timeout"]
+description = "Summary of describe --request-timeout"
+other = "Per-request timeout for each LM Studio inference call"
+
+["eagle.describe.flag.retries"]
+description = "Summary of describe --retries"
+other = "Retry count per item for transient inference or API errors"
+
+["eagle.describe.flag.limit"]
+description = "Summary of describe --limit"
+other = "Maximum candidate items to process in this run"
+
+["eagle.describe.flag.max_consecutive_failures"]
+description = "Summary of describe --max-consecutive-failures"
+other = "Stop the run after this many consecutive item failures"
+
+["eagle.status.config_ok"]
+description = "Status check message when local URL configuration is valid"
+other = "Eagle URL {{.EagleURL}} and LM Studio URL {{.LMURL}} are valid; pass --live to probe both servers."
+
+["eagle.status.row_pass"]
+description = "Human status output row for a passing check"
+other = "[pass] {{.ID}}: {{.Message}}"
+
+["eagle.status.row_fail"]
+description = "Human status output row for a failing check"
+other = "[fail] {{.ID}}: {{.Message}}"
+
+["eagle.status.eagle_ok"]
+description = "Status check message when Eagle V2 server responds"
+other = "Eagle {{.Version}} answered at {{.URL}} with library {{.Library}}."
+
+["eagle.status.eagle_fail"]
+description = "Status check message when Eagle V2 server cannot be reached"
+other = "Eagle 4 API did not answer at {{.URL}}: {{.Detail}}."
+
+["eagle.status.eagle_hint"]
+description = "Hint when Eagle 4 API cannot be reached"
+other = "Open Eagle 4 and verify the local API server on port 41595."
+
+["eagle.status.lm_ok"]
+description = "Status check message when LM Studio V1 server responds"
+other = "LM Studio answered at {{.URL}} with {{.Models}} models ({{.Loaded}} loaded)."
+
+["eagle.status.lm_fail"]
+description = "Status check message when LM Studio V1 server cannot be reached"
+other = "LM Studio API did not answer at {{.URL}}: {{.Detail}}."
+
+["eagle.status.lm_hint"]
+description = "Hint when LM Studio API cannot be reached"
+other = "Start the LM Studio local server with lms server start."
+
+["eagle.text.folder_row"]
+description = "Human output row for one Eagle folder"
+other = "{{.Path}} (id={{.ID}}, items={{.Direct}}, total={{.Total}})"
+
+["eagle.text.folder_row_ambiguous"]
+description = "Human output row for an Eagle folder whose short name is not unique"
+other = "{{.Path}} (id={{.ID}}, items={{.Direct}}, total={{.Total}}, duplicate name)"
+
+["eagle.text.folders_empty"]
+description = "Human output when Eagle library has no folders"
+other = "No folders found in {{.Library}}."
+
+["eagle.text.describe_dry_run"]
+description = "Human output summary for eagle describe dry run"
+other = "Dry run for {{.Path}} ({{.ID}}, folders={{.Folders}}): total={{.Total}}, planned={{.Planned}} (new={{.ToDescribe}}, replace={{.ToReplace}}), already_tagged={{.AlreadyTagged}}, already_described={{.AlreadyDescribed}}, unsupported={{.Unsupported}}, deleted={{.Deleted}}, skipped_limit={{.SkippedLimit}}."
+
+["eagle.text.describe_done"]
+description = "Human output summary for eagle describe execution"
+other = "Processed {{.Path}} ({{.ID}}): described={{.Described}}, replaced={{.Replaced}}, already_tagged={{.AlreadyTagged}}, already_described={{.AlreadyDescribed}}, concurrent_edit={{.ConcurrentEdit}}, failed={{.Failed}}, remaining={{.Remaining}}."
+
+["eagle.pending.eagle_write"]
+description = "Dry-run pending check noting Eagle writes happen only during execution"
+other = "Eagle item descriptions and tags are updated only during execution."
+
+["eagle.pending.lm_inference"]
+description = "Dry-run pending check noting LM Studio inference runs only during execution"
+other = "LM Studio vision inference runs only during execution."
+
+["eagle.error.usage"]
+description = "Usage error message for invalid flags or values"
+other = "Invalid arguments: {{.Detail}}."
+
+["eagle.hint.usage"]
+description = "Generic usage hint"
+other = "Check the command flags with ncly eagle --help."
+
+["eagle.error.config_invalid"]
+description = "Config error message for invalid eagle config table"
+other = "Invalid eagle configuration: {{.Detail}}."
+
+["eagle.hint.config_invalid"]
+description = "Config error hint for invalid eagle config table"
+other = "Fix the [eagle] table in ~/.config/nicely/config.toml."
+
+["eagle.error.unreachable"]
+description = "Error when Eagle 4 API cannot be reached"
+other = "Cannot reach Eagle 4 API at {{.URL}}: {{.Detail}}."
+
+["eagle.hint.unreachable"]
+description = "Hint when Eagle 4 API cannot be reached"
+other = "Open Eagle 4 and verify --eagle-url or EAGLE_API_TOKEN."
+
+["eagle.error.lm_unreachable"]
+description = "Error when LM Studio API cannot be reached"
+other = "Cannot reach LM Studio API at {{.URL}}: {{.Detail}}."
+
+["eagle.hint.lm_unreachable"]
+description = "Hint when LM Studio API cannot be reached"
+other = "Start LM Studio server with lms server start and verify --lm-url or LM_STUDIO_API_TOKEN."
+
+["eagle.error.folder_not_found"]
+description = "Error when requested Eagle folder does not exist"
+other = "Eagle folder {{.Folder}} was not found."
+
+["eagle.hint.folder_not_found"]
+description = "Hint when requested Eagle folder does not exist"
+other = "Run ncly eagle folders to list valid folder IDs and paths."
+
+["eagle.error.folder_ambiguous"]
+description = "Error when a folder name matches more than one Eagle folder"
+other = "Eagle folder name {{.Folder}} is ambiguous: {{.Matches}}."
+
+["eagle.hint.folder_ambiguous"]
+description = "Hint when a folder name matches more than one Eagle folder"
+other = "Pass a unique full slash path or exact folder ID to --folder."
+
+["eagle.error.model_not_found"]
+description = "Error when LM Studio does not list the requested model"
+other = "LM Studio model {{.Model}} was not found at {{.URL}}."
+
+["eagle.hint.model_not_found"]
+description = "Hint when LM Studio does not list the requested model"
+other = "Load or download the model in LM Studio and check GET /api/v1/models."
+
+["eagle.error.model_no_vision"]
+description = "Error when selected LM Studio model lacks vision capability"
+other = "LM Studio model {{.Model}} does not report vision support."
+
+["eagle.hint.model_no_vision"]
+description = "Hint when selected LM Studio model lacks vision capability"
+other = "Select a vision-capable model such as qwen/qwen4-35b-a3b."
+
+["eagle.error.reasoning_unsupported"]
+description = "Error when selected model rejects the requested reasoning level"
+other = "Model {{.Model}} does not allow reasoning {{.Reasoning}}; allowed values: {{.Allowed}}."
+
+["eagle.hint.reasoning_unsupported"]
+description = "Hint when selected model rejects the requested reasoning level"
+other = "Pass one of the allowed values to --reasoning."
+
+["eagle.error.prompt_invalid"]
+description = "Error when prompt file cannot be read or is empty"
+other = "Invalid prompt file {{.Path}}: {{.Detail}}."
+
+["eagle.hint.prompt_invalid"]
+description = "Hint when prompt file cannot be read or is empty"
+other = "Pass a readable non-empty UTF-8 regular file to --prompt-file."
+
+["eagle.error.partial_failure"]
+description = "Error when a batch finishes with one or more failed items"
+other = "Completed with {{.Failed}} failed items; completed items are preserved and tagged."
+
+["eagle.hint.partial_failure"]
+description = "Hint when a batch finishes with failed items"
+other = "Inspect the failures array, fix the cause, and rerun the same command to resume."
+
+["eagle.error.runtime"]
+description = "Generic runtime error"
+other = "Eagle command failed: {{.Detail}}."
+
+["eagle.hint.runtime"]
+description = "Generic runtime hint"
+other = "Check Eagle 4, LM Studio logs, and local file permissions."

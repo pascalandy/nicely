@@ -1,0 +1,201 @@
+package eaglefake
+
+import (
+	"encoding/json"
+	"net/http"
+	"net/url"
+	"os"
+	"path/filepath"
+	"slices"
+
+	"github.com/pascalandy/nicely/providers/eagle/client"
+)
+
+func (s *Server) handleEagle(w http.ResponseWriter, r *http.Request) {
+	s.mu.Lock()
+	wantToken := s.EagleToken
+	s.mu.Unlock()
+	if wantToken != "" && r.URL.Query().Get("token") != wantToken {
+		writeJSON(w, http.StatusUnauthorized, map[string]any{"status": "error", "message": "Unauthorized"})
+		return
+	}
+	switch r.URL.Path {
+	case "/api/v2/app/info":
+		writeJSON(w, http.StatusOK, map[string]any{
+			"status": "success",
+			"data":   map[string]any{"version": "4.0.0", "buildVersion": "20260401", "platform": "darwin"},
+		})
+	case "/api/v2/library/info":
+		writeJSON(w, http.StatusOK, map[string]any{
+			"status": "success",
+			"data":   map[string]any{"name": "demo.library", "path": s.LibraryPath},
+		})
+	case "/api/v2/folder/get":
+		s.handleFolderGet(w, r)
+	case "/api/v2/item/get":
+		s.handleItemGet(w, r)
+	case "/api/v2/item/update":
+		s.handleItemUpdate(w, r)
+	case "/api/item/thumbnail":
+		s.handleV1Thumbnail(w, r)
+	default:
+		writeJSON(w, http.StatusNotFound, map[string]any{"status": "error", "message": "not found"})
+	}
+}
+
+func (s *Server) handleFolderGet(w http.ResponseWriter, r *http.Request) {
+	s.mu.Lock()
+	folderErr := s.FolderError
+	roots := slices.Clone(s.Folders)
+	s.mu.Unlock()
+	if folderErr != "" {
+		writeJSON(w, http.StatusInternalServerError, map[string]any{"status": "error", "message": folderErr})
+		return
+	}
+	var req struct {
+		Offset int `json:"offset"`
+		Limit  int `json:"limit"`
+	}
+	if r.Body != nil {
+		_ = json.NewDecoder(r.Body).Decode(&req)
+	}
+	if req.Limit <= 0 {
+		req.Limit = 50
+	}
+	start := min(req.Offset, len(roots))
+	end := min(start+req.Limit, len(roots))
+	writeJSON(w, http.StatusOK, map[string]any{
+		"status": "success",
+		"data": map[string]any{
+			"data":   roots[start:end],
+			"total":  len(roots),
+			"offset": req.Offset,
+			"limit":  req.Limit,
+		},
+	})
+}
+
+func (s *Server) handleItemGet(w http.ResponseWriter, r *http.Request) {
+	// Faithfully reproduce Eagle 4.0.0 build 20260401 GET fields bug.
+	if r.Method == http.MethodGet && r.URL.Query().Get("fields") != "" {
+		s.mu.Lock()
+		s.LastGetFieldsBugHit = true
+		s.mu.Unlock()
+		writeJSON(w, http.StatusInternalServerError, map[string]any{
+			"status":  "error",
+			"message": "fields.forEach is not a function",
+		})
+		return
+	}
+	var req struct {
+		ID      string   `json:"id"`
+		Folders []string `json:"folders"`
+		Fields  []string `json:"fields"`
+		Offset  int      `json:"offset"`
+		Limit   int      `json:"limit"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"status": "error", "message": "invalid JSON"})
+		return
+	}
+	if req.Limit <= 0 {
+		req.Limit = 50
+	}
+	if req.Limit > 1000 {
+		req.Limit = 1000
+	}
+
+	s.mu.Lock()
+	var matched []client.EagleItem
+	for _, id := range s.ItemOrder {
+		rec := s.Items[id]
+		if req.ID != "" && rec.Item.ID != req.ID {
+			continue
+		}
+		// Faithfully enforce Eagle 4 intersection semantics on multiple folder IDs.
+		if len(req.Folders) > 0 && !containsAll(rec.Item.Folders, req.Folders) {
+			continue
+		}
+		cp := rec.Item
+		cp.Tags = slices.Clone(rec.Item.Tags)
+		cp.Folders = slices.Clone(rec.Item.Folders)
+		matched = append(matched, cp)
+	}
+	s.mu.Unlock()
+
+	start := min(req.Offset, len(matched))
+	end := min(start+req.Limit, len(matched))
+	page := matched[start:end]
+	if page == nil {
+		page = []client.EagleItem{}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"status": "success",
+		"data": map[string]any{
+			"data":   page,
+			"total":  len(matched),
+			"offset": req.Offset,
+			"limit":  req.Limit,
+		},
+	})
+}
+
+func (s *Server) handleItemUpdate(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		ID         string    `json:"id"`
+		Annotation *string   `json:"annotation"`
+		Tags       *[]string `json:"tags"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"status": "error", "message": "invalid JSON"})
+		return
+	}
+	s.mu.Lock()
+	rec, ok := s.Items[req.ID]
+	if !ok {
+		s.mu.Unlock()
+		writeJSON(w, http.StatusOK, map[string]any{"status": "success", "data": false})
+		return
+	}
+	if s.OnBeforeUpdate != nil {
+		s.OnBeforeUpdate(req.ID, rec)
+	}
+	if req.Annotation != nil {
+		if len([]rune(*req.Annotation)) > client.MaxAnnotationRunes {
+			s.mu.Unlock()
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"status": "error", "message": "annotation too long"})
+			return
+		}
+		rec.Item.Annotation = *req.Annotation
+	}
+	// Faithfully replace the complete tags slice when provided.
+	if req.Tags != nil {
+		rec.Item.Tags = slices.Clone(*req.Tags)
+	}
+	rec.UpdateCount++
+	s.UpdateCalls++
+	updated := rec.Item
+	updated.Tags = slices.Clone(rec.Item.Tags)
+	s.mu.Unlock()
+	writeJSON(w, http.StatusOK, map[string]any{"status": "success", "data": updated})
+}
+
+func (s *Server) handleV1Thumbnail(w http.ResponseWriter, r *http.Request) {
+	id := r.URL.Query().Get("id")
+	s.mu.Lock()
+	rec, ok := s.Items[id]
+	lib := s.LibraryPath
+	s.mu.Unlock()
+	if !ok {
+		writeJSON(w, http.StatusNotFound, map[string]any{"status": "error", "message": "not found"})
+		return
+	}
+	thumb := filepath.Join(lib, "images", id+".info", rec.Item.Name+"_thumbnail.png")
+	if _, err := os.Stat(thumb); err != nil {
+		thumb = filepath.Join(lib, "images", id+".info", rec.Item.Name+"."+rec.Item.Ext)
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"status": "success",
+		"data":   url.PathEscape(thumb),
+	})
+}

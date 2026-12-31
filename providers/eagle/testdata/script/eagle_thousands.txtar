@@ -1,0 +1,27 @@
+# End-to-end proof of multi-page scale (2,050 items across 3 Eagle V2 pages),
+# 30-item pilot via --limit, full completion, already-described preservation, and zero-call rerun.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+onlyncly eagle-external
+eaglefake thousands
+
+# Pilot run of 30 items reports exact counts and leaves 1,970 candidates remaining.
+exec ncly eagle describe --folder Massive --tag ai-described --model qwen/qwen4-35b-a3b --limit 30 --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+answer stdout ok
+stdout '"total":2050,"described":30,"replaced":0,"already_tagged":30,"already_described":20,"concurrent_edit":0,"unsupported":0,"deleted":0,"failed":0,"skipped_limit":1970,"remaining":0'
+eaglecheck chats 30
+eaglecheck updates 30
+
+# Full run finishes the remaining 1,970 untagged blank items while keeping 20 already-described untouched.
+exec ncly eagle describe --folder Massive --tag ai-described --model qwen/qwen4-35b-a3b --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+answer stdout ok
+stdout '"total":2050,"described":1970,"replaced":0,"already_tagged":60,"already_described":20,"concurrent_edit":0,"unsupported":0,"deleted":0,"failed":0,"skipped_limit":0,"remaining":0'
+eaglecheck chats 2000
+eaglecheck updates 2000
+eaglecheck no-get-bug
+
+# Rerun executes zero inference calls and zero writes.
+exec ncly eagle describe --folder Massive --tag ai-described --model qwen/qwen4-35b-a3b --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+answer stdout ok
+stdout '"total":2050,"described":0,"replaced":0,"already_tagged":2030,"already_described":20,"concurrent_edit":0,"unsupported":0,"deleted":0,"failed":0,"skipped_limit":0,"remaining":0'
+eaglecheck chats 2000
+eaglecheck updates 2000

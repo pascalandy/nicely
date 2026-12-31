@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -10,6 +9,7 @@ import (
 	"time"
 
 	"github.com/pascalandy/nicely/providers/agent"
+	"github.com/pascalandy/nicely/providers/eagle"
 	"github.com/pascalandy/nicely/providers/taskwarrior"
 	"github.com/pascalandy/nicely/providers/transcript"
 	"github.com/pascalandy/nicely/sdk/i18n"
@@ -60,6 +60,10 @@ func TestMain(m *testing.M) {
 			record.Boundary = boundaryHook(os.Getenv("NCLY_TEST_BOUNDARY"))
 			provider.Main(taskwarrior.Provider)
 		},
+		"eagle-external": func() {
+			shortCleanup()
+			provider.Main(eagle.Provider)
+		},
 		"transcript-external": transcriptExternal,
 		// ncly-bundled is ncly with the hello fixture bundled. It starts the
 		// fixture as itself under the name ncly-hello, which reaches the
@@ -83,7 +87,7 @@ func testBundled() {
 // and transcript of providers/, which just install installs the same way. The
 // setup of their own scenarios installs each one in the data folder.
 var fixtures = map[string]provider.Provider{
-	"hello": hello.Provider, "keyed": keyed.Provider, "agent": agent.Provider, "transcript": transcript.Provider,
+	"hello": hello.Provider, "keyed": keyed.Provider, "agent": agent.Provider, "eagle": eagle.Provider, "transcript": transcript.Provider,
 	"taskwarrior": taskwarrior.Provider, "video-convert": convert.Provider, "video-subtitle": subtitle.Provider,
 }
 
@@ -156,24 +160,27 @@ func runScripts(t *testing.T, dir string, setup func(*testscript.Env) error) {
 		Setup:               setup,
 		Condition:           condition,
 		Cmds: map[string]func(*testscript.TestScript, bool, []string){
-			"exits":     cmdExits,
-			"signal":    kitCommand("signal"),
-			"refuses":   kitCommand("refuses"),
-			"protect":   kitCommand("protect"),
-			"survives":  kitCommand("survives"),
-			"answer":    cmdAnswer,
-			"snapshot":  cmdSnapshot,
-			"unchanged": cmdUnchanged,
-			"pseudo":    cmdPseudo,
-			"plain":     cmdPlain,
-			"waitfile":  cmdWaitfile,
-			"gone":      cmdGone,
-			"term":      cmdTerm,
-			"install":   cmdInstall,
-			"onlyncly":  cmdOnlyncly,
-			"agree":     cmdAgree,
-			"schema":    cmdSchema,
-			"mentions":  cmdMentions,
+			"exits":            cmdExits,
+			"signal":           kitCommand("signal"),
+			"refuses":          kitCommand("refuses"),
+			"protect":          kitCommand("protect"),
+			"survives":         kitCommand("survives"),
+			"answer":           cmdAnswer,
+			"snapshot":         cmdSnapshot,
+			"unchanged":        cmdUnchanged,
+			"pseudo":           cmdPseudo,
+			"plain":            cmdPlain,
+			"waitfile":         cmdWaitfile,
+			"gone":             cmdGone,
+			"term":             cmdTerm,
+			"install":          cmdInstall,
+			"onlyncly":         cmdOnlyncly,
+			"agree":            cmdAgree,
+			"schema":           cmdSchema,
+			"mentions":         cmdMentions,
+			"eaglefake":        cmdEagleFake,
+			"eagleclearfaults": cmdEagleClearFaults,
+			"eaglecheck":       cmdEagleCheck,
 		},
 	})
 }
@@ -247,33 +254,4 @@ func install(work string, setenv func(name, value string), domain string, e prov
 	}
 	setenv("DATA", dir)
 	return err
-}
-
-// setupHome points HOME and the XDG folders at $WORK, so ncly never touches
-// the host's own config, data, state, or cache.
-func setupHome(env *testscript.Env) error {
-	home := env.WorkDir
-	env.Setenv("HOME", home)
-	env.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
-	env.Setenv("XDG_DATA_HOME", filepath.Join(home, ".local", "share"))
-	env.Setenv("XDG_STATE_HOME", filepath.Join(home, ".local", "state"))
-	env.Setenv("XDG_CACHE_HOME", filepath.Join(home, ".cache"))
-	return nil
-}
-
-// condition answers [bash-completion], which holds when the bash-completion
-// package is installed, as the generated bash script needs it.
-func condition(cond string) (bool, error) {
-	if cond != "bash-completion" {
-		return false, fmt.Errorf("unknown condition %q", cond)
-	}
-	for _, path := range []string{
-		"/usr/share/bash-completion/bash_completion",
-		"/opt/homebrew/share/bash-completion/bash_completion",
-	} {
-		if _, err := os.Stat(path); err == nil {
-			return true, nil
-		}
-	}
-	return false, nil
 }

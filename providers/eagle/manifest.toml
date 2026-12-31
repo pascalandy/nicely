@@ -1,0 +1,216 @@
+format_version = 1
+contract_version = 1
+domain = "eagle"
+
+[[errors]]
+code = "EAGLE_UNREACHABLE"
+exit = 78
+commands = ["eagle status", "eagle folders", "eagle describe"]
+
+[[errors]]
+code = "EAGLE_LM_UNREACHABLE"
+exit = 78
+commands = ["eagle status", "eagle describe"]
+
+[[errors]]
+code = "EAGLE_FOLDER_NOT_FOUND"
+exit = 2
+commands = ["eagle describe"]
+
+[[errors]]
+code = "EAGLE_FOLDER_AMBIGUOUS"
+exit = 2
+commands = ["eagle describe"]
+
+[[errors]]
+code = "EAGLE_MODEL_NOT_FOUND"
+exit = 2
+commands = ["eagle describe"]
+
+[[errors]]
+code = "EAGLE_MODEL_NO_VISION"
+exit = 2
+commands = ["eagle describe"]
+
+[[errors]]
+code = "EAGLE_REASONING_UNSUPPORTED"
+exit = 2
+commands = ["eagle describe"]
+
+[[errors]]
+code = "EAGLE_PROMPT_INVALID"
+exit = 2
+commands = ["eagle describe"]
+
+[[errors]]
+code = "EAGLE_PARTIAL_FAILURE"
+exit = 1
+commands = ["eagle describe"]
+modes = ["run"]
+
+[[commands]]
+path = "eagle"
+summary = "eagle.summary"
+examples = [
+  "ncly eagle folders --json",
+  "ncly eagle describe --folder \"Photos/Trips\" --tag ai-described --model qwen/qwen4-35b-a3b --dry-run --json",
+  "ncly eagle describe --folder \"Photos/Trips\" --include-subfolders --tag ai-described --model qwen/qwen4-35b-a3b --limit 30 --json",
+]
+
+[[commands]]
+path = "eagle status"
+summary = "eagle.status.summary"
+examples = [
+  "ncly eagle status",
+  "ncly eagle status --live --json",
+  "ncly doctor eagle --live",
+]
+effects = { user_writes = false, network = true, paid = false }
+config = ["eagle.url", "eagle.lm_url"]
+doctor = true
+flags = [
+  { name = "live", summary = "eagle.status.flag.live" },
+  { name = "timeout", value = "duration", default = "10s", summary = "eagle.status.flag.timeout" },
+]
+
+[commands.result]
+kind = "report"
+
+[commands.result.schema]
+type = "object"
+required = ["checks"]
+properties = { checks = { type = "array", items = { "$ref" = "#/$defs/check" } } }
+
+[commands.result.schema."$defs".check]
+type = "object"
+required = ["id", "component", "status", "message"]
+properties = { id = { type = "string" }, component = { const = "eagle" }, status = { enum = ["pass", "warn", "fail"] }, code = { type = "string" }, message = { type = "string" }, hint = { type = "string" } }
+
+[[commands]]
+path = "eagle folders"
+summary = "eagle.folders.summary"
+examples = [
+  "ncly eagle folders",
+  "ncly eagle folders --json",
+]
+effects = { user_writes = false, network = true, paid = false }
+config = ["eagle.url"]
+flags = [
+  { name = "eagle-url", value = "text", default = "http://127.0.0.1:41595", summary = "eagle.flag.eagle_url" },
+  { name = "timeout", value = "duration", default = "30s", summary = "eagle.flag.timeout" },
+]
+
+[commands.result]
+kind = "object"
+
+[commands.result.schema]
+type = "object"
+required = ["library_path", "total_folders", "folders"]
+
+[commands.result.schema.properties]
+library_path = { type = "string" }
+total_folders = { type = "integer", minimum = 0 }
+folders = { type = "array", items = { "$ref" = "#/$defs/folder" } }
+
+[commands.result.schema."$defs".folder]
+type = "object"
+required = ["id", "name", "path", "parent_id", "image_count", "descendant_image_count", "ambiguous_name"]
+properties = { id = { type = "string" }, name = { type = "string" }, path = { type = "string" }, parent_id = { type = "string" }, image_count = { type = "integer", minimum = 0 }, descendant_image_count = { type = "integer", minimum = 0 }, ambiguous_name = { type = "boolean" } }
+
+[[commands]]
+path = "eagle describe"
+summary = "eagle.describe.summary"
+examples = [
+  "ncly eagle describe --folder \"Photos/Trips\" --tag ai-described --model qwen/qwen4-35b-a3b --dry-run --json",
+  "ncly eagle describe --folder \"Photos/Trips\" --include-subfolders --tag ai-described --model qwen/qwen4-35b-a3b --limit 30 --json",
+  "ncly eagle describe --folder \"Photos/Trips\" --tag ai-described --model qwen/qwen4-35b-a3b --replace-existing --prompt-file /Users/me/prompt.txt --json",
+]
+effects = { user_writes = true, network = true, paid = false }
+modes = { dry_run = true }
+config = ["eagle.url", "eagle.lm_url"]
+flag_groups = [
+  { flags = ["prompt", "prompt-file"], max = 1 },
+]
+flags = [
+  { name = "folder", value = "name", required = true, summary = "eagle.describe.flag.folder" },
+  { name = "tag", value = "tag", required = true, summary = "eagle.describe.flag.tag" },
+  { name = "model", value = "name", required = true, summary = "eagle.describe.flag.model" },
+  { name = "include-subfolders", summary = "eagle.describe.flag.include_subfolders" },
+  { name = "replace-existing", summary = "eagle.describe.flag.replace_existing" },
+  { name = "prompt", value = "text", summary = "eagle.describe.flag.prompt" },
+  { name = "prompt-file", value = "file", summary = "eagle.describe.flag.prompt_file" },
+  { name = "reasoning", value = "mode", values = ["off", "low", "medium", "high", "xhigh", "on"], default = "off", summary = "eagle.describe.flag.reasoning" },
+  { name = "max-tokens", value = "count", type = "integer", minimum = 32, maximum = 16384, default = 512, summary = "eagle.describe.flag.max_tokens" },
+  { name = "temperature", value = "number", type = "number", minimum = 0, maximum = 1, default = 0.2, summary = "eagle.describe.flag.temperature" },
+  { name = "max-image-dim", value = "pixels", type = "integer", minimum = 256, maximum = 4096, default = 1024, summary = "eagle.describe.flag.max_image_dim" },
+  { name = "image-source", value = "mode", values = ["auto", "original", "thumbnail"], default = "auto", summary = "eagle.describe.flag.image_source" },
+  { name = "request-timeout", value = "duration", default = "120s", summary = "eagle.describe.flag.request_timeout" },
+  { name = "retries", value = "count", type = "integer", minimum = 0, maximum = 5, default = 2, summary = "eagle.describe.flag.retries" },
+  { name = "limit", value = "count", type = "integer", minimum = 1, maximum = 100000, summary = "eagle.describe.flag.limit" },
+  { name = "max-consecutive-failures", value = "count", type = "integer", minimum = 1, maximum = 100, default = 5, summary = "eagle.describe.flag.max_consecutive_failures" },
+  { name = "timeout", value = "duration", summary = "eagle.flag.timeout" },
+  { name = "eagle-url", value = "text", default = "http://127.0.0.1:41595", summary = "eagle.flag.eagle_url" },
+  { name = "lm-url", value = "text", default = "http://127.0.0.1:1234", summary = "eagle.flag.lm_url" },
+]
+
+[commands.result]
+kind = "object"
+
+[commands.result.schema]
+type = "object"
+required = ["folder", "tag", "model", "reasoning", "replace_existing", "interrupted", "stopped_early", "counts", "failures"]
+
+[commands.result.schema.properties]
+folder = { "$ref" = "#/$defs/resolved_folder" }
+tag = { type = "string" }
+model = { type = "string" }
+reasoning = { type = "string" }
+replace_existing = { type = "boolean" }
+interrupted = { type = "boolean" }
+stopped_early = { type = "boolean" }
+counts = { "$ref" = "#/$defs/counts" }
+failures = { type = "array", items = { "$ref" = "#/$defs/failure" } }
+
+[commands.result.schema."$defs".resolved_folder]
+type = "object"
+required = ["id", "name", "path", "include_subfolders", "folder_count"]
+properties = { id = { type = "string" }, name = { type = "string" }, path = { type = "string" }, include_subfolders = { type = "boolean" }, folder_count = { type = "integer", minimum = 1 } }
+
+[commands.result.schema."$defs".counts]
+type = "object"
+required = ["total", "described", "replaced", "already_tagged", "already_described", "concurrent_edit", "unsupported", "deleted", "failed", "skipped_limit", "remaining"]
+properties = { total = { type = "integer", minimum = 0 }, described = { type = "integer", minimum = 0 }, replaced = { type = "integer", minimum = 0 }, already_tagged = { type = "integer", minimum = 0 }, already_described = { type = "integer", minimum = 0 }, concurrent_edit = { type = "integer", minimum = 0 }, unsupported = { type = "integer", minimum = 0 }, deleted = { type = "integer", minimum = 0 }, failed = { type = "integer", minimum = 0 }, skipped_limit = { type = "integer", minimum = 0 }, remaining = { type = "integer", minimum = 0 } }
+
+[commands.result.schema."$defs".failure]
+type = "object"
+required = ["id", "name", "stage", "message"]
+properties = { id = { type = "string" }, name = { type = "string" }, stage = { type = "string" }, message = { type = "string" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "folder", "tag", "model", "reasoning", "replace_existing", "counts", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+folder = { "$ref" = "#/$defs/resolved_folder" }
+tag = { type = "string" }
+model = { type = "string" }
+reasoning = { type = "string" }
+replace_existing = { type = "boolean" }
+counts = { "$ref" = "#/$defs/dry_counts" }
+pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
+
+[commands.result.dry_run_schema."$defs".resolved_folder]
+type = "object"
+required = ["id", "name", "path", "include_subfolders", "folder_count"]
+properties = { id = { type = "string" }, name = { type = "string" }, path = { type = "string" }, include_subfolders = { type = "boolean" }, folder_count = { type = "integer", minimum = 1 } }
+
+[commands.result.dry_run_schema."$defs".dry_counts]
+type = "object"
+required = ["total", "to_describe", "to_replace", "planned", "already_tagged", "already_described", "unsupported", "deleted", "skipped_limit"]
+properties = { total = { type = "integer", minimum = 0 }, to_describe = { type = "integer", minimum = 0 }, to_replace = { type = "integer", minimum = 0 }, planned = { type = "integer", minimum = 0 }, already_tagged = { type = "integer", minimum = 0 }, already_described = { type = "integer", minimum = 0 }, unsupported = { type = "integer", minimum = 0 }, deleted = { type = "integer", minimum = 0 }, skipped_limit = { type = "integer", minimum = 0 } }
+
+[commands.result.dry_run_schema."$defs".check]
+type = "object"
+required = ["id", "message"]
+properties = { id = { type = "string" }, message = { type = "string" } }

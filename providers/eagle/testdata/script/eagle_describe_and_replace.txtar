@@ -1,0 +1,34 @@
+# End-to-end proof of default non-overwrite behavior, opt-in --replace-existing,
+# tag preservation across concurrent edits, single update call, and UTF-8 prompt file.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+onlyncly eagle-external
+eaglefake basic
+
+# Default run with Canadian French prompt file describes untagged blank items only.
+# IMG2 already has a description and no tag, so it stays untouched and untagged.
+exec ncly eagle describe --folder Photos --include-subfolders --tag ai-described --model qwen/qwen4-35b-a3b --prompt-file prompt.txt --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+answer stdout ok
+stdout '"described":3,"replaced":0,"already_tagged":1,"already_described":1,"concurrent_edit":0,"unsupported":1,"deleted":0,"failed":0'
+eaglecheck no-get-bug
+eaglecheck chats 3
+eaglecheck updates 3
+eaglecheck tags-eq IMG1 family,keep,concurrent-tag,ai-described
+eaglecheck annotation IMG1 'Une photographie'
+eaglecheck annotation-eq IMG2 'Keep this original note.'
+eaglecheck not-tagged IMG2 ai-described
+eaglecheck tagged IMG4 ai-described
+eaglecheck tagged IMG5 ai-described
+eaglecheck not-tagged VID1 ai-described
+
+# Opt-in --replace-existing replaces untagged IMG2, preserves its existing tag,
+# and skips all previously tagged items (IMG1, IMG3, IMG4, IMG5).
+exec ncly eagle describe --folder Photos --include-subfolders --tag ai-described --model qwen/qwen4-35b-a3b --replace-existing --prompt-file prompt.txt --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+answer stdout ok
+stdout '"described":0,"replaced":1,"already_tagged":4,"already_described":0,"concurrent_edit":0,"unsupported":1,"deleted":0,"failed":0'
+eaglecheck chats 4
+eaglecheck updates 4
+eaglecheck tags-eq IMG2 keep,ai-described
+eaglecheck annotation IMG2 'Une photographie'
+
+-- prompt.txt --
+Décris cette image en français canadien, en 2 ou 3 phrases factuelles. Commence par le sujet principal, puis indique l'action, le lieu, les détails distinctifs et tout texte visible important cité dans sa langue d'origine. Aucun remplissage sur l'ambiance et aucune supposition. Retourne seulement la description.

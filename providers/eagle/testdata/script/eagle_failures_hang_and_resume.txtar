@@ -1,0 +1,30 @@
+# End-to-end proof of transient retry, hung request timeout, permanent item failure,
+# never tagging failed items, and clean resume on rerun.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+onlyncly eagle-external
+eaglefake faults
+
+# First run: B1 retries and succeeds, B2 times out, B3 fails permanently, B4 & B5 succeed.
+exits 1 ncly eagle describe --folder FaultBatch --tag ai-described --model qwen/qwen4-35b-a3b --request-timeout 80ms --retries 1 --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+! stdout .
+answer stderr EAGLE_PARTIAL_FAILURE
+stderr '"described":3,'
+stderr '"failed":2,'
+stderr '"id":"B2"'
+stderr '"id":"B3"'
+eaglecheck tagged B1 ai-described
+eaglecheck not-tagged B2 ai-described
+eaglecheck not-tagged B3 ai-described
+eaglecheck tagged B4 ai-described
+eaglecheck tagged B5 ai-described
+eaglecheck annotation-eq B2 ''
+eaglecheck annotation-eq B3 ''
+
+# After fixing the server faults, rerunning the same command skips B1/B4/B5 and finishes B2/B3.
+eagleclearfaults
+exec ncly eagle describe --folder FaultBatch --tag ai-described --model qwen/qwen4-35b-a3b --request-timeout 2s --retries 1 --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+answer stdout ok
+stdout '"described":2,"replaced":0,"already_tagged":3,"already_described":0,"concurrent_edit":0,"unsupported":0,"deleted":0,"failed":0'
+eaglecheck tagged B2 ai-described
+eaglecheck tagged B3 ai-described
+eaglecheck updates 5

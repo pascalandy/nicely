@@ -9,11 +9,12 @@ Run `ncly doctor <provider>` to check prerequisites, `ncly skill view <provider>
 ## First-party providers
 
 `skill` compiles into `ncly`.
-`just install` builds all one hundred fifty external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
+`just install` builds all one hundred fifty-one external providers into `~/.local/share/nicely/extensions/` (or `$XDG_DATA_HOME/nicely/extensions/`).
 
 | Provider | Kind | Required programs | Conditional programs | Keys | Summary | Verification state |
 |---|---|---|---|---|---|---|
 | `agent` | external | `codex` | none | none | Run trusted tasks through Codex | Established ([spec](../../providers/agent/spec.md)) |
+| `eagle` | external | none | none | none | Inspect Eagle 4 folders and generate resumable image descriptions with LM Studio | Established ([spec](../../providers/eagle/spec.md)) |
 | `skill` | bundled | none | none | none | Find, view, and check the skills that teach agents | Established ([spec](../../providers/skill/spec.md)) |
 | `transcript` | external | `uv`, `python3` | none | `deepgram` | Transcribe YouTube videos with Deepgram | Established ([spec](../../providers/transcript/spec.md)) |
 

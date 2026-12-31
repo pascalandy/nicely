@@ -1,0 +1,62 @@
+# End-to-end proof of ncly eagle status, folders, folder ambiguity, subfolder opt-in,
+# dry-run counts, schema validation, and pseudo-locale catalog coverage.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+onlyncly eagle-external
+eaglefake basic
+
+# Describe and skill expose the eagle provider cleanly.
+exec ncly describe eagle describe --json
+stdout '"path":"eagle describe"'
+exec ncly skill view eagle
+stdout 'ncly eagle describe'
+
+# Offline status passes with no network call.
+exec ncly eagle status --json
+answer stdout ok
+stdout '"id":"eagle\.config","component":"eagle","status":"pass"'
+
+# Configure the local fake URLs and verify live status passes.
+mkdir $WORK/.config/nicely
+exec /bin/sh -c 'printf "[eagle]\nurl = \"%s\"\nlm_url = \"%s\"\n" "$EAGLE_URL" "$LM_URL" > "$WORK/.config/nicely/config.toml"'
+exec ncly eagle status --live --json
+answer stdout ok
+stdout '"id":"eagle\.api","component":"eagle","status":"pass"'
+stdout '"id":"eagle\.lmstudio","component":"eagle","status":"pass"'
+
+# Folders command lists full slash paths and flags duplicate short names.
+exec ncly eagle folders --json
+answer stdout ok
+stdout '"total_folders":4'
+stdout '"path":"Photos/Trips"'
+stdout '"ambiguous_name":true'
+
+# Ambiguous short folder name refuses with EAGLE_FOLDER_AMBIGUOUS (exit 2).
+exits 2 ncly eagle describe --folder Trips --tag ai-described --model qwen/qwen4-35b-a3b --dry-run --json
+! stdout .
+answer stderr EAGLE_FOLDER_AMBIGUOUS
+stderr 'Photos/Trips \(id=F_TRIPS_1\)'
+stderr 'Archive/Trips \(id=F_TRIPS_2\)'
+
+# Dry-run without --include-subfolders shows direct items only and performs zero writes.
+exec ncly eagle describe --folder Photos --tag ai-described --model qwen/qwen4-35b-a3b --dry-run --json
+answer stdout ok
+stdout '"dry_run":true'
+stdout '"folder":\{"id":"F_PHOTOS","name":"Photos","path":"Photos","include_subfolders":false,"folder_count":1\}'
+stdout '"counts":\{"total":5,"to_describe":2,"to_replace":0,"planned":2,"already_tagged":1,"already_described":1,"unsupported":1,"deleted":0,"skipped_limit":0\}'
+
+# Dry-run with --include-subfolders includes descendant folder and deduplicates shared item IMG5.
+exec ncly eagle describe --folder Photos --include-subfolders --tag ai-described --model qwen/qwen4-35b-a3b --dry-run --json
+answer stdout ok
+stdout '"include_subfolders":true,"folder_count":2'
+stdout '"counts":\{"total":6,"to_describe":3,"to_replace":0,"planned":3,"already_tagged":1,"already_described":1,"unsupported":1,"deleted":0,"skipped_limit":0\}'
+eaglecheck chats 0
+eaglecheck updates 0
+eaglecheck no-get-bug
+
+# Pseudo-locale proves every user-facing string comes from locales/en.toml.
+exec ncly --lang en-XA eagle status
+pseudo stdout eagle.config $EAGLE_URL $LM_URL
+exec ncly --lang en-XA eagle folders
+pseudo stdout Photos Photos/Trips Archive Archive/Trips F_PHOTOS F_TRIPS_1 F_ARCHIVE F_TRIPS_2
+exec ncly --lang en-XA eagle describe --folder Photos --tag ai-described --model qwen/qwen4-35b-a3b --dry-run
+pseudo stdout Photos F_PHOTOS
