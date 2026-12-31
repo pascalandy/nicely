@@ -2,8 +2,10 @@ package hledger
 
 import (
 	"bytes"
+	"io"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"testing"
 
 	"github.com/pascalandy/nicely/providers/hledger/client"
@@ -11,14 +13,20 @@ import (
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
-type panicReader struct{ t *testing.T }
+type stdinProbe struct{ read atomic.Bool }
 
-func (r panicReader) Read([]byte) (int, error) {
-	r.t.Fatal("stdin must not be read during --dry-run")
-	return 0, nil
+func (probe *stdinProbe) Read([]byte) (int, error) {
+	probe.read.Store(true)
+	return 0, io.EOF
 }
 
 func TestInteractiveDryRunOccupied(t *testing.T) {
+	var stdin stdinProbe
+	t.Cleanup(func() {
+		if stdin.read.Load() {
+			t.Error("stdin must not be read during --dry-run")
+		}
+	})
 	main := write(t, "main.journal", "; base\n")
 	src := write(t, "data.journal", "; new\n")
 	kept := write(t, "kept.journal", "old\n")
@@ -42,7 +50,7 @@ func TestInteractiveDryRunOccupied(t *testing.T) {
 				Flags:   map[string]string{"dry-run": "true"},
 				Mode:    contract.Interactive,
 				JSON:    jsonMode,
-				Stdin:   panicReader{t},
+				Stdin:   &stdin,
 				Stdout:  &buf,
 				Printer: printer,
 			}
@@ -65,7 +73,7 @@ func TestInteractiveDryRunOccupied(t *testing.T) {
 				Flags:   map[string]string{"dry-run": "true", "force": "true"},
 				Mode:    contract.Interactive,
 				JSON:    jsonMode,
-				Stdin:   panicReader{t},
+				Stdin:   &stdin,
 				Stdout:  &buf,
 				Printer: printer,
 			}
