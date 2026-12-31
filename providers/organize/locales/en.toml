@@ -38,13 +38,29 @@ other = "Comma-separated rule tags to apply"
 description = "Organize force message"
 other = "Apply the rules without asking for confirmation"
 
-["organize.invalid"]
-description = "Organize invalid message"
-other = "The configuration, folder or tag selection is invalid or unsupported."
+["organize.invalid_config"]
+description = "Organize invalid rule configuration message"
+other = "The rule configuration file is invalid or uses unsupported options."
 
-["organize.hint"]
-description = "Organize hint message"
-other = "Use local paths and simple rename, move or copy rules. Check the supported YAML in ncly skill view organize."
+["organize.hint_config"]
+description = "Organize invalid rule configuration hint"
+other = "Use a readable YAML file with local paths and rename, move, or copy rules. Check ncly skill view organize."
+
+["organize.invalid_directory"]
+description = "Organize invalid working directory message"
+other = "The working directory does not exist or is not a folder."
+
+["organize.hint_directory"]
+description = "Organize invalid working directory hint"
+other = "Pass an existing local directory as the working directory argument."
+
+["organize.invalid_tags"]
+description = "Organize invalid tag filter message"
+other = "The tag filter is invalid."
+
+["organize.hint_tags"]
+description = "Organize invalid tag filter hint"
+other = "Pass comma-separated literal tag names without leading dashes or wildcards."
 
 ["organize.runtime"]
 description = "Organize runtime message"
@@ -55,7 +71,12 @@ description = "Organize retry message"
 other = "Inspect the working directory and rules before retrying."
 
 ["organize.done"]
-description = "Organize done message"
+description = "Organize done summary when there are no detail lines"
+one = "{{.Count}} result"
+other = "{{.Count}} results"
+
+["organize.done_details"]
+description = "Organize done summary with detail lines"
 one = "{{.Count}} result\n{{.Details}}"
 other = "{{.Count}} results\n{{.Details}}"
 

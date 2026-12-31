@@ -84,6 +84,21 @@ func (r rule) valid() bool {
 	return true
 }
 
+func hasAnchorOrAlias(n *yaml.Node) bool {
+	if n == nil {
+		return false
+	}
+	if n.Anchor != "" || n.Kind == yaml.AliasNode {
+		return true
+	}
+	for _, child := range n.Content {
+		if hasAnchorOrAlias(child) {
+			return true
+		}
+	}
+	return false
+}
+
 // Re-encode only validated fields. Never let a second parser reopen the
 // caller's file or interpret YAML tags and aliases differently.
 func readConfig(path string) ([]byte, int) {
@@ -98,6 +113,11 @@ func readConfig(path string) ([]byte, int) {
 	const limit = 1 << 20
 	raw, err := io.ReadAll(io.LimitReader(f, limit+1))
 	if err != nil || len(raw) > limit {
+		return nil, 0
+	}
+	nodeDec := yaml.NewDecoder(bytes.NewReader(raw))
+	var doc yaml.Node
+	if nodeDec.Decode(&doc) != nil || !errors.Is(nodeDec.Decode(new(yaml.Node)), io.EOF) || hasAnchorOrAlias(&doc) {
 		return nil, 0
 	}
 	dec := yaml.NewDecoder(bytes.NewReader(raw))

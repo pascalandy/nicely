@@ -23,18 +23,20 @@ type Request struct {
 	Dry                           bool
 }
 
-func invalid(call provider.Call) *contract.Outcome {
-	o := provider.Fail(call, contract.UsageInvalid, "organize.invalid", "organize.hint", nil)
-	return &o
-}
-
-func failed(call provider.Call) *contract.Outcome {
-	o := provider.Fail(call, contract.Runtime, "organize.runtime", "organize.retry", nil)
-	return &o
+// baseEnv pins deterministic non-color output and strips inherited organize overrides.
+var baseEnv = map[string]string{
+	"COLUMNS":                    "4096",
+	"NO_COLOR":                   "1",
+	"FORCE_COLOR":                "",
+	"CLICOLOR_FORCE":             "",
+	"ORGANIZE_CONFIG":            "",
+	"ORGANIZE_EXIFTOOL_PATH":     "",
+	"ORGANIZE_NORMALIZE_UNICODE": "",
+	"EDITOR":                     "",
 }
 
 func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request) (Result, *contract.Outcome) {
-	p := wrap.Program{Name: "organize", Manifest: manifest, Env: map[string]string{"COLUMNS": "4096", "NO_COLOR": "1"}}
+	p := wrap.Program{Name: "organize", Manifest: manifest, Env: baseEnv}
 	if _, problem := wrap.Check(ctx, call, p); problem != nil {
 		return Result{}, problem
 	}
@@ -44,17 +46,17 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	}
 	data, n := readConfig(r.Config)
 	if n == 0 {
-		return Result{}, invalid(call)
+		return Result{}, invalidConfig(call)
 	}
 	if r.Verb == "sim" || r.Verb == "run" {
 		info, err := os.Stat(r.Directory)
 		if err != nil || !info.IsDir() {
-			return Result{}, invalid(call)
+			return Result{}, invalidDirectory(call)
 		}
 		if r.Tags != "" {
 			for _, tag := range strings.Split(r.Tags, ",") {
-				if !literal.MatchString(tag) || strings.HasPrefix(tag, "-") {
-					return Result{}, invalid(call)
+				if !literal.MatchString(tag) || strings.HasPrefix(tag, "-") || strings.TrimSpace(tag) != tag {
+					return Result{}, invalidTags(call)
 				}
 			}
 		}
@@ -133,12 +135,11 @@ func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string
 		return Result{}, problem
 	}
 	if e.Exit != 0 {
-		// See the invalid.yaml experiment in intake.toml.
-		if verb == "check" && bytes.Contains(e.Stdout, []byte("Error: Config problem")) {
-			return Result{}, invalid(call)
-		}
-		o := e.Failed()
+		o := mapError(call, verb, e)
 		return Result{}, &o
+	}
+	if len(bytes.TrimSpace(e.Stderr)) > 0 {
+		return Result{}, failed(call)
 	}
 	result, ok := decode(verb, e.Stdout, n)
 	if !ok {

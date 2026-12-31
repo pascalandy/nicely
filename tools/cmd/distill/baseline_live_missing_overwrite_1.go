@@ -285,7 +285,6 @@ mpv play
 mpv stats
 mpv stream dump
 mpv stream record
-organize run
 oxipng export
 pdfcpu annotations remove
 pdfcpu attachments remove

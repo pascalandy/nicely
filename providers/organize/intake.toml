@@ -5,6 +5,51 @@ source = "sources/help.txt"
 revision = "3.4.0"
 read = "organize --help"
 
+[[env_vars]]
+name = "COLUMNS"
+effect = "Controls Rich terminal width; narrow widths clip organize show and list output."
+handling = "set"
+
+[[env_vars]]
+name = "NO_COLOR"
+effect = "Requests plain Rich output without ANSI escapes when FORCE_COLOR is unset."
+handling = "set"
+
+[[env_vars]]
+name = "FORCE_COLOR"
+effect = "Overrides NO_COLOR in Python Rich and emits ANSI escapes in list and check output."
+handling = "strip"
+
+[[env_vars]]
+name = "CLICOLOR_FORCE"
+effect = "Forces ANSI color output in terminal libraries."
+handling = "strip"
+
+[[env_vars]]
+name = "ORGANIZE_CONFIG"
+effect = "Sets the default config file path for organize commands."
+handling = "strip"
+
+[[env_vars]]
+name = "ORGANIZE_EXIFTOOL_PATH"
+effect = "Overrides the exiftool executable path used by organize filters."
+handling = "strip"
+
+[[env_vars]]
+name = "ORGANIZE_NORMALIZE_UNICODE"
+effect = "Changes Unicode filename normalization during rule execution."
+handling = "strip"
+
+[[env_vars]]
+name = "EDITOR"
+effect = "Selects the editor for interactive organize edit."
+handling = "strip"
+
+[[env_vars]]
+name = "XDG_CONFIG_HOME"
+effect = "Selects the user config directory scanned by organize list."
+handling = "passthrough"
+
 [[experiments]]
 command = "organize sim -F jsonl -W demo rules.yaml"
 result = "START, MSG with path and msg, REPORT with success_count 1 and error_count 0. Require a complete report even on exit zero."
@@ -28,3 +73,7 @@ result = "Long lines can be clipped. Render a normalized YAML snapshot with a wi
 [[experiments]]
 command = "umask 077 and organize run with a copy rule and a 0644 source"
 result = "Organize 3.4.0 preserves 0644 on the copy. Stage copies in a private folder and publish them with 0600 permissions."
+
+[[experiments]]
+command = "FORCE_COLOR=1 NO_COLOR=1 COLUMNS=80 organize list"
+result = "Python Rich checks FORCE_COLOR before NO_COLOR and emits ANSI escape sequences in list headers and check errors. Strip FORCE_COLOR and CLICOLOR_FORCE in Program.Env."

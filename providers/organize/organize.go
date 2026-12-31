@@ -40,6 +40,10 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		provider.PrintLine(call, call.Printer.T("organize.preview", map[string]any{"Directory": provider.Display(r.Directory)}))
 		return contract.Outcome{Data: map[string]any{"dry_run": true, "directory": r.Directory, "pending_checks": []provider.PendingCheck{{ID: "organize.changes", Message: call.Printer.T("organize.pending")}}}}
 	}
-	provider.PrintLine(call, call.Printer.N("organize.done", result.Count, map[string]any{"Count": result.Count, "Details": strings.Join(result.Lines, "\n")}))
+	msg := call.Printer.N("organize.done", result.Count, map[string]any{"Count": result.Count})
+	if len(result.Lines) > 0 {
+		msg = call.Printer.N("organize.done_details", result.Count, map[string]any{"Count": result.Count, "Details": strings.Join(result.Lines, "\n")})
+	}
+	provider.PrintLine(call, msg)
 	return contract.Outcome{Data: map[string]any{"count": result.Count, "lines": result.Lines}}
 }

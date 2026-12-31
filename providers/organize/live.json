@@ -23,6 +23,22 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "lines": []
+          }
+        },
+        {
+          "Job": "check",
+          "ID": "check-bad",
+          "Args": [
+            "check",
+            "bad.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         },
         {
@@ -37,6 +53,40 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "lines": [
+              "rules:",
+              "    - locations:",
+              "        - .",
+              "      tags:",
+              "        - red",
+              "      filters:",
+              "        - extension: txt",
+              "      actions:",
+              "        - rename: new.txt",
+              "    - locations:",
+              "        - .",
+              "      tags:",
+              "        - blue",
+              "      filters:",
+              "        - extension: csv",
+              "      actions:",
+              "        - rename: new.csv"
+            ]
+          }
+        },
+        {
+          "Job": "show",
+          "ID": "show-bad",
+          "Args": [
+            "show",
+            "bad.yaml",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         },
         {
@@ -50,6 +100,9 @@
             "Fields": {
               "count": 0
             }
+          },
+          "Equal": {
+            "lines": []
           }
         },
         {
@@ -65,6 +118,26 @@
             "Fields": {
               "count": 2
             }
+          },
+          "Equal": {
+            "lines": [
+              "a.txt: Renaming to new.txt",
+              "b.csv: Renaming to new.csv"
+            ]
+          }
+        },
+        {
+          "Job": "sim",
+          "ID": "sim-bad",
+          "Args": [
+            "sim",
+            "bad.yaml",
+            "inbox",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID"
           }
         },
         {
@@ -87,16 +160,24 @@
               },
               "inbox/new.txt": {
                 "Exists": true,
-                "Prefix": "616c706861"
+                "Prefix": "616c706861",
+                "SHA256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"
               },
               "inbox/b.csv": {
                 "Exists": false
               },
               "inbox/new.csv": {
                 "Exists": true,
-                "Prefix": "62657461"
+                "Prefix": "62657461",
+                "SHA256": "f44e64e75f3948e9f73f8dfa94721c4ce8cbb4f265c4790c702b2d41cfbf2753"
               }
             }
+          },
+          "Equal": {
+            "lines": [
+              "a.txt: Renaming to new.txt",
+              "b.csv: Renaming to new.csv"
+            ]
           }
         },
         {
@@ -121,9 +202,19 @@
               },
               "inbox/new.txt": {
                 "Exists": true,
-                "Prefix": "616c706861"
+                "Prefix": "616c706861",
+                "SHA256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"
+              },
+              "inbox/b.csv": {
+                "Exists": true,
+                "Same": true
               }
             }
+          },
+          "Equal": {
+            "lines": [
+              "a.txt: Renaming to new.txt"
+            ]
           }
         },
         {
@@ -141,10 +232,21 @@
               "dry_run": true
             },
             "Files": {
+              "inbox/a.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "inbox/b.csv": {
+                "Exists": true,
+                "Same": true
+              },
               "inbox/new.txt": {
                 "Exists": false
               }
             }
+          },
+          "Equal": {
+            "directory": "inbox"
           }
         },
         {
@@ -158,7 +260,17 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "CONFIRMATION_REQUIRED"
+            "Code": "CONFIRMATION_REQUIRED",
+            "Files": {
+              "inbox/a.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "inbox/b.csv": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {
@@ -173,7 +285,44 @@
           ],
           "Expected": {
             "Exit": 2,
-            "Code": "USAGE_INVALID"
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "inbox/a.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "inbox/b.csv": {
+                "Exists": true,
+                "Same": true
+              }
+            }
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "bad-tags",
+          "Args": [
+            "run",
+            "rules.yaml",
+            "inbox",
+            "--force",
+            "--tags",
+            "-red",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 2,
+            "Code": "USAGE_INVALID",
+            "Files": {
+              "inbox/a.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "inbox/b.csv": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {
@@ -193,10 +342,15 @@
             "Files": {
               "inbox/dest.txt": {
                 "Exists": true,
-                "Prefix": "616c706861"
+                "Prefix": "616c706861",
+                "SHA256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"
               },
               "inbox/a.txt": {
                 "Exists": false
+              },
+              "inbox/b.csv": {
+                "Exists": true,
+                "Same": true
               }
             }
           }
@@ -218,7 +372,16 @@
             "Files": {
               "inbox/dest.txt": {
                 "Exists": true,
-                "Prefix": "616c706861"
+                "Prefix": "616c706861",
+                "SHA256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"
+              },
+              "inbox/a.txt": {
+                "Exists": true,
+                "Same": true
+              },
+              "inbox/b.csv": {
+                "Exists": true,
+                "Same": true
               }
             }
           }

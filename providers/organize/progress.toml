@@ -1,6 +1,6 @@
 format_version = 1
 contract_version = 1
-skill = "c1ec18168052a289ba81cacb49225eb980b257f4"
+skill = "842c34bf06bb2e023cf02f5c4e5978483712bb34"
 selection_sha256 = "964f15331da6b42a7ae0a33709bc16fa37ba4f702052fd7d11faf1d3976e77ca"
 
 [[jobs]]
@@ -12,8 +12,8 @@ wave = 1
 command = "organize check"
 status = "tested"
 tool_version = "3.4.0"
-evidence = "providers/organize/live.json"
-owner = "codex"
+evidence = "live.json#check"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "sim"
@@ -24,8 +24,8 @@ wave = 1
 command = "organize sim"
 status = "tested"
 tool_version = "3.4.0"
-evidence = "providers/organize/live.json"
-owner = "codex"
+evidence = "live.json#sim"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "run"
@@ -36,8 +36,8 @@ wave = 1
 command = "organize run"
 status = "tested"
 tool_version = "3.4.0"
-evidence = "providers/organize/live.json"
-owner = "codex"
+evidence = "live.json#run"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "show"
@@ -48,8 +48,8 @@ wave = 1
 command = "organize show"
 status = "tested"
 tool_version = "3.4.0"
-evidence = "providers/organize/live.json"
-owner = "codex"
+evidence = "live.json#show"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "list"
@@ -60,8 +60,8 @@ wave = 1
 command = "organize list"
 status = "tested"
 tool_version = "3.4.0"
-evidence = "providers/organize/live.json"
-owner = "codex"
+evidence = "live.json#list"
+owner = "gemini-4-neon"
 
 [[jobs]]
 id = "edit"

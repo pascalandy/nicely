@@ -52,7 +52,16 @@ func stageCopies(data []byte, dir, configPath string) (string, error) {
 	return stage, err
 }
 
+const maxCopyAttempts = 10000
+
 func publishCopies(stage string, lines []string) error {
+	return publishCopiesLimit(stage, lines, maxCopyAttempts)
+}
+
+func publishCopiesLimit(stage string, lines []string, maxAttempts int) error {
+	if maxAttempts < 1 {
+		return fs.ErrInvalid
+	}
 	base := filepath.Dir(stage)
 	root, err := os.OpenRoot(base)
 	if err != nil {
@@ -77,16 +86,17 @@ func publishCopies(stage string, lines []string) error {
 			return err
 		}
 		name := rel
-		for n := 2; ; n++ {
-			err = root.Link(filepath.Join(filepath.Base(stage), rel), name)
-			if !errors.Is(err, fs.ErrExist) {
+		var linkErr error
+		for attempt := 1; attempt <= maxAttempts; attempt++ {
+			linkErr = root.Link(filepath.Join(filepath.Base(stage), rel), name)
+			if !errors.Is(linkErr, fs.ErrExist) {
 				break
 			}
 			ext := filepath.Ext(rel)
-			name = strings.TrimSuffix(rel, ext) + " " + strconv.Itoa(n) + ext
+			name = strings.TrimSuffix(rel, ext) + " " + strconv.Itoa(attempt+1) + ext
 		}
-		if err != nil {
-			return err
+		if linkErr != nil {
+			return linkErr
 		}
 		for i, line := range lines {
 			lines[i] = strings.ReplaceAll(line, path, filepath.Join(base, name))
