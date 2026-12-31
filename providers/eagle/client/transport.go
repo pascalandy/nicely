@@ -222,6 +222,16 @@ func safeNetDetail(err error) string {
 	return err.Error()
 }
 
+// anyNew records the IDs of one page and reports whether it held a new one.
+// A server that ignores the offset would otherwise be read forever.
+func anyNew[T any](seen map[string]bool, page []T, id func(T) string) bool {
+	before := len(seen)
+	for _, v := range page {
+		seen[id(v)] = true
+	}
+	return len(seen) > before
+}
+
 func tagsMatch(got, want []string) bool {
 	if len(got) != len(want) {
 		return false

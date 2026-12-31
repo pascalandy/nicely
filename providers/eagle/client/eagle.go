@@ -118,6 +118,7 @@ func (c *EagleClient) LibraryInfo(ctx context.Context) (LibraryInfo, error) {
 // ListFolders paginates POST /api/v2/folder/get to fetch the full root folder tree.
 func (c *EagleClient) ListFolders(ctx context.Context) ([]EagleFolder, error) {
 	var all []EagleFolder
+	seen := map[string]bool{}
 	offset := 0
 	for {
 		req := map[string]any{"offset": offset, "limit": folderPageSize}
@@ -142,10 +143,13 @@ func (c *EagleClient) ListFolders(ctx context.Context) ([]EagleFolder, error) {
 		if err := json.Unmarshal(trimmed, &page); err != nil {
 			return nil, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/folder/get", StatusCode: http.StatusOK, Message: "invalid folder page JSON"}
 		}
-		all = append(all, page.Data...)
 		if len(page.Data) == 0 {
 			break
 		}
+		if !anyNew(seen, page.Data, func(v EagleFolder) string { return v.ID }) {
+			return nil, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/folder/get", StatusCode: http.StatusOK, Message: "Eagle returned the same page twice"}
+		}
+		all = append(all, page.Data...)
 		offset += len(page.Data)
 		if page.Total > 0 && offset >= page.Total {
 			break
@@ -161,6 +165,7 @@ func (c *EagleClient) ListFolders(ctx context.Context) ([]EagleFolder, error) {
 // Eagle 4 treats multiple folder IDs as an intersection, so callers query one ID at a time.
 func (c *EagleClient) ListFolderItems(ctx context.Context, folderID string) ([]EagleItem, error) {
 	var all []EagleItem
+	seen := map[string]bool{}
 	offset := 0
 	for {
 		req := map[string]any{
@@ -182,10 +187,13 @@ func (c *EagleClient) ListFolderItems(ctx context.Context, folderID string) ([]E
 		if err := json.Unmarshal(data, &page); err != nil {
 			return nil, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/item/get", StatusCode: http.StatusOK, Message: "invalid item page JSON"}
 		}
-		all = append(all, page.Data...)
 		if len(page.Data) == 0 {
 			break
 		}
+		if !anyNew(seen, page.Data, func(v EagleItem) string { return v.ID }) {
+			return nil, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/item/get", StatusCode: http.StatusOK, Message: "Eagle returned the same page twice"}
+		}
+		all = append(all, page.Data...)
 		offset += len(page.Data)
 		if page.Total > 0 && offset >= page.Total {
 			break
