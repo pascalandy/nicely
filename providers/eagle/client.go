@@ -192,7 +192,7 @@ func (c client) infer(ctx context.Context, it item, model, prompt string) (strin
 	if src == "" {
 		src = it.ThumbnailURL
 	}
-	if src == "" {
+	if src == "" && looksLikeImageURL(it.URL) {
 		src = it.URL
 	}
 	if src == "" {
@@ -240,4 +240,17 @@ func (c client) infer(ctx context.Context, it item, model, prompt string) (strin
 		return "", httpProblem(errors.New("LM Studio returned no description"))
 	}
 	return strings.TrimSpace(r.Choices[0].Message.Content), nil
+}
+
+func looksLikeImageURL(raw string) bool {
+	parsed, err := url.Parse(raw)
+	if err != nil {
+		return false
+	}
+	switch strings.ToLower(filepath.Ext(parsed.Path)) {
+	case ".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp":
+		return true
+	default:
+		return false
+	}
 }
