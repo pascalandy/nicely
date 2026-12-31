@@ -91,6 +91,7 @@ esac`
 func TestEnvStripping(t *testing.T) {
 	const script = `if [ -n "$FORCE_COLOR$CLICOLOR_FORCE$ORGANIZE_CONFIG$ORGANIZE_EXIFTOOL_PATH$ORGANIZE_NORMALIZE_UNICODE$EDITOR" ]; then exit 91; fi
 if [ "$COLUMNS" != 4096 ] || [ "$NO_COLOR" != 1 ]; then exit 92; fi
+if [ "$XDG_CONFIG_HOME" != /tmp/xdg-keep ]; then exit 93; fi
 case "$1" in
 check) echo 'No problems found in rules.yaml' ;;
 list) printf '┏━━━━━━━━┳━━━━━━┓\n┃ Config ┃ Path ┃\n┡━━━━━━━━╇━━━━━━┩\n└────────┴──────┘\n' ;;
@@ -103,6 +104,7 @@ esac`
 	t.Setenv("ORGANIZE_EXIFTOOL_PATH", "/bad")
 	t.Setenv("ORGANIZE_NORMALIZE_UNICODE", "0")
 	t.Setenv("EDITOR", "vi")
+	t.Setenv("XDG_CONFIG_HOME", "/tmp/xdg-keep")
 
 	for _, tc := range []struct {
 		path  string

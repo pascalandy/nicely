@@ -15,8 +15,9 @@ import (
 )
 
 type Result struct {
-	Count int
-	Lines []string
+	Count      int
+	Lines      []string
+	copyEvents int
 }
 type Request struct {
 	Verb, Config, Directory, Tags string
@@ -44,7 +45,8 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 		p.Args = []string{"list"}
 		return invoke(ctx, call, p, r.Verb, 0)
 	}
-	data, n := readConfig(r.Config)
+	data, cfg := readConfig(r.Config)
+	n := len(cfg.Rules)
 	if n == 0 {
 		return Result{}, invalidConfig(call)
 	}
@@ -52,6 +54,9 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 		info, err := os.Stat(r.Directory)
 		if err != nil || !info.IsDir() {
 			return Result{}, invalidDirectory(call)
+		}
+		if validateRulePaths(cfg, r.Directory) != nil {
+			return Result{}, invalidConfig(call)
 		}
 		if r.Tags != "" {
 			for _, tag := range strings.Split(r.Tags, ",") {
@@ -97,7 +102,7 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	if r.Verb != "run" {
 		return invoke(ctx, call, p, r.Verb, n)
 	}
-	stage, err := stageCopies(data, r.Directory, f.Name())
+	stage, allCopy, err := stageCopies(data, r.Directory, f.Name())
 	if stage != "" {
 		defer func() { _ = os.RemoveAll(stage) }()
 	}
@@ -105,8 +110,15 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 		return Result{}, failed(call)
 	}
 	result, problem = invoke(ctx, call, p, r.Verb, n)
-	if problem == nil && stage != "" && publishCopies(stage, result.Lines) != nil {
-		return Result{}, failed(call)
+	if problem == nil && stage != "" {
+		staged, err := countStaged(stage)
+		if err != nil || !copiesMatch(allCopy, result, staged) {
+			return Result{}, failed(call)
+		}
+		published, err := publishCopies(stage, result.Lines)
+		if err != nil || !copiesMatch(allCopy, result, published) {
+			return Result{}, failed(call)
+		}
 	}
 	return result, problem
 }
@@ -192,6 +204,7 @@ func decode(verb string, data []byte, n int) (Result, bool) {
 
 type event struct {
 	Type, Path, Msg, Level string
+	Sender                 string `json:"sender"`
 	Simulate               *bool
 	Success                *int `json:"success_count"`
 	Errors                 *int `json:"error_count"`
@@ -218,8 +231,11 @@ func report(text string, sim bool) (Result, bool) {
 			res.Count = *e.Success
 			return res, true
 		default:
-			if e.Type != "MSG" || e.Msg == "" {
+			if e.Type != "MSG" || strings.TrimSpace(e.Path) == "" || strings.TrimSpace(e.Msg) == "" {
 				return res, false
+			}
+			if e.Sender == "copy" {
+				res.copyEvents++
 			}
 			res.Lines = append(res.Lines, e.Path+": "+e.Msg)
 		}
