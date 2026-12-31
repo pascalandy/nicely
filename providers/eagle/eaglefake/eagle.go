@@ -200,6 +200,12 @@ func (s *Server) handleItemUpdate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.mu.Lock()
+	if status := s.UpdateStatus; status != 0 {
+		s.UpdateCalls++
+		s.mu.Unlock()
+		writeJSON(w, status, map[string]any{"status": "error", "message": "update refused"})
+		return
+	}
 	rec, ok := s.Items[req.ID]
 	if !ok {
 		s.mu.Unlock()

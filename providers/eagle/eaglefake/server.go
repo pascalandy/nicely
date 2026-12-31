@@ -71,6 +71,8 @@ type Server struct {
 	RejectLM    int
 	// LoseTagOnce acknowledges an update but saves the item without its last tag.
 	LoseTagOnce map[string]bool
+	// UpdateStatus answers every update with this status, without saving it.
+	UpdateStatus int
 	// DamageOnce acknowledges an update, then changes what was really saved.
 	DamageOnce map[string]func(*client.EagleItem)
 }
@@ -182,6 +184,7 @@ func (s *Server) ClearFaults() {
 	s.FailThumbStatus = 0
 	s.MalformedItemGet = map[string]string{}
 	s.RejectEagle = 0
+	s.UpdateStatus = 0
 	s.RejectLM = 0
 	s.LoseTagOnce = map[string]bool{}
 	s.DamageOnce = map[string]func(*client.EagleItem){}

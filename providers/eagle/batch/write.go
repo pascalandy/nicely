@@ -28,77 +28,94 @@ func (r *runner) commit(ctx context.Context, w *work) (string, string, error) {
 	}
 }
 
+// sentUpdate is the last update sent for one item, and what a read right after it showed.
+type sentUpdate struct {
+	tags []string
+	// seen is nil when that read failed, so the outcome of the update is unknown.
+	seen *client.EagleItem
+	// partial reports that Eagle saved a part of the update, or may have.
+	partial bool
+}
+
 func (r *runner) tryCommit(ctx context.Context, w *work) (string, string, error) {
-	planned, tag := w.cand.Item, r.cfg.Tag
 	// Two libraries can hold the same item ID, so a found item proves nothing.
 	if err := r.checkLibrary(ctx); err != nil {
 		return "", "reread", err
 	}
-	fresh, err := r.eagle.GetItem(ctx, planned.ID)
+	fresh, err := r.eagle.GetItem(ctx, w.cand.Item.ID)
 	if err != nil {
 		return "", "reread", err
 	}
 	if fresh == nil || fresh.IsDeleted {
 		return "", "reread", errors.New("item is missing or deleted before update")
 	}
-
 	done := "described"
 	if w.cand.Disposition == DispositionReplace {
 		done = "replaced"
 	}
-	blank := strings.TrimSpace(fresh.Annotation) == ""
-	// Only an update sent earlier makes matching text ours. A user can type the same.
-	ours := w.wrote && sameText(fresh.Annotation, w.description)
-	untouched := fresh.Annotation == planned.Annotation ||
-		(blank && (w.wrote || strings.TrimSpace(planned.Annotation) == ""))
-	tagged := slices.Contains(fresh.Tags, tag)
+	planned := w.cand.Item.Annotation
+	ours, missing := w.reconcile(fresh)
 	switch {
-	case ours && tagged && containsAll(fresh.Tags, w.lostTags):
+	case ours && len(missing) == 0 && sameText(fresh.Annotation, w.description) && slices.Contains(fresh.Tags, r.cfg.Tag):
 		return done, "", nil
-	case tagged && (!w.wrote || (!ours && !untouched)):
+	case !ours && slices.Contains(fresh.Tags, r.cfg.Tag):
 		return "already_tagged", "", nil
-	case !ours && !untouched:
+	case !ours && fresh.Annotation != planned && strings.TrimSpace(fresh.Annotation+planned) != "":
 		return "concurrent_edit", "", nil
 	}
 
-	tags := MergeTag(fresh.Tags, tag)
-	for _, lost := range w.lostTags {
-		tags = MergeTag(tags, lost)
+	tags := MergeTag(fresh.Tags, r.cfg.Tag)
+	for _, tag := range missing {
+		tags = MergeTag(tags, tag)
 	}
-	w.wrote = true
-	if _, err := r.eagle.UpdateItem(ctx, planned.ID, w.description, tags); err != nil {
-		return "", "update", err
+	w.sent = &sentUpdate{tags: tags, partial: true}
+	_, sendErr := r.eagle.UpdateItem(ctx, w.cand.Item.ID, w.description, tags)
+
+	// Neither an accepted nor a refused update proves what Eagle saved.
+	saved, err := r.eagle.GetItem(ctx, w.cand.Item.ID)
+	if err == nil && saved == nil {
+		err = errors.New("item is missing after update")
 	}
-	if err := r.verifySaved(ctx, w, tags); err != nil {
+	if err == nil {
+		if sameText(saved.Annotation, w.description) && len(without(tags, saved.Tags)) == 0 {
+			return done, "", nil
+		}
+		w.sent.seen = saved
+		// Only a blank or cut text can be damage. Any other text is a user edit.
+		damaged := strings.HasPrefix(strings.TrimSpace(w.description), strings.TrimSpace(saved.Annotation))
+		changed := saved.Annotation != planned || slices.Contains(saved.Tags, r.cfg.Tag) || len(without(fresh.Tags, saved.Tags)) > 0
+		w.sent.partial = changed && (damaged || saved.Annotation == planned)
+	}
+	switch {
+	case sendErr != nil:
+		return "", "update", sendErr
+	case err != nil:
 		return "", "verify", err
 	}
-	return done, "", nil
-}
-
-// verifySaved reads the item back, because an accepted update is not proof that
-// Eagle kept the text, the marker, and the earlier tags.
-func (r *runner) verifySaved(ctx context.Context, w *work, tags []string) error {
-	saved, err := r.eagle.GetItem(ctx, w.cand.Item.ID)
-	if err != nil {
-		return err
-	}
-	if saved == nil {
-		return errors.New("item is missing after update")
-	}
-	if containsAll(saved.Tags, tags) && sameText(saved.Annotation, w.description) {
-		return nil
-	}
-	w.lostTags = tags
-	return &client.APIError{
+	return "", "verify", &client.APIError{
 		Endpoint: "/api/v2/item/get", StatusCode: http.StatusOK, Transient: true,
 		Message: "Eagle did not keep the description and every tag after the update",
 	}
+}
+
+// reconcile compares an item with the last update sent for it. It reports whether
+// its text is the result of that update, and which sent tags Eagle did not keep.
+// Any later difference is a user edit, so it never counts as ours.
+func (w *work) reconcile(fresh *client.EagleItem) (bool, []string) {
+	switch {
+	case w.sent == nil || !w.sent.partial:
+		return false, nil
+	case w.sent.seen == nil:
+		return sameText(fresh.Annotation, w.description), without(w.sent.tags, fresh.Tags)
+	}
+	return fresh.Annotation == w.sent.seen.Annotation, without(without(w.sent.tags, w.sent.seen.Tags), fresh.Tags)
 }
 
 func sameText(a, b string) bool {
 	return strings.TrimSpace(a) == strings.TrimSpace(b)
 }
 
-func containsAll(have, want []string) bool {
-	return !slices.ContainsFunc(want, func(t string) bool { return !slices.Contains(have, t) })
+// without returns the values of all that have does not hold.
+func without(all, have []string) []string {
+	return slices.DeleteFunc(slices.Clone(all), func(v string) bool { return slices.Contains(have, v) })
 }

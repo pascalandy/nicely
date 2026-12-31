@@ -201,10 +201,7 @@ func decodeEaglePath(raw string) string {
 func isTransientStatus(code int) bool {
 	return code == http.StatusRequestTimeout ||
 		code == http.StatusTooManyRequests ||
-		code == http.StatusInternalServerError ||
-		code == http.StatusBadGateway ||
-		code == http.StatusServiceUnavailable ||
-		code == http.StatusGatewayTimeout
+		code >= http.StatusInternalServerError
 }
 
 func safeNetDetail(err error) string {

@@ -27,10 +27,7 @@ type work struct {
 	description string
 	// requests counts inference requests, which all passes share as one budget.
 	requests int
-	// wrote is set once an update was sent, so matching text in Eagle is ours.
-	wrote bool
-	// lostTags holds the tags of an update that Eagle did not keep in full.
-	lostTags []string
+	sent     *sentUpdate
 	failure  *ItemFailure
 }
 
@@ -106,10 +103,11 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 		// A started write is still finished, because its text would lack the tag.
 		if len(queue) == before && len(queue) > r.maxConsec {
 			queue = slices.DeleteFunc(queue, func(w *work) bool {
-				if !w.wrote {
+				started := w.sent != nil && w.sent.partial
+				if !started {
 					res.fail(w)
 				}
-				return !w.wrote
+				return !started
 			})
 		}
 	}
@@ -226,7 +224,16 @@ func (r *runner) attempt(ctx context.Context, w *work) attemptResult {
 	}
 	item := w.cand.Item
 	if w.description == "" {
-		dataURL, err := loadImageWithRetries(ctx, r.plan.LibraryPath, item, r.cfg, r.eagle.ThumbnailPath, r.backoff)
+		var switched error
+		dataURL, err := loadImageWithRetries(ctx, r.plan.LibraryPath, item, r.cfg, func(ctx context.Context, id string) (string, error) {
+			path, err := r.eagle.ThumbnailPath(ctx, id)
+			// A preview from another library shows another image.
+			switched = r.checkLibrary(ctx)
+			return path, err
+		}, r.backoff)
+		if switched != nil {
+			return fail("thumbnail", switched)
+		}
 		if err != nil {
 			if isServiceFailure(err) {
 				return fail("thumbnail", err)

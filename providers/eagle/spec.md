@@ -69,11 +69,15 @@ ncly eagle describe --folder <name-or-id-or-path> --tag <tag> --model <model> [f
 - `describe` merges `--tag` into the fresh `tags` array and writes `annotation` and `tags` in one `POST /api/v2/item/update` call.
   Every existing tag is preserved, and no other tag is added.
 - After each update, `describe` reads the item back and requires the description, `--tag`, and every earlier tag.
-  When Eagle kept only a part, `describe` writes the item again instead of counting a `concurrent_edit`.
+  It does so after a refused update too, because Eagle can save an update whose answer is lost.
+  When Eagle kept only a part, `describe` writes the item again. A part is a blank or cut text, or a missing tag.
+  Any other difference is a user edit and stays: `concurrent_edit`, or `already_tagged` when the user added the tag.
 - Eagle offers no conditional update, so an edit made between the last read and the update is lost.
   Edit other items during a run, and start one run at a time.
-- When Eagle keeps the text without the tag and the run then ends, a later run reports the item in `already_described`.
-  A run with `--replace-existing` describes it again.
+- A run that ends while Eagle holds only a part of an update lists that item in `failures`, except after `SIGINT` or a crash.
+  A later run does not know that the update was incomplete:
+  - Text without the tag counts as `already_described`. A run with `--replace-existing` describes it again.
+  - The tag without the text counts as `already_tagged`. Remove the tag in Eagle to describe it again.
 - Failed, skipped, deleted, unsupported, or interrupted items are never tagged.
 
 ### Prompt, inference, and recovery

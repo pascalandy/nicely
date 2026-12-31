@@ -19,6 +19,7 @@ These rules of [`ncly eagle describe`](../spec.md#ncly-eagle-describe) cover the
   With the defaults, a run waits 30s, 1m, 2m, and 4m before it stops. A successful item resets the count.
 - `--item-attempts` (default `5`) bounds how often one run tries an item. Failed items are tried again after the others.
   All attempts share one budget of inference requests: the larger of `--item-attempts` and `--retries` plus one.
+  Before it repeats a request, `describe` reads the model settings again, because LM Studio may have restarted.
   A description that was generated but not saved is reused, without a new inference.
   An unreadable local image is not tried again. A pass that settles no item, with more failed items than `--max-consecutive-failures`, ends the attempts, because a setting is the likely cause.
 - A run that stops early reports `stop_reason`: `deadline`, `service_failures`, or `library_changed`.

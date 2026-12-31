@@ -28,8 +28,16 @@ func (r *runner) requestBudget() int {
 
 func (r *runner) infer(ctx context.Context, w *work, dataURL string) (client.ChatResult, error) {
 	retries := min(r.cfg.Retries, r.requestBudget()-w.requests-1)
+	retrying := false
 	return retryCall(ctx, retries, r.backoff, isRetryableInferErr, func() (client.ChatResult, error) {
 		w.requests++
+		if retrying {
+			// The transient error can come from a restart that changed the model settings.
+			if err := r.checkModel(ctx); err != nil {
+				return client.ChatResult{}, err
+			}
+		}
+		retrying = true
 		callCtx := ctx
 		cancel := func() {}
 		if r.cfg.RequestTimeout > 0 {
