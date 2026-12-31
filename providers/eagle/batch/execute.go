@@ -3,6 +3,7 @@ package batch
 import (
 	"context"
 	"errors"
+	"slices"
 	"strings"
 	"time"
 
@@ -24,7 +25,13 @@ type work struct {
 	cand Candidate
 	// description survives a failed write, so a retry never pays for inference twice.
 	description string
-	failure     *ItemFailure
+	// requests counts inference requests, which all passes share as one budget.
+	requests int
+	// wrote is set once an update was sent, so matching text in Eagle is ours.
+	wrote bool
+	// lostTags holds the tags of an update that Eagle did not keep in full.
+	lostTags []string
+	failure  *ItemFailure
 }
 
 type attemptResult struct {
@@ -39,6 +46,7 @@ type runner struct {
 	plan        *PlanResult
 	cfg         Config
 	prompt      string
+	reasoning   string
 	backoff     time.Duration
 	maxConsec   int
 	consecutive int
@@ -70,7 +78,7 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 	}
 	r := &runner{
 		eagle: eagle, lm: lm, plan: plan, cfg: cfg, progress: progress,
-		prompt: strings.TrimSpace(cfg.SystemPrompt), backoff: cfg.RetryBackoff, maxConsec: cfg.MaxConsecutiveFailures,
+		prompt: strings.TrimSpace(cfg.SystemPrompt), reasoning: plan.Reasoning, backoff: cfg.RetryBackoff, maxConsec: cfg.MaxConsecutiveFailures,
 	}
 	if r.prompt == "" {
 		r.prompt = DefaultPrompt
@@ -95,19 +103,30 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 			break
 		}
 		// When a whole pass settles nothing, the cause is a setting, not bad luck.
+		// A started write is still finished, because its text would lack the tag.
 		if len(queue) == before && len(queue) > r.maxConsec {
-			break
+			queue = slices.DeleteFunc(queue, func(w *work) bool {
+				if !w.wrote {
+					res.fail(w)
+				}
+				return !w.wrote
+			})
 		}
 	}
+	res.Reasoning = r.reasoning
 	for _, w := range queue {
 		if w.failure == nil {
 			res.Counts.Remaining++
 			continue
 		}
-		res.Counts.Failed++
-		res.Failures = append(res.Failures, *w.failure)
+		res.fail(w)
 	}
 	return res
+}
+
+func (res *RunResult) fail(w *work) {
+	res.Counts.Failed++
+	res.Failures = append(res.Failures, *w.failure)
 }
 
 // pass attempts every queued item once and returns the unsettled ones.
@@ -134,19 +153,16 @@ func (r *runner) pass(ctx context.Context, res *RunResult, queue []*work, last b
 
 		w.failure = &ItemFailure{ID: w.cand.Item.ID, Name: w.cand.Item.Name, Stage: got.stage, Message: got.err.Error()}
 		ev.Failure = w.failure
-		if got.stage == "image" {
-			ev.Status = "failed"
-			res.Counts.Failed++
-			res.Failures = append(res.Failures, *w.failure)
-			r.progress(ev)
-			continue
-		}
 		ev.Status = "failed"
-		if !last {
-			ev.Status = "deferred"
+		if final := got.stage == "image" || (w.description == "" && w.requests >= r.requestBudget()); final {
+			res.fail(w)
+		} else {
+			retry = append(retry, w)
+			if !last {
+				ev.Status = "deferred"
+			}
 		}
 		r.progress(ev)
-		retry = append(retry, w)
 
 		if !isServiceFailure(got.err) {
 			if got.stage == "infer" {
@@ -155,13 +171,14 @@ func (r *runner) pass(ctx context.Context, res *RunResult, queue []*work, last b
 			continue
 		}
 		r.consecutive++
-		if last && i == len(queue)-1 {
+		if i == len(queue)-1 && (last || len(retry) == 0) {
 			continue
 		}
 		if err := r.recover(ctx, got.err); err != nil {
 			if !markContextStop(ctx, res) {
 				res.StoppedEarly = true
 				res.StopReason = "service_failures"
+				res.StopDetail = err.Error()
 				var changed *LibraryChangedError
 				if errors.As(err, &changed) {
 					res.StopReason = "library_changed"
@@ -202,7 +219,7 @@ func countStatus(counts *RunCounts, status string) {
 // attempt describes and updates one item, reusing a description already generated.
 func (r *runner) attempt(ctx context.Context, w *work) attemptResult {
 	fail := func(stage string, err error) attemptResult {
-		if errors.Is(ctx.Err(), context.Canceled) {
+		if ctx.Err() != nil {
 			return attemptResult{status: "interrupted"}
 		}
 		return attemptResult{stage: stage, err: err}
@@ -216,29 +233,15 @@ func (r *runner) attempt(ctx context.Context, w *work) attemptResult {
 			}
 			return fail("image", err)
 		}
-		chat, err := inferWithRetries(ctx, r.lm, client.ChatRequest{
-			Model:           r.cfg.Model,
-			SystemPrompt:    r.prompt,
-			UserPrompt:      DefaultUserMessage,
-			DataURL:         dataURL,
-			Reasoning:       r.plan.Reasoning,
-			Temperature:     r.cfg.Temperature,
-			MaxOutputTokens: r.cfg.MaxTokens,
-		}, r.cfg.RequestTimeout, r.cfg.Retries, r.backoff)
+		chat, err := r.infer(ctx, w, dataURL)
 		if err != nil {
 			return fail("infer", err)
 		}
 		w.description = chat.Description
 	}
 
-	status, stage, err := commitUpdateWithRetries(ctx, r.eagle, w.cand, w.description, r.cfg, r.backoff)
+	status, stage, err := r.commit(ctx, w)
 	if err != nil {
-		if !isServiceFailure(err) && ctx.Err() == nil {
-			// An unknown item can mean that Eagle now serves another library.
-			if libErr := r.checkLibrary(ctx); libErr != nil {
-				err = libErr
-			}
-		}
 		return fail(stage, err)
 	}
 	return attemptResult{status: status}

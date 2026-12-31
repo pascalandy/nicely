@@ -133,6 +133,7 @@ type RunResult struct {
 	Interrupted     bool               `json:"interrupted"`
 	StoppedEarly    bool               `json:"stopped_early"`
 	StopReason      string             `json:"stop_reason,omitempty"`
+	StopDetail      string             `json:"stop_detail,omitempty"`
 	Counts          RunCounts          `json:"counts"`
 	Failures        []ItemFailure      `json:"failures"`
 }

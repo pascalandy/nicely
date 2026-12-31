@@ -172,6 +172,7 @@ replace_existing = { type = "boolean" }
 interrupted = { type = "boolean" }
 stopped_early = { type = "boolean" }
 stop_reason = { enum = ["deadline", "service_failures", "library_changed"] }
+stop_detail = { type = "string" }
 counts = { "$ref" = "#/$defs/counts" }
 failures = { type = "array", items = { "$ref" = "#/$defs/failure" } }
 

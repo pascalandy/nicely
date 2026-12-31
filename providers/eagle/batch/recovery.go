@@ -62,8 +62,13 @@ func (r *runner) checkServices(ctx context.Context) error {
 	if err := r.checkLibrary(ctx); err != nil {
 		return err
 	}
-	_, _, err := r.lm.ValidateModel(ctx, r.cfg.Model, r.cfg.Reasoning, r.cfg.ReasoningExplicit)
-	return err
+	_, reasoning, err := r.lm.ValidateModel(ctx, r.cfg.Model, r.cfg.Reasoning, r.cfg.ReasoningExplicit)
+	if err != nil {
+		return err
+	}
+	// A restarted LM Studio can offer the same model with other reasoning options.
+	r.reasoning = reasoning
+	return nil
 }
 
 func (r *runner) checkLibrary(ctx context.Context) error {

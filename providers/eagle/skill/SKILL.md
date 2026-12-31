@@ -18,5 +18,6 @@ Both services run locally without API keys by default; optional tokens come from
 - Keep `--reasoning off` (default) and sequential execution for fast, stable bulk captioning; test a pilot with `--limit 30`
 - Leave a long run alone during an outage, because it waits for Eagle and LM Studio and tries failed items again
 - Expect a run to stop after 5 consecutive service failures
-- When `stopped_early` is true, read `stop_reason`, fix that cause, then rerun
+- When `stopped_early` is true, read `stop_reason` and `stop_detail`, fix that cause, then rerun
+- Start one run at a time, and do not edit the same items in Eagle during a run
 - Rerun the exact same command to resume after any interruption or failure; tagged items are skipped automatically

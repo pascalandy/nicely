@@ -242,6 +242,10 @@ func (s *Server) handleItemUpdate(w http.ResponseWriter, r *http.Request) {
 		delete(s.LoseTagOnce, req.ID)
 		rec.Item.Tags = rec.Item.Tags[:len(rec.Item.Tags)-1]
 	}
+	if damage := s.DamageOnce[req.ID]; damage != nil {
+		delete(s.DamageOnce, req.ID)
+		damage(&rec.Item)
+	}
 	s.mu.Unlock()
 	if dropResp {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"status": "error", "message": "response lost after commit"})

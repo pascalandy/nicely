@@ -21,15 +21,30 @@ func loadImageWithRetries(
 	})
 }
 
-func inferWithRetries(ctx context.Context, lm LMAPI, req client.ChatRequest, reqTimeout time.Duration, retries int, backoff time.Duration) (client.ChatResult, error) {
-	return retryCall(ctx, retries, backoff, isRetryableInferErr, func() (client.ChatResult, error) {
+// requestBudget bounds the inference requests one run spends on one item.
+func (r *runner) requestBudget() int {
+	return max(r.cfg.ItemAttempts, r.cfg.Retries+1)
+}
+
+func (r *runner) infer(ctx context.Context, w *work, dataURL string) (client.ChatResult, error) {
+	retries := min(r.cfg.Retries, r.requestBudget()-w.requests-1)
+	return retryCall(ctx, retries, r.backoff, isRetryableInferErr, func() (client.ChatResult, error) {
+		w.requests++
 		callCtx := ctx
 		cancel := func() {}
-		if reqTimeout > 0 {
-			callCtx, cancel = context.WithTimeout(ctx, reqTimeout)
+		if r.cfg.RequestTimeout > 0 {
+			callCtx, cancel = context.WithTimeout(ctx, r.cfg.RequestTimeout)
 		}
 		defer cancel()
-		return lm.DescribeImage(callCtx, req)
+		return r.lm.DescribeImage(callCtx, client.ChatRequest{
+			Model:           r.cfg.Model,
+			SystemPrompt:    r.prompt,
+			UserPrompt:      DefaultUserMessage,
+			DataURL:         dataURL,
+			Reasoning:       r.reasoning,
+			Temperature:     r.cfg.Temperature,
+			MaxOutputTokens: r.cfg.MaxTokens,
+		})
 	})
 }
 

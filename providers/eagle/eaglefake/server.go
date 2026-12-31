@@ -71,6 +71,8 @@ type Server struct {
 	RejectLM    int
 	// LoseTagOnce acknowledges an update but saves the item without its last tag.
 	LoseTagOnce map[string]bool
+	// DamageOnce acknowledges an update, then changes what was really saved.
+	DamageOnce map[string]func(*client.EagleItem)
 }
 
 // New creates a running pair of Eagle V2 and LM Studio V1 fake HTTP servers.
@@ -89,6 +91,7 @@ func New(libraryPath string) *Server {
 		HangEagle:              map[string]time.Duration{},
 		MalformedItemGet:       map[string]string{},
 		LoseTagOnce:            map[string]bool{},
+		DamageOnce:             map[string]func(*client.EagleItem){},
 		Models: []client.LMModel{{
 			Key:              "qwen/qwen4-35b-a3b",
 			MaxContextLength: 262144,
@@ -181,6 +184,7 @@ func (s *Server) ClearFaults() {
 	s.RejectEagle = 0
 	s.RejectLM = 0
 	s.LoseTagOnce = map[string]bool{}
+	s.DamageOnce = map[string]func(*client.EagleItem){}
 	s.OnChatStart = nil
 	s.OnBeforeUpdate = nil
 }

@@ -63,12 +63,17 @@ ncly eagle describe --folder <name-or-id-or-path> --tag <tag> --model <model> [f
 - By default, items with a non-empty `annotation` and no marker tag stay untouched and are reported separately in `already_described`.
 - `--replace-existing` replaces existing descriptions on untagged items without keeping a local backup.
   Because replacement overwrites existing text, non-interactive runs require `--force` and interactive runs ask for confirmation (`CONFIRMATION_REQUIRED`, exit 2).
+- Before every update attempt, `describe` checks that Eagle still serves the planned library, because two libraries can hold the same item ID.
 - Before every update attempt, including retries, `describe` re-reads the item via `POST /api/v2/item/get` and validates its ID and `tags` array.
   If `annotation` changed since scanning, or became non-empty in default mode, the item is counted as `concurrent_edit` and stays untouched.
 - `describe` merges `--tag` into the fresh `tags` array and writes `annotation` and `tags` in one `POST /api/v2/item/update` call.
   Every existing tag is preserved, and no other tag is added.
-- After each update, `describe` reads the item back and requires `--tag`.
-  When Eagle saved the generated text without the tag, `describe` writes the tag again instead of counting a `concurrent_edit`.
+- After each update, `describe` reads the item back and requires the description, `--tag`, and every earlier tag.
+  When Eagle kept only a part, `describe` writes the item again instead of counting a `concurrent_edit`.
+- Eagle offers no conditional update, so an edit made between the last read and the update is lost.
+  Edit other items during a run, and start one run at a time.
+- When Eagle keeps the text without the tag and the run then ends, a later run reports the item in `already_described`.
+  A run with `--replace-existing` describes it again.
 - Failed, skipped, deleted, unsupported, or interrupted items are never tagged.
 
 ### Prompt, inference, and recovery

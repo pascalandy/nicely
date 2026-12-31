@@ -18,9 +18,11 @@ These rules of [`ncly eagle describe`](../spec.md#ncly-eagle-describe) cover the
   The wait starts at `--recovery-wait` (default `30s`) and doubles up to 5 minutes; each failed check counts as one more consecutive failure.
   With the defaults, a run waits 30s, 1m, 2m, and 4m before it stops. A successful item resets the count.
 - `--item-attempts` (default `5`) bounds how often one run tries an item. Failed items are tried again after the others.
+  All attempts share one budget of inference requests: the larger of `--item-attempts` and `--retries` plus one.
   A description that was generated but not saved is reused, without a new inference.
   An unreadable local image is not tried again. A pass that settles no item, with more failed items than `--max-consecutive-failures`, ends the attempts, because a setting is the likely cause.
 - A run that stops early reports `stop_reason`: `deadline`, `service_failures`, or `library_changed`.
+  `stop_detail` gives the last error of the service that did not come back.
 - `--limit` caps candidate items attempted per run for pilot runs.
 - The tag in Eagle is the only record of progress.
   A crash or a restart of the machine therefore loses at most the item in flight.
