@@ -12,6 +12,7 @@ import (
 
 func processRun(ctx context.Context, call provider.Call, c client, run *record.Run, id, folderName, tag, model, prompt string, replace bool, count counts, initialResults []itemResult, initialSkipped map[string]bool) contract.Outcome {
 	var err error
+	var firstProblem *contract.Problem
 	results := append([]itemResult{}, initialResults...)
 	for i, saved := range run.Record.Items {
 		if ctx.Err() != nil {
@@ -19,7 +20,11 @@ func processRun(ctx context.Context, call provider.Call, c client, run *record.R
 		}
 		current, readProblem := c.item(ctx, saved.Key)
 		if readProblem != nil {
-			return failed(readProblem, id)
+			if firstProblem == nil {
+				firstProblem = readProblem
+			}
+			results = append(results, itemResult{ID: saved.Key, Status: "failed"})
+			continue
 		}
 		annotationStep := &run.Record.Items[i].Steps[1]
 		if annotationStep.Status == record.StepUnknown {
@@ -69,7 +74,11 @@ func processRun(ctx context.Context, call provider.Call, c client, run *record.R
 			text, inferProblem := c.infer(ctx, current, model, prompt)
 			if inferProblem != nil {
 				_ = run.End(i, 0, record.StepFailed, *inferProblem, record.Failed)
-				return failed(inferProblem, id)
+				if firstProblem == nil {
+					firstProblem = inferProblem
+				}
+				results = append(results, itemResult{ID: saved.Key, Status: "failed"})
+				continue
 			}
 			sumModel := fingerprint(model)
 			sumPrompt := fingerprint(prompt)
@@ -110,5 +119,10 @@ func processRun(ctx context.Context, call provider.Call, c client, run *record.R
 		}
 		results = append(results, itemResult{ID: saved.Key, Status: "annotated", Annotation: ev.Text})
 	}
-	return contract.Outcome{Data: answer{RunID: id, Folder: folderName, IncludeDescendants: call.Flags["include-descendants"] == "true", Replace: replace, Counts: count, Items: results}}
+	o := contract.Outcome{Data: answer{RunID: id, Folder: folderName, IncludeDescendants: call.Flags["include-descendants"] == "true", Replace: replace, Counts: count, Items: results}}
+	if firstProblem != nil {
+		o.Errors = []contract.Problem{*firstProblem}
+		o.Effect = run.Effect()
+	}
+	return o
 }
