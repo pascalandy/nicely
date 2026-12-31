@@ -1,0 +1,113 @@
+package batch
+
+import (
+	"context"
+	"errors"
+	"time"
+
+	"github.com/pascalandy/nicely/providers/eagle/client"
+)
+
+func loadImageWithRetries(
+	ctx context.Context,
+	libraryPath string,
+	item client.EagleItem,
+	cfg Config,
+	thumbFn func(context.Context, string) (string, error),
+	backoff time.Duration,
+) (string, error) {
+	return retryCall(ctx, cfg.Retries, backoff, isRetryableEagleErr, func() (string, error) {
+		return client.LoadImageDataURL(ctx, libraryPath, item, cfg.ImageSource, cfg.MaxImageDim, thumbFn)
+	})
+}
+
+func inferWithRetries(ctx context.Context, lm LMAPI, req client.ChatRequest, reqTimeout time.Duration, retries int, backoff time.Duration) (client.ChatResult, error) {
+	return retryCall(ctx, retries, backoff, isRetryableInferErr, func() (client.ChatResult, error) {
+		callCtx := ctx
+		cancel := func() {}
+		if reqTimeout > 0 {
+			callCtx, cancel = context.WithTimeout(ctx, reqTimeout)
+		}
+		defer cancel()
+		return lm.DescribeImage(callCtx, req)
+	})
+}
+
+func retryCall[T any](ctx context.Context, retries int, backoff time.Duration, retryable func(error) bool, fn func() (T, error)) (T, error) {
+	var zero T
+	var lastErr error
+	for attempt := 0; attempt <= retries; attempt++ {
+		if errors.Is(ctx.Err(), context.Canceled) {
+			return zero, ctx.Err()
+		}
+		res, err := fn()
+		if err == nil {
+			return res, nil
+		}
+		if errors.Is(ctx.Err(), context.Canceled) {
+			return zero, ctx.Err()
+		}
+		lastErr = err
+		if ctx.Err() != nil || !retryable(err) || attempt == retries {
+			return zero, lastErr
+		}
+		if sErr := sleepWithContext(ctx, backoff*time.Duration(1<<attempt)); sErr != nil {
+			if errors.Is(sErr, context.DeadlineExceeded) {
+				return zero, lastErr
+			}
+			return zero, sErr
+		}
+	}
+	return zero, lastErr
+}
+
+func isServiceFailure(err error) bool {
+	var unreach *client.UnreachableError
+	if errors.As(err, &unreach) {
+		return true
+	}
+	var lmUnreach *client.LMUnreachableError
+	if errors.As(err, &lmUnreach) {
+		return true
+	}
+	var inf *client.InferenceError
+	if errors.As(err, &inf) {
+		return inf.Transient
+	}
+	var apiErr *client.APIError
+	return errors.As(err, &apiErr) && apiErr.Transient
+}
+
+func isRetryableInferErr(err error) bool {
+	var inf *client.InferenceError
+	if errors.As(err, &inf) {
+		return inf.Transient
+	}
+	var lmUnreach *client.LMUnreachableError
+	return errors.As(err, &lmUnreach) && lmUnreach.Transient
+}
+
+func isRetryableLMErr(err error) bool {
+	var lmUnreach *client.LMUnreachableError
+	return errors.As(err, &lmUnreach) && lmUnreach.Transient
+}
+
+func isRetryableEagleErr(err error) bool {
+	var apiErr *client.APIError
+	if errors.As(err, &apiErr) {
+		return apiErr.Transient
+	}
+	var unreach *client.UnreachableError
+	return errors.As(err, &unreach) && unreach.Transient
+}
+
+func sleepWithContext(ctx context.Context, d time.Duration) error {
+	timer := time.NewTimer(d)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-timer.C:
+		return nil
+	}
+}
