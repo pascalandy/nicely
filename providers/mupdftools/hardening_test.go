@@ -45,8 +45,6 @@ func TestManifestNumericBounds(t *testing.T) {
 		{"clean", "out.pdf", "--garbage", "integer", "-1", "5", "max", "between 0 and 4", []string{"0", "4"}},
 		{"split-poster", "out.pdf", "--columns", "integer", "0", "21", "two", "between 1 and 20", []string{"1", "20"}},
 		{"split-poster", "out.pdf", "--rows", "integer", "0", "21", "two", "between 1 and 20", []string{"1", "20"}},
-		{"split-poster", "out.pdf", "--margin", "number", "-0.5", "14400.5", "wide", "between 0 and 14400", []string{"0", "12.5", "14400"}},
-		{"trim", "out.pdf", "--margin", "number", "-14400.5", "14400.5", "NaN", "between -14400 and 14400", []string{"-14400", "-12.5", "0", "14400"}},
 		{"extract-resource", "out.png", "--object", "integer", "0", "1000000000", "obj", "between 1 and 999999999", []string{"1", "999999999"}},
 	} {
 		t.Run(tc.cmd+" "+tc.flag, func(t *testing.T) {

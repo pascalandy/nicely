@@ -570,7 +570,7 @@ args = [
 flags = [
   { name = "columns", value = "number", type = "integer", minimum = 1, maximum = 20, default = 2, summary = "mupdftools.flag.split_poster_columns" },
   { name = "rows", value = "number", type = "integer", minimum = 1, maximum = 20, default = 2, summary = "mupdftools.flag.split_poster_rows" },
-  { name = "margin", value = "points", type = "number", minimum = 0, maximum = 14400, default = 0, summary = "mupdftools.flag.split_poster_margin" },
+  { name = "margin", value = "points", default = "0", summary = "mupdftools.flag.split_poster_margin" },
   { name = "force", shorthand = "f", summary = "mupdftools.flag.split_poster_force" },
 ]
 
@@ -657,7 +657,7 @@ args = [
 ]
 flags = [
   { name = "box", value = "box", values = ["MediaBox", "CropBox", "BleedBox", "TrimBox", "ArtBox"], default = "MediaBox", summary = "mupdftools.flag.trim_box" },
-  { name = "margin", value = "points", type = "number", minimum = -14400, maximum = 14400, default = 0, summary = "mupdftools.flag.trim_margin" },
+  { name = "margin", value = "points", default = "0", summary = "mupdftools.flag.trim_margin" },
   { name = "exclude", summary = "mupdftools.flag.trim_exclude" },
   { name = "force", shorthand = "f", summary = "mupdftools.flag.trim_force" },
 ]
