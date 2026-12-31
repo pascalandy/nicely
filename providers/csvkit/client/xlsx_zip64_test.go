@@ -29,6 +29,12 @@ func TestZIP64Directory(t *testing.T) {
 	le := binary.LittleEndian
 	old := len(raw) - 22
 	cd := int(le.Uint32(raw[old+16:]))
+	// Repacking an entry can retain version 4.5 with a 32-bit descriptor.
+	le.PutUint16(raw[4:], 45)
+	le.PutUint16(raw[cd+6:], 45)
+	if n, err := verifyZIPStructure(raw); err != nil || n != 1 {
+		t.Fatalf("repacked ZIP32: %d %v", n, err)
+	}
 	data := bytes.Clone(raw[:cd-8])
 	data = le.AppendUint64(data, uint64(le.Uint32(raw[cd-8:])))
 	data = le.AppendUint64(data, uint64(le.Uint32(raw[cd-4:])))

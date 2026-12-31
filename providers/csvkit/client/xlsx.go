@@ -3,6 +3,7 @@ package client
 import (
 	"archive/zip"
 	"bytes"
+	"cmp"
 	"encoding/binary"
 	"hash/crc32"
 	"io"
@@ -86,8 +87,14 @@ func verifyZIPStructure(data []byte) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	spans := make([]zipSpan, 0, dir.count)
-	pos, cdEnd, count := dir.start, dir.end, 0
+	type entry struct {
+		offset, compressed, plain uint64
+		flags, method             uint16
+		crc                       uint32
+		name                      []byte
+	}
+	entries := make([]entry, 0, dir.count)
+	pos, cdEnd := dir.start, dir.end
 	for pos < cdEnd {
 		if pos+46 > cdEnd || binary.LittleEndian.Uint32(data[pos:]) != zipCDSig {
 			return 0, fs.ErrInvalid
@@ -113,35 +120,27 @@ func verifyZIPStructure(data []byte) (int, error) {
 			return 0, err
 		}
 		pos += 46 + nameLen + extraLen + commentLen
-		count++
-		span, err := verifyLocalHeader(data, uint64(dir.start), offset, cdFlags, cdMethod, cdCRC, compressed, plain, cdName)
-		if err != nil {
-			return 0, err
-		}
-		spans = append(spans, span)
+		entries = append(entries, entry{offset, compressed, plain, cdFlags, cdMethod, cdCRC, cdName})
 	}
-	if count != dir.count || pos != cdEnd {
+	if len(entries) != dir.count || pos != cdEnd {
 		return 0, fs.ErrInvalid
 	}
-	slices.SortFunc(spans, func(a, b zipSpan) int {
-		if a.start < b.start {
-			return -1
+	// A descriptor cannot extend into the next local header. Central entries
+	// need not follow the physical order of members.
+	slices.SortFunc(entries, func(a, b entry) int { return cmp.Compare(a.offset, b.offset) })
+	limit := uint64(dir.start)
+	for i := len(entries) - 1; i >= 0; i-- {
+		e := entries[i]
+		if _, err := verifyLocalHeader(data, limit, e.offset, e.flags, e.method, e.crc, e.compressed, e.plain, e.name); err != nil {
+			return 0, err
 		}
-		if a.start > b.start {
-			return 1
-		}
-		return 0
-	})
-	for i := 1; i < len(spans); i++ {
-		if spans[i-1].end > spans[i].start {
-			return 0, fs.ErrInvalid
-		}
+		limit = e.offset
 	}
 	return dir.count, nil
 }
 
-func verifyLocalHeader(data []byte, cdOffset, base uint64, cdFlags, cdMethod uint16, cdCRC uint32, cdComp, cdUncomp uint64, cdName []byte) (zipSpan, error) {
-	if base > cdOffset || cdOffset-base < 30 || binary.LittleEndian.Uint32(data[base:]) != zipLocalSig {
+func verifyLocalHeader(data []byte, limit, base uint64, cdFlags, cdMethod uint16, cdCRC uint32, cdComp, cdUncomp uint64, cdName []byte) (zipSpan, error) {
+	if base > limit || limit-base < 30 || binary.LittleEndian.Uint32(data[base:]) != zipLocalSig {
 		return zipSpan{}, fs.ErrInvalid
 	}
 	lhFlags := binary.LittleEndian.Uint16(data[base+6:])
@@ -152,14 +151,14 @@ func verifyLocalHeader(data []byte, cdOffset, base uint64, cdFlags, cdMethod uin
 	lhNameLen := uint64(binary.LittleEndian.Uint16(data[base+26:]))
 	lhExtraLen := uint64(binary.LittleEndian.Uint16(data[base+28:]))
 	dataStart := base + 30 + lhNameLen + lhExtraLen
-	if dataStart > cdOffset {
+	if dataStart > limit {
 		return zipSpan{}, fs.ErrInvalid
 	}
 	lhName := data[base+30 : base+30+lhNameLen]
 	if !bytes.Equal(lhName, cdName) || lhMethod != cdMethod || lhFlags != cdFlags {
 		return zipSpan{}, fs.ErrInvalid
 	}
-	if cdComp > cdOffset-dataStart {
+	if cdComp > limit-dataStart {
 		return zipSpan{}, fs.ErrInvalid
 	}
 	dataEnd := dataStart + cdComp
@@ -180,11 +179,7 @@ func verifyLocalHeader(data []byte, cdOffset, base uint64, cdFlags, cdMethod uin
 	if (lhCRC != 0 && lhCRC != cdCRC) || (lhComp != 0 && lhComp != cdComp) || (lhUncomp != 0 && lhUncomp != cdUncomp) {
 		return zipSpan{}, fs.ErrInvalid
 	}
-	// libarchive streams ZIP64 entries with zero local sizes and version 4.5.
-	if lhComp == 0 && lhUncomp == 0 && binary.LittleEndian.Uint16(data[base+4:]) == 45 {
-		wide = true
-	}
-	descriptor := data[dataEnd:cdOffset]
+	descriptor := data[dataEnd:limit]
 	if len(descriptor) >= 4 && binary.LittleEndian.Uint32(descriptor) == zipDataSig {
 		if n := descriptorLength(descriptor[4:], wide, cdCRC, cdComp, cdUncomp); n != 0 {
 			return zipSpan{base, dataEnd + 4 + n}, nil
@@ -202,10 +197,12 @@ func descriptorLength(data []byte, wide bool, crc uint32, compressed, plain uint
 	if len(data) < 12 || le.Uint32(data) != crc {
 		return 0
 	}
+	// With deferred sizes a ZIP 4.5 writer may use either width. Match
+	// the actual sizes, requiring 64 bits only for explicit ZIP64 markers.
+	if len(data) >= 20 && le.Uint64(data[4:]) == compressed && le.Uint64(data[12:]) == plain {
+		return 20
+	}
 	if wide {
-		if len(data) >= 20 && le.Uint64(data[4:]) == compressed && le.Uint64(data[12:]) == plain {
-			return 20
-		}
 		return 0
 	}
 	if uint64(le.Uint32(data[4:])) == compressed && uint64(le.Uint32(data[8:])) == plain {
