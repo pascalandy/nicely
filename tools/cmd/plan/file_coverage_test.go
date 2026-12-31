@@ -78,6 +78,7 @@ func TestFileCoverage(t *testing.T) {
 	check("input", missingInputs)
 	check("writer", missingWritersAM)
 	check("writer", missingWritersNZ)
+	check("writer", remoteWriters)
 	for path, reason := range gaps {
 		t.Errorf("missing %s case for %s", reason, path)
 	}

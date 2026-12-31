@@ -1,0 +1,103 @@
+format_version = 1
+contract_version = 1
+domain = "eagle"
+
+[[commands]]
+path = "eagle"
+summary = "eagle.summary"
+
+[[commands]]
+path = "eagle describe"
+summary = "eagle.describe.summary"
+effects = { user_writes = true, network = true, paid = false }
+modes = { dry_run = true, recorded = true }
+
+[[commands.flags]]
+name = "folder"
+value = "name"
+summary = "eagle.describe.folder"
+required = true
+
+[[commands.flags]]
+name = "tag"
+value = "name"
+summary = "eagle.describe.tag"
+required = true
+
+[[commands.flags]]
+name = "include-descendants"
+summary = "eagle.describe.include_descendants"
+
+[[commands.flags]]
+name = "eagle-url"
+value = "url"
+summary = "eagle.describe.eagle_url"
+default = "http://localhost:41595/api/v2"
+
+[[commands.flags]]
+name = "lmstudio-url"
+value = "url"
+summary = "eagle.describe.lmstudio_url"
+default = "http://localhost:1234/v1"
+
+[[commands.flags]]
+name = "model"
+value = "id"
+summary = "eagle.describe.model"
+default = "qwen/qwen4-35b-a3b"
+
+[[commands.flags]]
+name = "prompt"
+value = "text"
+summary = "eagle.describe.prompt"
+
+[[commands.flags]]
+name = "prompt-file"
+value = "file"
+summary = "eagle.describe.prompt_file"
+
+[[commands.flags]]
+name = "replace"
+summary = "eagle.describe.replace"
+
+[[commands.flags]]
+name = "timeout"
+value = "duration"
+summary = "eagle.describe.timeout"
+default = "24h"
+
+[commands.result.schema]
+type = "object"
+required = ["run_id", "folder", "include_descendants", "replace", "counts", "items"]
+properties = { run_id = { type = "string" }, folder = { type = "string" }, include_descendants = { type = "boolean" }, replace = { type = "boolean" }, counts = { type = "object" }, items = { type = "array" } }
+
+[commands.result.dry_run_schema]
+type = "object"
+required = ["dry_run", "folder", "include_descendants", "replace", "counts", "plan", "pending_checks"]
+
+[commands.result.dry_run_schema.properties]
+dry_run = { const = true }
+folder = { type = "string" }
+include_descendants = { type = "boolean" }
+replace = { type = "boolean" }
+counts = { type = "object" }
+plan = { type = "array" }
+pending_checks = { type = "array" }
+
+[[errors]]
+code = "EAGLE_FOLDER_AMBIGUOUS"
+exit = 2
+commands = ["eagle describe"]
+modes = ["run", "dry_run"]
+
+[[errors]]
+code = "EAGLE_HTTP_FAILED"
+exit = 1
+commands = ["eagle describe"]
+modes = ["run", "dry_run"]
+
+[[errors]]
+code = "EAGLE_RESUME_UNSAFE"
+exit = 1
+commands = ["eagle describe"]
+modes = ["run", "dry_run"]

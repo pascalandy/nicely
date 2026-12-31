@@ -53,6 +53,7 @@ func TestProviderPrograms(t *testing.T) {
 	// These providers predate proof inventories or still need approved helper versions.
 	baseline := map[string]string{
 		"agent inventory lacks codex":         "original agent provider, outside distillation",
+		"eagle missing inventory.toml":        "HTTP provider, outside CLI distillation",
 		"skill missing inventory.toml":        "bundled skill provider, outside distillation",
 		"transcript inventory lacks uv":       "original transcript provider, outside distillation",
 		"transcript inventory lacks python3":  "original transcript interpreter, outside distillation",

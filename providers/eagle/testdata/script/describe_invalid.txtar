@@ -1,0 +1,3 @@
+# The provider rejects a missing folder before contacting Eagle or LM Studio.
+exits 2 ncly eagle describe --tag gen-description --json
+stderr '"code":"USAGE_INVALID"'

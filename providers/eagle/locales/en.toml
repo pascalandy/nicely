@@ -1,0 +1,59 @@
+["eagle.summary"]
+description = "Summary of the Eagle domain in `ncly --help`."
+other = "Describe images in Eagle with local LM Studio"
+
+["eagle.describe.summary"]
+description = "Summary of `ncly eagle describe`."
+other = "Describe unannotated items in an Eagle folder"
+
+["eagle.describe.folder"]
+description = "Help for the required --folder flag."
+other = "Exact Eagle folder name to select"
+
+["eagle.describe.tag"]
+description = "Help for the required --tag flag."
+other = "Tag to add after a verified description"
+
+["eagle.describe.include_descendants"]
+description = "Help for --include-descendants."
+other = "Include child folders recursively"
+
+["eagle.describe.eagle_url"]
+description = "Help for --eagle-url, the Eagle API V2 base URL."
+other = "Eagle API V2 base URL"
+
+["eagle.describe.lmstudio_url"]
+description = "Help for --lmstudio-url, the LM Studio OpenAI-compatible base URL."
+other = "LM Studio OpenAI-compatible base URL"
+
+["eagle.describe.model"]
+description = "Help for --model, the local LM Studio model identifier."
+other = "LM Studio model identifier"
+
+["eagle.describe.prompt"]
+description = "Help for --prompt, the image description instruction."
+other = "Instruction sent with each image"
+
+["eagle.describe.prompt_file"]
+description = "Help for --prompt-file, the image description instruction file."
+other = "Read the instruction from a file"
+
+["eagle.describe.replace"]
+description = "Help for --replace."
+other = "Replace existing descriptions that do not have the requested tag"
+
+["eagle.describe.timeout"]
+description = "Help for --timeout, the per-request and overall context limit."
+other = "Stop the batch after this duration, 24h by default"
+
+["eagle.describe.run_id"]
+description = "Help for --run-id, the durable Eagle run identifier."
+other = "Resume or inspect this recorded batch"
+
+["eagle.describe.dry_run"]
+description = "Help for --dry-run."
+other = "Resolve the folder and show counts without inference or writes"
+
+["eagle.describe.json"]
+description = "Help for --json."
+other = "Print the answer as JSON"

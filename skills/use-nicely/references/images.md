@@ -7,6 +7,7 @@
 | `cwebp` | Encode WebP, estimate size, measure distortion, inspect blocks and dump YUV planes. |
 | `darktablecli` | Export DNG, TIFF, JPEG, or PNG photos to JPEG or PNG with optional XMP edits, size limits, and a color profile. |
 | `deface` | Blur, black out, pixelate or replace faces in PNG or MP4. Copy without masking, draw scores or keep audio or EXIF. Review before sharing. |
+| `eagle` | Describe images in an Eagle folder with a local LM Studio vision model. |
 | `exiftool` | Read, change, or remove the location, date, and other metadata of photos and videos. Geotag photos. |
 | `gifsicle` | Make a GIF smaller. Resize, crop, or rotate a GIF. Change its speed, loop, or colors. Join GIFs or extract, add, or remove frames. |
 | `gifski` | Make a high-quality animated GIF from a video, screen recording, or PNG frames. |
