@@ -110,7 +110,7 @@ func TestConsecutiveFailureStopLimitThinkAndEnvTokens(t *testing.T) {
 		Path: "eagle describe",
 		Flags: map[string]string{
 			"folder": "Guarded", "tag": "ai-described", "model": "qwen/qwen4-35b-a3b",
-			"retries": "0", "max-consecutive-failures": "2",
+			"retries": "0", "max-consecutive-failures": "2", "recovery-wait": "1ms",
 			"eagle-url": srv.EagleServer.URL, "lm-url": srv.LMServer.URL,
 		},
 		JSON: true, Printer: printer,

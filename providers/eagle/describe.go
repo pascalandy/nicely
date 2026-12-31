@@ -90,6 +90,14 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 	if prob != nil {
 		return contract.Outcome{Errors: []contract.Problem{*prob}}
 	}
+	itemAttempts, _, prob := parseIntFlag(call, "item-attempts", 5, 1, 10)
+	if prob != nil {
+		return contract.Outcome{Errors: []contract.Problem{*prob}}
+	}
+	recoveryWait, _, prob := parseDurationFlag(call, "recovery-wait", "30s")
+	if prob != nil {
+		return contract.Outcome{Errors: []contract.Problem{*prob}}
+	}
 	reqTimeout, _, prob := parseDurationFlag(call, "request-timeout", "120s")
 	if prob != nil {
 		return contract.Outcome{Errors: []contract.Problem{*prob}}
@@ -121,6 +129,8 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 		Retries:                retries,
 		Limit:                  limitItems,
 		MaxConsecutiveFailures: maxConsec,
+		RecoveryWait:           recoveryWait,
+		ItemAttempts:           itemAttempts,
 	}
 
 	eagleClient, lmClient := newClients(eagleURL, lmURL, reqTimeout)
@@ -189,8 +199,11 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 		}))
 		if res.StoppedEarly {
 			key := "eagle.text.describe_stopped_early"
-			if res.StopReason == "deadline" {
+			switch res.StopReason {
+			case "deadline":
 				key = "eagle.text.describe_stopped_deadline"
+			case "library_changed":
+				key = "eagle.text.describe_stopped_library"
 			}
 			provider.PrintLine(call, call.Printer.N(key, res.Counts.Remaining))
 		}

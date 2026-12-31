@@ -33,7 +33,7 @@ func TestContentFailuresDoNotBlockResumePastBadItems(t *testing.T) {
 		Path: "eagle describe",
 		Flags: map[string]string{
 			"folder": "Trunc", "tag": "ai-described", "model": "qwen/qwen4-35b-a3b",
-			"retries": "0", "max-consecutive-failures": "5",
+			"retries": "0", "max-consecutive-failures": "5", "item-attempts": "1",
 			"eagle-url": srv.EagleServer.URL, "lm-url": srv.LMServer.URL,
 		},
 		JSON: true, Printer: printer,
@@ -67,7 +67,7 @@ func TestHungThumbnailLookupTriggersEarlyStopAndHumanDetail(t *testing.T) {
 		Path: "eagle describe",
 		Flags: map[string]string{
 			"folder": "HungThumb", "tag": "ai-described", "model": "qwen/qwen4-35b-a3b",
-			"request-timeout": "60ms", "retries": "0", "max-consecutive-failures": "2",
+			"request-timeout": "60ms", "retries": "0", "max-consecutive-failures": "2", "recovery-wait": "1ms",
 			"eagle-url": srv.EagleServer.URL, "lm-url": srv.LMServer.URL,
 		},
 		Stdout: &stdout, Stderr: &stderr, Printer: printer,

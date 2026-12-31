@@ -66,6 +66,11 @@ type Server struct {
 	ChatCalls              []ChatCall
 	UpdateCalls            int
 	LastGetFieldsBugHit    bool
+	// RejectEagle and RejectLM make the next N requests to a service return 503.
+	RejectEagle int
+	RejectLM    int
+	// LoseTagOnce acknowledges an update but saves the item without its last tag.
+	LoseTagOnce map[string]bool
 }
 
 // New creates a running pair of Eagle V2 and LM Studio V1 fake HTTP servers.
@@ -83,6 +88,7 @@ func New(libraryPath string) *Server {
 		DropUpdateResponseOnce: map[string]bool{},
 		HangEagle:              map[string]time.Duration{},
 		MalformedItemGet:       map[string]string{},
+		LoseTagOnce:            map[string]bool{},
 		Models: []client.LMModel{{
 			Key:              "qwen/qwen4-35b-a3b",
 			MaxContextLength: 262144,
@@ -172,8 +178,32 @@ func (s *Server) ClearFaults() {
 	s.HangLMModels = 0
 	s.FailThumbStatus = 0
 	s.MalformedItemGet = map[string]string{}
+	s.RejectEagle = 0
+	s.RejectLM = 0
+	s.LoseTagOnce = map[string]bool{}
 	s.OnChatStart = nil
 	s.OnBeforeUpdate = nil
+}
+
+// Update applies fn to the server state under its mutex, for faults that start mid-run.
+func (s *Server) Update(fn func(*Server)) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	fn(s)
+}
+
+// rejected consumes one injected outage response, if any is left.
+func (s *Server) rejected(left *int, w http.ResponseWriter) bool {
+	s.mu.Lock()
+	down := *left > 0
+	if down {
+		*left--
+	}
+	s.mu.Unlock()
+	if down {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"status": "error", "message": "service restarting"})
+	}
+	return down
 }
 
 // SnapshotItem returns a copy of one item record for assertions.

@@ -1,0 +1,17 @@
+# End-to-end proof that one run survives an LM Studio outage and an Eagle outage
+# without a rerun, and that a lasting outage stops it with the rest untouched.
+env LANG= LC_ALL= LC_MESSAGES= NCLY_LANG=
+onlyncly eagle-external
+eaglefake outage
+
+exec ncly eagle describe --folder OutageBatch --tag ai-described --model qwen/qwen4-35b-a3b --request-timeout 300ms --retries 1 --recovery-wait 10ms --eagle-url $EAGLE_URL --lm-url $LM_URL
+stderr 'Service failure 1 of 5'
+stderr 'failed, will retry'
+stdout 'described=5'
+stdout 'failed=0'
+eaglecheck tags-eq O1 keep,ai-described
+eaglecheck tags-eq O2 keep,ai-described
+eaglecheck tags-eq O3 keep,ai-described
+eaglecheck tags-eq O4 keep,ai-described
+eaglecheck tags-eq O5 keep,ai-described
+eaglecheck updates 5

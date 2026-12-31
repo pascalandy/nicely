@@ -46,6 +46,10 @@ type Config struct {
 	RetryBackoff           time.Duration
 	Limit                  int
 	MaxConsecutiveFailures int
+	// RecoveryWait is the first pause after a service failure. It doubles each time.
+	RecoveryWait time.Duration
+	// ItemAttempts is how many times one run tries an item that keeps failing.
+	ItemAttempts int
 }
 
 // ResolvedFolderInfo summarizes the selected Eagle folder scope.
@@ -128,7 +132,7 @@ type RunResult struct {
 	ReplaceExisting bool               `json:"replace_existing"`
 	Interrupted     bool               `json:"interrupted"`
 	StoppedEarly    bool               `json:"stopped_early"`
-	StopReason      string             `json:"-"`
+	StopReason      string             `json:"stop_reason,omitempty"`
 	Counts          RunCounts          `json:"counts"`
 	Failures        []ItemFailure      `json:"failures"`
 }

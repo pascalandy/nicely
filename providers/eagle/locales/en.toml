@@ -104,6 +104,14 @@ other = "Maximum candidate items attempted in this run"
 description = "Summary of describe --max-consecutive-failures"
 other = "Stop the run after this many consecutive service failures"
 
+["eagle.describe.flag.recovery_wait"]
+description = "Summary of describe --recovery-wait"
+other = "First pause after a service failure; it doubles after each failed check, up to 5m"
+
+["eagle.describe.flag.item_attempts"]
+description = "Summary of describe --item-attempts"
+other = "Attempts per item in one run; failed items are tried again after the others"
+
 ["eagle.status.config_ok"]
 description = "Status check message when local URL configuration is valid"
 other = "Eagle URL {{.EagleURL}} and LM Studio URL {{.LMURL}} are valid; pass --live to probe both servers."
@@ -170,6 +178,11 @@ description = "Human output line when describe stops early because --timeout exp
 one = "Stopped early when --timeout expired; {{.Count}} item remains."
 other = "Stopped early when --timeout expired; {{.Count}} items remain."
 
+["eagle.text.describe_stopped_library"]
+description = "Human output line when describe stops early because Eagle opened another library"
+one = "Stopped early because Eagle opened another library; {{.Count}} item remains."
+other = "Stopped early because Eagle opened another library; {{.Count}} items remain."
+
 ["eagle.pending.eagle_write"]
 description = "Dry-run pending check noting Eagle writes happen only during execution"
 other = "Eagle item descriptions and tags are updated only during execution."
@@ -227,6 +240,14 @@ other = "[{{.Done}}/{{.Total}}] {{.Name}} ({{.ID}}): {{.Status}}"
 ["eagle.progress.line_failed"]
 description = "Stderr progress line printed after a failed item in human mode with stage and detail"
 other = "[{{.Done}}/{{.Total}}] {{.Name}} ({{.ID}}): {{.Status}} ({{.Stage}}: {{.Detail}})"
+
+["eagle.progress.recovering"]
+description = "Stderr line printed before waiting for Eagle or LM Studio to answer again. Attempt and Max count consecutive failures"
+other = "Service failure {{.Attempt}} of {{.Max}} ({{.Detail}}). Checking again in {{.Wait}}."
+
+["eagle.progress.status.deferred"]
+description = "Progress status when an item failed and will be tried again later in the same run"
+other = "failed, will retry"
 
 ["eagle.progress.status.described"]
 description = "Progress status when a blank item was described and tagged"

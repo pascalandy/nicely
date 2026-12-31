@@ -5,7 +5,7 @@ onlyncly eagle-external
 eaglefake faults
 
 # First run: B1 retries and succeeds, B2 times out, B3 fails permanently, B4 & B5 succeed.
-exits 1 ncly eagle describe --folder FaultBatch --tag ai-described --model qwen/qwen4-35b-a3b --request-timeout 80ms --retries 1 --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+exits 1 ncly eagle describe --folder FaultBatch --tag ai-described --model qwen/qwen4-35b-a3b --request-timeout 80ms --retries 1 --item-attempts 1 --recovery-wait 1ms --eagle-url $EAGLE_URL --lm-url $LM_URL --json
 ! stdout .
 answer stderr EAGLE_PARTIAL_FAILURE
 stderr '"described":3,'

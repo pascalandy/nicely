@@ -57,7 +57,7 @@ func TestHungEagleRequestTimesOutCleanly(t *testing.T) {
 		Path: "eagle describe",
 		Flags: map[string]string{
 			"folder": "Slow", "tag": "ai-described", "model": "qwen/qwen4-35b-a3b",
-			"request-timeout": "80ms", "retries": "0",
+			"request-timeout": "80ms", "retries": "0", "recovery-wait": "1ms",
 			"eagle-url": srv.EagleServer.URL, "lm-url": srv.LMServer.URL,
 		},
 		JSON: true, Printer: printer,
@@ -76,7 +76,7 @@ func TestHungEagleRequestTimesOutCleanly(t *testing.T) {
 		Path: "eagle describe",
 		Flags: map[string]string{
 			"folder": "Slow", "tag": "ai-described", "model": "qwen/qwen4-35b-a3b",
-			"request-timeout": "80ms", "retries": "0",
+			"request-timeout": "80ms", "retries": "0", "recovery-wait": "1ms",
 			"eagle-url": srv.EagleServer.URL, "lm-url": srv.LMServer.URL,
 		},
 		JSON: true, Printer: printer,

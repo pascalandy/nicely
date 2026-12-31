@@ -15,6 +15,9 @@ import (
 )
 
 func (s *Server) handleLM(w http.ResponseWriter, r *http.Request) {
+	if s.rejected(&s.RejectLM, w) {
+		return
+	}
 	s.mu.Lock()
 	wantToken := s.LMToken
 	s.mu.Unlock()

@@ -67,6 +67,8 @@ ncly eagle describe --folder <name-or-id-or-path> --tag <tag> --model <model> [f
   If `annotation` changed since scanning, or became non-empty in default mode, the item is counted as `concurrent_edit` and stays untouched.
 - `describe` merges `--tag` into the fresh `tags` array and writes `annotation` and `tags` in one `POST /api/v2/item/update` call.
   Every existing tag is preserved, and no other tag is added.
+- After each update, `describe` reads the item back and requires `--tag`.
+  When Eagle saved the generated text without the tag, `describe` writes the tag again instead of counting a `concurrent_edit`.
 - Failed, skipped, deleted, unsupported, or interrupted items are never tagged.
 
 ### Prompt, inference, and resilience
@@ -81,9 +83,18 @@ ncly eagle describe --folder <name-or-id-or-path> --tag <tag> --model <model> [f
   Non-stdlib formats (HEIC, RAW, PSD, TIFF, SVG) fall back to Eagle's local thumbnail preview in `auto` mode.
 - Stray `<think>...</think>` blocks are stripped; unclosed reasoning blocks, empty replies, or outputs hitting `--max-tokens` fail the item without writing.
 - Every Eagle and LM Studio HTTP call uses `--request-timeout` (default `120s`) and retries transient transport, 429, or 5xx errors up to `--retries` times (default `2`).
-- `--max-consecutive-failures` (default `5`) counts consecutive service failures (transport, auth, thumbnail lookup, 429, or 5xx) only.
+- `--max-consecutive-failures` (default `5`) counts consecutive service failures (transport, auth, thumbnail lookup, 429, 5xx, or a changed library) only.
   Per-item image or model content failures never block a resume.
+- After a service failure, `describe` waits, then checks that Eagle serves the planned library and that LM Studio still offers the model.
+  The wait starts at `--recovery-wait` (default `30s`) and doubles up to 5 minutes; each failed check counts as one more consecutive failure.
+  With the defaults, a run waits 30s, 1m, 2m, and 4m before it stops. A successful item resets the count.
+- `--item-attempts` (default `5`) bounds how often one run tries an item. Failed items are tried again after the others.
+  A description that was generated but not saved is reused, without a new inference.
+  An unreadable local image is not tried again. A pass that settles no item, with more failed items than `--max-consecutive-failures`, ends the attempts, because a setting is the likely cause.
+- A run that stops early reports `stop_reason`: `deadline`, `service_failures`, or `library_changed`.
 - `--limit` caps candidate items attempted per run for pilot runs.
+- The tag in Eagle is the only record of progress.
+  A crash or a restart of the machine therefore loses at most the item in flight.
 - `SIGINT` or `SIGTERM` stops cleanly after aborting the in-flight request; rerunning the same command resumes from untagged items.
 - `--dry-run` resolves the folder, inspects LM Studio capabilities, counts every disposition, and performs zero inference or writes.
 
@@ -108,6 +119,8 @@ ncly eagle describe --folder <name-or-id-or-path> --tag <tag> --model <model> [f
 | `--retries` | integer | `2` | Retries per item for transient errors (`0` to `5`) |
 | `--limit` | integer | none | Maximum candidate items attempted in this run (`1` to `100000`) |
 | `--max-consecutive-failures` | integer | `5` | Consecutive service failures before early stop (`1` to `100`) |
+| `--recovery-wait` | duration | `30s` | First pause after a service failure; doubles up to 5 minutes |
+| `--item-attempts` | integer | `5` | Attempts per item in one run (`1` to `10`) |
 | `--timeout` | duration | none | Optional overall wall-clock deadline for the batch |
 | `--eagle-url` | string | `http://127.0.0.1:41595` | Eagle 4 base URL |
 | `--lm-url` | string | `http://127.0.0.1:1234` | LM Studio base URL |

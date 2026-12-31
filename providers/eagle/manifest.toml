@@ -149,6 +149,8 @@ flags = [
   { name = "retries", value = "count", type = "integer", minimum = 0, maximum = 5, default = 2, summary = "eagle.describe.flag.retries" },
   { name = "limit", value = "count", type = "integer", minimum = 1, maximum = 100000, summary = "eagle.describe.flag.limit" },
   { name = "max-consecutive-failures", value = "count", type = "integer", minimum = 1, maximum = 100, default = 5, summary = "eagle.describe.flag.max_consecutive_failures" },
+  { name = "recovery-wait", value = "duration", default = "30s", summary = "eagle.describe.flag.recovery_wait" },
+  { name = "item-attempts", value = "count", type = "integer", minimum = 1, maximum = 10, default = 5, summary = "eagle.describe.flag.item_attempts" },
   { name = "timeout", value = "duration", summary = "eagle.flag.timeout" },
   { name = "eagle-url", value = "text", default = "http://127.0.0.1:41595", summary = "eagle.flag.eagle_url" },
   { name = "lm-url", value = "text", default = "http://127.0.0.1:1234", summary = "eagle.flag.lm_url" },
@@ -169,6 +171,7 @@ reasoning = { type = "string" }
 replace_existing = { type = "boolean" }
 interrupted = { type = "boolean" }
 stopped_early = { type = "boolean" }
+stop_reason = { enum = ["deadline", "service_failures", "library_changed"] }
 counts = { "$ref" = "#/$defs/counts" }
 failures = { type = "array", items = { "$ref" = "#/$defs/failure" } }
 

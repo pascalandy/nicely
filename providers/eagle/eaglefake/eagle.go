@@ -13,6 +13,9 @@ import (
 )
 
 func (s *Server) handleEagle(w http.ResponseWriter, r *http.Request) {
+	if s.rejected(&s.RejectEagle, w) {
+		return
+	}
 	s.mu.Lock()
 	wantToken := s.EagleToken
 	hang := s.HangEagle[r.URL.Path]
@@ -38,9 +41,12 @@ func (s *Server) handleEagle(w http.ResponseWriter, r *http.Request) {
 			"data":   map[string]any{"version": "4.0.0", "buildVersion": "20260401", "platform": "darwin"},
 		})
 	case "/api/v2/library/info":
+		s.mu.Lock()
+		path := s.LibraryPath
+		s.mu.Unlock()
 		writeJSON(w, http.StatusOK, map[string]any{
 			"status": "success",
-			"data":   map[string]any{"name": "demo.library", "path": s.LibraryPath},
+			"data":   map[string]any{"name": "demo.library", "path": path},
 		})
 	case "/api/v2/folder/get":
 		s.handleFolderGet(w, r)
@@ -232,6 +238,10 @@ func (s *Server) handleItemUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 	updated := rec.Item
 	updated.Tags = slices.Clone(rec.Item.Tags)
+	if s.LoseTagOnce[req.ID] && len(rec.Item.Tags) > 0 {
+		delete(s.LoseTagOnce, req.ID)
+		rec.Item.Tags = rec.Item.Tags[:len(rec.Item.Tags)-1]
+	}
 	s.mu.Unlock()
 	if dropResp {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"status": "error", "message": "response lost after commit"})

@@ -24,7 +24,7 @@ var (
 // server for the named testscript scenario and exports EAGLE_URL and LM_URL.
 func cmdEagleFake(ts *testscript.TestScript, neg bool, args []string) {
 	if neg || len(args) != 1 {
-		ts.Fatalf("usage: eaglefake <basic|faults|interrupt|thousands>")
+		ts.Fatalf("usage: eaglefake <basic|faults|interrupt|outage|thousands>")
 	}
 	work := ts.Getenv("WORK")
 	libDir := filepath.Join(work, "demo.library")
@@ -42,6 +42,8 @@ func cmdEagleFake(ts *testscript.TestScript, neg bool, args []string) {
 		populateFaultsFake(ts, srv)
 	case "interrupt":
 		populateInterruptFake(ts, srv, work)
+	case "outage":
+		populateOutageFake(ts, srv)
 	case "thousands":
 		populateThousandsFake(ts, srv, libDir)
 	default:
@@ -194,6 +196,24 @@ func populateInterruptFake(ts *testscript.TestScript, srv *eaglefake.Server, wor
 	srv.OnChatStart = func(callIndex int, _ eaglefake.ChatCall) {
 		if callIndex == 2 {
 			_ = os.WriteFile(filepath.Join(work, "item3.started"), []byte("ready\n"), 0o600)
+		}
+	}
+}
+
+// populateOutageFake loses LM Studio during the second item, then Eagle during the
+// fourth, for longer than the per-request retries last.
+func populateOutageFake(ts *testscript.TestScript, srv *eaglefake.Server) {
+	srv.Folders = []client.EagleFolder{{ID: "F_OUT", Name: "OutageBatch", ImageCount: 5, DescendantImageCount: 5}}
+	for _, id := range []string{"O1", "O2", "O3", "O4", "O5"} {
+		ts.Check(srv.AddItem(client.EagleItem{ID: id, Name: id, Ext: "png", Tags: []string{"keep"}, Folders: []string{"F_OUT"}}, 0, "", 32, 32, false))
+	}
+	srv.HangItem["call:1"] = 30 * time.Second
+	srv.OnChatStart = func(callIndex int, _ eaglefake.ChatCall) {
+		switch callIndex {
+		case 1:
+			srv.Update(func(s *eaglefake.Server) { s.RejectLM = 3 })
+		case 3:
+			srv.Update(func(s *eaglefake.Server) { s.RejectEagle = 4 })
 		}
 	}
 }

@@ -62,6 +62,10 @@ func retryCall[T any](ctx context.Context, retries int, backoff time.Duration, r
 }
 
 func isServiceFailure(err error) bool {
+	var changed *LibraryChangedError
+	if errors.As(err, &changed) {
+		return true
+	}
 	var unreach *client.UnreachableError
 	if errors.As(err, &unreach) {
 		return true

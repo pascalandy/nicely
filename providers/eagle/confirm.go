@@ -128,9 +128,17 @@ func confirmReplace(ctx context.Context, call provider.Call, plan *batch.PlanRes
 }
 
 func formatProgressLine(p *i18n.Printer, ev batch.ProgressEvent) string {
+	if ev.Recovery != nil {
+		return p.T("eagle.progress.recovering", fields{
+			"Attempt": ev.Recovery.Attempt,
+			"Max":     ev.Recovery.Max,
+			"Wait":    ev.Recovery.Wait.String(),
+			"Detail":  provider.Display(ev.Recovery.Detail),
+		})
+	}
 	statusKey := "eagle.progress.status." + ev.Status
 	switch ev.Status {
-	case "described", "replaced", "already_tagged", "concurrent_edit", "failed":
+	case "described", "replaced", "already_tagged", "concurrent_edit", "deferred", "failed":
 	default:
 		statusKey = "eagle.progress.status.failed"
 	}

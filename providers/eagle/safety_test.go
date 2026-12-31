@@ -78,7 +78,7 @@ func TestMalformedRereadTruncationCredentialsAndTerminalEscaping(t *testing.T) {
 		Path: "eagle describe",
 		Flags: map[string]string{
 			"folder": "F1", "tag": "ai-described", "model": "qwen/qwen4-35b-a3b",
-			"retries": "0", "eagle-url": srv.EagleServer.URL, "lm-url": srv.LMServer.URL,
+			"retries": "0", "item-attempts": "1", "eagle-url": srv.EagleServer.URL, "lm-url": srv.LMServer.URL,
 		},
 		JSON: true, Printer: printer,
 	})

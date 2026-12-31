@@ -16,4 +16,7 @@ Both services run locally without API keys by default; optional tokens come from
 - Pass `--replace-existing --force` only when you want to overwrite untagged existing descriptions; tagged items are always skipped
 - Supply custom description instructions with `--prompt <text>` or `--prompt-file <path>`
 - Keep `--reasoning off` (default) and sequential execution for fast, stable bulk captioning; test a pilot with `--limit 30`
+- Leave a long run alone during an outage, because it waits for Eagle and LM Studio and tries failed items again
+- Expect a run to stop after 5 consecutive service failures
+- When `stopped_early` is true, read `stop_reason`, fix that cause, then rerun
 - Rerun the exact same command to resume after any interruption or failure; tagged items are skipped automatically
