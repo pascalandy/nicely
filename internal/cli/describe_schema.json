@@ -23,7 +23,8 @@
             "properties": {
               "flags": {"type": "array", "items": {"type": "string"}},
               "min": {"type": "integer", "minimum": 0},
-              "max": {"type": "integer", "minimum": 1}
+              "max": {"type": "integer", "minimum": 1},
+              "true_only": {"type": "boolean"}
             }
           }
         },

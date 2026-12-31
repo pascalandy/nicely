@@ -175,7 +175,7 @@ func ParseManifest(data []byte, slug string) (Manifest, error) {
 			})
 		}
 		for _, g := range raw.FlagGroups {
-			group := FlagGroup{Flags: g.Flags, Min: 0, Max: len(g.Flags)}
+			group := FlagGroup{Flags: g.Flags, Max: len(g.Flags), TrueOnly: g.TrueOnly}
 			if g.Min != nil {
 				group.Min = *g.Min
 			}

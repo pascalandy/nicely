@@ -53,9 +53,10 @@ type manifestFile struct {
 			ValuesFrom *valuesFromFile `toml:"values_from"`
 		} `toml:"flags"`
 		FlagGroups []struct {
-			Flags []string `toml:"flags"`
-			Min   *int     `toml:"min"`
-			Max   *int     `toml:"max"`
+			Flags    []string `toml:"flags"`
+			Min      *int     `toml:"min"`
+			Max      *int     `toml:"max"`
+			TrueOnly bool     `toml:"true_only"`
 		} `toml:"flag_groups"`
 		Effects *struct {
 			UserWrites bool `toml:"user_writes"`

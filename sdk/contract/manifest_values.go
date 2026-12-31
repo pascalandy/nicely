@@ -102,8 +102,10 @@ func checkGroups(path string, c Command) error {
 	for _, g := range c.FlagGroups {
 		bad := len(g.Flags) < 2 || g.Min < 0 || g.Min > g.Max || g.Max < 1 || g.Max > len(g.Flags)
 		for j, name := range g.Flags {
-			own := slices.ContainsFunc(c.Flags, func(f Flag) bool { return f.Name == name })
-			bad = bad || !own || slices.Index(g.Flags, name) != j
+			valid := slices.ContainsFunc(c.Flags, func(f Flag) bool {
+				return f.Name == name && (!g.TrueOnly || f.Value == "")
+			})
+			bad = bad || !valid || slices.Index(g.Flags, name) != j
 		}
 		if bad {
 			return broken("extension.flag_group", map[string]any{"Path": path, "Value": "--" + strings.Join(g.Flags, ", --")})

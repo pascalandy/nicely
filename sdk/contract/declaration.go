@@ -187,6 +187,7 @@ type Flag struct {
 type FlagGroup struct {
 	Flags    []string
 	Min, Max int
+	TrueOnly bool // Count only switches whose final value is true.
 }
 
 // Effects lists every effect a command can have.

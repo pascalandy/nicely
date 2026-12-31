@@ -82,9 +82,10 @@ type resultDetail struct {
 }
 
 type groupDetail struct {
-	Flags []string `json:"flags"`
-	Min   int      `json:"min"`
-	Max   int      `json:"max"`
+	Flags    []string `json:"flags"`
+	Min      int      `json:"min"`
+	Max      int      `json:"max"`
+	TrueOnly bool     `json:"true_only,omitempty"`
 }
 
 type effectsDetail struct {
@@ -167,7 +168,7 @@ func (e entry) detail(p *i18n.Printer, lang config.Value, values config.Values) 
 		out.Flags = append(out.Flags, flag(f, p))
 	}
 	for _, g := range d.FlagGroups {
-		out.FlagGroups = append(out.FlagGroups, groupDetail{Flags: g.Flags, Min: g.Min, Max: g.Max})
+		out.FlagGroups = append(out.FlagGroups, groupDetail{Flags: g.Flags, Min: g.Min, Max: g.Max, TrueOnly: g.TrueOnly})
 	}
 	return out
 }

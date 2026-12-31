@@ -112,11 +112,15 @@ func groupMessage(p *i18n.Printer, g contract.FlagGroup, tooMany bool) string {
 	return p.N("usage.flag_group_at_least", g.Min, data)
 }
 
-// setFlags counts the flags of a group that the call set.
+func countsInGroup(flag *pflag.Flag, g contract.FlagGroup) bool {
+	return flag.Changed && (!g.TrueOnly || flag.Value.String() == "true")
+}
+
+// setFlags counts each member once, after parsing all occurrences.
 func setFlags(c *cobra.Command, g contract.FlagGroup) int {
 	set := 0
 	for _, name := range g.Flags {
-		if c.Flags().Lookup(name).Changed {
+		if countsInGroup(c.Flags().Lookup(name), g) {
 			set++
 		}
 	}
