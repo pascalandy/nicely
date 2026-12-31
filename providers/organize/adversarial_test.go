@@ -123,6 +123,20 @@ esac`
 	}
 }
 
+func TestListMissingFooterOnly(t *testing.T) {
+	const script = `if [ "$1" = list ]; then
+  printf '┏━━━━━━━━┳━━━━━━┓\n┃ Config ┃ Path ┃\n┡━━━━━━━━╇━━━━━━┩\n│ alpha  │ /tmp/a.yaml │\n│ beta   │ /tmp/b.yaml │\n'
+  exit 0
+fi
+exit 9`
+	c, registry, _ := setup(t, script)
+	c.Path, c.Args, c.Flags = "organize list", nil, map[string]string{}
+	want := contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}
+	if got := verdict(registry, handle(t.Context(), c)); got != want {
+		t.Fatalf("list missing footer: got %+v, want %+v", got, want)
+	}
+}
+
 func assertNoStagingDir(t *testing.T, dir string) {
 	t.Helper()
 	entries, err := os.ReadDir(dir)

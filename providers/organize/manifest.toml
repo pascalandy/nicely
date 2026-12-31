@@ -98,6 +98,9 @@ flags = [
   { name = "force", shorthand = "f", summary = "organize.force" },
 ]
 
+[commands.result]
+kind = "batch"
+
 [commands.result.schema]
 type = "object"
 required = ["count", "lines"]
@@ -105,6 +108,12 @@ required = ["count", "lines"]
 [commands.result.schema.properties]
 count = { type = "integer", minimum = 0 }
 lines = { type = "array", items = { type = "string" } }
+results = { type = "array", items = { "$ref" = "#/$defs/item" } }
+
+[commands.result.schema."$defs".item]
+type = "object"
+required = ["path", "message"]
+properties = { path = { type = "string" }, message = { type = "string" } }
 
 [commands.result.dry_run_schema]
 type = "object"

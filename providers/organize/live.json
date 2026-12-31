@@ -5,7 +5,8 @@
     "inbox/a.txt": "YWxwaGE=",
     "inbox/b.csv": "YmV0YQ==",
     "move.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIGZpbHRlcnM6IFt7ZXh0ZW5zaW9uOiB0eHR9XSwgYWN0aW9uczogW3ttb3ZlOiBkZXN0LnR4dH1dfV0=",
-    "copy.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIGZpbHRlcnM6IFt7ZXh0ZW5zaW9uOiB0eHR9XSwgYWN0aW9uczogW3tjb3B5OiBkZXN0LnR4dH1dfV0="
+    "copy.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIGZpbHRlcnM6IFt7ZXh0ZW5zaW9uOiB0eHR9XSwgYWN0aW9uczogW3tjb3B5OiBkZXN0LnR4dH1dfV0=",
+    "partial.yaml": "cnVsZXM6IFt7bG9jYXRpb25zOiBbLl0sIGZpbHRlcnM6IFt7ZXh0ZW5zaW9uOiB0eHR9XSwgYWN0aW9uczogW3tyZW5hbWU6IG5ldy50eHR9XX0sIHtsb2NhdGlvbnM6IFsuXSwgZmlsdGVyczogW3tleHRlbnNpb246IGNzdn1dLCBhY3Rpb25zOiBbe21vdmU6IG5ldy50eHQvb3V0LmNzdn1dfV0K"
   },
   "Cases": [
     {
@@ -215,6 +216,77 @@
             "lines": [
               "a.txt: Renaming to new.txt"
             ]
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-multi-tags",
+          "Args": [
+            "run",
+            "rules.yaml",
+            "inbox",
+            "--force",
+            "--tags",
+            "red,blue",
+            "--json"
+          ],
+          "Expected": {
+            "Fields": {
+              "count": 2
+            },
+            "Files": {
+              "inbox/a.txt": {
+                "Exists": false
+              },
+              "inbox/new.txt": {
+                "Exists": true,
+                "Prefix": "616c706861",
+                "SHA256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"
+              },
+              "inbox/b.csv": {
+                "Exists": false
+              },
+              "inbox/new.csv": {
+                "Exists": true,
+                "Prefix": "62657461",
+                "SHA256": "f44e64e75f3948e9f73f8dfa94721c4ce8cbb4f265c4790c702b2d41cfbf2753"
+              }
+            }
+          },
+          "Equal": {
+            "lines": [
+              "a.txt: Renaming to new.txt",
+              "b.csv: Renaming to new.csv"
+            ]
+          }
+        },
+        {
+          "Job": "run",
+          "ID": "run-partial",
+          "Args": [
+            "run",
+            "partial.yaml",
+            "inbox",
+            "--force",
+            "--json"
+          ],
+          "Expected": {
+            "Exit": 1,
+            "Code": "RUNTIME",
+            "Files": {
+              "inbox/a.txt": {
+                "Exists": false
+              },
+              "inbox/new.txt": {
+                "Exists": true,
+                "Prefix": "616c706861",
+                "SHA256": "8ed3f6ad685b959ead7022518e1af76cd816f8e8ec7ccdda1ed4018e8f2223f8"
+              },
+              "inbox/b.csv": {
+                "Exists": true,
+                "Same": true
+              }
+            }
           }
         },
         {

@@ -99,3 +99,11 @@ other = "Applying rules can change files in {{.Directory}}."
 ["organize.authorize"]
 description = "How to confirm a run"
 other = "Preview the changes with sim and pass --force to apply the rules."
+
+["organize.item_failed"]
+description = "Organize per-item failure message in a partial batch"
+other = "Rule action failed for {{.Path}}: {{.Detail}}"
+
+["organize.partial"]
+description = "Organize partial batch failure summary"
+other = "Organize finished with {{.Succeeded}} succeeded and {{.Failed}} failed."

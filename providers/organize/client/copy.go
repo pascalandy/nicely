@@ -58,32 +58,71 @@ func stageCopies(data []byte, dir, configPath string) (string, bool, error) {
 	return stage, allCopy, err
 }
 
-func countStaged(stage string) (int, error) {
-	count := 0
-	err := filepath.WalkDir(stage, func(_ string, entry fs.DirEntry, err error) error {
+func stagedCopyDest(stage, msg string) (string, bool) {
+	dst, ok := strings.CutPrefix(msg, "Copy to ")
+	if !ok || dst == "" || strings.HasSuffix(dst, "/") || strings.HasSuffix(dst, string(filepath.Separator)) {
+		return "", false
+	}
+	clean := filepath.Clean(dst)
+	if dir, err := filepath.EvalSymlinks(filepath.Dir(clean)); err == nil {
+		rel, err := filepath.Rel(stage, filepath.Join(dir, filepath.Base(clean)))
+		return rel, err == nil && filepath.IsLocal(rel) && rel != "."
+	}
+	if rel, err := filepath.Rel(stage, clean); err == nil && filepath.IsLocal(rel) && rel != "." {
+		return rel, true
+	}
+	needle := filepath.Base(stage) + string(filepath.Separator)
+	if idx := strings.Index(clean, needle); idx >= 0 {
+		prefix := clean[:idx]
+		if prefix != "" {
+			if pDir, err := filepath.EvalSymlinks(prefix); err != nil || pDir != filepath.Dir(stage) {
+				return "", false
+			}
+		}
+		rel := clean[idx+len(needle):]
+		if filepath.IsLocal(rel) && rel != "." {
+			return rel, true
+		}
+	}
+	return "", false
+}
+
+func stagedFiles(stage string) (map[string]bool, error) {
+	files := map[string]bool{}
+	err := filepath.WalkDir(stage, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil || entry.IsDir() {
 			return err
 		}
 		if !entry.Type().IsRegular() {
 			return fs.ErrInvalid
 		}
-		count++
+		rel, err := filepath.Rel(stage, path)
+		if err != nil {
+			return err
+		}
+		files[rel] = true
 		return nil
 	})
-	return count, err
+	return files, err
 }
 
-func copiesMatch(allCopy bool, res Result, count int) bool {
-	if res.copyEvents > 0 && count != res.copyEvents {
+func verifyStagedCopies(allCopy bool, res Result, actual map[string]bool) bool {
+	if len(res.copyDests) != len(actual) {
 		return false
 	}
-	if count == 0 && (res.copyEvents > 0 || (allCopy && res.Count > 0)) {
-		return false
+	expected := make(map[string]bool, len(res.copyDests))
+	for _, rel := range res.copyDests {
+		if expected[rel] || !actual[rel] {
+			return false
+		}
+		expected[rel] = true
 	}
-	if count > 0 && res.copyEvents == 0 && !allCopy {
-		return false
+	for rel := range actual {
+		if !expected[rel] {
+			return false
+		}
 	}
-	if allCopy && count != res.Count {
+	if allCopy && len(actual) != res.Count {
 		return false
 	}
 	return true
@@ -91,11 +130,11 @@ func copiesMatch(allCopy bool, res Result, count int) bool {
 
 const maxCopyAttempts = 10000
 
-func publishCopies(stage string, lines []string) (int, error) {
-	return publishCopiesLimit(stage, lines, maxCopyAttempts)
+func publishCopies(stage string, lines []string, items []Item) (int, error) {
+	return publishCopiesLimit(stage, lines, items, maxCopyAttempts)
 }
 
-func publishCopiesLimit(stage string, lines []string, maxAttempts int) (int, error) {
+func publishCopiesLimit(stage string, lines []string, items []Item, maxAttempts int) (int, error) {
 	if maxAttempts < 1 {
 		return 0, fs.ErrInvalid
 	}
@@ -137,8 +176,18 @@ func publishCopiesLimit(stage string, lines []string, maxAttempts int) (int, err
 			return linkErr
 		}
 		published++
+		final := filepath.Join(base, name)
+		stageRel := filepath.Join(filepath.Base(stage), rel)
+		rewrite := func(s string) string {
+			s = strings.ReplaceAll(s, path, final)
+			return strings.ReplaceAll(s, stageRel, name)
+		}
 		for i, line := range lines {
-			lines[i] = strings.ReplaceAll(line, path, filepath.Join(base, name))
+			lines[i] = rewrite(line)
+		}
+		for i := range items {
+			items[i].Message = rewrite(items[i].Message)
+			items[i].Err = rewrite(items[i].Err)
 		}
 		return nil
 	})

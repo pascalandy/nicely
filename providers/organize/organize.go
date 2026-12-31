@@ -40,10 +40,50 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		provider.PrintLine(call, call.Printer.T("organize.preview", map[string]any{"Directory": provider.Display(r.Directory)}))
 		return contract.Outcome{Data: map[string]any{"dry_run": true, "directory": r.Directory, "pending_checks": []provider.PendingCheck{{ID: "organize.changes", Message: call.Printer.T("organize.pending")}}}}
 	}
+	if r.Verb == "run" {
+		return runOutcome(call, result)
+	}
+	printSummary(call, result)
+	return contract.Outcome{Data: map[string]any{"count": result.Count, "lines": result.Lines}}
+}
+
+func printSummary(call provider.Call, result client.Result) {
 	msg := call.Printer.N("organize.done", result.Count, map[string]any{"Count": result.Count})
 	if len(result.Lines) > 0 {
 		msg = call.Printer.N("organize.done_details", result.Count, map[string]any{"Count": result.Count, "Details": strings.Join(result.Lines, "\n")})
 	}
 	provider.PrintLine(call, msg)
-	return contract.Outcome{Data: map[string]any{"count": result.Count, "lines": result.Lines}}
+}
+
+func runOutcome(call provider.Call, result client.Result) contract.Outcome {
+	items := make([]contract.Item, 0, len(result.Items))
+	for _, it := range result.Items {
+		if it.Err != "" {
+			items = append(items, contract.Item{
+				Data: map[string]any{"path": it.Path},
+				Errors: []contract.Problem{{
+					Code:    contract.Runtime,
+					Message: call.Printer.T("organize.item_failed", map[string]any{"Path": provider.Display(it.Path), "Detail": it.Err}),
+					Hint:    call.Printer.T("organize.retry"),
+				}},
+			})
+			continue
+		}
+		items = append(items, contract.Item{Data: map[string]any{"path": it.Path, "message": it.Message}})
+	}
+	out := contract.Outcome{
+		Data:    map[string]any{"count": result.Count, "lines": result.Lines},
+		Results: items,
+	}
+	if result.ErrorCount > 0 {
+		out.Effect = contract.NonRepeatableEffect
+		out.Errors = []contract.Problem{{
+			Code:    contract.Runtime,
+			Message: call.Printer.T("organize.partial", map[string]any{"Succeeded": result.Count, "Failed": result.ErrorCount}),
+			Hint:    call.Printer.T("organize.retry"),
+		}}
+		return out
+	}
+	printSummary(call, result)
+	return out
 }

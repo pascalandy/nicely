@@ -56,26 +56,26 @@ func TestOrganizeHelper(t *testing.T) {
 			}
 		}
 		absDest, _ := filepath.Abs(copyDest)
-		writeStage := func() {
+		writeAt := func(target string) {
 			data, err := os.ReadFile(filepath.Join(workDir, "a.txt"))
 			if err != nil {
 				os.Exit(5)
 			}
-			if err := os.WriteFile(copyDest, data, 0o600); err != nil {
+			if err := os.WriteFile(target, data, 0o600); err != nil {
 				os.Exit(6)
 			}
-			if err := os.Chmod(copyDest, 0o644); err != nil {
+			if err := os.Chmod(target, 0o644); err != nil {
 				os.Exit(7)
 			}
 		}
 		switch mode {
 		case "ok":
-			writeStage()
+			writeAt(copyDest)
 			fmt.Println(`{"type":"START","simulate":false}`)
 			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to %s\"}\n", absDest)
 			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		case "fail":
-			writeStage()
+			writeAt(copyDest)
 			os.Exit(1)
 		case "ghost-sender":
 			fmt.Println(`{"type":"START","simulate":false}`)
@@ -93,17 +93,26 @@ func TestOrganizeHelper(t *testing.T) {
 			fmt.Println(`{"type":"MSG","path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)
 			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to %s\"}\n", absDest)
 			fmt.Println(`{"type":"REPORT","success_count":2,"error_count":0}`)
+		case "mixed-nosender":
+			fmt.Println(`{"type":"START","simulate":false}`)
+			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"msg\":\"Copy to %s\"}\n", absDest)
+			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		case "mixed-extra":
-			writeStage()
+			writeAt(copyDest)
 			fmt.Println(`{"type":"START","simulate":false}`)
 			fmt.Println(`{"type":"MSG","path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)
 			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		case "mixed-ok":
-			writeStage()
+			writeAt(copyDest)
 			fmt.Println(`{"type":"START","simulate":false}`)
 			fmt.Println(`{"type":"MSG","path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)
 			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to %s\"}\n", absDest)
 			fmt.Println(`{"type":"REPORT","success_count":2,"error_count":0}`)
+		case "wrong-dest":
+			writeAt(filepath.Join(filepath.Dir(copyDest), "other.txt"))
+			fmt.Println(`{"type":"START","simulate":false}`)
+			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to %s\"}\n", absDest)
+			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		default:
 			os.Exit(8)
 		}
@@ -196,26 +205,32 @@ func TestFullCopyUmask077(t *testing.T) {
 	if len(res.Lines) != 1 || !strings.HasSuffix(res.Lines[0], dest) {
 		t.Fatalf("lines = %v, want rewritten path %s", res.Lines, dest)
 	}
+	if len(res.Items) != 1 || !strings.HasSuffix(res.Items[0].Message, dest) || strings.Contains(res.Items[0].Message, ".ncly-organize-") {
+		t.Fatalf("items = %+v, want rewritten path %s", res.Items, dest)
+	}
 	checkNoStage(t, inbox)
 }
 
 func TestCopyEffectVerification(t *testing.T) {
 	const copyOnly = "rules: [{locations: [.], actions: [{copy: dest.txt}]}]\n"
+	const copyResult = "rules: [{locations: [.], actions: [{copy: result.txt}]}]\n"
 	const mixed = "rules:\n  - locations: [.]\n    filters: [{extension: csv}]\n    actions: [{rename: r.csv}]\n  - locations: [.]\n    filters: [{extension: txt}]\n    actions: [{copy: dest.txt}]\n"
 	wantRuntime := contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}
 
 	for _, tc := range []struct {
-		name, mode, cfg string
-		wantFail        bool
-		wantCount       int
-		wantDest        bool
+		name, mode, cfg, dest string
+		wantFail              bool
+		wantCount             int
+		wantDest              bool
 	}{
-		{"ghost-sender", "ghost-sender", copyOnly, true, 0, false},
-		{"ghost-nosender", "ghost-nosender", copyOnly, true, 0, false},
-		{"zero-match", "zero-match", copyOnly, false, 0, false},
-		{"mixed-ghost", "mixed-ghost", mixed, true, 0, false},
-		{"mixed-extra", "mixed-extra", mixed, true, 0, false},
-		{"mixed-ok", "mixed-ok", mixed, false, 2, true},
+		{"ghost-sender", "ghost-sender", copyOnly, "dest.txt", true, 0, false},
+		{"ghost-nosender", "ghost-nosender", copyOnly, "dest.txt", true, 0, false},
+		{"zero-match", "zero-match", copyOnly, "dest.txt", false, 0, false},
+		{"mixed-ghost", "mixed-ghost", mixed, "dest.txt", true, 0, false},
+		{"mixed-nosender", "mixed-nosender", mixed, "dest.txt", true, 0, false},
+		{"mixed-extra", "mixed-extra", mixed, "dest.txt", true, 0, false},
+		{"mixed-ok", "mixed-ok", mixed, "dest.txt", false, 2, true},
+		{"wrong-dest", "wrong-dest", copyResult, "result.txt", true, 0, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			registry, manifestBytes, call, inbox := setupCopyHarness(t, tc.cfg)
@@ -233,12 +248,15 @@ func TestCopyEffectVerification(t *testing.T) {
 					t.Fatalf("%s: got (%+v, %+v), want count %d", tc.name, res, problem, tc.wantCount)
 				}
 			}
-			_, err := os.Stat(filepath.Join(inbox, "dest.txt"))
+			_, err := os.Stat(filepath.Join(inbox, tc.dest))
 			if tc.wantDest && err != nil {
-				t.Fatalf("%s: dest.txt missing: %v", tc.name, err)
+				t.Fatalf("%s: %s missing: %v", tc.name, tc.dest, err)
 			}
 			if !tc.wantDest && !os.IsNotExist(err) {
-				t.Fatalf("%s: unexpected dest.txt (err=%v)", tc.name, err)
+				t.Fatalf("%s: unexpected %s (err=%v)", tc.name, tc.dest, err)
+			}
+			if _, err := os.Stat(filepath.Join(inbox, "other.txt")); !os.IsNotExist(err) {
+				t.Fatalf("%s: unexpected other.txt published (err=%v)", tc.name, err)
 			}
 			checkNoStage(t, inbox)
 		})

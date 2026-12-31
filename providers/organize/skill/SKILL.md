@@ -35,4 +35,5 @@ Code, deletion, templates, custom conflict policies, and other rule forms are re
 For `check` and `show`, `count` is the number of rules.
 For `list`, `count` is the number of configs.
 For `sim` and `run`, `count` is successful matches, which can include skipped conflicts.
+For `run`, `results` reports each item's `ok` status, `path`, and `message` or `errors`, exiting 1 on partial batches.
 Read `lines` for details.

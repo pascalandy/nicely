@@ -90,8 +90,9 @@ func TestAdversarialInputs(t *testing.T) {
 	}
 
 	// Malformed, multi-doc, unknown keys, anchors, and aliases.
+	c.Flags = map[string]string{"force": "true"}
 	for _, badYAML := range []string{
-		"rules: [", "rules: []", "rules: []\n---\nrules: []",
+		"rules: [", "rules: []", "rules: [{locations: [.], actions: []}]", "rules: []\n---\nrules: []",
 		"rules: [{locations: [.], actions: [{rename: x}]}]\n---\nother: yes",
 		"rules: [{locations: [.], actions: [{rename: x}], unknown: 3}]",
 		"base: &a [.]\nrules: [{locations: *a, actions: [{rename: x}]}]",
