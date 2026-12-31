@@ -71,9 +71,6 @@ func findEOCD(data []byte) (int, error) {
 		}
 		commentLen := int(binary.LittleEndian.Uint16(data[pos+20:]))
 		if pos+22+commentLen == len(data) {
-			if pos >= 20 && binary.LittleEndian.Uint32(data[pos-20:]) == zip64LocSig {
-				return 0, fs.ErrInvalid
-			}
 			return pos, nil
 		}
 	}
@@ -85,19 +82,12 @@ func verifyZIPStructure(data []byte) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	diskNum := binary.LittleEndian.Uint16(data[eocdPos+4:])
-	cdDisk := binary.LittleEndian.Uint16(data[eocdPos+6:])
-	diskEntries := binary.LittleEndian.Uint16(data[eocdPos+8:])
-	totalEntries := binary.LittleEndian.Uint16(data[eocdPos+10:])
-	cdSize := binary.LittleEndian.Uint32(data[eocdPos+12:])
-	cdOffset := binary.LittleEndian.Uint32(data[eocdPos+16:])
-	if diskNum != 0 || cdDisk != 0 || diskEntries != totalEntries || totalEntries == 0 ||
-		totalEntries == 0xffff || cdSize == 0xffffffff || cdOffset == 0xffffffff ||
-		uint64(cdOffset)+uint64(cdSize) != uint64(eocdPos) {
-		return 0, fs.ErrInvalid
+	dir, err := readDirectory(data, eocdPos)
+	if err != nil {
+		return 0, err
 	}
-	spans := make([]zipSpan, 0, totalEntries)
-	pos, cdEnd, count := int(cdOffset), eocdPos, 0
+	spans := make([]zipSpan, 0, dir.count)
+	pos, cdEnd, count := dir.start, dir.end, 0
 	for pos < cdEnd {
 		if pos+46 > cdEnd || binary.LittleEndian.Uint32(data[pos:]) != zipCDSig {
 			return 0, fs.ErrInvalid
@@ -112,20 +102,25 @@ func verifyZIPStructure(data []byte) (int, error) {
 		commentLen := int(binary.LittleEndian.Uint16(data[pos+32:]))
 		diskStart := binary.LittleEndian.Uint16(data[pos+34:])
 		localOff := binary.LittleEndian.Uint32(data[pos+42:])
-		if diskStart != 0 || cdComp == 0xffffffff || cdUncomp == 0xffffffff || localOff == 0xffffffff ||
+		if diskStart != 0 ||
 			pos+46+nameLen+extraLen+commentLen > cdEnd {
 			return 0, fs.ErrInvalid
 		}
 		cdName := data[pos+46 : pos+46+nameLen]
+		extra := data[pos+46+nameLen : pos+46+nameLen+extraLen]
+		plain, compressed, offset, err := centralSizes(extra, cdUncomp, cdComp, localOff)
+		if err != nil {
+			return 0, err
+		}
 		pos += 46 + nameLen + extraLen + commentLen
 		count++
-		span, err := verifyLocalHeader(data, uint64(cdOffset), localOff, cdFlags, cdMethod, cdCRC, cdComp, cdUncomp, cdName)
+		span, err := verifyLocalHeader(data, uint64(dir.start), offset, cdFlags, cdMethod, cdCRC, compressed, plain, cdName)
 		if err != nil {
 			return 0, err
 		}
 		spans = append(spans, span)
 	}
-	if count != int(totalEntries) || pos != cdEnd {
+	if count != dir.count || pos != cdEnd {
 		return 0, fs.ErrInvalid
 	}
 	slices.SortFunc(spans, func(a, b zipSpan) int {
@@ -142,19 +137,18 @@ func verifyZIPStructure(data []byte) (int, error) {
 			return 0, fs.ErrInvalid
 		}
 	}
-	return int(totalEntries), nil
+	return dir.count, nil
 }
 
-func verifyLocalHeader(data []byte, cdOffset uint64, localOff uint32, cdFlags, cdMethod uint16, cdCRC, cdComp, cdUncomp uint32, cdName []byte) (zipSpan, error) {
-	base := uint64(localOff)
-	if base+30 > cdOffset || binary.LittleEndian.Uint32(data[base:]) != zipLocalSig {
+func verifyLocalHeader(data []byte, cdOffset, base uint64, cdFlags, cdMethod uint16, cdCRC uint32, cdComp, cdUncomp uint64, cdName []byte) (zipSpan, error) {
+	if base > cdOffset || cdOffset-base < 30 || binary.LittleEndian.Uint32(data[base:]) != zipLocalSig {
 		return zipSpan{}, fs.ErrInvalid
 	}
 	lhFlags := binary.LittleEndian.Uint16(data[base+6:])
 	lhMethod := binary.LittleEndian.Uint16(data[base+8:])
 	lhCRC := binary.LittleEndian.Uint32(data[base+14:])
-	lhComp := binary.LittleEndian.Uint32(data[base+18:])
-	lhUncomp := binary.LittleEndian.Uint32(data[base+22:])
+	lhComp := uint64(binary.LittleEndian.Uint32(data[base+18:]))
+	lhUncomp := uint64(binary.LittleEndian.Uint32(data[base+22:]))
 	lhNameLen := uint64(binary.LittleEndian.Uint16(data[base+26:]))
 	lhExtraLen := uint64(binary.LittleEndian.Uint16(data[base+28:]))
 	dataStart := base + 30 + lhNameLen + lhExtraLen
@@ -165,10 +159,10 @@ func verifyLocalHeader(data []byte, cdOffset uint64, localOff uint32, cdFlags, c
 	if !bytes.Equal(lhName, cdName) || lhMethod != cdMethod || lhFlags != cdFlags {
 		return zipSpan{}, fs.ErrInvalid
 	}
-	dataEnd := dataStart + uint64(cdComp)
-	if dataEnd > cdOffset {
+	if cdComp > cdOffset-dataStart {
 		return zipSpan{}, fs.ErrInvalid
 	}
+	dataEnd := dataStart + cdComp
 	wide := lhComp == 0xffffffff || lhUncomp == 0xffffffff
 	if wide {
 		// A writer may reserve both local sizes before it knows the final length.
@@ -186,6 +180,10 @@ func verifyLocalHeader(data []byte, cdOffset uint64, localOff uint32, cdFlags, c
 	if (lhCRC != 0 && lhCRC != cdCRC) || (lhComp != 0 && lhComp != cdComp) || (lhUncomp != 0 && lhUncomp != cdUncomp) {
 		return zipSpan{}, fs.ErrInvalid
 	}
+	// libarchive streams ZIP64 entries with zero local sizes and version 4.5.
+	if lhComp == 0 && lhUncomp == 0 && binary.LittleEndian.Uint16(data[base+4:]) == 45 {
+		wide = true
+	}
 	descriptor := data[dataEnd:cdOffset]
 	if len(descriptor) >= 4 && binary.LittleEndian.Uint32(descriptor) == zipDataSig {
 		if n := descriptorLength(descriptor[4:], wide, cdCRC, cdComp, cdUncomp); n != 0 {
@@ -199,24 +197,24 @@ func verifyLocalHeader(data []byte, cdOffset uint64, localOff uint32, cdFlags, c
 	return zipSpan{}, fs.ErrInvalid
 }
 
-func descriptorLength(data []byte, wide bool, crc, compressed, plain uint32) uint64 {
+func descriptorLength(data []byte, wide bool, crc uint32, compressed, plain uint64) uint64 {
 	le := binary.LittleEndian
 	if len(data) < 12 || le.Uint32(data) != crc {
 		return 0
 	}
 	if wide {
-		if len(data) >= 20 && le.Uint64(data[4:]) == uint64(compressed) && le.Uint64(data[12:]) == uint64(plain) {
+		if len(data) >= 20 && le.Uint64(data[4:]) == compressed && le.Uint64(data[12:]) == plain {
 			return 20
 		}
 		return 0
 	}
-	if le.Uint32(data[4:]) == compressed && le.Uint32(data[8:]) == plain {
+	if uint64(le.Uint32(data[4:])) == compressed && uint64(le.Uint32(data[8:])) == plain {
 		return 12
 	}
 	return 0
 }
 
-func validLocalZIP64(extra []byte, compressed, plain uint32, streamed bool) bool {
+func validLocalZIP64(extra []byte, compressed, plain uint64, streamed bool) bool {
 	found := false
 	for len(extra) != 0 {
 		if len(extra) < 4 {
@@ -232,8 +230,8 @@ func validLocalZIP64(extra []byte, compressed, plain uint32, streamed bool) bool
 			if found || size != 16 {
 				return false
 			}
-			matches := func(size uint64, want uint32) bool {
-				return size == uint64(want) || (streamed && size == 0)
+			matches := func(size, want uint64) bool {
+				return size == want || (streamed && size == 0)
 			}
 			if !matches(binary.LittleEndian.Uint64(extra), plain) || !matches(binary.LittleEndian.Uint64(extra[8:]), compressed) {
 				return false
