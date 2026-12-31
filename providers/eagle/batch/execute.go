@@ -10,8 +10,17 @@ import (
 	"github.com/pascalandy/nicely/providers/eagle/client"
 )
 
+// ProgressEvent reports one processed item outcome to human progress listeners.
+type ProgressEvent struct {
+	Done    int
+	Total   int
+	Item    client.EagleItem
+	Status  string
+	Failure *ItemFailure
+}
+
 // Execute runs sequential inference and single-call Eagle updates for one plan.
-func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cfg Config, progress func(done, total int, item client.EagleItem, status string)) RunResult {
+func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cfg Config, progress func(ProgressEvent)) RunResult {
 	res := RunResult{
 		Folder:          plan.Folder,
 		Tag:             cfg.Tag,
@@ -53,7 +62,7 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 			res.Counts.Remaining = totalCandidates - i
 			break
 		}
-		status, fail := processCandidate(ctx, eagle, lm, plan.LibraryPath, plan.Reasoning, cand, cfg, prompt, backoff)
+		status, fail, serviceFail := processCandidate(ctx, eagle, lm, plan.LibraryPath, plan.Reasoning, cand, cfg, prompt, backoff)
 		if ctx.Err() != nil && fail == nil && status == "interrupted" {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 				res.StoppedEarly = true
@@ -67,11 +76,11 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 			res.Counts.Failed++
 			res.Failures = append(res.Failures, *fail)
 			if progress != nil {
-				progress(i+1, totalCandidates, cand.Item, "failed")
+				progress(ProgressEvent{Done: i + 1, Total: totalCandidates, Item: cand.Item, Status: "failed", Failure: fail})
 			}
-			// Local unreadable image files do not indicate server failure,
-			// so only service stages advance the consecutive-failure stop.
-			if fail.Stage != "image" {
+			// Only server, transport, auth, and 5xx/429 failures trip the early stop
+			// so per-item image or model content errors never block resume.
+			if serviceFail {
 				consecutiveServiceFailures++
 				if consecutiveServiceFailures >= maxConsec {
 					res.StoppedEarly = true
@@ -93,7 +102,7 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 			res.Counts.ConcurrentEdit++
 		}
 		if progress != nil {
-			progress(i+1, totalCandidates, cand.Item, status)
+			progress(ProgressEvent{Done: i + 1, Total: totalCandidates, Item: cand.Item, Status: status})
 		}
 	}
 	return res
@@ -109,14 +118,17 @@ func processCandidate(
 	cfg Config,
 	prompt string,
 	backoff time.Duration,
-) (string, *ItemFailure) {
+) (string, *ItemFailure, bool) {
 	item := cand.Item
-	dataURL, err := client.LoadImageDataURL(ctx, libraryPath, item, cfg.ImageSource, cfg.MaxImageDim, eagle.ThumbnailPath)
+	dataURL, err := loadImageWithRetries(ctx, libraryPath, item, cfg, eagle.ThumbnailPath, backoff)
 	if err != nil {
 		if ctx.Err() != nil {
-			return "interrupted", nil
+			return "interrupted", nil, false
 		}
-		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: "image", Message: err.Error()}
+		if isServiceFailure(err) {
+			return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: "thumbnail", Message: err.Error()}, true
+		}
+		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: "image", Message: err.Error()}, false
 	}
 
 	chatResult, err := inferWithRetries(ctx, lm, client.ChatRequest{
@@ -130,9 +142,9 @@ func processCandidate(
 	}, cfg.RequestTimeout, cfg.Retries, backoff)
 	if err != nil {
 		if ctx.Err() != nil {
-			return "interrupted", nil
+			return "interrupted", nil, false
 		}
-		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: "infer", Message: err.Error()}
+		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: "infer", Message: err.Error()}, isServiceFailure(err)
 	}
 
 	// Re-read before every write attempt to narrow the window for concurrent
@@ -140,41 +152,36 @@ func processCandidate(
 	status, stage, err := commitUpdateWithRetries(ctx, eagle, cand, chatResult.Description, cfg, backoff)
 	if err != nil {
 		if ctx.Err() != nil {
-			return "interrupted", nil
+			return "interrupted", nil, false
 		}
-		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: stage, Message: err.Error()}
+		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: stage, Message: err.Error()}, isServiceFailure(err)
 	}
-	return status, nil
+	return status, nil, false
+}
+
+func loadImageWithRetries(
+	ctx context.Context,
+	libraryPath string,
+	item client.EagleItem,
+	cfg Config,
+	thumbFn func(context.Context, string) (string, error),
+	backoff time.Duration,
+) (string, error) {
+	return retryCall(ctx, cfg.Retries, backoff, isRetryableEagleErr, func() (string, error) {
+		return client.LoadImageDataURL(ctx, libraryPath, item, cfg.ImageSource, cfg.MaxImageDim, thumbFn)
+	})
 }
 
 func inferWithRetries(ctx context.Context, lm LMAPI, req client.ChatRequest, reqTimeout time.Duration, retries int, backoff time.Duration) (client.ChatResult, error) {
-	var lastErr error
-	for attempt := 0; attempt <= retries; attempt++ {
-		if ctx.Err() != nil {
-			return client.ChatResult{}, ctx.Err()
-		}
+	return retryCall(ctx, retries, backoff, isRetryableInferErr, func() (client.ChatResult, error) {
 		callCtx := ctx
 		cancel := func() {}
 		if reqTimeout > 0 {
 			callCtx, cancel = context.WithTimeout(ctx, reqTimeout)
 		}
-		res, err := lm.DescribeImage(callCtx, req)
-		cancel()
-		if err == nil {
-			return res, nil
-		}
-		if ctx.Err() != nil {
-			return client.ChatResult{}, ctx.Err()
-		}
-		lastErr = err
-		if !isRetryableInferErr(err) || attempt == retries {
-			return client.ChatResult{}, lastErr
-		}
-		if err := sleepWithContext(ctx, backoff*time.Duration(1<<attempt)); err != nil {
-			return client.ChatResult{}, err
-		}
-	}
-	return client.ChatResult{}, lastErr
+		defer cancel()
+		return lm.DescribeImage(callCtx, req)
+	})
 }
 
 func commitUpdateWithRetries(
@@ -215,7 +222,7 @@ func commitUpdateWithRetries(
 			return "", "reread", errors.New("item is missing or deleted before update")
 		}
 		if slices.Contains(fresh.Tags, cfg.Tag) {
-			if fresh.Annotation == description {
+			if strings.TrimSpace(fresh.Annotation) == strings.TrimSpace(description) {
 				return successStatus, "", nil
 			}
 			return "already_tagged", "", nil
@@ -246,12 +253,60 @@ func commitUpdateWithRetries(
 	return "", lastStage, lastErr
 }
 
+func retryCall[T any](ctx context.Context, retries int, backoff time.Duration, retryable func(error) bool, fn func() (T, error)) (T, error) {
+	var zero T
+	var lastErr error
+	for attempt := 0; attempt <= retries; attempt++ {
+		if ctx.Err() != nil {
+			return zero, ctx.Err()
+		}
+		res, err := fn()
+		if err == nil {
+			return res, nil
+		}
+		if ctx.Err() != nil {
+			return zero, ctx.Err()
+		}
+		lastErr = err
+		if !retryable(err) || attempt == retries {
+			return zero, lastErr
+		}
+		if err := sleepWithContext(ctx, backoff*time.Duration(1<<attempt)); err != nil {
+			return zero, err
+		}
+	}
+	return zero, lastErr
+}
+
+func isServiceFailure(err error) bool {
+	var unreach *client.UnreachableError
+	if errors.As(err, &unreach) {
+		return true
+	}
+	var lmUnreach *client.LMUnreachableError
+	if errors.As(err, &lmUnreach) {
+		return true
+	}
+	var inf *client.InferenceError
+	if errors.As(err, &inf) {
+		return inf.Transient
+	}
+	var apiErr *client.APIError
+	return errors.As(err, &apiErr) && apiErr.Transient
+}
+
 func isRetryableInferErr(err error) bool {
 	var inf *client.InferenceError
 	if errors.As(err, &inf) {
 		return inf.Transient
 	}
-	return false
+	var lmUnreach *client.LMUnreachableError
+	return errors.As(err, &lmUnreach) && lmUnreach.Transient
+}
+
+func isRetryableLMErr(err error) bool {
+	var lmUnreach *client.LMUnreachableError
+	return errors.As(err, &lmUnreach) && lmUnreach.Transient
 }
 
 func isRetryableEagleErr(err error) bool {
@@ -260,7 +315,7 @@ func isRetryableEagleErr(err error) bool {
 		return apiErr.Transient
 	}
 	var unreach *client.UnreachableError
-	return errors.As(err, &unreach)
+	return errors.As(err, &unreach) && unreach.Transient
 }
 
 func sleepWithContext(ctx context.Context, d time.Duration) error {

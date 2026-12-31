@@ -55,8 +55,15 @@ func LoadImageDataURL(
 	fallbackThumb func(context.Context, string) (string, error),
 ) (string, error) {
 	origPath, thumbPath := locateItemFiles(libraryPath, item)
-	if thumbPath == "" && fallbackThumb != nil && (sourceMode == "thumbnail" || sourceMode == "auto") {
-		if resolved, err := fallbackThumb(ctx, item.ID); err == nil && resolved != "" {
+	needThumb := thumbPath == "" && fallbackThumb != nil &&
+		(sourceMode == "thumbnail" || (sourceMode == "auto" && (origPath == "" || !isStdlibDecodedExt(item.Ext))))
+	if needThumb {
+		resolved, err := fallbackThumb(ctx, item.ID)
+		if err != nil {
+			if ctx.Err() != nil || isTransportOrTransientEagleErr(err) {
+				return "", err
+			}
+		} else if resolved != "" {
 			thumbPath = resolved
 		}
 	}
@@ -220,6 +227,14 @@ func encodeImageFile(path string, maxDim int) (string, error) {
 		}
 		return "data:image/jpeg;base64," + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
 	}
+	if !isImageOpaque(img) {
+		flat := flattenOnWhite(img)
+		var buf bytes.Buffer
+		if err := png.Encode(&buf, flat); err != nil {
+			return "", err
+		}
+		return "data:image/png;base64," + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
+	}
 	if format == "jpeg" && orient > 1 {
 		var buf bytes.Buffer
 		if err := jpeg.Encode(&buf, img, &jpeg.Options{Quality: defaultJPEGQual}); err != nil {
@@ -239,6 +254,40 @@ func encodeImageFile(path string, maxDim int) (string, error) {
 		}
 		return "data:image/png;base64," + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
 	}
+}
+
+func isTransportOrTransientEagleErr(err error) bool {
+	var unreach *UnreachableError
+	if errors.As(err, &unreach) {
+		return true
+	}
+	var apiErr *APIError
+	return errors.As(err, &apiErr) && apiErr.Transient
+}
+
+func isImageOpaque(img image.Image) bool {
+	if op, ok := img.(interface{ Opaque() bool }); ok {
+		return op.Opaque()
+	}
+	return false
+}
+
+func flattenOnWhite(src image.Image) *image.RGBA {
+	b := src.Bounds()
+	dst := image.NewRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
+	for y := b.Min.Y; y < b.Max.Y; y++ {
+		for x := b.Min.X; x < b.Max.X; x++ {
+			r, g, bl, a := src.At(x, y).RGBA()
+			invA := 0xFFFF - a
+			dst.SetRGBA(x-b.Min.X, y-b.Min.Y, color.RGBA{
+				R: uint8((r + invA) >> 8),
+				G: uint8((g + invA) >> 8),
+				B: uint8((bl + invA) >> 8),
+				A: 255,
+			})
+		}
+	}
+	return dst
 }
 
 func isValidWebP(raw []byte) bool {

@@ -6,7 +6,6 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/providers/eagle/batch"
-	"github.com/pascalandy/nicely/providers/eagle/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
@@ -169,10 +168,10 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 		}
 	}
 
-	var onProgress func(done, total int, item client.EagleItem, status string)
+	var onProgress func(batch.ProgressEvent)
 	if !call.JSON && call.Stderr != nil {
-		onProgress = func(done, total int, item client.EagleItem, status string) {
-			_, _ = fmt.Fprintln(call.Stderr, formatProgressLine(call.Printer, done, total, item, status))
+		onProgress = func(ev batch.ProgressEvent) {
+			_, _ = fmt.Fprintln(call.Stderr, formatProgressLine(call.Printer, ev))
 		}
 	}
 	res := batch.Execute(ctx, eagleClient, lmClient, plan, batchCfg, onProgress)
@@ -188,6 +187,9 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 			"Failed":           res.Counts.Failed,
 			"Remaining":        res.Counts.Remaining,
 		}))
+		if res.StoppedEarly {
+			provider.PrintLine(call, call.Printer.N("eagle.text.describe_stopped_early", res.Counts.Remaining))
+		}
 	}
 	if res.Interrupted {
 		return contract.Outcome{Data: res}

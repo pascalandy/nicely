@@ -103,28 +103,28 @@ func (c *LMClient) ListModels(ctx context.Context) ([]LMModel, error) {
 	if err != nil {
 		if ctx.Err() != nil {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
-				return nil, &LMUnreachableError{URL: c.BaseURL, Detail: "request timed out", Cause: err}
+				return nil, &LMUnreachableError{URL: c.BaseURL, Detail: "request timed out", Transient: true, Cause: err}
 			}
 			return nil, ctx.Err()
 		}
-		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Cause: err}
+		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Transient: true, Cause: err}
 	}
 	defer func() { _ = resp.Body.Close() }()
 	raw, err := io.ReadAll(io.LimitReader(resp.Body, maxAPIResponseBytes))
 	if err != nil {
 		if ctx.Err() != nil {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
-				return nil, &LMUnreachableError{URL: c.BaseURL, Detail: "request timed out", Cause: err}
+				return nil, &LMUnreachableError{URL: c.BaseURL, Detail: "request timed out", Transient: true, Cause: err}
 			}
 			return nil, ctx.Err()
 		}
-		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Cause: err}
+		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Transient: true, Cause: err}
 	}
 	if resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
-		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: fmt.Sprintf("HTTP %d authentication rejected", resp.StatusCode)}
+		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: fmt.Sprintf("HTTP %d authentication rejected", resp.StatusCode), Transient: false}
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: extractLMError(resp.StatusCode, raw)}
+		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: extractLMError(resp.StatusCode, raw), Transient: isTransientStatus(resp.StatusCode)}
 	}
 	var payload struct {
 		Models []LMModel `json:"models"`

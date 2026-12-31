@@ -16,7 +16,6 @@ import (
 	"github.com/pascalandy/nicely/sdk/command"
 	"github.com/pascalandy/nicely/sdk/config"
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -66,7 +65,7 @@ func loadSettings(call provider.Call) (settings, *contract.Problem) {
 	if err != nil {
 		return s, &contract.Problem{
 			Code:    contract.ConfigInvalid,
-			Message: p.T("eagle.error.config_invalid", fields{"Detail": i18n.Clip(err.Error())}),
+			Message: p.T("eagle.error.config_invalid", fields{"Detail": provider.Display(err.Error())}),
 			Hint:    p.T("eagle.hint.config_invalid", nil),
 		}
 	}

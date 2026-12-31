@@ -52,7 +52,7 @@ func readPromptFile(call provider.Call, path string) (string, *contract.Problem)
 	}
 	info, err := os.Lstat(path)
 	if err != nil {
-		return "", failKey("eagle.error.prompt_invalid", fields{"Detail": i18n.Clip(err.Error())})
+		return "", failKey("eagle.error.prompt_invalid", fields{"Detail": provider.Display(err.Error())})
 	}
 	if !info.Mode().IsRegular() {
 		return "", failKey("eagle.error.prompt_not_regular", nil)
@@ -65,12 +65,12 @@ func readPromptFile(call provider.Call, path string) (string, *contract.Problem)
 	}
 	f, err := os.Open(path)
 	if err != nil {
-		return "", failKey("eagle.error.prompt_invalid", fields{"Detail": i18n.Clip(err.Error())})
+		return "", failKey("eagle.error.prompt_invalid", fields{"Detail": provider.Display(err.Error())})
 	}
 	defer func() { _ = f.Close() }()
 	raw, err := io.ReadAll(io.LimitReader(f, maxPromptFileBytes+1))
 	if err != nil {
-		return "", failKey("eagle.error.prompt_invalid", fields{"Detail": i18n.Clip(err.Error())})
+		return "", failKey("eagle.error.prompt_invalid", fields{"Detail": provider.Display(err.Error())})
 	}
 	if len(raw) > maxPromptFileBytes {
 		return "", failKey("eagle.error.prompt_too_large", fields{"MaxBytes": maxPromptFileBytes})
@@ -86,7 +86,8 @@ func readPromptFile(call provider.Call, path string) (string, *contract.Problem)
 }
 
 func confirmReplace(ctx context.Context, call provider.Call, plan *batch.PlanResult) *contract.Problem {
-	if plan.Counts.ToReplace == 0 || call.Flags["force"] == "true" {
+	replaceCount := plan.PlannedReplacements()
+	if replaceCount == 0 || call.Flags["force"] == "true" {
 		return nil
 	}
 	p := call.Printer
@@ -94,15 +95,15 @@ func confirmReplace(ctx context.Context, call provider.Call, plan *batch.PlanRes
 	if call.Mode != contract.Interactive {
 		return &contract.Problem{
 			Code:    contract.ConfirmationRequired,
-			Message: p.N("eagle.confirm.required", plan.Counts.ToReplace, fields{"Folder": folder}),
+			Message: p.N("eagle.confirm.required", replaceCount, fields{"Folder": folder}),
 			Hint:    p.T("eagle.hint.confirm_replace", nil),
 		}
 	}
 	yes, err := tui.Confirm(ctx, call.Stdin, call.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
-		Question: p.N("eagle.confirm.question", plan.Counts.ToReplace),
+		Question: p.N("eagle.confirm.question", replaceCount),
 		Facts: []tui.Fact{
 			{Label: p.T("eagle.confirm.fact_folder", nil), Value: folder},
-			{Label: p.T("eagle.confirm.fact_items", nil), Value: strconv.Itoa(plan.Counts.ToReplace)},
+			{Label: p.T("eagle.confirm.fact_items", nil), Value: strconv.Itoa(replaceCount)},
 			{Label: p.T("eagle.confirm.fact_backup", nil), Value: p.T("eagle.confirm.backup_none", nil)},
 		},
 		Choices: p.T("eagle.confirm.choices", nil),
@@ -112,7 +113,7 @@ func confirmReplace(ctx context.Context, call provider.Call, plan *batch.PlanRes
 	case err != nil:
 		return &contract.Problem{
 			Code:    contract.Runtime,
-			Message: p.T("eagle.error.runtime", fields{"Detail": i18n.Clip(err.Error())}),
+			Message: p.T("eagle.error.runtime", fields{"Detail": provider.Display(err.Error())}),
 			Hint:    p.T("eagle.hint.runtime", nil),
 		}
 	case !yes:
@@ -126,18 +127,29 @@ func confirmReplace(ctx context.Context, call provider.Call, plan *batch.PlanRes
 	}
 }
 
-func formatProgressLine(p *i18n.Printer, done, total int, item client.EagleItem, status string) string {
-	statusKey := "eagle.progress.status." + status
-	switch status {
+func formatProgressLine(p *i18n.Printer, ev batch.ProgressEvent) string {
+	statusKey := "eagle.progress.status." + ev.Status
+	switch ev.Status {
 	case "described", "replaced", "already_tagged", "concurrent_edit", "failed":
 	default:
 		statusKey = "eagle.progress.status.failed"
 	}
+	if ev.Failure != nil {
+		return p.T("eagle.progress.line_failed", fields{
+			"Done":   ev.Done,
+			"Total":  ev.Total,
+			"Name":   provider.Display(ev.Item.Name),
+			"ID":     provider.Display(ev.Item.ID),
+			"Status": p.T(statusKey, nil),
+			"Stage":  provider.Display(ev.Failure.Stage),
+			"Detail": provider.Display(ev.Failure.Message),
+		})
+	}
 	return p.T("eagle.progress.line", fields{
-		"Done":   done,
-		"Total":  total,
-		"Name":   provider.Display(item.Name),
-		"ID":     provider.Display(item.ID),
+		"Done":   ev.Done,
+		"Total":  ev.Total,
+		"Name":   provider.Display(ev.Item.Name),
+		"ID":     provider.Display(ev.Item.ID),
 		"Status": p.T(statusKey, nil),
 	})
 }

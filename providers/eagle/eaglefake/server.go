@@ -48,6 +48,7 @@ type Server struct {
 	EagleToken             string
 	LMToken                string
 	FolderError            string
+	FailFolderOnce         int
 	FailItemOnce           map[string]int
 	FailItemPermanent      map[string]string
 	HangItem               map[string]time.Duration
@@ -156,6 +157,7 @@ func (s *Server) MutateItem(id string, fn func(*ItemRecord)) {
 func (s *Server) ClearFaults() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.FailFolderOnce = 0
 	s.FailItemOnce = map[string]int{}
 	s.FailItemPermanent = map[string]string{}
 	s.HangItem = map[string]time.Duration{}

@@ -104,8 +104,8 @@ func TestConsecutiveFailureStopLimitThinkAndEnvTokens(t *testing.T) {
 	}
 
 	t.Setenv("EAGLE_API_TOKEN", "secret-eagle-tok")
-	srv.UnclosedThinkItem["call:0"] = true
-	srv.FailItemPermanent["call:1"] = "context length exceeded"
+	srv.FailItemOnce["call:0"] = 1
+	srv.FailItemOnce["call:1"] = 1
 	stopOut := handleDescribe(t.Context(), provider.Call{
 		Path: "eagle describe",
 		Flags: map[string]string{

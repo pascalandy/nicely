@@ -4,7 +4,6 @@ import (
 	"context"
 
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -53,7 +52,7 @@ func handleStatus(ctx context.Context, call provider.Call) contract.Outcome {
 				Component: "eagle",
 				Status:    "fail",
 				Code:      string(codeUnreachable),
-				Message:   p.T("eagle.status.eagle_fail", fields{"URL": cfg.eagleURL, "Detail": i18n.Clip(appErr.Error())}),
+				Message:   p.T("eagle.status.eagle_fail", fields{"URL": cfg.eagleURL, "Detail": provider.Display(appErr.Error())}),
 				Hint:      p.T("eagle.status.eagle_hint", nil),
 			})
 		case libErr != nil:
@@ -63,7 +62,7 @@ func handleStatus(ctx context.Context, call provider.Call) contract.Outcome {
 				Component: "eagle",
 				Status:    "fail",
 				Code:      string(codeUnreachable),
-				Message:   p.T("eagle.status.eagle_fail", fields{"URL": cfg.eagleURL, "Detail": i18n.Clip(libErr.Error())}),
+				Message:   p.T("eagle.status.eagle_fail", fields{"URL": cfg.eagleURL, "Detail": provider.Display(libErr.Error())}),
 				Hint:      p.T("eagle.status.eagle_hint", nil),
 			})
 		default:
@@ -83,7 +82,7 @@ func handleStatus(ctx context.Context, call provider.Call) contract.Outcome {
 				Component: "eagle",
 				Status:    "fail",
 				Code:      string(codeLMUnreachable),
-				Message:   p.T("eagle.status.lm_fail", fields{"URL": cfg.lmURL, "Detail": i18n.Clip(lmErr.Error())}),
+				Message:   p.T("eagle.status.lm_fail", fields{"URL": cfg.lmURL, "Detail": provider.Display(lmErr.Error())}),
 				Hint:      p.T("eagle.status.lm_hint", nil),
 			})
 		} else {

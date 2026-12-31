@@ -6,10 +6,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
-	"net/url"
-	"slices"
 	"strings"
 	"time"
 )
@@ -250,57 +247,14 @@ func (c *EagleClient) UpdateItem(ctx context.Context, id, annotation string, tag
 	if err != nil {
 		return EagleItem{}, err
 	}
-	if updated.Annotation != annotation || !tagsMatch(updated.Tags, tags) {
-		return EagleItem{}, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/item/update", StatusCode: http.StatusOK, Message: "Eagle update response did not match written annotation and tags"}
+	if strings.TrimSpace(updated.Annotation) == strings.TrimSpace(annotation) && tagsMatch(updated.Tags, tags) {
+		return *updated, nil
 	}
-	return *updated, nil
-}
-
-func tagsMatch(got, want []string) bool {
-	if len(got) != len(want) {
-		return false
-	}
-	for _, w := range want {
-		if !slices.Contains(got, w) {
-			return false
+	// Re-read once before failing so server normalization does not misreport a saved item.
+	if fresh, rErr := c.GetItem(ctx, id); rErr == nil && fresh != nil {
+		if strings.TrimSpace(fresh.Annotation) == strings.TrimSpace(annotation) && tagsMatch(fresh.Tags, tags) {
+			return *fresh, nil
 		}
 	}
-	return true
-}
-
-func decodeVerifiedItem(baseURL, endpoint, wantID string, raw json.RawMessage) (*EagleItem, error) {
-	var rawMap map[string]json.RawMessage
-	if err := json.Unmarshal(raw, &rawMap); err != nil {
-		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: "invalid item JSON object"}
-	}
-	rawTags, hasTags := rawMap["tags"]
-	if !hasTags || bytes.Equal(bytes.TrimSpace(rawTags), []byte("null")) {
-		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: "item response omitted tags array"}
-	}
-	var item EagleItem
-	if err := json.Unmarshal(raw, &item); err != nil {
-		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: "invalid item payload"}
-	}
-	if item.ID != wantID {
-		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: fmt.Sprintf("item response ID %q did not match %q", item.ID, wantID)}
-	}
-	if item.Tags == nil {
-		item.Tags = []string{}
-	}
-	return &item, nil
-}
-
-// ThumbnailPath queries legacy V1 GET /api/item/thumbnail as a read-only fallback.
-func (c *EagleClient) ThumbnailPath(ctx context.Context, id string) (string, error) {
-	q := url.Values{}
-	q.Set("id", id)
-	data, err := c.doJSON(ctx, http.MethodGet, "/api/item/thumbnail", q, nil)
-	if err != nil {
-		return "", err
-	}
-	var raw string
-	if err := json.Unmarshal(data, &raw); err != nil || strings.TrimSpace(raw) == "" {
-		return "", &APIError{URL: c.BaseURL, Endpoint: "/api/item/thumbnail", StatusCode: http.StatusOK, Message: "missing thumbnail path"}
-	}
-	return decodeEaglePath(raw), nil
+	return EagleItem{}, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/item/update", StatusCode: http.StatusOK, Message: "Eagle update response did not match written annotation and tags"}
 }

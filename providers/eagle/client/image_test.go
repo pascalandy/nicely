@@ -110,6 +110,36 @@ func TestEXIFOrientationAndAlphaCompositing(t *testing.T) {
 	if r < 0xF000 || g < 0xF000 || b < 0xF000 {
 		t.Fatalf("expected white background for transparent pixel, got RGB=(%x,%x,%x)", r, g, b)
 	}
+
+	// Small 20x20 transparent PNG also composites alpha over white.
+	smallDir := filepath.Join(libDir, "images", "A2.info")
+	if err := os.MkdirAll(smallDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	smallPNG := image.NewNRGBA(image.Rect(0, 0, 20, 20))
+	var sBuf bytes.Buffer
+	if err := png.Encode(&sBuf, smallPNG); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(smallDir, "icon.png"), sBuf.Bytes(), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	sURL, err := LoadImageDataURL(t.Context(), libDir, EagleItem{ID: "A2", Name: "icon", Ext: "png"}, "original", 1024, nil)
+	if err != nil {
+		t.Fatalf("small alpha PNG load failed: %v", err)
+	}
+	sRaw, err := base64.StdEncoding.DecodeString(strings.SplitN(sURL, ",", 2)[1])
+	if err != nil {
+		t.Fatal(err)
+	}
+	sDecoded, _, err := image.Decode(bytes.NewReader(sRaw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sr, sg, sb, sa := sDecoded.At(0, 0).RGBA()
+	if sr < 0xF000 || sg < 0xF000 || sb < 0xF000 || sa != 0xFFFF {
+		t.Fatalf("expected opaque white pixel on small PNG, got RGBA=(%x,%x,%x,%x)", sr, sg, sb, sa)
+	}
 }
 
 func injectEXIFOrientation(jpg []byte, orientation uint16) []byte {

@@ -9,7 +9,6 @@ import (
 	"github.com/pascalandy/nicely/providers/eagle/batch"
 	"github.com/pascalandy/nicely/providers/eagle/client"
 	"github.com/pascalandy/nicely/sdk/contract"
-	"github.com/pascalandy/nicely/sdk/i18n"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
 
@@ -25,17 +24,25 @@ const (
 	codePartialFailure       contract.Code = "EAGLE_PARTIAL_FAILURE"
 )
 
+func displayList(items []string) string {
+	safe := make([]string, len(items))
+	for i, s := range items {
+		safe[i] = provider.Display(s)
+	}
+	return strings.Join(safe, ", ")
+}
+
 func mapError(call provider.Call, err error) contract.Outcome {
 	if errors.Is(err, context.Canceled) {
 		return contract.Outcome{}
 	}
 	var unreach *client.UnreachableError
 	if errors.As(err, &unreach) {
-		return provider.Fail(call, codeUnreachable, "eagle.error.unreachable", "eagle.hint.unreachable", fields{"URL": unreach.URL, "Detail": i18n.Clip(unreach.Detail)})
+		return provider.Fail(call, codeUnreachable, "eagle.error.unreachable", "eagle.hint.unreachable", fields{"URL": unreach.URL, "Detail": provider.Display(unreach.Detail)})
 	}
 	var lmUnreach *client.LMUnreachableError
 	if errors.As(err, &lmUnreach) {
-		return provider.Fail(call, codeLMUnreachable, "eagle.error.lm_unreachable", "eagle.hint.lm_unreachable", fields{"URL": lmUnreach.URL, "Detail": i18n.Clip(lmUnreach.Detail)})
+		return provider.Fail(call, codeLMUnreachable, "eagle.error.lm_unreachable", "eagle.hint.lm_unreachable", fields{"URL": lmUnreach.URL, "Detail": provider.Display(lmUnreach.Detail)})
 	}
 	var notFound *batch.FolderNotFoundError
 	if errors.As(err, &notFound) {
@@ -58,16 +65,16 @@ func mapError(call provider.Call, err error) contract.Outcome {
 		return provider.Fail(call, codeReasoningUnsupported, "eagle.error.reasoning_unsupported", "eagle.hint.reasoning_unsupported", fields{
 			"Model":     provider.Display(badReason.Model),
 			"Reasoning": provider.Display(badReason.Reasoning),
-			"Allowed":   strings.Join(badReason.Allowed, ", "),
+			"Allowed":   displayList(badReason.Allowed),
 		})
 	}
 	var apiErr *client.APIError
 	if errors.As(err, &apiErr) {
 		lower := strings.ToLower(apiErr.Message)
 		if strings.Contains(lower, "invalid api token") || strings.Contains(lower, "authentication rejected") {
-			return provider.Fail(call, codeUnreachable, "eagle.error.unreachable", "eagle.hint.unreachable", fields{"URL": cmp.Or(apiErr.URL, apiErr.Endpoint), "Detail": i18n.Clip(apiErr.Message)})
+			return provider.Fail(call, codeUnreachable, "eagle.error.unreachable", "eagle.hint.unreachable", fields{"URL": cmp.Or(apiErr.URL, apiErr.Endpoint), "Detail": provider.Display(apiErr.Message)})
 		}
-		return provider.Fail(call, contract.Runtime, "eagle.error.runtime", "eagle.hint.runtime", fields{"Detail": i18n.Clip(apiErr.Message)})
+		return provider.Fail(call, contract.Runtime, "eagle.error.runtime", "eagle.hint.runtime", fields{"Detail": provider.Display(apiErr.Message)})
 	}
-	return provider.Fail(call, contract.Runtime, "eagle.error.runtime", "eagle.hint.runtime", fields{"Detail": i18n.Clip(err.Error())})
+	return provider.Fail(call, contract.Runtime, "eagle.error.runtime", "eagle.hint.runtime", fields{"Detail": provider.Display(err.Error())})
 }

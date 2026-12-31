@@ -76,12 +76,13 @@ ncly eagle describe --folder <name-or-id-or-path> --tag <tag> --model <model> [f
 - Pre-flight calls `GET /api/v1/models` to verify model presence, vision capability, and supported `--reasoning` options.
   When a vision model exposes no reasoning setting, the default omits `reasoning`; passing `--reasoning` explicitly fails with `EAGLE_REASONING_UNSUPPORTED`.
 - Inference runs strictly one image at a time against `POST /api/v1/chat` with `store: false`.
-- Decoded JPEG, PNG, and GIF images apply EXIF orientation, composite alpha on white, and downscale above `--max-image-dim` (default 1024 px).
+- Decoded JPEG, PNG, and GIF images apply EXIF orientation, composite transparent pixels on white, and downscale above `--max-image-dim` (default 1024 px).
   WebP items prefer Eagle's PNG thumbnail in `auto` mode and pass through directly only after RIFF/VP8 header validation.
   Non-stdlib formats (HEIC, RAW, PSD, TIFF, SVG) fall back to Eagle's local thumbnail preview in `auto` mode.
 - Stray `<think>...</think>` blocks are stripped; unclosed reasoning blocks, empty replies, or outputs hitting `--max-tokens` fail the item without writing.
-- Every Eagle and LM Studio HTTP call uses `--request-timeout` (default `120s`) and retries transient errors up to `--retries` times (default `2`).
-- `--max-consecutive-failures` (default `5`) counts consecutive service failures only; local unreadable image files never halt a resume.
+- Every Eagle and LM Studio HTTP call uses `--request-timeout` (default `120s`) and retries transient transport, 429, or 5xx errors up to `--retries` times (default `2`).
+- `--max-consecutive-failures` (default `5`) counts consecutive service failures (transport, auth, thumbnail lookup, 429, or 5xx) only.
+  Per-item image or model content failures never block a resume.
 - `--limit` caps candidate items attempted per run for pilot runs.
 - `SIGINT` or `SIGTERM` stops cleanly after aborting the in-flight request; rerunning the same command resumes from untagged items.
 - `--dry-run` resolves the folder, inspects LM Studio capabilities, counts every disposition, and performs zero inference or writes.

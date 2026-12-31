@@ -57,9 +57,17 @@ func (s *Server) handleEagle(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleFolderGet(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
+	failOnce := s.FailFolderOnce > 0
+	if failOnce {
+		s.FailFolderOnce--
+	}
 	folderErr := s.FolderError
 	roots := slices.Clone(s.Folders)
 	s.mu.Unlock()
+	if failOnce {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"status": "error", "message": "temporary folder scan error"})
+		return
+	}
 	if folderErr != "" {
 		writeJSON(w, http.StatusInternalServerError, map[string]any{"status": "error", "message": folderErr})
 		return

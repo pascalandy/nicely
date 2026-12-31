@@ -100,6 +100,17 @@ type PlanResult struct {
 	Candidates  []Candidate
 }
 
+// PlannedReplacements returns how many candidates kept after --limit will overwrite existing text.
+func (p *PlanResult) PlannedReplacements() int {
+	n := 0
+	for _, c := range p.Candidates {
+		if c.Disposition == DispositionReplace {
+			n++
+		}
+	}
+	return n
+}
+
 // ItemFailure records one failed item without aborting the batch.
 type ItemFailure struct {
 	ID      string `json:"id"`
@@ -175,11 +186,19 @@ func MergeTag(existing []string, tag string) []string {
 
 // Plan resolves the target folder, validates LM Studio, and classifies all items.
 func Plan(ctx context.Context, eagle EagleAPI, lm LMAPI, cfg Config) (*PlanResult, error) {
-	lib, err := eagle.LibraryInfo(ctx)
+	backoff := cfg.RetryBackoff
+	if backoff <= 0 {
+		backoff = 250 * time.Millisecond
+	}
+	lib, err := retryCall(ctx, cfg.Retries, backoff, isRetryableEagleErr, func() (client.LibraryInfo, error) {
+		return eagle.LibraryInfo(ctx)
+	})
 	if err != nil {
 		return nil, err
 	}
-	roots, err := eagle.ListFolders(ctx)
+	roots, err := retryCall(ctx, cfg.Retries, backoff, isRetryableEagleErr, func() ([]client.EagleFolder, error) {
+		return eagle.ListFolders(ctx)
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -188,7 +207,10 @@ func Plan(ctx context.Context, eagle EagleAPI, lm LMAPI, cfg Config) (*PlanResul
 	if err != nil {
 		return nil, err
 	}
-	_, effectiveReasoning, err := lm.ValidateModel(ctx, cfg.Model, cfg.Reasoning, cfg.ReasoningExplicit)
+	effectiveReasoning, err := retryCall(ctx, cfg.Retries, backoff, isRetryableLMErr, func() (string, error) {
+		_, eff, vErr := lm.ValidateModel(ctx, cfg.Model, cfg.Reasoning, cfg.ReasoningExplicit)
+		return eff, vErr
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -196,7 +218,9 @@ func Plan(ctx context.Context, eagle EagleAPI, lm LMAPI, cfg Config) (*PlanResul
 	seen := make(map[string]bool)
 	var items []client.EagleItem
 	for _, fid := range targetIDs {
-		pageItems, err := eagle.ListFolderItems(ctx, fid)
+		pageItems, err := retryCall(ctx, cfg.Retries, backoff, isRetryableEagleErr, func() ([]client.EagleItem, error) {
+			return eagle.ListFolderItems(ctx, fid)
+		})
 		if err != nil {
 			return nil, err
 		}

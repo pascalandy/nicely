@@ -11,9 +11,10 @@ import (
 
 // LMUnreachableError reports a transport or auth failure reaching LM Studio.
 type LMUnreachableError struct {
-	URL    string
-	Detail string
-	Cause  error
+	URL       string
+	Detail    string
+	Transient bool
+	Cause     error
 }
 
 func (e *LMUnreachableError) Error() string {

@@ -160,6 +160,11 @@ other = "Dry run for {{.Path}} ({{.ID}}, folders={{.Folders}}): total={{.Total}}
 description = "Human output summary for eagle describe execution"
 other = "Processed {{.Path}} ({{.ID}}): described={{.Described}}, replaced={{.Replaced}}, already_tagged={{.AlreadyTagged}}, already_described={{.AlreadyDescribed}}, concurrent_edit={{.ConcurrentEdit}}, failed={{.Failed}}, remaining={{.Remaining}}."
 
+["eagle.text.describe_stopped_early"]
+description = "Human output line when describe stops early after repeated service failures"
+one = "Stopped early after repeated service failures; {{.Count}} item remains."
+other = "Stopped early after repeated service failures; {{.Count}} items remain."
+
 ["eagle.pending.eagle_write"]
 description = "Dry-run pending check noting Eagle writes happen only during execution"
 other = "Eagle item descriptions and tags are updated only during execution."
@@ -213,6 +218,10 @@ other = "Add --force to replace existing untagged descriptions, or omit --replac
 ["eagle.progress.line"]
 description = "Stderr progress line printed after each item in human mode"
 other = "[{{.Done}}/{{.Total}}] {{.Name}} ({{.ID}}): {{.Status}}"
+
+["eagle.progress.line_failed"]
+description = "Stderr progress line printed after a failed item in human mode with stage and detail"
+other = "[{{.Done}}/{{.Total}}] {{.Name}} ({{.ID}}): {{.Status}} ({{.Stage}}: {{.Detail}})"
 
 ["eagle.progress.status.described"]
 description = "Progress status when a blank item was described and tagged"
@@ -392,7 +401,7 @@ other = "Completed with {{.Failed}} failed items; completed items are preserved 
 
 ["eagle.hint.partial_failure"]
 description = "Hint when a batch finishes with failed items"
-other = "Inspect the failures array, fix the cause, and rerun the same command to resume."
+other = "Review the failure details above (or the failures array with --json), fix the cause, and rerun the same command to resume."
 
 ["eagle.error.runtime"]
 description = "Generic runtime error"

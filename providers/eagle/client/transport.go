@@ -10,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 )
 
@@ -24,9 +25,10 @@ var (
 
 // UnreachableError reports a transport or authentication failure reaching Eagle.
 type UnreachableError struct {
-	URL    string
-	Detail string
-	Cause  error
+	URL       string
+	Detail    string
+	Transient bool
+	Cause     error
 }
 
 func (e *UnreachableError) Error() string {
@@ -134,25 +136,25 @@ func (c *EagleClient) doJSON(ctx context.Context, method, path string, query url
 	if err != nil {
 		if ctx.Err() != nil {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
-				return nil, &UnreachableError{URL: c.BaseURL, Detail: "request timed out", Cause: err}
+				return nil, &UnreachableError{URL: c.BaseURL, Detail: "request timed out", Transient: true, Cause: err}
 			}
 			return nil, ctx.Err()
 		}
-		return nil, &UnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Cause: err}
+		return nil, &UnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Transient: true, Cause: err}
 	}
 	defer func() { _ = resp.Body.Close() }()
 	raw, err := io.ReadAll(io.LimitReader(resp.Body, maxAPIResponseBytes))
 	if err != nil {
 		if ctx.Err() != nil {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
-				return nil, &UnreachableError{URL: c.BaseURL, Detail: "request timed out", Cause: err}
+				return nil, &UnreachableError{URL: c.BaseURL, Detail: "request timed out", Transient: true, Cause: err}
 			}
 			return nil, ctx.Err()
 		}
-		return nil, &UnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Cause: err}
+		return nil, &UnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Transient: true, Cause: err}
 	}
 	if resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
-		return nil, &UnreachableError{URL: c.BaseURL, Detail: fmt.Sprintf("HTTP %d authentication rejected", resp.StatusCode)}
+		return nil, &UnreachableError{URL: c.BaseURL, Detail: fmt.Sprintf("HTTP %d authentication rejected", resp.StatusCode), Transient: false}
 	}
 	var env jsendEnvelope
 	_ = json.Unmarshal(raw, &env)
@@ -218,4 +220,53 @@ func safeNetDetail(err error) string {
 		return "request timed out"
 	}
 	return err.Error()
+}
+
+func tagsMatch(got, want []string) bool {
+	if len(got) != len(want) {
+		return false
+	}
+	for _, w := range want {
+		if !slices.Contains(got, w) {
+			return false
+		}
+	}
+	return true
+}
+
+func decodeVerifiedItem(baseURL, endpoint, wantID string, raw json.RawMessage) (*EagleItem, error) {
+	var rawMap map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &rawMap); err != nil {
+		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: "invalid item JSON object"}
+	}
+	rawTags, hasTags := rawMap["tags"]
+	if !hasTags || bytes.Equal(bytes.TrimSpace(rawTags), []byte("null")) {
+		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: "item response omitted tags array"}
+	}
+	var item EagleItem
+	if err := json.Unmarshal(raw, &item); err != nil {
+		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: "invalid item payload"}
+	}
+	if item.ID != wantID {
+		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: fmt.Sprintf("item response ID %q did not match %q", item.ID, wantID)}
+	}
+	if item.Tags == nil {
+		item.Tags = []string{}
+	}
+	return &item, nil
+}
+
+// ThumbnailPath queries legacy V1 GET /api/item/thumbnail as a read-only fallback.
+func (c *EagleClient) ThumbnailPath(ctx context.Context, id string) (string, error) {
+	q := url.Values{}
+	q.Set("id", id)
+	data, err := c.doJSON(ctx, http.MethodGet, "/api/item/thumbnail", q, nil)
+	if err != nil {
+		return "", err
+	}
+	var raw string
+	if err := json.Unmarshal(data, &raw); err != nil || strings.TrimSpace(raw) == "" {
+		return "", &APIError{URL: c.BaseURL, Endpoint: "/api/item/thumbnail", StatusCode: http.StatusOK, Message: "missing thumbnail path"}
+	}
+	return decodeEaglePath(raw), nil
 }
