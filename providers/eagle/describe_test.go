@@ -95,11 +95,22 @@ func TestAlreadyDescribedDefaultVsReplaceAndTagPreservation(t *testing.T) {
 	}
 
 	srv.OnChatStart = nil
-	repOut := handleDescribe(t.Context(), provider.Call{
+	refuseOut := handleDescribe(t.Context(), provider.Call{
 		Path: "eagle describe",
 		Flags: map[string]string{
 			"folder": "Album", "tag": "ai-described", "model": "qwen/qwen4-35b-a3b",
 			"replace-existing": "true", "eagle-url": srv.EagleServer.URL, "lm-url": srv.LMServer.URL,
+		},
+		JSON: true, Printer: printer,
+	})
+	if len(refuseOut.Errors) != 1 || refuseOut.Errors[0].Code != "CONFIRMATION_REQUIRED" {
+		t.Fatalf("expected CONFIRMATION_REQUIRED without --force, got %+v", refuseOut.Errors)
+	}
+	repOut := handleDescribe(t.Context(), provider.Call{
+		Path: "eagle describe",
+		Flags: map[string]string{
+			"folder": "Album", "tag": "ai-described", "model": "qwen/qwen4-35b-a3b",
+			"replace-existing": "true", "force": "true", "eagle-url": srv.EagleServer.URL, "lm-url": srv.LMServer.URL,
 		},
 		JSON: true, Printer: printer,
 	})

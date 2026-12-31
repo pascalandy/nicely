@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"time"
 
 	"github.com/pascalandy/nicely/providers/eagle/client"
 )
@@ -14,7 +15,18 @@ import (
 func (s *Server) handleEagle(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
 	wantToken := s.EagleToken
+	hang := s.HangEagle[r.URL.Path]
+	if hang == 0 {
+		hang = s.HangEagle["any"]
+	}
 	s.mu.Unlock()
+	if hang > 0 {
+		select {
+		case <-time.After(hang):
+		case <-r.Context().Done():
+			return
+		}
+	}
 	if wantToken != "" && r.URL.Query().Get("token") != wantToken {
 		writeJSON(w, http.StatusUnauthorized, map[string]any{"status": "error", "message": "Unauthorized"})
 		return
@@ -106,6 +118,10 @@ func (s *Server) handleItemGet(w http.ResponseWriter, r *http.Request) {
 	}
 
 	s.mu.Lock()
+	malformedMode := ""
+	if req.ID != "" {
+		malformedMode = s.MalformedItemGet[req.ID]
+	}
 	var matched []client.EagleItem
 	for _, id := range s.ItemOrder {
 		rec := s.Items[id]
@@ -122,6 +138,25 @@ func (s *Server) handleItemGet(w http.ResponseWriter, r *http.Request) {
 		matched = append(matched, cp)
 	}
 	s.mu.Unlock()
+
+	if malformedMode == "omit-tags" {
+		writeJSON(w, http.StatusOK, map[string]any{
+			"status": "success",
+			"data": map[string]any{
+				"data": []map[string]any{{"id": req.ID, "name": "broken", "ext": "png"}},
+			},
+		})
+		return
+	}
+	if malformedMode == "wrong-id" {
+		writeJSON(w, http.StatusOK, map[string]any{
+			"status": "success",
+			"data": map[string]any{
+				"data": []map[string]any{{"id": "DIFFERENT_ID", "name": "wrong", "ext": "png", "tags": []string{}}},
+			},
+		})
+		return
+	}
 
 	start := min(req.Offset, len(matched))
 	end := min(start+req.Limit, len(matched))
@@ -157,6 +192,15 @@ func (s *Server) handleItemUpdate(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"status": "success", "data": false})
 		return
 	}
+	if left := s.FailUpdateOnce[req.ID]; left > 0 {
+		s.FailUpdateOnce[req.ID] = left - 1
+		if s.OnBeforeUpdate != nil {
+			s.OnBeforeUpdate(req.ID, rec)
+		}
+		s.mu.Unlock()
+		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"status": "error", "message": "temporary eagle update failure"})
+		return
+	}
 	if s.OnBeforeUpdate != nil {
 		s.OnBeforeUpdate(req.ID, rec)
 	}
@@ -174,9 +218,17 @@ func (s *Server) handleItemUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 	rec.UpdateCount++
 	s.UpdateCalls++
+	dropResp := s.DropUpdateResponseOnce[req.ID]
+	if dropResp {
+		delete(s.DropUpdateResponseOnce, req.ID)
+	}
 	updated := rec.Item
 	updated.Tags = slices.Clone(rec.Item.Tags)
 	s.mu.Unlock()
+	if dropResp {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]any{"status": "error", "message": "response lost after commit"})
+		return
+	}
 	writeJSON(w, http.StatusOK, map[string]any{"status": "success", "data": updated})
 }
 

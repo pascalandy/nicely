@@ -1,6 +1,7 @@
 package eagle
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"strings"
@@ -64,7 +65,7 @@ func mapError(call provider.Call, err error) contract.Outcome {
 	if errors.As(err, &apiErr) {
 		lower := strings.ToLower(apiErr.Message)
 		if strings.Contains(lower, "invalid api token") || strings.Contains(lower, "authentication rejected") {
-			return provider.Fail(call, codeUnreachable, "eagle.error.unreachable", "eagle.hint.unreachable", fields{"URL": apiErr.Endpoint, "Detail": i18n.Clip(apiErr.Message)})
+			return provider.Fail(call, codeUnreachable, "eagle.error.unreachable", "eagle.hint.unreachable", fields{"URL": cmp.Or(apiErr.URL, apiErr.Endpoint), "Detail": i18n.Clip(apiErr.Message)})
 		}
 		return provider.Fail(call, contract.Runtime, "eagle.error.runtime", "eagle.hint.runtime", fields{"Detail": i18n.Clip(apiErr.Message)})
 	}

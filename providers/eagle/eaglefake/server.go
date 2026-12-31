@@ -40,36 +40,46 @@ type Server struct {
 	LMServer    *httptest.Server
 	LibraryPath string
 
-	mu                  sync.Mutex
-	Folders             []client.EagleFolder
-	Items               map[string]*ItemRecord
-	ItemOrder           []string
-	Models              []client.LMModel
-	EagleToken          string
-	LMToken             string
-	FolderError         string
-	FailItemOnce        map[string]int
-	FailItemPermanent   map[string]string
-	HangItem            map[string]time.Duration
-	LeakThinkItem       map[string]bool
-	UnclosedThinkItem   map[string]bool
-	OnChatStart         func(callIndex int, call ChatCall)
-	OnBeforeUpdate      func(itemID string, rec *ItemRecord)
-	ChatCalls           []ChatCall
-	UpdateCalls         int
-	LastGetFieldsBugHit bool
+	mu                     sync.Mutex
+	Folders                []client.EagleFolder
+	Items                  map[string]*ItemRecord
+	ItemOrder              []string
+	Models                 []client.LMModel
+	EagleToken             string
+	LMToken                string
+	FolderError            string
+	FailItemOnce           map[string]int
+	FailItemPermanent      map[string]string
+	HangItem               map[string]time.Duration
+	LeakThinkItem          map[string]bool
+	UnclosedThinkItem      map[string]bool
+	TruncateItem           map[string]bool
+	FailUpdateOnce         map[string]int
+	DropUpdateResponseOnce map[string]bool
+	HangEagle              map[string]time.Duration
+	MalformedItemGet       map[string]string
+	OnChatStart            func(callIndex int, call ChatCall)
+	OnBeforeUpdate         func(itemID string, rec *ItemRecord)
+	ChatCalls              []ChatCall
+	UpdateCalls            int
+	LastGetFieldsBugHit    bool
 }
 
 // New creates a running pair of Eagle V2 and LM Studio V1 fake HTTP servers.
 func New(libraryPath string) *Server {
 	s := &Server{
-		LibraryPath:       libraryPath,
-		Items:             map[string]*ItemRecord{},
-		FailItemOnce:      map[string]int{},
-		FailItemPermanent: map[string]string{},
-		HangItem:          map[string]time.Duration{},
-		LeakThinkItem:     map[string]bool{},
-		UnclosedThinkItem: map[string]bool{},
+		LibraryPath:            libraryPath,
+		Items:                  map[string]*ItemRecord{},
+		FailItemOnce:           map[string]int{},
+		FailItemPermanent:      map[string]string{},
+		HangItem:               map[string]time.Duration{},
+		LeakThinkItem:          map[string]bool{},
+		UnclosedThinkItem:      map[string]bool{},
+		TruncateItem:           map[string]bool{},
+		FailUpdateOnce:         map[string]int{},
+		DropUpdateResponseOnce: map[string]bool{},
+		HangEagle:              map[string]time.Duration{},
+		MalformedItemGet:       map[string]string{},
 		Models: []client.LMModel{{
 			Key:              "qwen/qwen4-35b-a3b",
 			MaxContextLength: 262144,
@@ -142,7 +152,7 @@ func (s *Server) MutateItem(id string, fn func(*ItemRecord)) {
 	}
 }
 
-// ClearFaults removes all transient, permanent, hang, and think fault hooks.
+// ClearFaults resets all Eagle and LM Studio fault maps, OnChatStart, and OnBeforeUpdate.
 func (s *Server) ClearFaults() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -151,7 +161,13 @@ func (s *Server) ClearFaults() {
 	s.HangItem = map[string]time.Duration{}
 	s.LeakThinkItem = map[string]bool{}
 	s.UnclosedThinkItem = map[string]bool{}
+	s.TruncateItem = map[string]bool{}
+	s.FailUpdateOnce = map[string]int{}
+	s.DropUpdateResponseOnce = map[string]bool{}
+	s.HangEagle = map[string]time.Duration{}
+	s.MalformedItemGet = map[string]string{}
 	s.OnChatStart = nil
+	s.OnBeforeUpdate = nil
 }
 
 // SnapshotItem returns a copy of one item record for assertions.

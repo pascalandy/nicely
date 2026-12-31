@@ -28,3 +28,14 @@ stdout '"described":2,"replaced":0,"already_tagged":3,"already_described":0,"con
 eaglecheck tagged B2 ai-described
 eaglecheck tagged B3 ai-described
 eaglecheck updates 5
+
+# Five unreadable local images ahead of a good image do not trip early stop.
+exits 1 ncly eagle describe --folder UnreadableBatch --tag ai-described --model qwen/qwen4-35b-a3b --eagle-url $EAGLE_URL --lm-url $LM_URL --json
+! stdout .
+answer stderr EAGLE_PARTIAL_FAILURE
+stderr '"stopped_early":false,'
+stderr '"described":1,'
+stderr '"failed":5,'
+stderr '"remaining":0'
+eaglecheck tagged GOOD1 ai-described
+eaglecheck not-tagged U1 ai-described

@@ -54,7 +54,11 @@ other = "Include items from descendant subfolders of the resolved folder"
 
 ["eagle.describe.flag.replace_existing"]
 description = "Summary of describe --replace-existing"
-other = "Replace existing descriptions on untagged items without keeping a backup"
+other = "Replace existing descriptions on untagged items without a backup (requires --force or confirmation)"
+
+["eagle.describe.flag.force"]
+description = "Summary of describe --force"
+other = "Confirm replacing existing descriptions without prompting"
 
 ["eagle.describe.flag.prompt"]
 description = "Summary of describe --prompt"
@@ -78,7 +82,7 @@ other = "Sampling temperature between 0 and 1"
 
 ["eagle.describe.flag.max_image_dim"]
 description = "Summary of describe --max-image-dim"
-other = "Downscale decoded images whose longest edge exceeds this pixel size"
+other = "Downscale decoded JPEG, PNG, and GIF images above this edge size; WebP passes through when sent directly"
 
 ["eagle.describe.flag.image_source"]
 description = "Summary of describe --image-source"
@@ -86,7 +90,7 @@ other = "Which local image file to send: auto, original, or thumbnail"
 
 ["eagle.describe.flag.request_timeout"]
 description = "Summary of describe --request-timeout"
-other = "Per-request timeout for each LM Studio inference call"
+other = "Per-request timeout for each Eagle and LM Studio HTTP call"
 
 ["eagle.describe.flag.retries"]
 description = "Summary of describe --retries"
@@ -94,11 +98,11 @@ other = "Retry count per item for transient inference or API errors"
 
 ["eagle.describe.flag.limit"]
 description = "Summary of describe --limit"
-other = "Maximum candidate items to process in this run"
+other = "Maximum candidate items attempted in this run"
 
 ["eagle.describe.flag.max_consecutive_failures"]
 description = "Summary of describe --max-consecutive-failures"
-other = "Stop the run after this many consecutive item failures"
+other = "Stop the run after this many consecutive service failures"
 
 ["eagle.status.config_ok"]
 description = "Status check message when local URL configuration is valid"
@@ -164,9 +168,99 @@ other = "Eagle item descriptions and tags are updated only during execution."
 description = "Dry-run pending check noting LM Studio inference runs only during execution"
 other = "LM Studio vision inference runs only during execution."
 
-["eagle.error.usage"]
-description = "Usage error message for invalid flags or values"
-other = "Invalid arguments: {{.Detail}}."
+["eagle.confirm.required"]
+description = "Confirmation required error when --replace-existing runs non-interactively without --force"
+one = "Replacing {{.Count}} existing description in {{.Folder}} requires confirmation."
+other = "Replacing {{.Count}} existing descriptions in {{.Folder}} requires confirmation."
+
+["eagle.confirm.declined"]
+description = "Error when the user declines replacing existing descriptions"
+other = "Replacement declined; no items were modified."
+
+["eagle.confirm.question"]
+description = "Interactive confirmation question before replacing existing descriptions"
+one = "Replace {{.Count}} existing description without a backup?"
+other = "Replace {{.Count}} existing descriptions without a backup?"
+
+["eagle.confirm.fact_folder"]
+description = "Fact label for target folder in replacement confirmation"
+other = "Folder"
+
+["eagle.confirm.fact_items"]
+description = "Fact label for count of existing descriptions to replace"
+other = "Items to replace"
+
+["eagle.confirm.fact_backup"]
+description = "Fact label for backup policy in replacement confirmation"
+other = "Backup"
+
+["eagle.confirm.backup_none"]
+description = "Fact value stating no backup is saved"
+other = "None"
+
+["eagle.confirm.choices"]
+description = "Confirmation prompt choice suffix"
+other = "[y/N]"
+
+["eagle.confirm.yes"]
+description = "Accepted affirmative replies for interactive confirmation"
+other = "y,yes"
+
+["eagle.hint.confirm_replace"]
+description = "Hint when --replace-existing needs --force"
+other = "Add --force to replace existing untagged descriptions, or omit --replace-existing to keep them."
+
+["eagle.progress.line"]
+description = "Stderr progress line printed after each item in human mode"
+other = "[{{.Done}}/{{.Total}}] {{.Name}} ({{.ID}}): {{.Status}}"
+
+["eagle.progress.status.described"]
+description = "Progress status when a blank item was described and tagged"
+other = "described"
+
+["eagle.progress.status.replaced"]
+description = "Progress status when an existing description was replaced and tagged"
+other = "replaced"
+
+["eagle.progress.status.already_tagged"]
+description = "Progress status when an item gained the marker tag before update"
+other = "already tagged"
+
+["eagle.progress.status.concurrent_edit"]
+description = "Progress status when an item was skipped because its description changed mid-run"
+other = "skipped (concurrent edit)"
+
+["eagle.progress.status.failed"]
+description = "Progress status when an item failed and remained untagged"
+other = "failed"
+
+["eagle.error.usage_required_non_empty"]
+description = "Usage error when --folder, --tag, or --model is blank"
+other = "Flags --folder, --tag, and --model must be non-empty."
+
+["eagle.error.usage_prompt_conflict"]
+description = "Usage error when both --prompt and --prompt-file are passed"
+other = "Use either --prompt or --prompt-file, not both."
+
+["eagle.error.usage_prompt_empty"]
+description = "Usage error when --prompt is given as empty or whitespace"
+other = "Flag --prompt must not be empty."
+
+["eagle.error.usage_bad_url"]
+description = "Usage error when a URL flag fails validation"
+other = "Invalid --{{.Flag}}: {{.Reason}}."
+
+["eagle.error.usage_bad_duration"]
+description = "Usage error when a duration flag is invalid or non-positive"
+other = "Flag --{{.Flag}} must be a positive duration, got {{.Value}}."
+
+["eagle.error.usage_bad_int"]
+description = "Usage error when an integer flag is outside its valid range"
+other = "Flag --{{.Flag}} must be an integer between {{.Min}} and {{.Max}}."
+
+["eagle.error.usage_bad_float"]
+description = "Usage error when a numeric flag is outside its valid range"
+other = "Flag --{{.Flag}} must be a number between {{.Min}} and {{.Max}}."
 
 ["eagle.hint.usage"]
 description = "Generic usage hint"
@@ -175,6 +269,34 @@ other = "Check the command flags with ncly eagle --help."
 ["eagle.error.config_invalid"]
 description = "Config error message for invalid eagle config table"
 other = "Invalid eagle configuration: {{.Detail}}."
+
+["eagle.error.config_must_be_string"]
+description = "Config error when an eagle URL setting is not a string"
+other = "Configuration key {{.Key}} must be a string."
+
+["eagle.error.config_bad_url"]
+description = "Config error when an eagle URL setting fails validation"
+other = "Configuration key {{.Key}} is invalid: {{.Reason}}."
+
+["eagle.error.url_empty"]
+description = "Reason text when a configured or passed URL is empty"
+other = "URL is empty"
+
+["eagle.error.url_syntax"]
+description = "Reason text when a URL cannot be parsed"
+other = "invalid URL syntax"
+
+["eagle.error.url_scheme"]
+description = "Reason text when a URL uses a scheme other than http or https"
+other = "URL scheme must be http or https"
+
+["eagle.error.url_host_empty"]
+description = "Reason text when a URL omits its host"
+other = "URL host is empty"
+
+["eagle.error.url_credentials"]
+description = "Reason text when a URL contains embedded user credentials"
+other = "URL must not include user credentials"
 
 ["eagle.hint.config_invalid"]
 description = "Config error hint for invalid eagle config table"
@@ -237,8 +359,28 @@ description = "Hint when selected model rejects the requested reasoning level"
 other = "Pass one of the allowed values to --reasoning."
 
 ["eagle.error.prompt_invalid"]
-description = "Error when prompt file cannot be read or is empty"
+description = "Error when prompt file cannot be read"
 other = "Invalid prompt file {{.Path}}: {{.Detail}}."
+
+["eagle.error.prompt_not_regular"]
+description = "Error when prompt file path is not a regular file"
+other = "Invalid prompt file {{.Path}}: path must be a regular file."
+
+["eagle.error.prompt_empty"]
+description = "Error when prompt file has zero bytes"
+other = "Invalid prompt file {{.Path}}: file is empty."
+
+["eagle.error.prompt_too_large"]
+description = "Error when prompt file exceeds the maximum byte size"
+other = "Invalid prompt file {{.Path}}: file exceeds {{.MaxBytes}} bytes."
+
+["eagle.error.prompt_invalid_utf8"]
+description = "Error when prompt file contains invalid UTF-8 bytes"
+other = "Invalid prompt file {{.Path}}: file is not valid UTF-8."
+
+["eagle.error.prompt_whitespace"]
+description = "Error when prompt file contains only whitespace"
+other = "Invalid prompt file {{.Path}}: file contains only whitespace."
 
 ["eagle.hint.prompt_invalid"]
 description = "Hint when prompt file cannot be read or is empty"

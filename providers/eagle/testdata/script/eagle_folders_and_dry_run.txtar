@@ -34,8 +34,8 @@ stdout '"ambiguous_name":true'
 exits 2 ncly eagle describe --folder Trips --tag ai-described --model qwen/qwen4-35b-a3b --dry-run --json
 ! stdout .
 answer stderr EAGLE_FOLDER_AMBIGUOUS
-stderr 'Photos/Trips \(id=F_TRIPS_1\)'
-stderr 'Archive/Trips \(id=F_TRIPS_2\)'
+stderr '\\"Photos/Trips\\" \(id=\\"F_TRIPS_1\\"\)'
+stderr '\\"Archive/Trips\\" \(id=\\"F_TRIPS_2\\"\)'
 
 # Dry-run without --include-subfolders shows direct items only and performs zero writes.
 exec ncly eagle describe --folder Photos --tag ai-described --model qwen/qwen4-35b-a3b --dry-run --json
@@ -53,10 +53,15 @@ eaglecheck chats 0
 eaglecheck updates 0
 eaglecheck no-get-bug
 
-# Pseudo-locale proves every user-facing string comes from locales/en.toml.
+# Pseudo-locale checks status, folders, usage error, dry-run, and live progress/summary text.
 exec ncly --lang en-XA eagle status
 pseudo stdout eagle.config $EAGLE_URL $LM_URL
 exec ncly --lang en-XA eagle folders
 pseudo stdout Photos Photos/Trips Archive Archive/Trips F_PHOTOS F_TRIPS_1 F_ARCHIVE F_TRIPS_2
+exits 2 ncly --lang en-XA eagle describe --folder Photos --tag ai-described --model qwen/qwen4-35b-a3b --prompt ''
+pseudo stderr ncly eagle
 exec ncly --lang en-XA eagle describe --folder Photos --tag ai-described --model qwen/qwen4-35b-a3b --dry-run
 pseudo stdout Photos F_PHOTOS
+exec ncly --lang en-XA eagle describe --folder Photos --tag ai-described --model qwen/qwen4-35b-a3b
+pseudo stdout Photos F_PHOTOS
+pseudo stderr alpha IMG1 shared IMG5

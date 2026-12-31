@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/base64"
+	"encoding/binary"
 	"errors"
 	"fmt"
 	"image"
@@ -74,7 +75,7 @@ func LoadImageDataURL(
 			candidates = append(candidates, origPath)
 		}
 	default:
-		if origPath != "" && isDirectVisionExt(item.Ext) {
+		if origPath != "" && isStdlibDecodedExt(item.Ext) {
 			candidates = append(candidates, origPath)
 			if thumbPath != "" && thumbPath != origPath {
 				candidates = append(candidates, thumbPath)
@@ -103,9 +104,9 @@ func LoadImageDataURL(
 	return "", &ImageError{ItemID: item.ID, Detail: lastErr.Error()}
 }
 
-func isDirectVisionExt(ext string) bool {
+func isStdlibDecodedExt(ext string) bool {
 	switch strings.ToLower(strings.TrimPrefix(strings.TrimSpace(ext), ".")) {
-	case "jpg", "jpeg", "png", "gif", "webp":
+	case "jpg", "jpeg", "png", "gif":
 		return true
 	default:
 		return false
@@ -189,7 +190,7 @@ func encodeImageFile(path string, maxDim int) (string, error) {
 	if len(raw) == 0 || int64(len(raw)) > maxImageFileBytes {
 		return "", errors.New("invalid image file size")
 	}
-	if isWebP(raw) {
+	if isValidWebP(raw) {
 		return "data:image/webp;base64," + base64.StdEncoding.EncodeToString(raw), nil
 	}
 	cfg, format, err := image.DecodeConfig(bytes.NewReader(raw))
@@ -203,10 +204,25 @@ func encodeImageFile(path string, maxDim int) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("damaged image data: %w", err)
 	}
-	if maxDim > 0 && (cfg.Width > maxDim || cfg.Height > maxDim) {
+	orient := 1
+	if format == "jpeg" {
+		orient = jpegOrientation(raw)
+		if orient > 1 {
+			img = applyOrientation(img, orient)
+		}
+	}
+	b := img.Bounds()
+	if maxDim > 0 && (b.Dx() > maxDim || b.Dy() > maxDim) {
 		resized := downscaleImage(img, maxDim)
 		var buf bytes.Buffer
 		if err := jpeg.Encode(&buf, resized, &jpeg.Options{Quality: defaultJPEGQual}); err != nil {
+			return "", err
+		}
+		return "data:image/jpeg;base64," + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
+	}
+	if format == "jpeg" && orient > 1 {
+		var buf bytes.Buffer
+		if err := jpeg.Encode(&buf, img, &jpeg.Options{Quality: defaultJPEGQual}); err != nil {
 			return "", err
 		}
 		return "data:image/jpeg;base64," + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
@@ -225,11 +241,19 @@ func encodeImageFile(path string, maxDim int) (string, error) {
 	}
 }
 
-func isWebP(raw []byte) bool {
-	return len(raw) >= 12 && string(raw[:4]) == "RIFF" && string(raw[8:12]) == "WEBP"
+func isValidWebP(raw []byte) bool {
+	if len(raw) < 20 || string(raw[:4]) != "RIFF" || string(raw[8:12]) != "WEBP" {
+		return false
+	}
+	riffSize := int(binary.LittleEndian.Uint32(raw[4:8]))
+	if riffSize < 12 || riffSize+8 != len(raw) {
+		return false
+	}
+	chunk := string(raw[12:16])
+	return chunk == "VP8 " || chunk == "VP8L" || chunk == "VP8X"
 }
 
-// downscaleImage scales img to fit within maxDim using area-averaged box sampling.
+// downscaleImage scales img to fit within maxDim, compositing alpha over white.
 func downscaleImage(src image.Image, maxDim int) *image.RGBA {
 	b := src.Bounds()
 	srcW, srcH := b.Dx(), b.Dy()
@@ -265,11 +289,16 @@ func downscaleImage(src image.Image, maxDim int) *image.RGBA {
 					count++
 				}
 			}
+			rAvg := rSum / count
+			gAvg := gSum / count
+			bAvg := bSum / count
+			aAvg := aSum / count
+			invA := uint64(0xFFFF) - aAvg
 			dst.SetRGBA(x, y, color.RGBA{
-				R: uint8((rSum / count) >> 8),
-				G: uint8((gSum / count) >> 8),
-				B: uint8((bSum / count) >> 8),
-				A: uint8((aSum / count) >> 8),
+				R: uint8((rAvg + invA) >> 8),
+				G: uint8((gAvg + invA) >> 8),
+				B: uint8((bAvg + invA) >> 8),
+				A: 255,
 			})
 		}
 	}

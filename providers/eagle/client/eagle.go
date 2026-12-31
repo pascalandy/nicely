@@ -9,7 +9,9 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
+	"time"
 )
 
 const (
@@ -17,7 +19,7 @@ const (
 	DefaultEagleURL = "http://127.0.0.1:41595"
 	// DefaultLMURL is the documented localhost LM Studio API origin.
 	DefaultLMURL = "http://127.0.0.1:1234"
-	// MaxAnnotationRunes matches Eagle 4's documented 10,000-character limit.
+	// MaxAnnotationRunes matches Eagle 4's observed 10,000-character limit.
 	MaxAnnotationRunes = 10000
 
 	maxAPIResponseBytes = 32 << 20
@@ -32,9 +34,10 @@ var itemFields = []string{
 
 // EagleClient talks to one Eagle 4 Local Web API v2 server.
 type EagleClient struct {
-	BaseURL    string
-	Token      string
-	HTTPClient *http.Client
+	BaseURL        string
+	Token          string
+	RequestTimeout time.Duration
+	HTTPClient     *http.Client
 }
 
 // AppInfo describes the running Eagle application.
@@ -75,30 +78,6 @@ type EagleItem struct {
 	ModificationTime int64    `json:"modificationTime"`
 }
 
-// UnreachableError reports a transport or authentication failure reaching Eagle.
-type UnreachableError struct {
-	URL    string
-	Detail string
-	Cause  error
-}
-
-func (e *UnreachableError) Error() string {
-	return fmt.Sprintf("eagle unreachable at %s: %s", e.URL, e.Detail)
-}
-func (e *UnreachableError) Unwrap() error { return e.Cause }
-
-// APIError reports an application-level HTTP or JSend error from Eagle.
-type APIError struct {
-	Endpoint   string
-	StatusCode int
-	Message    string
-	Transient  bool
-}
-
-func (e *APIError) Error() string {
-	return fmt.Sprintf("eagle %s failed (status %d): %s", e.Endpoint, e.StatusCode, e.Message)
-}
-
 // AppInfo queries GET /api/v2/app/info.
 func (c *EagleClient) AppInfo(ctx context.Context) (AppInfo, error) {
 	data, err := c.doJSON(ctx, http.MethodGet, "/api/v2/app/info", nil, nil)
@@ -107,7 +86,7 @@ func (c *EagleClient) AppInfo(ctx context.Context) (AppInfo, error) {
 	}
 	var info AppInfo
 	if err := json.Unmarshal(data, &info); err != nil {
-		return AppInfo{}, &APIError{Endpoint: "/api/v2/app/info", StatusCode: http.StatusOK, Message: "invalid app info JSON"}
+		return AppInfo{}, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/app/info", StatusCode: http.StatusOK, Message: "invalid app info JSON"}
 	}
 	return info, nil
 }
@@ -127,7 +106,7 @@ func (c *EagleClient) LibraryInfo(ctx context.Context) (LibraryInfo, error) {
 		} `json:"library"`
 	}
 	if err := json.Unmarshal(data, &raw); err != nil {
-		return LibraryInfo{}, &APIError{Endpoint: "/api/v2/library/info", StatusCode: http.StatusOK, Message: "invalid library info JSON"}
+		return LibraryInfo{}, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/library/info", StatusCode: http.StatusOK, Message: "invalid library info JSON"}
 	}
 	info := LibraryInfo{Name: raw.Name, Path: raw.Path}
 	if info.Path == "" {
@@ -153,7 +132,7 @@ func (c *EagleClient) ListFolders(ctx context.Context) ([]EagleFolder, error) {
 		if len(trimmed) > 0 && trimmed[0] == '[' {
 			var direct []EagleFolder
 			if err := json.Unmarshal(trimmed, &direct); err != nil {
-				return nil, &APIError{Endpoint: "/api/v2/folder/get", StatusCode: http.StatusOK, Message: "invalid folder array JSON"}
+				return nil, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/folder/get", StatusCode: http.StatusOK, Message: "invalid folder array JSON"}
 			}
 			return direct, nil
 		}
@@ -164,7 +143,7 @@ func (c *EagleClient) ListFolders(ctx context.Context) ([]EagleFolder, error) {
 			Limit  int           `json:"limit"`
 		}
 		if err := json.Unmarshal(trimmed, &page); err != nil {
-			return nil, &APIError{Endpoint: "/api/v2/folder/get", StatusCode: http.StatusOK, Message: "invalid folder page JSON"}
+			return nil, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/folder/get", StatusCode: http.StatusOK, Message: "invalid folder page JSON"}
 		}
 		all = append(all, page.Data...)
 		if len(page.Data) == 0 {
@@ -204,7 +183,7 @@ func (c *EagleClient) ListFolderItems(ctx context.Context, folderID string) ([]E
 			Limit  int         `json:"limit"`
 		}
 		if err := json.Unmarshal(data, &page); err != nil {
-			return nil, &APIError{Endpoint: "/api/v2/item/get", StatusCode: http.StatusOK, Message: "invalid item page JSON"}
+			return nil, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/item/get", StatusCode: http.StatusOK, Message: "invalid item page JSON"}
 		}
 		all = append(all, page.Data...)
 		if len(page.Data) == 0 {
@@ -231,21 +210,22 @@ func (c *EagleClient) GetItem(ctx context.Context, id string) (*EagleItem, error
 	if err != nil {
 		return nil, err
 	}
+	var rawItem json.RawMessage
 	var page struct {
-		Data []EagleItem `json:"data"`
+		Data []json.RawMessage `json:"data"`
 	}
 	if err := json.Unmarshal(data, &page); err == nil && page.Data != nil {
 		if len(page.Data) == 0 {
 			return nil, nil
 		}
-		item := page.Data[0]
-		return &item, nil
+		rawItem = page.Data[0]
+	} else {
+		rawItem = bytes.TrimSpace(data)
+		if len(rawItem) == 0 || rawItem[0] != '{' {
+			return nil, nil
+		}
 	}
-	var single EagleItem
-	if err := json.Unmarshal(data, &single); err == nil && single.ID != "" {
-		return &single, nil
-	}
-	return nil, nil
+	return decodeVerifiedItem(c.BaseURL, "/api/v2/item/get", id, rawItem)
 }
 
 // UpdateItem writes annotation and tags in one POST /api/v2/item/update request.
@@ -264,13 +244,50 @@ func (c *EagleClient) UpdateItem(ctx context.Context, id, annotation string, tag
 	}
 	trimmed := bytes.TrimSpace(data)
 	if bytes.Equal(trimmed, []byte("false")) || bytes.Equal(trimmed, []byte("null")) {
-		return EagleItem{}, &APIError{Endpoint: "/api/v2/item/update", StatusCode: http.StatusOK, Message: "item not found during update"}
+		return EagleItem{}, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/item/update", StatusCode: http.StatusOK, Message: "item not found during update"}
 	}
-	var updated EagleItem
-	if err := json.Unmarshal(trimmed, &updated); err != nil {
-		return EagleItem{}, &APIError{Endpoint: "/api/v2/item/update", StatusCode: http.StatusOK, Message: "invalid update response JSON"}
+	updated, err := decodeVerifiedItem(c.BaseURL, "/api/v2/item/update", id, trimmed)
+	if err != nil {
+		return EagleItem{}, err
 	}
-	return updated, nil
+	if updated.Annotation != annotation || !tagsMatch(updated.Tags, tags) {
+		return EagleItem{}, &APIError{URL: c.BaseURL, Endpoint: "/api/v2/item/update", StatusCode: http.StatusOK, Message: "Eagle update response did not match written annotation and tags"}
+	}
+	return *updated, nil
+}
+
+func tagsMatch(got, want []string) bool {
+	if len(got) != len(want) {
+		return false
+	}
+	for _, w := range want {
+		if !slices.Contains(got, w) {
+			return false
+		}
+	}
+	return true
+}
+
+func decodeVerifiedItem(baseURL, endpoint, wantID string, raw json.RawMessage) (*EagleItem, error) {
+	var rawMap map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &rawMap); err != nil {
+		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: "invalid item JSON object"}
+	}
+	rawTags, hasTags := rawMap["tags"]
+	if !hasTags || bytes.Equal(bytes.TrimSpace(rawTags), []byte("null")) {
+		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: "item response omitted tags array"}
+	}
+	var item EagleItem
+	if err := json.Unmarshal(raw, &item); err != nil {
+		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: "invalid item payload"}
+	}
+	if item.ID != wantID {
+		return nil, &APIError{URL: baseURL, Endpoint: endpoint, StatusCode: http.StatusOK, Message: fmt.Sprintf("item response ID %q did not match %q", item.ID, wantID)}
+	}
+	if item.Tags == nil {
+		item.Tags = []string{}
+	}
+	return &item, nil
 }
 
 // ThumbnailPath queries legacy V1 GET /api/item/thumbnail as a read-only fallback.
@@ -283,7 +300,7 @@ func (c *EagleClient) ThumbnailPath(ctx context.Context, id string) (string, err
 	}
 	var raw string
 	if err := json.Unmarshal(data, &raw); err != nil || strings.TrimSpace(raw) == "" {
-		return "", &APIError{Endpoint: "/api/item/thumbnail", StatusCode: http.StatusOK, Message: "missing thumbnail path"}
+		return "", &APIError{URL: c.BaseURL, Endpoint: "/api/item/thumbnail", StatusCode: http.StatusOK, Message: "missing thumbnail path"}
 	}
 	return decodeEaglePath(raw), nil
 }

@@ -36,6 +36,7 @@ type Config struct {
 	ReplaceExisting        bool
 	SystemPrompt           string
 	Reasoning              string
+	ReasoningExplicit      bool
 	MaxTokens              int
 	Temperature            float64
 	MaxImageDim            int
@@ -93,6 +94,7 @@ type Candidate struct {
 // PlanResult holds the resolved scope and item plan shared by dry-run and execution.
 type PlanResult struct {
 	LibraryPath string
+	Reasoning   string
 	Folder      ResolvedFolderInfo
 	Counts      DryCounts
 	Candidates  []Candidate
@@ -131,7 +133,7 @@ type EagleAPI interface {
 
 // LMAPI defines the LM Studio V1 operations used by Plan and Execute.
 type LMAPI interface {
-	ValidateModel(ctx context.Context, modelKey, reasoning string) (client.LMModel, error)
+	ValidateModel(ctx context.Context, modelKey, reasoning string, reasoningExplicit bool) (client.LMModel, string, error)
 	DescribeImage(ctx context.Context, req client.ChatRequest) (client.ChatResult, error)
 }
 
@@ -186,7 +188,8 @@ func Plan(ctx context.Context, eagle EagleAPI, lm LMAPI, cfg Config) (*PlanResul
 	if err != nil {
 		return nil, err
 	}
-	if _, err := lm.ValidateModel(ctx, cfg.Model, cfg.Reasoning); err != nil {
+	_, effectiveReasoning, err := lm.ValidateModel(ctx, cfg.Model, cfg.Reasoning, cfg.ReasoningExplicit)
+	if err != nil {
 		return nil, err
 	}
 	targetIDs := TargetFolderIDs(resolved, cfg.IncludeSubfolders)
@@ -236,6 +239,7 @@ func Plan(ctx context.Context, eagle EagleAPI, lm LMAPI, cfg Config) (*PlanResul
 
 	return &PlanResult{
 		LibraryPath: lib.Path,
+		Reasoning:   effectiveReasoning,
 		Folder: ResolvedFolderInfo{
 			ID:                resolved.ID,
 			Name:              resolved.Name,

@@ -13,7 +13,7 @@ Both services run locally without API keys by default; optional tokens come from
 - Use `ncly eagle describe --folder <path-or-id> --tag <tag> --model <model> --dry-run --json` before any write
 - Pass `--include-subfolders` explicitly when descendant subfolders should be included
 - Existing descriptions without the tag stay untouched by default and appear in `counts.already_described`
-- Pass `--replace-existing` only when you want to overwrite untagged existing descriptions; tagged items are always skipped
+- Pass `--replace-existing --force` only when you want to overwrite untagged existing descriptions; tagged items are always skipped
 - Supply custom description instructions with `--prompt <text>` or `--prompt-file <path>`
 - Keep `--reasoning off` (default) and sequential execution for fast, stable bulk captioning; test a pilot with `--limit 30`
 - Rerun the exact same command to resume after any interruption or failure; tagged items are skipped automatically

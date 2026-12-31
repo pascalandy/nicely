@@ -5,7 +5,6 @@ package eagle
 import (
 	"context"
 	"embed"
-	"fmt"
 	"net/http"
 	"os"
 	"strconv"
@@ -60,29 +59,30 @@ func loadSettings(call provider.Call) (settings, *contract.Problem) {
 		eagleURL: client.DefaultEagleURL,
 		lmURL:    client.DefaultLMURL,
 	}
+	p := call.Printer
 	home, _ := os.UserHomeDir()
 	paths := config.Locate(home, os.LookupEnv)
 	values, err := config.LoadValues(paths)
 	if err != nil {
 		return s, &contract.Problem{
 			Code:    contract.ConfigInvalid,
-			Message: call.Printer.T("eagle.error.config_invalid", fields{"Detail": i18n.Clip(err.Error())}),
-			Hint:    call.Printer.T("eagle.hint.config_invalid", nil),
+			Message: p.T("eagle.error.config_invalid", fields{"Detail": i18n.Clip(err.Error())}),
+			Hint:    p.T("eagle.hint.config_invalid", nil),
 		}
 	}
 	var cfgEagle, cfgLM string
 	if _, err := values.Decode("eagle.url", &cfgEagle); err != nil {
 		return s, &contract.Problem{
 			Code:    contract.ConfigInvalid,
-			Message: call.Printer.T("eagle.error.config_invalid", fields{"Detail": "eagle.url must be a string"}),
-			Hint:    call.Printer.T("eagle.hint.config_invalid", nil),
+			Message: p.T("eagle.error.config_must_be_string", fields{"Key": "eagle.url"}),
+			Hint:    p.T("eagle.hint.config_invalid", nil),
 		}
 	}
 	if _, err := values.Decode("eagle.lm_url", &cfgLM); err != nil {
 		return s, &contract.Problem{
 			Code:    contract.ConfigInvalid,
-			Message: call.Printer.T("eagle.error.config_invalid", fields{"Detail": "eagle.lm_url must be a string"}),
-			Hint:    call.Printer.T("eagle.hint.config_invalid", nil),
+			Message: p.T("eagle.error.config_must_be_string", fields{"Key": "eagle.lm_url"}),
+			Hint:    p.T("eagle.hint.config_invalid", nil),
 		}
 	}
 	if strings.TrimSpace(cfgEagle) != "" {
@@ -90,8 +90,8 @@ func loadSettings(call provider.Call) (settings, *contract.Problem) {
 		if err != nil {
 			return s, &contract.Problem{
 				Code:    contract.ConfigInvalid,
-				Message: call.Printer.T("eagle.error.config_invalid", fields{"Detail": "eagle.url: " + err.Error()}),
-				Hint:    call.Printer.T("eagle.hint.config_invalid", nil),
+				Message: p.T("eagle.error.config_bad_url", fields{"Key": "eagle.url", "Reason": urlErrorReason(p, err)}),
+				Hint:    p.T("eagle.hint.config_invalid", nil),
 			}
 		}
 		s.eagleURL = validated
@@ -101,8 +101,8 @@ func loadSettings(call provider.Call) (settings, *contract.Problem) {
 		if err != nil {
 			return s, &contract.Problem{
 				Code:    contract.ConfigInvalid,
-				Message: call.Printer.T("eagle.error.config_invalid", fields{"Detail": "eagle.lm_url: " + err.Error()}),
-				Hint:    call.Printer.T("eagle.hint.config_invalid", nil),
+				Message: p.T("eagle.error.config_bad_url", fields{"Key": "eagle.lm_url", "Reason": urlErrorReason(p, err)}),
+				Hint:    p.T("eagle.hint.config_invalid", nil),
 			}
 		}
 		s.lmURL = validated
@@ -119,7 +119,7 @@ func resolveURLFlag(call provider.Call, flagName, fallback string) (string, *con
 	if err != nil {
 		return "", &contract.Problem{
 			Code:    contract.UsageInvalid,
-			Message: call.Printer.T("eagle.error.usage", fields{"Detail": fmt.Sprintf("--%s: %s", flagName, err.Error())}),
+			Message: call.Printer.T("eagle.error.usage_bad_url", fields{"Flag": flagName, "Reason": urlErrorReason(call.Printer, err)}),
 			Hint:    call.Printer.T("eagle.hint.usage", nil),
 		}
 	}
@@ -138,7 +138,7 @@ func parseDurationFlag(call provider.Call, flagName, fallback string) (time.Dura
 	if !ok || d <= 0 {
 		return 0, false, &contract.Problem{
 			Code:    contract.UsageInvalid,
-			Message: call.Printer.T("eagle.error.usage", fields{"Detail": fmt.Sprintf("invalid --%s %q", flagName, i18n.Clip(raw))}),
+			Message: call.Printer.T("eagle.error.usage_bad_duration", fields{"Flag": flagName, "Value": provider.Display(raw)}),
 			Hint:    call.Printer.T("eagle.hint.usage", nil),
 		}
 	}
@@ -154,7 +154,7 @@ func parseIntFlag(call provider.Call, flagName string, fallback, minVal, maxVal 
 	if err != nil || n < minVal || n > maxVal {
 		return 0, false, &contract.Problem{
 			Code:    contract.UsageInvalid,
-			Message: call.Printer.T("eagle.error.usage", fields{"Detail": fmt.Sprintf("--%s must be between %d and %d", flagName, minVal, maxVal)}),
+			Message: call.Printer.T("eagle.error.usage_bad_int", fields{"Flag": flagName, "Min": minVal, "Max": maxVal}),
 			Hint:    call.Printer.T("eagle.hint.usage", nil),
 		}
 	}
@@ -170,23 +170,25 @@ func parseFloatFlag(call provider.Call, flagName string, fallback, minVal, maxVa
 	if err != nil || v < minVal || v > maxVal {
 		return 0, &contract.Problem{
 			Code:    contract.UsageInvalid,
-			Message: call.Printer.T("eagle.error.usage", fields{"Detail": fmt.Sprintf("--%s must be between %g and %g", flagName, minVal, maxVal)}),
+			Message: call.Printer.T("eagle.error.usage_bad_float", fields{"Flag": flagName, "Min": minVal, "Max": maxVal}),
 			Hint:    call.Printer.T("eagle.hint.usage", nil),
 		}
 	}
 	return v, nil
 }
 
-func newClients(eagleURL, lmURL string) (*client.EagleClient, *client.LMClient) {
+func newClients(eagleURL, lmURL string, reqTimeout time.Duration) (*client.EagleClient, *client.LMClient) {
 	httpClient := &http.Client{}
 	return &client.EagleClient{
-		BaseURL:    eagleURL,
-		Token:      strings.TrimSpace(os.Getenv("EAGLE_API_TOKEN")),
-		HTTPClient: httpClient,
+		BaseURL:        eagleURL,
+		Token:          strings.TrimSpace(os.Getenv("EAGLE_API_TOKEN")),
+		RequestTimeout: reqTimeout,
+		HTTPClient:     httpClient,
 	}, &client.LMClient{
-		BaseURL:    lmURL,
-		Token:      strings.TrimSpace(os.Getenv("LM_STUDIO_API_TOKEN")),
-		HTTPClient: httpClient,
+		BaseURL:        lmURL,
+		Token:          strings.TrimSpace(os.Getenv("LM_STUDIO_API_TOKEN")),
+		RequestTimeout: reqTimeout,
+		HTTPClient:     httpClient,
 	}
 }
 
@@ -206,7 +208,7 @@ func handleFolders(ctx context.Context, call provider.Call) contract.Outcome {
 	callCtx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
 
-	eagleClient, _ := newClients(eagleURL, cfg.lmURL)
+	eagleClient, _ := newClients(eagleURL, cfg.lmURL, limit)
 	lib, err := eagleClient.LibraryInfo(callCtx)
 	if err != nil {
 		return mapError(call, err)
@@ -221,7 +223,7 @@ func handleFolders(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	if !call.JSON {
 		if len(flat) == 0 {
-			provider.PrintLine(call, call.Printer.T("eagle.text.folders_empty", fields{"Library": lib.Path}))
+			provider.PrintLine(call, call.Printer.T("eagle.text.folders_empty", fields{"Library": provider.DisplayPath(lib.Path)}))
 		} else {
 			for _, f := range flat {
 				key := "eagle.text.folder_row"
@@ -229,8 +231,8 @@ func handleFolders(ctx context.Context, call provider.Call) contract.Outcome {
 					key = "eagle.text.folder_row_ambiguous"
 				}
 				provider.PrintLine(call, call.Printer.T(key, fields{
-					"Path":   f.Path,
-					"ID":     f.ID,
+					"Path":   provider.Display(f.Path),
+					"ID":     provider.Display(f.ID),
 					"Direct": f.ImageCount,
 					"Total":  f.DescendantImageCount,
 				}))

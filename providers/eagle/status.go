@@ -41,7 +41,7 @@ func handleStatus(ctx context.Context, call provider.Call) contract.Outcome {
 	if call.Flags["live"] == "true" {
 		probeCtx, cancel := context.WithTimeout(ctx, limit)
 		defer cancel()
-		eagleClient, lmClient := newClients(cfg.eagleURL, cfg.lmURL)
+		eagleClient, lmClient := newClients(cfg.eagleURL, cfg.lmURL, limit)
 
 		appInfo, appErr := eagleClient.AppInfo(probeCtx)
 		libInfo, libErr := eagleClient.LibraryInfo(probeCtx)
@@ -71,7 +71,7 @@ func handleStatus(ctx context.Context, call provider.Call) contract.Outcome {
 				ID:        "eagle.api",
 				Component: "eagle",
 				Status:    "pass",
-				Message:   p.T("eagle.status.eagle_ok", fields{"Version": appInfo.Version, "URL": cfg.eagleURL, "Library": libInfo.Path}),
+				Message:   p.T("eagle.status.eagle_ok", fields{"Version": provider.Display(appInfo.Version), "URL": cfg.eagleURL, "Library": provider.DisplayPath(libInfo.Path)}),
 			})
 		}
 

@@ -3,18 +3,13 @@ package eagle
 import (
 	"context"
 	"fmt"
-	"io"
-	"os"
 	"strings"
-	"unicode/utf8"
 
 	"github.com/pascalandy/nicely/providers/eagle/batch"
 	"github.com/pascalandy/nicely/providers/eagle/client"
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
 )
-
-const maxPromptFileBytes = 64 << 10
 
 type describeDryRunAnswer struct {
 	DryRun          bool                     `json:"dry_run"`
@@ -25,49 +20,6 @@ type describeDryRunAnswer struct {
 	ReplaceExisting bool                     `json:"replace_existing"`
 	Counts          batch.DryCounts          `json:"counts"`
 	PendingChecks   []provider.PendingCheck  `json:"pending_checks"`
-}
-
-func readPromptFile(call provider.Call, path string) (string, *contract.Problem) {
-	bad := func(detail string) *contract.Problem {
-		return &contract.Problem{
-			Code:    codePromptInvalid,
-			Message: call.Printer.T("eagle.error.prompt_invalid", fields{"Path": provider.DisplayPath(path), "Detail": detail}),
-			Hint:    call.Printer.T("eagle.hint.prompt_invalid", nil),
-		}
-	}
-	info, err := os.Lstat(path)
-	if err != nil {
-		return "", bad(err.Error())
-	}
-	if !info.Mode().IsRegular() {
-		return "", bad("path must be a regular file")
-	}
-	if info.Size() == 0 {
-		return "", bad("file is empty")
-	}
-	if info.Size() > maxPromptFileBytes {
-		return "", bad(fmt.Sprintf("file exceeds %d bytes", maxPromptFileBytes))
-	}
-	f, err := os.Open(path)
-	if err != nil {
-		return "", bad(err.Error())
-	}
-	defer func() { _ = f.Close() }()
-	raw, err := io.ReadAll(io.LimitReader(f, maxPromptFileBytes+1))
-	if err != nil {
-		return "", bad(err.Error())
-	}
-	if len(raw) > maxPromptFileBytes {
-		return "", bad(fmt.Sprintf("file exceeds %d bytes", maxPromptFileBytes))
-	}
-	if !utf8.Valid(raw) {
-		return "", bad("file is not valid UTF-8")
-	}
-	text := strings.TrimSpace(string(raw))
-	if text == "" {
-		return "", bad("file contains only whitespace")
-	}
-	return text, nil
 }
 
 func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
@@ -87,20 +39,27 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 	tag := strings.TrimSpace(call.Flags["tag"])
 	model := strings.TrimSpace(call.Flags["model"])
 	if folderQuery == "" || tag == "" || model == "" {
-		return provider.Fail(call, contract.UsageInvalid, "eagle.error.usage", "eagle.hint.usage", fields{"Detail": "--folder, --tag, and --model must be non-empty"})
+		return provider.Fail(call, contract.UsageInvalid, "eagle.error.usage_required_non_empty", "eagle.hint.usage", nil)
 	}
-	prompt := strings.TrimSpace(call.Flags["prompt"])
-	if pf, given := call.Flags["prompt-file"]; given {
-		if prompt != "" {
-			return provider.Fail(call, contract.UsageInvalid, "eagle.error.usage", "eagle.hint.usage", fields{"Detail": "use either --prompt or --prompt-file, not both"})
-		}
+
+	rawPrompt, promptGiven := call.Flags["prompt"]
+	prompt := strings.TrimSpace(rawPrompt)
+	pf, promptFileGiven := call.Flags["prompt-file"]
+	if promptGiven && promptFileGiven {
+		return provider.Fail(call, contract.UsageInvalid, "eagle.error.usage_prompt_conflict", "eagle.hint.usage", nil)
+	}
+	if promptGiven && prompt == "" {
+		return provider.Fail(call, contract.UsageInvalid, "eagle.error.usage_prompt_empty", "eagle.hint.usage", nil)
+	}
+	if promptFileGiven {
 		loaded, prob := readPromptFile(call, pf)
 		if prob != nil {
 			return contract.Outcome{Errors: []contract.Problem{*prob}}
 		}
 		prompt = loaded
 	}
-	reasoning := call.Flags["reasoning"]
+
+	reasoning, reasoningExplicit := call.Flags["reasoning"]
 	if reasoning == "" {
 		reasoning = "off"
 	}
@@ -154,6 +113,7 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 		ReplaceExisting:        call.Flags["replace-existing"] == "true",
 		SystemPrompt:           prompt,
 		Reasoning:              reasoning,
+		ReasoningExplicit:      reasoningExplicit,
 		MaxTokens:              maxTokens,
 		Temperature:            temperature,
 		MaxImageDim:            maxImageDim,
@@ -164,7 +124,7 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 		MaxConsecutiveFailures: maxConsec,
 	}
 
-	eagleClient, lmClient := newClients(eagleURL, lmURL)
+	eagleClient, lmClient := newClients(eagleURL, lmURL, reqTimeout)
 	plan, err := batch.Plan(ctx, eagleClient, lmClient, batchCfg)
 	if err != nil {
 		return mapError(call, err)
@@ -176,7 +136,7 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 			Folder:          plan.Folder,
 			Tag:             tag,
 			Model:           model,
-			Reasoning:       reasoning,
+			Reasoning:       plan.Reasoning,
 			ReplaceExisting: batchCfg.ReplaceExisting,
 			Counts:          plan.Counts,
 			PendingChecks: []provider.PendingCheck{
@@ -186,8 +146,8 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 		}
 		if !call.JSON {
 			provider.PrintLine(call, call.Printer.T("eagle.text.describe_dry_run", fields{
-				"Path":             plan.Folder.Path,
-				"ID":               plan.Folder.ID,
+				"Path":             provider.Display(plan.Folder.Path),
+				"ID":               provider.Display(plan.Folder.ID),
 				"Folders":          plan.Folder.FolderCount,
 				"Total":            plan.Counts.Total,
 				"Planned":          plan.Counts.Planned,
@@ -203,17 +163,23 @@ func handleDescribe(ctx context.Context, call provider.Call) contract.Outcome {
 		return contract.Outcome{Data: ans}
 	}
 
+	if batchCfg.ReplaceExisting {
+		if prob := confirmReplace(ctx, call, plan); prob != nil {
+			return contract.Outcome{Errors: []contract.Problem{*prob}}
+		}
+	}
+
 	var onProgress func(done, total int, item client.EagleItem, status string)
 	if !call.JSON && call.Stderr != nil {
 		onProgress = func(done, total int, item client.EagleItem, status string) {
-			_, _ = fmt.Fprintln(call.Stderr, batch.FormatProgress(done, total, item, status))
+			_, _ = fmt.Fprintln(call.Stderr, formatProgressLine(call.Printer, done, total, item, status))
 		}
 	}
 	res := batch.Execute(ctx, eagleClient, lmClient, plan, batchCfg, onProgress)
 	if !call.JSON {
 		provider.PrintLine(call, call.Printer.T("eagle.text.describe_done", fields{
-			"Path":             res.Folder.Path,
-			"ID":               res.Folder.ID,
+			"Path":             provider.Display(res.Folder.Path),
+			"ID":               provider.Display(res.Folder.ID),
 			"Described":        res.Counts.Described,
 			"Replaced":         res.Counts.Replaced,
 			"AlreadyTagged":    res.Counts.AlreadyTagged,

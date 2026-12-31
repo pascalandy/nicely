@@ -3,7 +3,6 @@ package batch
 import (
 	"context"
 	"errors"
-	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -17,7 +16,7 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 		Folder:          plan.Folder,
 		Tag:             cfg.Tag,
 		Model:           cfg.Model,
-		Reasoning:       cfg.Reasoning,
+		Reasoning:       plan.Reasoning,
 		ReplaceExisting: cfg.ReplaceExisting,
 		Counts: RunCounts{
 			Total:            plan.Counts.Total,
@@ -42,7 +41,7 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 		maxConsec = 5
 	}
 
-	consecutiveFailures := 0
+	consecutiveServiceFailures := 0
 	totalCandidates := len(plan.Candidates)
 	for i, cand := range plan.Candidates {
 		if ctx.Err() != nil {
@@ -54,7 +53,7 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 			res.Counts.Remaining = totalCandidates - i
 			break
 		}
-		status, fail := processCandidate(ctx, eagle, lm, plan.LibraryPath, cand, cfg, prompt, backoff)
+		status, fail := processCandidate(ctx, eagle, lm, plan.LibraryPath, plan.Reasoning, cand, cfg, prompt, backoff)
 		if ctx.Err() != nil && fail == nil && status == "interrupted" {
 			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
 				res.StoppedEarly = true
@@ -67,18 +66,22 @@ func Execute(ctx context.Context, eagle EagleAPI, lm LMAPI, plan *PlanResult, cf
 		if fail != nil {
 			res.Counts.Failed++
 			res.Failures = append(res.Failures, *fail)
-			consecutiveFailures++
 			if progress != nil {
 				progress(i+1, totalCandidates, cand.Item, "failed")
 			}
-			if consecutiveFailures >= maxConsec {
-				res.StoppedEarly = true
-				res.Counts.Remaining = totalCandidates - (i + 1)
-				break
+			// Local unreadable image files do not indicate server failure,
+			// so only service stages advance the consecutive-failure stop.
+			if fail.Stage != "image" {
+				consecutiveServiceFailures++
+				if consecutiveServiceFailures >= maxConsec {
+					res.StoppedEarly = true
+					res.Counts.Remaining = totalCandidates - (i + 1)
+					break
+				}
 			}
 			continue
 		}
-		consecutiveFailures = 0
+		consecutiveServiceFailures = 0
 		switch status {
 		case "described":
 			res.Counts.Described++
@@ -101,6 +104,7 @@ func processCandidate(
 	eagle EagleAPI,
 	lm LMAPI,
 	libraryPath string,
+	effectiveReasoning string,
 	cand Candidate,
 	cfg Config,
 	prompt string,
@@ -120,7 +124,7 @@ func processCandidate(
 		SystemPrompt:    prompt,
 		UserPrompt:      DefaultUserMessage,
 		DataURL:         dataURL,
-		Reasoning:       cfg.Reasoning,
+		Reasoning:       effectiveReasoning,
 		Temperature:     cfg.Temperature,
 		MaxOutputTokens: cfg.MaxTokens,
 	}, cfg.RequestTimeout, cfg.Retries, backoff)
@@ -131,39 +135,16 @@ func processCandidate(
 		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: "infer", Message: err.Error()}
 	}
 
-	// Re-read the item immediately before writing so concurrent user edits
-	// and tag changes are never silently overwritten.
-	fresh, err := getItemWithRetries(ctx, eagle, item.ID, cfg.Retries, backoff)
+	// Re-read before every write attempt to narrow the window for concurrent
+	// user edits and preserve tags added between scan, inference, and retries.
+	status, stage, err := commitUpdateWithRetries(ctx, eagle, cand, chatResult.Description, cfg, backoff)
 	if err != nil {
 		if ctx.Err() != nil {
 			return "interrupted", nil
 		}
-		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: "reread", Message: err.Error()}
+		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: stage, Message: err.Error()}
 	}
-	if fresh == nil || fresh.IsDeleted {
-		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: "reread", Message: "item is missing or deleted before update"}
-	}
-	if slices.Contains(fresh.Tags, cfg.Tag) {
-		return "already_tagged", nil
-	}
-	if !cfg.ReplaceExisting && strings.TrimSpace(fresh.Annotation) != "" {
-		return "concurrent_edit", nil
-	}
-	if cfg.ReplaceExisting && fresh.Annotation != item.Annotation {
-		return "concurrent_edit", nil
-	}
-
-	mergedTags := MergeTag(fresh.Tags, cfg.Tag)
-	if err := updateItemWithRetries(ctx, eagle, item.ID, chatResult.Description, mergedTags, cfg.Retries, backoff); err != nil {
-		if ctx.Err() != nil {
-			return "interrupted", nil
-		}
-		return "", &ItemFailure{ID: item.ID, Name: item.Name, Stage: "update", Message: err.Error()}
-	}
-	if cand.Disposition == DispositionReplace {
-		return "replaced", nil
-	}
-	return "described", nil
+	return status, nil
 }
 
 func inferWithRetries(ctx context.Context, lm LMAPI, req client.ChatRequest, reqTimeout time.Duration, retries int, backoff time.Duration) (client.ChatResult, error) {
@@ -196,46 +177,73 @@ func inferWithRetries(ctx context.Context, lm LMAPI, req client.ChatRequest, req
 	return client.ChatResult{}, lastErr
 }
 
-func getItemWithRetries(ctx context.Context, eagle EagleAPI, id string, retries int, backoff time.Duration) (*client.EagleItem, error) {
-	var lastErr error
-	for attempt := 0; attempt <= retries; attempt++ {
-		item, err := eagle.GetItem(ctx, id)
-		if err == nil {
-			return item, nil
-		}
-		if ctx.Err() != nil {
-			return nil, ctx.Err()
-		}
-		lastErr = err
-		if !isRetryableEagleErr(err) || attempt == retries {
-			return nil, lastErr
-		}
-		if err := sleepWithContext(ctx, backoff*time.Duration(1<<attempt)); err != nil {
-			return nil, err
-		}
+func commitUpdateWithRetries(
+	ctx context.Context,
+	eagle EagleAPI,
+	cand Candidate,
+	description string,
+	cfg Config,
+	backoff time.Duration,
+) (string, string, error) {
+	item := cand.Item
+	successStatus := "described"
+	if cand.Disposition == DispositionReplace {
+		successStatus = "replaced"
 	}
-	return nil, lastErr
-}
 
-func updateItemWithRetries(ctx context.Context, eagle EagleAPI, id, annotation string, tags []string, retries int, backoff time.Duration) error {
+	var lastStage string
 	var lastErr error
-	for attempt := 0; attempt <= retries; attempt++ {
-		_, err := eagle.UpdateItem(ctx, id, annotation, tags)
-		if err == nil {
-			return nil
-		}
+	for attempt := 0; attempt <= cfg.Retries; attempt++ {
 		if ctx.Err() != nil {
-			return ctx.Err()
+			return "interrupted", "", ctx.Err()
 		}
-		lastErr = err
-		if !isRetryableEagleErr(err) || attempt == retries {
-			return lastErr
+		fresh, err := eagle.GetItem(ctx, item.ID)
+		if err != nil {
+			if ctx.Err() != nil {
+				return "interrupted", "", ctx.Err()
+			}
+			lastStage, lastErr = "reread", err
+			if !isRetryableEagleErr(err) || attempt == cfg.Retries {
+				return "", lastStage, lastErr
+			}
+			if err := sleepWithContext(ctx, backoff*time.Duration(1<<attempt)); err != nil {
+				return "interrupted", "", err
+			}
+			continue
 		}
-		if err := sleepWithContext(ctx, backoff*time.Duration(1<<attempt)); err != nil {
-			return err
+		if fresh == nil || fresh.IsDeleted {
+			return "", "reread", errors.New("item is missing or deleted before update")
+		}
+		if slices.Contains(fresh.Tags, cfg.Tag) {
+			if fresh.Annotation == description {
+				return successStatus, "", nil
+			}
+			return "already_tagged", "", nil
+		}
+		if !cfg.ReplaceExisting && strings.TrimSpace(fresh.Annotation) != "" {
+			return "concurrent_edit", "", nil
+		}
+		if cfg.ReplaceExisting && fresh.Annotation != item.Annotation {
+			return "concurrent_edit", "", nil
+		}
+
+		mergedTags := MergeTag(fresh.Tags, cfg.Tag)
+		if _, err := eagle.UpdateItem(ctx, item.ID, description, mergedTags); err == nil {
+			return successStatus, "", nil
+		} else {
+			if ctx.Err() != nil {
+				return "interrupted", "", ctx.Err()
+			}
+			lastStage, lastErr = "update", err
+			if !isRetryableEagleErr(err) || attempt == cfg.Retries {
+				return "", lastStage, lastErr
+			}
+			if err := sleepWithContext(ctx, backoff*time.Duration(1<<attempt)); err != nil {
+				return "interrupted", "", err
+			}
 		}
 	}
-	return lastErr
+	return "", lastStage, lastErr
 }
 
 func isRetryableInferErr(err error) bool {
@@ -264,9 +272,4 @@ func sleepWithContext(ctx context.Context, d time.Duration) error {
 	case <-timer.C:
 		return nil
 	}
-}
-
-// FormatProgress renders a concise human-readable stderr progress line.
-func FormatProgress(done, total int, item client.EagleItem, status string) string {
-	return fmt.Sprintf("[%d/%d] %s (%s): %s", done, total, item.Name, item.ID, status)
 }

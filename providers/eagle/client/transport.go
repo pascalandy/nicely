@@ -13,21 +13,58 @@ import (
 	"strings"
 )
 
-// ValidateHTTPURL checks that raw uses http or https with a non-empty host.
+// URL validation sentinel errors keep credentials out of error strings.
+var (
+	ErrURLEmpty       = errors.New("URL is empty")
+	ErrURLSyntax      = errors.New("invalid URL syntax")
+	ErrURLScheme      = errors.New("unsupported URL scheme")
+	ErrURLHostEmpty   = errors.New("URL host is empty")
+	ErrURLCredentials = errors.New("URL must not include user credentials")
+)
+
+// UnreachableError reports a transport or authentication failure reaching Eagle.
+type UnreachableError struct {
+	URL    string
+	Detail string
+	Cause  error
+}
+
+func (e *UnreachableError) Error() string {
+	return fmt.Sprintf("eagle unreachable at %s: %s", e.URL, e.Detail)
+}
+func (e *UnreachableError) Unwrap() error { return e.Cause }
+
+// APIError reports an application-level HTTP or JSend error from Eagle.
+type APIError struct {
+	URL        string
+	Endpoint   string
+	StatusCode int
+	Message    string
+	Transient  bool
+}
+
+func (e *APIError) Error() string {
+	return fmt.Sprintf("eagle %s failed (status %d): %s", e.Endpoint, e.StatusCode, e.Message)
+}
+
+// ValidateHTTPURL checks that raw uses http or https, has a host, and carries no userinfo.
 func ValidateHTTPURL(raw string) (string, error) {
 	trimmed := strings.TrimSpace(raw)
 	if trimmed == "" {
-		return "", errors.New("URL is empty")
+		return "", ErrURLEmpty
 	}
 	parsed, err := url.Parse(trimmed)
 	if err != nil {
-		return "", fmt.Errorf("invalid URL: %w", err)
+		return "", ErrURLSyntax
 	}
 	if parsed.Scheme != "http" && parsed.Scheme != "https" {
-		return "", fmt.Errorf("unsupported URL scheme %q", parsed.Scheme)
+		return "", ErrURLScheme
 	}
 	if parsed.Host == "" {
-		return "", errors.New("URL host is empty")
+		return "", ErrURLHostEmpty
+	}
+	if parsed.User != nil {
+		return "", ErrURLCredentials
 	}
 	parsed.RawQuery = ""
 	parsed.Fragment = ""
@@ -79,7 +116,14 @@ func (c *EagleClient) doJSON(ctx context.Context, method, path string, query url
 		}
 		body = bytes.NewReader(raw)
 	}
-	req, err := http.NewRequestWithContext(ctx, method, target, body)
+	reqCtx := ctx
+	cancel := func() {}
+	if c.RequestTimeout > 0 {
+		reqCtx, cancel = context.WithTimeout(ctx, c.RequestTimeout)
+	}
+	defer cancel()
+
+	req, err := http.NewRequestWithContext(reqCtx, method, target, body)
 	if err != nil {
 		return nil, &UnreachableError{URL: c.BaseURL, Detail: err.Error(), Cause: err}
 	}
@@ -89,6 +133,9 @@ func (c *EagleClient) doJSON(ctx context.Context, method, path string, query url
 	resp, err := c.httpClient().Do(req)
 	if err != nil {
 		if ctx.Err() != nil {
+			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+				return nil, &UnreachableError{URL: c.BaseURL, Detail: "request timed out", Cause: err}
+			}
 			return nil, ctx.Err()
 		}
 		return nil, &UnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Cause: err}
@@ -97,6 +144,9 @@ func (c *EagleClient) doJSON(ctx context.Context, method, path string, query url
 	raw, err := io.ReadAll(io.LimitReader(resp.Body, maxAPIResponseBytes))
 	if err != nil {
 		if ctx.Err() != nil {
+			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+				return nil, &UnreachableError{URL: c.BaseURL, Detail: "request timed out", Cause: err}
+			}
 			return nil, ctx.Err()
 		}
 		return nil, &UnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Cause: err}
@@ -115,6 +165,7 @@ func (c *EagleClient) doJSON(ctx context.Context, method, path string, query url
 			msg = http.StatusText(resp.StatusCode)
 		}
 		return nil, &APIError{
+			URL:        c.BaseURL,
 			Endpoint:   path,
 			StatusCode: resp.StatusCode,
 			Message:    msg,
@@ -126,7 +177,7 @@ func (c *EagleClient) doJSON(ctx context.Context, method, path string, query url
 		if msg == "" {
 			msg = "Eagle API returned non-success status"
 		}
-		return nil, &APIError{Endpoint: path, StatusCode: resp.StatusCode, Message: msg}
+		return nil, &APIError{URL: c.BaseURL, Endpoint: path, StatusCode: resp.StatusCode, Message: msg}
 	}
 	return env.Data, nil
 }
@@ -155,6 +206,9 @@ func isTransientStatus(code int) bool {
 }
 
 func safeNetDetail(err error) string {
+	if errors.Is(err, context.DeadlineExceeded) {
+		return "request timed out"
+	}
 	var urlErr *url.Error
 	if errors.As(err, &urlErr) && urlErr.Err != nil {
 		err = urlErr.Err

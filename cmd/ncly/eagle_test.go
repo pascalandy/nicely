@@ -164,10 +164,17 @@ func populateBasicFake(ts *testscript.TestScript, srv *eaglefake.Server) {
 }
 
 func populateFaultsFake(ts *testscript.TestScript, srv *eaglefake.Server) {
-	srv.Folders = []client.EagleFolder{{ID: "F_FAULTS", Name: "FaultBatch", ImageCount: 5, DescendantImageCount: 5}}
+	srv.Folders = []client.EagleFolder{
+		{ID: "F_FAULTS", Name: "FaultBatch", ImageCount: 5, DescendantImageCount: 5},
+		{ID: "F_BADIMG", Name: "UnreadableBatch", ImageCount: 6, DescendantImageCount: 6},
+	}
 	for _, id := range []string{"B1", "B2", "B3", "B4", "B5"} {
 		ts.Check(srv.AddItem(client.EagleItem{ID: id, Name: id, Ext: "png", Folders: []string{"F_FAULTS"}}, 0, "", 32, 32, false))
 	}
+	for _, id := range []string{"U1", "U2", "U3", "U4", "U5"} {
+		ts.Check(srv.AddItem(client.EagleItem{ID: id, Name: id, Ext: "heic", NoThumbnail: true, Folders: []string{"F_BADIMG"}}, 0, "", 0, 0, false))
+	}
+	ts.Check(srv.AddItem(client.EagleItem{ID: "GOOD1", Name: "good", Ext: "png", Folders: []string{"F_BADIMG"}}, 0, "", 32, 32, false))
 	// B1 hits transient 503 on call:0 then succeeds on retry call:1.
 	// B2 hangs on call:2 and retry call:3 past 80ms request-timeout.
 	// B3 hits permanent 400 on call:4.

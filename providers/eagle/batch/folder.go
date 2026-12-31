@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/pascalandy/nicely/providers/eagle/client"
+	"github.com/pascalandy/nicely/sdk/provider"
 )
 
 // FolderSummary describes one Eagle folder with its full slash path and descendants.
@@ -37,11 +38,11 @@ func (e *AmbiguousFolderError) Error() string {
 	return fmt.Sprintf("folder %q matched %d folders", e.Query, len(e.Matches))
 }
 
-// FormatMatches renders every conflicting folder as "path (id=ID)".
+// FormatMatches renders every conflicting folder with terminal-safe escaping.
 func (e *AmbiguousFolderError) FormatMatches() string {
 	parts := make([]string, 0, len(e.Matches))
 	for _, m := range e.Matches {
-		parts = append(parts, fmt.Sprintf("%s (id=%s)", m.Path, m.ID))
+		parts = append(parts, fmt.Sprintf("%s (id=%s)", provider.Display(m.Path), provider.Display(m.ID)))
 	}
 	return strings.Join(parts, ", ")
 }

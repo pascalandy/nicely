@@ -86,10 +86,29 @@ func (s *Server) handleLMChat(w http.ResponseWriter, r *http.Request) {
 	}
 	leakThink := s.LeakThinkItem[key] || s.LeakThinkItem["any"]
 	unclosedThink := s.UnclosedThinkItem[key]
+	truncateOut := s.TruncateItem[key] || s.TruncateItem["any"]
+	reasoningRejected := false
+	if req.Reasoning != "" {
+		for _, m := range s.Models {
+			if m.Key != req.Model {
+				continue
+			}
+			if m.Capabilities == nil || m.Capabilities.Reasoning == nil || !slices.Contains(m.Capabilities.Reasoning.AllowedOptions, req.Reasoning) {
+				reasoningRejected = true
+			}
+			break
+		}
+	}
 	s.mu.Unlock()
 
 	if onStart != nil {
 		onStart(callIndex, recCall)
+	}
+	if reasoningRejected {
+		writeJSON(w, http.StatusBadRequest, map[string]any{
+			"error": map[string]any{"message": "reasoning setting not supported by this model"},
+		})
+		return
 	}
 	if hang > 0 {
 		select {
@@ -112,6 +131,11 @@ func (s *Server) handleLMChat(w http.ResponseWriter, r *http.Request) {
 	}
 
 	content := fmt.Sprintf("Une photographie montrant un sujet net (appel %d, %dx%d). Texte visible : \"DEMO\".", callIndex+1, wPx, hPx)
+	totalOut := 32
+	if truncateOut {
+		content = "A dog runs across the"
+		totalOut = max(req.MaxOutputTokens, 512)
+	}
 	if leakThink {
 		content = "<think>internal reasoning leak</think>\n" + content
 	}
@@ -125,7 +149,7 @@ func (s *Server) handleLMChat(w http.ResponseWriter, r *http.Request) {
 		},
 		"stats": map[string]any{
 			"input_tokens":            256,
-			"total_output_tokens":     32,
+			"total_output_tokens":     totalOut,
 			"reasoning_output_tokens": 0,
 		},
 	})

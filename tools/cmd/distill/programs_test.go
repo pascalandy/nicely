@@ -50,7 +50,7 @@ func TestProviderPrograms(t *testing.T) {
 	if err != nil || len(entries) == 0 {
 		t.Fatalf("read providers: %v", err)
 	}
-	// These providers predate proof inventories or still need approved helper versions.
+	// These providers predate proof inventories, call an HTTP API, or still need approved helper versions.
 	baseline := map[string]string{
 		"agent inventory lacks codex":         "original agent provider, outside distillation",
 		"eagle missing inventory.toml":        "HTTP API provider, outside CLI distillation",

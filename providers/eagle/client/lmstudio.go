@@ -10,13 +10,15 @@ import (
 	"net/http"
 	"slices"
 	"strings"
+	"time"
 )
 
 // LMClient talks to one LM Studio Local REST API v1 server.
 type LMClient struct {
-	BaseURL    string
-	Token      string
-	HTTPClient *http.Client
+	BaseURL        string
+	Token          string
+	RequestTimeout time.Duration
+	HTTPClient     *http.Client
 }
 
 // LMModel describes one model returned by GET /api/v1/models.
@@ -85,7 +87,14 @@ func (c *LMClient) setHeaders(req *http.Request, jsonBody bool) {
 
 // ListModels queries GET /api/v1/models.
 func (c *LMClient) ListModels(ctx context.Context) ([]LMModel, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, strings.TrimRight(c.BaseURL, "/")+"/api/v1/models", nil)
+	reqCtx := ctx
+	cancel := func() {}
+	if c.RequestTimeout > 0 {
+		reqCtx, cancel = context.WithTimeout(ctx, c.RequestTimeout)
+	}
+	defer cancel()
+
+	req, err := http.NewRequestWithContext(reqCtx, http.MethodGet, strings.TrimRight(c.BaseURL, "/")+"/api/v1/models", nil)
 	if err != nil {
 		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: err.Error(), Cause: err}
 	}
@@ -93,6 +102,9 @@ func (c *LMClient) ListModels(ctx context.Context) ([]LMModel, error) {
 	resp, err := c.httpClient().Do(req)
 	if err != nil {
 		if ctx.Err() != nil {
+			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+				return nil, &LMUnreachableError{URL: c.BaseURL, Detail: "request timed out", Cause: err}
+			}
 			return nil, ctx.Err()
 		}
 		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Cause: err}
@@ -101,6 +113,9 @@ func (c *LMClient) ListModels(ctx context.Context) ([]LMModel, error) {
 	raw, err := io.ReadAll(io.LimitReader(resp.Body, maxAPIResponseBytes))
 	if err != nil {
 		if ctx.Err() != nil {
+			if errors.Is(ctx.Err(), context.DeadlineExceeded) {
+				return nil, &LMUnreachableError{URL: c.BaseURL, Detail: "request timed out", Cause: err}
+			}
 			return nil, ctx.Err()
 		}
 		return nil, &LMUnreachableError{URL: c.BaseURL, Detail: safeNetDetail(err), Cause: err}
@@ -120,11 +135,11 @@ func (c *LMClient) ListModels(ctx context.Context) ([]LMModel, error) {
 	return payload.Models, nil
 }
 
-// ValidateModel verifies model presence, vision capability, and reasoning support.
-func (c *LMClient) ValidateModel(ctx context.Context, modelKey, reasoning string) (LMModel, error) {
+// ValidateModel verifies model presence, vision capability, and effective reasoning.
+func (c *LMClient) ValidateModel(ctx context.Context, modelKey, reasoning string, reasoningExplicit bool) (LMModel, string, error) {
 	models, err := c.ListModels(ctx)
 	if err != nil {
-		return LMModel{}, err
+		return LMModel{}, "", err
 	}
 	var matched *LMModel
 	for i := range models {
@@ -144,25 +159,38 @@ func (c *LMClient) ValidateModel(ctx context.Context, modelKey, reasoning string
 		}
 	}
 	if matched == nil {
-		return LMModel{}, &ModelNotFoundError{Model: modelKey, URL: c.BaseURL}
+		return LMModel{}, "", &ModelNotFoundError{Model: modelKey, URL: c.BaseURL}
 	}
 	if matched.Capabilities != nil {
 		if !matched.Capabilities.Vision {
-			return LMModel{}, &ModelNoVisionError{Model: modelKey}
-		}
-		if reasoning != "" && matched.Capabilities.Reasoning != nil && len(matched.Capabilities.Reasoning.AllowedOptions) > 0 {
-			if !slices.Contains(matched.Capabilities.Reasoning.AllowedOptions, reasoning) {
-				return LMModel{}, &ReasoningUnsupportedError{
-					Model:     modelKey,
-					Reasoning: reasoning,
-					Allowed:   slices.Clone(matched.Capabilities.Reasoning.AllowedOptions),
-				}
-			}
+			return LMModel{}, "", &ModelNoVisionError{Model: modelKey}
 		}
 	} else if matched.HasVisionAdapter != nil && !*matched.HasVisionAdapter {
-		return LMModel{}, &ModelNoVisionError{Model: modelKey}
+		return LMModel{}, "", &ModelNoVisionError{Model: modelKey}
 	}
-	return *matched, nil
+
+	var allowed []string
+	if matched.Capabilities != nil && matched.Capabilities.Reasoning != nil {
+		allowed = matched.Capabilities.Reasoning.AllowedOptions
+	}
+	if len(allowed) == 0 {
+		if reasoningExplicit && reasoning != "" {
+			return LMModel{}, "", &ReasoningUnsupportedError{
+				Model:     modelKey,
+				Reasoning: reasoning,
+				Allowed:   []string{"none"},
+			}
+		}
+		return *matched, "", nil
+	}
+	if reasoning != "" && !slices.Contains(allowed, reasoning) {
+		return LMModel{}, "", &ReasoningUnsupportedError{
+			Model:     modelKey,
+			Reasoning: reasoning,
+			Allowed:   slices.Clone(allowed),
+		}
+	}
+	return *matched, reasoning, nil
 }
 
 // DescribeImage sends one stateless vision prompt to POST /api/v1/chat.
@@ -236,6 +264,13 @@ func (c *LMClient) DescribeImage(ctx context.Context, req ChatRequest) (ChatResu
 	}
 	if err := json.Unmarshal(raw, &payload); err != nil {
 		return ChatResult{}, &InferenceError{StatusCode: resp.StatusCode, Message: "invalid /api/v1/chat JSON response", Transient: false}
+	}
+	if req.MaxOutputTokens > 0 && payload.Stats.TotalOutputTokens >= req.MaxOutputTokens {
+		return ChatResult{}, &InferenceError{
+			StatusCode: resp.StatusCode,
+			Message:    fmt.Sprintf("model output reached max_output_tokens (%d) and may be truncated; raise --max-tokens", req.MaxOutputTokens),
+			Transient:  false,
+		}
 	}
 	var parts []string
 	for _, out := range payload.Output {
