@@ -121,3 +121,28 @@ func TestRefusedStorageStopsTheRun(t *testing.T) {
 		t.Fatalf("refused updates did not stop the run: %+v updates=%d", res, srv.UpdateCalls)
 	}
 }
+
+func TestTextClearedAfterADamagedUpdateStaysClear(t *testing.T) {
+	srv := recoveryFake(t, 2)
+	srv.LoseTagOnce["R1"] = true
+	whileR2Runs(srv, func(i *client.EagleItem) { i.Annotation = "" })
+	res, _ := describeBatch(t, srv, nil)
+	rec, _ := srv.SnapshotItem("R1")
+	if rec.Item.Annotation != "" || rec.UpdateCount != 1 || res.Counts.ConcurrentEdit != 1 {
+		t.Fatalf("cleared text came back: %+v item=%+v", res.Counts, rec)
+	}
+}
+
+func TestMissingModelAfterARestartIsAServiceFailure(t *testing.T) {
+	srv := recoveryFake(t, 8)
+	srv.FailItemOnce["call:0"] = 1
+	srv.OnChatStart = func(call int, _ eaglefake.ChatCall) {
+		if call == 0 {
+			srv.Update(func(s *eaglefake.Server) { s.Models = nil })
+		}
+	}
+	res, _ := describeBatch(t, srv, map[string]string{"retries": "1"})
+	if res.StopReason != "service_failures" || res.Counts.Failed != 1 || res.Counts.Remaining != 7 || len(srv.RecordedChats()) != 1 {
+		t.Fatalf("run went on without its model: %+v chats=%d", res, len(srv.RecordedChats()))
+	}
+}

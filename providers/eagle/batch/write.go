@@ -60,6 +60,9 @@ func (r *runner) tryCommit(ctx context.Context, w *work) (string, string, error)
 		return done, "", nil
 	case !ours && slices.Contains(fresh.Tags, r.cfg.Tag):
 		return "already_tagged", "", nil
+	case !ours && w.sent != nil && w.sent.partial && w.sent.seen != nil:
+		// The text changed after the damaged save, even if it is blank again.
+		return "concurrent_edit", "", nil
 	case !ours && fresh.Annotation != planned && strings.TrimSpace(fresh.Annotation+planned) != "":
 		return "concurrent_edit", "", nil
 	}

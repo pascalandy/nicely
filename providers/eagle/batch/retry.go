@@ -28,23 +28,21 @@ func (r *runner) requestBudget() int {
 
 func (r *runner) infer(ctx context.Context, w *work, dataURL string) (client.ChatResult, error) {
 	retries := min(r.cfg.Retries, r.requestBudget()-w.requests-1)
-	retrying := false
+	var previous error
 	return retryCall(ctx, retries, r.backoff, isRetryableInferErr, func() (client.ChatResult, error) {
-		w.requests++
-		if retrying {
-			// The transient error can come from a restart that changed the model settings.
-			if err := r.checkModel(ctx); err != nil {
-				return client.ChatResult{}, err
-			}
+		// A restart can change the model settings, or hide the model while it loads.
+		// The earlier transient error then stands, so the run waits for the service.
+		if previous != nil && r.checkModel(ctx) != nil {
+			return client.ChatResult{}, previous
 		}
-		retrying = true
+		w.requests++
 		callCtx := ctx
 		cancel := func() {}
 		if r.cfg.RequestTimeout > 0 {
 			callCtx, cancel = context.WithTimeout(ctx, r.cfg.RequestTimeout)
 		}
 		defer cancel()
-		return r.lm.DescribeImage(callCtx, client.ChatRequest{
+		res, err := r.lm.DescribeImage(callCtx, client.ChatRequest{
 			Model:           r.cfg.Model,
 			SystemPrompt:    r.prompt,
 			UserPrompt:      DefaultUserMessage,
@@ -53,6 +51,8 @@ func (r *runner) infer(ctx context.Context, w *work, dataURL string) (client.Cha
 			Temperature:     r.cfg.Temperature,
 			MaxOutputTokens: r.cfg.MaxTokens,
 		})
+		previous = err
+		return res, err
 	})
 }
 
