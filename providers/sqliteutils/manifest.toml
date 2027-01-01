@@ -1,4 +1,4 @@
-format_version = 1
+format_version = 2
 contract_version = 1
 domain = "sqliteutils"
 
@@ -204,8 +204,8 @@ flags = [
   { name = "force", summary = "sqliteutils.force" },
 ]
 flag_groups = [
-  { flags = ["csv", "tsv", "nl"], max = 1 },
-  { flags = ["ignore", "replace"], max = 1 },
+  { flags = ["csv", "tsv", "nl"], max = 1, true_only = true },
+  { flags = ["ignore", "replace"], max = 1, true_only = true },
 ]
 
 [commands.result.schema]
@@ -264,7 +264,7 @@ flags = [
   { name = "force", summary = "sqliteutils.force" },
 ]
 flag_groups = [
-  { flags = ["csv", "tsv", "nl"], max = 1 },
+  { flags = ["csv", "tsv", "nl"], max = 1, true_only = true },
 ]
 
 [commands.result.schema]
@@ -364,7 +364,7 @@ flags = [
   { name = "force", summary = "sqliteutils.force" },
 ]
 flag_groups = [
-  { flags = ["csv", "tsv", "nl"], max = 1 },
+  { flags = ["csv", "tsv", "nl"], max = 1, true_only = true },
 ]
 
 [commands.result.schema]

@@ -5,6 +5,9 @@ description: Query SQLite, import files, change tables and indexes, search text,
 
 # SQLite utilities
 
+Use a host and provider SDK that support manifest format 2. Older hosts reject this provider. The CLI contract remains at version 1.
+For insert, upsert and bulk, only enabled switches count toward each group limit. The last value wins, so `--csv --tsv=false` selects CSV.
+
 Open access. No account or payment. Use a closed standalone SQLite database. Keep a backup before changing structure. Dry runs rehearse the entire operation. Existing databases require confirmation. Create and save require unused paths.
 
 Existing table, view, index and column names match without regard to ASCII case. Accents and non-ASCII case remain distinct. New names keep their spelling.
