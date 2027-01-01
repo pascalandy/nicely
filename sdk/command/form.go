@@ -200,13 +200,13 @@ func (f *Form) value(ctx context.Context, text *i18n.Printer, title, summary str
 	return strings.TrimSpace(typed), err
 }
 
-// pick asks which flag of a group to set, among those that the call did not
-// set, each with its value and its summary, aligned.
+// pick lists the flags that do not yet count toward the minimum,
+// with their values and summaries aligned.
 func (f *Form) pick(ctx context.Context, text *i18n.Printer, c *cobra.Command, d contract.Command, g contract.FlagGroup) (string, error) {
 	var names []string
 	width := 0
 	for _, name := range g.Flags {
-		if !c.Flags().Lookup(name).Changed {
+		if !countsInGroup(c.Flags().Lookup(name), g) {
 			names = append(names, name)
 			width = max(width, ansi.StringWidth(flagUsage(d, name)))
 		}

@@ -85,6 +85,21 @@ exec ncly-hello pick Ada --mood calm --times 2 --left --json
 answer stdout ok
 exists picked
 
+# Both disabled switches remain choices. The ordinary payment group counts --cash=false.
+env TERM=dumb
+exec pty pack.txt ncly shop buy apple --store north --cash=false --bag=false --box=false
+stdout '1\. --bag +Pack in a bag\n2\. --box +Pack in a box'
+stdout 'Next time:\n  ncly shop buy apple --store north --cash=false --bag=false --box\n'
+grep '^shop buy --store=north --cash=false --bag=false --box=true -- apple$' ran
+
+# The last occurrence disables the bag and lets the form enable it again.
+exec pty bag.txt ncly shop buy pear --store north --card --bag --bag=false
+grep '^shop buy --store=north --card=true --bag=true -- pear$' ran
+
+-- pack.txt --
+Pick a flag	2
+-- bag.txt --
+Pick a flag	1
 -- bin/ncly-shop --
 #!/bin/sh
 echo "shop $*" >> "$WORK/ran"
