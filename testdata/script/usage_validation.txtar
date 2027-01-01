@@ -7,6 +7,16 @@
 chmod 755 bin/ncly-shop
 env PATH=$WORK/bin:$PATH
 
+# Format 1 cannot opt into enabled counting. Reject it before dispatch.
+cp bin/ncly-shop.toml shop-v2.toml
+exec sed 's/^format_version = 2/format_version = 1/' shop-v2.toml
+cp stdout bin/ncly-shop.toml
+exits 78 ncly shop buy apple --store north --cash --bag --json
+answer stderr EXTENSION_INVALID
+stderr 'true_only requires format_version 2'
+! exists ran
+cp shop-v2.toml bin/ncly-shop.toml
+
 # A required argument, then a required flag. Outside a terminal, the hint of a missing value
 # shows the full command, with the missing value as the usage line writes it, and no next
 exits 2 ncly shop buy --store north --cash --bag --json
@@ -105,7 +115,7 @@ Pick a flag	1
 echo "shop $*" >> "$WORK/ran"
 echo '{"ok":true,"contract_version":1}'
 -- bin/ncly-shop.toml --
-format_version = 1
+format_version = 2
 contract_version = 1
 domain = "shop"
 

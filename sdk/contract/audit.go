@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// AuditManifest checks authoring requirements separately from format 1 admission.
+// AuditManifest checks authoring requirements separately from runtime admission.
 func AuditManifest(m Manifest) []RuleError {
 	var issues []RuleError
 	for _, c := range m.Commands {

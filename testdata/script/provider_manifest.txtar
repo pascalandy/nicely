@@ -80,7 +80,7 @@ answer stderr EXTENSION_INVALID
 stderr 'ncly-syntax.toml has a TOML syntax error on line [0-9]+'
 exits 78 ncly format --json
 answer stderr EXTENSION_INVALID
-stderr 'ncly-format.toml has format_version 2, and this ncly reads only 1'
+stderr 'ncly-format.toml has format_version 3, expected 1 or 2'
 exits 78 ncly contract --json
 answer stderr EXTENSION_INVALID
 stderr 'contract_version 2'
@@ -345,7 +345,7 @@ contract_version = 1
 domain = "syntax"
 [[commands]
 -- broken/format.toml --
-format_version = 2
+format_version = 3
 contract_version = 1
 domain = "format"
 

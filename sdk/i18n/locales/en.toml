@@ -10,8 +10,8 @@ description = "Reason inside extension.invalid, when a file is not valid TOML or
 other = "{{.File}} is not in the expected format."
 
 ["extension.format_version"]
-description = "Reason inside extension.invalid. {{.File}} is the manifest's name, format_version a key that stays as is, {{.Value}} the number it holds, and {{.Want}} the only number this ncly reads."
-other = "{{.File}} has format_version {{.Value}}, and this ncly reads only {{.Want}}."
+description = "Reason inside extension.invalid. {{.File}} is the manifest's name, format_version a key that stays as is, {{.Value}} the number it holds, and {{.Want}} the newest supported format."
+other = "{{.File}} has format_version {{.Value}}, expected 1 or {{.Want}}."
 
 ["extension.contract_version"]
 description = "Reason inside extension.invalid. {{.File}} is the manifest's name, contract_version a key that stays as is, {{.Value}} the number it holds, and {{.Want}} the only number this ncly speaks."
@@ -125,9 +125,13 @@ other = "{{.File}} gives \"{{.Name}}\" of the command \"{{.Path}}\" values that 
 description = "Reason inside extension.invalid, when the default of a flag does not fit it. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Name}} the name of the flag."
 other = "{{.File}} gives the flag \"{{.Name}}\" of the command \"{{.Path}}\" a default that does not fit it: outside its bounds, of another type, a number that is not finite, a default on a required flag or a flag with several values, or a switch's default other than false."
 
+["extension.true_only"]
+description = "Reason inside extension.invalid for a format 1 manifest. {{.File}} names the manifest and {{.Path}} the command. Keep true_only and format_version unchanged."
+other = "{{.File}} declares true_only for {{.Path}}. Enabling true_only requires format_version 2."
+
 ["extension.flag_group"]
-description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Value}} the flags of one of its groups, such as --latest, --path. min and max are keys and stay as is."
-other = "{{.File}} gives the command \"{{.Path}}\" the group of flags {{.Value}}, and a group names at least two of the command's own flags, each once, with 0 <= min <= max <= their number and max at least 1."
+description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Value}} the flags of one of its groups, such as --latest, --path. min, max and true_only are keys and stay as is."
+other = "{{.File}} gives the command \"{{.Path}}\" the group of flags {{.Value}}, and a group names at least two of the command's own flags, each once, with 0 <= min <= max <= their number and max at least 1. With true_only enabled, every member must be a switch."
 
 ["extension.bin"]
 description = "Reason inside extension.invalid. {{.File}} is the manifest's name, {{.Path}} a command path, and {{.Name}} a program name from its requires.bins. requires.bins and programs are keys and stay as is."

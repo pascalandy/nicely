@@ -11,8 +11,8 @@ import (
 	"github.com/BurntSushi/toml"
 )
 
-// ManifestFormat is the only manifest format that this version reads.
-const ManifestFormat = 1
+// ManifestFormat is the newest manifest format this SDK reads.
+const ManifestFormat = 2
 
 // Manifest declares a provider's commands and its own codes, as the
 // Manifest section of contract.md defines.
@@ -131,7 +131,7 @@ func ParseManifest(data []byte, slug string) (Manifest, error) {
 		return Manifest{}, syntaxError(err)
 	}
 	switch {
-	case versions.FormatVersion != ManifestFormat:
+	case versions.FormatVersion != 1 && versions.FormatVersion != ManifestFormat:
 		return Manifest{}, broken("extension.format_version", map[string]any{"Value": versions.FormatVersion, "Want": ManifestFormat})
 	case versions.ContractVersion != Version:
 		return Manifest{}, broken("extension.contract_version", map[string]any{"Value": versions.ContractVersion, "Want": Version})
@@ -175,6 +175,9 @@ func ParseManifest(data []byte, slug string) (Manifest, error) {
 			})
 		}
 		for _, g := range raw.FlagGroups {
+			if g.TrueOnly && versions.FormatVersion == 1 {
+				return Manifest{}, broken("extension.true_only", map[string]any{"Path": raw.Path})
+			}
 			group := FlagGroup{Flags: g.Flags, Max: len(g.Flags), TrueOnly: g.TrueOnly}
 			if g.Min != nil {
 				group.Min = *g.Min

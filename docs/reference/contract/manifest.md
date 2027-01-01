@@ -44,7 +44,7 @@ commands = ["hello run"]
 
 | Key | Type | Meaning |
 |---|---|---|
-| `format_version` | integer | The manifest format, `1` |
+| `format_version` | integer | The manifest format, `1` or `2`. Format `2` adds [counting enabled switches](flag-groups.md) |
 | `contract_version` | integer | The contract version that the provider speaks, `1`, as `NCLY_CONTRACT_VERSION` carries it |
 | `domain` | string | The family of work, as [Provider identity](provider-identity.md) defines |
 | `name` | string | Optional. The job within the domain, as [Provider identity](provider-identity.md) defines |

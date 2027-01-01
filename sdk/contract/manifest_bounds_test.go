@@ -2,6 +2,7 @@ package contract
 
 import (
 	"errors"
+	"strings"
 	"testing"
 )
 
@@ -122,7 +123,7 @@ func TestStatusDisallowsBounds(t *testing.T) {
 }
 
 func TestTrueOnlyRequiresSwitches(t *testing.T) {
-	const mixed = boundManifest + `
+	mixed := strings.Replace(boundManifest, "format_version=1", "format_version=2", 1) + `
 flags = [{name="out", value="file"}, {name="in-place"}]
 flag_groups = [{flags=["out","in-place"], max=1, true_only=`
 	if _, err := ParseManifest([]byte(mixed+"false}]"), "demo"); err != nil {
@@ -131,5 +132,33 @@ flag_groups = [{flags=["out","in-place"], max=1, true_only=`
 	_, err := ParseManifest([]byte(mixed+"true}]"), "demo")
 	if e, ok := errors.AsType[*RuleError](err); !ok || e.Rule != "extension.flag_group" {
 		t.Fatalf("expected invalid flag group, got %v", err)
+	}
+}
+
+func TestFlagGroupFormats(t *testing.T) {
+	const switches = `
+flags = [{name="red"}, {name="blue"}]
+flag_groups = [{flags=["red","blue"], min=1, max=1`
+	for _, tc := range []struct {
+		format, option, rule string
+		enabled              bool
+	}{
+		{"1", "", "", false},
+		{"1", ",true_only=false", "", false},
+		{"1", ",true_only=true", "extension.true_only", false},
+		{"2", "", "", false},
+		{"2", ",true_only=false", "", false},
+		{"2", ",true_only=true", "", true},
+		{"3", ",true_only=true", "extension.format_version", false},
+	} {
+		input := strings.Replace(boundManifest, "format_version=1", "format_version="+tc.format, 1) + switches + tc.option + "}]"
+		m, err := ParseManifest([]byte(input), "demo")
+		if tc.rule != "" {
+			if e, ok := errors.AsType[*RuleError](err); !ok || e.Rule != tc.rule {
+				t.Errorf("format %s%s: got %v, want %s", tc.format, tc.option, err, tc.rule)
+			}
+		} else if err != nil || m.Commands[1].FlagGroups[0].TrueOnly != tc.enabled {
+			t.Errorf("format %s%s: want true_only=%t, got %v (%v)", tc.format, tc.option, tc.enabled, m.Commands, err)
+		}
 	}
 }

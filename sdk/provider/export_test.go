@@ -52,7 +52,7 @@ func TestExportWritesTheSidecarsOfTheValue(t *testing.T) {
 func TestExportRefusesAnInvalidManifest(t *testing.T) {
 	dir := t.TempDir()
 	e := demo()
-	e.Manifest = []byte("format_version = 2\n")
+	e.Manifest = []byte("format_version = 3\n")
 	if err := Export(e, dir); err == nil {
 		t.Fatal("Export accepted a manifest that it cannot read")
 	}
