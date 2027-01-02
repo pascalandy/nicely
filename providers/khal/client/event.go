@@ -49,7 +49,7 @@ func property(line string) (string, string) {
 // Count components per UID, including each recurrence exception. Khal
 // handles the date, recurrence and time zone semantics in private storage.
 func components(data []byte) map[string]int {
-	counts, valid := scanCalendar(data)
+	counts, valid := scanCalendar(data, false)
 	if !valid {
 		return nil
 	}
@@ -58,7 +58,7 @@ func components(data []byte) map[string]int {
 
 // An existing event reserves its UID even when its recurrence is unsafe
 // to expand or the calendar contains other objects we cannot replace.
-func scanCalendar(data []byte) (map[string]int, bool) {
+func scanCalendar(data []byte, replacing bool) (map[string]int, bool) {
 	valid := true
 	lines := properties(data)
 	if !strings.EqualFold(lines[0], "BEGIN:VCALENDAR") || !strings.EqualFold(lines[len(lines)-1], "END:VCALENDAR") {
@@ -81,7 +81,7 @@ func scanCalendar(data []byte) (map[string]int, bool) {
 			if i > 0 && component == "VCALENDAR" {
 				return nil, false
 			}
-			if len(stack) == 1 && component != "VEVENT" && component != "VTIMEZONE" {
+			if replacing && len(stack) == 1 && component != "VEVENT" && component != "VTIMEZONE" {
 				valid = false
 			}
 			stack = append(stack, component)
@@ -184,8 +184,8 @@ func parseSkipped(stderr []byte) ([]string, bool) {
 			continue
 		}
 		if file, ok := strings.CutPrefix(line, "warning: Skipping local/"); ok {
-			name, _, ok := strings.Cut(file, ".ics:")
-			if !ok || name == "" || strings.Contains(name, "/") || !validTraceback(pending) {
+			name, reason, ok := strings.Cut(file, ".ics:")
+			if !ok || name == "" || strings.Contains(name, "/") || !validTraceback(pending, strings.TrimSpace(reason)) {
 				return nil, false
 			}
 			pending = nil
@@ -199,12 +199,11 @@ func parseSkipped(stderr []byte) ([]string, bool) {
 			continue
 		}
 		if file, ok := strings.CutPrefix(line, "warning: "); ok {
-			if name, _, ok := strings.Cut(file, ".ics:"); ok && name != "" && !strings.ContainsAny(name, "/ \t") &&
+			name, reason, found := strings.Cut(file, ".ics: ")
+			recurrence := reason == "Unsupported recurrence. UNTIL is before DTSTART." ||
+				reason == "Recurrence defined but will never occur."
+			if found && recurrence && name != "" && !strings.ContainsAny(name, "/\t") && len(pending) == 0 &&
 				i+1 < len(lines) && lines[i+1] == "warning: This event will not be available in khal." {
-				if !validTraceback(pending) {
-					return nil, false
-				}
-				pending = nil
 				skipped = append(skipped, name+".ics")
 				i++
 				continue
@@ -218,9 +217,11 @@ func parseSkipped(stderr []byte) ([]string, bool) {
 	return skipped, true
 }
 
-func validTraceback(lines []string) bool {
-	for _, line := range lines {
+func validTraceback(lines []string, reason string) bool {
+	for i, line := range lines {
 		switch line {
+		case "KeyError: 'UID'":
+			return i == len(lines)-1 && reason == "'UID'"
 		case "Unknown exception happened.",
 			"Traceback (most recent call last):",
 			"The above exception was the direct cause of the following exception:",

@@ -46,3 +46,34 @@ func TestEvent(t *testing.T) {
 		}
 	}
 }
+
+func TestMixedCalendarSource(t *testing.T) {
+	data := []byte("BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:meeting\nEND:VEVENT\nBEGIN:VTODO\nUID:task\nEND:VTODO\nEND:VCALENDAR\n")
+	if got := components(data); len(got) != 1 || got["meeting"] != 1 {
+		t.Fatalf("expected only the event, got %v", got)
+	}
+}
+
+func TestSkipDiagnostics(t *testing.T) {
+	const notice = "\nwarning: This event will not be available in khal."
+	const uid = "Traceback (most recent call last):\n  File \"parser.py\", line 1\nKeyError: 'UID'"
+	const skip = "warning: Skipping local/bad-id.ics: 'UID'"
+	const recurrence = "warning: never occurs.ics: Unsupported recurrence. UNTIL is before DTSTART."
+	for _, tc := range []struct{ stderr, want string }{
+		{uid + "\n" + skip + notice, "bad-id.ics"},
+		{recurrence + notice, "never occurs.ics"},
+		{"warning: another file.ics: Recurrence defined but will never occur." + notice, "another file.ics"},
+		{uid, ""},
+		{uid + notice, ""},
+		{uid + "\nwarning: Skipping local/unrelated.ics: bad" + notice, ""},
+		{"KeyError: 'other'\n" + skip + notice, ""},
+		{"ERROR: failed to load index\n" + skip + notice, ""},
+		{recurrence, ""},
+		{"warning: never occurs.ics: unexpected error" + notice, ""},
+	} {
+		got, ok := parseSkipped([]byte(tc.stderr))
+		if ok != (tc.want != "") || ok && (len(got) != 1 || got[0] != tc.want) {
+			t.Errorf("%q: got %v, %t, want %q", tc.stderr, got, ok, tc.want)
+		}
+	}
+}

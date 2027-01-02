@@ -80,8 +80,8 @@ func (d *destination) check(ctx context.Context, call provider.Call) *contract.O
 		if !d.old.info.Mode().IsRegular() {
 			return invalid(call, "output")
 		}
-		oldUIDs := components(d.old.data)
-		if len(oldUIDs) != 1 || oldUIDs[d.uid] == 0 {
+		oldUIDs, valid := scanCalendar(d.old.data, true)
+		if !valid || len(oldUIDs) != 1 || oldUIDs[d.uid] == 0 {
 			return refusal(call, "KHAL_UID_MISMATCH", "mismatch", path)
 		}
 	}
@@ -254,7 +254,7 @@ func destinations(ctx context.Context, call provider.Call, dir string, expected 
 	}
 	existing := map[string][]string{}
 	for name, old := range files {
-		uids, _ := scanCalendar(old.data)
+		uids, _ := scanCalendar(old.data, false)
 		for uid := range uids {
 			existing[uid] = append(existing[uid], name)
 		}
