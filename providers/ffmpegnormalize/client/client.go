@@ -83,7 +83,7 @@ func Prepare(mode string, args []string, flags map[string]string) (Request, erro
 		return r, ErrInvalid
 	}
 	for _, in := range r.Inputs {
-		if platform.CheckRegularInput(in) != nil || platform.CheckDistinctPaths(in, r.Output.Path) != nil {
+		if platform.CheckRegularInput(in) != nil || platform.CheckDistinctPaths(in, r.Output.Path) != nil || !completeRIFF(in) {
 			return r, ErrInvalid
 		}
 	}
@@ -218,18 +218,32 @@ func (s session) normalize(r Request, inputs, outputs []string) error {
 			I  *float64 `json:"input_i"`
 			TP *float64 `json:"input_tp"`
 		} `json:"ebu_pass2"`
-		Input string `json:"input_file"`
+		Input  string `json:"input_file"`
+		Stream *int   `json:"stream_id"`
 	}
-	if json.Unmarshal(end.Stdout, &rows) != nil || len(rows) != len(inputs) {
+	if json.Unmarshal(end.Stdout, &rows) != nil || len(rows) == 0 {
 		return errMalformed
 	}
 	if r.Mode == "replaygain" {
+		// ReplayGain reports one row per audio stream and tags the copy
+		// using the first stream's measurements.
+		if len(rows) > 1 {
+			seen := make(map[int]bool, len(rows))
+			for _, row := range rows {
+				if row.Input != rows[0].Input || row.Stream == nil || *row.Stream < 0 || seen[*row.Stream] {
+					return errMalformed
+				}
+				seen[*row.Stream] = true
+			}
+		}
 		p := rows[0].Pass
 		if p == nil || p.I == nil || p.TP == nil || *p.I <= -99 {
 			return errMalformed
 		}
 		r.Levels.gain = -23 - *p.I
 		r.Levels.truePeak = *p.TP
+	} else if len(rows) != len(inputs) {
+		return errMalformed
 	}
 	for _, row := range rows {
 		if row.Status != "normalized" || row.Input == "" {

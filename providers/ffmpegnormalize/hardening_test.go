@@ -6,6 +6,7 @@ import (
 	"encoding/binary"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -69,6 +70,15 @@ func TestWAVSubchunks(t *testing.T) {
 			}
 			c.Args = []string{in, filepath.Join(d, "out.wav")}
 			fake(t, success)
+			c.Flags["dry-run"] = "true"
+			dry := handle(context.Background(), c)
+			if tc.ok && len(dry.Errors) != 0 || !tc.ok && (len(dry.Errors) != 1 || dry.Errors[0].Code != contract.UsageInvalid) {
+				t.Fatalf("unexpected dry-run result: %+v", dry)
+			}
+			if _, err := os.Stat(c.Args[1]); !os.IsNotExist(err) {
+				t.Fatalf("dry run created output: %v", err)
+			}
+			delete(c.Flags, "dry-run")
 			out := handle(context.Background(), c)
 			if tc.ok {
 				if len(out.Errors) != 0 {
@@ -200,13 +210,8 @@ fi
 
 func TestExtraRowsRejected(t *testing.T) {
 	_, c := fixture(t)
-	fake(t, `case "$0" in
- *ffmpeg-normalize)
- for last do :; done
- printf 'verified' > "$last"
- echo '[{"status":"normalized","input_file":"a"},{"status":"normalized","input_file":"b"}]' ;;
- *) exit 0 ;;
- esac`)
+	const row = `{"status":"normalized","input_file":"test"}`
+	fake(t, strings.Replace(success, row, row+","+row, 1))
 	out := handle(context.Background(), c)
 	if len(out.Errors) != 1 || out.Errors[0].Code != contract.Runtime {
 		t.Fatalf("expected RUNTIME for extra rows, got %+v", out)
@@ -246,6 +251,45 @@ func TestPlanStdoutAndJSON(t *testing.T) {
 			data := out.Data.(map[string]any)
 			if data["mode"] != "plan" || data["tracks"] != 1 || data["setting"] != "-23" || data["output"] != c.Args[1] {
 				t.Fatalf("unexpected plan data: %+v", data)
+			}
+		})
+	}
+}
+
+func TestReplayGainStreams(t *testing.T) {
+	const first = `{"status":"normalized","input_file":"copy","stream_id":1,"ebu_pass2":{"input_i":-24,"input_tp":-20}}`
+	for _, tc := range []struct {
+		name, second string
+		valid        bool
+	}{
+		{"distinct", `{"status":"normalized","input_file":"copy","stream_id":3}`, true},
+		{"duplicate", first, false},
+		{"missing", `{"status":"normalized","input_file":"copy"}`, false},
+		{"other_file", `{"status":"normalized","input_file":"other","stream_id":3}`, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			d, c := fixture(t)
+			c.Path = "ffmpegnormalize replaygain"
+			c.Args = []string{d + "/in.mp4", d + "/out.mp4"}
+			if err := os.WriteFile(c.Args[0], []byte("original"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			fake(t, `case "$0" in
+ *ffmpeg-normalize) echo '[`+first+","+tc.second+`]' ;;
+ *) case "$*" in
+ *ffmetadata*) echo 'REPLAYGAIN_TRACK_GAIN=1.00 dB
+REPLAYGAIN_TRACK_PEAK=0.100000' ;;
+ *) echo SHA256=`+strings.Repeat("a", 64)+` ;;
+ esac ;;
+ esac`)
+			out := handle(context.Background(), c)
+			got, err := os.ReadFile(c.Args[1])
+			if tc.valid {
+				if len(out.Errors) != 0 || err != nil || string(got) != "original" {
+					t.Fatal(out, err)
+				}
+			} else if len(out.Errors) != 1 || out.Errors[0].Code != contract.Runtime || !os.IsNotExist(err) {
+				t.Fatal(out, err)
 			}
 		})
 	}
