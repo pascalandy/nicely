@@ -168,6 +168,14 @@ func inputFailure(stderr []byte) bool {
 	return kind == "ValueError"
 }
 
+const (
+	unavailable      = "warning: This event will not be available in khal."
+	unknownException = "Unknown exception happened."
+	tracebackHeader  = "Traceback (most recent call last):"
+	directCause      = "The above exception was the direct cause of the following exception:"
+	duringHandling   = "During handling of the above exception, another exception occurred:"
+)
+
 // parseSkipped reads Khal's exit-0 stderr for documented skipped-file warnings
 // and their preceding Python tracebacks. Any other stderr fails with RUNTIME.
 // See sources/calendar-runs.txt and intake.toml.
@@ -185,14 +193,15 @@ func parseSkipped(stderr []byte) ([]string, bool) {
 		}
 		if file, ok := strings.CutPrefix(line, "warning: Skipping local/"); ok {
 			name, reason, ok := strings.Cut(file, ".ics:")
-			if !ok || name == "" || strings.Contains(name, "/") || !validTraceback(pending, strings.TrimSpace(reason)) {
+			notice := i+1 < len(lines) && lines[i+1] == unavailable
+			if !ok || name == "" || strings.Contains(name, "/") || !validSkip(pending, name+".ics", strings.TrimSpace(reason), notice) {
 				return nil, false
 			}
 			pending = nil
 			skipped = append(skipped, name+".ics")
 			continue
 		}
-		if line == "warning: This event will not be available in khal." {
+		if line == unavailable {
 			if len(pending) > 0 || len(skipped) == 0 {
 				return nil, false
 			}
@@ -203,7 +212,7 @@ func parseSkipped(stderr []byte) ([]string, bool) {
 			recurrence := reason == "Unsupported recurrence. UNTIL is before DTSTART." ||
 				reason == "Recurrence defined but will never occur."
 			if found && recurrence && name != "" && !strings.ContainsAny(name, "/\t") && len(pending) == 0 &&
-				i+1 < len(lines) && lines[i+1] == "warning: This event will not be available in khal." {
+				i+1 < len(lines) && lines[i+1] == unavailable {
 				skipped = append(skipped, name+".ics")
 				i++
 				continue
@@ -217,21 +226,71 @@ func parseSkipped(stderr []byte) ([]string, bool) {
 	return skipped, true
 }
 
+// Khal logs each parser error as a Python (property, message) tuple.
+var parseDetail = regexp.MustCompile(`^error: \((None|'[A-Za-z0-9-]+'), ('([^'\\]|\\.)*'|"([^"\\]|\\.)*")\)$`)
+
+func validSkip(lines []string, file, reason string, notice bool) bool {
+	const header = "error: Errors occurred when parsing local/"
+	const footer = "error: This might lead to this event being shown wrongly or not at all."
+	if len(lines) == 0 || !strings.HasPrefix(lines[0], header) {
+		return validTraceback(lines, reason)
+	}
+	if !notice || reason == "" || lines[0] != header+file+" for the following reasons:" {
+		return false
+	}
+	i := 1
+	for i < len(lines) && parseDetail.MatchString(lines[i]) {
+		i++
+	}
+	if i == 1 || i == len(lines) || lines[i] != footer {
+		return false
+	}
+	lines = lines[i+1:]
+	return len(lines) == 0 || validParseTrace(lines, reason)
+}
+
+// A parser exception can cause a second exception. Only the final one
+// explains the skip, and each earlier one must be linked to the next.
+func validParseTrace(lines []string, reason string) bool {
+	if lines[0] != unknownException {
+		return false
+	}
+	for i := 1; i < len(lines) && lines[i] == tracebackHeader; i++ {
+		i++
+		for i < len(lines) && strings.HasPrefix(lines[i], "  ") {
+			i++
+		}
+		if i == len(lines) || !calendarException(lines[i]) {
+			return false
+		}
+		if i == len(lines)-1 {
+			_, message, ok := strings.Cut(lines[i], ": ")
+			return ok && message == reason
+		}
+		i++
+		if lines[i] != directCause && lines[i] != duringHandling {
+			return false
+		}
+	}
+	return false
+}
+
+func calendarException(line string) bool {
+	return strings.HasPrefix(line, "ValueError:") || strings.HasPrefix(line, "icalendar.error.")
+}
+
 func validTraceback(lines []string, reason string) bool {
 	for i, line := range lines {
 		switch line {
 		case "KeyError: 'UID'":
 			return i == len(lines)-1 && reason == "'UID'"
-		case "Unknown exception happened.",
-			"Traceback (most recent call last):",
-			"The above exception was the direct cause of the following exception:",
-			"During handling of the above exception, another exception occurred:":
+		case unknownException, tracebackHeader, directCause, duringHandling:
 			continue
 		}
 		if strings.HasPrefix(line, " ") || strings.HasPrefix(line, "\t") {
 			continue
 		}
-		if !strings.HasPrefix(line, "ValueError:") && !strings.HasPrefix(line, "icalendar.error.") {
+		if !calendarException(line) {
 			return false
 		}
 	}

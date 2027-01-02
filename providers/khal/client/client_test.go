@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"strings"
 	"testing"
 )
 
@@ -31,6 +32,50 @@ func TestDays(t *testing.T) {
 	} {
 		if r.decode("list", []byte(bad)) {
 			t.Fatalf("expected decode to reject %s", bad)
+		}
+	}
+}
+
+func TestCalendarParseDiagnostics(t *testing.T) {
+	const header = "error: Errors occurred when parsing local/bad file.ics for the following reasons:\n"
+	const detail = "error: ('DURATION', \"Invalid 'duration'\")\n"
+	const footer = "error: This might lead to this event being shown wrongly or not at all.\n"
+	const trace = "Unknown exception happened.\nTraceback (most recent call last):\n  File \"parser.py\", line 1\nicalendar.error.BrokenCalendarProperty: invalid value\n"
+	const skip = "warning: Skipping local/bad file.ics: invalid value\n"
+	const notice = "warning: This event will not be available in khal."
+	const block = header + detail + footer
+	const end = trace + skip + notice
+	const cause = "Unknown exception happened.\nTraceback (most recent call last):\n  File \"reader.py\", line 1\nValueError: invalid input\n"
+	const link = "The above exception was the direct cause of the following exception:\n"
+	chained := strings.TrimPrefix(end, "Unknown exception happened.\n")
+	for _, input := range []string{
+		block + end,
+		block + cause + link + chained,
+		header + "error: ('DTEND', 'Invalid date')\n" + detail + footer + end,
+	} {
+		got, ok := parseSkipped([]byte(input))
+		if !ok || len(got) != 1 || got[0] != "bad file.ics" {
+			t.Errorf("expected one skipped file, got %v, %t", got, ok)
+		}
+	}
+	for _, input := range []string{
+		header + footer + end,
+		header + detail + end,
+		detail + footer + end,
+		block + trace + notice,
+		block + trace + skip,
+		strings.Replace(block, "bad file.ics", "other.ics", 1) + end,
+		block + strings.Replace(end, "invalid value", "another failure", 1),
+		header + detail + "error: failed to load index\n" + footer + end,
+		block + "ERROR: failed to load index\n" + end,
+		block + "ValueError: unrelated failure\n" + end,
+		block + cause + chained,
+		block + cause + link + skip + notice,
+		block + trace + "ValueError: unrelated failure\n" + skip + notice,
+		block + end + "\nerror: independent failure",
+	} {
+		if _, ok := parseSkipped([]byte(input)); ok {
+			t.Errorf("accepted unrelated or incomplete diagnostic: %q", input)
 		}
 	}
 }
