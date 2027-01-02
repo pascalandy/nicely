@@ -87,7 +87,8 @@ func TestSkipTraceChain(t *testing.T) {
 	const last = frame + "ValueError: junk\n"
 	const skip = "warning: Skipping local/junk.ics: junk\nwarning: This event will not be available in khal."
 	const extra = "ValueError: unrelated failure\n"
-	for _, trace := range []string{last, first + link + last} {
+	const lookup = frame + "KeyError: 'unknown frequency'\n"
+	for _, trace := range []string{last, first + link + last, lookup + link + last, first + link + lookup + link + last} {
 		got, ok := parseSkipped([]byte(trace + skip))
 		if !ok || len(got) != 1 || got[0] != "junk.ics" {
 			t.Fatalf("rejected linked trace: %q", trace)
@@ -99,6 +100,14 @@ func TestSkipTraceChain(t *testing.T) {
 		t.Fatalf("expected two independent skips, got %v, %t", got, ok)
 	}
 	for _, trace := range []string{
+		lookup + last,
+		lookup + link,
+		lookup + link + frame + extra,
+		lookup + link + extra + last,
+		lookup + link + last + extra,
+		"KeyError: 'unknown frequency'\n" + link + last,
+		frame + "KeyError: junk\n",
+		frame + "ERROR: unrelated\n" + link + last,
 		extra + first + link + last,
 		first + extra + link + last,
 		first + link + extra + last,

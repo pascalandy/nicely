@@ -273,14 +273,11 @@ func validTraceback(lines []string, reason string) bool {
 		if !ok || message == "" {
 			return false
 		}
-		if kind == "KeyError" {
-			return len(lines) == 1 && message == "'UID'" && message == reason
-		}
-		if kind != "ValueError" && !strings.HasPrefix(kind, "icalendar.error.") {
+		if kind != "KeyError" && kind != "ValueError" && !strings.HasPrefix(kind, "icalendar.error.") {
 			return false
 		}
 		if len(lines) == 1 {
-			return message == reason
+			return message == reason && (kind != "KeyError" || message == "'UID'")
 		}
 		if lines[1] != directCause && lines[1] != duringHandling {
 			return false
