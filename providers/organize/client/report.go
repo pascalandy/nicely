@@ -8,7 +8,7 @@ import (
 )
 
 type event struct {
-	actionFailure          string
+	actionFailure          *string
 	Type, Path, Msg, Level string
 	Rule                   *int   `json:"rule_nr"`
 	Sender                 string `json:"sender"`
@@ -19,6 +19,7 @@ type event struct {
 }
 
 type reportContext struct {
+	entries           stageEntries
 	base              string
 	conflict, invalid string
 }
@@ -37,6 +38,9 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 	var start event
 	if json.Unmarshal([]byte(lines[0]), &start) != nil || start.Fail || start.Type != "START" || start.Simulate == nil || *start.Simulate != sim || start.Level == "error" {
 		return res, false
+	}
+	if stage != "" {
+		msg.entries = make(stageEntries)
 	}
 	var current, broken match
 	discarded := brokenPaths{base: msg.base, paths: make(map[string]bool)}
@@ -121,8 +125,12 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 		if !sim && (e.Sender == "rename" || e.Sender == "move" || e.Sender == "copy") && e.Level == "info" && i+1 < len(lines) {
 			var next event
 			if json.Unmarshal([]byte(lines[i+1]), &next) == nil && !next.Fail && next.Type == "MSG" && next.Level == "error" &&
-				next.Sender == e.Sender && next.Path == e.Path && next.Rule != nil && *next.Rule == ruleIndex && strings.TrimSpace(next.Msg) != "" {
-				e.actionFailure = next.Msg
+				next.Sender == e.Sender && next.Path == e.Path && next.Rule != nil && *next.Rule == ruleIndex {
+				if strings.TrimSpace(next.Msg) == "" {
+					valid = false
+					next.Msg = msg.invalid
+				}
+				e.actionFailure = &next.Msg
 				i++
 			}
 		}
@@ -217,7 +225,7 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 			m.advance(e, r, res)
 			return true
 		}
-		if m.conflict != "" || !matchesConflict(e, step, ctx.base, stage, res.copies) {
+		if m.conflict != "" || !matchesConflict(e, step, ctx.base, stage, ctx.entries) {
 			return false
 		}
 		m.conflict = e.Path
@@ -235,11 +243,15 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 		(m.step == 0 || m.conflict != "" || m.path == e.Path) {
 		return false
 	}
-	if e.actionFailure != "" {
-		if _, ok := destination(e, step[e.Sender], ctx.base, stage, m.conflict != "", res.copies); !ok {
+	if e.actionFailure != nil {
+		target, ok := destination(e, step[e.Sender], ctx.base, stage, m.conflict != "", ctx.entries)
+		if !ok {
 			return false
 		}
-		e.Level, e.Msg = "error", e.actionFailure
+		if stage != "" && e.Sender == "copy" {
+			ctx.entries.observeParents(stage, target)
+		}
+		e.Level, e.Msg = "error", *e.actionFailure
 	}
 	if e.Level == "error" {
 		if sim {
@@ -256,7 +268,7 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 	}
 	collided := m.conflict != ""
 	m.conflict = ""
-	target, ok := destination(e, step[e.Sender], ctx.base, stage, collided, res.copies)
+	target, ok := destination(e, step[e.Sender], ctx.base, stage, collided, ctx.entries)
 	if !ok {
 		return false
 	}
@@ -266,6 +278,7 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 		e.Msg = ctx.conflict
 	}
 	if stage != "" && e.Sender == "copy" {
+		ctx.entries.addCopy(target)
 		res.copies = append(res.copies, stagedCopy{rel: target, item: len(res.Items), line: len(res.Lines)})
 	}
 	m.advance(e, r, res)

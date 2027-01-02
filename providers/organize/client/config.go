@@ -18,11 +18,12 @@ import (
 type (
 	config struct{ Rules []rule }
 	rule   struct {
-		Name      string `yaml:"name,omitempty"`
-		Locations []string
-		Tags      []string            `yaml:"tags,omitempty"`
-		Filters   []map[string]string `yaml:"filters,omitempty"`
-		Actions   []map[string]string
+		Name          string `yaml:"name,omitempty"`
+		Locations     []string
+		fileLocations map[string]bool
+		Tags          []string            `yaml:"tags,omitempty"`
+		Filters       []map[string]string `yaml:"filters,omitempty"`
+		Actions       []map[string]string
 	}
 )
 
@@ -150,13 +151,21 @@ func validateRulePaths(cfg config, dir string) error {
 		return err
 	}
 	defer func() { _ = root.Close() }()
-	for _, r := range cfg.Rules {
+	for i := range cfg.Rules {
+		r := &cfg.Rules[i]
+		r.fileLocations = make(map[string]bool)
 		dirs := make([]string, 0, len(r.Locations)+1)
 		for _, loc := range r.Locations {
 			if err := noSymlinkPath(root, loc); err != nil {
 				return err
 			}
-			dirs = append(dirs, loc)
+			// Remember explicit files before a move or rename removes them.
+			clean := filepath.Clean(loc)
+			if info, err := root.Lstat(clean); err == nil && info.Mode().IsRegular() {
+				r.fileLocations[clean] = true
+				clean = filepath.Dir(clean)
+			}
+			dirs = append(dirs, clean)
 		}
 		for _, a := range r.Actions {
 			if dest, ok := a["move"]; ok {
