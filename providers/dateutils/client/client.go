@@ -115,6 +115,9 @@ func (s *session) checkResult(result string, expected value) error {
 	if !ok || size != len(result) || got.date != expected.date || got.clock != expected.clock {
 		return &RuntimeError{Reason: "malformed result"}
 	}
+	if s.options.zoned() && (got.at.Year() < firstZoned || got.at.Year() > lastZoned) {
+		return refuse(CodeOutOfRange, result, 0)
+	}
 	return nil
 }
 
@@ -145,6 +148,20 @@ func (s *session) sums(input []string, expected []value, args func(line string) 
 
 // single runs one sum whose values are arguments.
 func (s *session) single(args []string, expected value) (result string, adjusted bool, err error) {
+	if expected.leap && s.options.Zone != "" && s.options.Zone != "UTC" {
+		return s.zonedLeap(args, expected.at)
+	}
+	if s.options.zoned() && s.options.Format != "" {
+		// A custom format can hide the year after the output zone shifts the date.
+		plain := *s
+		plain.options.Format = ""
+		raw := slices.DeleteFunc(slices.Clone(args), func(arg string) bool {
+			return strings.HasPrefix(arg, "--format=") || strings.HasPrefix(arg, "--locale=")
+		})
+		if _, _, err := plain.single(raw, expected); err != nil {
+			return "", false, err
+		}
+	}
 	output, adjusted, err := s.run("", args...)
 	if err != nil {
 		return "", false, err
@@ -204,4 +221,45 @@ func fileError(path string, err error) error {
 	default:
 		return usage("file", path)
 	}
+}
+
+// dateadd rolls :60 into the next minute when changing zones. Convert the preceding
+// second instead, then format the local leap second without a second conversion.
+func (s *session) zonedLeap(args []string, before time.Time) (string, bool, error) {
+	// Only the original input can report a clipped day. Its converted clock is unreliable.
+	_, adjusted, err := s.run("", args...)
+	if err != nil {
+		return "", false, err
+	}
+	raw, _, err := s.run("", "--format=%FT%T%Z", "--zone="+s.options.Zone, "--", before.Format("2006-01-02T15:04:05"), "+0d")
+	if err != nil {
+		return "", false, err
+	}
+	local, err := time.Parse("2006-01-02T15:04:05-07:00\n", raw)
+	if err != nil || !local.Equal(before) || local.Second() != 59 {
+		return "", false, &RuntimeError{Reason: "cannot represent local leap second"}
+	}
+	if local.Year() < firstZoned || local.Year() > lastZoned {
+		return "", false, refuse(CodeOutOfRange, local.Format(time.DateOnly), 0)
+	}
+	stamp := local.Format("2006-01-02T15:04:") + "60"
+	if s.options.Format == "" {
+		return stamp, adjusted, nil
+	}
+	format := outputSpecs.ReplaceAllStringFunc(s.options.Format, func(spec string) string {
+		if spec == "%Z" {
+			return local.Format("-07:00")
+		}
+		return spec
+	})
+	o := Options{Format: format, Locale: s.options.Locale}
+	rendered, _, err := s.run("", append(o.writing(), "--", stamp, "+0d")...)
+	if err != nil {
+		return "", false, err
+	}
+	result, ended := strings.CutSuffix(rendered, "\n")
+	if !ended || result == "" || strings.Contains(result, "\n") {
+		return "", false, &RuntimeError{Reason: "malformed result"}
+	}
+	return result, adjusted, nil
 }

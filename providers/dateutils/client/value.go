@@ -17,9 +17,10 @@ var (
 	epoch     = regexp.MustCompile(`^@-?[0-9]{1,12}$`)
 )
 
-// value is what dateadd read: a date, a time, or both. at holds the date.
+// value is what dateadd read: a date, a time, or both. at holds the date and time when a date is present.
 type value struct {
 	at          time.Time
+	leap        bool // For :60, at holds the preceding :59 in the same minute.
 	date, clock bool
 }
 
@@ -32,6 +33,12 @@ func readValue(text string) (value, int, bool) {
 		}
 		v, size := value{at: at, date: true}, len(day)
 		if rest := text[size:]; strings.HasPrefix(rest, "T") && canonTime.MatchString(rest[1:]) {
+			clock := rest[1:9]
+			h, _ := strconv.Atoi(clock[:2])
+			m, _ := strconv.Atoi(clock[3:5])
+			sec, _ := strconv.Atoi(clock[6:])
+			v.leap = sec == 60
+			v.at = time.Date(at.Year(), at.Month(), at.Day(), h, m, min(sec, 59), 0, time.UTC)
 			v.clock, size = true, size+len("T00:00:00")
 		}
 		return v, size, true
@@ -72,7 +79,7 @@ func (o Options) spell(text string, now time.Time) (string, bool) {
 // understand asks dateadd to read each value and adds nothing, so the client sees what it understood.
 // An invalid value gives nil.
 func (s *session) understand(spelled []string) ([]*value, error) {
-	// The zone stays out: it changes no reading, and many values with a zone need one run each.
+	// Check the source year before converting a local timestamp to UTC.
 	local := s.options
 	local.FromZone = ""
 	args := append(local.reading(local.InputFormats, end), "--empty-mode", "--", "+0d")
@@ -83,6 +90,27 @@ func (s *session) understand(spelled []string) ([]*value, error) {
 	values := make([]*value, len(found))
 	for i, text := range found {
 		if v, size, ok := readValue(text); ok && size == len(text) {
+			if !v.leap && v.date && v.clock && v.at.Second() == 0 && strings.Contains(spelled[i], "60") {
+				if err := s.checkOffsetLeap(spelled[i]); err != nil {
+					return nil, err
+				}
+			}
+			if s.options.FromZone != "" && v.date && v.clock && v.at.Year() >= firstZoned && v.at.Year() <= lastZoned {
+				// dateadd can reuse the wrong offset across a daylight saving transition in a batch.
+				args := append(s.options.reading(s.options.InputFormats, end), "--empty-mode", "--", "+0d")
+				utc, _, err := s.lines([]string{spelled[i]}, args...)
+				if err != nil {
+					return nil, err
+				}
+				converted, size, ok := readValue(utc[0])
+				if !ok || !converted.date || !converted.clock || size != len(utc[0]) {
+					return nil, &RuntimeError{Reason: "malformed result"}
+				}
+				if v.leap && !converted.leap {
+					return nil, refuse(CodeInvalidDate, strings.TrimSuffix(spelled[i], end), 0)
+				}
+				v = converted
+			}
 			values[i] = &v
 		}
 	}
@@ -96,20 +124,55 @@ func (o Options) lacks(v value, d Duration) bool {
 }
 
 // fits refuses a sum that dateadd would get wrong with exit 0.
-func (o Options) fits(v value, d Duration, subject string, line int) error {
-	clock, calendar := o.prints()
+func (s *session) fits(v *value, d Duration, subject string, line int) error {
+	clock, calendar := s.options.prints()
 	if !v.clock && clock || !v.date && calendar {
 		return refuse(CodePartMissing, subject, line)
 	}
-	if v.date && !d.span(v.at, o.zoned()) {
-		return refuse(CodeOutOfRange, subject, line)
+	if v.date {
+		return s.checkSpan(v, d, subject, line)
 	}
 	return nil
 }
 
-func (o Options) fitsWhole(v value, d Duration, subject string, line int) error {
-	if o.lacks(v, d) {
+func (s *session) fitsWhole(v *value, d Duration, subject string, line int) error {
+	if s.options.lacks(*v, d) {
 		return refuse(CodePartMissing, subject, line)
 	}
-	return o.fits(v, d, subject, line)
+	return s.fits(v, d, subject, line)
+}
+
+// With an explicit offset, dateadd can roll :60 into the next minute even on the first read.
+// Ask its input parser whether the seconds field was literally 60.
+func (s *session) checkOffsetLeap(spelled string) error {
+	var probes []string
+	for _, format := range s.options.InputFormats {
+		if !strings.Contains(format, "%Z") {
+			continue
+		}
+		probe := inputSpecs.ReplaceAllStringFunc(format, func(spec string) string {
+			switch spec {
+			case "%T":
+				return "%H:%M:60"
+			case "%S":
+				return "60"
+			}
+			return spec
+		})
+		if probe != format {
+			probes = append(probes, probe)
+		}
+	}
+	if len(probes) == 0 {
+		return nil
+	}
+	args := append(s.options.reading(probes, end), "--empty-mode", "--", "+0d")
+	found, _, err := s.lines([]string{spelled}, args...)
+	if err != nil {
+		return err
+	}
+	if found[0] != "" {
+		return refuse(CodeInvalidDate, strings.TrimSuffix(spelled, end), 0)
+	}
+	return nil
 }

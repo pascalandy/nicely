@@ -58,7 +58,7 @@ func (c Client) Add(ctx context.Context, call provider.Call, date, duration stri
 	if err != nil {
 		return "", false, err
 	}
-	if err := o.fitsWhole(v, d, date, 0); err != nil {
+	if err := s.fitsWhole(&v, d, date, 0); err != nil {
 		return "", false, err
 	}
 	return s.single(s.command(append([]string{spelled}, d.words()...)...), v)
@@ -98,7 +98,7 @@ func (c Client) AddList(ctx context.Context, call provider.Call, path, duration 
 			continue
 		}
 		item := &items[sent[i]]
-		if err := o.fitsWhole(*v, d, item.Input, item.Line); err != nil {
+		if err := s.fitsWhole(v, d, item.Input, item.Line); err != nil {
 			return Sums{}, err
 		}
 		item.Skipped = false
@@ -109,6 +109,14 @@ func (c Client) AddList(ctx context.Context, call provider.Call, path, duration 
 			if item.Skipped {
 				return Sums{}, refuse(CodeInvalidDate, item.Input, item.Line)
 			}
+		}
+	}
+	if len(kept) == 0 && o.zoned() {
+		// No sum will run to check the zone names. Probe them without the caller's input format.
+		zones := Options{Zone: o.Zone, FromZone: o.FromZone}
+		args := append(zones.reading(nil, ""), zones.writing()...)
+		if _, _, err := s.run("", append(args, "--", "2000-01-01T12:00:00", "+0d")...); err != nil {
+			return Sums{}, err
 		}
 	}
 	results, adjusted, err := s.sums(kept, keptValues, func(line string) []string { return s.command(append([]string{line}, d.words()...)...) }, s.command(d.words()...))
@@ -138,17 +146,18 @@ func (c Client) AddDurations(ctx context.Context, call provider.Call, date, path
 		return Sums{}, err
 	}
 	words := make([]string, len(lines))
+	values := slices.Repeat([]value{v}, len(lines))
 	for i, text := range lines {
 		d, err := ParseDuration(text, i+1)
 		if err != nil {
 			return Sums{}, err
 		}
-		if err := o.fitsWhole(v, d, text, i+1); err != nil {
+		if err := s.fitsWhole(&values[i], d, text, i+1); err != nil {
 			return Sums{}, err
 		}
 		words[i] = strings.Join(d.words(), " ")
 	}
-	results, adjusted, err := s.sums(words, slices.Repeat([]value{v}, len(words)), func(line string) []string { return s.command(append([]string{spelled}, strings.Fields(line)...)...) }, s.command(spelled))
+	results, adjusted, err := s.sums(words, values, func(line string) []string { return s.command(append([]string{spelled}, strings.Fields(line)...)...) }, s.command(spelled))
 	if err != nil {
 		return Sums{}, err
 	}

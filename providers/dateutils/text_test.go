@@ -51,6 +51,9 @@ func TestTextValues(t *testing.T) {
 		{"2012-01-31 10:00:00-30 kg, open 10:00-12, 10:00:00-05", "<2012-01-31 10:00:00>-30 kg, open 10:00-12, 10:00:00-05", ""},
 		{"on 2012/01/31 10:00:00-05 ok", "on <2012/01/31 10:00:00-05:00> ok", "%Y/%m/%d %T%Z"},
 		{"le  1 mars 2026, 131 mars 2026", "le  <1 mars 2026>, 131 mars 2026", "%d %B %Y"},
+		{"2016-12-31T23:59:60", "2016-12-31T23:59:60", ""},
+		{"2016-12-31T23:59:60+05:60", "2016-12-31T23:59:60+05:60", "%FT%T%Z"},
+		{"2016-12-31T23:59:60-05:61", "2016-12-31T23:59:60-05:61", "%FT%H:%M:%S%Z"},
 		{"at:10:00 and 10:00:00 and 9:30", "at:<10:00> and 10:00:00 and <9:30>", "%H:%M"},
 		{"3 soon 2026", "3 soon 2026", "%d %B %Y"},
 		{"le 1 FÉVR. 2026 ou 1 février 2026", "le <1 FÉVR. 2026> ou 1 février 2026", "%d %b %Y"},
@@ -115,5 +118,27 @@ func TestTextWithTimesOnly(t *testing.T) {
 	out := run(t, "add-text", []string{write(t, "At 10:00\n"), "1d"}, nil, "%H:%M")
 	if data := answer(t, out); data["text"] != "At 10:00:00\n" || data["ignored_count"] != 1 || len(out.Warnings) != 1 || out.Warnings[0].Code != client.CodePartIgnored {
 		t.Fatalf("%+v", out)
+	}
+}
+
+func TestTextLeapSeconds(t *testing.T) {
+	const leap = "2016-12-31T23:59:60"
+	const prior = "2016-12-31T23:59:59"
+	for _, format := range []string{"%FT%T", "%FT%H:%M:%S"} {
+		t.Run(format, func(t *testing.T) {
+			echoText(t)
+			text := "a " + prior + ", " + leap + "\r\n2016-12-31T23:60:00 2016-12-31T23:59:61"
+			want := "a <" + prior + ">, <" + leap + ">\r\n2016-12-31T23:60:00 2016-12-31T23:59:61"
+			data := answer(t, run(t, "add-text", []string{write(t, text), "1d"}, map[string]string{"format": "%F"}, format))
+			if data["text"] != want || data["date_count"] != 2 || data["ignored_count"] != 0 {
+				t.Fatalf("got %+v", data)
+			}
+			fake(t, "0.4.11", `while read -r line; do echo "${line%?}"; done`)
+			path := write(t, "4000-01-01T00:00:00\n"+leap)
+			out := run(t, "add-text", []string{path, "-2100y"}, nil, format)
+			if v := registry(t).Decide(out); v.Lead != client.CodeOutOfRange || out.Data != nil {
+				t.Fatalf("got %+v", out)
+			}
+		})
 	}
 }

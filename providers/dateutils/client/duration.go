@@ -8,7 +8,7 @@ import (
 )
 
 // Years that dateadd can hold. It counts in 1601 to 4095, and wraps around without a word.
-// One year on each side covers the days that the estimate of span can miss.
+// Keep a year of headroom on each side of the supported range.
 const (
 	firstYear = 1602
 	lastYear  = 4094
@@ -73,7 +73,7 @@ func ParseDuration(text string, line int) (Duration, error) {
 	return found, nil
 }
 
-// backStep is the most business days that dateadd subtracts right in one part.
+// backStep keeps each subtraction below the observed dateadd error threshold.
 // From 276 on, its date is one to four days wrong, with exit 0.
 const backStep = 250
 
@@ -108,32 +108,101 @@ func (d Duration) needs() (clock, calendar bool) {
 	return clock, calendar
 }
 
-// span reports whether each step of the sum stays in the years that dateadd holds.
-func (d Duration) span(at time.Time, zoned bool) bool {
+// checkSpan checks every intermediate date, including steps that later cancel out.
+func (s *session) checkSpan(v *value, d Duration, subject string, line int) error {
 	first, last := firstYear, lastYear
-	if zoned {
+	if s.options.zoned() {
 		first, last = firstZoned, lastZoned
 	}
-	inside := func() bool { return at.Year() >= first && at.Year() <= last }
+	inside := func() bool { return v.at.Year() >= first && v.at.Year() <= last }
+	if !inside() {
+		return refuse(CodeOutOfRange, subject, line)
+	}
 	for _, p := range d {
-		if !inside() {
-			return false
+		_, clock := clockUnits[p.unit]
+		if clock && !v.clock {
+			// In add-text, dateadd ignores clock units on a date without a time.
+			continue
 		}
-		n := int(p.count)
-		switch p.unit {
-		case "y":
-			at = at.AddDate(n, 0, 0)
-		case "mo":
-			at = at.AddDate(0, n, 0)
-		case "w":
-			at = at.AddDate(0, 0, 7*n)
-		case "d":
-			at = at.AddDate(0, 0, n)
-		case "b":
-			at = at.AddDate(0, 0, n*7/5)
-		default:
-			at = at.AddDate(0, 0, int(p.count*int64(clockUnits[p.unit]/time.Second)/86_400))
+		if p.unit == "rs" {
+			// At most one leap second per UTC day, including both partial days.
+			// Only dateadd knows which of those days actually include one.
+			nominal := p.advance(v.at)
+			margin := time.Duration(max(p.count, -p.count)/86400+2) * time.Second
+			low, high := nominal.Add(-margin), nominal.Add(margin)
+			if high.Year() < first || low.Year() > last {
+				return refuse(CodeOutOfRange, subject, line)
+			}
+			stamp := v.at.Format("2006-01-02T15:04:05")
+			if v.leap {
+				stamp = v.at.Format("2006-01-02T15:04:") + "60"
+			}
+			args := append([]string{"--", stamp}, Duration{p}.words()...)
+			result, _, err := s.run("", args...)
+			if err != nil {
+				return err
+			}
+			next, size, ok := readValue(result)
+			if !ok || !next.date || !next.clock || result[size:] != "\n" {
+				return &RuntimeError{Reason: "malformed result"}
+			}
+			if next.at.Before(low) || next.at.After(high) {
+				return &RuntimeError{Reason: "inconsistent real-second result"}
+			}
+			*v = next
+		} else {
+			// Calendar steps preserve :60. Ordinary clock steps count it as the next minute.
+			if clock && v.leap {
+				v.at = v.at.Add(time.Second)
+				v.leap = false
+			}
+			v.at = p.advance(v.at)
+		}
+		if !inside() {
+			return refuse(CodeOutOfRange, subject, line)
 		}
 	}
-	return inside()
+	return nil
+}
+
+func (p part) advance(at time.Time) time.Time {
+	n := int(p.count)
+	switch p.unit {
+	case "y", "mo":
+		if p.unit == "y" {
+			n *= 12
+		}
+		// dateadd clamps January 31 plus one month to the last day of February.
+		firstDay := at.AddDate(0, n, 1-at.Day())
+		lastDay := firstDay.AddDate(0, 1, -1).Day()
+		at = firstDay.AddDate(0, 0, min(at.Day(), lastDay)-1)
+	case "w":
+		at = at.AddDate(0, 0, 7*n)
+	case "d":
+		at = at.AddDate(0, 0, n)
+	case "b":
+		at = addBusinessDays(at, n)
+	default:
+		seconds := p.count * int64(clockUnits[p.unit]/time.Second)
+		at = time.Unix(at.Unix()+seconds, 0).UTC()
+	}
+	return at
+}
+
+// addBusinessDays counts the first weekday before skipping whole weeks, even on a weekend.
+func addBusinessDays(at time.Time, n int) time.Time {
+	step := 1
+	if n < 0 {
+		step, n = -1, -n
+	}
+	for n > 0 {
+		at = at.AddDate(0, 0, step)
+		if at.Weekday() == time.Saturday || at.Weekday() == time.Sunday {
+			continue
+		}
+		n--
+		at = at.AddDate(0, 0, step*7*(n/5))
+		n %= 5
+	}
+	return at
 }

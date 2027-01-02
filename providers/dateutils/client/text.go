@@ -118,7 +118,7 @@ func (c Client) AddText(ctx context.Context, call provider.Call, path, duration 
 			continue
 		}
 		at := places[i]
-		if err := o.fits(*v, d, lines[at.line][at.start:at.end], at.line+1); err != nil {
+		if err := s.fits(v, d, lines[at.line][at.start:at.end], at.line+1); err != nil {
 			return Rewritten{}, err
 		}
 		if o.lacks(*v, d) {

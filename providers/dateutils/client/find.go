@@ -17,8 +17,8 @@ var textFormats = []string{
 // dateadd has the last word on each value, so they only find candidates.
 var specPatterns = map[string]string{
 	"%%": "%", "%Y": `[0-9]{4}`, "%y": `[0-9]{2}`, "%m": `(?:1[0-2]|0?[1-9])`, "%d": `(?:3[01]|[12][0-9]|0?[1-9])`,
-	"%H": `(?:2[0-3]|[01]?[0-9])`, "%I": `(?:1[0-2]|0?[1-9])`, "%M": `[0-5][0-9]`, "%S": `[0-5][0-9]`, "%p": `(?i:[ap]m)`, "%s": `-?[0-9]+`,
-	"%F": `[0-9]{4}-(?:1[0-2]|0?[1-9])-(?:3[01]|[12][0-9]|0?[1-9])`, "%T": `(?:2[0-3]|[01]?[0-9]):[0-5][0-9]:[0-5][0-9]`,
+	"%H": `(?:2[0-3]|[01]?[0-9])`, "%I": `(?:1[0-2]|0?[1-9])`, "%M": `[0-5][0-9]`, "%p": `(?i:[ap]m)`, "%s": `-?[0-9]+`,
+	"%F": `[0-9]{4}-(?:1[0-2]|0?[1-9])-(?:3[01]|[12][0-9]|0?[1-9])`,
 	"%Z": `(?:Z|([+-](?:0[0-9]|1[0-4]))(?::?([0-5][0-9]))?)`,
 }
 
@@ -44,12 +44,23 @@ type finder struct {
 
 func newFinder(formats []string, names map[string]string, iso bool) finder {
 	f := finder{iso: iso}
+	seconds := `[0-5][0-9]`
+	if !iso {
+		seconds = `(?:[0-5][0-9]|60)`
+	}
 	for _, format := range formats {
 		var pattern strings.Builder
 		rest := format
 		for _, at := range inputSpecs.FindAllString(rest, -1) {
 			text, after, _ := strings.Cut(rest, at)
-			pattern.WriteString(regexp.QuoteMeta(text) + specPatterns[at] + names[at])
+			part := specPatterns[at]
+			switch at {
+			case "%S":
+				part = seconds
+			case "%T":
+				part = specPatterns["%H"] + ":" + specPatterns["%M"] + ":" + seconds
+			}
+			pattern.WriteString(regexp.QuoteMeta(text) + part + names[at])
 			rest = after
 		}
 		f.patterns = append(f.patterns, regexp.MustCompile("^"+pattern.String()+regexp.QuoteMeta(rest)))
@@ -86,6 +97,10 @@ func (f finder) at(before, rest string) (size int, value string, skip int) {
 	for _, pattern := range f.patterns {
 		m := pattern.FindStringSubmatchIndex(rest)
 		if m == nil || !starts(before, rest[:m[1]]) {
+			continue
+		}
+		// An invalid offset such as +05:60 must not match the short form +05.
+		if !f.iso && len(m) > 2 && m[3] == m[1] && clockNext.MatchString(rest[m[1]:]) {
 			continue
 		}
 		if tail := fractionalTail(rest[:m[1]], rest[m[1]:]); tail > 0 {

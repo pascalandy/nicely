@@ -116,7 +116,8 @@ func TestPrerequisite(t *testing.T) {
 
 // TestArguments proves that each flag and each duration reaches dateadd in the form that it reads as the caller means it.
 func TestArguments(t *testing.T) {
-	const body = `[ -n "$probe" ] && { while IFS= read -r line; do echo 2026-01-31T10:00:00; done; exit 0; }; echo 2026-03-02T10:00:00`
+	const body = `[ "$*" = "-- 2026-01-31T11:30:05 +1rs" ] && { echo 2026-01-31T11:30:06; exit 0; }
+[ -n "$probe" ] && { while IFS= read -r line; do echo 2026-01-31T10:00:00; done; exit 0; }; echo 2026-03-02T10:00:00`
 	for _, tc := range []struct {
 		name    string
 		args    []string
