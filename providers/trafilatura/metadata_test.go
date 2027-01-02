@@ -45,8 +45,8 @@ func TestStructuredTextAndMetadata(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			if tc.format == "text" {
-				fake(t, `cat >/dev/null
-if [ "$1" = --json ]; then echo '{"text":"Winter garden\nBody line."}'; else printf '%s\n' 'Winter garden' 'Body line.'; fi`)
+				fake(t, `/bin/cat >/dev/null
+if [ "$1" = --json ]; then printf '%s\n' '{"text":"Winter garden\nBody line."}'; else printf '%s\n' 'Winter garden' 'Body line.'; fi`)
 			} else {
 				fake(t, `printf '%s\n' '`+tc.body+`'`)
 			}

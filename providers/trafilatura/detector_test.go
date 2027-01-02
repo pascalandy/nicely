@@ -88,7 +88,7 @@ echo '{"text":"Unfiltered text"}'`,
 		{
 			name:   "text-detector-missing",
 			format: "text",
-			body: `cat >/dev/null
+			body: `/bin/cat >/dev/null
 echo 'WARNING:trafilatura.utils:Language detector not installed, skipping detection' >&2
 if [ "$1" = --json ]; then echo '{"text":"Unfiltered text"}'; else echo 'Unfiltered text'; fi`,
 			want: contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman},
@@ -96,7 +96,7 @@ if [ "$1" = --json ]; then echo '{"text":"Unfiltered text"}'; else echo 'Unfilte
 		{
 			name:   "markdown-detector-missing",
 			format: "markdown",
-			body: `cat >/dev/null
+			body: `/bin/cat >/dev/null
 echo 'WARNING:trafilatura.utils:Language detector not installed, skipping detection' >&2
 if [ "$1" = --json ]; then echo '{"text":"Unfiltered text"}'; else echo '**Unfiltered text**'; fi`,
 			want: contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman},
@@ -111,7 +111,7 @@ echo '{"text":"Unfiltered text"}'`,
 		{
 			name:   "text-stderr-overflow",
 			format: "text",
-			body: `cat >/dev/null
+			body: `/bin/cat >/dev/null
 printf '%70000s\n' x >&2
 if [ "$1" = --json ]; then echo '{"text":"Unfiltered text"}'; else echo 'Unfiltered text'; fi`,
 			want: contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime},
@@ -138,20 +138,20 @@ func TestDualProcessErrors(t *testing.T) {
 	}{
 		{
 			name:  "json-crash-beats-empty",
-			body:  `if [ "$1" = --json ]; then exit 4; else cat >/dev/null; exit 0; fi`,
+			body:  `if [ "$1" = --json ]; then exit 4; else /bin/cat >/dev/null; exit 0; fi`,
 			flags: map[string]string{"format": "text"},
 			want:  contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime},
 		},
 		{
 			name: "json-detector-missing-beats-empty",
-			body: `cat >/dev/null
+			body: `/bin/cat >/dev/null
 if [ "$1" = --json ]; then echo 'WARNING:trafilatura.utils:Language detector not installed, skipping detection' >&2; echo '{"text":"x"}'; else exit 0; fi`,
 			flags: map[string]string{"format": "text", "target-language": "fr"},
 			want:  contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman},
 		},
 		{
 			name:  "primary-crash-beats-json-empty",
-			body:  `if [ "$1" = --json ]; then cat >/dev/null; exit 0; else exit 4; fi`,
+			body:  `if [ "$1" = --json ]; then /bin/cat >/dev/null; exit 0; else exit 4; fi`,
 			flags: map[string]string{"format": "markdown"},
 			want:  contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime},
 		},
