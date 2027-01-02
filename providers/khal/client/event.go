@@ -240,6 +240,9 @@ func validSkip(lines []string, file, reason string, notice bool) bool {
 			"warning: If you want to import it, please use `khal import FILE`.",
 		})
 	}
+	if reason == "unhashable type: 'list'" {
+		return notice && duplicateUIDTrace(lines, reason)
+	}
 	if len(lines) == 0 {
 		return true
 	}
