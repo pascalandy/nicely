@@ -26,17 +26,17 @@ func TestMalformedAndStderrExit0(t *testing.T) {
 		args      []string
 	}{
 		{"format-truncated", "format", map[string]string{"format": "echo first"}, []string{in, out}},
-		{"format-bad-utf8", "format", map[string]string{"format": `printf 'first\nsecond\xff\n'`}, []string{in, out}},
+		{"format-bad-utf8", "format", map[string]string{"format": `printf 'first\nsecond\377\n'`}, []string{in, out}},
 		{"format-trailing-bytes", "format", map[string]string{"format": `printf 'first\nsecond\nextra\n'`}, []string{in, out}},
 		{"format-stderr-exit0", "format", map[string]string{"format": `printf 'first\nsecond\n'; echo warn >&2`}, []string{in, out}},
 		{"example-truncated", "example", map[string]string{"example": "echo partial"}, []string{"4", "2020-01-01", "2020-12-31", out}},
 		{"example-no-newline", "example", map[string]string{"example": `printf ';; THIS FILE HAS BEEN AUTO-GENERATED.\n;; Dates: 2020-01-01 - 2020-12-31\n2020-01-02 * "Lunch"\n* Cash'`}, []string{"4", "2020-01-01", "2020-12-31", out}},
-		{"example-bad-utf8", "example", map[string]string{"example": `printf ';; THIS FILE HAS BEEN AUTO-GENERATED.\n;; Dates: 2020-01-01 - 2020-12-31\n2020-01-02 * "\xff"\n* Cash\n'`}, []string{"4", "2020-01-01", "2020-12-31", out}},
+		{"example-bad-utf8", "example", map[string]string{"example": `printf ';; THIS FILE HAS BEEN AUTO-GENERATED.\n;; Dates: 2020-01-01 - 2020-12-31\n2020-01-02 * "\377"\n* Cash\n'`}, []string{"4", "2020-01-01", "2020-12-31", out}},
 		{"example-stderr-exit0", "example", map[string]string{"example": okExample + "; echo warn >&2"}, []string{"4", "2020-01-01", "2020-12-31", out}},
 		{"check-empty-obj", "check", map[string]string{"check": "echo '{}'"}, []string{in}},
 		{"check-bad-diag", "check", map[string]string{"check": `echo '{"errors":[{}]}'; exit 1`}, []string{in}},
 		{"check-exit-19", "check", map[string]string{"check": "exit 19"}, []string{in}},
-		{"check-bad-utf8", "check", map[string]string{"check": `printf '{"errors":[]}\xff'`}, []string{in}},
+		{"check-bad-utf8", "check", map[string]string{"check": `printf '{"errors":[]}\377'`}, []string{in}},
 		{"check-stderr-exit0", "check", map[string]string{"check": okCheck + "; echo warn >&2"}, []string{in}},
 		{"context-truncated", "context", map[string]string{"check": okCheck, "doctor": "echo truncated"}, []string{in, "2"}},
 		{"context-stderr-exit0", "context", map[string]string{"check": okCheck, "doctor": `printf '** Transaction Id\n** Balances after transaction\n'; echo warn >&2`}, []string{in, "2"}},
@@ -47,7 +47,7 @@ func TestMalformedAndStderrExit0(t *testing.T) {
 		{"missing-open-bad", "missing-open", map[string]string{"check": okCheck, "doctor": "echo 'not an open line'"}, []string{in}},
 		{"missing-open-stderr-exit0", "missing-open", map[string]string{"check": okCheck, "doctor": "echo warn >&2"}, []string{in}},
 		{"directories-bad", "directories", map[string]string{"check": okCheck, "doctor": "echo 'unexpected'"}, []string{in, docs}},
-		{"directories-bad-utf8", "directories", map[string]string{"check": okCheck, "doctor": `printf "ERROR: Invalid directory 'a': no corresponding account '\xff'\n"`}, []string{in, docs}},
+		{"directories-bad-utf8", "directories", map[string]string{"check": okCheck, "doctor": `printf "ERROR: Invalid directory 'a': no corresponding account '\377'\n"`}, []string{in, docs}},
 		{"directories-stderr-exit0", "directories", map[string]string{"check": okCheck, "doctor": "echo warn >&2"}, []string{in, docs}},
 	}
 	for _, tc := range cases {
