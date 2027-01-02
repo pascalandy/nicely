@@ -49,7 +49,15 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 	if plan.Output != "" {
 		if c.Flags["dry-run"] == "true" {
 			provider.PrintLine(c, c.Printer.T("mise.preview", map[string]any{"Operation": c.Path}))
-			return contract.Outcome{Data: map[string]any{"operation": c.Path, "dry_run": true, "pending_checks": []provider.PendingCheck{{ID: "execution", Message: c.Printer.T("mise.pending")}}}}
+			execution := provider.PendingCheck{ID: "execution", Message: c.Printer.T("mise.pending")}
+			checks := provider.PendingWriteWith(c.Printer, false, execution)
+			if c.Path == "mise install-into" {
+				checks[0] = provider.PendingCheck{ID: "publication.rename-noreplace", Message: c.Printer.T("mise.publish_directory")}
+			}
+			return contract.Outcome{Data: map[string]any{
+				"operation": c.Path, "dry_run": true, "output": plan.Output,
+				"overwrite": false, "pending_checks": checks,
+			}}
 		}
 		if c.Flags["force"] != "true" {
 			return provider.Fail(c, contract.ConfirmationRequired, "mise.need", "mise.allow", nil)
@@ -60,5 +68,9 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 		return *issue
 	}
 	provider.PrintLine(c, c.Printer.T("mise.answer", map[string]any{"Result": result}))
-	return contract.Outcome{Data: map[string]any{"result": result, "count": count}}
+	data := map[string]any{"result": result, "count": count}
+	if plan.Output != "" {
+		data["output"] = plan.Output
+	}
+	return contract.Outcome{Data: data}
 }

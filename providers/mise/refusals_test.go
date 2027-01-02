@@ -239,3 +239,31 @@ func TestInvalidReleaseAndDestinations(t *testing.T) {
 		t.Fatalf("leading dash output: st=%v, err=%v", st, err)
 	}
 }
+
+func TestPublicationPreview(t *testing.T) {
+	for command := range Provider.Handlers {
+		switch command {
+		case "mise version", "mise registry", "mise manual", "mise backends":
+			continue
+		}
+		t.Run(command, func(t *testing.T) {
+			output := filepath.Join(t.TempDir(), "new")
+			call := guardCall(t, command, output)
+			call.Flags["dry-run"] = "true"
+			res := handle(t.Context(), call)
+			data, _ := res.Data.(map[string]any)
+			checks, _ := data["pending_checks"].([]provider.PendingCheck)
+			want := "publication.link"
+			if command == "mise install-into" {
+				want = "publication.rename-noreplace"
+			}
+			if data["output"] != output || data["overwrite"] != false || len(checks) != 2 ||
+				checks[0].ID != want || checks[1].ID != "execution" {
+				t.Fatalf("unexpected preview: %+v", res)
+			}
+			if _, err := os.Lstat(output); !os.IsNotExist(err) {
+				t.Fatalf("preview changed destination: %v", err)
+			}
+		})
+	}
+}

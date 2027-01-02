@@ -163,6 +163,12 @@ func (p Plan) install() error {
 		return err
 	}
 	defer func() { _ = os.RemoveAll(stage) }()
+	// Keep the caller's directory semantics even when a symlink precedes "..".
+	dst, err := os.OpenRoot(stage)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = dst.Close() }()
 	found := false
 	err = filepath.WalkDir(src, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
@@ -187,7 +193,14 @@ func (p Plan) install() error {
 			mode = 0o700
 			found = true
 		}
-		return copyInput(path, filepath.Join(stage, rel), mode)
+		if err := dst.MkdirAll(filepath.Dir(rel), 0o700); err != nil {
+			return err
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		return dst.WriteFile(rel, data, mode)
 	})
 	if err != nil || !found {
 		return fs.ErrInvalid

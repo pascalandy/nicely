@@ -50,3 +50,36 @@ func TestPluginPath(t *testing.T) {
 		t.Error("accepted nonexistent path component")
 	}
 }
+
+func TestInstallDestination(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(dir, "sub", "real"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("sub/real", filepath.Join(dir, "link")); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(dir)
+	p := Plan{root: t.TempDir(), Output: "link/../out"}
+	src := filepath.Join(p.root, "export", "bin")
+	if err := os.MkdirAll(src, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	want := "#!/bin/sh\necho installed\n"
+	if err := os.WriteFile(filepath.Join(src, "demo"), []byte(want), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := p.install(); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile("sub/out/bin/demo")
+	if err != nil || string(got) != want {
+		t.Errorf("installed file = %q, %v", got, err)
+	}
+	for path, names := range map[string]string{".": "link sub", "sub": "out real"} {
+		entries, err := os.ReadDir(path)
+		if err != nil || len(entries) != 2 || entries[0].Name()+" "+entries[1].Name() != names {
+			t.Errorf("unexpected contents of %s: %v, %v", path, entries, err)
+		}
+	}
+}

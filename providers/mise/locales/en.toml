@@ -22,6 +22,10 @@ other = "Review the input and repeat with --force only if you trust it"
 description = "English text for mise pending"
 other = "Check configuration and code during execution"
 
+["mise.publish_directory"]
+description = "Pending installation check for a new directory"
+other = "Check that the file system can publish the directory without replacing an existing entry"
+
 ["mise.preview"]
 description = "English text for mise preview"
 other = "Would run {{.Operation}} in a temporary project"

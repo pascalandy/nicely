@@ -95,18 +95,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -127,18 +130,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -159,18 +165,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -191,18 +200,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -223,18 +235,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -255,18 +270,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -287,18 +305,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -319,18 +340,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -351,18 +375,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -383,18 +410,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -415,18 +445,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -447,18 +480,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
@@ -479,18 +515,21 @@ flags = [{ name = "force", shorthand = "f", summary = "mise.force" }]
 
 [commands.result.schema]
 type = "object"
-required = ["result", "count"]
+required = ["result", "count", "output"]
 
 [commands.result.schema.properties]
 result = { type = "string" }
 count = { type = "integer" }
+output = { type = "string" }
 
 [commands.result.dry_run_schema]
 type = "object"
-required = ["operation", "dry_run", "pending_checks"]
+required = ["operation", "dry_run", "output", "overwrite", "pending_checks"]
 
 [commands.result.dry_run_schema.properties]
 operation = { type = "string" }
+output = { type = "string" }
+overwrite = { const = false }
 dry_run = { const = true }
 pending_checks = { type = "array", items = { "$ref" = "#/$defs/check" } }
 
