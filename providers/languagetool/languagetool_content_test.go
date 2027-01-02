@@ -136,3 +136,19 @@ func TestTreeSkipsNestedSymlinks(t *testing.T) {
 		}
 	}
 }
+
+func TestAnalyzeDiagnosticInFilename(t *testing.T) {
+	t.Chdir(t.TempDir())
+	const diagnostic = "'zz' is not a language code known to LanguageTool.txt"
+	for _, path := range []string{diagnostic, "note\njava.lang.IllegalArgumentException: " + diagnostic} {
+		writeSample(t, path, "This is is a test.\n")
+		fake(t, `for f do :; done
+printf 'Working on %s...\n<S> This[DT]\n5679 rules activated for language English (US)\n' "$f" >&2
+printf '`+ltTime+`\n'`)
+		call := provider.Call{Path: "languagetool analyze", Args: []string{path}, Printer: testPrinter(t), JSON: true}
+		out := read(t.Context(), call)
+		if registry(t).Decide(out).Exit != contract.ExitOK {
+			t.Fatalf("filename mistaken for a diagnostic: %+v", out)
+		}
+	}
+}

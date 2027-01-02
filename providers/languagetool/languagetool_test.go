@@ -82,7 +82,7 @@ func TestRefusals(t *testing.T) {
 	call.Flags = map[string]string{"language": "--http"}
 	refuse(t, call, usage)
 	call.Flags = map[string]string{"language": "zz"}
-	fake(t, "echo \"'zz' is not a language code known to LanguageTool\" >&2; exit 1")
+	fake(t, "echo \"java.lang.IllegalArgumentException: 'zz' is not a language code known to LanguageTool\" >&2; exit 1")
 	refuse(t, call, usage)
 }
 

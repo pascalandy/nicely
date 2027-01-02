@@ -151,10 +151,9 @@ func (b budget) read(ctx context.Context, call provider.Call, manifest []byte) (
 	return b.run(ctx, call, program, mode, inputs.path, inputs.hasText)
 }
 
-// Error map grounded in sources/error.txt (LanguageTool 6.8):
-// "java.lang.IllegalArgumentException: 'zz' is not a language code known to LanguageTool..."
+// LanguageTool 6.8 diagnostics from sources/error.txt.
 var diagnostics = struct{ unsupported, javaError *regexp.Regexp }{
-	regexp.MustCompile(`'([^']+)' is not a language code known to LanguageTool`),
+	regexp.MustCompile(`^java\.lang\.IllegalArgumentException: '([^'\r\n]+)' is not a language code known to LanguageTool`),
 	regexp.MustCompile(`(?m)^java\.lang\.[A-Za-z0-9_]+(?:Exception|Error):`),
 }
 
@@ -195,7 +194,11 @@ func (b budget) run(ctx context.Context, call provider.Call, p wrap.Program, mod
 	if m := diagnostics.unsupported.FindStringSubmatch(detail); m != nil {
 		return Result{}, invalid(call, "badCode", m[1])
 	}
-	if ended.Exit == 0 && !diagnostics.javaError.MatchString(detail) {
+	trace := detail
+	if strings.Contains(path, "\n") {
+		trace = strings.ReplaceAll(detail, " "+platform.FileArg(path), " ")
+	}
+	if ended.Exit == 0 && !diagnostics.javaError.MatchString(trace) {
 		if result, ok := decode(mode, string(ended.Stdout), detail, hasText); ok {
 			return result, nil
 		}
