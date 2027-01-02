@@ -64,7 +64,10 @@ func destination(e event, prescribed, base, stage string, conflict bool, copies 
 	if staged {
 		used := make(map[string]bool, len(copies))
 		for _, c := range copies {
-			used[c.rel] = true
+			// Earlier copies reserve their parent directories too.
+			for path := c.rel; path != "."; path = filepath.Dir(path) {
+				used[path] = true
+			}
 		}
 		if used[expected] != conflict {
 			return "", false

@@ -67,7 +67,7 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 			}
 			return res, valid && i == len(lines)-1 && e.Level != "error" && e.Success != nil && *e.Success == res.Count && e.Errors != nil && *e.Errors == res.ErrorCount
 		}
-		if e.Type != "MSG" || strings.TrimSpace(e.Path) == "" || strings.TrimSpace(e.Msg) == "" {
+		if e.Type != "MSG" || strings.TrimSpace(e.Path) == "" {
 			reject()
 			continue
 		}
@@ -197,6 +197,15 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 		return false
 	}
 	step := r.Actions[m.step]
+	// Keep the validated source when a message is empty. Quarantine the
+	// expected rename continuation without treating it as a completed action.
+	if strings.TrimSpace(e.Msg) == "" {
+		if name, ok := step["rename"]; ok && e.Sender == "rename" {
+			m.next = filepath.Join(filepath.Dir(e.Path), name)
+			m.numbered = m.conflict != ""
+		}
+		return false
+	}
 	if e.Sender == "conflict" && e.Level != "error" {
 		if e.Msg == "Same resource: Skipped." {
 			if m.conflict == "" || !sameResource(e.Path, step, ctx.base, sim) {
@@ -218,6 +227,12 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 		return true
 	}
 	if _, ok := step[e.Sender]; !ok {
+		return false
+	}
+	// An existing source copied to itself must have the conflict/skip
+	// pair. A simulated rename or move can introduce a virtual path.
+	if sim && e.Sender == "copy" && sameResource(e.Path, step, ctx.base, true) &&
+		(m.step == 0 || m.conflict != "" || m.path == e.Path) {
 		return false
 	}
 	if e.actionFailure != "" {
