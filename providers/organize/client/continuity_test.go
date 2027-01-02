@@ -36,7 +36,7 @@ func TestRecoveredRenameRetainsConflict(t *testing.T) {
 	const events = `{"type":"START","simulate":false}
 {"type":"MSG","rule_nr":0,"sender":"rename","path":"a.txt","msg":"Renaming to temp.txt"}
 {"type":"MSG","rule_nr":1,"sender":"move","path":"temp.txt","msg":"Move to unverified.bin"}
-{"type":"MSG","rule_nr":2,"sender":"conflict","path":"b.csv","msg":"already exists"}
+{"type":"MSG","rule_nr":2,"sender":"conflict","path":"b.csv","msg":"\"r.csv\" already exists! (Conflict mode is \"rename_new\")"}
 {"type":"MSG","rule_nr":2,"sender":"rename","path":"b.csv","msg":"Renaming to r.csv"}
 {"type":"REPORT","success_count":2,"error_count":0}`
 	rules := []rule{
@@ -52,7 +52,7 @@ func TestRecoveredRenameRetainsConflict(t *testing.T) {
 
 func TestRenameConflictChecksObservedPath(t *testing.T) {
 	const events = `{"type":"START","simulate":false}
-{"type":"MSG","rule_nr":0,"sender":"conflict","path":"sub/a.txt","msg":"already exists"}
+{"type":"MSG","rule_nr":0,"sender":"conflict","path":"sub/a.txt","msg":"\"sub/temp.bin\" already exists! (Conflict mode is \"rename_new\")"}
 {"type":"MSG","rule_nr":0,"sender":"rename","path":"sub/a.txt","msg":"Renaming to temp.bin"}
 {"type":"MSG","rule_nr":0,"sender":"move","path":"%s","msg":"Move to /work/final.bin"}
 {"type":"REPORT","success_count":1,"error_count":0}`
@@ -72,7 +72,7 @@ func TestRenameConflictChecksObservedPath(t *testing.T) {
 
 func TestSkippedRenameKeepsSourcePath(t *testing.T) {
 	const events = `{"type":"START","simulate":false}
-{"type":"MSG","rule_nr":0,"sender":"conflict","path":"a.txt","msg":"already exists"}
+{"type":"MSG","rule_nr":0,"sender":"conflict","path":"a.txt","msg":"\"a.txt\" already exists! (Conflict mode is \"rename_new\")"}
 {"type":"MSG","rule_nr":0,"sender":"conflict","path":"a.txt","msg":"Same resource: Skipped."}
 {"type":"MSG","rule_nr":0,"sender":"move","path":"a.txt","msg":"Move to /work/final.bin"}
 {"type":"REPORT","success_count":1,"error_count":0}`

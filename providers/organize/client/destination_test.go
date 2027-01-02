@@ -62,7 +62,7 @@ func TestRecoverIndependentMoveWithConflict(t *testing.T) {
 	const events = `{"type":"START","simulate":false}
 {"type":"MSG","rule_nr":0,"sender":"rename","path":"a.txt","msg":"Renaming to temp.txt"}
 {"type":"MSG","rule_nr":1,"sender":"move","path":"temp.txt","msg":"Move to /work/unverified.bin"}
-{"type":"MSG","rule_nr":2,"sender":"conflict","path":"b.csv","msg":"already exists"}
+{"type":"MSG","rule_nr":2,"sender":"conflict","path":"b.csv","msg":"\"/work/r.csv\" already exists! (Conflict mode is \"rename_new\")"}
 {"type":"MSG","rule_nr":2,"sender":"move","path":"b.csv","msg":"Move to /work/r 2.csv"}
 {"type":"REPORT","success_count":2,"error_count":0}`
 	rules := []rule{

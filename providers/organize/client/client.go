@@ -111,8 +111,9 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	if err != nil {
 		return Result{}, invalidDirectory(call)
 	}
+	rules := activeRules(cfg.Rules, r.Tags)
 	if r.Verb != "run" {
-		return invoke(ctx, call, p, r.Verb, cfg.Rules, "", base)
+		return invoke(ctx, call, p, r.Verb, rules, "", base)
 	}
 	stage, allCopy, err := stageCopies(data, base, f.Name())
 	if stage != "" {
@@ -121,7 +122,7 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	if err != nil {
 		return Result{}, failed(call)
 	}
-	result, problem = invoke(ctx, call, p, r.Verb, cfg.Rules, stage, base)
+	result, problem = invoke(ctx, call, p, r.Verb, rules, stage, base)
 	if problem == nil && stage != "" {
 		actual, err := stagedFiles(stage)
 		if err != nil || !verifyStagedCopies(allCopy, result, actual) {

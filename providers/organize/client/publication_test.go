@@ -50,7 +50,7 @@ func TestCopyPublicationResults(t *testing.T) {
 
 func TestRenameConflictDoesNotClaimOriginalName(t *testing.T) {
 	const events = `{"type":"START","simulate":false}
-{"type":"MSG","rule_nr":0,"path":"a.txt","sender":"conflict","msg":"already exists"}
+{"type":"MSG","rule_nr":0,"path":"a.txt","sender":"conflict","msg":"\"dest.bin\" already exists! (Conflict mode is \"rename_new\")"}
 {"type":"MSG","rule_nr":0,"path":"a.txt","sender":"rename","msg":"Renaming to dest.bin"}
 {"type":"REPORT","success_count":1,"error_count":0}`
 	rules := []rule{{Actions: []map[string]string{{"rename": "dest.bin"}}}}

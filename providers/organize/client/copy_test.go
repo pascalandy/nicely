@@ -91,6 +91,11 @@ func TestOrganizeHelper(t *testing.T) {
 		case "zero-match":
 			fmt.Println(`{"type":"START","simulate":false}`)
 			fmt.Println(`{"type":"REPORT","success_count":0,"error_count":0}`)
+		case "blue":
+			writeAt(copyDest)
+			fmt.Println(`{"type":"START","simulate":false}`)
+			copyEvent(1)
+			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		case "mixed-ghost":
 			fmt.Println(`{"type":"START","simulate":false}`)
 			fmt.Println(`{"type":"MSG","rule_nr":0,"path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)

@@ -41,20 +41,11 @@ func destination(e event, prescribed, base, stage string, conflict bool, copies 
 	if err != nil || !filepath.IsLocal(rel) || rel == "." {
 		return "", false
 	}
-	expected := filepath.Clean(prescribed)
-	folder := !strings.Contains(filepath.Base(expected), ".")
+	expected := requestedPath(prescribed, e.Path, base, staged, copies)
 	if staged {
-		// Staging starts empty. Only earlier copies can establish a folder or
-		// occupy a prescribed name, never the current unverified file itself.
 		used := make(map[string]bool, len(copies))
 		for _, c := range copies {
 			used[c.rel] = true
-			if strings.HasPrefix(c.rel, expected+string(filepath.Separator)) {
-				folder = true
-			}
-		}
-		if folder {
-			expected = filepath.Join(expected, filepath.Base(e.Path))
 		}
 		if used[expected] != conflict {
 			return "", false
@@ -70,16 +61,47 @@ func destination(e event, prescribed, base, stage string, conflict bool, copies 
 			expected = stem + " " + strconv.Itoa(n) + ext
 		}
 		return rel, rel == expected
-	} else {
-		if info, err := os.Stat(filepath.Join(base, expected)); err == nil && info.IsDir() {
-			folder = true
-		}
-		if folder {
-			expected = filepath.Join(expected, filepath.Base(e.Path))
-		}
 	}
 	if !(match{next: expected, numbered: conflict}).follows(rel) {
 		return "", false
 	}
 	return path, true
+}
+
+// Conflict notices identify the original target, before numbering.
+func matchesConflict(e event, step map[string]string, base, stage string, copies []stagedCopy) bool {
+	for action, name := range step {
+		var target string
+		if action == "rename" {
+			target = filepath.Join(filepath.Dir(e.Path), name)
+		} else {
+			staged := action == "copy" && stage != ""
+			if staged {
+				base = stage
+			}
+			target = filepath.Join(base, requestedPath(name, e.Path, base, staged, copies))
+		}
+		return e.Msg == `"`+target+`" already exists! (Conflict mode is "rename_new")`
+	}
+	return false
+}
+
+func requestedPath(name, src, base string, staged bool, copies []stagedCopy) string {
+	expected := filepath.Clean(name)
+	folder := !strings.Contains(filepath.Base(expected), ".")
+	if staged {
+		// Staging starts empty. Only earlier copies can establish a folder.
+		for _, c := range copies {
+			if strings.HasPrefix(c.rel, expected+string(filepath.Separator)) {
+				folder = true
+				break
+			}
+		}
+	} else if info, err := os.Stat(filepath.Join(base, expected)); err == nil && info.IsDir() {
+		folder = true
+	}
+	if folder {
+		return filepath.Join(expected, filepath.Base(src))
+	}
+	return expected
 }
