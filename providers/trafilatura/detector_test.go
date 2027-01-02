@@ -130,6 +130,42 @@ if [ "$1" = --json ]; then echo '{"text":"Unfiltered text"}'; else echo 'Unfilte
 	}
 }
 
+func TestLanguageFailurePriority(t *testing.T) {
+	const warning = `echo 'WARNING:trafilatura.utils:Language detector not installed, skipping detection' >&2; `
+	const article = `if [ "$1" = --json ]; then echo '{"text":"article"}'; else echo article; fi`
+	const oversized = `printf '{"text":"%8388608s"}\n' x`
+	runtimeFailure := contract.Verdict{Lead: contract.Runtime, Exit: contract.ExitRuntime}
+	missingDetector := contract.Verdict{Lead: contract.PrereqMissing, Exit: contract.ExitHuman}
+	for _, tc := range []struct {
+		name, format, body string
+		want               contract.Verdict
+	}{
+		{"detector-only", "text", warning + article, missingDetector},
+		{"crash-only", "text", "exit 4", runtimeFailure},
+		{"oversize-only", "json", oversized, runtimeFailure},
+		{"primary-crash", "text", `[ "$1" = --json ] || exit 4; ` + warning + article, runtimeFailure},
+		{"validator-crash", "text", `[ "$1" != --json ] || exit 4; ` + warning + article, runtimeFailure},
+		{"oversize-with-warning", "json", warning + oversized, runtimeFailure},
+		{"malformed-with-warning", "json", warning + `echo '{'`, runtimeFailure},
+		{"stderr-overflow-with-warning", "json", warning + `printf '%70000s' x >&2; ` + article, runtimeFailure},
+		{"empty-with-warning", "json", warning, missingDetector},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			t.Chdir(dir)
+			if err := os.WriteFile("page.html", []byte("<p>article</p>\n"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			fake(t, "/bin/cat >/dev/null\n"+tc.body)
+			assertRefusal(t, provider.Call{
+				Path:  "trafilatura extract",
+				Args:  []string{"page.html"},
+				Flags: map[string]string{"format": tc.format, "target-language": "fr"},
+			}, tc.want, dir)
+		})
+	}
+}
+
 func TestDualProcessErrors(t *testing.T) {
 	for _, tc := range []struct {
 		name, body string

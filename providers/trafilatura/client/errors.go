@@ -109,9 +109,7 @@ func outcomeFor(call provider.Call, err error) *contract.Outcome {
 	return &o
 }
 
-// outcomePriority ranks failures from the dual-process text/markdown path so
-// cancellation, missing prerequisites, and runtime crashes are never masked by
-// TRAFILATURA_EMPTY when one child exits early.
+// Keep the contract's exit order when text and JSON fail differently.
 func outcomePriority(o *contract.Outcome) int {
 	if o == nil {
 		return 0
@@ -121,9 +119,9 @@ func outcomePriority(o *contract.Outcome) int {
 	}
 	for _, e := range o.Errors {
 		switch e.Code {
-		case contract.PrereqMissing:
-			return 3
 		case contract.Runtime:
+			return 3
+		case contract.PrereqMissing:
 			return 2
 		}
 	}

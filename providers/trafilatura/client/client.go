@@ -132,9 +132,6 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 		if err != nil || end.Exit != 0 || end.Signal != nil {
 			return fail(&RuntimeError{Detail: "trafilatura process failed"})
 		}
-		if stderrErr := matchStderr(diagnostics.Bytes(), language); stderrErr != nil {
-			return fail(stderrErr)
-		}
 		if language != "" && diagnostics.Over() {
 			return fail(&RuntimeError{Detail: "stderr overflow while checking language detector"})
 		}
@@ -142,12 +139,12 @@ func Extract(ctx context.Context, call provider.Call, manifest []byte) (Result, 
 			return fail(&RuntimeError{Detail: "invalid or oversized stdout"})
 		}
 		content := string(out.Bytes())
-		if strings.TrimSpace(content) == "" {
-			return fail(&EmptyError{Format: format})
-		}
 		parsed, valid := parseDocument(format, content)
-		if !valid {
+		if !valid && strings.TrimSpace(content) != "" {
 			return fail(&RuntimeError{Detail: "malformed " + format + " output"})
+		}
+		if stderrErr := matchStderr(diagnostics.Bytes(), language); stderrErr != nil {
+			return fail(stderrErr)
 		}
 		if strings.TrimSpace(parsed.Text) == "" {
 			return fail(&EmptyError{Format: format})
