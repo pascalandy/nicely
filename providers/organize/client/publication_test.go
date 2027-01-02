@@ -59,3 +59,15 @@ func TestRenameConflictDoesNotClaimOriginalName(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestStagedCopyErrorUsesPublicDestination(t *testing.T) {
+	const events = `{"type":"START","simulate":false}
+{"type":"MSG","path":"b.csv","sender":"copy","level":"error","msg":"File exists: '/work/.ncly-organize-42/dest.txt'"}
+{"type":"REPORT","success_count":0,"error_count":1}`
+	rules := []rule{{Actions: []map[string]string{{"copy": "dest.txt/out.csv"}}}}
+	got, ok := report(events, false, "/work/.ncly-organize-42", rules, "inspect")
+	const detail = "File exists: '/work/dest.txt'"
+	if !ok || len(got.Lines) != 1 || got.Lines[0] != "b.csv: "+detail || len(got.Items) != 1 || got.Items[0].Err != detail {
+		t.Fatal(got)
+	}
+}

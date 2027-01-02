@@ -118,7 +118,11 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	if problem == nil && stage != "" {
 		actual, err := stagedFiles(stage)
 		if err != nil || !verifyStagedCopies(allCopy, result, actual) {
-			return Result{}, failed(call)
+			// Moves and renames have already happened. No staged copy will be published.
+			for _, c := range result.copies {
+				result.failCopy(c, call.Printer.T("organize.copy_unverified"))
+			}
+			return result, failed(call)
 		}
 		result.publishCopies(stage, call.Printer)
 	}
@@ -262,6 +266,10 @@ func report(text string, sim bool, stage string, rules []rule, warning string) (
 				e.Msg = warning
 			}
 			conflict = false
+			if stage != "" && e.Level == "error" {
+				e.Msg = publicCopyError(stage, e.Msg)
+				e.Path = publicCopyError(stage, e.Path)
+			}
 			res.Lines = append(res.Lines, e.Path+": "+e.Msg)
 			if actions == 0 {
 				firstPath = e.Path

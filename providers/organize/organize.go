@@ -34,6 +34,12 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	}
 	result, problem := client.Execute(ctx, call, manifest, r)
 	if problem != nil {
+		if len(result.Items) > 0 {
+			batch := batchOutcome(call, result)
+			batch.Effect = contract.NonRepeatableEffect
+			batch.Errors = problem.Errors
+			return batch
+		}
 		return *problem
 	}
 	if r.Dry {
@@ -55,7 +61,7 @@ func printSummary(call provider.Call, result client.Result) {
 	provider.PrintLine(call, msg)
 }
 
-func runOutcome(call provider.Call, result client.Result) contract.Outcome {
+func batchOutcome(call provider.Call, result client.Result) contract.Outcome {
 	items := make([]contract.Item, 0, len(result.Items))
 	for _, it := range result.Items {
 		if it.Err != "" {
@@ -71,10 +77,14 @@ func runOutcome(call provider.Call, result client.Result) contract.Outcome {
 		}
 		items = append(items, contract.Item{Data: map[string]any{"path": it.Path, "message": it.Message}})
 	}
-	out := contract.Outcome{
+	return contract.Outcome{
 		Data:    map[string]any{"count": result.Count, "lines": result.Lines},
 		Results: items,
 	}
+}
+
+func runOutcome(call provider.Call, result client.Result) contract.Outcome {
+	out := batchOutcome(call, result)
 	if result.ErrorCount > 0 {
 		out.Effect = contract.NonRepeatableEffect
 		out.Errors = []contract.Problem{{

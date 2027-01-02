@@ -115,3 +115,7 @@ other = "Name conflict. Inspect the folder for the final name."
 ["organize.copy_destination"]
 description = "Final destination after publishing a private copy"
 other = "Copy to {{.Destination}}"
+
+["organize.copy_unverified"]
+description = "A staged copy could not be verified and was withheld"
+other = "The copies could not be verified. No copies were published."

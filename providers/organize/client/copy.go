@@ -137,6 +137,23 @@ type stagedCopy struct {
 	item, line int
 }
 
+// Organize quotes the staged path in filesystem errors. Keep the cause and
+// destination visible even when it reports a relative or escaped parent.
+func publicCopyError(stage, text string) string {
+	name := filepath.Base(stage)
+	text = strings.ReplaceAll(text, name+string(filepath.Separator), "")
+	return strings.ReplaceAll(text, name, ".")
+}
+
+func (res *Result) failCopy(c stagedCopy, detail string) {
+	item := &res.Items[c.item]
+	res.Count--
+	res.ErrorCount++
+	res.Lines[c.line] = strings.TrimSuffix(res.Lines[c.line], item.Message) + detail
+	item.Message = ""
+	item.Err = detail
+}
+
 // Publish in report order. A failed link only invalidates its own match.
 func (res *Result) publishCopies(stage string, printer *i18n.Printer) {
 	base := filepath.Dir(stage)
@@ -152,11 +169,7 @@ func (res *Result) publishCopies(stage string, printer *i18n.Printer) {
 			name, err = publishCopy(root, filepath.Base(stage), c.rel, maxCopyAttempts)
 		}
 		if err != nil {
-			res.Count--
-			res.ErrorCount++
-			item.Message = ""
-			item.Err = printer.T("organize.runtime")
-			res.Lines[c.line] = prefix + item.Err
+			res.failCopy(c, printer.T("organize.runtime"))
 			continue
 		}
 		item.Message = printer.T("organize.copy_destination", map[string]any{"Destination": filepath.Join(base, name)})
