@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -230,7 +231,13 @@ func validSkip(lines []string, file, reason string, notice bool) bool {
 	const header = "error: Errors occurred when parsing local/"
 	const footer = "error: This might lead to this event being shown wrongly or not at all."
 	if reason == "" {
-		return false
+		// Khal 0.14.1 reports multiple UIDs before a skip with no reason.
+		return notice && slices.Equal(lines, []string{
+			"warning: The .ics file at local/" + file + " contains multiple UIDs.",
+			"warning: This should not occur in vdir .ics files.",
+			"warning: If you didn't edit the file by hand, please report a bug at https://github.com/pimutils/khal/issues .",
+			"warning: If you want to import it, please use `khal import FILE`.",
+		})
 	}
 	if len(lines) == 0 {
 		return true

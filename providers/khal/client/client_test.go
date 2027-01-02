@@ -147,6 +147,36 @@ func TestMixedCalendarSource(t *testing.T) {
 	}
 }
 
+func TestMultiUIDSkip(t *testing.T) {
+	const warnings = "warning: The .ics file at local/my batch.ics contains multiple UIDs.\n" +
+		"warning: This should not occur in vdir .ics files.\n" +
+		"warning: If you didn't edit the file by hand, please report a bug at https://github.com/pimutils/khal/issues .\n" +
+		"warning: If you want to import it, please use `khal import FILE`.\n"
+	const skip = "warning: Skipping local/my batch.ics: \nwarning: This event will not be available in khal."
+	const full = warnings + skip
+	got, ok := parseSkipped([]byte(full))
+	if !ok || len(got) != 1 || got[0] != "my batch.ics" {
+		t.Fatalf("expected a single skipped calendar, got %v, %t", got, ok)
+	}
+	for _, line := range strings.Split(full, "\n") {
+		if _, ok := parseSkipped([]byte(strings.Replace(full, line, "", 1))); ok {
+			t.Errorf("accepted warning without %q", line)
+		}
+	}
+	for _, input := range []string{
+		skip,
+		strings.Replace(full, "my batch.ics", "another.ics", 1),
+		strings.Replace(full, "Skipping local/my batch.ics: ", "Skipping local/my batch.ics: unrelated", 1),
+		"ERROR: failed to load index\n" + full,
+		warnings + "ValueError: unrelated\n" + skip,
+		full + "\nKeyError: 'UID'",
+	} {
+		if _, ok := parseSkipped([]byte(input)); ok {
+			t.Errorf("accepted unrelated diagnostic: %q", input)
+		}
+	}
+}
+
 func TestSkipDiagnostics(t *testing.T) {
 	const notice = "\nwarning: This event will not be available in khal."
 	const uid = "Traceback (most recent call last):\n  File \"parser.py\", line 1\nKeyError: 'UID'"
