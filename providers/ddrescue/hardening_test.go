@@ -93,11 +93,11 @@ func TestFlagBoundsUsageInvalid(t *testing.T) {
 }
 
 func TestRescueDryRunPendingChecks(t *testing.T) {
-	for _, command := range []string{"copy in new new.map", "simulate in half.map new new.map"} {
+	for _, command := range []string{"copy in new new.map", "simulate in half.map new new.map", "resume in half half.map"} {
 		t.Run(command, func(t *testing.T) {
 			folder(t)
 			fake(t, "1.30", "exit 1")
-			c := call(t, command, flags{"dry-run": "true"})
+			c := call(t, command, flags{"dry-run": "true", "force": "true"})
 			out := run(t, c)
 			if len(out.Errors) != 0 {
 				t.Fatalf("unexpected dry-run errors: %+v", out.Errors)

@@ -118,7 +118,7 @@ other = "Plan: rescue {{.Selected}} of {{.Input}} to {{.Image}}, with the map {{
 
 ["ddrescue.pending.readability"]
 description = "Dry-run pending check noting that input readability and rescued image verification run only during execution"
-other = "Input readability and rescued image and map verification run only when the rescue executes."
+other = "Only execution can check that newly selected bytes are readable and verify the resulting image and map."
 
 ["ddrescue.text.rescue_complete"]
 description = "Text after a complete rescue"
@@ -219,6 +219,10 @@ other = "Another program changed {{.Path}} during the work."
 ["ddrescue.hint.output_conflict"]
 description = "Hint for an output that another program changed"
 other = "Look at the outputs before a new run. The image can already be in place without its map."
+
+["ddrescue.error.empty_map_path"]
+description = "Error when an explicitly supplied domain or simulation map path is empty"
+other = "The map path cannot be empty."
 
 ["ddrescue.error.usage"]
 description = "Error for a wrong argument or flag"

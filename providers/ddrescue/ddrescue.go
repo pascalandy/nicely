@@ -180,6 +180,10 @@ func handleRescue(ctx context.Context, call provider.Call) contract.Outcome {
 		r.TestMap, r.Image, r.Map = arg(call, 1), arg(call, 2), arg(call, 3)
 		data["test_map"] = r.TestMap
 	}
+	_, hasDomain := call.Flags["domain"]
+	if (hasDomain && r.Domain == "") || (call.Path == "ddrescue simulate" && r.TestMap == "") {
+		return provider.Fail(call, contract.UsageInvalid, "ddrescue.error.empty_map_path", "ddrescue.hint.usage_input", nil)
+	}
 	var res client.RescueResult
 	if out := confirm(ctx, call, []string{r.Image, r.Map}, func(allowed []string) error {
 		r.Allowed = allowed
@@ -194,14 +198,11 @@ func handleRescue(ctx context.Context, call provider.Call) contract.Outcome {
 		"Rescued": call.Printer.Size(res.Rescued), "Bad": call.Printer.Size(res.Bad), "Pending": call.Printer.Size(res.Pending), "Areas": res.BadAreas,
 	}
 	if r.DryRun {
-		var extra []provider.PendingCheck
-		if !r.Resume {
-			extra = append(extra, provider.PendingCheck{
-				ID:      "rescue.readability",
-				Message: call.Printer.T("ddrescue.pending.readability"),
-			})
+		check := provider.PendingCheck{
+			ID:      "rescue.readability",
+			Message: call.Printer.T("ddrescue.pending.readability"),
 		}
-		return planned(call, call.Printer.T("ddrescue.text.rescue_plan", text), res.Creates, res.Replaces, data, extra...)
+		return planned(call, call.Printer.T("ddrescue.text.rescue_plan", text), res.Creates, res.Replaces, data, check)
 	}
 	addCounts(data, res.Counts)
 	data["new_bytes"], data["image_bytes"] = res.New, res.ImageBytes

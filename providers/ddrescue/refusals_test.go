@@ -152,3 +152,19 @@ func TestInvalidMaps(t *testing.T) {
 		}
 	}
 }
+
+func TestEmptyMapArgument(t *testing.T) {
+	for _, command := range []string{"copy in new new.map", "resume in half half.map", "simulate in placeholder new new.map"} {
+		t.Run(command, func(t *testing.T) {
+			dir := folder(t)
+			fake(t, "1.30", "exit 1")
+			c := call(t, command, flags{"force": "true"})
+			if c.Path == "ddrescue simulate" {
+				c.Args[1] = ""
+			} else {
+				c.Flags["domain"] = ""
+			}
+			providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.UsageInvalid, Exit: contract.ExitUsage}, dir)
+		})
+	}
+}

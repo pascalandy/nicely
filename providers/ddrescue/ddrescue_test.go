@@ -89,7 +89,7 @@ func TestCommands(t *testing.T) {
 			c.Flags["dry-run"] = "true"
 			plan := run(t, c)
 			wantChecks := 1
-			if strings.HasPrefix(tc.command, "copy ") || strings.HasPrefix(tc.command, "simulate ") {
+			if strings.HasPrefix(tc.command, "copy ") || strings.HasPrefix(tc.command, "simulate ") || strings.HasPrefix(tc.command, "resume ") {
 				wantChecks = 2
 			}
 			if len(plan.Errors) != 0 || plan.Data.(fields)["dry_run"] != true || len(plan.Data.(fields)["pending_checks"].([]provider.PendingCheck)) != wantChecks {
