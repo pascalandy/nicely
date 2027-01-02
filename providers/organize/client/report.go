@@ -3,6 +3,7 @@ package client
 import (
 	"encoding/json"
 	"path/filepath"
+	"strconv"
 	"strings"
 )
 
@@ -22,6 +23,8 @@ type reportText struct {
 
 type match struct {
 	path, conflict string
+	next           string
+	numbered       bool
 	step           int
 }
 
@@ -111,8 +114,16 @@ func (m match) independent(e event, previous int, rules []rule) bool {
 		return len(steps) == 1 && m.path != ""
 	}
 	if len(steps) > 1 {
+		// A conflict belongs to the next action. Apply the same recovery
+		// decision to the notice and the action it qualifies.
+		sender := e.Sender
+		if sender == "conflict" {
+			for name := range rules[*e.Rule].Actions[0] {
+				sender = name
+			}
+		}
 		for _, action := range steps[m.step:] {
-			if _, possible := action[e.Sender]; possible || e.Sender == "conflict" {
+			if _, possible := action[sender]; possible {
 				return false
 			}
 		}
@@ -124,20 +135,30 @@ func (m *match) consume(e event, r rule, sim bool, stage, warning string, res *R
 	if m.step >= len(r.Actions) || (m.conflict != "" && m.conflict != e.Path) {
 		return false
 	}
+	if m.next != "" && !m.follows(e.Path) {
+		return false
+	}
+	step := r.Actions[m.step]
 	if e.Sender == "conflict" && e.Level != "error" {
+		if e.Msg == "Same resource: Skipped." {
+			if m.conflict == "" || step["rename"] != filepath.Base(e.Path) {
+				return false
+			}
+			m.conflict = ""
+			m.next = e.Path
+			m.numbered = false
+			m.advance(e, r, res)
+			return true
+		}
 		m.conflict = e.Path
 		if stage == "" || !strings.Contains(e.Msg, filepath.Base(stage)) {
 			res.Lines = append(res.Lines, e.Path+": "+e.Msg)
 		}
 		return true
 	}
-	if _, ok := r.Actions[m.step][e.Sender]; !ok {
+	if _, ok := step[e.Sender]; !ok {
 		return false
 	}
-	if m.conflict != "" && e.Sender == "rename" && e.Level != "error" {
-		e.Msg = warning
-	}
-	m.conflict = ""
 	if e.Level == "error" {
 		if sim {
 			return false
@@ -151,6 +172,26 @@ func (m *match) consume(e event, r rule, sim bool, stage, warning string, res *R
 		*m = match{}
 		return true
 	}
+	m.numbered = e.Sender == "rename" && m.conflict != ""
+	m.conflict = ""
+	if m.step+1 < len(r.Actions) {
+		switch e.Sender {
+		case "rename":
+			if e.Msg != "Renaming to "+step["rename"] {
+				return false
+			}
+			m.next = filepath.Join(filepath.Dir(e.Path), step["rename"])
+		case "move":
+			dst, ok := strings.CutPrefix(e.Msg, "Move to ")
+			if !ok || !filepath.IsAbs(dst) {
+				return false
+			}
+			m.next = dst
+		}
+	}
+	if m.numbered {
+		e.Msg = warning
+	}
 	if stage != "" && e.Sender == "copy" {
 		rel, ok := stagedCopyDest(stage, e.Msg)
 		if !ok {
@@ -160,6 +201,11 @@ func (m *match) consume(e event, r rule, sim bool, stage, warning string, res *R
 	} else if stage != "" && strings.Contains(e.Msg, filepath.Base(stage)) {
 		return false
 	}
+	m.advance(e, r, res)
+	return true
+}
+
+func (m *match) advance(e event, r rule, res *Result) {
 	res.Lines = append(res.Lines, e.Path+": "+e.Msg)
 	m.step++
 	if m.step == len(r.Actions) {
@@ -167,5 +213,23 @@ func (m *match) consume(e event, r rule, sim bool, stage, warning string, res *R
 		res.Count++
 		*m = match{}
 	}
-	return true
+}
+
+// A rename conflict reports the requested name. Check the observed next
+// path against the numbering format without choosing a counter ourselves.
+func (m match) follows(path string) bool {
+	if !m.numbered {
+		return path == m.next
+	}
+	ext := filepath.Ext(m.next)
+	if ext == filepath.Base(m.next) {
+		ext = ""
+	}
+	counter, ok := strings.CutPrefix(path, strings.TrimSuffix(m.next, ext)+" ")
+	if !ok {
+		return false
+	}
+	counter, ok = strings.CutSuffix(counter, ext)
+	n, err := strconv.Atoi(counter)
+	return ok && err == nil && n >= 2 && strconv.Itoa(n) == counter
 }

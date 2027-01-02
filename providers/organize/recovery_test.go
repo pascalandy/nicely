@@ -27,6 +27,8 @@ esac`
 	for _, tc := range []struct{ name, script string }{
 		{"invalid-sender", strings.Replace(script, `"sender":"copy"`, `"sender":"Copy"`, 1)},
 		{"stderr", strings.Replace(script, "run)", "run) echo warn >&2", 1)},
+		{"newline", strings.Replace(script, "run)", "run) echo >&2", 1)},
+		{"exit-one", strings.Replace(script, `' ;;`+"\n*)", `'; exit 1 ;;`+"\n*)", 1)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			c, registry, _ := setup(t, tc.script)
