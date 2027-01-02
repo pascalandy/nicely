@@ -142,8 +142,8 @@ func TestModesAndHumanStdout(t *testing.T) {
 check) echo 'No problems found in rules.yaml' ;;
 show) printf 'rules:\n    - locations:\n        - .\n      actions:\n        - rename: new.txt\n' ;;
 list) printf '┏━━━━━━━━┳━━━━━━┓\n┃ Config ┃ Path ┃\n┡━━━━━━━━╇━━━━━━┩\n└────────┴──────┘\n' ;;
-sim) printf '{"type":"START","simulate":true}\n{"type":"MSG","path":"a.txt","msg":"Renaming to new.txt"}\n{"type":"REPORT","success_count":1,"error_count":0}\n' ;;
-run) printf '{"type":"START","simulate":false}\n{"type":"MSG","path":"a.txt","msg":"Renaming to new.txt"}\n{"type":"REPORT","success_count":1,"error_count":0}\n' ;;
+sim) printf '{"type":"START","simulate":true}\n{"type":"MSG","rule_nr":0,"sender":"rename","path":"a.txt","msg":"Renaming to new.txt"}\n{"type":"REPORT","success_count":1,"error_count":0}\n' ;;
+run) printf '{"type":"START","simulate":false}\n{"type":"MSG","rule_nr":0,"sender":"rename","path":"a.txt","msg":"Renaming to new.txt"}\n{"type":"REPORT","success_count":1,"error_count":0}\n' ;;
 *) exit 2 ;;
 esac`
 	base, _, _ := setup(t, script)

@@ -68,50 +68,53 @@ func TestOrganizeHelper(t *testing.T) {
 				os.Exit(7)
 			}
 		}
+		copyEvent := func(rule int) {
+			fmt.Printf(`{"type":"MSG","path":"a.txt","sender":"copy","rule_nr":%d,"msg":"Copy to %s"}`+"\n", rule, absDest)
+		}
 		switch mode {
 		case "ok":
 			writeAt(copyDest)
 			fmt.Println(`{"type":"START","simulate":false}`)
-			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to %s\"}\n", absDest)
+			copyEvent(0)
 			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		case "fail":
 			writeAt(copyDest)
 			os.Exit(1)
 		case "ghost-sender":
 			fmt.Println(`{"type":"START","simulate":false}`)
-			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to %s\"}\n", absDest)
+			copyEvent(0)
 			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		case "ghost-nosender":
 			fmt.Println(`{"type":"START","simulate":false}`)
-			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"msg\":\"Copy to %s\"}\n", absDest)
+			fmt.Printf("{\"type\":\"MSG\",\"rule_nr\":0,\"path\":\"a.txt\",\"msg\":\"Copy to %s\"}\n", absDest)
 			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		case "zero-match":
 			fmt.Println(`{"type":"START","simulate":false}`)
 			fmt.Println(`{"type":"REPORT","success_count":0,"error_count":0}`)
 		case "mixed-ghost":
 			fmt.Println(`{"type":"START","simulate":false}`)
-			fmt.Println(`{"type":"MSG","path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)
-			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to %s\"}\n", absDest)
+			fmt.Println(`{"type":"MSG","rule_nr":0,"path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)
+			copyEvent(1)
 			fmt.Println(`{"type":"REPORT","success_count":2,"error_count":0}`)
 		case "mixed-nosender":
 			fmt.Println(`{"type":"START","simulate":false}`)
-			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"msg\":\"Copy to %s\"}\n", absDest)
+			fmt.Printf("{\"type\":\"MSG\",\"rule_nr\":1,\"path\":\"a.txt\",\"msg\":\"Copy to %s\"}\n", absDest)
 			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		case "mixed-extra":
 			writeAt(copyDest)
 			fmt.Println(`{"type":"START","simulate":false}`)
-			fmt.Println(`{"type":"MSG","path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)
+			fmt.Println(`{"type":"MSG","rule_nr":0,"path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)
 			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		case "mixed-ok":
 			writeAt(copyDest)
 			fmt.Println(`{"type":"START","simulate":false}`)
-			fmt.Println(`{"type":"MSG","path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)
-			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to %s\"}\n", absDest)
+			fmt.Println(`{"type":"MSG","rule_nr":0,"path":"b.csv","sender":"rename","msg":"Renaming to r.csv"}`)
+			copyEvent(1)
 			fmt.Println(`{"type":"REPORT","success_count":2,"error_count":0}`)
 		case "wrong-dest":
 			writeAt(filepath.Join(filepath.Dir(copyDest), "other.txt"))
 			fmt.Println(`{"type":"START","simulate":false}`)
-			fmt.Printf("{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to %s\"}\n", absDest)
+			copyEvent(0)
 			fmt.Println(`{"type":"REPORT","success_count":1,"error_count":0}`)
 		default:
 			os.Exit(8)

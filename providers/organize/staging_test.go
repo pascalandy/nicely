@@ -11,14 +11,27 @@ import (
 )
 
 func TestMixedGhostKeepsCompletedRename(t *testing.T) {
-	const script = `case "$1" in
+	for _, tc := range []struct{ name, sender string }{
+		{"missing-file", `"sender":"copy",`},
+		{"wrong-case", `"sender":"Copy",`},
+		{"wrong-action", `"sender":"move",`},
+		{"missing-sender", ""},
+		{"conflict-only", `"sender":"conflict",`},
+	} {
+		t.Run(tc.name, func(t *testing.T) { checkMixedGhost(t, tc.sender) })
+	}
+}
+
+func checkMixedGhost(t *testing.T, sender string) {
+	t.Helper()
+	script := `case "$1" in
 check) echo 'No problems found in rules.yaml' ;;
 run)
   /bin/mv inbox/b.csv inbox/r.csv || exit 9
   for s in inbox/.ncly-organize-*; do stage="$(cd "$s" && pwd)"; break; done
   printf '{"type":"START","simulate":false}\n'
   printf '{"type":"MSG","sender":"rename","path":"b.csv","msg":"Renaming to r.csv","rule_nr":0}\n'
-  printf '{"type":"MSG","sender":"copy","path":"a.txt","msg":"Copy to %s/dest.txt","rule_nr":1}\n' "$stage"
+  printf '{"type":"MSG",` + sender + `"path":"a.txt","msg":"Copy to %s/dest.txt","rule_nr":1}\n' "$stage"
   printf '{"type":"REPORT","success_count":2,"error_count":0}\n' ;;
 *) exit 9 ;;
 esac`
@@ -53,6 +66,7 @@ esac`
 		}
 	}
 	if err := json.Unmarshal(stderr.Bytes(), &body); err != nil {
+		t.Log(stdout.String())
 		t.Fatal(err)
 	}
 	if ans.Exit != contract.ExitRuntime || stdout.Len() != 0 || body.Count != 1 || len(body.Results) != 2 || strings.Contains(stderr.String(), ".ncly-organize-") || strings.Contains(stderr.String(), "Copy to ") {

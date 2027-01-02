@@ -19,8 +19,8 @@ run)
   /bin/mv inbox/a.txt inbox/new.txt
   /bin/mv inbox/b.csv inbox/new.csv
   printf '{"type":"START","simulate":false}\n'
-  printf '{"type":"MSG","level":"info","path":"a.txt","sender":"rename","msg":"Renaming to new.txt"}\n'
-  printf '{"type":"MSG","level":"info","path":"b.csv","sender":"rename","msg":"Renaming to new.csv"}\n'
+  printf '{"type":"MSG","rule_nr":0,"level":"info","path":"a.txt","sender":"rename","msg":"Renaming to new.txt"}\n'
+  printf '{"type":"MSG","rule_nr":1,"level":"info","path":"b.csv","sender":"rename","msg":"Renaming to new.csv"}\n'
   printf '{"type":"REPORT","success_count":2,"error_count":0}\n' ;;
 *) exit 9 ;;
 esac`
@@ -65,8 +65,8 @@ check) echo 'No problems found in rules.yaml' ;;
 run)
   /bin/mv inbox/a.txt inbox/new.txt
   printf '{"type":"START","simulate":false}\n'
-  printf '{"type":"MSG","level":"info","path":"a.txt","basedir":".","sender":"rename","msg":"Renaming to new.txt"}\n'
-  printf '{"type":"MSG","level":"error","path":"b.csv","basedir":".","sender":"move","msg":"[Errno 17] File exists: new.txt"}\n'
+  printf '{"type":"MSG","rule_nr":0,"level":"info","path":"a.txt","basedir":".","sender":"rename","msg":"Renaming to new.txt"}\n'
+  printf '{"type":"MSG","rule_nr":1,"level":"error","path":"b.csv","basedir":".","sender":"move","msg":"[Errno 17] File exists: new.txt"}\n'
   printf '{"type":"REPORT","success_count":1,"error_count":1}\n' ;;
 *) exit 9 ;;
 esac`
@@ -163,8 +163,8 @@ run)
   /bin/chmod 0644 "$stage/dest.txt"
   abs=$(cd "$stage" && pwd)/dest.txt
   printf '{"type":"START","simulate":false}\n'
-  printf '{"type":"MSG","level":"info","path":"a.txt","sender":"copy","msg":"Copy to %s"}\n' "$abs"
-  printf '{"type":"MSG","level":"error","path":"b.csv","sender":"move","msg":"[Errno 17] File exists"}\n'
+  printf '{"type":"MSG","rule_nr":0,"level":"info","path":"a.txt","sender":"copy","msg":"Copy to %s"}\n' "$abs"
+  printf '{"type":"MSG","rule_nr":1,"level":"error","path":"b.csv","sender":"move","msg":"[Errno 17] File exists"}\n'
   printf '{"type":"REPORT","success_count":1,"error_count":1}\n' ;;
 *) exit 9 ;;
 esac`

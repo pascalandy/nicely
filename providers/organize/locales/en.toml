@@ -119,3 +119,7 @@ other = "Copy to {{.Destination}}"
 ["organize.copy_unverified"]
 description = "A staged copy could not be verified and was withheld"
 other = "The copies could not be verified. No copies were published."
+
+["organize.invalid_action"]
+description = "Organize returned an event that did not confirm the expected rule action"
+other = "The action could not be verified. Inspect the folder before retrying."

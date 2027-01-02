@@ -66,25 +66,26 @@ func TestReport(t *testing.T) {
 	}
 	for _, badStage := range []string{
 		runStart + "{\"type\":\"MSG\",\"path\":\"a.txt\",\"msg\":\"Copy to " + filepath.Join(stage, "dest.txt") + "\"}\n" + end,
-		runStart + "{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copied somewhere\"}\n" + end,
-		runStart + "{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to /tmp/outside.txt\"}\n" + end,
+		runStart + "{\"type\":\"MSG\",\"rule_nr\":0,\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copied somewhere\"}\n" + end,
+		runStart + "{\"type\":\"MSG\",\"rule_nr\":0,\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to /tmp/outside.txt\"}\n" + end,
 	} {
 		if _, ok := report(badStage, false, stage, rules, "conflict"); ok {
 			t.Errorf("accepted bad staged report %q", badStage)
 		}
 	}
 	good := runStart +
-		"{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"conflict\",\"msg\":\"exists\"}\n" +
-		"{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to " + filepath.Join(stage, "dest.txt") + "\"}\n" +
+		"{\"type\":\"MSG\",\"rule_nr\":0,\"path\":\"a.txt\",\"sender\":\"conflict\",\"msg\":\"exists\"}\n" +
+		"{\"type\":\"MSG\",\"rule_nr\":0,\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to " + filepath.Join(stage, "dest.txt") + "\"}\n" +
 		end
 	r, ok := report(good, false, stage, rules, "conflict")
 	if !ok || r.Count != 1 || r.ErrorCount != 0 || len(r.copies) != 1 || r.copies[0].rel != "dest.txt" || len(r.Lines) != 2 || len(r.Items) != 1 || r.Items[0].Message != "Copy to "+filepath.Join(stage, "dest.txt") {
 		t.Fatalf("report = %+v (ok=%v)", r, ok)
 	}
 	partial := runStart +
-		"{\"type\":\"MSG\",\"level\":\"info\",\"path\":\"a.txt\",\"sender\":\"rename\",\"msg\":\"Renaming to new.txt\"}\n" +
-		"{\"type\":\"MSG\",\"level\":\"error\",\"path\":\"b.csv\",\"sender\":\"move\",\"msg\":\"File exists\"}\n" +
+		"{\"type\":\"MSG\",\"rule_nr\":0,\"level\":\"info\",\"path\":\"a.txt\",\"sender\":\"rename\",\"msg\":\"Renaming to new.txt\"}\n" +
+		"{\"type\":\"MSG\",\"rule_nr\":1,\"level\":\"error\",\"path\":\"b.csv\",\"sender\":\"move\",\"msg\":\"File exists\"}\n" +
 		`{"type":"REPORT","success_count":1,"error_count":1}`
+	rules = []rule{{Actions: []map[string]string{{"rename": "new.txt"}}}, {Actions: []map[string]string{{"move": "out.csv"}}}}
 	pr, ok := report(partial, false, "", rules, "conflict")
 	if !ok || pr.Count != 1 || pr.ErrorCount != 1 || len(pr.Items) != 2 || pr.Items[0].Message != "Renaming to new.txt" || pr.Items[1].Err != "File exists" {
 		t.Fatalf("partial report = %+v (ok=%v)", pr, ok)

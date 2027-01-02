@@ -3,7 +3,6 @@ package client
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"os"
 	"strings"
 
@@ -23,6 +22,7 @@ type Result struct {
 	Lines             []string
 	Items             []Item
 	copies            []stagedCopy
+	pendingPath       string
 }
 type Request struct {
 	Verb, Config, Directory, Tags string
@@ -119,9 +119,7 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 		actual, err := stagedFiles(stage)
 		if err != nil || !verifyStagedCopies(allCopy, result, actual) {
 			// Moves and renames have already happened. No staged copy will be published.
-			for _, c := range result.copies {
-				result.failCopy(c, call.Printer.T("organize.copy_unverified"))
-			}
+			result.withholdCopies(call.Printer)
 			return result, failed(call)
 		}
 		result.publishCopies(stage, call.Printer)
@@ -161,7 +159,17 @@ func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string
 	}
 	result, ok := decode(verb, e.Stdout, rules, stage, call.Printer.T("organize.rename_conflict"))
 	if !ok {
-		if verb == "sim" || verb == "run" {
+		if verb == "run" {
+			result.withholdCopies(call.Printer)
+			if result.pendingPath != "" {
+				detail := call.Printer.T("organize.invalid_action")
+				result.Items = append(result.Items, Item{Path: result.pendingPath, Err: detail})
+				result.Lines = append(result.Lines, result.pendingPath+": "+detail)
+				result.ErrorCount++
+			}
+			return result, failed(call)
+		}
+		if verb == "sim" {
 			return Result{}, failed(call)
 		}
 		o := e.Malformed()
@@ -206,101 +214,4 @@ func decode(verb string, data []byte, rules []rule, stage, warning string) (Resu
 	default:
 		return report(text, verb == "sim", stage, rules, warning)
 	}
-}
-
-type event struct {
-	Type, Path, Msg, Level string
-	Rule                   int    `json:"rule_nr"`
-	Sender                 string `json:"sender"`
-	Simulate               *bool
-	Success                *int `json:"success_count"`
-	Errors                 *int `json:"error_count"`
-	Fail                   bool
-}
-
-func report(text string, sim bool, stage string, rules []rule, warning string) (Result, bool) {
-	res := Result{Lines: []string{}, Items: []Item{}}
-	lines := strings.Split(text, "\n")
-	var firstPath string
-	var conflict bool
-	var actions, errMsgs int
-	for i, line := range lines {
-		var e event
-		if json.Unmarshal([]byte(line), &e) != nil || e.Fail {
-			return res, false
-		}
-		switch {
-		case i == 0:
-			if e.Type != "START" || e.Simulate == nil || *e.Simulate != sim || e.Level == "error" {
-				return res, false
-			}
-		case i == len(lines)-1:
-			if e.Type != "REPORT" || e.Level == "error" || e.Success == nil || *e.Success < 0 || e.Errors == nil || *e.Errors < 0 {
-				return res, false
-			}
-			if sim && *e.Errors != 0 {
-				return res, false
-			}
-			if actions != 0 || errMsgs != *e.Errors || len(res.Items)-errMsgs != *e.Success {
-				return res, false
-			}
-			res.Count = *e.Success
-			res.ErrorCount = *e.Errors
-			return res, true
-		default:
-			if e.Type != "MSG" || strings.TrimSpace(e.Path) == "" || strings.TrimSpace(e.Msg) == "" {
-				return res, false
-			}
-			if stage != "" && strings.TrimSpace(e.Sender) == "" {
-				return res, false
-			}
-			if e.Sender == "conflict" && e.Level != "error" {
-				conflict = true
-				if stage == "" || !strings.Contains(e.Msg, stage) {
-					res.Lines = append(res.Lines, e.Path+": "+e.Msg)
-				}
-				continue
-			}
-			// A rename reports the requested name even when Organize numbers it.
-			if conflict && e.Sender == "rename" && e.Level != "error" {
-				e.Msg = warning
-			}
-			conflict = false
-			if stage != "" && e.Level == "error" {
-				e.Msg = publicCopyError(stage, e.Msg)
-				e.Path = publicCopyError(stage, e.Path)
-			}
-			res.Lines = append(res.Lines, e.Path+": "+e.Msg)
-			if actions == 0 {
-				firstPath = e.Path
-			}
-			if e.Level == "error" {
-				actions = 0
-				if sim {
-					return res, false
-				}
-				res.Items = append(res.Items, Item{Path: firstPath, Err: e.Msg})
-				errMsgs++
-				continue
-			}
-			// Organize emits one message per action but counts each match once.
-			if e.Rule < 0 || e.Rule >= len(rules) {
-				return res, false
-			}
-			actions++
-			if actions < len(rules[e.Rule].Actions) {
-				continue
-			}
-			actions = 0
-			if stage != "" && e.Sender == "copy" {
-				rel, ok := stagedCopyDest(stage, e.Msg)
-				if !ok {
-					return res, false
-				}
-				res.copies = append(res.copies, stagedCopy{rel: rel, item: len(res.Items), line: len(res.Lines) - 1})
-			}
-			res.Items = append(res.Items, Item{Path: firstPath, Message: e.Msg})
-		}
-	}
-	return res, false
 }

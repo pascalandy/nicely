@@ -145,6 +145,12 @@ func publicCopyError(stage, text string) string {
 	return strings.ReplaceAll(text, name, ".")
 }
 
+func (res *Result) withholdCopies(printer *i18n.Printer) {
+	for _, c := range res.copies {
+		res.failCopy(c, printer.T("organize.copy_unverified"))
+	}
+}
+
 func (res *Result) failCopy(c stagedCopy, detail string) {
 	item := &res.Items[c.item]
 	res.Count--

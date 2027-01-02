@@ -50,8 +50,8 @@ func TestCopyPublicationResults(t *testing.T) {
 
 func TestRenameConflictDoesNotClaimOriginalName(t *testing.T) {
 	const events = `{"type":"START","simulate":false}
-{"type":"MSG","path":"a.txt","sender":"conflict","msg":"already exists"}
-{"type":"MSG","path":"a.txt","sender":"rename","msg":"Renaming to dest.bin"}
+{"type":"MSG","rule_nr":0,"path":"a.txt","sender":"conflict","msg":"already exists"}
+{"type":"MSG","rule_nr":0,"path":"a.txt","sender":"rename","msg":"Renaming to dest.bin"}
 {"type":"REPORT","success_count":1,"error_count":0}`
 	rules := []rule{{Actions: []map[string]string{{"rename": "dest.bin"}}}}
 	got, ok := report(events, false, "", rules, "inspect")
@@ -62,12 +62,46 @@ func TestRenameConflictDoesNotClaimOriginalName(t *testing.T) {
 
 func TestStagedCopyErrorUsesPublicDestination(t *testing.T) {
 	const events = `{"type":"START","simulate":false}
-{"type":"MSG","path":"b.csv","sender":"copy","level":"error","msg":"File exists: '/work/.ncly-organize-42/dest.txt'"}
+{"type":"MSG","rule_nr":0,"path":"b.csv","sender":"copy","level":"error","msg":"File exists: '/work/.ncly-organize-42/dest.txt'"}
 {"type":"REPORT","success_count":0,"error_count":1}`
 	rules := []rule{{Actions: []map[string]string{{"copy": "dest.txt/out.csv"}}}}
 	got, ok := report(events, false, "/work/.ncly-organize-42", rules, "inspect")
 	const detail = "File exists: '/work/dest.txt'"
 	if !ok || len(got.Lines) != 1 || got.Lines[0] != "b.csv: "+detail || len(got.Items) != 1 || got.Items[0].Err != detail {
 		t.Fatal(got)
+	}
+}
+
+func TestActionMustFollowRuleSequence(t *testing.T) {
+	const start = `{"type":"START","simulate":false}
+{"type":"MSG","rule_nr":0,"sender":"rename","path":"a.txt","msg":"Renaming to temp.txt"}
+`
+	const end = `
+{"type":"REPORT","success_count":1,"error_count":0}`
+	rules := []rule{
+		{Actions: []map[string]string{{"rename": "temp.txt"}, {"copy": "out.bin"}}},
+		{Actions: []map[string]string{{"move": "other.bin"}, {"copy": "out.bin"}}},
+	}
+	stage := t.TempDir()
+	target := filepath.Join(stage, "out.bin")
+	if err := os.WriteFile(target, []byte("alpha"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		fields string
+		valid  bool
+	}{
+		{`"rule_nr":0,"sender":"copy"`, true},
+		{`"rule_nr":0,"sender":"Copy"`, false},
+		{`"rule_nr":0,"sender":"move"`, false},
+		{`"rule_nr":0`, false},
+		{`"rule_nr":1,"sender":"copy"`, false},
+		{`"sender":"copy"`, false},
+	} {
+		msg := `{"type":"MSG","path":"temp.txt","msg":"Copy to ` + target + `",` + tc.fields + `}`
+		got, ok := report(start+msg+end, false, stage, rules, "inspect")
+		if ok != tc.valid || (!ok && got.Count != 0) {
+			t.Fatalf("%s: got %+v, ok=%v", tc.fields, got, ok)
+		}
 	}
 }
