@@ -23,10 +23,11 @@ const CodeOutputConflict contract.Code = "BEANCOUNT_OUTPUT_CONFLICT"
 
 // Plan describes a checked destination and a single upstream invocation.
 type Plan struct {
-	Output   platform.FileOutput
-	Occupied bool
-	Seed     int64
-	program  wrap.Program
+	Output           platform.FileOutput
+	Occupied         bool
+	Seed             int64
+	program          wrap.Program
+	checkDestination func() error
 }
 
 // Prepare performs the same path and program checks for execution and preview.
@@ -61,6 +62,7 @@ func Prepare(ctx context.Context, c provider.Call, manifest []byte, job string) 
 		plan.Seed = seed
 		plan.program.Args = []string{"--seed", a[0], "--date-begin", a[1], "--date-end", a[2]}
 	}
+	plan.checkDestination = platform.WatchOutput(path)
 	if _, problem := wrap.Check(ctx, c, plan.program); problem != nil {
 		return Plan{}, problem
 	}
@@ -76,6 +78,9 @@ func Prepare(ctx context.Context, c provider.Call, manifest []byte, job string) 
 func (p Plan) Publish(ctx context.Context, c provider.Call) (int64, *contract.Outcome) {
 	var problem *contract.Outcome
 	size, err := p.Output.Publish(func(stage string) error {
+		if err := p.checkDestination(); err != nil {
+			return err
+		}
 		e, issue, err := wrap.StreamFile(ctx, c, p.program, stage)
 		if err != nil {
 			return err
@@ -103,6 +108,9 @@ func (p Plan) Publish(ctx context.Context, c provider.Call) (int64, *contract.Ou
 	})
 	if problem != nil {
 		return 0, problem
+	}
+	if errors.Is(err, fs.ErrExist) && c.Flags["force"] == "true" {
+		err = platform.ErrOutputChanged
 	}
 	if errors.Is(err, fs.ErrExist) {
 		o := provider.Fail(c, contract.ConfirmationRequired, "confirm.required", "confirm.hint", map[string]any{"Path": provider.Display(p.Output.Path)})

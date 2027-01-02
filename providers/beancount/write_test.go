@@ -141,7 +141,7 @@ func TestPublicationSafety(t *testing.T) {
 		}
 	})
 
-	t.Run("occupied-and-competing-writers", func(t *testing.T) {
+	t.Run("occupied", func(t *testing.T) {
 		dir := t.TempDir()
 		t.Chdir(dir)
 		file(t, "input", "original\n")
@@ -159,44 +159,21 @@ func TestPublicationSafety(t *testing.T) {
 				t.Fatalf("occupied %s: %+v", c.Path, got)
 			}
 		}
-		fakeSet(t, map[string]string{
-			"format":  "echo competing > raced-fmt\necho original",
-			"example": "echo competing > raced-ex\n" + `printf ';; THIS FILE HAS BEEN AUTO-GENERATED.\n;; Dates: 2020-01-01 - 2020-12-31\n2020-01-02 * "Lunch"\n* Cash\n'`,
-		})
-		for _, tc := range []struct {
-			c    provider.Call
-			dest string
-		}{
-			{call(t, "format", "input", "raced-fmt"), "raced-fmt"},
-			{call(t, "example", "1", "2020-01-01", "2020-12-31", "raced-ex"), "raced-ex"},
-		} {
-			got := registry(t).Decide(write(t.Context(), tc.c))
-			data, err := os.ReadFile(tc.dest)
-			if got.Lead != contract.ConfirmationRequired || got.Exit != contract.ExitUsage || err != nil || string(data) != "competing\n" {
-				t.Fatalf("competing create %s: got=%+v err=%v data=%q", tc.c.Path, got, err, string(data))
-			}
-		}
-		file(t, "target-fmt", "before\n")
-		file(t, "target-ex", "before\n")
-		fakeSet(t, map[string]string{
-			"format":  "echo mutated-during-run > target-fmt\necho original",
-			"example": "echo mutated-during-run > target-ex\n" + `printf ';; THIS FILE HAS BEEN AUTO-GENERATED.\n;; Dates: 2020-01-01 - 2020-12-31\n2020-01-02 * "Lunch"\n* Cash\n'`,
-		})
-		for _, tc := range []struct {
-			c    provider.Call
-			dest string
-		}{
-			{call(t, "format", "input", "target-fmt"), "target-fmt"},
-			{call(t, "example", "1", "2020-01-01", "2020-12-31", "target-ex"), "target-ex"},
-		} {
-			tc.c.Flags = map[string]string{"force": "true"}
-			got := registry(t).Decide(write(t.Context(), tc.c))
-			data, err := os.ReadFile(tc.dest)
-			if got.Lead != client.CodeOutputConflict || got.Exit != contract.ExitRuntime || err != nil || string(data) != "mutated-during-run\n" {
-				t.Fatalf("competing replace %s: got=%+v err=%v data=%q", tc.c.Path, got, err, string(data))
-			}
-		}
 	})
+}
+
+func TestCompetingWriters(t *testing.T) {
+	codes := providertest.WriterCodes{Create: contract.ConfirmationRequired, Force: client.CodeOutputConflict}
+	providertest.CompetingWriter(t, Provider, "beancount format", "out.bean", func(t *testing.T, output, action string) provider.Call {
+		input := filepath.Join(t.TempDir(), "in.bean")
+		file(t, input, "original\n")
+		fake(t, "format", action+"echo original")
+		return call(t, "format", input, output)
+	}, codes)
+	providertest.CompetingWriter(t, Provider, "beancount example", "out.bean", func(t *testing.T, output, action string) provider.Call {
+		fake(t, "example", action+`printf ';; THIS FILE HAS BEEN AUTO-GENERATED.\n;; Dates: 2020-01-01 - 2020-12-31\n2020-01-02 * "Lunch"\n* Cash\n'`)
+		return call(t, "example", "1", "2020-01-01", "2020-12-31", output)
+	}, codes)
 }
 
 func TestCancellation(t *testing.T) {
