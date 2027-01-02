@@ -37,7 +37,7 @@ Maintainers need to diagnose failures without asking users to publish private in
 - **NC-02** A caller can discover inputs, effects, and results before execution. Machine callers can act on [stable codes and JSON](../reference/contract/output.md) without parsing human text
 - **NC-03** A caller can preview writes and charges. Overwriting or deleting requires confirmation. Only a human can grant a key to a provider
 - **NC-04** A caller can name a recorded run before execution. A repeat [checks saved work](../reference/contract/run-ids.md) and refuses an unsafe repeat while the record exists
-- **NC-05** Providers add commands without changing existing commands. An agent can find each installed provider's skill through the CLI
+- **NC-05** Providers add commands without changing existing commands. An agent can find each installed external provider's skill through the CLI
 - **NC-06** People control keys, logins, and privileged installs. Diagnostics give a remedy without installing software
 - **NC-07** A person can cancel a command and keep completed work. [Cancellation](../reference/contract/programs-that-ncly-runs.md) defines the platform limits
 - **NC-08** Nicely publishes its source and ships dependency notices. The CLI speaks English. [Translations](../how-to/translations.md) cover the introductory pages
@@ -59,21 +59,21 @@ The [observability contract](../reference/contract/observability.md) defines the
 - **FR-03** Core observes each eligible final outcome once. It captures core failure codes, failed doctor checks, provider JSON summaries, and exact human-mode exits
 - **FR-04** Internal discovery, completion, help, version, flushing, and management of either channel produce no events. Agent subcalls count separately. Only the outer invocation starts delivery
 - **FR-05** Core checks official identifiers against manifests, installation paths, and known checks. Exports hide unknown and custom names, flags, commands, and run IDs. Shadowing executables receive the same protection
-- **FR-06** A private, locked JSON Lines log rotates at 1 MB and keeps two files. Lock waits end at 100 ms. Write failures drop observations silently
+- **FR-06** The private local JSON Lines log keeps the real provider slug, even for custom providers. It rotates at 1 MB and keeps two files. Passive logging waits at most 100 ms for the lock. A timeout or write failure silently drops the observation
 - **FR-07** Reports mask secrets, paths, personal details, and custom names while retaining trailing error text. Private checks and grants expose only filtered IDs, statuses, and codes
-- **FR-08** Users can inspect recent history, prepare a report for review without posting it, and clear both logs. Clearing supports preview and requires confirmation. These internal files bypass the OS trash
+- **FR-08** Users can inspect recent history, prepare a report for review without posting it, and clear both logs. Clearing supports preview and requires confirmation. It waits at most 500 ms for the log lock and exits with code 75 on timeout. These internal files bypass the OS trash
 - **FR-09** Discovery, schemas, examples, catalogs, bundled guidance, and independent verification cover all log commands
 - **FR-10** A human controls the endpoint, accounts, and manual deployment. Credentials stay outside Git and CI. The pinned Alchemy v2 build works without deployment credentials
 - **FR-11** The atomic queue holds at most 500 events. Each event keeps its UUIDv7 across retries and carries a hashed installation ID. Only allowed invocation metadata leaves the machine
 - **FR-12** Unless users explicitly enable telemetry, the first interactive notice precedes collection. Pending notice, opt-outs, CI, development builds, and owned runs prevent queuing and delivery. Test endpoints stay local
 - **FR-13** One detached sender rechecks consent and expires events after seven days. Ten events or five minutes trigger bounded batches. Batches contain at most 25 events and 32 KB. A separate five-minute delay follows transient failures
-- **FR-14** Users can see effective settings, destination, and exact queued data. A confirmed identity reset discards pending events and replaces the ID atomically. Preview changes nothing. Like log clearance, reset removes internal state directly
+- **FR-14** Users can see effective settings, destination, and exact queued data. A confirmed identity reset waits at most 500 ms for the locks and exits with code 75 on timeout. It discards pending events and replaces the ID atomically. Preview changes nothing. Like log clearance, reset removes internal state directly
 - **FR-15** A public Cloudflare Worker accepts at most 50 events and 64 KB per request. It checks each event, limits requests before removing IP data, and disables profiling and geolocation. It acknowledges forwarded events only after PostHog Cloud US accepts them. An operator can disable ingestion
 - **FR-16** CI checks the Worker and its allowed fields without credentials. Public docs disclose collection, retention rates, processors, transient IP handling, and opt-outs. No one may sell the data or use it to train AI
 - **NFR-01** Neither channel adds an external Go dependency. The scrubber uses Go's standard RE2 implementation
-- **NFR-02** Logs, reports, queues, commits, and issues exclude secrets, raw inputs, private identifiers, and user paths. The local slug question below remains open
+- **NFR-02** Logs, reports, queues, commits, and issues exclude secrets, raw inputs, raw outputs, and user paths. They exclude private identifiers except for the real custom provider slug in the private local log. Exports and telemetry replace custom slugs with `custom`
 - **NFR-03** Fifty parallel calls preserve complete log lines and unique events under one installation ID. Retries deduplicate events. No event from before a reset leaves afterward
-- **NFR-04** Observation preserves both JSON streams byte for byte and leaves exit codes unchanged. Delivery cannot delay exit. Measure the 95th percentile of logging overhead on supported systems
+- **NFR-04** Observation preserves both JSON streams byte for byte and leaves exit codes unchanged. Delivery cannot delay exit. Measure the 95th percentile of logging overhead on supported systems. This requirement sets no threshold
 - **NFR-05** Schema compatibility, file limits, checks, and signoff hold without Cloudflare credentials. Worker source and its lockfile ship in the source archive
 
 ### Acceptance criteria for the planned channels
@@ -91,9 +91,3 @@ Windows, a background scheduler, a workflow interpreter, and infrastructure reco
 Nicely runs [on demand](decisions/D075-on-demand-tools.md). A saved record keeps evidence without keeping a process alive.
 Providers run with the user's rights. [Grants](decisions/D030-trusted-extensions.md) record consent and provide no sandbox.
 The logging initiative excludes free-text error capture and automatic issue publication.
-
-## Open questions for Pascal
-
-FR-06 names the real local provider slug. NFR-02 excludes private identifiers even from local history.
-May the log retain a custom slug locally? Both sources exclude that slug from exports.
-NFR-04 requires a latency measurement but gives no acceptable overhead. What limit, if any, should apply?

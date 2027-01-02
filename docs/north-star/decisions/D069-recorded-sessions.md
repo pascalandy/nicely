@@ -10,7 +10,7 @@ Chosen for [#450](https://github.com/pascalandy/nicely/issues/450), after Pascal
 
 ## Decision
 
-Retired 2026-12-10 by Pascal.
+Pascal retired this design on 2026-12-10 in [planning decision D003](../../../plan/decisions.md#d003-convergence-de-la-planification-active-dans-plan-bande-w8xx-et-retrait-de-d069).
 [D073](D073-providers-in-the-repository.md) keeps official providers in this repository, and Rolling Wave Planning uses independent QA sessions instead of Git-notes capture.
 Issues #458, #451, #478, #479, and #480 are closed as not planned.
 The original design record stays below as history.

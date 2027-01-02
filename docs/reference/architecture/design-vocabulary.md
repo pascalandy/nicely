@@ -73,7 +73,7 @@
   - Project note: a tap
 - Additive plugin
   - Def.: a plugin that adds capabilities without changing how its host behaves
-  - Project note: every Nicely provider, as principle 13 says
+  - Project note: every Nicely provider, as [principle 13](../../north-star/3-principles.md#13-providers-add-never-change) says
 - Behavioral plugin
   - Def.: a plugin that changes how its host behaves through hooks, such as blocking a call
   - Project note: Pi's extensions. Nicely has none

@@ -57,4 +57,4 @@ A record trimmed to fit the cap, which loses facts.
 
 ## Consequences
 
-Changing an oversized file requires verification again, even if its size stays the same.
+A changed, pinned historical migration record requires verification again if it still exceeds the size limit. This applies even when its size stays the same.

@@ -61,8 +61,8 @@ Agents can call `ncly` without a terminal and request JSON. Failures give an err
 Agents set `NCLY_NO_INPUT=1` and `NCLY_JSON=1`, then read the bundled `nicely` skill with `ncly skill view nicely`. They discover a command with `ncly describe`. They request a dry run before a command that writes or bills. The dry run checks what that invocation needs. For a recorded command, they choose a [run ID](contract/run-ids.md) before the call. After a lost answer, they can check the record before risking another charge.
 
 `ncly doctor` checks the whole machine, during setup or when a dry run reports a problem that the agent cannot explain.
-Each provider ships a skill that teaches agents its own commands.
-Its commands appear in `ncly describe`, its skill in `ncly skill list`, and its codes in its manifest.
+Each external provider ships a skill named after its slug. The [bundled skills](../../providers/skill/spec/nicely.md) teach the commands of core and the `skill` provider together.
+Agents find commands in `ncly describe`, skills in `ncly skill list`, and codes in each provider's manifest.
 
 | Source of truth | What it establishes |
 |---|---|

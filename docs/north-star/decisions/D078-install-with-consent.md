@@ -41,7 +41,7 @@ Windows stays out of scope, as [Vision](../2-vision.md) says.
 It waits until a first prerequisite slice passes on macOS and Linux.
 [XT-603](../../reference/ideas.md#provider-ideas) would be that slice.
 
-**Revises.** [Principle 6](../3-principles.md) and [D011](D011-local-checks.md): doctor still installs nothing, and an agent may apply a fix with consent.
+**Revises.** [Principle 6](../3-principles.md#6-check-everything-and-install-only-with-consent) and [D011](D011-local-checks.md): doctor still installs nothing, and an agent may apply a fix with consent.
 [Output](../../reference/contract/output.md) and [Exit codes](../../reference/contract/exit-codes.md): after exit 78, an agent may run the `next` of `PREREQ_MISSING` that needs no sudo.
 
 **Rejected.** `ncly setup`, a verb that the end user would have to learn.

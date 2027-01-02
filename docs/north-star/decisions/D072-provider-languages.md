@@ -27,4 +27,4 @@ A TypeScript provider follows the same wire contract through its own SDK.
 The first TypeScript provider brings the TypeScript SDK and test kit that it needs.
 That provider is the `media-library-cleaner` pilot of [D073](D073-providers-in-the-repository.md).
 
-This settles [COR-617](../../reference/ideas.md#core-ideas) and replaces the Go-only rule of [principle 8](../3-principles.md).
+This settles [COR-617](../../reference/ideas.md#core-ideas) and replaces the Go-only rule of [principle 8](../3-principles.md#8-core-is-written-in-go-and-a-provider-in-go-or-in-typescript-with-effect-v4).
