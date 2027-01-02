@@ -62,3 +62,49 @@ func TestRepeatedPropertyScope(t *testing.T) {
 		}
 	}
 }
+
+func TestRepeatedDurationWithParseReport(t *testing.T) {
+	const header = "error: Errors occurred when parsing local/other.ics for the following reasons:\n"
+	const detail = "error: ('DURATION', \"Expected datetime, date, or time. Got: 'NOTADURATION'\")\n"
+	const footer = "error: This might lead to this event being shown wrongly or not at all.\n"
+	const report = header + detail + footer
+	const reason = "'list' object has no attribute 'dt'"
+	const trace = "Unknown exception happened.\nTraceback (most recent call last):\n" +
+		"  File \"/pkg/khal/khalendar/khalendar.py\", line 405, in _update_vevent\n" +
+		"  File \"/pkg/khal/khalendar/backend.py\", line 250, in update\n" +
+		"  File \"/pkg/khal/khalendar/backend.py\", line 375, in _update_impl\n" +
+		"  File \"/pkg/khal/icalendar.py\", line 239, in expand\n" +
+		"    duration = vevent[\"DURATION\"].dt\nAttributeError: " + reason + "\n"
+	const skip = "warning: Skipping local/other.ics: " + reason + "\nwarning: This event will not be available in khal."
+	const valid = "DURATION:PT1H\n"
+	const invalid = "DURATION:NOTADURATION\n"
+	const extra = "ValueError: unrelated failure\n"
+	for _, values := range []string{valid + invalid, invalid + valid, invalid + invalid} {
+		data := []byte("BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:other\n" + values + "END:VEVENT\nEND:VCALENDAR\n")
+		events := fstest.MapFS{"other.ics": {Data: data}}
+		prefix := report
+		if values == invalid+invalid {
+			prefix = header + detail + detail + footer
+		}
+		got, ok := parseSkipped(events, []byte(prefix+trace+skip))
+		if !ok || len(got) != 1 || got[0] != "other.ics" {
+			t.Errorf("durations %q: got %v, %t", values, got, ok)
+		}
+		for _, input := range []string{
+			header + footer + trace + skip,
+			header + detail + trace + skip,
+			detail + footer + trace + skip,
+			strings.Replace(prefix, "other.ics", "another.ics", 1) + trace + skip,
+			prefix + skip,
+			prefix + extra + trace + skip,
+			prefix + trace + extra + skip,
+			prefix + trace + strings.Replace(skip, reason, "unrelated", 1),
+			prefix + strings.Replace(trace, "expand", "other", 1) + skip,
+			prefix + trace + skip + "\n" + extra,
+		} {
+			if _, ok := parseSkipped(events, []byte(input)); ok {
+				t.Errorf("accepted incomplete or unrelated diagnostic: %q", input)
+			}
+		}
+	}
+}

@@ -230,8 +230,6 @@ func parseSkipped(events fs.FS, stderr []byte) ([]string, bool) {
 var parseDetail = regexp.MustCompile(`^error: \((None|'[A-Za-z0-9-]+'), ('([^'\\]|\\.)*'|"([^"\\]|\\.)*")\)$`)
 
 func validSkip(events fs.FS, lines []string, file, reason string, notice bool) bool {
-	const header = "error: Errors occurred when parsing local/"
-	const footer = "error: This might lead to this event being shown wrongly or not at all."
 	if reason == "" {
 		// Khal 0.14.1 reports multiple UIDs before a skip with no reason.
 		return notice && slices.Equal(lines, []string{
@@ -241,27 +239,35 @@ func validSkip(events fs.FS, lines []string, file, reason string, notice bool) b
 			"warning: If you want to import it, please use `khal import FILE`.",
 		})
 	}
-	if matched, valid := repeatedPropertyTrace(events, file, lines, reason, notice); matched {
+	trace, ok := afterParseReport(lines, file, notice)
+	if !ok {
+		return false
+	}
+	if matched, valid := repeatedPropertyTrace(events, file, trace, reason, notice); matched {
 		return valid
 	}
-	if len(lines) == 0 {
-		return true
-	}
-	if !strings.HasPrefix(lines[0], header) {
-		return validTraceback(lines, reason)
+	return len(trace) == 0 || validTraceback(trace, reason)
+}
+
+// A parse report can precede either kind of traceback for the same file.
+func afterParseReport(lines []string, file string, notice bool) ([]string, bool) {
+	const header = "error: Errors occurred when parsing local/"
+	const footer = "error: This might lead to this event being shown wrongly or not at all."
+	if len(lines) == 0 || !strings.HasPrefix(lines[0], header) {
+		return lines, true
 	}
 	if !notice || lines[0] != header+file+" for the following reasons:" {
-		return false
+		return nil, false
 	}
 	i := 1
 	for i < len(lines) && parseDetail.MatchString(lines[i]) {
 		i++
 	}
 	if i == 1 || i == len(lines) || lines[i] != footer {
-		return false
+		return nil, false
 	}
 	lines = lines[i+1:]
-	return len(lines) == 0 || lines[0] == unknownException && validTraceback(lines, reason)
+	return lines, len(lines) == 0 || lines[0] == unknownException
 }
 
 // Every exception needs its own stack. Only the final exception explains
