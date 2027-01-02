@@ -1,4 +1,4 @@
-<!-- sha256:cebf61d595beb81011d3bdd0b09793866771340fc09b786c2ece25966396e4df of README.md -->
+<!-- sha256:c23381c3dbe76ad3a2d93362ea688e581365de53a7b04f6e7398ee2ccf9abb37 of README.md -->
 # Nicely
 
 [English](../../../README.md) · **Français (Canada)** · [Español](../es-419/README.md)
@@ -95,7 +95,7 @@ En anglais :
 
 Les versions actuelles n'envoient aucune télémétrie.
 `ncly` contacte un service externe seulement quand une commande que vous lancez en a besoin, comme Deepgram pour `ncly transcript`.
-La décision [D085](../../explanation/decisions/D085-logging-and-telemetry.md) (en anglais) prévoit un journal local structuré et une télémétrie pseudonymisée avant la v1.0.0. La télémétrie sera activée par défaut, mais vous pourrez la désactiver.
+La décision [D085](../../north-star/decisions/D085-logging-and-telemetry.md) (en anglais) prévoit un journal local structuré et une télémétrie pseudonymisée avant la v1.0.0. La télémétrie sera activée par défaut, mais vous pourrez la désactiver.
 
 ## Contribuer
 

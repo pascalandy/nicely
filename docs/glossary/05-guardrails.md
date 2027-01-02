@@ -13,12 +13,12 @@
   - Type: policy
   - On violation: block
   - Enforced by: documented only
-  - Why: principle 6. A human applies each fix, or an agent with the end user's consent
+  - Why: [principle 6](../north-star/3-principles.md#6-check-everything-and-install-only-with-consent). A human applies each fix, or an agent with the end user's consent
 - G-grant-per-provider: a provider receives a key only after a human grants that key to that provider at its path
   - Type: policy
   - On violation: block
   - Enforced by: `keyVars`, `testdata/script/grant_dispatch.txtar`
-  - Why: principle 5 and D030. A provider is trusted code, but each key reaches it one grant at a time
+  - Why: [principle 5](../north-star/3-principles.md#5-keys-stay-with-the-human) and D030. A provider is trusted code, but each key reaches it one grant at a time
 - G-keys-out-of-logs: no key appears in a log, a run record, or a commit
   - Type: policy
   - On violation: block
@@ -30,7 +30,7 @@
   - Scope: `core:Provider`
   - On violation: block
   - Enforced by: `testdata/script/provider_discovery.txtar`, `testdata/script/provider_shared_conflicts.txtar`
-  - Why: principle 13 and D044. Two owners of one command would make dispatch ambiguous
+  - Why: [principle 13](../north-star/3-principles.md#13-providers-add-never-change) and D044. Two owners of one command would make dispatch ambiguous
 - G-provider-named-after-tool: a provider takes its tool's name in one word. A first-party provider that spans several tools takes a job name
   - Type: policy
   - On violation: human review
@@ -42,7 +42,7 @@
   - Scope: `core:Provider`, `core:Vault`, `core:PasswordManager`, `core:SecretBroker`
   - On violation: block
   - Enforced by: documented only
-  - Why: principle 5 keeps keys and master credentials with the human, so such providers expose metadata, diagnostics, file encryption, or human-triggered injection only
+  - Why: [principle 5](../north-star/3-principles.md#5-keys-stay-with-the-human) keeps keys and master credentials with the human. These providers expose metadata, diagnostics, file encryption, or human-triggered injection only
 
 ## Distillation (distill:)
 
@@ -96,7 +96,7 @@
   - Type: policy
   - On violation: block
   - Enforced by: `sdk/providertest/paired.go`, `sdk/providertest/predicts.go`
-  - Why: principle 4 and D034. An agent dry-runs a command to learn what it would do
+  - Why: [principle 4](../north-star/3-principles.md#4-safe-by-default) and D034. An agent dry-runs a command to learn what it would do
   - Note: partial, because each scenario chooses its cases
 - G-no-unsafe-repeat: a repeated call with the same run ID never repeats an effect that is not safe to repeat
   - Type: policy
@@ -111,12 +111,12 @@
   - Type: policy
   - On violation: warn
   - Enforced by: documented only
-  - Why: principle 3. Translation changes the text, and never the code
+  - Why: [principle 3](../north-star/3-principles.md#3-a-stable-agent-contract). Translation changes the text, and never the code
 - G-human-logs-in-keys: an agent never logs in or grants a key. It relays the hint, and the human runs the command in a terminal
   - Type: policy
   - On violation: block
   - Enforced by: `TERMINAL_REQUIRED`
-  - Why: principle 5. Keys stay with the human
+  - Why: [principle 5](../north-star/3-principles.md#5-keys-stay-with-the-human). Keys stay with the human
   - Note: `TERMINAL_REQUIRED` guards `grant` and an interactive `login`. A key piped to `login --stdin` is documented only
 
 ## Planning (plan:)

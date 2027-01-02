@@ -9,7 +9,7 @@ Nicely is a small core, and everything it does for a user is a provider. This fo
 - **Core** is the host: dispatch, help, completion, `describe`, `doctor`, `auth` with grants, `run`, and `tap`. It knows no domain.
 - **Providers** add commands under their roots, as [Provider identity](contract/provider-identity.md) defines. All of them share one manifest format and one contract, and they run with the rights of the user, because Nicely is not a sandbox. A **bundled** provider is compiled into `ncly`. Only what an agent needs to operate Nicely is bundled: `skill`, with the `nicely` skill and the skills of its topics. An **external** provider is an executable named `ncly-<slug>` beside its manifest. First-party providers live in `providers/` and are indexed in [First-party providers](providers.md). Personal tools can use the same provider format.
 
-[D004](../explanation/decisions/D004-minimal-core.md) defines how default providers ship with Nicely.
+[D004](../north-star/decisions/D004-minimal-core.md) defines how default providers ship with Nicely.
 
 ## Layers
 
@@ -85,8 +85,8 @@ A later shared service starts in `sdk/`. Core keeps in `internal/` only what a p
 
 Three owners verify Nicely: core, the template, and each provider.
 Each correction lands at the highest of four verification levels that can prevent it: code, checks, prose, then QA and UAT.
-[D067](../explanation/decisions/D067-share-verification-rules.md) chooses the owner of a check.
-[D068](../explanation/decisions/D068-verification-map.md) maps each owner and level to its mechanism, and names the three measures.
+[D067](../north-star/decisions/D067-share-verification-rules.md) chooses the owner of a check.
+[D068](../north-star/decisions/D068-verification-map.md) maps each owner and level to its mechanism, and names the three measures.
 
 ## Domains and commands
 

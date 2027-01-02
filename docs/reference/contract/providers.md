@@ -1,6 +1,6 @@
 # Providers
 
-Core is a small host, as [D004](../../explanation/decisions/D004-minimal-core.md) decides.
+Core is a small host, as [D004](../../north-star/decisions/D004-minimal-core.md) decides.
 [Provider identity](provider-identity.md) defines how providers share a domain, their slugs, and their command roots. A provider comes in one of two transports, with one manifest format and one contract:
 
 - A **bundled** provider is a Go package compiled into `ncly`, with its manifest and catalogs embedded. Only what an agent needs to operate Nicely is bundled: `skill`
@@ -8,7 +8,7 @@ Core is a small host, as [D004](../../explanation/decisions/D004-minimal-core.md
 
 Core commands and bundled providers always win over an external provider with the same name. [ncly describe](../core-spec.md#ncly-describe) reports the source of each command that runs. [ncly doctor](../core-spec.md#ncly-doctor) adds where each provider comes from, and every provider that another one hides.
 
-A provider receives the environment that [Programs that ncly runs](programs-that-ncly-runs.md) defines, which carries the global flags as variables. It answers with the envelope of [Output](output.md) and the exit codes of [Exit codes](exit-codes.md). It may use core's [error codes](error-codes.md), and its manifest declares its own. It translates its own text into the language of `NCLY_LANG`. It is written in Go with the SDK, the one supported way for now, as [D013](../../explanation/decisions/D013-go-everywhere.md) decides. The wire contract stays open to any language, as [D040](../../explanation/decisions/D040-wire-contract.md) decides. A program that the provider runs keeps its own language, as a worker of [Programs that ncly runs](programs-that-ncly-runs.md) does.
+A provider receives the environment that [Programs that ncly runs](programs-that-ncly-runs.md) defines, which carries the global flags as variables. It answers with the envelope of [Output](output.md) and the exit codes of [Exit codes](exit-codes.md). It may use core's [error codes](error-codes.md), and its manifest declares its own. It translates its own text into the language of `NCLY_LANG`. It is written in Go with the SDK, the one supported way for now, as [D013](../../north-star/decisions/D013-go-everywhere.md) decides. The wire contract stays open to any language, as [D040](../../north-star/decisions/D040-wire-contract.md) decides. A program that the provider runs keeps its own language, as a worker of [Programs that ncly runs](programs-that-ncly-runs.md) does.
 
 When a selected workflow composes providers, it uses the CLI as an agent would. The shipped `skill` provider reads installed provider skill paths through `"$NCLY_BIN" describe --json`. Transcript summary remains in [XT-102](../ideas.md#deferred-work). It writes its run records in the shared format of [Record format](record-format.md), through the SDK for a Go provider. So `ncly run` inspects every recorded operation alike. A Go provider imports only the public `sdk/` packages, so a bundled provider could leave the binary without a rewrite.
 
@@ -16,7 +16,7 @@ Each provider keeps its spec in `spec.md`: in `providers/<name>/` for a first-pa
 
 ## Provider repository
 
-An author outside Nicely keeps a provider in a Git repository of its own, which the provider template creates, as [D062](../../explanation/decisions/D062-copier-template.md) decides. [Provider repository](provider-repository.md) holds its layout, its creation, and its recipes.
+An author outside Nicely keeps a provider in a Git repository of its own, which the provider template creates, as [D062](../../north-star/decisions/D062-copier-template.md) decides. [Provider repository](provider-repository.md) holds its layout, its creation, and its recipes.
 
 ### Release and install
 
@@ -67,10 +67,10 @@ Every provider meets this bar, a first-party one included. Each line links the p
 
 1. **One job.** One sentence states it, in `vision.md` or at the start of a first-party spec. Each command is one bounded operation, never a relay of arbitrary arguments. Judgment
 2. **`ncly describe` is enough to call it right.** The manifest declares every effect, program, and key, as [Manifest](manifest.md) defines. Checked by `provider.Check` and the scenarios
-3. **A machine caller never waits and is never misled.** Machine output never asks, as [D046](../../explanation/decisions/D046-machine-output-never-asks.md) decides, and success means that the work is proven ([Output](output.md), [Exit codes](exit-codes.md)). Checked by the scenarios, and by the test kit
+3. **A machine caller never waits and is never misled.** Machine output never asks, as [D046](../../north-star/decisions/D046-machine-output-never-asks.md) decides, and success means that the work is proven ([Output](output.md), [Exit codes](exit-codes.md)). Checked by the scenarios, and by the test kit
 4. **A dry run is a faithful preview** ([Global flags](global-flags.md), [Operations](operations.md)). Checked by the scenarios
 5. **A failure says what to do next, and a repeat is safe or refused** ([Output](output.md), [Retry safety](retry-safety.md)). Checked by the scenarios
 6. **It travels whole.** One build gives the executable, its sidecars, and its embedded workers ([SDK](sdk.md)). Checked by the scratch install of the test kit
-7. **Its skill teaches when, not how.** `ncly describe` already lists the flags, as [D054](../../explanation/decisions/D054-extension-skills-through-describe.md) decides. The test kit checks that the skill names only declared commands. The rest is judgment
+7. **Its skill teaches when, not how.** `ncly describe` already lists the flags, as [D054](../../north-star/decisions/D054-extension-skills-through-describe.md) decides. The test kit checks that the skill names only declared commands. The rest is judgment
 8. **Each promise of its spec has a test.** A command that reads or writes user files starts its promises from the [generic cases](generic-cases.md). The test kit checks that each command appears in a scenario, and that a test claims each line of Failures and Acceptance ([Spec IDs](test-kit.md#spec-ids)). Whether that test proves its line is judgment
 9. **It keeps the rules that the Go types cannot express**, which [SDK](sdk.md#rules-that-the-types-cannot-express) lists. The scenarios catch a broken answer or exit code. The rest is judgment

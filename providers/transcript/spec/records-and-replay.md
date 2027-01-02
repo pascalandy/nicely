@@ -39,7 +39,7 @@ Go records completion only after it verifies and syncs the required artifacts, a
 - After acknowledgement, Go reads the final step even if a signal arrives before Go receives it.
   A completed step survives the signal only with a zero exit and verified artifacts.
 - A lost final protocol message leaves the step unknown, so a repeat refuses with `RESUME_UNSAFE`.
-  Pascal cut its local recovery on 2026-10-18, as [D038](../../../docs/explanation/decisions/D038-python-protocol.md) records.
+  Pascal cut its local recovery on 2026-10-18, as [D038](../../../docs/north-star/decisions/D038-python-protocol.md) records.
   [XT-102](../../../docs/reference/ideas.md#deferred-work) parks it.
 - Before any intent, the shared run-ID rules may safely retry preparation.
   After a paid intent, incomplete or uncertain work is refused with `RESUME_UNSAFE`.

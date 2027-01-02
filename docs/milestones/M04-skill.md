@@ -64,7 +64,7 @@ The skill of an installed extension appears in `list` with the source `extension
 
 ### M04-T4 The nicely skill
 
-- **Read:** [ncly skill](../../providers/skill/spec.md#ncly-skill), [Agents in both directions](../explanation/vision.md#agents-in-both-directions)
+- **Read:** [ncly skill](../../providers/skill/spec.md#ncly-skill), [Agents in both directions](../north-star/2-vision.md#agents-in-both-directions)
 - **Proves:** `extensions/skill/testdata/script/skill_nicely.txtar`, and the session's transcript, attached to the pull request
 
 The skill extension embeds the `nicely` skill as the data of its bundled source, not as a skill of its own domain, and `list` shows it with the source `bundled` and a `null` path. A skill named `nicely` in `[skill] paths` wins with `SKILL_SHADOWED`. The first example of `ncly --help`, in `internal/cli`, becomes `ncly skill view nicely`. README.md tells users to add one line to their agent instructions: run `ncly skill view nicely` before using `ncly`. The scenario fails when the skill names an `ncly` command or an error code that this `ncly` lacks, or holds more than 60 lines. It reads the commands from `ncly describe --json`, and the codes from a command of the test binary in `cmd/ncly` that lists the registry of `sdk/contract`, because no command of `ncly` lists its codes.

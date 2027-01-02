@@ -51,7 +51,7 @@ This glossary does not redefine them.
 - `Why`: the reason for a terminology decision. Do not undo it without that reason
 - `tk`: an ambiguity that an agent left. `0o0o`: a flag that a human left
 - In each section, terms follow alphabetical order
-- A decision ID, such as D070, names a file of [decisions/](../explanation/decisions/README.md)
+- A decision ID, such as D070, names a file of [decisions/](../north-star/decisions/INDEX.md)
 - Wire names, such as `EXTENSION_INVALID`, say extension where this glossary says provider, until contract version 2 of D076
 - Name a doc by its file, such as `contract.md`, `core-spec.md`, or a provider's `spec.md`, never the guide, cli-spec, or the spec alone
 

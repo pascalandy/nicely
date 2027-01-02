@@ -1,6 +1,6 @@
 # Answer check
 
-Core checks what a provider answers, as [D050](../../explanation/decisions/D050-answer-check.md) decides. Without `--json`, the provider writes to the stdout and stderr of `ncly` directly, so a human sees its text, styles, and forms unchanged. Core then checks only its exit code. A command whose result kind is `text` ignores `--json`, as [Output](output.md) allows, so core treats it the same way under `--json`.
+Core checks what a provider answers, as [D050](../../north-star/decisions/D050-answer-check.md) decides. Without `--json`, the provider writes to the stdout and stderr of `ncly` directly, so a human sees its text, styles, and forms unchanged. Core then checks only its exit code. A command whose result kind is `text` ignores `--json`, as [Output](output.md) allows, so core treats it the same way under `--json`.
 
 With `--json`, core holds the provider's stdout until the provider exits, so a broken answer never reaches the caller. It reads stderr line by line and holds the latest line: when a new line arrives, it forwards the held one. When the answer belongs on stdout, core forwards the held line too. Otherwise the held line is the answer, which core checks. A last line without a newline counts as a line. A provider follows [Output](output.md), so it writes nothing else to stderr without `--verbose` or `NCLY_DEBUG`. Core still forwards what it writes, so a human sees it.
 

@@ -1,6 +1,6 @@
 # Status command
 
-A provider adds checks to [ncly doctor](../core-spec.md#ncly-doctor) through its status command, as [D056](../../explanation/decisions/D056-extension-status-command.md) decides.
+A provider adds checks to [ncly doctor](../core-spec.md#ncly-doctor) through its status command, as [D056](../../north-star/decisions/D056-extension-status-command.md) decides.
 Its path follows [Provider identity](provider-identity.md), and its manifest sets `doctor = true`. Doctor runs it and lists its checks under the provider's component. An agent may also call it alone, as any other command.
 
 A command may set `doctor` only when every condition below holds, and [Manifest](manifest.md) rejects a manifest otherwise:
@@ -12,7 +12,7 @@ A command may set `doctor` only when every condition below holds, and [Manifest]
 
 Doctor calls the status command as [Commands that core calls](commands-that-core-calls.md) defines. It passes `--live=true` when its own caller set `--live`, and `--timeout=<n>s`, where `n` is the number of seconds left of its own `--timeout`, rounded up, each only when the command declares that flag. The limit of the call is the end of that `--timeout`, as [ncly doctor](../core-spec.md#ncly-doctor) defines.
 
-A status command uses the network only under `--live=true`, so without it, the command stays on the machine, as doctor does by default under [D011](../../explanation/decisions/D011-local-checks.md). It checks the conditional programs that its config selects, as [Required programs](../core-spec.md#required-programs) checks the others: a missing or too old one fails with `PREREQ_MISSING`, whose hint and `next` hold its install command. A Go provider calls the program check of `sdk/runner` that doctor calls, with the program's entry in its own manifest. So it never copies the lookup, the probe, the version rule, or the choice of install command.
+A status command uses the network only under `--live=true`, so without it, the command stays on the machine, as doctor does by default under [D011](../../north-star/decisions/D011-local-checks.md). It checks the conditional programs that its config selects, as [Required programs](../core-spec.md#required-programs) checks the others: a missing or too old one fails with `PREREQ_MISSING`, whose hint and `next` hold its install command. A Go provider calls the program check of `sdk/runner` that doctor calls, with the program's entry in its own manifest. So it never copies the lookup, the probe, the version rule, or the choice of install command.
 
 The status command answers as a report command, as [Output](output.md) defines: its findings under `checks`, on stdout, with exit 0 when no check fails and 78 when one fails. Each check is an object of [ncly doctor](../core-spec.md#ncly-doctor), whose `component` is the slug and whose `id` starts with the slug and a dot. A failed check's `code` maps to exit 78, from core or the manifest.
 A warning uses a core warning code or the own-code prefix of [Provider identity](provider-identity.md). Doctor reads only `checks`.

@@ -24,7 +24,7 @@ Livrer les sept langues à écriture latine ou cyrillique du jeu de douze langue
 
 ## Scope
 
-- Trace [D012](../../docs/explanation/decisions/D012-translatable-from-day-one.md) et [D004](../decisions.md) sur la base mécanique, le glossaire, la politique de confirmation et la méthode établis par [W29](W29-i18n.md)
+- Trace [D012](../../docs/north-star/decisions/D012-translatable-from-day-one.md) et [D004](../decisions.md) sur la base mécanique, le glossaire, la politique de confirmation et la méthode établis par [W29](W29-i18n.md)
 - Un fichier `<tag>.toml` par langue pour `es`, `pt-BR`, `de`, `it`, `tr`, `id` et `ru`, découpable en parallèle à raison d'une tâche par langue dans core, `sdk/` et les providers officiels livrés
 - Validation mécanique sans relecture humaine : formes CLDR par langue (`one`/`few`/`many`/`other` en `ru`, `other` seul en `id`, repli `many`→`other` admis pour `es`/`it`/`pt-BR`), parité des champs `text/template` sur l'union des formes et détection des valeurs non traduites
 - Casse turque gérée dans la source du catalogue (`İ`/`I`, aucun `strings.ToUpper` en code sur des titres traduits) et vérification du retour à la ligne et de l'alignement des colonnes pour les libellés longs en allemand et en russe

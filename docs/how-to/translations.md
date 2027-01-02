@@ -2,19 +2,19 @@
 
 How is the documentation translated, and how do you update a translation or add a language?
 
-`ncly` speaks English, and four pages of its documentation speak other languages. [D086](../explanation/decisions/D086-translate-the-docs.md) says why.
+`ncly` speaks English, and four pages of its documentation speak other languages. [D086](../north-star/decisions/D086-translate-the-docs.md) says why.
 
 | Folder in `docs/translations/` | Language | Reader | Rules |
 |---|---|---|---|
 | `fr-CA/` | Canadian French | `vous` | Keep the word provider |
 | `es-419/` | Latin American Spanish | `usted` | Write `proveedor` for provider, and `agregar` instead of `añadir` |
 
-Each folder translates the same four pages. It has no folder per page type, because the four type names are English. The name of each file is in its language, without accents: `cles-et-acces.md` translates `keys.md`.
+Each folder translates the same four pages. It has no folder per page type, because the type names are English. The name of each file is in its language, without accents: `cles-et-acces.md` translates `keys.md`.
 `README.md` keeps its name, because GitHub shows it with the folder. The first line of each page names its English page.
 Keep `core` and `skill` in English in every language.
 Say in the translated `README.md` that `ncly` and every other page stay in English. On the other pages, say so at each link to an English page, or once at the top.
 
-The English pages are `README.md` at the root of the repository, `installation.md` and `keys.md` in `docs/how-to/`, and `how-nicely-works.md` in `docs/explanation/`.
+The English pages are `README.md` at the root of the repository, `installation.md` and `keys.md` in `docs/how-to/`, and `how-nicely-works.md` in `docs/reference/`.
 
 ## Update a translation
 

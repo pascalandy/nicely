@@ -11,7 +11,7 @@
 
 Official provider distillation belongs to contributors working inside a Nicely checkout, so it lives in the repository skill [distill-a-provider](../../../.agents/skills/distill-a-provider/SKILL.md) rather than inside the `ncly` binary.
 Its companion checklist [review.md](../../../.agents/skills/distill-a-provider/review.md) and rules sit beside it in `.agents/skills/distill-a-provider/`.
-[D077](../../../docs/explanation/decisions/D077-grade-the-chosen-wave.md) and [D078](../../../docs/explanation/decisions/D078-install-with-consent.md) hold the decisions behind them.
+[D077](../../../docs/north-star/decisions/D077-grade-the-chosen-wave.md) and [D078](../../../docs/north-star/decisions/D078-install-with-consent.md) hold the decisions behind them.
 A test fails when the repository skill names a file that the checkout lacks.
 
 A bundled skill has no folder for a relative link, so each topic is a skill of its own. One line in an agent's instructions points to `nicely`: `When asked to use nicely, run ncly skill view nicely`. The first example of `ncly --help` names it too. A skill of `[skill] paths` that takes a bundled name wins over it, with `SKILL_SHADOWED`.

@@ -38,7 +38,7 @@ Write the specs that the cards below read, and move the milestone and contributo
 
 ### M18-T3 Publish the SDK test kit
 
-- **Read:** [Test kit](../reference/contract/test-kit.md), [Extension repository](../reference/contract/providers.md#provider-repository), [SDK](../reference/contract/sdk.md), [Compatibility](../reference/contract/compatibility.md), [D063](../explanation/decisions/D063-sdk-test-kit.md)
+- **Read:** [Test kit](../reference/contract/test-kit.md), [Extension repository](../reference/contract/providers.md#provider-repository), [SDK](../reference/contract/sdk.md), [Compatibility](../reference/contract/compatibility.md), [D063](../north-star/decisions/D063-sdk-test-kit.md)
 - **Proves:** `sdk/extensiontest/`, through `testdata/extensions/standalone/`, a fixture module with its own go.mod whose go test runs the kit against go tool ncly. It covers the link checks, the version check, and key cases that never read the keychain, and it settles Lip Gloss
 
 Add `sdk/extensiontest`, and `Export` in `sdk/extension`, which writes the sidecars of an `extension.Extension` value. The scratch install of the kit uses `Export`, so the sidecars come from the build under test.
@@ -56,7 +56,7 @@ Once this card ships, remove from the docs each marker that names M18-T3, such a
 
 ### M18-T4 Wrap programs and embed workers through the SDK
 
-- **Read:** [Wrapped programs](../reference/contract/wrap.md), [Programs that ncly runs](../reference/contract/programs-that-ncly-runs.md), [Commands that core calls](../reference/contract/commands-that-core-calls.md), [Required programs](../reference/core-spec.md#required-programs), [SDK](../reference/contract/sdk.md), [D047](../explanation/decisions/D047-terminal-process-group.md)
+- **Read:** [Wrapped programs](../reference/contract/wrap.md), [Programs that ncly runs](../reference/contract/programs-that-ncly-runs.md), [Commands that core calls](../reference/contract/commands-that-core-calls.md), [Required programs](../reference/core-spec.md#required-programs), [SDK](../reference/contract/sdk.md), [D047](../north-star/decisions/D047-terminal-process-group.md)
 - **Proves:** `sdk/wrap/`, `testdata/extensions/hello/testdata/script/wrap.txtar`, `wrap_stop.txtar` beside it, and `testdata/script/session.txtar`. They cover a missing program, a version probe that times out, an exit other than 0, malformed output, and a timeout with exit 1. They also cover Ctrl-C with exit 130, an empty stdin, and a child environment with only the declared keys. A worker reads ./input.md from the caller's folder, and an open of /dev/tty fails at once under a real PTY, on Linux and macOS
 
 Add `sdk/wrap`, as [Wrapped programs](../reference/contract/wrap.md) defines, and state its default size limit there. Add `Resources` to `extension.Extension`, with the extraction that [SDK](../reference/contract/sdk.md) defines. Give the `hello` fixture one wrapped command with a worker, which the scenarios run.
@@ -67,7 +67,7 @@ Once this card ships, remove from the docs each marker that names M18-T4, such a
 
 ### M18-T5 Release the Copier template and the skill entry
 
-- **Read:** [Extension repository](../reference/contract/providers.md#provider-repository), [What a great extension does](../reference/contract/providers.md#what-a-great-provider-does), [Test kit](../reference/contract/test-kit.md), [Wrapped programs](../reference/contract/wrap.md), [D062](../explanation/decisions/D062-copier-template.md), [ncly skill](../../providers/skill/spec.md#ncly-skill)
+- **Read:** [Extension repository](../reference/contract/providers.md#provider-repository), [What a great extension does](../reference/contract/providers.md#what-a-great-provider-does), [Test kit](../reference/contract/test-kit.md), [Wrapped programs](../reference/contract/wrap.md), [D062](../north-star/decisions/D062-copier-template.md), [ncly skill](../../providers/skill/spec.md#ncly-skill)
 - **Proves:** `copier.yml`, `template/`, and `scripts/template-test.sh`. Nicely's just check renders the template, and the rendered repository passes go mod tidy, just check, and just install into scratch folders. just update carries a customized repository to the next template revision, and keeps the author's edits. On a conflict, it stops before go get
 
 Add `copier.yml` at the root, whose `_subdirectory` points at `template/`. The template has no tasks and no migrations, so Copier needs no `--trust`. Give each Go file of the template the `.jinja` suffix, so the `./...` of Nicely's module never builds it. An agent creates a repository without prompts, with a pinned Copier: `copier copy --vcs-ref v<nicely-version> --defaults`, and `--data` for the domain and the module.

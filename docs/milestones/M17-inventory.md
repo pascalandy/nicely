@@ -44,7 +44,7 @@ Pascal picked neither candidate on 2026-10-19, so this card selects no everyday 
 
 ### M17-T2 Plan one command
 
-- **Read:** [Scope](#scope), [Make an item ready](../reference/ideas.md), [D061](../explanation/decisions/D061-smallest-useful-capability.md)
+- **Read:** [Scope](#scope), [Make an item ready](../reference/ideas.md), [D061](../north-star/decisions/D061-smallest-useful-capability.md)
 - **Proves:** this file's recorded pick, and the milestone that follows from it
 
 The pick is recorded in [Scope](#scope).

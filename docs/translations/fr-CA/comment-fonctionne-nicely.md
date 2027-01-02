@@ -1,7 +1,7 @@
-<!-- sha256:87574bda5fee2327629bf6954e4ead5e2dd1c5fdaa99588a99e350218703d58f of docs/explanation/how-nicely-works.md -->
+<!-- sha256:424c3aeac7ce8f7306a6571ef848ed74ef9b1711ffb41f8d5f3c8997831ffb4a of docs/reference/how-nicely-works.md -->
 # Comment fonctionne Nicely
 
-[English](../../explanation/how-nicely-works.md) · **Français (Canada)** · [Español](../es-419/como-funciona-nicely.md)
+[English](../../reference/how-nicely-works.md) · **Français (Canada)** · [Español](../es-419/como-funciona-nicely.md)
 
 Pourquoi Nicely combine-t-il un petit core, des providers externes, un contrat commun et plusieurs niveaux de vérification?
 
@@ -32,10 +32,10 @@ Les agents se fient aux codes de sortie, aux codes d'erreur stables et aux comma
 ## Noms des providers et domaines partagés
 
 Un provider qui porte le nom d'un outil place ce nom en premier, comme `ncly qpdf check` ou `ncly ffmpeg convert`.
-La décision [D071](../../explanation/decisions/D071-tool-named-providers.md) explique ce choix pour les providers officiels.
+La décision [D071](../../north-star/decisions/D071-tool-named-providers.md) explique ce choix pour les providers officiels.
 Des providers autonomes peuvent aussi partager un domaine, chacun avec son propre slug. Par exemple, `video convert` vient de `ncly-video-convert`, et `video subtitle` vient de `ncly-video-subtitle`.
 Chacun garde quand même sa configuration, son composant `doctor`, son skill et ses accès aux clés, sous son propre slug.
-Quand plusieurs outils distillés servent à la même tâche, [D084](../../explanation/decisions/D084-task-ladders.md) prévoit une chaîne de repli dans un provider. Le [graphe d'outils](../../tool-graph/README.md) ne classe pas les outils.
+Quand plusieurs outils distillés servent à la même tâche, [D084](../../north-star/decisions/D084-task-ladders.md) prévoit une chaîne de repli dans un provider. Le [graphe d'outils](../../tool-graph/README.md) ne classe pas les outils.
 
 ## Modèle de provider et vérification
 

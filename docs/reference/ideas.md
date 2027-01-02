@@ -26,7 +26,7 @@ This single page replaces the legacy `docs/backlog/` folder and keeps each revis
 | `COR-614` | Answer limits | A tap carries a provider that does not use the Go SDK |
 | `COR-615` | Hooks | A need appears that core, SDK, and the owning provider cannot meet |
 | `COR-616` | Progress events | Live progress adds value beyond the saved run record |
-| `COR-617` | Other provider languages | The TypeScript Effect v4 pilot of [D072](../explanation/decisions/D072-provider-languages.md) starts |
+| `COR-617` | Other provider languages | The TypeScript Effect v4 pilot of [D072](../north-star/decisions/D072-provider-languages.md) starts |
 | `COR-618` | Worker cache | A measured extraction cost slows a command |
 | `COR-619` | One duration parser | A change touches `ncly doctor --timeout`, or a third command takes `--timeout` |
 | `COR-620` | Nested deadlines and cleanup | An approved summary slice calls a nested recorded command |
@@ -37,7 +37,7 @@ This single page replaces the legacy `docs/backlog/` folder and keeps each revis
 | `COR-626` | `homebrew-core` | Nicely meets Homebrew notability rules |
 | `COR-627` | `--ask-for-help` | Revisit condition open; see GitHub issue #9 |
 | `COR-628` | Compact describe | A new contract version is planned (#375) |
-| `COR-629` | OS trash | The first command that deletes a user file ships, other than `trashcli put` ([D088](../explanation/decisions/D088-trash-cli-exception.md), #447) |
+| `COR-629` | OS trash | The first command that deletes a user file ships, other than `trashcli put` ([D088](../north-star/decisions/D088-trash-cli-exception.md), #447) |
 | `COR-630` | Core diagnostics | The first core command needs debug or verbose stderr details (#447) |
 | `COR-631` | Tool credit | The next wrapping command adds SDK tool credit (#447) |
 | `COR-632` | Provider dependency graph | A second provider needs `uv`, or the first foundational provider starts |
@@ -46,12 +46,12 @@ This single page replaces the legacy `docs/backlog/` folder and keeps each revis
 | `COR-635` | Progress record validator | Covered in W27B; extend if external pilots write progress records |
 | `COR-636` | Upstream scan | Periodic upstream monitoring when multiple providers track upstream versions |
 | `COR-637` | Upstream fix suggestion | A live provider hits a tool gap it cannot compensate |
-| `COR-638` | One dry-run answer shape | Contract version 2 is prepared ([D076](../explanation/decisions/D076-rename-before-pilot.md)) |
+| `COR-638` | One dry-run answer shape | Contract version 2 is prepared ([D076](../north-star/decisions/D076-rename-before-pilot.md)) |
 | `COR-639` | Flag suggestion | A recorded agent session loses a call to a mistyped flag |
 | `COR-640` | Describe near path | `COR-639` is planned |
 | `COR-641` | Linux one-command install | A Linux user asks, or release archives change |
-| `COR-642` | Custom providers | Tracked in [W801](../../plan/waves/W801-custom-providers.md) ([D083](../explanation/decisions/D083-official-and-custom-providers.md)) |
-| `COR-643` | Task ladders | Two distilled tools serve one task ([D084](../explanation/decisions/D084-task-ladders.md)) |
+| `COR-642` | Custom providers | Tracked in [W801](../../plan/waves/W801-custom-providers.md) ([D083](../north-star/decisions/D083-official-and-custom-providers.md)) |
+| `COR-643` | Task ladders | Two distilled tools serve one task ([D084](../north-star/decisions/D084-task-ladders.md)) |
 | `COR-644` | Live balance | A second paid service exposes a free balance endpoint |
 | `COR-645` | Pluggable key sources | Power users need `ncly auth` to read keys directly from a secret broker or password manager |
 
@@ -77,11 +77,11 @@ Each item below keeps its revisit conditions from the retired `docs/backlog/` fi
 - **`COR-104` (unprivileged scratch runs).** Revisit when a review stalls on a recursive delete or mounts a file system again, as in #425.
 - **`COR-104` (runner process lifetime).** Revisit on a new correction of exit, signal, drain, or cleanup (class K04).
 - **`XT-102` (Go port and Omarchy).** Port Python to Go if Python blocks a release. Run `transcript` on Omarchy (#23) when Pascal needs transcripts there.
-- **`XT-102` (summaries).** Add transcript summaries only for a concrete need with a proven tools-off path ([D028](../explanation/decisions/D028-outside-text.md)). Add structured JSON summaries when Pascal wants to search decisions or actions across summaries.
-- **`XT-102` (extras, live check, recovery).** Add inputs or browsers for a real need, and retire the old CLI only at parity. Add `--live` when Deepgram documents `GET /v1/auth/token` bills nothing. Add recovery if a lost final message strands a paid run ([D038](../explanation/decisions/D038-python-protocol.md)).
+- **`XT-102` (summaries).** Add transcript summaries only for a concrete need with a proven tools-off path ([D028](../north-star/decisions/D028-outside-text.md)). Add structured JSON summaries when Pascal wants to search decisions or actions across summaries.
+- **`XT-102` (extras, live check, recovery).** Add inputs or browsers for a real need, and retire the old CLI only at parity. Add `--live` when Deepgram documents `GET /v1/auth/token` bills nothing. Add recovery if a lost final message strands a paid run ([D038](../north-star/decisions/D038-python-protocol.md)).
 - **`XT-105` (`skill` pack, index, run).** Revisit `skill pack` when an app cannot read GitHub. Revisit `skill index` when the skills repo moves its tooling into Nicely, and `skill run` when agents struggle with script paths.
 - **`XT-105` (MCP server and skill keys).** Revisit SEP-2640 (#10) when a host Pascal uses supports it and cannot read disk skills. Revisit key checks in `nicely.toml` when a tap slice carries skills with prerequisite manifests.
-- **`XT-106` (`agent`).** Revisit extra adapters (Claude, Pi, Grok, OpenCode), named profiles, untrusted `--input`, or snapshots only for a demonstrated workflow Codex cannot serve. Tools-off consumers must prove the runtime disables tools ([D028](../explanation/decisions/D028-outside-text.md)), and a Codex API key maps the granted `openai` key to `CODEX_API_KEY` after reverifying that flag.
+- **`XT-106` (`agent`).** Revisit extra adapters (Claude, Pi, Grok, OpenCode), named profiles, untrusted `--input`, or snapshots only for a demonstrated workflow Codex cannot serve. Tools-off consumers must prove the runtime disables tools ([D028](../north-star/decisions/D028-outside-text.md)), and a Codex API key maps the granted `openai` key to `CODEX_API_KEY` after reverifying that flag.
 - **`XT-107` (`ncly-image-shrink`).** Later: HEIC input, batches and folders, and other image jobs such as crop or convert as named `image` providers.
 
 ## Shipped legacy items

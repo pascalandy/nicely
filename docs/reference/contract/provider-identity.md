@@ -1,6 +1,6 @@
 # Provider identity
 
-This part defines a provider's identity and command ownership, as [D064](../../explanation/decisions/D064-shared-domains.md) decides.
+This part defines a provider's identity and command ownership, as [D064](../../north-star/decisions/D064-shared-domains.md) decides.
 
 ## Identity and root
 
@@ -26,7 +26,7 @@ A later `video-subtitle` provider owns `ncly video subtitle ...` independently.
 A provider declares its root and only commands beneath that root.
 A named provider never declares the domain root.
 Every parent beneath its provider root is also declared.
-A provider adds commands and never replaces a command, under [principle 13](../../explanation/principles.md) and [D044](../../explanation/decisions/D044-additive-extensions.md).
+A provider adds commands and never replaces a command, under [principle 13](../../north-star/3-principles.md#13-providers-add-never-change) and [D044](../../north-star/decisions/D044-additive-extensions.md).
 
 ## Identity uses
 

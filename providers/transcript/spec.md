@@ -9,7 +9,7 @@ It follows the [contract](../../docs/reference/contract.md).
 The program comes from `authoring/andy/transcript/` in `pascalandy/skills` at `0c9c4a2`, as [The engine](spec/protocol.md#the-engine) and [Provenance](python/PROVENANCE.md) record.
 Copy only its YouTube transcription path; do not rewrite it in Go; [XT-102](../../docs/reference/ideas.md#deferred-work) keeps the Go port as a later idea.
 Other source features remain unexposed.
-Summary awaits a verified tools-off path under [D028](../../docs/explanation/decisions/D028-outside-text.md).
+Summary awaits a verified tools-off path under [D028](../../docs/north-star/decisions/D028-outside-text.md).
 It is parked in [XT-102](../../docs/reference/ideas.md#deferred-work), alongside
 [resume](../../docs/reference/ideas.md#core-ideas) and
 [transcript extras](../../docs/reference/ideas.md#deferred-work).

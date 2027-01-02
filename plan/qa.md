@@ -28,7 +28,7 @@ Verification skill: `verify-nicely`
 | NFR-04 | Zéro régression de contrat `--json`, sortie non ralentie par endpoint injoignable, p95 `log` mesuré, compatibilité macOS/Linux | [BC §4](00-business-case.md#4-exigences-non-fonctionnelles), SC1, SC5 |
 | NFR-05 | Compatibilité de schémas (`compat_test.go`), respect `just limits` et `just check`/`just signoff` sans jeton Cloudflare | [BC §4](00-business-case.md#4-exigences-non-fonctionnelles), SC4, SC6 |
 | FR-17 | Périmètre stable et registre typé | [W27B](waves/W27B-provider-distillation.md#exit-criteria), [COR-635](../docs/reference/ideas.md#core-ideas) |
-| FR-18 | Isolation des tentatives et permissions distinctes | [W27B](waves/W27B-provider-distillation.md#exit-criteria), [D081](../docs/explanation/decisions/D081-distillation-first-runs.md) |
+| FR-18 | Isolation des tentatives et permissions distinctes | [W27B](waves/W27B-provider-distillation.md#exit-criteria), [D081](../docs/north-star/decisions/D081-distillation-first-runs.md) |
 | FR-19 | Preuves d'exécution et revue indépendante sur la révision courante | [D007](decisions.md#d007-bound-the-review-of-one-distillation-attempt) |
 | FR-20 | Équivalence des deux entrées, reprise et changement de version | [W27B](waves/W27B-provider-distillation.md#exit-criteria), [COR-636](../docs/reference/ideas.md#core-ideas) |
 | NFR-06 | Autonomie et coût par tentative | [Banc d'essai](#provider-distillation) |

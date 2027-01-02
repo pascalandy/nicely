@@ -1,7 +1,7 @@
 # Formal models
 
 This part says how a repository checks its TLA+ models with TLC, and how `just check` reads their outcomes.
-[D068](../../explanation/decisions/D068-verification-map.md) puts these checks at level 2.
+[D068](../../north-star/decisions/D068-verification-map.md) puts these checks at level 2.
 Core owns the TLC runner, the package `sdk/verification`. Each repository owns its models, their mapping to its code, and their expected outcomes.
 
 ## The suite

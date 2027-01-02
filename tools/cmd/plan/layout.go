@@ -8,16 +8,15 @@ import (
 	"slices"
 )
 
-// formerDocs held the maintainer pages before D087 filed each page by type.
-const formerDocs = "docs/north-star"
+// D089 retires the explanation folder, including its decision files.
+const formerDocs = "docs/explanation"
 
 // redirectPages keep an old address that a released text links to.
 var redirectPages = []string{
 	"docs/installation.md",
-	"docs/north-star/decisions/D068-verification-map.md",
 }
 
-// checkLayout refuses a page at the root of docs/ or in formerDocs, other
+// checkLayout requires the project pages and refuses pages at the root of docs/ or in formerDocs, other
 // than the index and redirectPages.
 func checkLayout(root string) ([]string, error) {
 	if !fileExists(root, userDocsMap) {
@@ -40,6 +39,11 @@ func checkLayout(root string) ([]string, error) {
 		return nil, err
 	}
 	var problems []string
+	for _, rel := range []string{"docs/north-star/1-business-case.md", "docs/north-star/2-vision.md", "docs/north-star/3-principles.md", decisionDir + "/INDEX.md"} {
+		if info, err := os.Stat(filepath.Join(root, rel)); err != nil || !info.Mode().IsRegular() {
+			problems = append(problems, rel+": missing project page")
+		}
+	}
 	for _, p := range pages {
 		rel, err := filepath.Rel(root, p)
 		if err != nil {

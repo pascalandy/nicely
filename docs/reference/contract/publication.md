@@ -1,7 +1,7 @@
 # Publication declaration
 
 Declare each command that creates or replaces a user file in `spec.md`.
-It applies [Generic cases](generic-cases.md) to the publication of the output, as COR-104-T6 of [D068](../../explanation/decisions/D068-verification-map.md) decides.
+It applies [Generic cases](generic-cases.md) to the publication of the output, as COR-104-T6 of [D068](../../north-star/decisions/D068-verification-map.md) decides.
 The kit checks declarations and runs.
 
 ## The form

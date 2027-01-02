@@ -15,7 +15,7 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
 - Distillation
   - Id: `distill:Distillation`
   - Kind: aggregate
-  - Note: the `nicely-provider` skill performs it, as [D073](../../explanation/decisions/D073-providers-in-the-repository.md) decides
+  - Note: the `nicely-provider` skill performs it, as [D073](../../north-star/decisions/D073-providers-in-the-repository.md) decides
 - Error map
   - Id: `distill:ErrorMap`
   - Kind: value
@@ -35,7 +35,7 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
 - Ladder
   - Id: `distill:Ladder`
   - Kind: value
-  - Note: [D084](../../explanation/decisions/D084-task-ladders.md) sets its levels and how a command climbs them
+  - Note: [D084](../../north-star/decisions/D084-task-ladders.md) sets its levels and how a command climbs them
 - Job
   - Id: `distill:Job`
   - Kind: entity
@@ -64,11 +64,11 @@ This part of the [ontology](../02-ontology.md#distillation-distill) holds the cl
   - Kind: entity
   - Attributes: access `distill:access`
   - Values: open `distill:Open`, account `distill:Account`, paid `distill:Paid`
-  - Note: [D074](../../explanation/decisions/D074-distillation-scope.md) sets the kinds of tool
+  - Note: [D074](../../north-star/decisions/D074-distillation-scope.md) sets the kinds of tool
 - Tool graph
   - Id: `distill:ToolGraph`
   - Kind: aggregate
-  - Note: [D079](../../explanation/decisions/D079-tool-graph.md) sets its format
+  - Note: [D079](../../north-star/decisions/D079-tool-graph.md) sets its format
 - Verdict
   - Id: `distill:Verdict`
   - Kind: enum

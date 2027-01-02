@@ -16,6 +16,9 @@ func TestReaderVisibility(t *testing.T) {
 	markdowntest.Cases{
 		"links":   {Item: "[demo](demo.md)", Sees: func(s string) bool { return len(links(s)) > 0 }},
 		"anchors": {Item: "## Demo", Sees: func(s string) bool { return slices.Contains(anchors(save("heading.md", s)), "demo") }},
+		"decisionProblems": {Item: "## Context", Sees: func(s string) bool {
+			return !slices.Contains(decisionProblems("sample.md", "D001", s), "sample.md: missing ## Context")
+		}},
 		"extractSentences": {Item: strings.Repeat("word ", 26), Sees: func(s string) bool {
 			for _, sentence := range extractSentences("demo.md", []byte(s)) {
 				if sentence.words > 25 {

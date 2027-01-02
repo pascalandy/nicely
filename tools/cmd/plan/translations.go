@@ -18,7 +18,7 @@ import (
 const translationsDir = "docs/translations"
 
 // translatedPages are the English pages that each language translates.
-var translatedPages = []string{"README.md", "docs/explanation/how-nicely-works.md", "docs/how-to/installation.md", "docs/how-to/keys.md"}
+var translatedPages = []string{"README.md", "docs/reference/how-nicely-works.md", "docs/how-to/installation.md", "docs/how-to/keys.md"}
 
 // translationMark is the first line of a translation. It names the English
 // page and the digest of the text that the translation follows. The digest

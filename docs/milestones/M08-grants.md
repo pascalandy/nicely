@@ -9,7 +9,7 @@ A human grants the `deepgram` key to a test extension, which then receives it, w
 
 ## Scope
 
-Implement [Grants](../reference/contract/grants.md), the `grant` and `revoke` commands of [ncly auth](../reference/core-spec.md#ncly-auth), and the grant checks of [Required keys](../reference/core-spec.md#required-keys), as [D058](../explanation/decisions/D058-grants-by-path.md) decides. The extension host in `internal/cli` owns grants, as the [code map](../reference/architecture.md#code-map) says, and writes the grants file through the durable writes and the locks of `sdk/platform`. An extension learns which declared key it lacks from `NCLY_MISSING_KEYS`, and a Go extension through `Call.Key` of `sdk/extension`. The grant prompt is the confirmation of [M07](M07-forms.md), in the look that Pascal picked.
+Implement [Grants](../reference/contract/grants.md), the `grant` and `revoke` commands of [ncly auth](../reference/core-spec.md#ncly-auth), and the grant checks of [Required keys](../reference/core-spec.md#required-keys), as [D058](../north-star/decisions/D058-grants-by-path.md) decides. The extension host in `internal/cli` owns grants, as the [code map](../reference/architecture.md#code-map) says, and writes the grants file through the durable writes and the locks of `sdk/platform`. An extension learns which declared key it lacks from `NCLY_MISSING_KEYS`, and a Go extension through `Call.Key` of `sdk/extension`. The grant prompt is the confirmation of [M07](M07-forms.md), in the look that Pascal picked.
 
 The scenarios declare services in the manifests of shell fixtures and of the Go fixture `keyed`, which stays apart from the `hello` of M02 because verify-nicely installs `hello` in every run, and use the test keychain and the `pty` command of [M06](M06-auth.md). A fixture records a SHA-256 of each key that it receives, never the key, so no key appears on stdout or stderr.
 
@@ -25,7 +25,7 @@ The scenarios declare services in the manifests of shell fixtures and of the Go 
 
 ### M08-T1 Grant and revoke
 
-- **Read:** [Grants](../reference/contract/grants.md), [ncly auth](../reference/core-spec.md#ncly-auth), [Modes](../reference/contract/modes.md), [Global flags](../reference/contract/global-flags.md), [ncly completion](../reference/core-spec.md#ncly-completion), [D058](../explanation/decisions/D058-grants-by-path.md)
+- **Read:** [Grants](../reference/contract/grants.md), [ncly auth](../reference/core-spec.md#ncly-auth), [Modes](../reference/contract/modes.md), [Global flags](../reference/contract/global-flags.md), [ncly completion](../reference/core-spec.md#ncly-completion), [D058](../north-star/decisions/D058-grants-by-path.md)
 - **Proves:** `testdata/script/grant.txtar`, `testdata/script/auth_dry_run.txtar`, `testdata/script/completion.txtar`
 
 Add `auth grant` and `auth revoke` to core in `internal/cli`, with the grants file of [Grants](../reference/contract/grants.md). `grant` stores the path where discovery found the extension, so the file needs no new format when M08-T3 compares sources. Until then, a grant of a service to a domain that already holds one answers `unchanged`. Both declarations set `dry_run` in `modes`. Completion suggests the declared services after `grant` and `revoke`, as M06-T4 does for `login`, then the domains whose extension declares that service after `grant`, and the domains that hold a grant of it after `revoke`.

@@ -15,6 +15,7 @@ Which document should you read for your task?
 
 | Page | Answers |
 |---|---|
+| [How Nicely works](reference/how-nicely-works.md) | Why Nicely pairs a minimal core with external providers, shared contracts, and layered checks |
 | [Commands and skills](reference/commands.md) | Core commands, global flags, bundled skills, and cancellation limits |
 | [First-party providers](reference/providers.md) | Every provider in `providers/`, its required programs and keys, and its verification status |
 | [Deferred ideas](reference/ideas.md) | Deferred `6xx` ideas, parked providers, and revisit conditions outside active waves |
@@ -31,14 +32,14 @@ Maintainers and coding agents use these specifications as source truth:
 
 [AGENTS.md](../AGENTS.md) and [RULES.md](../RULES.md) hold the session entry point and the repository rules.
 
-## Explanation
+## Project direction
 
 | Page | Answers |
 |---|---|
-| [How Nicely works](explanation/how-nicely-works.md) | Why Nicely pairs a minimal core with external providers, shared contracts, and layered checks |
-| [Vision](explanation/vision.md) | What Nicely is, and the scope of the product |
-| [Principles](explanation/principles.md) | Which rules shape every design choice |
-| [Decisions](explanation/decisions/README.md) | Why each rule exists, with one record per decision |
+| [Business case](north-star/1-business-case.md) | Who needs Nicely, what it must do, and what remains outside its scope |
+| [Vision](north-star/2-vision.md) | What success looks like for people and agents |
+| [Principles](north-star/3-principles.md) | Which rules shape every design choice |
+| [Decisions](north-star/decisions/INDEX.md) | Why each rule exists, with one record per decision |
 
 ## Glossary
 
@@ -64,14 +65,15 @@ Each page has one type, and its folder shows that type. Choose the type by what 
 |---|---|
 | Learn by doing | `tutorial/` |
 | Complete a task | `how-to/` |
-| Look up a fact or a rule | `reference/` |
-| Understand why | `explanation/` |
+| Look up a fact, a rule, or how the system works | `reference/` |
+| Understand project goals, principles, and decisions | `north-star/` |
 
-- Name the file for its topic, without its type
+- Keep the numbered project pages above together. Name other pages for their topic, without their type
 - Link the page from the section of its type on this page, or from the parent page of its family
 - Create `tutorial/` with its first page
 - Keep this index as the only content page at the root of `docs/`
-- Put a decision in `explanation/decisions/`, a term in `glossary/`, and a UAT record in `qa/`
+- Put a decision in `north-star/decisions/`, a term in `glossary/`, and a UAT record in `qa/`
 - Put a [translated page](how-to/translations.md) in `translations/<language>/`, without a folder per type
 
-A short page stays at an old address only when a released text links there. [D087](explanation/decisions/D087-page-type-folders.md) records why.
+Keep a short page at an old address only when a release needs it. [D089](north-star/decisions/D089-project-direction.md) records the layout change.
+The [installation redirect](installation.md) keeps the address that released skills use.

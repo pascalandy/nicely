@@ -12,7 +12,7 @@ A Go test extension built only on the public `sdk/` packages answers exactly lik
 The SDK is the Go implementation of the contract between core and its extensions, as [SDK](../reference/contract/sdk.md) defines. Core uses it too, so there is one implementation of each shared layer.
 
 - Move the packages that extensions share from `internal/` to `sdk/`, under the names of the [code map](../reference/architecture.md#code-map): the contract, i18n, config, tui, the platform helpers, the program runner of M01, and the command line of `internal/cli`. Core imports them from there. The host, core's commands and catalog, and later the keychain stay in `internal/`
-- One entry point in `sdk/extension` serves both transports: a bundled extension runs as a child of the same `ncly` binary, as [D051](../explanation/decisions/D051-bundled-child-process.md) decides
+- One entry point in `sdk/extension` serves both transports: a bundled extension runs as a child of the same `ncly` binary, as [D051](../north-star/decisions/D051-bundled-child-process.md) decides
 - The SDK reads an extension's own codes from its manifest and its text from its catalogs, beside the SDK's catalog
 - A lint rule forbids `sdk/`, `extensions/`, and the fixture to import `internal/`, so a bundled extension can leave the binary without a rewrite
 - A first-party extension keeps everything it owns in `extensions/<name>/`: `manifest.toml`, `locales/`, `spec.md`, `skill/` with its `SKILL.md`, as [SDK](../reference/contract/sdk.md) defines, `testdata/script/`, and its code. Its first consumer is `skill` in [M04](M04-skill.md)

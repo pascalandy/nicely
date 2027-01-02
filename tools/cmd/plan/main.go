@@ -22,7 +22,7 @@ import (
 
 const (
 	milestoneDir = "docs/milestones"
-	decisionDir  = "docs/explanation/decisions"
+	decisionDir  = "docs/north-star/decisions"
 )
 
 var frozenMilestones = []string{
@@ -50,7 +50,7 @@ var plainForms = map[rune]string{
 }
 
 var (
-	decisionName = regexp.MustCompile(`^(D\d{3})-[a-z0-9-]+\.md$`)
+	decisionName = regexp.MustCompile(`^(D\d{3}|D[1-9]\d{3,})-[a-z0-9]+(-[a-z0-9]+)*\.md$`)
 	codeShape    = regexp.MustCompile(`^[A-Z][A-Z0-9_]*$`)
 	codeAfter    = regexp.MustCompile("\\b[Cc]ode `([^`]+)`")
 	envelope     = regexp.MustCompile(`"(?:errors|warnings)"\s*:\s*\\?\[`)

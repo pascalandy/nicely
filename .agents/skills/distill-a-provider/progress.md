@@ -89,7 +89,7 @@ The following per-call progress-row requirements apply only to legacy records:
 
 A job may serve a task that another distilled tool already serves, such as searching the web.
 The final message names that task.
-The task then needs one command and a ladder, as [D084](../../../docs/explanation/decisions/D084-task-ladders.md) decides.
+The task then needs one command and a ladder, as [D084](../../../docs/north-star/decisions/D084-task-ladders.md) decides.
 Still finish the provider of your tool, because each level of the ladder calls it. The ladder itself waits for [COR-643](../../../docs/reference/ideas.md#core-ideas).
 
 ## Statuses

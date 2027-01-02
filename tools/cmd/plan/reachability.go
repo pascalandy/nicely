@@ -27,11 +27,11 @@ func checkReachability(root string) ([]string, error) {
 		recursive bool
 		skipDirs  []string
 	}{
-		// The folders below these four have hubs of their own. checkLayout guards the root of docs/.
+		// The first three folders have separate hubs for subfolders. checkLayout guards the root of docs/.
 		{"tutorials", []string{"README.md", userDocsMap}, "docs/tutorial", false, nil},
 		{"how-to guides", []string{"README.md", userDocsMap}, "docs/how-to", false, nil},
 		{"reference docs", []string{"README.md", userDocsMap}, "docs/reference", false, nil},
-		{"explanation docs", []string{"README.md", userDocsMap}, "docs/explanation", false, nil},
+		{"project direction", []string{"README.md", userDocsMap}, "docs/north-star", true, nil},
 		{"contract docs", []string{"docs/reference/contract.md"}, "docs/reference/contract", true, nil},
 		{"verify features", []string{".agents/skills/verify-nicely/features/README.md"}, ".agents/skills/verify-nicely/features", true, nil},
 		{"transcript docs", []string{"providers/transcript/spec.md"}, "providers/transcript", true, []string{"testdata", "skill"}},

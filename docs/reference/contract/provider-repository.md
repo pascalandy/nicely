@@ -1,6 +1,6 @@
 # Provider repository
 
-This part says how the Git repository of a provider outside Nicely is laid out, created, and checked. The provider template creates it, as [D062](../../explanation/decisions/D062-copier-template.md) decides. [Release and install](providers.md#release-and-install) says how an author releases a version, and how a user installs and removes it.
+This part says how the Git repository of a provider outside Nicely is laid out, created, and checked. The provider template creates it, as [D062](../../north-star/decisions/D062-copier-template.md) decides. [Release and install](providers.md#release-and-install) says how an author releases a version, and how a user installs and removes it.
 
 [Version pins](provider-repository/versions.md) defines the repository's Go module and dependency pins.
 
@@ -41,7 +41,7 @@ The repository tests itself through the [test kit](test-kit.md). Its `justfile` 
 - `just check` runs every check: `go mod tidy -diff`, `gofmt`, `go vet`, the [analyzers](analyzers.md) of the pinned SDK, and `go test`, whose test kit installs the provider into scratch folders. With `verification/tlc.json`, it first reads the record of the [models](formal-models.md). It first prints how many rules of the rule index are `Prose only`
 - `just finish` is the exit of the loop of the skill, and `just check` stays green for an incomplete round. [Finish gate](finish-gate.md) lists what it checks
 - `just records` writes the views of the [build records](build-records.md#views): `## Intake` of `vision.md`, and `readiness.md`
-- `just signoff` runs `just finish` and `just check` on the committed SHA in isolation, then signs that SHA, as [Local checks](../../explanation/decisions/D016-local-ci.md) defines. After `just finish`, it runs the first failing run again, as [Finish gate](finish-gate.md#the-first-failing-run-again) says
+- `just signoff` runs `just finish` and `just check` on the committed SHA in isolation, then signs that SHA, as [Local checks](../../north-star/decisions/D016-local-ci.md) defines. After `just finish`, it runs the first failing run again, as [Finish gate](finish-gate.md#the-first-failing-run-again) says
 - `just verify-models [jar]` checks the TLA+ models with the pinned TLC, and writes their record, as [Formal models](formal-models.md) says
 - `just scenario <name>` runs the scenario `testdata/script/<name>.txtar` alone, and the test kit skips its coverage checks
 - `just release <tag> [fixture]` publishes the signed SHA and proves the README install, as [Release and install](providers.md#release-and-install) defines
