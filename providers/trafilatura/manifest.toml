@@ -1,4 +1,4 @@
-format_version = 1
+format_version = 2
 contract_version = 1
 domain = "trafilatura"
 
@@ -37,7 +37,7 @@ flags = [
   { name = "precision", summary = "trafilatura.precision" },
   { name = "recall", summary = "trafilatura.recall" },
 ]
-flag_groups = [{ flags = ["precision", "recall"], max = 1 }]
+flag_groups = [{ flags = ["precision", "recall"], max = 1, true_only = true }]
 
 [commands.result.schema]
 type = "object"
