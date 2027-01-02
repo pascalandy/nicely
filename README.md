@@ -80,14 +80,14 @@ Start with the [documentation map](docs/INDEX.md) or jump straight to a guide:
 - [Manage keys and grants](docs/how-to/keys.md): OS keychain, environment variables, and per-provider grants
 - [Commands and skills](docs/reference/commands.md): core commands, global flags, bundled skills, and cancellation
 - [First-party providers](docs/reference/providers.md): every in-repo provider and live discovery commands
-- [How Nicely works](docs/explanation/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
+- [How Nicely works](docs/reference/how-nicely-works.md): minimal core, two faces, provider template, and verification layers
 - [Add an official provider](docs/how-to/official-provider.md): propose or distill a new CLI or HTTP API provider
 
 ## Privacy
 
 Current builds send no telemetry.
 `ncly` contacts an external service only when a command you run requires it, such as Deepgram for `ncly transcript`.
-Decision [D085](docs/explanation/decisions/D085-logging-and-telemetry.md) plans local structured logging, and opt-out pseudonymous telemetry before v1.0.0.
+Decision [D085](docs/north-star/decisions/D085-logging-and-telemetry.md) plans local structured logging, and opt-out pseudonymous telemetry before v1.0.0.
 
 ## Contributing
 

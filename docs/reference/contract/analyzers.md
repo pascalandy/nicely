@@ -1,7 +1,7 @@
 # Analyzers
 
 This part says which Go analyzers the SDK holds, and how core and a provider repository run them.
-[D068](../../explanation/decisions/D068-verification-map.md) puts these checks at level 2, with core as their owner.
+[D068](../../north-star/decisions/D068-verification-map.md) puts these checks at level 2, with core as their owner.
 
 ## How they run
 

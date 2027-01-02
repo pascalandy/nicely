@@ -34,7 +34,7 @@ That graph has no cycle.
 This decision does not settle the design of the graph.
 [COR-632](../../reference/ideas.md#core-ideas) holds it: how a manifest names a dependency on another provider, the order of installs, and the full rule of current.
 
-Windows stays out of scope, as [vision.md](../vision.md) says.
+Windows stays out of scope, as [Vision](../2-vision.md) says.
 It waits until a first prerequisite slice passes on macOS and Linux.
 [XT-603](../../reference/ideas.md#provider-ideas) would be that slice.
 
@@ -42,7 +42,7 @@ It waits until a first prerequisite slice passes on macOS and Linux.
 On a new machine, that user says "use Nicely to convert a video".
 A hint that the agent only relays stops that user at the first missing program.
 
-**Revises.** [Principle 6](../principles.md) and [D011](D011-local-checks.md): doctor still installs nothing, and an agent may apply a fix with consent.
+**Revises.** [Principle 6](../3-principles.md) and [D011](D011-local-checks.md): doctor still installs nothing, and an agent may apply a fix with consent.
 [Output](../../reference/contract/output.md) and [Exit codes](../../reference/contract/exit-codes.md): after exit 78, an agent may run the `next` of `PREREQ_MISSING` that needs no sudo.
 
 **Rejected.** `ncly setup`, a verb that the end user would have to learn.

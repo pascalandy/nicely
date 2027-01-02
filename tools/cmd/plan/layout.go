@@ -8,13 +8,12 @@ import (
 	"slices"
 )
 
-// formerDocs held the maintainer pages before D087 filed each page by type.
-const formerDocs = "docs/north-star"
+// D089 retires the explanation folder, including its decision files.
+const formerDocs = "docs/explanation"
 
 // redirectPages keep an old address that a released text links to.
 var redirectPages = []string{
 	"docs/installation.md",
-	"docs/north-star/decisions/D068-verification-map.md",
 }
 
 // checkLayout refuses a page at the root of docs/ or in formerDocs, other

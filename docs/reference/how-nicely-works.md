@@ -15,7 +15,7 @@ Each one sits beside its manifest (`ncly-<slug>.toml`), its catalogs (`ncly-<slu
 Core discovers them in `~/.local/share/nicely/extensions/` and on `PATH`.
 Adding a new tool never edits core.
 Providers only add commands and never alter how core or another provider behaves.
-See [Architecture](../reference/architecture.md) for the full layer diagram and package map.
+See [Architecture](architecture.md) for the full layer diagram and package map.
 
 ## One implementation, two faces
 
@@ -29,10 +29,10 @@ Agents branch on exit codes, stable error codes, and `next` command arrays rathe
 ## Provider naming and shared domains
 
 Tool-named providers put the tool slug first, such as `ncly qpdf check` or `ncly ffmpeg convert`.
-See [D071](decisions/D071-tool-named-providers.md) for the rationale behind tool-named official providers.
+See [D071](../north-star/decisions/D071-tool-named-providers.md) for the rationale behind tool-named official providers.
 Standalone providers can also share a domain root with a named slug, such as `video convert` (`ncly-video-convert`) and `video subtitle` (`ncly-video-subtitle`).
 Shared-domain providers still isolate config tables, doctor components, skills, and key grants by their own slug.
-When several distilled tools serve one task, [D084](decisions/D084-task-ladders.md) plans a task ladder in a provider rather than ranking tools in the [tool graph](../tool-graph/README.md).
+When several distilled tools serve one task, [D084](../north-star/decisions/D084-task-ladders.md) plans a task ladder in a provider rather than ranking tools in the [tool graph](../tool-graph/README.md).
 
 ## Provider template and verification
 
@@ -41,9 +41,9 @@ Those repositories share the same Go SDK test kit (`sdk/providertest`), Go analy
 
 Three mechanisms keep providers truthful across builds:
 
-- **Dry-run and publication checks.** The test kit runs manifest examples in [owned runs](../reference/contract/owned-runs.md) isolated from caller environment variables. It verifies that dry runs predict real effects and that declared error codes match manifest scopes. See [Test kit](../reference/contract/test-kit.md) and [Acceptance cases](../reference/contract/acceptance-cases.md).
-- **Typed finish gate.** Standalone providers record intake and independent reviews in `intake.toml` and `review.toml`. `just finish` rejects open findings or drifted views, and `just update VERSION` updates older repositories cleanly. See [Finish gate](../reference/contract/finish-gate.md) and [Provider repository](../reference/contract/provider-repository.md).
-- **Formal models and analyzers.** `just lint` runs custom `nicelyvet` analyzers such as `sharedstream` and `callerenv`. `just verify-models` checks TLA+ models in `verification/tlc.json` with a SHA-256-verified TLC binary, while `just check` reads their committed record offline. See [Analyzers](../reference/contract/analyzers.md) and [Formal models](../reference/contract/formal-models.md).
+- **Dry-run and publication checks.** The test kit runs manifest examples in [owned runs](contract/owned-runs.md) isolated from caller environment variables. It verifies that dry runs predict real effects and that declared error codes match manifest scopes. See [Test kit](contract/test-kit.md) and [Acceptance cases](contract/acceptance-cases.md).
+- **Typed finish gate.** Standalone providers record intake and independent reviews in `intake.toml` and `review.toml`. `just finish` rejects open findings or drifted views, and `just update VERSION` updates older repositories cleanly. See [Finish gate](contract/finish-gate.md) and [Provider repository](contract/provider-repository.md).
+- **Formal models and analyzers.** `just lint` runs custom `nicelyvet` analyzers such as `sharedstream` and `callerenv`. `just verify-models` checks TLA+ models in `verification/tlc.json` with a SHA-256-verified TLC binary, while `just check` reads their committed record offline. See [Analyzers](contract/analyzers.md) and [Formal models](contract/formal-models.md).
 
 Official providers inside `providers/` follow the distillation steps in [Add an official provider](../how-to/official-provider.md).
-Active roadmap work lives in the [rolling-wave plan](../../plan/01-project.md); deferred ideas live in [Deferred ideas](../reference/ideas.md).
+Active roadmap work lives in the [rolling-wave plan](../../plan/01-project.md); deferred ideas live in [Deferred ideas](ideas.md).

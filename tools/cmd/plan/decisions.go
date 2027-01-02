@@ -8,17 +8,17 @@ import (
 )
 
 // checkDecisions reports a decision file whose name, title, or number breaks
-// the rules of decisions/README.md, or that has no row in that index.
+// the rules of decisions/INDEX.md, or that has no row in that index.
 func checkDecisions(root string) []string {
 	entries, err := os.ReadDir(filepath.Join(root, decisionDir))
 	if err != nil {
 		return nil
 	}
-	index, _ := os.ReadFile(filepath.Join(root, decisionDir, "README.md"))
+	index, _ := os.ReadFile(filepath.Join(root, decisionDir, "INDEX.md"))
 	var problems []string
 	seen := map[string]string{}
 	for _, e := range entries {
-		if e.IsDir() || e.Name() == "README.md" {
+		if e.IsDir() || e.Name() == "INDEX.md" {
 			continue
 		}
 		where := decisionDir + "/" + e.Name()
@@ -41,7 +41,7 @@ func checkDecisions(root string) []string {
 			problems = append(problems, fmt.Sprintf("%s:1: the first line must be \"# %s <title>\"", where, id))
 		}
 		if !strings.Contains(string(index), "]("+e.Name()+")") {
-			problems = append(problems, fmt.Sprintf("%s: the decision needs a row in %s/README.md", where, decisionDir))
+			problems = append(problems, fmt.Sprintf("%s: the decision needs a row in %s/INDEX.md", where, decisionDir))
 		}
 	}
 	return problems

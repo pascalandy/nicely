@@ -20,7 +20,7 @@ This part of the [core rule index](README.md) holds the rules of the [tool graph
 [records]: ../contract/distillation-records.md#offline-validation
 [record-check]: ../../../tools/cmd/distill/check.go
 [record-test]: ../../../tools/cmd/distill/check_test.go
-[d079]: ../../explanation/decisions/D079-tool-graph.md
+[d079]: ../../north-star/decisions/D079-tool-graph.md
 [graph]: ../../../tools/cmd/toolgraph/graph.go
 [graph-test]: ../../../tools/cmd/toolgraph/graph_test.go
 [limits]: ../../../tools/cmd/plan/limits.go

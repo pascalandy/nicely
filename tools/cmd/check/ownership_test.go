@@ -19,6 +19,7 @@ func TestDocumentationUnionAndScope(t *testing.T) {
 		{name: "pure qpdf leaf", leaf: true},
 		{name: "qpdf test only", testOnly: true},
 		{name: "docs", paths: []string{"docs/reference/ideas.md"}},
+		{name: "project direction", paths: []string{"docs/north-star/2-vision.md", "docs/north-star/decisions/INDEX.md", "docs/reference/how-nicely-works.md"}},
 		{name: "plan Markdown", paths: []string{"plan/01-project.md"}},
 		{name: "plan JSON", paths: []string{"plan/waves/graph.json"}},
 		{name: "README", paths: []string{"README.md"}},

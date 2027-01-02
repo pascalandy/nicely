@@ -4,7 +4,7 @@ How do you distill a tool as an official Nicely provider?
 
 An official provider gives `ncly` the commands of one tool, such as a CLI or an HTTP API.
 It lives in `providers/<name>/` of this repository, builds with `just install`, and serves every user.
-[D083](../explanation/decisions/D083-official-and-custom-providers.md) separates it from a custom provider, which only its user keeps.
+[D083](../north-star/decisions/D083-official-and-custom-providers.md) separates it from a custom provider, which only its user keeps.
 
 ## The prompt
 

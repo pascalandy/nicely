@@ -1,4 +1,4 @@
-# The provider template, as D062 in docs/explanation/decisions/ decides. Each
+# The provider template, as D062 in docs/north-star/decisions/ decides. Each
 # Nicely tag is a template version, and
 # docs/reference/contract/provider-repository.md holds the layout that it renders.
 # An agent creates a repository without prompts, with the Copier that the

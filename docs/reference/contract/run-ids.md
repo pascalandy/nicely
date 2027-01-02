@@ -1,6 +1,6 @@
 # Run IDs
 
-A recorded command accepts `--run-id <id>`, so that its caller knows the run's ID before the run starts, as [D052](../../explanation/decisions/D052-caller-run-ids.md) decides. Without it, the SDK generates one. An ID holds 1 to 64 lowercase letters, digits, and hyphens, and starts with a letter or a digit. Any other value is `USAGE_INVALID`.
+A recorded command accepts `--run-id <id>`, so that its caller knows the run's ID before the run starts, as [D052](../../north-star/decisions/D052-caller-run-ids.md) decides. Without it, the SDK generates one. An ID holds 1 to 64 lowercase letters, digits, and hyphens, and starts with a letter or a digit. Any other value is `USAGE_INVALID`.
 
 A call takes the run lock of its ID before it reads the record, as [Record format](record-format.md) defines. When another process still holds the run after that short wait, the call exits 75 with `TEMPORARY` and a `run view` hint, and starts nothing. Otherwise it decides on a read of the record made while it holds the lock. A call whose ID no record holds starts a new run under that ID. A call whose ID a record holds starts no new run. Before any effect, it takes the first case that applies:
 

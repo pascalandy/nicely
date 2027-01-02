@@ -2,7 +2,7 @@
 
 Status: done
 Version: v0.23.0
-Retired: 2026-12-05 by [D071](../explanation/decisions/D071-tool-named-providers.md), which names each provider after its tool. The code keeps shared domains until the contract change.
+Retired: 2026-12-05 by [D071](../north-star/decisions/D071-tool-named-providers.md), which names each provider after its tool. The code keeps shared domains until the contract change.
 
 ## Demo
 
@@ -10,7 +10,7 @@ Retired: 2026-12-05 by [D071](../explanation/decisions/D071-tool-named-providers
 
 ## Scope
 
-[D064](../explanation/decisions/D064-shared-domains.md) records Pascal's decision of 2026-10-24.
+[D064](../north-star/decisions/D064-shared-domains.md) records Pascal's decision of 2026-10-24.
 [Extension identity](../reference/contract/provider-identity.md) owns identity and command ownership.
 Whole-domain extensions retain their behavior.
 This milestone adds no video implementation and no install-time extension offer.
@@ -19,7 +19,7 @@ The host must run named extensions before it can keep sibling extensions apart.
 The test kit then tests a named extension through its pinned host.
 The template then uses that test kit.
 Each card delivers one capability in one pull request, using the [code map](../reference/architecture.md#code-map).
-M21 Docs hub and M22 Canadian French become M24 and M25 under [D042](../explanation/decisions/D042-milestones-and-cards.md).
+M21 Docs hub and M22 Canadian French become M24 and M25 under [D042](../north-star/decisions/D042-milestones-and-cards.md).
 Neither milestone has a done card.
 
 ## Cards
@@ -82,7 +82,7 @@ The kit imports only public SDK packages and reaches the host through go tool nc
 
 ### M23-T4 Create named extensions from the template
 
-- **Read:** [Extension repository](../reference/contract/providers.md#provider-repository), [Extension identity](../reference/contract/provider-identity.md), [Test kit](../reference/contract/test-kit.md), [D062](../explanation/decisions/D062-copier-template.md), [ncly skill](../../providers/skill/spec.md#ncly-skill)
+- **Read:** [Extension repository](../reference/contract/providers.md#provider-repository), [Extension identity](../reference/contract/provider-identity.md), [Test kit](../reference/contract/test-kit.md), [D062](../north-star/decisions/D062-copier-template.md), [ncly skill](../../providers/skill/spec.md#ncly-skill)
 - **Proves:** `copier.yml`, `template/`, `scripts/template-test.sh`, `extensions/skill/testdata/script/skill_nicely.txtar`. A named render and a whole-domain render pass their checks and scratch install
 
 Add the optional name input to Copier and carry the slug through the generated repository.

@@ -1,7 +1,7 @@
 # Publication helpers
 
 This part says what the scenario commands `keeps`, `holds`, and `without` check, and how the guard of the kit runs their calls.
-They prove the publication that [Publication declaration](publication.md) declares, as COR-104-T7 of [D068](../../explanation/decisions/D068-verification-map.md) decides.
+They prove the publication that [Publication declaration](publication.md) declares, as COR-104-T7 of [D068](../../north-star/decisions/D068-verification-map.md) decides.
 The provider keeps its publication code. These commands only observe it.
 
 ## The guard

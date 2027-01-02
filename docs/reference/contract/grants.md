@@ -1,6 +1,6 @@
 # Grants
 
-A key reaches a provider only after a human grants that key to that provider in a terminal, through [ncly auth](../core-spec.md#ncly-auth) `grant`. [D030](../../explanation/decisions/D030-trusted-extensions.md) and [D058](../../explanation/decisions/D058-grants-by-path.md) decide this. `--force` never grants a key. Grants are consent and protection against accidental leaks, not isolation.
+A key reaches a provider only after a human grants that key to that provider in a terminal, through [ncly auth](../core-spec.md#ncly-auth) `grant`. [D030](../../north-star/decisions/D030-trusted-extensions.md) and [D058](../../north-star/decisions/D058-grants-by-path.md) decide this. `--force` never grants a key. Grants are consent and protection against accidental leaks, not isolation.
 
 A grant binds a service to a provider's slug and source. The source of an external provider is the absolute path where [Discovery](discovery.md) found its executable, without resolving a link. It is the `path` that [ncly doctor](../core-spec.md#ncly-doctor) reports, and `null` for a bundled provider. A provider from another source inherits no grant through its name, such as another `ncly-transcript` earlier in `PATH`. A new version at the same path keeps its grants, and a key that it declares for the first time reaches it only after a human grants it.
 

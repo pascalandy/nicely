@@ -14,7 +14,7 @@
   - Id: `core:BundledProvider`
   - Kind: entity
   - Sub of: `core:Provider`
-  - Note: core still starts it as a child process, as [D051](../explanation/decisions/D051-bundled-child-process.md) decides
+  - Note: core still starts it as a child process, as [D051](../north-star/decisions/D051-bundled-child-process.md) decides
 - Check
   - Id: `core:Check`
   - Kind: value
@@ -67,7 +67,7 @@
   - Id: `core:KeySource`
   - Kind: enum
   - Values: env `core:EnvSource`, keychain `core:KeychainSource`
-  - Note: [D010](../explanation/decisions/D010-keychain-or-environment.md) reads `env` before `keychain`
+  - Note: [D010](../north-star/decisions/D010-keychain-or-environment.md) reads `env` before `keychain`
 - Manifest
   - Id: `core:Manifest`
   - Kind: value

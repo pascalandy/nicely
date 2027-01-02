@@ -1,7 +1,7 @@
-<!-- sha256:87574bda5fee2327629bf6954e4ead5e2dd1c5fdaa99588a99e350218703d58f of docs/explanation/how-nicely-works.md -->
+<!-- sha256:424c3aeac7ce8f7306a6571ef848ed74ef9b1711ffb41f8d5f3c8997831ffb4a of docs/reference/how-nicely-works.md -->
 # Cómo funciona Nicely
 
-[English](../../explanation/how-nicely-works.md) · [Français (Canada)](../fr-CA/comment-fonctionne-nicely.md) · **Español**
+[English](../../reference/how-nicely-works.md) · [Français (Canada)](../fr-CA/comment-fonctionne-nicely.md) · **Español**
 
 ¿Por qué Nicely combina un core pequeño, proveedores externos, un contrato común y varios niveles de verificación?
 
@@ -32,10 +32,10 @@ Los agentes se guían por los códigos de salida, los códigos de error estables
 ## Nombres de proveedores y dominios compartidos
 
 Un proveedor con el nombre de una herramienta pone ese nombre primero, como `ncly qpdf check` o `ncly ffmpeg convert`.
-La decisión [D071](../../explanation/decisions/D071-tool-named-providers.md) explica este criterio para los proveedores oficiales.
+La decisión [D071](../../north-star/decisions/D071-tool-named-providers.md) explica este criterio para los proveedores oficiales.
 Los proveedores independientes también pueden compartir un dominio, cada uno con su propio slug. Por ejemplo, `video convert` viene de `ncly-video-convert`, y `video subtitle` viene de `ncly-video-subtitle`.
 Aun así, cada uno aísla sus tablas de configuración, sus componentes de doctor, sus skills y sus accesos a claves bajo su propio slug.
-Cuando varias herramientas destiladas sirven para la misma tarea, [D084](../../explanation/decisions/D084-task-ladders.md) prevé una cadena de respaldo en un proveedor. El [grafo de herramientas](../../tool-graph/README.md) no ordena las herramientas por preferencia.
+Cuando varias herramientas destiladas sirven para la misma tarea, [D084](../../north-star/decisions/D084-task-ladders.md) prevé una cadena de respaldo en un proveedor. El [grafo de herramientas](../../tool-graph/README.md) no ordena las herramientas por preferencia.
 
 ## Plantilla de proveedor y verificación
 

@@ -1,6 +1,6 @@
 # D087 File each doc page in the folder of its type
 
-Decided 2026-12-24 by Pascal. `docs/` holds one folder per page type: `tutorial/`, `how-to/`, `reference/`, and `explanation/`.
+Decided 2026-12-24 by Pascal. `docs/` holds one folder per page type: `tutorial/`, `how-to/`, `reference/`, and `north-star/`.
 [Place a page](../../INDEX.md#place-a-page) holds the full rule.
 These folders replace `docs/north-star/` and the loose pages at the root of `docs/`.
 The rule of [D025](D025-docs-layout.md) stays: each question and each decision keeps its own file.

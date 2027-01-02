@@ -4,7 +4,7 @@ Within a contract version, command names, flags, error codes, exit codes, and th
 
 - Readers ignore unknown optional object fields. Adding an optional field must preserve the behavior of an existing consumer
 - Enums are closed unless their definition explicitly permits new values and specifies how readers handle an unknown value
-- A breaking change needs a new contract version, a [decision](../../explanation/decisions/README.md), and a documented migration or continued support for the old contract before release. A decision alone does not make a change compatible
+- A breaking change needs a new contract version, a [decision](../../north-star/decisions/INDEX.md), and a documented migration or continued support for the old contract before release. A decision alone does not make a change compatible
 - Internal Go/Python messages, provider manifests, and stored run records declare their own format versions. Readers reject unsupported versions before work instead of interpreting them as a known format
 
 `NCLY_VERSION` remains the software release version. `NCLY_CONTRACT_VERSION` carries the public contract version to child programs. A command or mode appears in discovery only when the installed version supports it.

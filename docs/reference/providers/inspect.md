@@ -24,4 +24,4 @@ Browse candidate tools and verified install chains in the [tool graph](../../too
 External providers can also live in their own repositories created from this repository's Copier template.
 Examples include `ncly-video-convert` and `ncly-image-shrink`.
 Named providers share a domain root such as `video convert` while keeping independent slugs for config, doctor checks, and grants.
-See [How Nicely works](../../explanation/how-nicely-works.md#provider-template-and-verification) and `ncly skill view nicely-providers` to install or build them.
+See [How Nicely works](../../reference/how-nicely-works.md#provider-template-and-verification) and `ncly skill view nicely-providers` to install or build them.

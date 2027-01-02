@@ -1,7 +1,7 @@
 # Observability
 
 This part defines the privacy boundaries, collapse placeholders, and operational invariants for Nicely's local log and outbound telemetry channels.
-[D085](../../explanation/decisions/D085-logging-and-telemetry.md) records the design decision and the rollout plan.
+[D085](../../north-star/decisions/D085-logging-and-telemetry.md) records the design decision and the rollout plan.
 
 ## Channels
 

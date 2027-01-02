@@ -1,7 +1,7 @@
 # D088 Let trash-cli move a user file to the trash itself
 
 Decided 2026-12-25 by Pascal, in these words: « trash-cli ; oui, livrer avec une exception écrite à la règle de la corbeille (85 %) ».
-Principle 4 of [principles.md](../principles.md) sends the first deleted user file to the OS trash through the SDK.
+Principle 4 of [Principles](../3-principles.md) sends the first deleted user file to the OS trash through the SDK.
 `ncly trashcli put` is an exception to that sentence. It calls `trash-put` of trash-cli, because the SDK has no trash yet.
 
 - The exception covers the provider `trashcli` and its command `put` only

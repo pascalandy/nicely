@@ -40,7 +40,7 @@ Le cœur continue de découvrir les providers, de distribuer les appels et de v�
 
 La distillation appartient à l'outillage du dépôt. Son registre décrit le travail de l'auteur. Le journal d'une commande dans `sdk/record` décrit l'exécution d'un utilisateur. Aucun état de construction ne doit modifier le contrat public de `ncly`.
 
-Les [modèles de revue](../verification/review/README.md) et de [terminaison du template](../verification/finish/README.md) protègent leurs propres règles. La nouvelle table de transitions couvre les providers officiels. Elle réutilise les contrôles communs du kit selon [D067](../docs/explanation/decisions/D067-share-verification-rules.md).
+Les [modèles de revue](../verification/review/README.md) et de [terminaison du template](../verification/finish/README.md) protègent leurs propres règles. La nouvelle table de transitions couvre les providers officiels. Elle réutilise les contrôles communs du kit selon [D067](../docs/north-star/decisions/D067-share-verification-rules.md).
 
 La première livraison vise les providers Go de CLI. Elle préserve les parcours HTTP et GraphQL existants. Elle laisse le pilote TypeScript, les providers personnalisés, le remplacement du template et la distribution binaire à leurs chantiers respectifs.
 

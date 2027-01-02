@@ -15,8 +15,8 @@ Core finds executables named `ncly-<domain>`, reads their manifests and catalogs
 - Core validates an extension's call from its manifest, as it does for its own commands, then passes the canonical arguments of [Dispatch](../reference/contract/dispatch.md)
 - The explicit `reservedNames` of `internal/cli/root.go` stays, because it also reserves names whose command arrives later, and a test keeps it equal to the core and bundled rows of the [domain table](../reference/architecture.md#domains-and-commands), plus `help`, `version`, and `config`
 - An extension receives the environment that [Programs that ncly runs](../reference/contract/programs-that-ncly-runs.md) defines. No key reaches it until grants arrive in [M08](M08-grants.md)
-- `--json` selects non-interactive mode, as [D046](../explanation/decisions/D046-machine-output-never-asks.md) decides, so core holds an extension's stdout without changing its mode
-- The program runner arrives in `internal/runner/` and the process tree helpers in `internal/platform/`, which [M02](M02-sdk.md) moves to `sdk/`. An extension stays in the process group of `ncly`, as [D047](../explanation/decisions/D047-terminal-process-group.md) decides
+- `--json` selects non-interactive mode, as [D046](../north-star/decisions/D046-machine-output-never-asks.md) decides, so core holds an extension's stdout without changing its mode
+- The program runner arrives in `internal/runner/` and the process tree helpers in `internal/platform/`, which [M02](M02-sdk.md) moves to `sdk/`. An extension stays in the process group of `ncly`, as [D047](../north-star/decisions/D047-terminal-process-group.md) decides
 - The cancellation scenarios run on macOS and Linux, so their fixtures use no `setsid`, which macOS lacks, and no `set -m`, which dash 0.5.12, the `sh` of Ubuntu 24.04, refuses without a terminal. Only the subreaper scenario is Linux only, and the test binary shortens the 15 seconds of cleanup
 
 ## Cards
@@ -53,7 +53,7 @@ The second scenario covers the text. `ncly --help` lists extensions in their own
 - `NCLY_LANG` holds `fr-CA` for `LANG=fr_CA.UTF-8`, and `en` for `LANG=C`. `NCLY_BIN` holds the path of the running `ncly`, `NCLY_VERSION` and `NCLY_CONTRACT_VERSION` are set, and every `*_API_KEY` variable is gone
 - A config file with a syntax error does not stop the fixture
 - Without `--json`, the fixture's text reaches the caller unchanged with its exit code, and an exit code outside [Exit codes](../reference/contract/exit-codes.md) becomes `RUNTIME` with exit 1
-- Under the pseudo-terminal of `ttyin -stdin`, the fixture compares `ps -o pgid=` with `ps -o tpgid=` for its own process, finds that it belongs to the terminal's foreground group, and reads a line from the terminal, as [D047](../explanation/decisions/D047-terminal-process-group.md) requires
+- Under the pseudo-terminal of `ttyin -stdin`, the fixture compares `ps -o pgid=` with `ps -o tpgid=` for its own process, finds that it belongs to the terminal's foreground group, and reads a line from the terminal, as [D047](../north-star/decisions/D047-terminal-process-group.md) requires
 
 `internal/cli/spec_test.go` keeps `reservedNames` equal to the domain table.
 

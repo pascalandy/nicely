@@ -15,7 +15,7 @@ Keep mockups and receipts outside the repository because receipts name private h
 
 ## Keep the docs a tower
 
-Follow the owners in [Find what you need](../../AGENTS.md#find-what-you-need). [D025](../explanation/decisions/D025-docs-layout.md) records the rationale.
+Follow the owners in [Find what you need](../../AGENTS.md#find-what-you-need). [D025](../north-star/decisions/D025-docs-layout.md) records the rationale.
 
 - Put each page in the folder of its type, as [Place a page](../INDEX.md#place-a-page) says
 - State each file's one question in its opening
@@ -36,7 +36,7 @@ Use ASD-STE100 Issue 9 writing practices for English prose. Procedures use imper
 
 ## Follow serious CLIs where the specs are silent
 
-Where the specs are silent on CLI design, follow what serious CLIs agree on, such as `gh`, `kubectl`, Terraform, Docker, and cargo, and the guidelines of clig.dev. The `coding-standard` skill condenses clig.dev. When the choice becomes a rule, record the comparison in a new decision in [decisions/](../explanation/decisions/README.md).
+Where the specs are silent on CLI design, follow what serious CLIs agree on, such as `gh`, `kubectl`, Terraform, Docker, and cargo, and the guidelines of clig.dev. The `coding-standard` skill condenses clig.dev. When the choice becomes a rule, record the comparison in a new decision in [decisions/](../north-star/decisions/INDEX.md).
 
 ## Use uv for Python
 
@@ -90,5 +90,5 @@ Create a separate GitHub issue for each UAT. Keep its task and procedure there, 
 
 When your merge makes an item Shipped, or fixes a behavior of the latest release, run the release cycle.
 Do not wait for a request or an acceptance from Pascal.
-Use [D043](../explanation/decisions/D043-milestone-versions.md) for the triggers and [D065](../explanation/decisions/D065-backlog-items.md) for version numbering.
+Use [D043](../north-star/decisions/D043-milestone-versions.md) for the triggers and [D065](../north-star/decisions/D065-backlog-items.md) for version numbering.
 Use [release-nicely](../../.agents/skills/release-nicely/SKILL.md) for the full procedure.

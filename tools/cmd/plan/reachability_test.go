@@ -23,7 +23,7 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 		}
 	})
 
-	for _, folder := range []string{"tutorial", "how-to", "reference", "explanation"} {
+	for _, folder := range []string{"tutorial", "how-to", "reference", "north-star"} {
 		t.Run("orphaned "+folder+" page fails", func(t *testing.T) {
 			root := repository(t)
 			write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
@@ -86,8 +86,8 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 func TestCheckStartupBudgetAndAudit(t *testing.T) {
 	root := repository(t)
 	write(t, filepath.Join(root, "RULES.md"), "# Rules\n")
-	write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n\n| Question | File | Read when |\n|---|---|---|\n| Vision | [vision](docs/vision.md) | Every session |\n")
-	write(t, filepath.Join(root, "docs", "vision.md"), strings.Repeat("word ", 7000)+"\n")
+	write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n\n| Question | File | Read when |\n|---|---|---|\n| Vision | [vision](docs/north-star/2-vision.md) | Every session |\n")
+	write(t, filepath.Join(root, "docs", "north-star", "2-vision.md"), strings.Repeat("word ", 7000)+"\n")
 
 	var out strings.Builder
 	if err := run([]string{"check", root}, &out); err == nil {
@@ -105,7 +105,7 @@ func TestCheckStartupBudgetAndAudit(t *testing.T) {
 		t.Errorf("audit lacked FAIL:\n%s", out.String())
 	}
 
-	write(t, filepath.Join(root, "docs", "vision.md"), "# Vision\n")
+	write(t, filepath.Join(root, "docs", "north-star", "2-vision.md"), "# Vision\n")
 	write(t, filepath.Join(root, "template", "broken.md.jinja"), "See [gone](missing.md).\n")
 	out.Reset()
 	if err := run([]string{"audit", root}, &out); err == nil {

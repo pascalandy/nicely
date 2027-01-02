@@ -18,7 +18,7 @@ Nicely adds two decoupled observability channels without adding any external Go 
 
 ## State deletion outside COR-629
 
-Nicely-authored internal state under `$XDG_STATE_HOME/nicely/{logs,telemetry}` is not a user file under [principles.md](../principles.md) or [COR-629](../../reference/ideas.md#core-ideas).
+Nicely-authored internal state under `$XDG_STATE_HOME/nicely/{logs,telemetry}` is not a user file under [Principles](../3-principles.md) or [COR-629](../../reference/ideas.md#core-ideas).
 Therefore `ncly log clear` and `ncly telemetry reset-id` unlink those state files directly.
 Both commands still require `--dry-run` support and either `--force` or `[y/N]` terminal confirmation.
 
@@ -32,8 +32,8 @@ On 2026-12-18, the legacy 62-file `docs/backlog/` folder and `just next` were re
 
 ## Revises
 
-- [D014](D014-public-from-day-one.md), [README.md](../../../README.md), and [vision.md](../vision.md): Nicely adds opt-out pseudonymous product telemetry before v1.0.0, with transparent user controls and public Worker source.
-- [vision.md](../vision.md) and [Programs that ncly runs](../../reference/contract/programs-that-ncly-runs.md): core may spawn one bounded, short-lived opportunistic flusher (`ncly-telemetry-flush`, max 4 s). It is never a daemon or scheduler.
+- [D014](D014-public-from-day-one.md), [README.md](../../../README.md), and [Vision](../2-vision.md): Nicely adds opt-out pseudonymous product telemetry before v1.0.0, with transparent user controls and public Worker source.
+- [Vision](../2-vision.md) and [Programs that ncly runs](../../reference/contract/programs-that-ncly-runs.md): core may spawn one bounded, short-lived opportunistic flusher (`ncly-telemetry-flush`, max 4 s). It is never a daemon or scheduler.
 - [Global flags](../../reference/contract/global-flags.md): `--dry-run` changes no user file, config, key, grant, or persistent run record. Observability state under `$XDG_STATE_HOME/nicely/{logs,telemetry}` is exempt when enabled.
 - [D065](D065-backlog-items.md): converges active planning into `plan/` Rolling Wave Planning and retires GitHub milestones. Deferred ideas live in [docs/reference/ideas.md](../../reference/ideas.md).
 

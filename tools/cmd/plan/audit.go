@@ -88,7 +88,7 @@ func runAudit(args []string, out io.Writer) error {
 }
 
 func inventoryZones(root string) ([]zoneStats, zoneStats, error) {
-	order := []string{"root", "docs", "tutorial", "how-to", "reference", "explanation", "glossary", "tool-graph", "qa", "providers", "repo-skills", "plan", "milestones", "archived", "template", "other"}
+	order := []string{"root", "docs", "tutorial", "how-to", "reference", "north-star", "glossary", "tool-graph", "qa", "providers", "repo-skills", "plan", "milestones", "archived", "template", "other"}
 	byZone := map[string]*zoneStats{}
 	for _, name := range order {
 		byZone[name] = &zoneStats{name: name}
@@ -150,8 +150,8 @@ func classifyZone(rel string) string {
 		return "how-to"
 	case strings.HasPrefix(rel, "docs/reference/"):
 		return "reference"
-	case strings.HasPrefix(rel, "docs/explanation/"):
-		return "explanation"
+	case strings.HasPrefix(rel, "docs/north-star/"):
+		return "north-star"
 	case strings.HasPrefix(rel, "docs/glossary/"):
 		return "glossary"
 	case strings.HasPrefix(rel, "docs/milestones/"):

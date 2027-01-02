@@ -1,6 +1,6 @@
 # Completion values
 
-Completion reads every manifest, as [Discovery](discovery.md) says, so it offers a provider's commands and flags without starting it. A value that only a provider knows, such as a skill name, comes from a list command, as [D055](../../explanation/decisions/D055-completion-values-from-a-list-command.md) decides. The argument's or the flag's `values_from` names that command. It is a list command of the same provider or of another installed one, such as `skill list` for `skill view`'s name argument.
+Completion reads every manifest, as [Discovery](discovery.md) says, so it offers a provider's commands and flags without starting it. A value that only a provider knows, such as a skill name, comes from a list command, as [D055](../../north-star/decisions/D055-completion-values-from-a-list-command.md) decides. The argument's or the flag's `values_from` names that command. It is a list command of the same provider or of another installed one, such as `skill list` for `skill view`'s name argument.
 
 That command qualifies only when every condition below holds:
 

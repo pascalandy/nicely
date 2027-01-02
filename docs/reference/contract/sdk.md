@@ -2,7 +2,7 @@
 
 [Provider identity](provider-identity.md) defines slugs, roots, sidecars, and catalog and code prefixes.
 
-The SDK is the Go implementation of this contract, in the public packages of `sdk/` that the [code map](../architecture.md#code-map) lists, as [D040](../../explanation/decisions/D040-wire-contract.md) decides. Core uses it too, so each shared layer has one implementation. A Go provider imports `sdk/` only, never core's `internal/`. Go refuses that import from another module, and `just lint` refuses it inside Nicely's.
+The SDK is the Go implementation of this contract, in the public packages of `sdk/` that the [code map](../architecture.md#code-map) lists, as [D040](../../north-star/decisions/D040-wire-contract.md) decides. Core uses it too, so each shared layer has one implementation. A Go provider imports `sdk/` only, never core's `internal/`. Go refuses that import from another module, and `just lint` refuses it inside Nicely's.
 
 A Go provider is one package that exports one `provider.Provider` value, built from `manifest.toml` and `locales/` in its folder with `go:embed`. The API of `sdk/provider` comes down to this:
 
@@ -73,7 +73,7 @@ Every Go provider has a test that calls it. `Check` accepts a provider without a
 
 `Resources` holds the provider's workers, which [Programs that ncly runs](programs-that-ncly-runs.md) defines. For each run that uses a worker, `Call.Worker` extracts the workers into a private temporary folder. The SDK deletes that folder once the handler returns. After a signal, it deletes the folder one second before cleanup ends at the latest. Core then sends SIGKILL to the provider, which could no longer delete it. The handler runs the worker by its absolute path, as [Wrapped programs](wrap.md) defines.
 
-The same value serves both transports, so they cannot drift, as [D051](../../explanation/decisions/D051-bundled-child-process.md) decides:
+The same value serves both transports, so they cannot drift, as [D051](../../north-star/decisions/D051-bundled-child-process.md) decides:
 
 - **External:** the provider's `main` calls `provider.Main`. Installing it writes the embedded manifest, catalogs, and skill beside the executable, as `ncly-<slug>.toml`, `ncly-<slug>.locales/`, and `ncly-<slug>.skill/`. `Export` writes them from the same value, so an install that uses it never copies them from the source tree
 - **Bundled:** `cmd/ncly` passes the value to core in an explicit list, never through an `init` side effect. Core reads its embedded manifest and catalogs, then validates the call. It starts `ncly` through the program runner, with `argv[0]` set to `ncly-<slug>`. Started under the name of a bundled provider, `ncly` runs that provider's `Main` instead of core, as busybox picks its applet from its name. A bundled provider therefore gets the canonical arguments, the environment, the process group, the cancellation, and the answer check of an external one

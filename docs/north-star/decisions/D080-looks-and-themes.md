@@ -65,5 +65,5 @@ A config lets each human pick a look, and agents keep the same text and JSON.
 
 **Rejected.** A query of the terminal for its background, which Output forbids when `ncly` decides how to style.
 JSON by default, which makes each human add a flag.
-A guess whether an agent calls `ncly`, because [vision.md](../vision.md) says that `ncly` never needs to know which agent calls it.
+A guess whether an agent calls `ncly`, because [Vision](../2-vision.md) says that `ncly` never needs to know which agent calls it.
 One look in code with no config, which keeps a bare help for humans.

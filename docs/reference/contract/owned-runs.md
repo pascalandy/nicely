@@ -1,7 +1,7 @@
 # Owned runs
 
 This part says how the SDK builds the environment of a verification run, and how an action returns its result.
-[D068](../../explanation/decisions/D068-verification-map.md) puts this at level 1, with core as its owner.
+[D068](../../north-star/decisions/D068-verification-map.md) puts this at level 1, with core as its owner.
 
 ## The constructor
 

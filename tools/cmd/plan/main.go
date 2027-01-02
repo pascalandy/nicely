@@ -22,7 +22,7 @@ import (
 
 const (
 	milestoneDir = "docs/milestones"
-	decisionDir  = "docs/explanation/decisions"
+	decisionDir  = "docs/north-star/decisions"
 )
 
 var frozenMilestones = []string{

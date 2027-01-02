@@ -1,7 +1,7 @@
 # Build records
 
 This part says how a provider repository records its intake and its readiness reviews, which [Finish gate](finish-gate.md) reads.
-Two typed records hold this state, as COR-104-T4 of [D068](../../explanation/decisions/D068-verification-map.md) asks:
+Two typed records hold this state, as COR-104-T4 of [D068](../../north-star/decisions/D068-verification-map.md) asks:
 
 - `intake.toml` holds the facts of the intake and the experiments
 - `review.toml` holds the last readiness review and the ledger of the builds

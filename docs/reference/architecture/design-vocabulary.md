@@ -34,11 +34,11 @@
   - Project note: core
 - Plugin architecture
   - Def.: a small, stable core that plugins plug into. Mark Richards calls it the microkernel architecture
-  - Project note: core and its providers, as [D004](../../explanation/decisions/D004-minimal-core.md) decides. Nicely's runs out of process: a provider registers through its manifest, and only the wire contract crosses the boundary
-  - Distinct from: a plugin, which Nicely calls a provider, as [D070](../../explanation/decisions/D070-provider.md) decides
+  - Project note: core and its providers, as [D004](../../north-star/decisions/D004-minimal-core.md) decides. Nicely's runs out of process: a provider registers through its manifest, and only the wire contract crosses the boundary
+  - Distinct from: a plugin, which Nicely calls a provider, as [D070](../../north-star/decisions/D070-provider.md) decides
 - Boundary
   - Def.: where one part stops and another starts. Only what an interface allows crosses it. An in-process boundary separates code in one process, as in Pi. A process boundary separates programs
-  - Project note: core and a provider meet at a process boundary. Core starts every provider as a child process, a bundled one included, as [D051](../../explanation/decisions/D051-bundled-child-process.md) decides. A program that a provider runs sits behind another process boundary
+  - Project note: core and a provider meet at a process boundary. Core starts every provider as a child process, a bundled one included, as [D051](../../north-star/decisions/D051-bundled-child-process.md) decides. A program that a provider runs sits behind another process boundary
   - Distinct from: a [step boundary](../../glossary/01-taxonomy.md#runs-run), a moment of record support
 - Registration
   - Def.: how a plugin tells its host what it adds. The host keeps it in a registry, with each place where a plugin can add something
@@ -57,7 +57,7 @@
   - Project note: the wire contract, for providers, and the agent contract, for every caller of the CLI
 - API
   - Def.: the functions and types that a part offers to the code that calls it
-  - Project note: the SDK's public packages are the Go API of a Go provider. Between core and a provider, the interface is the wire contract: arguments, environment, answer, and exit code, with no function call, as [D040](../../explanation/decisions/D040-wire-contract.md) decides
+  - Project note: the SDK's public packages are the Go API of a Go provider. Between core and a provider, the interface is the wire contract: arguments, environment, answer, and exit code, with no function call, as [D040](../../north-star/decisions/D040-wire-contract.md) decides
   - Distinct from: an SPI, or service provider interface, which a part provides for another to call, such as a Go provider's [handlers](../../glossary/01-taxonomy.md#architecture)
 - Implementation
   - Def.: how a part keeps the promise of its interface

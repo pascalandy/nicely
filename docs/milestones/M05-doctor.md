@@ -9,7 +9,7 @@ Version: v0.5.0
 
 ## Scope
 
-Implement [ncly doctor](../reference/core-spec.md#ncly-doctor) with the `core` and `extensions` components, a component for each installed extension, and the [status command](../reference/contract/status-command.md) through which an extension adds its own checks, which `ncly skill status` proves. The `auth` component arrives with keys in [M06](M06-auth.md), and transcript's status command in [M16](M16-transcript-finish.md). Doctor never installs anything, as [D011](../explanation/decisions/D011-local-checks.md) decides, so `ncly auth` in M06 stays the first command that writes.
+Implement [ncly doctor](../reference/core-spec.md#ncly-doctor) with the `core` and `extensions` components, a component for each installed extension, and the [status command](../reference/contract/status-command.md) through which an extension adds its own checks, which `ncly skill status` proves. The `auth` component arrives with keys in [M06](M06-auth.md), and transcript's status command in [M16](M16-transcript-finish.md). Doctor never installs anything, as [D011](../north-star/decisions/D011-local-checks.md) decides, so `ncly auth` in M06 stays the first command that writes.
 
 Doctor runs the version probes and the status commands through the program runner that M01 brought, and kills one at the limit with the stop that [M04-T5](M04-skill.md#m04-t5-skill-name-completion) adds for completion. It runs them one at a time, because the runner's cleanup signals every descendant of `ncly`, so the timeout of one would also stop another that runs beside it. They run together only once [#49](https://github.com/pascalandy/nicely/issues/49) scopes that cleanup to one program.
 

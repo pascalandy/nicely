@@ -6,7 +6,7 @@ description: "Use after a merge that makes a Nicely item Shipped or fixes a rele
 # Release nicely
 
 Run this cycle after each merge that makes an item Shipped or fixes a released behavior, without a request.
-[D043](../../../docs/explanation/decisions/D043-milestone-versions.md) owns these triggers, and [D065](../../../docs/explanation/decisions/D065-backlog-items.md) owns version numbering.
+[D043](../../../docs/north-star/decisions/D043-milestone-versions.md) owns these triggers, and [D065](../../../docs/north-star/decisions/D065-backlog-items.md) owns version numbering.
 A release is never a card and never blocks the next item.
 
 Copy this checklist and tick each step:

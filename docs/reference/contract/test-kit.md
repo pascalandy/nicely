@@ -4,7 +4,7 @@
 `<root>` stands for one or two command words, not a slug word.
 The kit matches the complete root when it checks scenario coverage and skill commands.
 
-This part says what the SDK's test kit runs and checks in a provider repository, as [D063](../../explanation/decisions/D063-sdk-test-kit.md) decides. The kit is the package `sdk/providertest`. `go test ./...` runs it with no Nicely checkout and no import of core's `internal/`. One test of the repository calls it:
+This part says what the SDK's test kit runs and checks in a provider repository, as [D063](../../north-star/decisions/D063-sdk-test-kit.md) decides. The kit is the package `sdk/providertest`. `go test ./...` runs it with no Nicely checkout and no import of core's `internal/`. One test of the repository calls it:
 
 ```go
 func TestExtension(t *testing.T) { providertest.Run(t, Provider) }

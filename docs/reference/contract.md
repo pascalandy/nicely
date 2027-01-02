@@ -4,7 +4,7 @@ This file and its parts are the contract that every command follows, core's and 
 
 ## Primitives
 
-Every command and every provider composes these primitives. Each belongs to one or both scopes of the contract, as [D040](../explanation/decisions/D040-wire-contract.md) decides. The agent contract is what a caller of the CLI types and parses. The wire contract is what core and a provider exchange. Each primitive is defined once, in the section that the table links.
+Every command and every provider composes these primitives. Each belongs to one or both scopes of the contract, as [D040](../north-star/decisions/D040-wire-contract.md) decides. The agent contract is what a caller of the CLI types and parses. The wire contract is what core and a provider exchange. Each primitive is defined once, in the section that the table links.
 
 | Primitive | Scope | Defined in |
 |---|---|---|

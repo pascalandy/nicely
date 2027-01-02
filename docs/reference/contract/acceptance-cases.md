@@ -1,6 +1,6 @@
 # Acceptance cases
 
-This part says how a scenario declares an acceptance case, and what the test kit checks, as COR-104-T5 of [D068](../../explanation/decisions/D068-verification-map.md) decides.
+This part says how a scenario declares an acceptance case, and what the test kit checks, as COR-104-T5 of [D068](../../north-star/decisions/D068-verification-map.md) decides.
 The provider keeps the facts of its domain: its made inputs, its reader, its references, and its bad variants.
 The kit runs the reader, compares, and searches.
 

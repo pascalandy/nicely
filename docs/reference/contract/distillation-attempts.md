@@ -99,7 +99,7 @@ An explicit grant names its action and scope, including the target where applica
 Each action requires its own grant even when another grant is present.
 Neither permanent installation nor publication occurs during verification.
 These grants never authorize production writes, paid calls without a sandbox, a key grant, interactive login, or sudo.
-Production jobs that write or bill remain blocked under [D081](../../explanation/decisions/D081-distillation-first-runs.md).
+Production jobs that write or bill remain blocked under [D081](../../north-star/decisions/D081-distillation-first-runs.md).
 
 The following table gives the outcome for each consent case.
 Scratch actions use fixtures already present and require no external access.

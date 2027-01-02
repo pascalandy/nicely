@@ -95,13 +95,13 @@ ex:jellyfinManifest core:declares ex:itemList .
 
 ### Sources
 
-- The progress record, the error map, and the live tests of a provider: its folder under `providers/`, once [D073](../explanation/decisions/D073-providers-in-the-repository.md) has its first pilot
+- The progress record, the error map, and the live tests of a provider: its folder under `providers/`, once [D073](../north-star/decisions/D073-providers-in-the-repository.md) has its first pilot
 - The facts of an intake: `intake.toml` of a provider repository, as [Build records](../reference/contract/build-records.md) defines
 - The collections, the tools, their status, and their installs: the [tool graph](../tool-graph/README.md), never copied here
 
 ### Facts
 
-- Source: the two pilots of [D073](../explanation/decisions/D073-providers-in-the-repository.md)
+- Source: the two pilots of [D073](../north-star/decisions/D073-providers-in-the-repository.md)
 
 ```turtle
 distill:mediaLibraryCleaner a distill:Tool .
@@ -192,7 +192,7 @@ ex:resume run:continues ex:record .
 
 ### Facts
 
-- Source: [D018](../explanation/decisions/D018-agent-extension.md) for Codex, and [XT-106](../reference/ideas.md#deferred-work) for the parked harnesses
+- Source: [D018](../north-star/decisions/D018-agent-extension.md) for Codex, and [XT-106](../reference/ideas.md#deferred-work) for the parked harnesses
 
 ```turtle
 agent:codex a agent:Harness .
@@ -222,7 +222,7 @@ core:transcriptProvider agent:ships ex:transcriptSkill .
 
 ### Facts
 
-- Source: [decisions/](../explanation/decisions/README.md) and [principles.md](../explanation/principles.md)
+- Source: [decisions/](../north-star/decisions/INDEX.md) and [principles.md](../north-star/3-principles.md)
 
 ```turtle
 plan:d064 a plan:Decision .

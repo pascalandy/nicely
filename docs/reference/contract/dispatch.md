@@ -7,7 +7,7 @@ A descendant such as `video convert status` passes `status`.
 
 Core validates a call to a provider from its manifest, as it validates its own commands. An unknown command or flag, a flag without its value, or an extra argument fails with `USAGE_INVALID` before the provider starts. `--help`, `--version`, `ncly help <domain>`, and a group without a verb never start it.
 
-Core then starts the executable with canonical arguments, as [D049](../../explanation/decisions/D049-canonical-arguments.md) decides.
+Core then starts the executable with canonical arguments, as [D049](../../north-star/decisions/D049-canonical-arguments.md) decides.
 It passes these words in order:
 
 - The command path after the provider root

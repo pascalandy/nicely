@@ -18,13 +18,15 @@ func TestCheckLayout(t *testing.T) {
 	}
 	page("docs/INDEX.md")
 	page("docs/how-to/keys.md")
-	page("docs/north-star/rules/new.md")
+	page("docs/north-star/2-vision.md")
+	page("docs/north-star/decisions/D068-verification-map.md")
+	page("docs/explanation/rules/new.md")
 	for _, rel := range redirectPages {
 		page(rel)
 	}
 	want := []string{
 		"docs/stray.md: move the page to the folder of its type, as docs/INDEX.md#place-a-page says",
-		"docs/north-star/rules/new.md: move the page to the folder of its type, as docs/INDEX.md#place-a-page says",
+		"docs/explanation/rules/new.md: move the page to the folder of its type, as docs/INDEX.md#place-a-page says",
 	}
 	if problems, err := checkLayout(root); err != nil || !slices.Equal(problems, want) {
 		t.Fatalf("got %q, %v, want %q", problems, err, want)
