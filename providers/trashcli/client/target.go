@@ -49,12 +49,21 @@ func inspect(path string, homeFallback bool) (Target, error) {
 	if parent == "" {
 		parent = "."
 	}
-	parent, err := filepath.EvalSymlinks(parent)
+	rawParent := parent
+	if !filepath.IsAbs(parent) {
+		wd, err := os.Getwd()
+		if err != nil {
+			return Target{}, &RuntimeError{Err: err}
+		}
+		// PWD may contain a link. Resolve it before interpreting any ".." in parent.
+		parent = wd + string(filepath.Separator) + parent
+	}
+	parent, err := checkedDirectory(rawParent, parent)
+	if errors.Is(err, errProtected) {
+		return Target{}, &PathError{Code: CodeProtectedPath, Path: path}
+	}
 	if err != nil {
 		return Target{}, pathProblem(path, err)
-	}
-	if parent, err = filepath.Abs(parent); err != nil {
-		return Target{}, &RuntimeError{Err: err}
 	}
 	target := Target{Operand: filepath.Join(parent, base)}
 	if target.Info, err = os.Lstat(target.Operand); err != nil {
@@ -83,6 +92,27 @@ func inspect(path string, homeFallback bool) (Target, error) {
 	default:
 		return Target{}, &PathError{Code: CodePermissionDenied, Path: path}
 	}
+}
+
+// A bind mount can give PWD the same inode as "." but a different parent.
+// Compare the directory the kernel traverses with the one trash-put would use.
+func checkedDirectory(raw, candidate string) (string, error) {
+	want, err := os.Stat(raw)
+	if err != nil {
+		return "", err
+	}
+	resolved, err := filepath.EvalSymlinks(candidate)
+	if err != nil {
+		return "", err
+	}
+	got, err := os.Stat(resolved)
+	if err != nil {
+		return "", err
+	}
+	if !os.SameFile(want, got) {
+		return "", errProtected
+	}
+	return resolved, nil
 }
 
 func pathProblem(path string, err error) error {
@@ -161,15 +191,22 @@ func (t Target) holdsProtected() bool {
 // dataHome follows the XDG rule: an unset, empty, or relative value means the default.
 // trash-put itself reads an empty value as the root folder.
 func dataHome() (string, error) {
-	if data := os.Getenv("XDG_DATA_HOME"); filepath.IsAbs(data) {
-		return filepath.Clean(data), nil
+	data := os.Getenv("XDG_DATA_HOME")
+	if !filepath.IsAbs(data) {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return "", err
+		}
+		if !filepath.IsAbs(home) {
+			return "", errors.New("the home folder is not absolute")
+		}
+		data = home + "/.local/share"
 	}
-	home, err := os.UserHomeDir()
-	if err != nil {
-		return "", err
+	clean := filepath.Clean(data)
+	if strings.Contains(data+"/", "/../") {
+		if _, err := checkedDirectory(data, clean); err != nil {
+			return "", errProtected
+		}
 	}
-	if !filepath.IsAbs(home) {
-		return "", errors.New("the home folder is not absolute")
-	}
-	return filepath.Join(home, ".local", "share"), nil
+	return clean, nil
 }

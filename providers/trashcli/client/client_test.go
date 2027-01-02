@@ -209,3 +209,56 @@ func TestVerifyRecordSymlinkedVolumeTop(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 }
+
+func TestInspectLogicalWorkingDirectory(t *testing.T) {
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("HOME", root)
+	t.Setenv("XDG_DATA_HOME", filepath.Join(root, "data"))
+	sub := filepath.Join(root, "real", "sub")
+	if err := os.MkdirAll(sub, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	alias := filepath.Join(root, "alias")
+	if err := os.Symlink(sub, alias); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(alias)
+	t.Setenv("PWD", alias)
+	for _, name := range []string{"note", "../up", "../../up"} {
+		if err := os.WriteFile(name, []byte(name), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Symlink("note", "link"); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"note", "../up", "link"} {
+		got, err := inspect(name, false)
+		if want := filepath.Join(sub, name); err != nil || got.Operand != want {
+			t.Errorf("inspect(%q) = %q, %v, want %q", name, got.Operand, err, want)
+		}
+	}
+}
+
+func TestDifferentParentsWithIdenticalEntries(t *testing.T) {
+	root := t.TempDir()
+	for _, dir := range []string{"first/sub", "second/sub"} {
+		if err := os.MkdirAll(filepath.Join(root, dir), 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Chdir(filepath.Join(root, "first/sub"))
+	if err := os.WriteFile("../up", []byte("same"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	other := filepath.Join(root, "second")
+	if err := os.Link("../up", filepath.Join(other, "up")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := checkedDirectory("../", other+"/sub/../"); !errors.Is(err, errProtected) {
+		t.Fatalf("different parents accepted for hard-linked entries: %v", err)
+	}
+}
