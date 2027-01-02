@@ -263,15 +263,28 @@ func validItem(path, ext string) bool {
 	var stack []string
 	rootClosed := false
 	props := 0
-	for _, raw := range rawLines {
-		line := bytes.TrimSuffix(raw, []byte("\r"))
+	for i := 0; i < len(rawLines); i++ {
+		line := bytes.TrimSuffix(rawLines[i], []byte("\r"))
+		if ext == ".ics" {
+			if continuation(line) {
+				return false
+			}
+			// A calendar property can fold before its first colon.
+			for i+1 < len(rawLines) && continuation(rawLines[i+1]) {
+				if len(line) == 0 {
+					return false
+				}
+				i++
+				line = append(line, bytes.TrimSuffix(rawLines[i][1:], []byte("\r"))...)
+			}
+		}
 		if len(bytes.TrimSpace(line)) == 0 {
 			continue
 		}
 		if rootClosed {
 			return false
 		}
-		if len(stack) > 0 && (line[0] == ' ' || line[0] == '\t') {
+		if len(stack) > 0 && continuation(line) {
 			if props == 0 {
 				return false
 			}
@@ -308,6 +321,10 @@ func validItem(path, ext string) bool {
 		}
 	}
 	return rootClosed && len(stack) == 0 && props > 0
+}
+
+func continuation(line []byte) bool {
+	return len(line) > 0 && (line[0] == ' ' || line[0] == '\t')
 }
 
 func validComponentName(name string) bool {
