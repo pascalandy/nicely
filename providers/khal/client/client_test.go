@@ -80,6 +80,45 @@ func TestCalendarParseDiagnostics(t *testing.T) {
 	}
 }
 
+func TestSkipTraceChain(t *testing.T) {
+	const frame = "Traceback (most recent call last):\n  File \"parser.py\", line 1\n    raise ValueError()\n"
+	const first = "Unknown exception happened.\n" + frame + "ValueError: first\n"
+	const link = "During handling of the above exception, another exception occurred:\n"
+	const last = frame + "ValueError: junk\n"
+	const skip = "warning: Skipping local/junk.ics: junk\nwarning: This event will not be available in khal."
+	const extra = "ValueError: unrelated failure\n"
+	for _, trace := range []string{last, first + link + last} {
+		got, ok := parseSkipped([]byte(trace + skip))
+		if !ok || len(got) != 1 || got[0] != "junk.ics" {
+			t.Fatalf("rejected linked trace: %q", trace)
+		}
+	}
+	second := strings.Replace(skip, "junk.ics", "other.ics", 1)
+	got, ok := parseSkipped([]byte(last + skip + "\n" + first + link + last + second))
+	if !ok || len(got) != 2 || got[0] != "junk.ics" || got[1] != "other.ics" {
+		t.Fatalf("expected two independent skips, got %v, %t", got, ok)
+	}
+	for _, trace := range []string{
+		extra + first + link + last,
+		first + extra + link + last,
+		first + link + extra + last,
+		first + link + last + extra,
+		first + last,
+		first + link,
+		frame + extra,
+		"ValueError: junk\n",
+		"Traceback (most recent call last):\nValueError: junk\n",
+		"  File \"parser.py\", line 1\n" + last,
+		"icalendar.error.BrokenCalendarProperty: unrelated\n" + last,
+		last + skip + "\n" + extra + last,
+		last + skip + "\nwarning: This event will not be available in khal.\n" + last,
+	} {
+		if _, ok := parseSkipped([]byte(trace + skip)); ok {
+			t.Errorf("accepted unlinked or incomplete trace: %q", trace)
+		}
+	}
+}
+
 func TestEvent(t *testing.T) {
 	data := newEvent([]string{".", "test", "2026-12-25 10:00", "2026-12-25 11:00", "A,B;C"})
 	if components(data)["test"] != 1 || !bytes.Contains(data, []byte(`SUMMARY:A\,B\;C`)) {

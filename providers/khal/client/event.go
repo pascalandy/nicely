@@ -199,11 +199,8 @@ func parseSkipped(stderr []byte) ([]string, bool) {
 			}
 			pending = nil
 			skipped = append(skipped, name+".ics")
-			continue
-		}
-		if line == unavailable {
-			if len(pending) > 0 || len(skipped) == 0 {
-				return nil, false
+			if notice {
+				i++
 			}
 			continue
 		}
@@ -232,10 +229,16 @@ var parseDetail = regexp.MustCompile(`^error: \((None|'[A-Za-z0-9-]+'), ('([^'\\
 func validSkip(lines []string, file, reason string, notice bool) bool {
 	const header = "error: Errors occurred when parsing local/"
 	const footer = "error: This might lead to this event being shown wrongly or not at all."
-	if len(lines) == 0 || !strings.HasPrefix(lines[0], header) {
+	if reason == "" {
+		return false
+	}
+	if len(lines) == 0 {
+		return true
+	}
+	if !strings.HasPrefix(lines[0], header) {
 		return validTraceback(lines, reason)
 	}
-	if !notice || reason == "" || lines[0] != header+file+" for the following reasons:" {
+	if !notice || lines[0] != header+file+" for the following reasons:" {
 		return false
 	}
 	i := 1
@@ -246,53 +249,43 @@ func validSkip(lines []string, file, reason string, notice bool) bool {
 		return false
 	}
 	lines = lines[i+1:]
-	return len(lines) == 0 || validParseTrace(lines, reason)
+	return len(lines) == 0 || lines[0] == unknownException && validTraceback(lines, reason)
 }
 
-// A parser exception can cause a second exception. Only the final one
-// explains the skip, and each earlier one must be linked to the next.
-func validParseTrace(lines []string, reason string) bool {
-	if lines[0] != unknownException {
-		return false
+// Every exception needs its own stack. Only the final exception explains
+// the skip. Earlier exceptions must be linked to the next traceback.
+func validTraceback(lines []string, reason string) bool {
+	if len(lines) > 0 && lines[0] == unknownException {
+		lines = lines[1:]
 	}
-	for i := 1; i < len(lines) && lines[i] == tracebackHeader; i++ {
-		i++
-		for i < len(lines) && strings.HasPrefix(lines[i], "  ") {
-			i++
-		}
-		if i == len(lines) || !calendarException(lines[i]) {
+	for len(lines) > 0 && lines[0] == tracebackHeader {
+		lines = lines[1:]
+		if len(lines) == 0 || !strings.HasPrefix(lines[0], "  File ") {
 			return false
 		}
-		if i == len(lines)-1 {
-			_, message, ok := strings.Cut(lines[i], ": ")
-			return ok && message == reason
+		for len(lines) > 0 && (strings.HasPrefix(lines[0], "  File ") || strings.HasPrefix(lines[0], "    ")) {
+			lines = lines[1:]
 		}
-		i++
-		if lines[i] != directCause && lines[i] != duringHandling {
+		if len(lines) == 0 {
 			return false
 		}
+		kind, message, ok := strings.Cut(lines[0], ": ")
+		if !ok || message == "" {
+			return false
+		}
+		if kind == "KeyError" {
+			return len(lines) == 1 && message == "'UID'" && message == reason
+		}
+		if kind != "ValueError" && !strings.HasPrefix(kind, "icalendar.error.") {
+			return false
+		}
+		if len(lines) == 1 {
+			return message == reason
+		}
+		if lines[1] != directCause && lines[1] != duringHandling {
+			return false
+		}
+		lines = lines[2:]
 	}
 	return false
-}
-
-func calendarException(line string) bool {
-	return strings.HasPrefix(line, "ValueError:") || strings.HasPrefix(line, "icalendar.error.")
-}
-
-func validTraceback(lines []string, reason string) bool {
-	for i, line := range lines {
-		switch line {
-		case "KeyError: 'UID'":
-			return i == len(lines)-1 && reason == "'UID'"
-		case unknownException, tracebackHeader, directCause, duringHandling:
-			continue
-		}
-		if strings.HasPrefix(line, " ") || strings.HasPrefix(line, "\t") {
-			continue
-		}
-		if !calendarException(line) {
-			return false
-		}
-	}
-	return true
 }
