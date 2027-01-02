@@ -229,6 +229,10 @@ func validSQLiteFile(path string) bool {
 	if (data[18] != 1 && data[18] != 2) || (data[19] != 1 && data[19] != 2) {
 		return false
 	}
+	// SQLite requires at least 480 usable bytes after the reserved area.
+	if pageSize-int(data[20]) < 480 {
+		return false
+	}
 	if data[21] != 64 || data[22] != 32 || data[23] != 32 {
 		return false
 	}

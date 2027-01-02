@@ -264,3 +264,17 @@ func TestLinkedPairDirectories(t *testing.T) {
 		})
 	}
 }
+
+func TestSQLiteUsablePageSize(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "demo.items")
+	for reserved, valid := range map[byte]bool{32: true, 33: false} {
+		header := minimalSQLite(512, 1, 512)
+		header[20] = reserved
+		if err := os.WriteFile(path, header, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if got := validSQLiteFile(path); got != valid {
+			t.Errorf("reserved=%d: valid=%t, want %t", reserved, got, valid)
+		}
+	}
+}
