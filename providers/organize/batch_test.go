@@ -60,7 +60,13 @@ esac`
 }
 
 func TestPartialBatchRun(t *testing.T) {
-	const script = `case "$1" in
+	t.Run("normal", func(t *testing.T) { testPartialBatch(t, false) })
+	t.Run("warning", func(t *testing.T) { testPartialBatch(t, true) })
+}
+
+func testPartialBatch(t *testing.T, warn bool) {
+	t.Helper()
+	script := `case "$1" in
 check) echo 'No problems found in rules.yaml' ;;
 run)
   /bin/mv inbox/a.txt inbox/new.txt
@@ -70,6 +76,9 @@ run)
   printf '{"type":"REPORT","success_count":1,"error_count":1}\n' ;;
 *) exit 9 ;;
 esac`
+	if warn {
+		script = strings.Replace(script, "run)", "run) echo warn >&2", 1)
+	}
 	m, err := contract.ParseManifest(manifest, "")
 	if err != nil {
 		t.Fatal(err)

@@ -54,7 +54,7 @@ func TestRenameConflictDoesNotClaimOriginalName(t *testing.T) {
 {"type":"MSG","rule_nr":0,"path":"a.txt","sender":"rename","msg":"Renaming to dest.bin"}
 {"type":"REPORT","success_count":1,"error_count":0}`
 	rules := []rule{{Actions: []map[string]string{{"rename": "dest.bin"}}}}
-	got, ok := report(events, false, "", rules, "inspect")
+	got, ok := report(events, false, "", rules, reportText{conflict: "inspect", invalid: "invalid"})
 	if !ok || len(got.Items) != 1 || got.Items[0].Message != "inspect" || len(got.Lines) != 2 || got.Lines[1] != "a.txt: inspect" {
 		t.Fatal(got)
 	}
@@ -65,7 +65,7 @@ func TestStagedCopyErrorUsesPublicDestination(t *testing.T) {
 {"type":"MSG","rule_nr":0,"path":"b.csv","sender":"copy","level":"error","msg":"File exists: '/work/.ncly-organize-42/dest.txt'"}
 {"type":"REPORT","success_count":0,"error_count":1}`
 	rules := []rule{{Actions: []map[string]string{{"copy": "dest.txt/out.csv"}}}}
-	got, ok := report(events, false, "/work/.ncly-organize-42", rules, "inspect")
+	got, ok := report(events, false, "/work/.ncly-organize-42", rules, reportText{conflict: "inspect", invalid: "invalid"})
 	const detail = "File exists: '/work/dest.txt'"
 	if !ok || len(got.Lines) != 1 || got.Lines[0] != "b.csv: "+detail || len(got.Items) != 1 || got.Items[0].Err != detail {
 		t.Fatal(got)
@@ -99,9 +99,38 @@ func TestActionMustFollowRuleSequence(t *testing.T) {
 		{`"sender":"copy"`, false},
 	} {
 		msg := `{"type":"MSG","path":"temp.txt","msg":"Copy to ` + target + `",` + tc.fields + `}`
-		got, ok := report(start+msg+end, false, stage, rules, "inspect")
+		got, ok := report(start+msg+end, false, stage, rules, reportText{conflict: "inspect", invalid: "invalid"})
 		if ok != tc.valid || (!ok && got.Count != 0) {
 			t.Fatalf("%s: got %+v, ok=%v", tc.fields, got, ok)
 		}
+	}
+}
+
+func TestBrokenChainDoesNotBecomeAnotherMatch(t *testing.T) {
+	const text = `{"type":"START","simulate":false}
+{"type":"MSG","rule_nr":0,"sender":"rename","path":"a.txt","msg":"Renaming to temp.txt"}
+{"type":"MSG","rule_nr":1,"sender":"move","path":"temp.txt","msg":"Move to unverified.bin"}
+{"type":"MSG","rule_nr":2,"sender":"rename","path":"b.csv","msg":"Renaming to r.csv"}
+{"type":"REPORT","success_count":2,"error_count":0}`
+	rules := []rule{
+		{Actions: []map[string]string{{"rename": "temp.txt"}, {"move": "unverified.bin"}}},
+		{Actions: []map[string]string{{"move": "unverified.bin"}}},
+		{Actions: []map[string]string{{"rename": "r.csv"}}},
+	}
+	got, ok := report(text, false, "", rules, reportText{invalid: "unknown"})
+	if ok || got.Count != 1 || got.ErrorCount != 1 || len(got.Items) != 2 || got.Items[0].Err != "unknown" || got.Items[1].Path != "b.csv" {
+		t.Fatal(got)
+	}
+}
+
+func TestIndependentFileUnderSingleActionRule(t *testing.T) {
+	const text = `{"type":"START","simulate":false}
+{"type":"MSG","rule_nr":0,"sender":"Wrong","path":"a.txt","msg":"Bad event"}
+{"type":"MSG","rule_nr":0,"sender":"rename","path":"b.txt","msg":"Renaming to out.txt"}
+{"type":"REPORT","success_count":1,"error_count":1}`
+	rules := []rule{{Actions: []map[string]string{{"rename": "out.txt"}}}}
+	got, ok := report(text, false, "", rules, reportText{invalid: "unknown"})
+	if ok || got.Count != 1 || got.ErrorCount != 1 || len(got.Items) != 2 || got.Items[0].Err != "unknown" || got.Items[1].Path != "b.txt" {
+		t.Fatal(got)
 	}
 }

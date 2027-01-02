@@ -22,7 +22,6 @@ type Result struct {
 	Lines             []string
 	Items             []Item
 	copies            []stagedCopy
-	pendingPath       string
 }
 type Request struct {
 	Verb, Config, Directory, Tags string
@@ -154,19 +153,15 @@ func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string
 		o := mapError(call, verb, e)
 		return Result{}, &o
 	}
-	if len(bytes.TrimSpace(e.Stderr)) > 0 {
+	warned := len(bytes.TrimSpace(e.Stderr)) > 0
+	if warned && verb != "run" {
 		return Result{}, failed(call)
 	}
-	result, ok := decode(verb, e.Stdout, rules, stage, call.Printer.T("organize.rename_conflict"))
-	if !ok {
+	msg := reportText{conflict: call.Printer.T("organize.rename_conflict"), invalid: call.Printer.T("organize.invalid_action")}
+	result, ok := decode(verb, e.Stdout, rules, stage, msg)
+	if !ok || warned {
 		if verb == "run" {
 			result.withholdCopies(call.Printer)
-			if result.pendingPath != "" {
-				detail := call.Printer.T("organize.invalid_action")
-				result.Items = append(result.Items, Item{Path: result.pendingPath, Err: detail})
-				result.Lines = append(result.Lines, result.pendingPath+": "+detail)
-				result.ErrorCount++
-			}
 			return result, failed(call)
 		}
 		if verb == "sim" {
@@ -178,7 +173,7 @@ func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string
 	return result, nil
 }
 
-func decode(verb string, data []byte, rules []rule, stage, warning string) (Result, bool) {
+func decode(verb string, data []byte, rules []rule, stage string, msg reportText) (Result, bool) {
 	text := strings.TrimSpace(string(data))
 	res := Result{Count: len(rules), Lines: []string{}}
 	switch verb {
@@ -212,6 +207,6 @@ func decode(verb string, data []byte, rules []rule, stage, warning string) (Resu
 		res.Count = len(res.Lines)
 		return res, true
 	default:
-		return report(text, verb == "sim", stage, rules, warning)
+		return report(text, verb == "sim", stage, rules, msg)
 	}
 }
