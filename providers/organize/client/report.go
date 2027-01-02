@@ -8,7 +8,7 @@ import (
 )
 
 type event struct {
-	copyFailure            string
+	actionFailure          string
 	Type, Path, Msg, Level string
 	Rule                   *int   `json:"rule_nr"`
 	Sender                 string `json:"sender"`
@@ -93,7 +93,7 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 			continue
 		}
 		if blocked {
-			if !broken.independent(e, ruleIndex, rules, msg.base) {
+			if !broken.independent(e, ruleIndex, rules) {
 				continue
 			}
 			blocked = false
@@ -102,18 +102,21 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 		ruleIndex = *e.Rule
 		if current.path == "" {
 			if !sourceInRule(e.Path, rules[ruleIndex]) {
+				if filepath.IsLocal(e.Path) {
+					current.path = e.Path
+				}
 				reject()
 				continue
 			}
 			current.path = e.Path
 		}
-		// Organize announces a copy before doing the I/O. An immediate
+		// Organize announces an action before doing the I/O. An immediate
 		// error for that attempt replaces the announcement, not another rule.
-		if !sim && e.Sender == "copy" && e.Level == "info" && i+1 < len(lines) {
+		if !sim && (e.Sender == "rename" || e.Sender == "move" || e.Sender == "copy") && e.Level == "info" && i+1 < len(lines) {
 			var next event
 			if json.Unmarshal([]byte(lines[i+1]), &next) == nil && !next.Fail && next.Type == "MSG" && next.Level == "error" &&
 				next.Sender == e.Sender && next.Path == e.Path && next.Rule != nil && *next.Rule == ruleIndex && strings.TrimSpace(next.Msg) != "" {
-				e.copyFailure = next.Msg
+				e.actionFailure = next.Msg
 				i++
 			}
 		}
@@ -130,7 +133,7 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 
 // A new file is a boundary for a single action. For a chain, wait for
 // a later rule and reject events that could still belong to the broken tail.
-func (m match) independent(e event, previous int, rules []rule, base string) bool {
+func (m match) independent(e event, previous int, rules []rule) bool {
 	if previous < 0 {
 		return true
 	}
@@ -141,14 +144,10 @@ func (m match) independent(e event, previous int, rules []rule, base string) boo
 	if *e.Rule == previous {
 		return len(steps) == 1 && m.path != ""
 	}
-	// A later rule can use the same verb on an unrelated file. Compare
-	// the source with the interrupted action's input, including absolute moves.
+	// brokenPaths already excluded the observed continuation. A different
+	// source can legitimately share the same action or numbered stem.
 	if m.next != "" {
-		candidate := e.Path
-		if filepath.IsAbs(m.next) && !filepath.IsAbs(candidate) {
-			candidate = filepath.Join(base, candidate)
-		}
-		return !m.follows(candidate)
+		return true
 	}
 	if len(steps) > 1 {
 		// A conflict belongs to the next action. Apply the same recovery
@@ -178,7 +177,7 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 	step := r.Actions[m.step]
 	if e.Sender == "conflict" && e.Level != "error" {
 		if e.Msg == "Same resource: Skipped." {
-			if m.conflict == "" || step["rename"] != filepath.Base(e.Path) {
+			if m.conflict == "" || !sameResource(e.Path, step, ctx.base) {
 				return false
 			}
 			m.conflict = ""
@@ -199,11 +198,11 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 	if _, ok := step[e.Sender]; !ok {
 		return false
 	}
-	if e.copyFailure != "" {
+	if e.actionFailure != "" {
 		if _, ok := destination(e, step[e.Sender], ctx.base, stage, m.conflict != "", res.copies); !ok {
 			return false
 		}
-		e.Level, e.Msg = "error", e.copyFailure
+		e.Level, e.Msg = "error", e.actionFailure
 	}
 	if e.Level == "error" {
 		if sim {

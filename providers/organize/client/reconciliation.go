@@ -59,8 +59,14 @@ func (b *brokenPaths) remember(m match) {
 
 func (b *brokenPaths) fragment(e event) bool {
 	path := b.absolute(e.Path)
-	if !b.paths[path] && !slices.ContainsFunc(b.numbered, func(m match) bool { return m.follows(path) }) {
-		return false
+	if !b.paths[path] {
+		i := slices.IndexFunc(b.numbered, func(m match) bool { return m.follows(path) })
+		if i < 0 {
+			return false
+		}
+		// The first observed continuation resolves this collision. Sibling
+		// numbers may be independent inputs to a later rule.
+		b.numbered = slices.Delete(b.numbered, i, i+1)
 	}
 	b.paths[path] = true
 	if e.Sender == "conflict" && e.Level != "error" {

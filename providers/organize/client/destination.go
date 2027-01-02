@@ -11,6 +11,25 @@ func sourceInRule(path string, r rule) bool {
 	if !filepath.IsLocal(path) {
 		return false
 	}
+	// Organize tests the final suffix of the original file. Leading dots
+	// alone do not introduce an extension. All filters must match.
+	ext := strings.TrimPrefix(filepath.Ext(strings.TrimLeft(filepath.Base(path), ".")), ".")
+	for _, filter := range r.Filters {
+		if ext == "" {
+			return false
+		}
+		names := strings.Fields(filter["extension"])
+		matched := len(names) == 0
+		for _, name := range names {
+			if strings.EqualFold(ext, strings.TrimPrefix(name, ".")) {
+				matched = true
+				break
+			}
+		}
+		if !matched {
+			return false
+		}
+	}
 	for _, loc := range r.Locations {
 		if filepath.Clean(loc) == filepath.Dir(path) {
 			return true
@@ -104,4 +123,21 @@ func requestedPath(name, src, base string, staged bool, copies []stagedCopy) str
 		return filepath.Join(expected, filepath.Base(src))
 	}
 	return expected
+}
+
+// The conflict was already checked against the declared destination.
+// A skipped move must resolve to the exact source, including folder targets.
+func sameResource(path string, step map[string]string, base string) bool {
+	if name, ok := step["rename"]; ok {
+		return name == filepath.Base(path)
+	}
+	dst, ok := step["move"]
+	if !ok {
+		return false
+	}
+	target := filepath.Join(base, requestedPath(dst, path, base, false, nil))
+	if !filepath.IsAbs(path) {
+		path = filepath.Join(base, path)
+	}
+	return target == path
 }
