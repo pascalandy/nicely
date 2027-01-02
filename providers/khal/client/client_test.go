@@ -53,7 +53,7 @@ func TestCalendarParseDiagnostics(t *testing.T) {
 		block + cause + link + chained,
 		header + "error: ('DTEND', 'Invalid date')\n" + detail + footer + end,
 	} {
-		got, ok := parseSkipped([]byte(input))
+		got, ok := parseSkipped(nil, []byte(input))
 		if !ok || len(got) != 1 || got[0] != "bad file.ics" {
 			t.Errorf("expected one skipped file, got %v, %t", got, ok)
 		}
@@ -74,7 +74,7 @@ func TestCalendarParseDiagnostics(t *testing.T) {
 		block + trace + "ValueError: unrelated failure\n" + skip + notice,
 		block + end + "\nerror: independent failure",
 	} {
-		if _, ok := parseSkipped([]byte(input)); ok {
+		if _, ok := parseSkipped(nil, []byte(input)); ok {
 			t.Errorf("accepted unrelated or incomplete diagnostic: %q", input)
 		}
 	}
@@ -89,13 +89,13 @@ func TestSkipTraceChain(t *testing.T) {
 	const extra = "ValueError: unrelated failure\n"
 	const lookup = frame + "KeyError: 'unknown frequency'\n"
 	for _, trace := range []string{last, first + link + last, lookup + link + last, first + link + lookup + link + last} {
-		got, ok := parseSkipped([]byte(trace + skip))
+		got, ok := parseSkipped(nil, []byte(trace+skip))
 		if !ok || len(got) != 1 || got[0] != "junk.ics" {
 			t.Fatalf("rejected linked trace: %q", trace)
 		}
 	}
 	second := strings.Replace(skip, "junk.ics", "other.ics", 1)
-	got, ok := parseSkipped([]byte(last + skip + "\n" + first + link + last + second))
+	got, ok := parseSkipped(nil, []byte(last+skip+"\n"+first+link+last+second))
 	if !ok || len(got) != 2 || got[0] != "junk.ics" || got[1] != "other.ics" {
 		t.Fatalf("expected two independent skips, got %v, %t", got, ok)
 	}
@@ -122,7 +122,7 @@ func TestSkipTraceChain(t *testing.T) {
 		last + skip + "\n" + extra + last,
 		last + skip + "\nwarning: This event will not be available in khal.\n" + last,
 	} {
-		if _, ok := parseSkipped([]byte(trace + skip)); ok {
+		if _, ok := parseSkipped(nil, []byte(trace+skip)); ok {
 			t.Errorf("accepted unlinked or incomplete trace: %q", trace)
 		}
 	}
@@ -179,12 +179,12 @@ func TestMultiUIDSkip(t *testing.T) {
 		"warning: If you want to import it, please use `khal import FILE`.\n"
 	const skip = "warning: Skipping local/my batch.ics: \nwarning: This event will not be available in khal."
 	const full = warnings + skip
-	got, ok := parseSkipped([]byte(full))
+	got, ok := parseSkipped(nil, []byte(full))
 	if !ok || len(got) != 1 || got[0] != "my batch.ics" {
 		t.Fatalf("expected a single skipped calendar, got %v, %t", got, ok)
 	}
 	for _, line := range strings.Split(full, "\n") {
-		if _, ok := parseSkipped([]byte(strings.Replace(full, line, "", 1))); ok {
+		if _, ok := parseSkipped(nil, []byte(strings.Replace(full, line, "", 1))); ok {
 			t.Errorf("accepted warning without %q", line)
 		}
 	}
@@ -196,7 +196,7 @@ func TestMultiUIDSkip(t *testing.T) {
 		warnings + "ValueError: unrelated\n" + skip,
 		full + "\nKeyError: 'UID'",
 	} {
-		if _, ok := parseSkipped([]byte(input)); ok {
+		if _, ok := parseSkipped(nil, []byte(input)); ok {
 			t.Errorf("accepted unrelated diagnostic: %q", input)
 		}
 	}
@@ -219,7 +219,7 @@ func TestSkipDiagnostics(t *testing.T) {
 		{recurrence, ""},
 		{"warning: never occurs.ics: unexpected error" + notice, ""},
 	} {
-		got, ok := parseSkipped([]byte(tc.stderr))
+		got, ok := parseSkipped(nil, []byte(tc.stderr))
 		if ok != (tc.want != "") || ok && (len(got) != 1 || got[0] != tc.want) {
 			t.Errorf("%q: got %v, %t, want %q", tc.stderr, got, ok, tc.want)
 		}

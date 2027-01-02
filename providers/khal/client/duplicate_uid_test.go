@@ -3,6 +3,7 @@ package client
 import (
 	"strings"
 	"testing"
+	"testing/fstest"
 )
 
 func TestDuplicateUIDSkip(t *testing.T) {
@@ -14,7 +15,8 @@ func TestDuplicateUIDSkip(t *testing.T) {
 		"    uids.add(item[\"UID\"])\nTypeError: " + reason + "\n"
 	const skip = "warning: Skipping local/other.ics: " + reason + "\nwarning: This event will not be available in khal."
 	const extra = "TypeError: unrelated failure\n"
-	got, ok := parseSkipped([]byte(trace + skip))
+	events := fstest.MapFS{"other.ics": {Data: []byte("BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:other\nUID:other\nEND:VEVENT\nEND:VCALENDAR\n")}}
+	got, ok := parseSkipped(events, []byte(trace+skip))
 	if !ok || len(got) != 1 || got[0] != "other.ics" {
 		t.Fatalf("expected one skipped file, got %v, %t", got, ok)
 	}
@@ -22,11 +24,12 @@ func TestDuplicateUIDSkip(t *testing.T) {
 		if strings.HasPrefix(line, "    ") {
 			continue
 		}
-		if _, ok := parseSkipped([]byte(strings.Replace(trace+skip, line, "", 1))); ok {
+		if _, ok := parseSkipped(events, []byte(strings.Replace(trace+skip, line, "", 1))); ok {
 			t.Errorf("accepted diagnostic without %q", line)
 		}
 	}
 	for _, input := range []string{
+		trace + strings.Replace(skip, "other.ics", "missing.ics", 1),
 		skip,
 		extra + trace + skip,
 		strings.Replace(trace, "  File ", extra+"  File ", 1) + skip,
@@ -36,7 +39,7 @@ func TestDuplicateUIDSkip(t *testing.T) {
 		trace + strings.Replace(skip, reason, "other reason", 1),
 		strings.ReplaceAll(trace+skip, reason, "unrelated failure"),
 	} {
-		if _, ok := parseSkipped([]byte(input)); ok {
+		if _, ok := parseSkipped(events, []byte(input)); ok {
 			t.Errorf("accepted unrelated diagnostic: %q", input)
 		}
 	}

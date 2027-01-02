@@ -214,7 +214,7 @@ func (c Client) Run(ctx context.Context, call provider.Call) (Result, *contract.
 			return r, fail(call, contract.Runtime)
 		}
 	} else {
-		skipped, ok := parseSkipped(end.Stderr)
+		skipped, ok := parseSkipped(os.DirFS(dir), end.Stderr)
 		if !ok {
 			return r, fail(call, contract.Runtime)
 		}

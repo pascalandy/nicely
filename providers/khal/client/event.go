@@ -2,6 +2,7 @@ package client
 
 import (
 	"bytes"
+	"io/fs"
 	"os"
 	"regexp"
 	"slices"
@@ -181,7 +182,7 @@ const (
 // parseSkipped reads Khal's exit-0 stderr for documented skipped-file warnings
 // and their preceding Python tracebacks. Any other stderr fails with RUNTIME.
 // See sources/calendar-runs.txt and intake.toml.
-func parseSkipped(stderr []byte) ([]string, bool) {
+func parseSkipped(events fs.FS, stderr []byte) ([]string, bool) {
 	trimmed := strings.TrimSpace(string(stderr))
 	if trimmed == "" {
 		return []string{}, true
@@ -196,7 +197,7 @@ func parseSkipped(stderr []byte) ([]string, bool) {
 		if file, ok := strings.CutPrefix(line, "warning: Skipping local/"); ok {
 			name, reason, ok := strings.Cut(file, ".ics:")
 			notice := i+1 < len(lines) && lines[i+1] == unavailable
-			if !ok || name == "" || strings.Contains(name, "/") || !validSkip(pending, name+".ics", strings.TrimSpace(reason), notice) {
+			if !ok || name == "" || strings.Contains(name, "/") || !validSkip(events, pending, name+".ics", strings.TrimSpace(reason), notice) {
 				return nil, false
 			}
 			pending = nil
@@ -228,7 +229,7 @@ func parseSkipped(stderr []byte) ([]string, bool) {
 // Khal logs each parser error as a Python (property, message) tuple.
 var parseDetail = regexp.MustCompile(`^error: \((None|'[A-Za-z0-9-]+'), ('([^'\\]|\\.)*'|"([^"\\]|\\.)*")\)$`)
 
-func validSkip(lines []string, file, reason string, notice bool) bool {
+func validSkip(events fs.FS, lines []string, file, reason string, notice bool) bool {
 	const header = "error: Errors occurred when parsing local/"
 	const footer = "error: This might lead to this event being shown wrongly or not at all."
 	if reason == "" {
@@ -240,8 +241,8 @@ func validSkip(lines []string, file, reason string, notice bool) bool {
 			"warning: If you want to import it, please use `khal import FILE`.",
 		})
 	}
-	if reason == "unhashable type: 'list'" {
-		return notice && duplicateUIDTrace(lines, reason)
+	if matched, valid := repeatedPropertyTrace(events, file, lines, reason, notice); matched {
+		return valid
 	}
 	if len(lines) == 0 {
 		return true
