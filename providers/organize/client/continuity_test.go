@@ -25,7 +25,7 @@ func TestActionPathContinuity(t *testing.T) {
 	} {
 		rules := []rule{{Actions: []map[string]string{{tc.action: "temp.txt"}, {"copy": "out.bin"}}}}
 		text := fmt.Sprintf(events, tc.action, tc.message, tc.next, filepath.Join(stage, "out.bin"))
-		got, ok := report(text, false, stage, rules, reportText{invalid: "unknown"})
+		got, ok := report(text, false, stage, rules, reportContext{base: "/work", invalid: "unknown"})
 		if ok != tc.valid || (!ok && (got.Count != 0 || len(got.copies) != 0 || strings.Contains(strings.Join(got.Lines, " "), stage))) {
 			t.Errorf("%s %s: %+v, ok=%v", tc.action, tc.next, got, ok)
 		}
@@ -44,7 +44,7 @@ func TestRecoveredRenameRetainsConflict(t *testing.T) {
 		{Actions: []map[string]string{{"move": "unverified.bin"}}},
 		{Actions: []map[string]string{{"rename": "r.csv"}}},
 	}
-	got, ok := report(events, false, "", rules, reportText{invalid: "unknown", conflict: "inspect"})
+	got, ok := report(events, false, "", rules, reportContext{base: "/work", invalid: "unknown", conflict: "inspect"})
 	if ok || got.Count != 1 || got.ErrorCount != 1 || len(got.Items) != 2 || got.Items[1].Message != "inspect" || !strings.Contains(strings.Join(got.Lines, " "), "already exists") {
 		t.Fatal(got)
 	}
@@ -63,7 +63,7 @@ func TestRenameConflictChecksObservedPath(t *testing.T) {
 	}{
 		{"sub/temp 17.bin", true}, {"sub/temp.bin", false}, {"sub/other 2.bin", false}, {"other/temp 2.bin", false}, {"sub/temp 1.bin", false},
 	} {
-		got, ok := report(fmt.Sprintf(events, tc.path), false, "", rules, reportText{conflict: "inspect", invalid: "invalid"})
+		got, ok := report(fmt.Sprintf(events, tc.path), false, "", rules, reportContext{base: "/work", conflict: "inspect", invalid: "invalid"})
 		if ok != tc.valid || (ok && got.Lines[1] != "sub/a.txt: inspect") {
 			t.Errorf("%s: %+v ok=%v", tc.path, got, ok)
 		}
@@ -77,7 +77,7 @@ func TestSkippedRenameKeepsSourcePath(t *testing.T) {
 {"type":"MSG","rule_nr":0,"sender":"move","path":"a.txt","msg":"Move to /work/final.bin"}
 {"type":"REPORT","success_count":1,"error_count":0}`
 	rules := []rule{{Actions: []map[string]string{{"rename": "a.txt"}, {"move": "final.bin"}}}}
-	got, ok := report(events, false, "", rules, reportText{invalid: "invalid"})
+	got, ok := report(events, false, "", rules, reportContext{base: "/work", invalid: "invalid"})
 	if !ok || got.Count != 1 || got.Items[0].Path != "a.txt" {
 		t.Fatal(got)
 	}

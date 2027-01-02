@@ -3,6 +3,7 @@ package client
 import (
 	"context"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
@@ -46,7 +47,7 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	}
 	if r.Verb == "list" {
 		p.Args = []string{"list"}
-		return invoke(ctx, call, p, r.Verb, nil, "")
+		return invoke(ctx, call, p, r.Verb, nil, "", "")
 	}
 	data, cfg := readConfig(r.Config)
 	n := len(cfg.Rules)
@@ -79,13 +80,13 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 		return Result{}, failed(call)
 	}
 	p.Args = []string{"check", f.Name()}
-	result, problem := invoke(ctx, call, p, "check", cfg.Rules, "")
+	result, problem := invoke(ctx, call, p, "check", cfg.Rules, "", "")
 	if problem != nil || r.Verb == "check" || r.Dry {
 		return result, problem
 	}
 	if r.Verb == "show" {
 		p.Args = []string{"show", f.Name()}
-		shown, issue := invoke(ctx, call, p, r.Verb, cfg.Rules, "")
+		shown, issue := invoke(ctx, call, p, r.Verb, cfg.Rules, "", "")
 		if issue == nil && strings.Join(shown.Lines, "\n") != strings.TrimSpace(string(data)) {
 			return Result{}, failed(call)
 		}
@@ -102,17 +103,25 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 			}
 		}
 	}
-	if r.Verb != "run" {
-		return invoke(ctx, call, p, r.Verb, cfg.Rules, "")
+	base, err := filepath.EvalSymlinks(r.Directory)
+	if err != nil {
+		return Result{}, invalidDirectory(call)
 	}
-	stage, allCopy, err := stageCopies(data, r.Directory, f.Name())
+	base, err = filepath.Abs(base)
+	if err != nil {
+		return Result{}, invalidDirectory(call)
+	}
+	if r.Verb != "run" {
+		return invoke(ctx, call, p, r.Verb, cfg.Rules, "", base)
+	}
+	stage, allCopy, err := stageCopies(data, base, f.Name())
 	if stage != "" {
 		defer func() { _ = os.RemoveAll(stage) }()
 	}
 	if err != nil {
 		return Result{}, failed(call)
 	}
-	result, problem = invoke(ctx, call, p, r.Verb, cfg.Rules, stage)
+	result, problem = invoke(ctx, call, p, r.Verb, cfg.Rules, stage, base)
 	if problem == nil && stage != "" {
 		actual, err := stagedFiles(stage)
 		if err != nil || !verifyStagedCopies(allCopy, result, actual) {
@@ -143,7 +152,7 @@ func confirm(ctx context.Context, c provider.Call, dir string) *contract.Outcome
 	return &o
 }
 
-func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string, rules []rule, stage string) (Result, *contract.Outcome) {
+func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string, rules []rule, stage, base string) (Result, *contract.Outcome) {
 	e, problem := wrap.Exec(ctx, call, p)
 	if problem != nil {
 		return Result{}, problem
@@ -156,7 +165,7 @@ func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string
 	if warned && verb != "run" {
 		return Result{}, failed(call)
 	}
-	msg := reportText{conflict: call.Printer.T("organize.rename_conflict"), invalid: call.Printer.T("organize.invalid_action")}
+	msg := reportContext{base: base, conflict: call.Printer.T("organize.rename_conflict"), invalid: call.Printer.T("organize.invalid_action")}
 	result, ok := decode(verb, e.Stdout, rules, stage, msg)
 	if !ok || warned || e.Exit != 0 {
 		if verb == "run" {
@@ -176,7 +185,7 @@ func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string
 	return result, nil
 }
 
-func decode(verb string, data []byte, rules []rule, stage string, msg reportText) (Result, bool) {
+func decode(verb string, data []byte, rules []rule, stage string, msg reportContext) (Result, bool) {
 	text := strings.TrimSpace(string(data))
 	res := Result{Count: len(rules), Lines: []string{}}
 	switch verb {

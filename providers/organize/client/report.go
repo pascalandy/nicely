@@ -17,7 +17,8 @@ type event struct {
 	Fail                   bool
 }
 
-type reportText struct {
+type reportContext struct {
+	base              string
 	conflict, invalid string
 }
 
@@ -28,7 +29,7 @@ type match struct {
 	step           int
 }
 
-func report(text string, sim bool, stage string, rules []rule, msg reportText) (Result, bool) {
+func report(text string, sim bool, stage string, rules []rule, msg reportContext) (Result, bool) {
 	res := Result{Lines: []string{}, Items: []Item{}}
 	lines := strings.Split(text, "\n")
 	var start event
@@ -66,8 +67,10 @@ func report(text string, sim bool, stage string, rules []rule, msg reportText) (
 			reject()
 			continue
 		}
-		if stage != "" {
-			e.Path = publicCopyError(stage, e.Path)
+		// Never turn a staging path into a plausible source by redacting it.
+		if e.Path != filepath.Clean(e.Path) || (stage != "" && strings.Contains(e.Path, filepath.Base(stage))) {
+			reject()
+			continue
 		}
 		if e.Rule == nil || *e.Rule < ruleIndex || *e.Rule < 0 || *e.Rule >= len(rules) {
 			if current.path == "" {
@@ -80,7 +83,7 @@ func report(text string, sim bool, stage string, rules []rule, msg reportText) (
 			reject()
 		}
 		if blocked {
-			if !broken.independent(e, ruleIndex, rules) {
+			if !broken.independent(e, ruleIndex, rules, msg.base) {
 				continue
 			}
 			blocked = false
@@ -88,9 +91,13 @@ func report(text string, sim bool, stage string, rules []rule, msg reportText) (
 		}
 		ruleIndex = *e.Rule
 		if current.path == "" {
+			if !sourceInRule(e.Path, rules[ruleIndex]) {
+				reject()
+				continue
+			}
 			current.path = e.Path
 		}
-		if !current.consume(e, rules[ruleIndex], sim, stage, msg.conflict, &res) {
+		if !current.consume(e, rules[ruleIndex], sim, stage, msg, &res) {
 			reject()
 		}
 	}
@@ -102,7 +109,7 @@ func report(text string, sim bool, stage string, rules []rule, msg reportText) (
 
 // A new file is a boundary for a single action. For a chain, wait for
 // a later rule and reject events that could still belong to the broken tail.
-func (m match) independent(e event, previous int, rules []rule) bool {
+func (m match) independent(e event, previous int, rules []rule, base string) bool {
 	if previous < 0 {
 		return true
 	}
@@ -112,6 +119,15 @@ func (m match) independent(e event, previous int, rules []rule) bool {
 	steps := rules[previous].Actions
 	if *e.Rule == previous {
 		return len(steps) == 1 && m.path != ""
+	}
+	// A later rule can use the same verb on an unrelated file. Compare
+	// the source with the interrupted action's input, including absolute moves.
+	if m.next != "" {
+		candidate := e.Path
+		if filepath.IsAbs(m.next) && !filepath.IsAbs(candidate) {
+			candidate = filepath.Join(base, candidate)
+		}
+		return !m.follows(candidate)
 	}
 	if len(steps) > 1 {
 		// A conflict belongs to the next action. Apply the same recovery
@@ -131,7 +147,7 @@ func (m match) independent(e event, previous int, rules []rule) bool {
 	return true
 }
 
-func (m *match) consume(e event, r rule, sim bool, stage, warning string, res *Result) bool {
+func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportContext, res *Result) bool {
 	if m.step >= len(r.Actions) || (m.conflict != "" && m.conflict != e.Path) {
 		return false
 	}
@@ -172,34 +188,19 @@ func (m *match) consume(e event, r rule, sim bool, stage, warning string, res *R
 		*m = match{}
 		return true
 	}
-	m.numbered = e.Sender == "rename" && m.conflict != ""
+	collided := m.conflict != ""
 	m.conflict = ""
-	if m.step+1 < len(r.Actions) {
-		switch e.Sender {
-		case "rename":
-			if e.Msg != "Renaming to "+step["rename"] {
-				return false
-			}
-			m.next = filepath.Join(filepath.Dir(e.Path), step["rename"])
-		case "move":
-			dst, ok := strings.CutPrefix(e.Msg, "Move to ")
-			if !ok || !filepath.IsAbs(dst) {
-				return false
-			}
-			m.next = dst
-		}
+	target, ok := destination(e, step[e.Sender], ctx.base, stage, collided, res.copies)
+	if !ok {
+		return false
 	}
+	m.next = target
+	m.numbered = e.Sender == "rename" && collided
 	if m.numbered {
-		e.Msg = warning
+		e.Msg = ctx.conflict
 	}
 	if stage != "" && e.Sender == "copy" {
-		rel, ok := stagedCopyDest(stage, e.Msg)
-		if !ok {
-			return false
-		}
-		res.copies = append(res.copies, stagedCopy{rel: rel, item: len(res.Items), line: len(res.Lines)})
-	} else if stage != "" && strings.Contains(e.Msg, filepath.Base(stage)) {
-		return false
+		res.copies = append(res.copies, stagedCopy{rel: target, item: len(res.Items), line: len(res.Lines)})
 	}
 	m.advance(e, r, res)
 	return true

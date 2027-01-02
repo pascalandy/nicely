@@ -14,7 +14,7 @@ import (
 
 // Organize copies the source mode after creation. Keep the copies inside a
 // private directory until they have been made private themselves.
-func stageCopies(data []byte, dir, configPath string) (string, bool, error) {
+func stageCopies(data []byte, base, configPath string) (string, bool, error) {
 	var cfg config
 	if err := yaml.Unmarshal(data, &cfg); err != nil {
 		return "", false, err
@@ -30,14 +30,7 @@ func stageCopies(data []byte, dir, configPath string) (string, bool, error) {
 			}
 			ruleHasCopy = true
 			if stage == "" {
-				base, err := filepath.EvalSymlinks(dir)
-				if err != nil {
-					return "", false, err
-				}
-				base, err = filepath.Abs(base)
-				if err != nil {
-					return "", false, err
-				}
+				var err error
 				stage, err = os.MkdirTemp(base, ".ncly-organize-")
 				if err != nil {
 					return "", false, err
@@ -57,35 +50,6 @@ func stageCopies(data []byte, dir, configPath string) (string, bool, error) {
 		err = os.WriteFile(configPath, staged, 0o600)
 	}
 	return stage, allCopy, err
-}
-
-func stagedCopyDest(stage, msg string) (string, bool) {
-	dst, ok := strings.CutPrefix(msg, "Copy to ")
-	if !ok || dst == "" || strings.HasSuffix(dst, "/") || strings.HasSuffix(dst, string(filepath.Separator)) {
-		return "", false
-	}
-	clean := filepath.Clean(dst)
-	if dir, err := filepath.EvalSymlinks(filepath.Dir(clean)); err == nil {
-		rel, err := filepath.Rel(stage, filepath.Join(dir, filepath.Base(clean)))
-		return rel, err == nil && filepath.IsLocal(rel) && rel != "."
-	}
-	if rel, err := filepath.Rel(stage, clean); err == nil && filepath.IsLocal(rel) && rel != "." {
-		return rel, true
-	}
-	needle := filepath.Base(stage) + string(filepath.Separator)
-	if idx := strings.Index(clean, needle); idx >= 0 {
-		prefix := clean[:idx]
-		if prefix != "" {
-			if pDir, err := filepath.EvalSymlinks(prefix); err != nil || pDir != filepath.Dir(stage) {
-				return "", false
-			}
-		}
-		rel := clean[idx+len(needle):]
-		if filepath.IsLocal(rel) && rel != "." {
-			return rel, true
-		}
-	}
-	return "", false
 }
 
 func stagedFiles(stage string) (map[string]bool, error) {

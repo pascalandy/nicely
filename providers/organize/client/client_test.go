@@ -47,7 +47,7 @@ func TestReport(t *testing.T) {
 		start + "{\"type\":\"MSG\",\"path\":\"a.txt\",\"msg\":\"\"}\n" + end,
 		start + "{\"type\":\"MSG\",\"path\":\"a.txt\",\"msg\":\" \\n \"}\n" + end,
 	} {
-		if _, ok := report(bad, true, "", rules, reportText{conflict: "conflict", invalid: "invalid"}); ok {
+		if _, ok := report(bad, true, "", rules, reportContext{conflict: "conflict", invalid: "invalid"}); ok {
 			t.Errorf("accepted %q", bad)
 		}
 	}
@@ -56,7 +56,7 @@ func TestReport(t *testing.T) {
 		runStart + "{\"type\":\"MSG\",\"level\":\"info\",\"path\":\"a.txt\",\"msg\":\"Renaming\"}\n" + `{"type":"REPORT","success_count":1,"error_count":1}`,
 		runStart + "{\"type\":\"MSG\",\"level\":\"error\",\"path\":\"b.csv\",\"msg\":\"boom\"}\n" + `{"type\":\"REPORT","success_count":1,"error_count":1}`,
 	} {
-		if _, ok := report(badRun, false, "", rules, reportText{conflict: "conflict", invalid: "invalid"}); ok {
+		if _, ok := report(badRun, false, "", rules, reportContext{conflict: "conflict", invalid: "invalid"}); ok {
 			t.Errorf("accepted bad run %q", badRun)
 		}
 	}
@@ -69,16 +69,15 @@ func TestReport(t *testing.T) {
 		runStart + "{\"type\":\"MSG\",\"rule_nr\":0,\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copied somewhere\"}\n" + end,
 		runStart + "{\"type\":\"MSG\",\"rule_nr\":0,\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to /tmp/outside.txt\"}\n" + end,
 	} {
-		if _, ok := report(badStage, false, stage, rules, reportText{conflict: "conflict", invalid: "invalid"}); ok {
+		if _, ok := report(badStage, false, stage, rules, reportContext{conflict: "conflict", invalid: "invalid"}); ok {
 			t.Errorf("accepted bad staged report %q", badStage)
 		}
 	}
 	good := runStart +
-		"{\"type\":\"MSG\",\"rule_nr\":0,\"path\":\"a.txt\",\"sender\":\"conflict\",\"msg\":\"exists\"}\n" +
 		"{\"type\":\"MSG\",\"rule_nr\":0,\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to " + filepath.Join(stage, "dest.txt") + "\"}\n" +
 		end
-	r, ok := report(good, false, stage, rules, reportText{conflict: "conflict", invalid: "invalid"})
-	if !ok || r.Count != 1 || r.ErrorCount != 0 || len(r.copies) != 1 || r.copies[0].rel != "dest.txt" || len(r.Lines) != 2 || len(r.Items) != 1 || r.Items[0].Message != "Copy to "+filepath.Join(stage, "dest.txt") {
+	r, ok := report(good, false, stage, rules, reportContext{conflict: "conflict", invalid: "invalid"})
+	if !ok || r.Count != 1 || r.ErrorCount != 0 || len(r.copies) != 1 || r.copies[0].rel != "dest.txt" || len(r.Lines) != 1 || len(r.Items) != 1 || r.Items[0].Message != "Copy to "+filepath.Join(stage, "dest.txt") {
 		t.Fatalf("report = %+v (ok=%v)", r, ok)
 	}
 	partial := runStart +
@@ -86,7 +85,7 @@ func TestReport(t *testing.T) {
 		"{\"type\":\"MSG\",\"rule_nr\":1,\"level\":\"error\",\"path\":\"b.csv\",\"sender\":\"move\",\"msg\":\"File exists\"}\n" +
 		`{"type":"REPORT","success_count":1,"error_count":1}`
 	rules = []rule{{Actions: []map[string]string{{"rename": "new.txt"}}}, {Actions: []map[string]string{{"move": "out.csv"}}}}
-	pr, ok := report(partial, false, "", rules, reportText{conflict: "conflict", invalid: "invalid"})
+	pr, ok := report(partial, false, "", rules, reportContext{conflict: "conflict", invalid: "invalid"})
 	if !ok || pr.Count != 1 || pr.ErrorCount != 1 || len(pr.Items) != 2 || pr.Items[0].Message != "Renaming to new.txt" || pr.Items[1].Err != "File exists" {
 		t.Fatalf("partial report = %+v (ok=%v)", pr, ok)
 	}
@@ -101,15 +100,15 @@ func TestConfigOutputs(t *testing.T) {
 		{"show", "rules:\n  - locations: [.]\n", 1},
 		{"list", "┏━━┓\n┃ Config ┃\n┡━━┩\n│ 1 │ rules.yaml │\n│ 2 │ rules.yaml │\n└──┘", 1},
 	} {
-		if got, ok := decode(tc.verb, []byte(tc.text), []rule{{}}, "", reportText{conflict: "conflict", invalid: "invalid"}); !ok || got.Count != tc.count {
+		if got, ok := decode(tc.verb, []byte(tc.text), []rule{{}}, "", reportContext{conflict: "conflict", invalid: "invalid"}); !ok || got.Count != tc.count {
 			t.Fatal(tc, got)
 		}
-		if _, ok := decode(tc.verb, []byte("truncated"), []rule{{}}, "", reportText{conflict: "conflict", invalid: "invalid"}); ok {
+		if _, ok := decode(tc.verb, []byte("truncated"), []rule{{}}, "", reportContext{conflict: "conflict", invalid: "invalid"}); ok {
 			t.Fatal(tc)
 		}
 	}
 	noFooter := "┏━━━━━━━━┳━━━━━━┓\n┃ Config ┃ Path ┃\n┡━━━━━━━━╇━━━━━━┩\n│ alpha  │ /tmp/a.yaml │\n│ beta   │ /tmp/b.yaml │"
-	if _, ok := decode("list", []byte(noFooter), nil, "", reportText{conflict: "conflict", invalid: "invalid"}); ok {
+	if _, ok := decode("list", []byte(noFooter), nil, "", reportContext{conflict: "conflict", invalid: "invalid"}); ok {
 		t.Fatalf("accepted list table missing footer")
 	}
 }
@@ -201,14 +200,14 @@ func TestMapErrorTable(t *testing.T) {
 func TestActionChainReportsOneMatch(t *testing.T) {
 	const events = `{"type":"START","simulate":false}
 {"type":"MSG","rule_nr":1,"sender":"rename","path":"a.txt","msg":"Renaming to temp.txt"}
-{"type":"MSG","rule_nr":1,"sender":"move","path":"temp.txt","msg":"Move to out.bin"}
+{"type":"MSG","rule_nr":1,"sender":"move","path":"temp.txt","msg":"Move to /work/out.bin"}
 {"type":"REPORT","success_count":1,"error_count":0}`
 	rules := []rule{
 		{Actions: []map[string]string{{"rename": "unused.txt"}}},
 		{Actions: []map[string]string{{"rename": "temp.txt"}, {"move": "out.bin"}}},
 	}
-	got, ok := report(events, false, "", rules, reportText{conflict: "conflict", invalid: "invalid"})
-	if !ok || len(got.Lines) != 2 || len(got.Items) != 1 || got.Items[0] != (Item{Path: "a.txt", Message: "Move to out.bin"}) {
+	got, ok := report(events, false, "", rules, reportContext{base: "/work", conflict: "conflict", invalid: "invalid"})
+	if !ok || len(got.Lines) != 2 || len(got.Items) != 1 || got.Items[0] != (Item{Path: "a.txt", Message: "Move to /work/out.bin"}) {
 		t.Fatal(got)
 	}
 }
