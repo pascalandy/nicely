@@ -17,6 +17,6 @@ Khal 0.14.1 works offline without an account, payment, or key. Use a directory o
 Run `ncly describe khal <command> --json` for each command's arguments, flags, and result or dry-run schemas.
 
 Check `complete` and `skipped` before relying on an agenda. Resolve damaged files before treating the result as complete.
-Try a dry run first when writing. Replacing an existing event file with the same UID requires confirmation or `--force`. Occupied destinations with a different, multiple, or unreadable UID are always refused. If another file already holds the same UID, resolve the duplicate before writing.
+Try a dry run first when writing. Replacing an existing event file with the same UID requires confirmation or `--force`. Khal refuses to replace a file with a different UID, multiple event UIDs, an unreadable UID, or unrelated calendar components such as tasks or journals. If another file holds the same event UID, resolve the duplicate even if its recurrence rule is invalid.
 
 Dry runs import privately and check every destination. Read `outputs` for all planned or saved paths. Batch publication stages all outputs and rolls back on collision so no partial batch is left behind.

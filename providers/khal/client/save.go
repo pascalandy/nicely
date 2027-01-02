@@ -254,7 +254,8 @@ func destinations(ctx context.Context, call provider.Call, dir string, expected 
 	}
 	existing := map[string][]string{}
 	for name, old := range files {
-		for uid := range components(old.data) {
+		uids, _ := scanCalendar(old.data)
+		for uid := range uids {
 			existing[uid] = append(existing[uid], name)
 		}
 	}

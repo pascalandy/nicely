@@ -10,6 +10,17 @@ import (
 	"github.com/pascalandy/nicely/sdk/providertest"
 )
 
+func TestErrorBeforeSkip(t *testing.T) {
+	fake(t, `printf 'ERROR: failed to load index\nwarning: Skipping local/bad.ics: bad\n' >&2
+echo '[]'`)
+	dir := t.TempDir()
+	c := testCall(t, dir)
+	c.Path, c.Args = "khal list", []string{dir, "2026-12-25", "2026-12-25"}
+	if got := registry(t).Decide(handle(t.Context(), c)); got.Lead != contract.Runtime || got.Exit != 1 {
+		t.Fatalf("unexpected diagnostic before skip: got %+v", got)
+	}
+}
+
 func TestExitZeroStderrHandling(t *testing.T) {
 	reg := registry(t)
 	dir := t.TempDir()

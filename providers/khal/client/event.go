@@ -7,7 +7,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode"
 
 	"github.com/pascalandy/nicely/sdk/platform"
 )
@@ -50,9 +49,20 @@ func property(line string) (string, string) {
 // Count components per UID, including each recurrence exception. Khal
 // handles the date, recurrence and time zone semantics in private storage.
 func components(data []byte) map[string]int {
+	counts, valid := scanCalendar(data)
+	if !valid {
+		return nil
+	}
+	return counts
+}
+
+// An existing event reserves its UID even when its recurrence is unsafe
+// to expand or the calendar contains other objects we cannot replace.
+func scanCalendar(data []byte) (map[string]int, bool) {
+	valid := true
 	lines := properties(data)
 	if !strings.EqualFold(lines[0], "BEGIN:VCALENDAR") || !strings.EqualFold(lines[len(lines)-1], "END:VCALENDAR") {
-		return nil
+		return nil, false
 	}
 	var stack []string
 	var uid string
@@ -63,22 +73,25 @@ func components(data []byte) map[string]int {
 		}
 		name, value := property(line)
 		if name == "" {
-			return nil
+			return nil, false
 		}
 		switch name {
 		case "BEGIN":
 			component := strings.ToUpper(value)
 			if i > 0 && component == "VCALENDAR" {
-				return nil
+				return nil, false
+			}
+			if len(stack) == 1 && component != "VEVENT" && component != "VTIMEZONE" {
+				valid = false
 			}
 			stack = append(stack, component)
 		case "END":
 			if len(stack) == 0 || !strings.EqualFold(stack[len(stack)-1], value) {
-				return nil
+				return nil, false
 			}
 			if stack[len(stack)-1] == "VEVENT" {
 				if strings.TrimSpace(uid) == "" {
-					return nil
+					return nil, false
 				}
 				counts[uid]++
 				uid = ""
@@ -87,20 +100,20 @@ func components(data []byte) map[string]int {
 		case "UID":
 			if len(stack) == 2 && stack[1] == "VEVENT" {
 				if uid != "" {
-					return nil
+					return nil, false
 				}
 				uid = value
 			}
 		case "RRULE", "EXRULE":
 			if !validRule(value) {
-				return nil
+				valid = false
 			}
 		}
 	}
 	if len(stack) != 0 {
-		return nil
+		return nil, false
 	}
-	return counts
+	return counts, valid
 }
 
 // validRule rejects non-positive or non-integer INTERVAL and COUNT parts before
@@ -217,25 +230,7 @@ func validTraceback(lines []string) bool {
 		if strings.HasPrefix(line, " ") || strings.HasPrefix(line, "\t") {
 			continue
 		}
-		kind, _, _ := strings.Cut(line, ":")
-		if !isPythonException(kind) {
-			return false
-		}
-	}
-	return true
-}
-
-func isPythonException(name string) bool {
-	if name == "" || strings.ContainsAny(name, " \t") {
-		return false
-	}
-	parts := strings.Split(name, ".")
-	last := parts[len(parts)-1]
-	if last == "" || !unicode.IsUpper(rune(last[0])) {
-		return false
-	}
-	for _, r := range name {
-		if r != '.' && r != '_' && !unicode.IsLetter(r) && !unicode.IsDigit(r) {
+		if !strings.HasPrefix(line, "ValueError:") && !strings.HasPrefix(line, "icalendar.error.") {
 			return false
 		}
 	}

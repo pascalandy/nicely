@@ -31,13 +31,15 @@ func TestUIDMismatch(t *testing.T) {
 	multiUID := "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:meeting\nDTSTART:20261225T100000Z\nEND:VEVENT\nBEGIN:VEVENT\nUID:other\nDTSTART:20261226T100000Z\nEND:VEVENT\nEND:VCALENDAR\n"
 	damagedICS := "not a valid ics file\n"
 
-	cases := []struct {
-		name    string
-		content string
-	}{
+	type fixture struct{ name, content string }
+	cases := []fixture{
 		{"different-uid", differentUID},
 		{"multi-uid", multiUID},
 		{"damaged-ics", damagedICS},
+	}
+	for _, kind := range []string{"VTODO", "VJOURNAL", "VFREEBUSY", "X-CUSTOM"} {
+		extra := "BEGIN:" + kind + "\nUID:other\nEND:" + kind + "\n"
+		cases = append(cases, fixture{kind, strings.Replace(sample, "END:VCALENDAR", extra+"END:VCALENDAR", 1)})
 	}
 
 	fake(t, copyEvent)
@@ -67,6 +69,24 @@ func TestUIDMismatch(t *testing.T) {
 				})
 			}
 		}
+	}
+}
+
+func TestDuplicateWithInvalidRecurrence(t *testing.T) {
+	fake(t, copyEvent)
+	for _, op := range []string{"new", "import"} {
+		t.Run(op, func(t *testing.T) {
+			dir := t.TempDir()
+			put(t, dir+"/old.ics", strings.Replace(sample, "END:VEVENT", "RRULE:FREQ=DAILY;INTERVAL=0\nEND:VEVENT", 1))
+			c := testCall(t, dir)
+			if op == "import" {
+				input := t.TempDir() + "/incoming.ics"
+				put(t, input, sample)
+				c.Path, c.Args = "khal import", []string{dir, input}
+			}
+			c.Flags = map[string]string{"force": "true"}
+			providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "KHAL_DUPLICATE_UID", Exit: 2}, dir)
+		})
 	}
 }
 
