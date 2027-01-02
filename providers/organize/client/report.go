@@ -59,7 +59,7 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 			}
 			return res, valid && i == len(lines)-1 && e.Level != "error" && e.Success != nil && *e.Success == res.Count && e.Errors != nil && *e.Errors == res.ErrorCount
 		}
-		if e.Type != "MSG" || strings.TrimSpace(e.Path) == "" {
+		if e.Type != "MSG" || e.Path == "" {
 			reject()
 			continue
 		}
@@ -256,6 +256,11 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 	if e.Level == "error" {
 		if sim {
 			return false
+		}
+		// Creating the destination directories can fail before Organize
+		// announces the move. Only record parents that actually exist.
+		if e.Sender == "move" && e.actionFailure == nil {
+			entries.observeParents(ctx.base, filepath.Clean(step["move"]))
 		}
 		if stage != "" {
 			e.Msg = publicCopyError(stage, e.Msg)

@@ -186,6 +186,8 @@ func validateRulePaths(cfg config, dir string, active []rule) error {
 				}
 				clean := filepath.Clean(dest)
 				paths.snapshot(root, clean)
+				// A subsequent rename applies in the move destination only.
+				dirs = dirs[:0]
 				if paths.entries[clean] || !strings.Contains(filepath.Base(clean), ".") {
 					dirs = append(dirs, clean)
 				} else {

@@ -139,3 +139,60 @@ func TestPathTransitionsUseSelectedRules(t *testing.T) {
 		}
 	}
 }
+
+func TestMoveErrorBeforeAnnouncementObservesParent(t *testing.T) {
+	const rows = `{"type":"START","simulate":false}
+{"type":"MSG","rule_nr":0,"level":"error","sender":"move","path":"one/a.txt","msg":"File name too long"}
+{"type":"MSG","rule_nr":1,"sender":"move","path":"two/b.txt","msg":"Move to %s/archive.bin/b.txt"}
+{"type":"REPORT","success_count":1,"error_count":1}`
+	for _, created := range []bool{true, false} {
+		base := t.TempDir()
+		rules := []rule{{Locations: []string{"one"}, Actions: []map[string]string{{"move": "archive.bin/long/test.txt"}}}, {Locations: []string{"two"}, Actions: []map[string]string{{"move": "archive.bin"}}}}
+		if err := validateRulePaths(config{Rules: rules}, base, rules); err != nil {
+			t.Fatal(err)
+		}
+		if created {
+			if err := os.Mkdir(filepath.Join(base, "archive.bin"), 0o700); err != nil {
+				t.Fatal(err)
+			}
+		}
+		got, ok := report(fmt.Sprintf(rows, base), false, "", rules, reportContext{base: base, invalid: "invalid"})
+		if ok != created || created && (got.Count != 1 || got.ErrorCount != 1 || got.Items[0].Err == "" || got.Items[1].Path != "two/b.txt") {
+			t.Errorf("created %v: %+v %v", created, got, ok)
+		}
+	}
+}
+
+func TestSpaceFilenameIsNotEmpty(t *testing.T) {
+	const rows = `{"type":"START","simulate":false}
+{"type":"MSG","rule_nr":0,"sender":"move","path":"%s","msg":"Move to /work/kept.txt"}
+{"type":"REPORT","success_count":1,"error_count":0}`
+	rules := []rule{{Locations: []string{"."}, Actions: []map[string]string{{"move": "kept.txt"}}}}
+	for _, name := range []string{"", " "} {
+		got, ok := report(fmt.Sprintf(rows, name), false, "", rules, reportContext{base: "/work"})
+		if ok != (name != "") || ok && (got.Count != 1 || got.Items[0].Path != name) {
+			t.Errorf("%q: %+v %v", name, got, ok)
+		}
+	}
+}
+
+func TestRenameChecksDirectoryAfterMove(t *testing.T) {
+	for _, dir := range []string{"one", "two"} {
+		base := t.TempDir()
+		for _, sub := range []string{"one", "two"} {
+			if err := os.Mkdir(filepath.Join(base, sub), 0o700); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := os.WriteFile(filepath.Join(base, "one/a.txt"), nil, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Symlink("../one/a.txt", filepath.Join(base, dir, "done.bin")); err != nil {
+			t.Fatal(err)
+		}
+		rules := []rule{{Locations: []string{"one/a.txt"}, Actions: []map[string]string{{"move": "two"}, {"rename": "done.bin"}}}}
+		if err := validateRulePaths(config{Rules: rules}, base, rules); (err != nil) != (dir == "two") {
+			t.Errorf("link in %s: %v", dir, err)
+		}
+	}
+}
