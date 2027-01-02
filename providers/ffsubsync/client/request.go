@@ -97,7 +97,7 @@ func Plan(c provider.Call) (Request, error) {
 			return r, ErrInput
 		}
 	}
-	if r.Input != "" {
+	if r.Kind != "extract" && r.Kind != "serialize" {
 		if !strings.EqualFold(filepath.Ext(r.Input), ".srt") || platform.CheckRegularInput(r.Input) != nil {
 			return r, ErrInput
 		}

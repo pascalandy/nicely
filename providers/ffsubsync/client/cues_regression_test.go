@@ -52,3 +52,22 @@ func TestMediaErrorTagIgnoresMetadata(t *testing.T) {
 		t.Fatal("diagnostic error tag must reject media")
 	}
 }
+
+func TestMergeUnpairedShift(t *testing.T) {
+	ref := cue{start: 4000, end: 5000, text: "reference"}
+	r := Request{
+		reference: []cue{ref},
+		input: []cue{
+			{start: 1000, end: 2000, text: "first"},
+			{start: 7000, end: 8000, text: "last"},
+		},
+	}
+	result := []cue{{start: 2000, end: 3000, text: "first"}, ref, {start: 8000, end: 9000, text: "last"}}
+	if !r.merged(result) {
+		t.Fatal("rejected a uniform shift across an unpaired reference")
+	}
+	result[2].start, result[2].end = 13000, 14000
+	if r.merged(result) {
+		t.Fatal("accepted different shifts for unpaired captions")
+	}
+}

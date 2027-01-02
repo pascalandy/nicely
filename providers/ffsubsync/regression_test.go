@@ -225,3 +225,23 @@ exit 234
 		}
 	}
 }
+
+func TestEmptySubtitleInput(t *testing.T) {
+	for _, operation := range []string{"offset", "sync", "merge", "test-case"} {
+		t.Run(operation, func(t *testing.T) {
+			d := t.TempDir()
+			c := shift(t, d)
+			if operation == "offset" {
+				c.Args[0] = ""
+			} else {
+				c.Path = "ffsubsync " + operation
+				c.Flags = map[string]string{}
+				c.Args = []string{c.Args[0], "", c.Args[1]}
+				if operation == "test-case" {
+					c.Args[2] = d + "/case.tar.gz"
+				}
+			}
+			providertest.Refuses(t, Provider, c, contract.Verdict{Lead: "FFSUBSYNC_INVALID_INPUT", Exit: 2}, d)
+		})
+	}
+}

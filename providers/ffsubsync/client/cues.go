@@ -126,6 +126,8 @@ func normalizeCues(cues []cue) []cue {
 // Paired captions use the reference interval and put the reference text first.
 func (r Request) merged(result []cue) bool {
 	refs, inputs := r.reference, r.input
+	var shift int64
+	haveShift := false
 	for _, got := range result {
 		if len(refs) > 0 && got.start == refs[0].start && got.end == refs[0].end {
 			ref := refs[0]
@@ -141,6 +143,11 @@ func (r Request) merged(result []cue) bool {
 		if len(inputs) == 0 || got.text != inputs[0].text || got.end-got.start != inputs[0].end-inputs[0].start {
 			return false
 		}
+		delta := got.start - inputs[0].start
+		if haveShift && delta != shift {
+			return false
+		}
+		shift, haveShift = delta, true
 		inputs = inputs[1:]
 	}
 	return len(refs) == 0 && len(inputs) == 0
