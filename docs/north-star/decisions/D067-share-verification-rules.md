@@ -1,4 +1,15 @@
+---
+status: accepted
+---
+
 # D067 Share verification rules and keep extension facts
+
+## Context
+
+Imported checks reach extensions with their pinned SDK.
+Copied check logic needs merges with author edits and can drift.
+
+## Decision
 
 Decided for [COR-103-T13](../../reference/ideas.md#shipped-legacy-items).
 Core's imported SDK and test kit own shared checks.
@@ -38,10 +49,10 @@ Reviewers approve each `untested` reason and its linked issue before merge.
 The UAT report lists these exemptions.
 A tag without a release receipt is a UAT finding.
 
-**Why.** Imported checks reach extensions with their pinned SDK.
-Copied check logic needs merges with author edits and can drift.
-A rule index sends agents to the check that decides the result.
-
 **Rejected.** More check logic in copied recipes or repeated prose.
 Core checks that know each extension's domain inputs.
 A separate verification skill for each extension when `acceptance.sh` can drive its commands.
+
+## Consequences
+
+A rule index sends agents to the check that decides the result.

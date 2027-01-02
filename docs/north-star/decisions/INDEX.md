@@ -2,7 +2,15 @@
 
 Each decision records what was decided, why, and what was rejected. It states its rule briefly, and [Principles](../3-principles.md), [contract.md](../../reference/contract.md), [core-spec.md](../../reference/core-spec.md), and the provider specs hold the full rules.
 
-A new decision takes the next number, a file named `D0NN-<short-slug>.md` that starts with `# D0NN <title>`, and a row in this index. Until v1.0.0 ships, fix a decision in place, because git and each release tag keep the old text. From v1.0.0, add a new decision that names the one it replaces, and mark the old one `Replaced by Dxxx`.
+Use the next number for a new decision. Name the file `D0NN-<short-slug>.md` and add a row here.
+Start with `status: accepted` between two `---` lines. Follow it with `# D0NN <title>`.
+Use level-two headings for Context, Decision, and Consequences. Keep the alternatives and the reasons for rejection.
+
+Until v1.0.0 ships, correct a decision in place. Git and each release tag keep the old text.
+From v1.0.0, record each change in a new decision.
+Link revisions both ways. A partial revision leaves the earlier decision active.
+For a replacement, mark the old record `status: superseded` and add `Replaced by Dxxx` with the new number.
+The index marks superseded decisions. All other decisions are accepted.
 
 | Decision | Title |
 |---|---|
@@ -69,12 +77,12 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D061](D061-smallest-useful-capability.md) | Ship the smallest useful capability before its variants |
 | [D062](D062-copier-template.md) | Ship the extension template in the Nicely repository, tied to the SDK by one version |
 | [D063](D063-sdk-test-kit.md) | Let the SDK own the test kit of an extension repository |
-| [D064](D064-shared-domains.md) | Let several extensions share a domain |
+| [D064](D064-shared-domains.md) | Let several extensions share a domain, superseded by [D071](D071-tool-named-providers.md) |
 | [D065](D065-backlog-items.md) | Release versions and retirement of the legacy backlog folder |
 | [D066](D066-refuse-unreadable-variables.md) | Refuse a variable or a language that ncly cannot read |
 | [D067](D067-share-verification-rules.md) | Share verification rules and keep extension facts |
 | [D068](D068-verification-map.md) | Map each check to an owner and a level |
-| [D069](D069-recorded-sessions.md) | Record the sessions of authors and reviewers (retired 2026-12-10) |
+| [D069](D069-recorded-sessions.md) | Record the sessions of authors and reviewers (retired 2026-12-10), superseded, see [D073](D073-providers-in-the-repository.md) |
 | [D070](D070-provider.md) | Call each tool that Nicely distills a provider |
 | [D071](D071-tool-named-providers.md) | Name a provider after its tool |
 | [D072](D072-provider-languages.md) | Write core in Go, and a provider in Go or in TypeScript with Effect |
@@ -92,5 +100,6 @@ A new decision takes the next number, a file named `D0NN-<short-slug>.md` that s
 | [D084](D084-task-ladders.md) | Give a task that several tools serve one command and a ladder |
 | [D085](D085-logging-and-telemetry.md) | Add local structured logging and opt-out pseudonymous telemetry |
 | [D086](D086-translate-the-docs.md) | Translate the docs and keep the CLI in English |
-| [D087](D087-page-type-folders.md) | File each doc page in the folder of its type |
+| [D087](D087-page-type-folders.md) | File each doc page in the folder of its type, superseded by [D089](D089-project-direction.md) |
 | [D088](D088-trash-cli-exception.md) | Let trash-cli move a user file to the trash itself |
+| [D089](D089-project-direction.md) | Keep project direction and decisions together |

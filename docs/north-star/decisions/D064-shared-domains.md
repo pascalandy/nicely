@@ -1,14 +1,22 @@
+---
+status: superseded
+---
+
 # D064 Let several extensions share a domain
+
+## Context
+
+A user can install ten video extensions without making one author own every video task.
+The community can add niche jobs without changing another author's extension.
+Each named extension owns one subtree, so core needs no merge of declarations at individual command paths.
+
+## Decision
 
 Decided 2026-10-24 by Pascal.
 Revised 2026-12-05 by [D071](D071-tool-named-providers.md), which names each provider after its tool and retires shared domains.
 Several authors can add independent jobs to one domain, such as video conversion and subtitles.
 [Extension identity](../../reference/contract/provider-identity.md) defines the optional manifest name, the slug, the command root, and each identity use.
 Whole-domain extensions keep their existing identity and behavior.
-
-**Why.** A user can install ten video extensions without making one author own every video task.
-The community can add niche jobs without changing another author's extension.
-Each named extension owns one subtree, so core needs no merge of declarations at individual command paths.
 
 **Revises.** [D003](D003-domain-first.md) retains domain-first commands and adds named extension roots.
 [D005](D005-extensions-and-taps.md) and [D048](D048-static-manifest-and-catalogs.md) use the slug for executable discovery and sidecars.
@@ -23,6 +31,8 @@ Each named extension owns one subtree, so core needs no merge of declarations at
 Tool-named domains and extension names expose implementation choices instead of jobs.
 A main extension would give one author special ownership of a shared family.
 Deeper identity nesting would complicate discovery without a selected need.
+
+## Consequences
 
 The first consumer is the public repository `pascalandy/ncly-video-convert`, built from the released template after [M23](../../milestones/M23-shared-domains.md).
 It wraps HandBrakeCLI as `ncly video convert <file>` and is not a Nicely card.

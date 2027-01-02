@@ -1,14 +1,27 @@
+---
+status: superseded
+---
+
 # D069 Record the sessions of authors and reviewers
+
+## Context
+
+Chosen for [#450](https://github.com/pascalandy/nicely/issues/450), after Pascal chose recorded session IDs on 2026-11-03.
+
+## Decision
 
 Retired 2026-12-10 by Pascal.
 [D073](D073-providers-in-the-repository.md) keeps official providers in this repository, and Rolling Wave Planning uses independent QA sessions instead of Git-notes capture.
 Issues #458, #451, #478, #479, and #480 are closed as not planned.
 The original design record stays below as history.
 
-Chosen for [#450](https://github.com/pascalandy/nicely/issues/450), after Pascal chose recorded session IDs on 2026-11-03.
-This decision specifies the recording design. It does not add production enforcement.
+This decision specifies the recording design.
 Today, `just finish` still accepts the reviewer name of its existing record.
 The follow-up #451 implements the rule after refinement; it is outside this change.
+
+## Consequences
+
+It does not add production enforcement.
 
 ## 1. Capture identity from the harness
 
@@ -136,5 +149,5 @@ The reviewer still judges the work; the receipt makes the identity and target cl
 The [OpenAI hooks contract](https://learn.chatgpt.com/docs/hooks#common-input-fields) defines the session and child fields and hook trust.
 The [Claude hook contract](https://code.claude.com/docs/en/hooks#sessionstart-input) defines its emitted ID.
 The [Claude changelog](https://code.claude.com/docs/en/changelog#1062) dates the earlier event introduction.
-The [proof record](D069/proof.md) preserves the emitted identities and their Git binding, with private authentication folders excluded.
+The [proof record](../../../verification/D069/proof.md) preserves the emitted identities and their Git binding, with private authentication folders excluded.
 The prototype and negative controls exercise this design in a disposable extension; they do not make today's `just finish` enforce it.

@@ -1,4 +1,17 @@
+---
+status: accepted
+---
+
 # D068 Map each check to an owner and a level
+
+## Context
+
+Since 2026-10-01, 232 of 237 corrections reached level 1 or 2 ([N1][n1]).
+But 66 landed below the highest level that works, and four classes hold 50 of them.
+These classes are review prose read as state, caller state in checks, lost notices, and process lifetime.
+The trial score measured a fixed set of cases. A full score still hid gaps in private data, preparation, and review.
+
+## Decision
 
 Decided 2026-11-02 by Pascal, for [COR-104](../../reference/ideas.md#shipped-legacy-items).
 It extends [D067](D067-share-verification-rules.md) and keeps its line: evaluators in the SDK and kit, facts in each extension, only wiring and forms in the template.
@@ -72,14 +85,6 @@ These three measures replace the score of the 36 trial cases.
 | 2. Correction ledger | The level where each correction landed, and its owner | The Level and Owner columns of the Corrections table in the [QA ledger](../../qa/ledger.md) | 66 of 237 past corrections landed below their highest working level ([N1][n1]) |
 | 3. Real use | Video-convert adopts the loop, and its corrections feed measure 2 | COR-104-T10, and the rows of video-convert in the ledger | Not adopted at the 2026-11-02 start. Adopted on 2026-11-04 in [COR-104-T10](../../reference/ideas.md#shipped-legacy-items) |
 
-**Why.** Since 2026-10-01, 232 of 237 corrections reached level 1 or 2 ([N1][n1]).
-But 66 landed below the highest level that works, and four classes hold 50 of them.
-These classes are review prose read as state, caller state in checks, lost notices, and process lifetime.
-The trial score measured a fixed set of cases. A full score still hid gaps in private data, preparation, and review.
-A map tells each correction its owner and level before anyone writes it.
-An SDK analyzer reached an extension at its pinned version through the unchanged template recipe ([P1][p1]).
-The TLC runner moved into the kit, and video-convert kept the same 12 outcomes ([P2][p2]).
-
 **Rejected.** A fifth level for formal models, because a model is a check of level 2.
 A new count of trial cases, because a count does not say where a correction belongs.
 A publication service in the SDK, because it takes publication away from the extension.
@@ -91,3 +96,9 @@ One count of all prose, because a judgment belongs in prose and would hide the r
 [n2]: https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-map/analysis/N2-prose-triage.md
 [p1]: https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-map/proto/P1/REPORT.md
 [p2]: https://github.com/pascalandy/nicely-research/blob/main/synthesis/verification-map/proto/P2/REPORT.md
+
+## Consequences
+
+A map tells each correction its owner and level before anyone writes it.
+An SDK analyzer reached an extension at its pinned version through the unchanged template recipe ([P1][p1]).
+The TLC runner moved into the kit, and video-convert kept the same 12 outcomes ([P2][p2]).

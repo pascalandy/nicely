@@ -1,4 +1,16 @@
+---
+status: accepted
+---
+
 # D085 Add local structured logging and opt-out pseudonymous telemetry
+
+## Context
+
+### Why
+
+As Nicely scales to many official and custom providers operated by agents and humans, local diagnostics and anonymous usage signals become necessary.
+
+## Decision
 
 Decided 2026-12-10 by Pascal.
 Nicely adds two decoupled observability channels without adding any external Go dependency to `go.mod`.
@@ -37,13 +49,12 @@ On 2026-12-18, the legacy 62-file `docs/backlog/` folder and `just next` were re
 - [Global flags](../../reference/contract/global-flags.md): `--dry-run` changes no user file, config, key, grant, or persistent run record. Observability state under `$XDG_STATE_HOME/nicely/{logs,telemetry}` is exempt when enabled.
 - [D065](D065-backlog-items.md): converges active planning into `plan/` Rolling Wave Planning and retires GitHub milestones. Deferred ideas live in [docs/reference/ideas.md](../../reference/ideas.md).
 
-## Why
-
-As Nicely scales to many official and custom providers operated by agents and humans, local diagnostics and anonymous usage signals become necessary.
-Separating `log` from `telemetry` lets privacy-conscious users debug locally and share scrubbed issue reports while keeping remote telemetry completely off.
-
 ## Rejected
 
 - Sending telemetry before showing a first-run notice, or enabling telemetry in CI and dev builds.
 - Blocking local logging on [COR-629](../../reference/ideas.md#core-ideas) or adding external Go dependencies to `go.mod`.
 - Recording arbitrary provider slugs, command paths, or free-text stderr in outbound telemetry.
+
+## Consequences
+
+Separating `log` from `telemetry` lets privacy-conscious users debug locally and share scrubbed issue reports while keeping remote telemetry completely off.

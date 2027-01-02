@@ -1,4 +1,16 @@
+---
+status: accepted
+---
+
 # D080 Let the config select a look and a theme for humans
+
+## Context
+
+Pascal ran `ncly` and found that its help looks like a bare shell script.
+The pick of 2026-10-06 was never a numbered decision, and no document asked for a crafted look for humans.
+So each later choice of look followed `quiet`, the only reference.
+
+## Decision
 
 Decided 2026-12-07 by Pascal.
 A human who runs `ncly` in a terminal gets a crafted look, and the config selects it.
@@ -56,14 +68,13 @@ A look stays in `sdk/tui`, with the Charm libraries of [D001](D001-go-cobra-char
 The keys live in the shared and local config files of [D023](D023-shared-and-local-config.md).
 No look adds a button, as [D059](D059-no-buttons.md) decides.
 
-**Why.** Pascal ran `ncly` and found that its help looks like a bare shell script.
-The pick of 2026-10-06 was never a numbered decision, and no document asked for a crafted look for humans.
-So each later choice of look followed `quiet`, the only reference.
-A config lets each human pick a look, and agents keep the same text and JSON.
-
 **Revises.** D060, for a theme with fixed colors.
 
 **Rejected.** A query of the terminal for its background, which Output forbids when `ncly` decides how to style.
 JSON by default, which makes each human add a flag.
 A guess whether an agent calls `ncly`, because [Vision](../2-vision.md) says that `ncly` never needs to know which agent calls it.
 One look in code with no config, which keeps a bare help for humans.
+
+## Consequences
+
+A config lets each human pick a look, and agents keep the same text and JSON.

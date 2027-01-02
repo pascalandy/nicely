@@ -29,34 +29,6 @@ func TestCheckMilestones(t *testing.T) {
 	}
 }
 
-func TestCheckDecisions(t *testing.T) {
-	index := "# Decisions\n\n| Decision | Title |\n|---|---|\n| [D001](D001-first.md) | First |\n"
-	cases := []struct {
-		name, file, text, want string
-	}{
-		{"no row in the index", "D002-second.md", "# D002 Second\n", "D002-second.md: the decision needs a row"},
-		{"title of another number", "D002-second.md", "# D009 Second\n", "D002-second.md:1: the first line must be \"# D002 <title>\""},
-		{"number taken twice", "D001-again.md", "# D001 Again\n", "uses the same number"},
-		{"bad file name", "D2-second.md", "# D2 Second\n", "D2-second.md: the file name must look like D001-short-title.md"},
-	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			root := repository(t)
-			dir := filepath.Join(root, decisionDir)
-			write(t, filepath.Join(dir, "INDEX.md"), index)
-			write(t, filepath.Join(dir, "D001-first.md"), "# D001 First\n")
-			write(t, filepath.Join(dir, tc.file), tc.text)
-			var out strings.Builder
-			if err := run([]string{"check", root}, &out); err == nil {
-				t.Fatalf("check passed:\n%s", tc.text)
-			}
-			if !strings.Contains(out.String(), tc.want) {
-				t.Errorf("check lacks %q:\n%s", tc.want, out.String())
-			}
-		})
-	}
-}
-
 // repository returns an isolated temporary repository root for plan tests.
 func repository(t *testing.T) string {
 	t.Helper()

@@ -74,4 +74,5 @@ Each page has one type, and its folder shows that type. Choose the type by what 
 - Put a decision in `north-star/decisions/`, a term in `glossary/`, and a UAT record in `qa/`
 - Put a [translated page](how-to/translations.md) in `translations/<language>/`, without a folder per type
 
+Keep a short page at an old address only when a release needs it. [D089](north-star/decisions/D089-project-direction.md) records the layout change.
 The [installation redirect](installation.md) keeps the address that released skills use.

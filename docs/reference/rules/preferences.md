@@ -15,7 +15,7 @@ This part of the [core rule index](README.md) holds D01 to D26 of `dev-preferenc
 | D09 | A file holds at most 2,500 tokens, and `AGENTS.md` at most 1,250 | [dev-preferences.md][dev] | [Limits][limits], [reachability check][reachability], [reachability test][reachability-test], partial: a file that grows and the startup reading budget |
 | D10 | Use one term for each concept, and update the glossary before a new or replaced term | [dev-preferences.md][dev], [AGENTS.md][agents] | Prose only |
 | D11 | A principle links the decisions behind it | [dev-preferences.md][dev] | Prose only; the [docs check][docs] reads only the links that exist |
-| D12 | Each decision has a file and a row in the index | [dev-preferences.md][dev] | [Decisions check][decisions], [plan test][plan-test] |
+| D12 | Each decision has a numbered file, status, required sections, and an index row | [dev-preferences.md][dev] | [Decisions check][decisions], [decision tests](../../../tools/cmd/plan/decisions_test.go), [plan test][plan-test] |
 | D13 | Keep each diagram as Mermaid source in the document that it explains | [dev-preferences.md][dev] | Prose only |
 | D14 | Fix an error of the docs in the commit that makes it | [dev-preferences.md][dev] | Prose only |
 | D15 | Links, headings, and code references stay valid | [dev-preferences.md][dev] | [Docs check][docs], [reachability check][reachability], [reachability test][reachability-test], [plan][plan], [plan test][plan-test] |
