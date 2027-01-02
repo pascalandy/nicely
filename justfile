@@ -193,10 +193,10 @@ tidy-check:
     for dir in {{ standalone }}; do go -C "$dir" mod tidy -diff; done
     cd tools && go mod tidy -diff
 
-# Scan the whole history for keys, home folders, and private addresses
+# Scan history reachable from HEAD for keys, home folders, and private addresses
 [group('checks')]
 gitleaks:
-    gitleaks git --no-banner --redact --log-level warn
+    gitleaks git --no-banner --redact --log-level warn --log-opts=HEAD
 
 # Refuse a change that grows a file past its size or adds a sentence over 25 words
 [group('checks')]

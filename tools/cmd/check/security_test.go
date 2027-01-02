@@ -100,3 +100,37 @@ exit 23
 		})
 	}
 }
+
+func TestGitleaksScansOnlyHistoryReachableFromHEAD(t *testing.T) {
+	if _, err := exec.LookPath("gitleaks"); err != nil {
+		t.Skip("gitleaks is required for the history scan")
+	}
+	root := fixture(t)
+	for _, name := range []string{"justfile", ".gitleaks.toml"} {
+		data, err := os.ReadFile("../../../" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		put(t, root, name, string(data))
+	}
+	testGit(t, root, "config", "user.name", "Fixture")
+	testGit(t, root, "config", "user.email", "test@example.com")
+	put(t, root, "README.md", "/home/"+"fixture-user\n")
+	testGit(t, root, "commit", "-qam", "add marker")
+	put(t, root, "README.md", "valid\n")
+	testGit(t, root, "commit", "-qam", "remove marker")
+
+	scan := func() ([]byte, error) {
+		cmd := exec.CommandContext(t.Context(), "just", "gitleaks")
+		cmd.Dir, cmd.Env = root, cleanEnv()
+		return cmd.CombinedOutput()
+	}
+	testGit(t, root, "switch", "--detach", "base")
+	if out, err := scan(); err != nil {
+		t.Fatalf("unrelated branch failed scan: %v: %s", err, out)
+	}
+	testGit(t, root, "switch", "-")
+	if out, err := scan(); err == nil || !strings.Contains(string(out), "leaks found") {
+		t.Fatalf("expected a leak in an ancestor: %v: %s", err, out)
+	}
+}
