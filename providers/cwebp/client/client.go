@@ -4,6 +4,7 @@ package client
 import (
 	"context"
 	"errors"
+	"image"
 	"io"
 	"io/fs"
 	"os"
@@ -27,6 +28,7 @@ type Result struct {
 	Input, Output string
 	Bytes         int64
 	Overwrite     bool
+	VerifyPixels  bool
 }
 
 func (c Client) program(name, input string, args ...string) wrap.Program {
@@ -76,6 +78,13 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 			return Result{}, &WrapError{Outcome: *problem}
 		}
 	}
+	var source image.Image
+	if shouldVerifyLossless(flags) {
+		source, res.VerifyPixels, err = read8BitPNG(r.Input)
+		if err != nil {
+			return Result{}, err
+		}
+	}
 	if r.DryRun {
 		_, err := c.run(ctx, call, r.Input, args...)
 		return res, err
@@ -86,7 +95,7 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 	}
 	var width, height int
 	var alpha bool
-	res.Bytes, err = out.Publish(func(stage string) error {
+	res.Bytes, err = out.PublishContext(ctx, func(stage string) error {
 		log, err := c.run(ctx, call, r.Input, append(args, option, platform.FileArg(stage))...)
 		if err != nil {
 			return err
@@ -103,8 +112,8 @@ func (c Client) Write(ctx context.Context, call provider.Call, r Request) (Resul
 		if err := decoded(ended, width, height); err != nil {
 			return err
 		}
-		if shouldVerifyLossless(flags) {
-			return c.verifyLosslessPNG(ctx, call, r.Input, stage)
+		if res.VerifyPixels {
+			return c.verifyLosslessPNG(ctx, call, source, stage)
 		}
 		return nil
 	}, func(reader io.Reader) error {

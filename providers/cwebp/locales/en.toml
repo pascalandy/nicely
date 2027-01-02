@@ -103,3 +103,12 @@ other = "{{.Size}} at {{.Value}} dB"
 ["cwebp.text.dump-plan"]
 description = "Dry run for a planar image dump"
 other = "Would dump image planes from {{.Input}} to {{.Output}}"
+["cwebp.pending.decode"]
+description = "WebP verification deferred until encoding"
+other = "Decode the WebP file and check its dimensions and file structure."
+["cwebp.pending.pixels"]
+description = "Lossless PNG comparison deferred until encoding"
+other = "Compare the decoded pixels with the source PNG, ignoring RGB values of fully transparent pixels."
+["cwebp.pending.planes"]
+description = "Reconstructed plane verification deferred until the dump is written"
+other = "Check the PGM dimensions and the size of the reconstructed planes."

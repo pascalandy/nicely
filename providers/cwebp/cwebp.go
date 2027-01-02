@@ -30,13 +30,26 @@ type fields = map[string]any
 
 func api() client.Client { return client.Client{Manifest: manifest} }
 
-func failure(call provider.Call, err error) contract.Outcome {
+func stopped(call provider.Call, signal contract.Signal) contract.Outcome {
+	code, key := contract.Interrupted, "wrap.interrupted"
+	if signal == contract.Terminate {
+		code, key = contract.Terminated, "wrap.terminated"
+	}
+	out := provider.Fail(call, code, key, "outcome.check_hint", fields{"Input": provider.DisplayPath(at(call.Args, 0))})
+	out.Signal = signal
+	return out
+}
+
+func failure(ctx context.Context, call provider.Call, err error) contract.Outcome {
 	var wrapped *client.WrapError
 	var overwrite *client.OverwriteRequiredError
 	var conflict *client.ConflictError
 	var media *client.InvalidMediaError
 
 	var invalid *client.InvalidError
+	if signal := client.Interruption(ctx, err); signal != contract.NoSignal {
+		return stopped(call, signal)
+	}
 	switch {
 	case errors.As(err, &wrapped):
 		return wrapped.Outcome
@@ -65,7 +78,7 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 	if verb != "encode" && verb != "dump" {
 		result, err := api().Measure(ctx, call, verb, input, at(call.Args, 1))
 		if err != nil {
-			return failure(call, err)
+			return failure(ctx, call, err)
 		}
 		data := fields{"input": input}
 		switch verb {
@@ -94,17 +107,24 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		res, err = run(ctx, call, req)
 	}
 	if err != nil {
-		return failure(call, err)
+		return failure(ctx, call, err)
 	}
 	data := fields{"input": res.Input, "output": res.Output}
 	names := fields{"Input": provider.Display(res.Input), "Output": provider.Display(res.Output), "Size": call.Printer.Size(res.Bytes)}
 	if req.DryRun {
 		data["dry_run"] = true
-		data["pending_checks"] = provider.PendingWrite(call.Printer, res.Overwrite)
 		key := "cwebp.text.plan"
+		var checks []provider.PendingCheck
 		if req.Dump {
 			key = "cwebp.text.dump-plan"
+			checks = append(checks, provider.PendingCheck{ID: "pgm.planes", Message: call.Printer.T("cwebp.pending.planes")})
+		} else {
+			checks = append(checks, provider.PendingCheck{ID: "webp.decode", Message: call.Printer.T("cwebp.pending.decode")})
+			if res.VerifyPixels {
+				checks = append(checks, provider.PendingCheck{ID: "png.pixels", Message: call.Printer.T("cwebp.pending.pixels")})
+			}
 		}
+		data["pending_checks"] = provider.PendingWriteWith(call.Printer, res.Overwrite, checks...)
 		provider.PrintLine(call, call.Printer.T(key, names))
 		return contract.Outcome{Data: data}
 	}

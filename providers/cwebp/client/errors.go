@@ -1,12 +1,14 @@
 package client
 
 import (
+	"context"
 	"errors"
 	"io/fs"
 	"strings"
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/platform"
+	"github.com/pascalandy/nicely/sdk/runner"
 )
 
 // Own error codes, which the manifest declares.
@@ -68,4 +70,17 @@ func mapOutput(path string, err error) error {
 	default:
 		return err
 	}
+}
+
+// Interruption identifies a stopped tool or a signal during local verification.
+func Interruption(ctx context.Context, err error) contract.Signal {
+	var wrapped *WrapError
+	if errors.As(err, &wrapped) {
+		return wrapped.Outcome.Signal
+	}
+	var cause runner.SignalCause
+	if errors.Is(err, context.Canceled) && errors.As(context.Cause(ctx), &cause) {
+		return contract.StopSignal(cause.Signal)
+	}
+	return contract.NoSignal
 }

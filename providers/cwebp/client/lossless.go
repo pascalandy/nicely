@@ -24,14 +24,7 @@ func shouldVerifyLossless(f map[string]string) bool {
 	return f["crop"] == "" && f["resize"] == "" && f["no-alpha"] != "true" && f["blend"] == "" && f["yuv"] == ""
 }
 
-func (c Client) verifyLosslessPNG(ctx context.Context, call provider.Call, inputPath, stagePath string) error {
-	srcImg, ok, err := read8BitPNG(inputPath)
-	if err != nil {
-		return err
-	}
-	if !ok {
-		return nil
-	}
+func (c Client) verifyLosslessPNG(ctx context.Context, call provider.Call, srcImg image.Image, stagePath string) error {
 	tmpDir, err := os.MkdirTemp("", "cwebp-verify-*")
 	if err != nil {
 		return err
@@ -50,10 +43,7 @@ func (c Client) verifyLosslessPNG(ctx context.Context, call provider.Call, input
 	if err != nil || !ok {
 		return errMalformed
 	}
-	if !losslessPixelsEqual(srcImg, dstImg) {
-		return errors.New("lossless output pixels do not match input PNG")
-	}
-	return nil
+	return compareLosslessPixels(ctx, srcImg, dstImg)
 }
 
 func read8BitPNG(path string) (image.Image, bool, error) {
@@ -75,22 +65,26 @@ func read8BitPNG(path string) (image.Image, bool, error) {
 	return img, true, nil
 }
 
-func losslessPixelsEqual(a, b image.Image) bool {
+func compareLosslessPixels(ctx context.Context, a, b image.Image) error {
+	mismatch := errors.New("lossless output pixels do not match input PNG")
 	ba, bb := a.Bounds(), b.Bounds()
 	if ba.Dx() != bb.Dx() || ba.Dy() != bb.Dy() {
-		return false
+		return mismatch
 	}
 	for y := 0; y < ba.Dy(); y++ {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		for x := 0; x < ba.Dx(); x++ {
 			ca := color.NRGBAModel.Convert(a.At(ba.Min.X+x, ba.Min.Y+y)).(color.NRGBA)
 			cb := color.NRGBAModel.Convert(b.At(bb.Min.X+x, bb.Min.Y+y)).(color.NRGBA)
 			if ca.A != cb.A {
-				return false
+				return mismatch
 			}
 			if ca.A > 0 && (ca.R != cb.R || ca.G != cb.G || ca.B != cb.B) {
-				return false
+				return mismatch
 			}
 		}
 	}
-	return true
+	return ctx.Err()
 }
