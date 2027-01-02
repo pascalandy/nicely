@@ -140,7 +140,8 @@ func readConfig(path string) ([]byte, config) {
 	return data, c
 }
 
-// validateRulePaths rejects any symlink component inside the confirmed working root.
+// The entire config has passed structural validation. Check paths only for
+// selected rules, keeping their original indices for report validation.
 func validateRulePaths(cfg config, dir string, active []rule) error {
 	base, err := filepath.EvalSymlinks(dir)
 	if err != nil {
@@ -154,6 +155,9 @@ func validateRulePaths(cfg config, dir string, active []rule) error {
 	paths := &workingPaths{entries: make(pathEntries)}
 	var earlier []rule
 	for i := range cfg.Rules {
+		if len(active[i].Actions) == 0 {
+			continue
+		}
 		r := &cfg.Rules[i]
 		r.paths = paths
 		active[i].paths = paths
@@ -202,7 +206,7 @@ func validateRulePaths(cfg config, dir string, active []rule) error {
 				}
 			}
 			// Only steps already checked can release a path for a later one.
-			if len(active[i].Actions) > 0 && (a["rename"] != "" || a["move"] != "") {
+			if a["rename"] != "" || a["move"] != "" {
 				prior := *r
 				prior.Actions = r.Actions[j : j+1]
 				earlier = append(earlier, prior)

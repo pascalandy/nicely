@@ -124,7 +124,7 @@ func (res *Result) failCopy(c stagedCopy, detail string) {
 	item.Err = detail
 }
 
-// Reserve parents in memory before allocating any numbered names. Only
+// Reserve all verified destinations and their parents in memory. Only
 // create directories when publishing their own verified copies.
 func (res *Result) publishCopies(stage string, printer *i18n.Printer) {
 	base := filepath.Dir(stage)
@@ -165,7 +165,9 @@ func publishCopy(root *os.Root, stage, rel string, maxAttempts int, reserved pat
 	}
 	name := rel
 	for attempt := 1; attempt <= maxAttempts; attempt++ {
-		if !reserved[name] {
+		// Only the owning copy may claim a reserved file. A numbered
+		// fallback must leave every reserved file and directory alone.
+		if !reserved.occupied(name) || (name == rel && !reserved[name]) {
 			err := root.Link(src, name)
 			if !errors.Is(err, fs.ErrExist) {
 				return name, err

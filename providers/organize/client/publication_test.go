@@ -192,3 +192,26 @@ func TestPartialMoveBeforeNumberedRename(t *testing.T) {
 		}
 	}
 }
+
+func TestCopyNumberingSkipsOtherDestinations(t *testing.T) {
+	dir := t.TempDir()
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = root.Close() }()
+	if err := root.Mkdir("stage", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	for name, data := range map[string]string{"dest.bin": "keep", "stage/dest.bin": "first", "stage/dest 2.bin": "second"} {
+		if err := root.WriteFile(name, []byte(data), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	reserved := pathEntries{"dest.bin": false, "dest 2.bin": false, "dest 3.bin": true}
+	for _, tc := range []struct{ src, want string }{{"dest.bin", "dest 4.bin"}, {"dest 2.bin", "dest 2.bin"}} {
+		if got, err := publishCopy(root, "stage", tc.src, 4, reserved); err != nil || got != tc.want {
+			t.Errorf("%s: got %s, %v", tc.src, got, err)
+		}
+	}
+}

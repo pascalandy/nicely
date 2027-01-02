@@ -120,3 +120,22 @@ func TestFailedMoveFollowedByExplicitSource(t *testing.T) {
 		t.Fatalf("%+v %v", got, ok)
 	}
 }
+
+func TestPathTransitionsUseSelectedRules(t *testing.T) {
+	base := t.TempDir()
+	if err := os.WriteFile(filepath.Join(base, "busy.txt"), nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	move := rule{Tags: []string{"blue"}, Locations: []string{"busy.txt"}, Actions: []map[string]string{{"move": "saved.txt"}}}
+	child := rule{Tags: []string{"blue"}, Locations: []string{"two"}, Actions: []map[string]string{{"copy": "busy.txt/child.bin"}}}
+	red := rule{Tags: []string{"red"}, Locations: []string{"one"}, Actions: []map[string]string{{"copy": "ok.bin"}}}
+	for _, rules := range [][]rule{{move, child, red}, {red, move, child}, {child, move, red}} {
+		for _, tag := range []string{"red", "blue", ""} {
+			active := activeRules(rules, tag)
+			invalid := tag != "red" && rules[0].Actions[0]["copy"] == "busy.txt/child.bin"
+			if err := validateRulePaths(config{Rules: rules}, base, active); (err != nil) != invalid {
+				t.Errorf("%q %v: %v", tag, rules, err)
+			}
+		}
+	}
+}
