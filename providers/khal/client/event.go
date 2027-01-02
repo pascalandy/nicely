@@ -66,7 +66,7 @@ func scanCalendar(data []byte, replacing bool) (map[string]int, bool) {
 		return nil, false
 	}
 	var stack []string
-	var uid string
+	var uidProperties int
 	counts := map[string]int{}
 	for i, line := range lines {
 		if line == "" {
@@ -79,7 +79,7 @@ func scanCalendar(data []byte, replacing bool) (map[string]int, bool) {
 		switch name {
 		case "BEGIN":
 			component := strings.ToUpper(value)
-			if i > 0 && component == "VCALENDAR" {
+			if i > 0 && component == "VCALENDAR" || component == "VEVENT" && len(stack) != 1 {
 				return nil, false
 			}
 			if replacing && len(stack) == 1 && component != "VEVENT" && component != "VTIMEZONE" {
@@ -91,19 +91,20 @@ func scanCalendar(data []byte, replacing bool) (map[string]int, bool) {
 				return nil, false
 			}
 			if stack[len(stack)-1] == "VEVENT" {
-				if strings.TrimSpace(uid) == "" {
-					return nil, false
+				if uidProperties != 1 {
+					valid = false
 				}
-				counts[uid]++
-				uid = ""
+				uidProperties = 0
 			}
 			stack = stack[:len(stack)-1]
 		case "UID":
 			if len(stack) == 2 && stack[1] == "VEVENT" {
-				if uid != "" {
-					return nil, false
+				uidProperties++
+				if strings.TrimSpace(value) == "" {
+					valid = false
+				} else {
+					counts[value]++
 				}
-				uid = value
 			}
 		case "RRULE", "EXRULE":
 			if !validRule(value) {

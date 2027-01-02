@@ -140,6 +140,31 @@ func TestEvent(t *testing.T) {
 	}
 }
 
+func TestUIDPerEvent(t *testing.T) {
+	const master = "BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:series\nDTSTART:20261225T100000Z\nRRULE:FREQ=WEEKLY;COUNT=2\nBEGIN:VALARM\nUID:alarm\nEND:VALARM\nEND:VEVENT\n"
+	const exception = "BEGIN:VEVENT\nRECURRENCE-ID:20270101T100000Z\n"
+	const end = "DTSTART:20270101T110000Z\nEND:VEVENT\nEND:VCALENDAR\n"
+	for _, uid := range []string{"UID:series\n", "", "UID:\n", "UID:\nUID:series\n", "UID:series\nUID:series\n"} {
+		data := []byte(master + exception + uid + end)
+		counts, valid := scanCalendar(data, true)
+		if uid == "UID:series\n" {
+			if !valid || len(counts) != 1 || counts["series"] != 2 {
+				t.Fatalf("expected two events in one series, got %v, %t", counts, valid)
+			}
+		} else if valid || components(data) != nil {
+			t.Errorf("accepted invalid recurrence exception with %q", uid)
+		}
+	}
+}
+
+func TestAmbiguousUIDsRemainReserved(t *testing.T) {
+	data := []byte("BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:\nUID:meeting\nUID:other\nEND:VEVENT\nEND:VCALENDAR\n")
+	counts, valid := scanCalendar(data, false)
+	if valid || len(counts) != 2 || counts["meeting"] != 1 || counts["other"] != 1 {
+		t.Fatalf("expected both nonempty UIDs to remain reserved, got %v, %t", counts, valid)
+	}
+}
+
 func TestMixedCalendarSource(t *testing.T) {
 	data := []byte("BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:meeting\nEND:VEVENT\nBEGIN:VTODO\nUID:task\nEND:VTODO\nEND:VCALENDAR\n")
 	if got := components(data); len(got) != 1 || got["meeting"] != 1 {

@@ -37,6 +37,20 @@ func TestUIDMismatch(t *testing.T) {
 		{"multi-uid", multiUID},
 		{"damaged-ics", damagedICS},
 	}
+	for _, tc := range []fixture{
+		{"missing", ""},
+		{"empty", "UID:\n"},
+		{"blank", "UID:  \n"},
+		{"empty-first", "UID:\nUID:meeting\n"},
+		{"empty-last", "UID:meeting\nUID:\n"},
+		{"same-twice", "UID:meeting\nUID:meeting\n"},
+		{"other-first", "UID:other\nUID:meeting\n"},
+		{"other-last", "UID:meeting\nUID:other\n"},
+		{"parameterized-empty", "uid;VALUE=TEXT:\nUID:meeting\n"},
+		{"nested-event", "UID:meeting\nBEGIN:VEVENT\nEND:VEVENT\nUID:meeting\n"},
+	} {
+		cases = append(cases, fixture{tc.name, strings.Replace(sample, "UID:meeting\n", tc.content, 1)})
+	}
 	for _, kind := range []string{"VTODO", "VJOURNAL", "VFREEBUSY", "X-CUSTOM"} {
 		extra := "BEGIN:" + kind + "\nUID:other\nEND:" + kind + "\n"
 		cases = append(cases, fixture{kind, strings.Replace(sample, "END:VCALENDAR", extra+"END:VCALENDAR", 1)})
