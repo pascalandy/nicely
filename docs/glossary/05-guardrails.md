@@ -22,7 +22,7 @@
 - G-keys-out-of-logs: no key appears in a log, a run record, or a commit
   - Type: policy
   - On violation: block
-  - Enforced by: `.gitleaks.toml`, through `lefthook.yml` on staged commits and `just gitleaks` on the history in `just check`
+  - Enforced by: `.gitleaks.toml`, through `lefthook.yml` on staged commits and `just gitleaks` on history reachable from `HEAD` in `just check-full`
   - Why: RULES.md asks it, and a key in a log leaves the keychain for good
   - Note: for logs and run records, documented only
 - G-provider-adds-only: a provider declares commands only under its own root, and never replaces or changes another command
