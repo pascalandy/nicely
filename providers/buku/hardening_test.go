@@ -64,16 +64,27 @@ func TestLimitBoundsUsageInvalid(t *testing.T) {
 }
 
 func TestUpdateClearTagsFlagGroups(t *testing.T) {
-	conflicts := [][]string{
-		{"update", "1", "--clear-tags", "--url", "https://example.com/x"},
-		{"update", "1", "--clear-tags", "--title", "X"},
-		{"update", "1", "--clear-tags", "--note", "X"},
-		{"update", "1", "--clear-tags", "--tag", "x"},
-		{"update", "1", "--clear-tags", "--add-tag", "x"},
-		{"update", "1", "--clear-tags", "--remove-tag", "x"},
+	for _, tag := range []string{"--tag", "--add-tag", "--remove-tag"} {
+		for _, clear := range []string{"--clear-tags", "--clear-tags=false"} {
+			assertManifestUsageInvalid(t, "update", "1", clear, tag, "x")
+		}
 	}
-	for _, args := range conflicts {
-		assertManifestUsageInvalid(t, args...)
+	for _, edit := range [][]string{
+		{"--title", "X"},
+		{"--note", "X"},
+		{"--url", "https://example.com/x", "--title", "X"},
+	} {
+		for _, switches := range [][]string{
+			{"--clear-tags=false"},
+			{"--clear-tags", "--clear-tags=false"},
+			{"--clear-tags=false", "--clear-tags"},
+		} {
+			// The handler checks active conflicts after the last switch wins.
+			args := append([]string{"update", "1"}, switches...)
+			if err := executeManifestCLI(t, append(args, edit...)...); err != nil {
+				t.Errorf("%v %v: %v", switches, edit, err)
+			}
+		}
 	}
 	if err := executeManifestCLI(t, "update", "1", "--clear-tags"); err != nil {
 		t.Fatalf("standalone --clear-tags failed: %v", err)
@@ -133,7 +144,7 @@ func TestClientEnvIsolation(t *testing.T) {
   [ -z "$val" ] || { echo "leaked $v" >&2; exit 9; }
 done
 [ "$NO_COLOR" = "1" ] || { echo "NO_COLOR=$NO_COLOR" >&2; exit 9; }`
-	fakeTool(t, check, nil)
+	fakeToolWithProbe(t, check, "", nil)
 	dbDir, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil {
 		t.Fatal(err)

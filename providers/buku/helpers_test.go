@@ -17,6 +17,7 @@ import (
 // fake answers as buku does. Its database holds the schema line, then the records as JSON.
 // A write stores $AFTER, and the read of an input stores $CONTENTS. EXTRA runs first, and $db is the database.
 const fake = `#!/bin/sh
+BEFORE_PROBE
 [ "$1" = --version ] && { echo 5.1; exit; }
 [ "$1$2$3$4" = --nostdin--np--nc--tacit ] && [ "$LC_ALL" = C ] || exit 9
 db="${5#--db=}"; shift 5; for last; do :; done
@@ -44,8 +45,14 @@ type flags = map[string]string
 // fakeTool installs the fake and what its answers hold.
 func fakeTool(t *testing.T, extra string, env flags) {
 	t.Helper()
+	fakeToolWithProbe(t, "", extra, env)
+}
+
+func fakeToolWithProbe(t *testing.T, before, extra string, env flags) {
+	t.Helper()
+	script := strings.NewReplacer("BEFORE_PROBE", before, "EXTRA", extra).Replace(fake)
 	bin := t.TempDir()
-	if err := os.WriteFile(filepath.Join(bin, "buku"), []byte(strings.Replace(fake, "EXTRA", extra, 1)), 0o700); err != nil { //nolint:gosec // The fake program must run.
+	if err := os.WriteFile(filepath.Join(bin, "buku"), []byte(script), 0o700); err != nil { //nolint:gosec // The fake program must run.
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", bin)

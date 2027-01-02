@@ -56,9 +56,18 @@ func fold(tags []string) []string {
 	return slices.Compact(found)
 }
 
+func bukuEnv() map[string]string {
+	return map[string]string{
+		"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONIOENCODING": "", "PYTHONPATH": "", "PYTHONWARNINGS": "ignore",
+		"BUKU_COLORS": "", "BUKU_DEFAULT_DBDIR": "", "BUKU_CA_CERTS": "", "NO_COLOR": "1",
+		"FIREFOX_PROFILE": "", "BROWSER": "", "EDITOR": "", "TMUX_PANE": "", "STY": "",
+		"COLUMNS": "200",
+	}
+}
+
 // checked finds buku and checks its version once.
 func (c Client) checked(ctx context.Context, call provider.Call) (Client, error) {
-	found, problem := wrap.Check(ctx, call, wrap.Program{Name: "buku", Manifest: c.Manifest})
+	found, problem := wrap.Check(ctx, call, wrap.Program{Name: "buku", Manifest: c.Manifest, Env: bukuEnv()})
 	if problem != nil {
 		return c, &WrapError{*problem}
 	}
@@ -83,12 +92,7 @@ func (c Client) run(ctx context.Context, database, subject string, allowed strin
 	result, err := runner.Run(ctx, runner.Program{
 		Path: c.path, Args: append([]string{"--nostdin", "--np", "--nc", "--tacit", "--db=" + database}, args...),
 		Stdout: &out, Stderr: &problems,
-		Env: runner.Environ(env, map[string]string{
-			"LC_ALL": "C", "PYTHONUTF8": "1", "PYTHONIOENCODING": "", "PYTHONPATH": "", "PYTHONWARNINGS": "ignore",
-			"BUKU_COLORS": "", "BUKU_DEFAULT_DBDIR": "", "BUKU_CA_CERTS": "", "NO_COLOR": "1",
-			"FIREFOX_PROFILE": "", "BROWSER": "", "EDITOR": "", "TMUX_PANE": "", "STY": "",
-			"COLUMNS": "200",
-		}),
+		Env: runner.Environ(env, bukuEnv()),
 	})
 	text := ansi.ReplaceAllString(string(problems.Bytes()), "")
 	switch {
