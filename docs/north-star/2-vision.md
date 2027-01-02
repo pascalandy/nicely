@@ -1,34 +1,37 @@
+---
+status: draft
+---
+
 # Nicely vision
 
-This file says what Nicely is and how agents work with it.
+What should someone be able to do with Nicely, even on a new machine?
 
-## What Nicely is
+## Destination
+
+A person says, "Use Nicely to convert my video." They do not need to know which tool can do it.
+Their agent finds a suitable command, checks what it needs, and asks before installing a missing program.
+The person can inspect the proposed output, decide whether to replace a file, and use the result.
+[D073](decisions/D073-providers-in-the-repository.md) gives this test for the project.
+
+### What Nicely is
 
 Nicely is a curated CLI toolbox that humans and AI agents operate equally well. Its command is `ncly`.
-
-Pascal builds it for his own work first and publishes it for anyone. The repository is public, MIT licensed, and current builds send no telemetry. [D085](decisions/D085-logging-and-telemetry.md) plans opt-out pseudonymous telemetry before v1.0.0.
-
+Pascal builds it for his own work first and publishes it for anyone.
 Nicely runs on macOS and Linux. Omarchy, which is based on Arch, is the reference Linux. Windows is not a target.
+The [business case](1-business-case.md) separates current capabilities from plans, including [D085](decisions/D085-logging-and-telemetry.md).
+Current builds send no telemetry.
 
-## Agents in both directions
+### Agents in both directions
 
-Agents operate `ncly`. Every command runs without a terminal, answers in JSON on request, and fails with an error code and a fix. [Output](../reference/contract/output.md) in the contract lists the few exceptions, such as `--help`. Any agent with a shell can use Nicely, so `ncly` never needs to know which agent calls it.
+Any agent with a shell can use Nicely, so `ncly` never needs to know which agent calls it.
+A person can also use Nicely to give an agent a trusted task.
+A provider that needs another provider uses the same CLI as the agent.
+[Commands and skills](../reference/commands.md#agents-in-both-directions) explains how agents discover commands and recover work.
 
-`ncly` also runs agents, through the `agent` provider. Its first capability runs one trusted Codex task, with model and effort settings. Additional harnesses and named profiles remain in [XT-106](../reference/ideas.md#deferred-work). Other providers compose through the same CLI when their own workflow needs it. [Transcript summary](../reference/ideas.md#deferred-work) remains deferred until a verified tools-off path exists.
+## Signs of success
 
-Agents set `NCLY_NO_INPUT=1` and `NCLY_JSON=1`, then read the bundled `nicely` skill with `ncly skill view nicely`. They discover a command with `ncly describe`. They dry-run a command that writes or bills: the dry run checks what that invocation needs. For a recorded command, they choose a [run ID](../reference/contract/run-ids.md) before the call, so that a lost answer never causes an automatic second charge. `ncly doctor` checks the whole machine, during setup or when a dry run reports a problem that the agent cannot explain. Each provider ships a skill that teaches agents its own commands.
-
-Every provider extends the same loop instead of adding one: its commands appear in `ncly describe`, its skill in `ncly skill list`, and its codes in its manifest. An agent that knows the loop uses a new provider without learning anything else.
-
-| Source of truth | What it establishes |
-|---|---|
-| [Command declaration](../reference/core-spec.md#ncly-describe) | Installed capabilities, input constraints, result types, and supported modes |
-| [Doctor](../reference/core-spec.md#ncly-doctor) | The machine's readiness, with free network checks only on request |
-| [Dry run](../reference/contract/operations.md) | The invocation's plan, its readiness, and the checks that only execution can make |
-| [Run inspection](../reference/core-spec.md#ncly-run) | Saved step evidence and `active`, which reports whether a process holds the run lock |
-| Artifacts | The full output files, referenced by path and verified fingerprints |
-| [Run ID](../reference/contract/run-ids.md) | The one run that a call names, so a repeated call verifies saved work before any further effect |
-
-Commands with paid work or reusable partial results keep records. An agent inspects a recorded failure before choosing a recovery action. Overall exit 75 alone permits an automatic repeat of the same invocation. A saved status describes the operation's last recorded outcome; the execution lock establishes whether a process owns the run now.
-
-Records and verified outputs retain useful work across sessions. The first recorded commands save one item and one paid step, with inspection and verified completion replay. [Explicit resume](../reference/ideas.md#core-ideas) waits for a workflow with reusable partial work. The SDK's record support owns records, locks, and result publication; the provider decides what to reuse or execute. Nicely needs no memory daemon, workflow interpreter, or generic engine for future domains. A record does not keep a process alive, and Nicely has no daemon or scheduler.
+- A person who learned a command through a form can run it again from the printed command line and get the same result
+- An agent can use a newly installed provider without a new integration. It finds the provider's skill and checks the planned effects before it acts
+- When a key is missing, the person can grant access without giving the key to the agent
+- After a lost answer, the next session can verify a saved transcript or identify an uncertain charge. It never has to guess whether to pay again
+- A provider author can make a tool available to people, agents, and other providers without editing core

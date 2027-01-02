@@ -51,6 +51,32 @@ Interactive terminal rendering strips frontmatter, while pipes and `--json` retu
 
 The [agent contract](contract.md) defines the envelope fields and recovery rules that these skills teach.
 
+## Agents in both directions
+
+Agents can call `ncly` without a terminal and request JSON. Failures give an error code and a fix.
+[Modes](contract/modes.md) lists the steps that require a human at a terminal. [Output](contract/output.md) lists the exceptions to JSON output, such as `--help`.
+
+`ncly` also runs agents through the [agent provider](../../providers/agent/spec.md). Its first capability runs one trusted Codex task, with model and effort settings. Additional harnesses and named profiles remain in [XT-106](ideas.md#deferred-work). Other providers compose through the same CLI when their own workflow needs it. [Transcript summary](ideas.md#deferred-work) remains deferred until a verified tools-off path exists.
+
+Agents set `NCLY_NO_INPUT=1` and `NCLY_JSON=1`, then read the bundled `nicely` skill with `ncly skill view nicely`. They discover a command with `ncly describe`. They request a dry run before a command that writes or bills. The dry run checks what that invocation needs. For a recorded command, they choose a [run ID](contract/run-ids.md) before the call. After a lost answer, they can check the record before risking another charge.
+
+`ncly doctor` checks the whole machine, during setup or when a dry run reports a problem that the agent cannot explain.
+Each provider ships a skill that teaches agents its own commands.
+Its commands appear in `ncly describe`, its skill in `ncly skill list`, and its codes in its manifest.
+
+| Source of truth | What it establishes |
+|---|---|
+| [Command declaration](core-spec.md#ncly-describe) | Installed capabilities, input constraints, result types, and supported modes |
+| [Doctor](core-spec.md#ncly-doctor) | The machine's readiness, with free network checks only on request |
+| [Dry run](contract/operations.md) | The invocation's plan, its readiness, and the checks that only execution can make |
+| [Run inspection](core-spec.md#ncly-run) | Saved step evidence and `active`, which reports whether a process holds the run lock |
+| Artifacts | The full output files, referenced by path and verified fingerprints |
+| [Run ID](contract/run-ids.md) | The one run that a call names, so a repeated call verifies saved work before any further effect |
+
+Commands with paid work or reusable partial results keep records. An agent inspects a recorded failure before choosing a recovery action. [Overall exit 75](contract/exit-codes.md) alone permits an automatic repeat of the same invocation. A saved status describes the operation's last recorded outcome. The execution lock establishes whether a process owns the run now.
+
+Records and verified outputs retain useful work across sessions. The first recorded commands save one item and one paid step, with inspection and verified completion replay. [Explicit resume](ideas.md#core-ideas) waits for a workflow with reusable partial work. The SDK's record support owns records, locks, and result publication. The provider decides what to reuse or execute. Nicely needs no memory daemon, workflow interpreter, or generic engine for future domains. A record does not keep a process alive, and Nicely has no daemon or scheduler.
+
 ## Cancellation
 
 A terminal hangup (SIGHUP) counts as SIGTERM unless the caller ignored SIGHUP, as `nohup` does.

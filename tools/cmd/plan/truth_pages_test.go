@@ -21,7 +21,7 @@ func TestProviderPages(t *testing.T) {
 		root := repository(t)
 		write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 		write(t, filepath.Join(root, "README.md"), "[Docs](docs/INDEX.md)\n")
-		write(t, filepath.Join(root, "docs", "INDEX.md"), "[Providers](reference/providers.md) [Commands](reference/commands.md)\n")
+		writeDocsIndex(t, root, "[Providers](reference/providers.md) [Commands](reference/commands.md)\n")
 		write(t, filepath.Join(root, "docs", "reference", "commands.md"), "# Commands\n\n## Bundled skills\n\n| Skill | When |\n|---|---|\n")
 		for _, name := range []string{"jq", "tar"} {
 			write(t, filepath.Join(root, "providers", name, "manifest.toml"), "domain = \""+name+"\"\n\n[programs."+name+"]\n")

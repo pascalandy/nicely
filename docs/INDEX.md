@@ -36,6 +36,7 @@ Maintainers and coding agents use these specifications as source truth:
 
 | Page | Answers |
 |---|---|
+| [Business case](north-star/1-business-case.md) | Who needs Nicely, what it must do, and what remains outside its scope |
 | [Vision](north-star/2-vision.md) | What success looks like for people and agents |
 | [Principles](north-star/3-principles.md) | Which rules shape every design choice |
 | [Decisions](north-star/decisions/INDEX.md) | Why each rule exists, with one record per decision |
@@ -64,10 +65,10 @@ Each page has one type, and its folder shows that type. Choose the type by what 
 |---|---|
 | Learn by doing | `tutorial/` |
 | Complete a task | `how-to/` |
-| Look up a fact or a rule | `reference/` |
+| Look up a fact, a rule, or how the system works | `reference/` |
 | Understand project goals, principles, and decisions | `north-star/` |
 
-- Name the file for its topic, without its type
+- Keep the numbered project pages above together. Name other pages for their topic, without their type
 - Link the page from the section of its type on this page, or from the parent page of its family
 - Create `tutorial/` with its first page
 - Keep this index as the only content page at the root of `docs/`

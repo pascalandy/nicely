@@ -29,7 +29,7 @@ This part of the [core rule index](README.md) holds the rules of `AGENTS.md` and
 | G22 | Stop and report when one check fails three times | [AGENTS.md][agents] | Prose only |
 | G23 | Follow the code map and the rules of each SDK package comment | [AGENTS.md][agents] | [Runtime rules][runtime] S50, S69, and S70, partial: how a child ends, a discarded stream, and two writers on one child |
 | G24 | Apply the provider size exception only to an inventory, to the saved sources that it declares, and to the verified historical progress files | [D081](../../north-star/decisions/D081-distillation-first-runs.md) | [limits][limits] and [migration checks](../../../tools/cmd/plan/limits_migration_test.go) |
-| G25 | Put each page in the `docs/` folder of its type | [AGENTS.md][agents], [dev-preferences.md][dev] | [Layout check][layout], [layout test][layout-test], partial: a page at the root of `docs/` or in the retired folder. A reviewer judges the type |
+| G25 | Put each page in the `docs/` folder of its type | [AGENTS.md][agents], [dev-preferences.md][dev] | [Layout check][layout], [layout test][layout-test], partial: required project pages, the root of `docs/`, and the retired folder. A reviewer judges the type |
 | W01 | Write public code, comments, docs, and commit messages in English; `plan/` may use French or English, and `docs/translations/` holds the translated docs | [RULES.md][rules] | Prose only |
 | W02 | Use placeholders for personal paths and private addresses | [RULES.md][rules] | [Gitleaks rules][gitleaks], partial: known patterns |
 | W03 | Keep keys out of every log | [RULES.md][rules] | [Auth login scenario][auth-login], partial: tested outputs |

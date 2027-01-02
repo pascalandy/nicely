@@ -28,7 +28,7 @@ func TestCheckReachabilityAndTemplateLinks(t *testing.T) {
 			root := repository(t)
 			write(t, filepath.Join(root, "AGENTS.md"), "# AGENTS.md\n")
 			write(t, filepath.Join(root, "README.md"), "[Docs](docs/INDEX.md)\n")
-			write(t, filepath.Join(root, "docs", "INDEX.md"), "# Docs\n")
+			writeDocsIndex(t, root, "# Docs\n")
 			write(t, filepath.Join(root, "docs", folder, "stray.md"), "# Stray\n")
 			var out strings.Builder
 			if err := run([]string{"check", root}, &out); err == nil {
