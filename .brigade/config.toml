@@ -1,0 +1,9 @@
+[project]
+id = "nicely"
+
+[checks]
+full = "just check-full"
+fast = "just check"
+
+[integration]
+target = "main"
