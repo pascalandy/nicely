@@ -240,8 +240,12 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 		if !ok {
 			return false
 		}
-		if stage != "" && e.Sender == "copy" {
-			ctx.entries.observeParents(stage, target)
+		if e.Sender == "move" || e.Sender == "copy" {
+			base := ctx.base
+			if e.Sender == "copy" && stage != "" {
+				base = stage
+			}
+			entries.observeParents(base, relativeName(base, target))
 		}
 		e.Level, e.Msg = "error", *e.actionFailure
 	}

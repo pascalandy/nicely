@@ -54,12 +54,14 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	if n == 0 {
 		return Result{}, invalidConfig(call)
 	}
+	var rules []rule
 	if r.Verb == "sim" || r.Verb == "run" {
 		info, err := os.Stat(r.Directory)
 		if err != nil || !info.IsDir() {
 			return Result{}, invalidDirectory(call)
 		}
-		if validateRulePaths(cfg, r.Directory) != nil {
+		rules = activeRules(cfg.Rules, r.Tags)
+		if validateRulePaths(cfg, r.Directory, rules) != nil {
 			return Result{}, invalidConfig(call)
 		}
 		if _, set := call.Flags["tags"]; set || r.Tags != "" {
@@ -111,7 +113,7 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	if err != nil {
 		return Result{}, invalidDirectory(call)
 	}
-	rules := activeRules(cfg.Rules, r.Tags)
+
 	if r.Verb != "run" {
 		return invoke(ctx, call, p, r.Verb, rules, "", base)
 	}

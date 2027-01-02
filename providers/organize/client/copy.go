@@ -169,26 +169,3 @@ func publishCopy(root *os.Root, stage, rel string, maxAttempts int) (string, err
 	}
 	return "", fs.ErrExist
 }
-
-// A failed copy may have created its parents before opening the source.
-// Count only directories observed under the verified destination, in order.
-func (entries pathEntries) observeParents(stage, path string) {
-	dir := filepath.Dir(path)
-	if dir == "." {
-		return
-	}
-	root, err := os.OpenRoot(stage)
-	if err != nil {
-		return
-	}
-	defer func() { _ = root.Close() }()
-	prefix := ""
-	for _, part := range strings.Split(dir, string(filepath.Separator)) {
-		prefix = filepath.Join(prefix, part)
-		info, err := root.Lstat(prefix)
-		if err != nil || !info.IsDir() {
-			return
-		}
-		entries[prefix] = true
-	}
-}

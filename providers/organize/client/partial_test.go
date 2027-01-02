@@ -21,7 +21,7 @@ func TestExplicitFileLocation(t *testing.T) {
 				t.Fatal(err)
 			}
 			cfg := config{Rules: []rule{{Locations: []string{"sub/a.txt"}, Actions: []map[string]string{{action: "out.bin"}}}}}
-			if err := validateRulePaths(cfg, base); err != nil {
+			if err := validateRulePaths(cfg, base, cfg.Rules); err != nil {
 				t.Fatal(err)
 			}
 			if action != "copy" {
@@ -50,7 +50,7 @@ func TestExplicitRenameChecksSibling(t *testing.T) {
 		t.Fatal(err)
 	}
 	cfg := config{Rules: []rule{{Locations: []string{"a.txt"}, Actions: []map[string]string{{"rename": "out.bin"}}}}}
-	if validateRulePaths(cfg, base) == nil {
+	if validateRulePaths(cfg, base, cfg.Rules) == nil {
 		t.Fatal("accepted a symlink destination")
 	}
 }

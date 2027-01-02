@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 )
 
 // pathEntries records path types at one point in an operation.
@@ -68,8 +69,12 @@ func (p *workingPaths) relocate(base, src, dst string, numbered bool) {
 	if from == "" || to == "" {
 		return
 	}
-	if i := slices.IndexFunc(p.numbered, func(m match) bool { return m.follows(from) }); i >= 0 {
-		p.numbered = slices.Delete(p.numbered, i, i+1)
+	// An existing numbered sibling belongs to the initial snapshot or a
+	// verified action, not to a pending rename with the same stem.
+	if !p.entries.occupied(from) {
+		if i := slices.IndexFunc(p.numbered, func(m match) bool { return m.follows(from) }); i >= 0 {
+			p.numbered = slices.Delete(p.numbered, i, i+1)
+		}
 	}
 	delete(p.entries, from)
 	if numbered {
@@ -78,5 +83,31 @@ func (p *workingPaths) relocate(base, src, dst string, numbered bool) {
 		p.numbered = append(p.numbered, match{next: to, numbered: true})
 	} else {
 		p.entries.addFile(to)
+	}
+}
+
+// A move or copy can create parent directories before the file operation fails.
+// Count only directories observed under the verified destination, in order.
+func (entries pathEntries) observeParents(base, path string) {
+	if entries == nil || !filepath.IsLocal(path) {
+		return
+	}
+	dir := filepath.Dir(path)
+	if dir == "." {
+		return
+	}
+	root, err := os.OpenRoot(base)
+	if err != nil {
+		return
+	}
+	defer func() { _ = root.Close() }()
+	prefix := ""
+	for _, part := range strings.Split(dir, string(filepath.Separator)) {
+		prefix = filepath.Join(prefix, part)
+		info, err := root.Lstat(prefix)
+		if err != nil || !info.IsDir() {
+			return
+		}
+		entries[prefix] = true
 	}
 }

@@ -17,7 +17,7 @@ func TestFileCreatedForLaterRule(t *testing.T) {
 		{Locations: []string{"."}, Actions: []map[string]string{{"move": "two/b.txt"}}},
 		{Locations: []string{"two/b.txt"}, Actions: []map[string]string{{"rename": "out.bin"}}},
 	}
-	if err := validateRulePaths(config{Rules: rules}, base); err != nil {
+	if err := validateRulePaths(config{Rules: rules}, base, rules); err != nil {
 		t.Fatal(err)
 	}
 	const rows = `{"type":"START","simulate":false}
@@ -33,7 +33,7 @@ func TestFileCreatedForLaterRule(t *testing.T) {
 func TestMoveUsesDirectoryAtActionTime(t *testing.T) {
 	base := t.TempDir()
 	rules := []rule{{Locations: []string{"."}, Actions: []map[string]string{{"move": "archive.bin"}, {"rename": "temp.txt"}, {"move": "archive.bin/final.bin"}}}}
-	if err := validateRulePaths(config{Rules: rules}, base); err != nil {
+	if err := validateRulePaths(config{Rules: rules}, base, rules); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.Mkdir(filepath.Join(base, "archive.bin"), 0o700); err != nil {

@@ -141,7 +141,7 @@ func readConfig(path string) ([]byte, config) {
 }
 
 // validateRulePaths rejects any symlink component inside the confirmed working root.
-func validateRulePaths(cfg config, dir string) error {
+func validateRulePaths(cfg config, dir string, active []rule) error {
 	base, err := filepath.EvalSymlinks(dir)
 	if err != nil {
 		return err
@@ -152,13 +152,14 @@ func validateRulePaths(cfg config, dir string) error {
 	}
 	defer func() { _ = root.Close() }()
 	paths := &workingPaths{entries: make(pathEntries)}
-	vacated := make(map[string]bool)
+	var earlier []rule
 	for i := range cfg.Rules {
 		r := &cfg.Rules[i]
 		r.paths = paths
+		active[i].paths = paths
 		dirs := make([]string, 0, len(r.Locations)+1)
 		for _, loc := range r.Locations {
-			if err := noSymlinkPath(root, vacated, loc); err != nil {
+			if err := noSymlinkPath(root, earlier, loc); err != nil {
 				return err
 			}
 			clean := filepath.Clean(loc)
@@ -171,9 +172,9 @@ func validateRulePaths(cfg config, dir string) error {
 				dirs = append(dirs, filepath.Dir(clean))
 			}
 		}
-		for _, a := range r.Actions {
+		for j, a := range r.Actions {
 			if dest, ok := a["move"]; ok {
-				if err := noSymlinkPath(root, vacated, dest); err != nil {
+				if err := noSymlinkPath(root, earlier, dest); err != nil {
 					return err
 				}
 				clean := filepath.Clean(dest)
@@ -185,30 +186,30 @@ func validateRulePaths(cfg config, dir string) error {
 				}
 			}
 			if dest, ok := a["copy"]; ok {
-				if err := noSymlinkPath(root, vacated, dest); err != nil {
+				if err := noSymlinkPath(root, earlier, dest); err != nil {
 					return err
 				}
 				paths.snapshot(root, filepath.Clean(dest))
 			}
 			if name, ok := a["rename"]; ok {
 				for _, d := range dirs {
-					if err := noSymlinkPath(root, vacated, filepath.Join(d, name)); err != nil {
+					if err := noSymlinkPath(root, earlier, filepath.Join(d, name)); err != nil {
 						return err
 					}
 				}
 			}
-		}
-		for _, loc := range r.Locations {
-			clean := filepath.Clean(loc)
-			if dir, known := paths.entries[clean]; known && !dir && (r.Actions[0]["move"] != "" || r.Actions[0]["rename"] != "") {
-				vacated[clean] = true
+			// Only steps already checked can release a path for a later one.
+			if len(active[i].Actions) > 0 && (a["rename"] != "" || a["move"] != "") {
+				prior := *r
+				prior.Actions = r.Actions[j : j+1]
+				earlier = append(earlier, prior)
 			}
 		}
 	}
 	return nil
 }
 
-func noSymlinkPath(root *os.Root, vacated map[string]bool, rel string) error {
+func noSymlinkPath(root *os.Root, earlier []rule, rel string) error {
 	clean := filepath.Clean(rel)
 	if clean == "." {
 		return nil
@@ -227,8 +228,13 @@ func noSymlinkPath(root *os.Root, vacated map[string]bool, rel string) error {
 		if err != nil {
 			return err
 		}
-		if vacated[prefix] && info.Mode().IsRegular() {
-			return nil
+		if prefix != clean && info.Mode().IsRegular() {
+			for _, r := range earlier {
+				if sourceInRule(prefix, r) && !sameResource(prefix, r.Actions[0], root.Name(), false, r.workingEntries()) {
+					return nil
+				}
+			}
+			return fs.ErrInvalid
 		}
 		if info.Mode()&os.ModeSymlink != 0 {
 			return fs.ErrPermission
