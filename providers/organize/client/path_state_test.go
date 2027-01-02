@@ -69,3 +69,54 @@ func TestPreparationTracksVacatedPathsInOrder(t *testing.T) {
 		}
 	}
 }
+
+func TestDirectoryScanPreservesNumberedSiblings(t *testing.T) {
+	for _, locations := range [][]string{{"."}, {"b.txt", "b 2.txt", "b 3.txt"}} {
+		base := t.TempDir()
+		for _, name := range []string{"a.txt", "b.txt", "b 2.txt"} {
+			if err := os.WriteFile(filepath.Join(base, name), nil, 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		rules := []rule{{Locations: []string{"a.txt"}, Actions: []map[string]string{{"rename": "b.txt"}}}, {Locations: locations, Actions: []map[string]string{{"move": "b 3.txt"}}}}
+		if err := validateRulePaths(config{Rules: rules}, base, rules); err != nil {
+			t.Fatal(err)
+		}
+		p := rules[0].paths
+		p.relocate(base, "a.txt", "b.txt", true)
+		p.relocate(base, "b 2.txt", "b 3 2.txt", false)
+		if !p.file("b 3.txt") {
+			t.Errorf("%v lost new sibling", locations)
+		}
+	}
+}
+
+func TestNumberedLeadingDots(t *testing.T) {
+	for name, next := range map[string]string{".env": ".env 2", "..env": "..env 2", "...env.cfg": "...env 2.cfg", "...env.tar.gz": "...env.tar 2.gz"} {
+		m := match{next: name, numbered: true}
+		e := event{Sender: "copy", Path: "a", Msg: "Copy to /stage/" + next}
+		if _, ok := destination(e, name, "/work", "/stage", true, pathEntries{name: false}); !ok || !m.follows(next) {
+			t.Errorf("%q should allow %q", name, next)
+		}
+	}
+}
+
+func TestFailedMoveFollowedByExplicitSource(t *testing.T) {
+	const rows = `{"type":"START","simulate":false}
+{"type":"MSG","rule_nr":0,"level":"info","sender":"move","path":"a.txt","msg":"Move to %[1]s/first.txt"}
+{"type":"MSG","rule_nr":0,"level":"error","sender":"move","path":"a.txt","msg":"Permission denied"}
+{"type":"MSG","rule_nr":1,"sender":"move","path":"first.txt","msg":"Move to %[1]s/second.txt"}
+{"type":"REPORT","success_count":1,"error_count":1}`
+	base := t.TempDir()
+	rules := []rule{{Locations: []string{"a.txt"}, Actions: []map[string]string{{"move": "first.txt"}}}, {Locations: []string{"first.txt"}, Actions: []map[string]string{{"move": "second.txt"}}}}
+	if err := os.WriteFile(filepath.Join(base, "a.txt"), nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := validateRulePaths(config{Rules: rules}, base, rules); err != nil {
+		t.Fatal(err)
+	}
+	got, ok := report(fmt.Sprintf(rows, base), false, "", rules, reportContext{base: base, invalid: "invalid"})
+	if !ok || got.Count != 1 || got.ErrorCount != 1 || !rules[0].paths.file("a.txt") || rules[0].paths.file("first.txt") {
+		t.Fatalf("%+v %v", got, ok)
+	}
+}

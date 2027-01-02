@@ -6,13 +6,17 @@ import (
 	"strings"
 )
 
+func suffix(path string) string {
+	return filepath.Ext(strings.TrimLeft(filepath.Base(path), "."))
+}
+
 func sourceInRule(path string, r rule) bool {
 	if !filepath.IsLocal(path) {
 		return false
 	}
 	// Organize tests the final suffix of the original file. Leading dots
 	// alone do not introduce an extension. All filters must match.
-	ext := strings.TrimPrefix(filepath.Ext(strings.TrimLeft(filepath.Base(path), ".")), ".")
+	ext := strings.TrimPrefix(suffix(path), ".")
 	for _, filter := range r.Filters {
 		if ext == "" {
 			return false
@@ -31,6 +35,9 @@ func sourceInRule(path string, r rule) bool {
 	}
 	for _, loc := range r.Locations {
 		loc = filepath.Clean(loc)
+		if r.paths != nil && loc == path && r.paths.partial[path] {
+			return true
+		}
 		if r.paths != nil && r.paths.file(loc) {
 			if loc == path {
 				return true
@@ -73,10 +80,7 @@ func destination(e event, prescribed, base, stage string, conflict bool, entries
 		}
 		// Within the private stage every earlier allocation is known.
 		// A collision cannot justify an arbitrary numbered destination.
-		ext := filepath.Ext(expected)
-		if ext == filepath.Base(expected) {
-			ext = ""
-		}
+		ext := suffix(expected)
 		stem := strings.TrimSuffix(expected, ext)
 		for n := 2; entries.occupied(expected); n++ {
 			expected = stem + " " + strconv.Itoa(n) + ext

@@ -164,7 +164,7 @@ func publishCopy(root *os.Root, stage, rel string, maxAttempts int) (string, err
 		if !errors.Is(err, fs.ErrExist) {
 			return name, err
 		}
-		ext := filepath.Ext(rel)
+		ext := suffix(rel)
 		name = strings.TrimSuffix(rel, ext) + " " + strconv.Itoa(attempt+1) + ext
 	}
 	return "", fs.ErrExist

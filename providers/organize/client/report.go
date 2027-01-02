@@ -245,7 +245,11 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 			if e.Sender == "copy" && stage != "" {
 				base = stage
 			}
-			entries.observeParents(base, relativeName(base, target))
+			rel := relativeName(base, target)
+			entries.observeParents(base, rel)
+			if e.Sender == "move" {
+				r.paths.failedMove(rel)
+			}
 		}
 		e.Level, e.Msg = "error", *e.actionFailure
 	}
@@ -301,10 +305,7 @@ func (m match) follows(path string) bool {
 	if !m.numbered {
 		return path == m.next
 	}
-	ext := filepath.Ext(m.next)
-	if ext == filepath.Base(m.next) {
-		ext = ""
-	}
+	ext := suffix(m.next)
 	counter, ok := strings.CutPrefix(path, strings.TrimSuffix(m.next, ext)+" ")
 	if !ok {
 		return false

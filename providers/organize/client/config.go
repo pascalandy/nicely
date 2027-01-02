@@ -164,6 +164,9 @@ func validateRulePaths(cfg config, dir string, active []rule) error {
 			}
 			clean := filepath.Clean(loc)
 			paths.snapshot(root, clean)
+			if paths.entries[clean] {
+				paths.snapshotSiblings(root, clean)
+			}
 			if dir, known := paths.entries[clean]; !known || dir {
 				dirs = append(dirs, clean)
 			}

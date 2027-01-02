@@ -28,12 +28,54 @@ func (entries pathEntries) addFile(path string) {
 type workingPaths struct {
 	entries  pathEntries
 	numbered []match
+	scanned  map[string]bool
+	partial  map[string]bool
 }
 
 func (p *workingPaths) snapshot(root *os.Root, path string) {
 	if info, err := root.Lstat(path); err == nil {
 		p.entries[path] = info.IsDir()
 	}
+}
+
+// A directory rule can move an existing sibling before the new numbered
+// file is mentioned. Remember possible numbered occupants before execution.
+func (p *workingPaths) snapshotSiblings(root *os.Root, dir string) {
+	if p.scanned[dir] {
+		return
+	}
+	if p.scanned == nil {
+		p.scanned = make(map[string]bool)
+	}
+	p.scanned[dir] = true
+	f, err := root.Open(dir)
+	if err != nil {
+		return
+	}
+	defer func() { _ = f.Close() }()
+	for {
+		batch, err := f.ReadDir(128)
+		for _, entry := range batch {
+			if strings.Contains(entry.Name(), " ") && entry.Type().IsRegular() {
+				p.entries[filepath.Join(dir, entry.Name())] = false
+			}
+		}
+		if err != nil {
+			return
+		}
+	}
+}
+
+// A failed move can leave both files. Its target is only a candidate
+// for an exact later source event. It does not reserve a destination.
+func (p *workingPaths) failedMove(target string) {
+	if p == nil || target == "" {
+		return
+	}
+	if p.partial == nil {
+		p.partial = make(map[string]bool)
+	}
+	p.partial[target] = true
 }
 
 func (p *workingPaths) file(path string) bool {
@@ -77,6 +119,7 @@ func (p *workingPaths) relocate(base, src, dst string, numbered bool) {
 		}
 	}
 	delete(p.entries, from)
+	delete(p.partial, from)
 	if numbered {
 		// The tool reports the requested name until a later action identifies
 		// the numbered file. Never replace the existing occupant in the model.
