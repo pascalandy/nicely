@@ -76,10 +76,16 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 			reject()
 			continue
 		}
-		if discarded.fragment(e) {
+		// A verified action on a new source can reuse an intermediate
+		// name from a broken chain. Only accept its own continuation.
+		followsCurrent := current.step > 0 && e.Rule != nil && *e.Rule == ruleIndex && current.follows(e.Path)
+		if !followsCurrent && discarded.fragment(e) {
 			continue
 		}
-		if current.path != "" && e.Rule != nil && *e.Rule != ruleIndex {
+		// A missing or inconsistent continuation must not consume the
+		// first event of the next file under the same rule.
+		if current.path != "" && e.Rule != nil && (*e.Rule != ruleIndex ||
+			(!followsCurrent && current.conflict != e.Path && startsMatch(e, rules[ruleIndex], msg.base))) {
 			reject()
 			if discarded.fragment(e) {
 				continue
@@ -93,7 +99,7 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 			continue
 		}
 		if blocked {
-			if !broken.independent(e, ruleIndex, rules) {
+			if !broken.independent(e, ruleIndex, rules, msg.base) {
 				continue
 			}
 			blocked = false
@@ -131,9 +137,25 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 	return res, false
 }
 
-// A new file is a boundary for a single action. For a chain, wait for
-// a later rule and reject events that could still belong to the broken tail.
-func (m match) independent(e event, previous int, rules []rule) bool {
+// A chain may restart only at a valid first action on a fresh source.
+// The caller has already excluded paths from broken chains.
+func startsMatch(e event, r rule, base string) bool {
+	if !sourceInRule(e.Path, r) || e.Level == "error" || len(r.Actions) == 0 {
+		return false
+	}
+	first := r.Actions[0]
+	if e.Sender == "conflict" {
+		return matchesConflict(e, first, base, "", nil)
+	}
+	target, ok := first[e.Sender]
+	if !ok {
+		return false
+	}
+	_, ok = destination(e, target, base, "", false, nil)
+	return ok
+}
+
+func (m match) independent(e event, previous int, rules []rule, base string) bool {
 	if previous < 0 {
 		return true
 	}
@@ -142,7 +164,7 @@ func (m match) independent(e event, previous int, rules []rule) bool {
 	}
 	steps := rules[previous].Actions
 	if *e.Rule == previous {
-		return len(steps) == 1 && m.path != ""
+		return m.path != "" && (len(steps) == 1 || startsMatch(e, rules[previous], base))
 	}
 	// brokenPaths already excluded the observed continuation. A different
 	// source can legitimately share the same action or numbered stem.
@@ -177,7 +199,7 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 	step := r.Actions[m.step]
 	if e.Sender == "conflict" && e.Level != "error" {
 		if e.Msg == "Same resource: Skipped." {
-			if m.conflict == "" || !sameResource(e.Path, step, ctx.base) {
+			if m.conflict == "" || !sameResource(e.Path, step, ctx.base, sim) {
 				return false
 			}
 			m.conflict = ""

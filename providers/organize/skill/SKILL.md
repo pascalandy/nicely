@@ -15,7 +15,7 @@ Use `ncly organize run` after reviewing the preview.
 A real run needs confirmation or `--force`.
 To filter rules, pass nonempty, comma-separated names with `--tags`. The last value wins.
 The dry run checks inputs.
-Only execution can detect conflicts or partial work.
+Execution can encounter conflicts or leave partial work.
 Inspect the folder before retrying.
 Organize can add a number to avoid a name collision.
 After a rename conflict, inspect the folder for the final name.
@@ -23,6 +23,10 @@ After a rename conflict, inspect the folder for the final name.
 Use simple rules with relative locations, optional tags, extension filters, and literal rename, move, or copy destinations.
 Put copy last in a rule.
 Copies are published with private permissions after the run.
+When a copy targets its own source, `sim` reports a skipped match.
+A confirmed `run` stages the copy and publishes it under a free numbered name.
+For example, copying `sub/a.txt` to itself can create `sub/a 2.txt` while keeping the original.
+Check `results` for the published path.
 Use `ncly organize sim` without a tag filter to preview all rules.
 
 ```yaml

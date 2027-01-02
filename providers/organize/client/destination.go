@@ -126,12 +126,16 @@ func requestedPath(name, src, base string, staged bool, copies []stagedCopy) str
 }
 
 // The conflict was already checked against the declared destination.
-// A skipped move must resolve to the exact source, including folder targets.
-func sameResource(path string, step map[string]string, base string) bool {
+// Only simulation copies directly to the requested destination. Real copies
+// use a private staging directory and must have a verified output.
+func sameResource(path string, step map[string]string, base string, sim bool) bool {
 	if name, ok := step["rename"]; ok {
 		return name == filepath.Base(path)
 	}
 	dst, ok := step["move"]
+	if !ok && sim {
+		dst, ok = step["copy"]
+	}
 	if !ok {
 		return false
 	}
