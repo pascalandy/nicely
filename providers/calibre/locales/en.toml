@@ -83,8 +83,18 @@ other = "Use a local .xml or .rss file with embedded text, no resources and a di
 
 ["calibre.text.plan-feed"]
 description = "Preview of a local feed conversion"
-other = "Would write {{.Output}} (articles: {{.Articles}}, links neutralized: {{.Links}})"
+other = "Would write {{.Output}} ({{.Articles}}, {{.Links}})"
 
 ["calibre.text.done-feed"]
 description = "Published local feed conversion"
-other = "Wrote {{.Output}} (articles: {{.Articles}}, links neutralized: {{.Links}})"
+other = "Wrote {{.Output}} ({{.Articles}}, {{.Links}})"
+
+["calibre.text.articles"]
+description = "Number of articles included in the local RSS book"
+one = "{{.Count}} article"
+other = "{{.Count}} articles"
+
+["calibre.text.links"]
+description = "Number of links neutralized in the local RSS book"
+one = "{{.Count}} link neutralized"
+other = "{{.Count}} links neutralized"

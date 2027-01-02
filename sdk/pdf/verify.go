@@ -15,18 +15,21 @@ import (
 )
 
 var (
-	typeCatalog = regexp.MustCompile(`/Type\s*/Catalog(?:\s|/|<|>|\[|\]|$)`)
-	typePages   = regexp.MustCompile(`/Type\s*/Pages(?:\s|/|<|>|\[|\]|$)`)
-	typePage    = regexp.MustCompile(`/Type\s*/Page(?:\s|/|<|>|\[|\]|$)`)
-	typeObjStm  = regexp.MustCompile(`/Type\s*/ObjStm(?:\s|/|<|>|\[|\]|$)`)
-	mediaBox    = regexp.MustCompile(`/MediaBox\s*\[\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s*\]`)
-	refSize     = regexp.MustCompile(`/Size\s+(\d+)`)
-	refRoot     = regexp.MustCompile(`/Root\s+(\d+)\s+(\d+)\s+R`)
-	refPages    = regexp.MustCompile(`/Pages\s+(\d+)\s+(\d+)\s+R`)
-	refCount    = regexp.MustCompile(`/Count\s+(\d+)`)
-	refKids     = regexp.MustCompile(`/Kids\s*\[([^\]]+)\]`)
-	refContents = regexp.MustCompile(`/Contents\s+(\d+)\s+(\d+)\s+R`)
-	refAny      = regexp.MustCompile(`(\d+)\s+(\d+)\s+R`)
+	typeCatalog  = regexp.MustCompile(`/Type\s*/Catalog(?:\s|/|<|>|\[|\]|$)`)
+	typePages    = regexp.MustCompile(`/Type\s*/Pages(?:\s|/|<|>|\[|\]|$)`)
+	typePage     = regexp.MustCompile(`/Type\s*/Page(?:\s|/|<|>|\[|\]|$)`)
+	typeObjStm   = regexp.MustCompile(`/Type\s*/ObjStm(?:\s|/|<|>|\[|\]|$)`)
+	mediaBox     = regexp.MustCompile(`/MediaBox\s*\[\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s*\]`)
+	refSize      = regexp.MustCompile(`/Size\s+(\d+)`)
+	refRoot      = regexp.MustCompile(`/Root\s+(\d+)\s+(\d+)\s+R`)
+	refPages     = regexp.MustCompile(`/Pages\s+(\d+)\s+(\d+)\s+R`)
+	refCount     = regexp.MustCompile(`/Count\s+(\d+)`)
+	refKids      = regexp.MustCompile(`/Kids\s*\[([^\]]+)\]`)
+	indirectKids = regexp.MustCompile(`/Kids\s+(\d+)\s+(\d+)\s+R(?:\s|/|>|$)`)
+	kidsArray    = regexp.MustCompile(`^\s*\[((?:\s*\d+\s+\d+\s+R\b)+)\s*\]\s*$`)
+	encrypted    = regexp.MustCompile(`/Encrypt(?:[^A-Za-z]|$)`)
+	refContents  = regexp.MustCompile(`/Contents\s+(\d+)\s+(\d+)\s+R`)
+	refAny       = regexp.MustCompile(`(\d+)\s+(\d+)\s+R`)
 )
 
 type objKey struct{ num, gen int }
@@ -38,7 +41,7 @@ type objKey struct{ num, gen int }
 //   - the bytes of a Flate stream, without the meaning of its decode parameters
 //   - the page tree, from the root to at least one page with a media box
 //
-// Verify knows only the shapes of PDF that Ghostscript and Tesseract write. It
+// Verify knows only the shapes of PDF that Ghostscript, Tesseract and Calibre write. It
 // refuses a complete PDF of another shape: a catalog or pages in an object
 // stream, a predictor in the cross-reference stream, encryption, and
 // linearization. A rewrite by qpdf and a drawing by librsvg have some of them,
@@ -206,7 +209,24 @@ func (f *file) walkPages(key objKey, inheritedBox bool, visited map[objKey]bool)
 		}
 		kidsMatch := refKids.FindStringSubmatch(s)
 		if len(kidsMatch) != 2 {
-			return 0, fmt.Errorf("PDF /Pages missing /Kids")
+			// Qt stores the Kids array in a separate object. Follow the original
+			// cross-reference without changing the bytes or their offsets.
+			arrayKey, err := parseRef(indirectKids, s, "/Kids")
+			if err != nil {
+				return 0, err
+			}
+			arrayOff, ok := f.objs[arrayKey]
+			if !ok {
+				return 0, fmt.Errorf("PDF /Kids array missing from xref")
+			}
+			array, err := f.object(arrayKey, arrayOff)
+			if err != nil {
+				return 0, err
+			}
+			kidsMatch = kidsArray.FindStringSubmatch(string(array))
+			if len(kidsMatch) != 2 {
+				return 0, fmt.Errorf("PDF invalid indirect /Kids array")
+			}
 		}
 		kidRefs := refAny.FindAllStringSubmatch(kidsMatch[1], -1)
 		if len(kidRefs) < 1 {

@@ -1,6 +1,7 @@
 package calibre
 
 import (
+	"archive/zip"
 	"bytes"
 	"os"
 	"strings"
@@ -45,9 +46,10 @@ test "$3 $4 $5" = "--flow-size 0 --keep-ligatures" || exit 17
 	c.JSON = false
 	c.Stdout = &buf
 	for _, dry := range []string{"true", "false"} {
+		buf.Reset()
 		c.Flags["dry-run"] = dry
 		data := check(t, c, "", 0).Data.(map[string]any)
-		if data["articles"] != 1 || data["links_neutralized"] != 1 || !strings.Contains(buf.String(), "links neutralized: 1") {
+		if data["articles"] != 1 || data["links_neutralized"] != 1 || !strings.Contains(buf.String(), "(1 article, 1 link neutralized)") {
 			t.Fatal(data, buf.String())
 		}
 		if dry == "true" {
@@ -109,4 +111,60 @@ func TestFeedBoundaries(t *testing.T) {
 			check(t, c, "CALIBRE_INPUT_INVALID", 2)
 		})
 	}
+}
+
+// Give the two counts opposite plural forms so neither can select both.
+func TestFeedCountMessages(t *testing.T) {
+	const plain = "<item><title>Harbour</title><description>Still water.</description></item>"
+	for _, tc := range []struct {
+		items, want     string
+		articles, links int
+	}{
+		{strings.Replace(rssEntry, "lighthouse", `<a href="https://example.org">lighthouse</a>`, 1), "1 article, 2 links neutralized", 1, 2},
+		{rssEntry + plain, "2 articles, 1 link neutralized", 2, 1},
+	} {
+		t.Run(tc.want, func(t *testing.T) {
+			dst := t.TempDir() + "/book.epub"
+			c := feedCall(t, dst, "")
+			writeFile(t, c.Args[0], rssStart+tc.items+rssEnd)
+			if tc.articles == 2 {
+				result := writeFile(t, t.TempDir()+"/result", twoArticleBook(t))
+				tool(t, "/bin/cp '"+result+"' \"$2\"")
+			}
+			c.Mode = contract.NonInteractive
+			c.JSON = false
+			for _, phase := range []struct{ dry, verb string }{{"true", "Would write"}, {"false", "Wrote"}} {
+				var buf bytes.Buffer
+				c.Stdout = &buf
+				c.Flags["dry-run"] = phase.dry
+				data := check(t, c, "", 0).Data.(map[string]any)
+				want := phase.verb + " " + provider.Display(dst) + " (" + tc.want + ")\n"
+				if buf.String() != want || data["articles"] != tc.articles || data["links_neutralized"] != tc.links {
+					t.Errorf("got %q and %v, want %q", buf.String(), data, want)
+				}
+			}
+		})
+	}
+}
+
+func twoArticleBook(t *testing.T) string {
+	t.Helper()
+	const second = "feed_0/article_1/page.xhtml"
+	book := rewrite(t, strings.NewReplacer(
+		"page.xhtml", "feed_0/article_0/page.xhtml", "<body>", "<body><h2>Beacon</h2>",
+		"</manifest>", `<item id="q" href="`+second+`" media-type="application/xhtml+xml"/></manifest>`,
+		"</spine>", `<itemref idref="q"/></spine>`))
+	r, err := zip.NewReader(strings.NewReader(book), int64(len(book)))
+	must(t, err)
+	var b bytes.Buffer
+	w := zip.NewWriter(&b)
+	for _, f := range r.File {
+		must(t, w.Copy(f))
+	}
+	page, err := w.Create(second)
+	must(t, err)
+	_, err = page.Write([]byte("<html><body><h2>Harbour</h2><p>Still water.</p></body></html>"))
+	must(t, err)
+	must(t, w.Close())
+	return b.String()
 }

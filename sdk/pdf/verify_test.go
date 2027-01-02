@@ -132,3 +132,30 @@ func refuse(t *testing.T, defects map[string]defect) {
 		}
 	}
 }
+
+func TestQtPageTree(t *testing.T) {
+	var doc, table bytes.Buffer
+	doc.WriteString("%PDF-1.4\n")
+	table.WriteString("xref\n0 5\n0000000000 65535 f \n")
+	for i, body := range []string{"<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Count 1/Kids 4 0 R>>", "<</Type/Page/MediaBox[0 0 100 100]/Parent 2 0 R>>", "[ 3 0 R]"} {
+		fmt.Fprintf(&table, "%010d 00000 n \n", doc.Len())
+		fmt.Fprintf(&doc, "%d 0 obj%s\nendobj\n", i+1, body)
+	}
+	fmt.Fprintf(&table, "trailer\n<</Root 1 0 R/Size 5>>\nstartxref\n%d\n%%%%EOF\n", doc.Len())
+	doc.Write(table.Bytes())
+	if err := Verify(doc.Bytes()); err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range []string{
+		strings.Replace(doc.String(), "/Size", "/Encrypt 7 0 R/Size", 1),
+		strings.Replace(doc.String(), "[ 3 0 R]", "[ 3 0 X]", 1),
+		strings.Replace(doc.String(), "startxref", "startxrefX", 1),
+		strings.Replace(doc.String(), "[ 3 0 R]", "[ 8 0 R]", 1),
+		strings.Replace(doc.String(), "/Kids 4", "/Kids 9", 1),
+		strings.Replace(doc.String(), "0000000009", "0000000008", 1),
+	} {
+		if Verify([]byte(bad)) == nil {
+			t.Fatal("damaged Qt page tree accepted")
+		}
+	}
+}

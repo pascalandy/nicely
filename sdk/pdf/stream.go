@@ -63,14 +63,16 @@ func (f *file) object(key objKey, off int) ([]byte, error) {
 		return nil, fmt.Errorf("PDF object %d %d missing header", key.num, key.gen)
 	}
 	afterHdr := chunk[len(prefix):]
-	if len(afterHdr) == 0 || (afterHdr[0] != '\n' && afterHdr[0] != '\r' && afterHdr[0] != ' ' && afterHdr[0] != '\t' && afterHdr[0] != '<') {
-		return nil, fmt.Errorf("PDF object %d %d malformed delimiter", key.num, key.gen)
-	}
 	endIdx := bytes.LastIndex(afterHdr, []byte("endobj"))
 	if endIdx < 0 {
 		return nil, fmt.Errorf("PDF object %d %d missing endobj", key.num, key.gen)
 	}
-	return afterHdr[:endIdx], nil
+	body := afterHdr[:endIdx]
+	// Qt can put the opening bracket of a reference array immediately after obj.
+	if len(body) == 0 || (!bytes.ContainsAny(body[:1], " \n\r\t<") && !kidsArray.Match(body)) {
+		return nil, fmt.Errorf("PDF object %d %d malformed delimiter", key.num, key.gen)
+	}
+	return body, nil
 }
 
 func findStreamStart(body []byte) (int, int, bool) {

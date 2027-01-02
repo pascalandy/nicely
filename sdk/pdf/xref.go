@@ -71,6 +71,9 @@ func parseClassicXref(data []byte, xrefOff, sxIdx int) (map[objKey]int, objKey, 
 	if !strings.HasPrefix(dict, "<<") || !strings.HasSuffix(dict, ">>") {
 		return nil, objKey{}, fmt.Errorf("PDF trailer dictionary is malformed")
 	}
+	if encrypted.MatchString(dict) {
+		return nil, objKey{}, fmt.Errorf("PDF encryption is unsupported")
+	}
 	if err := checkSize(trailer, totalEntries); err != nil {
 		return nil, objKey{}, err
 	}
@@ -96,6 +99,9 @@ func (f *file) parseXRefStream(xrefOff, sxIdx int) (map[objKey]int, map[int]comp
 		return nil, nil, objKey{}, fmt.Errorf("PDF XRef object missing stream")
 	}
 	dict := string(objChunk[:streamPos])
+	if encrypted.MatchString(dict) {
+		return nil, nil, objKey{}, fmt.Errorf("PDF encryption is unsupported")
+	}
 	if !typeXRef.MatchString(dict) {
 		return nil, nil, objKey{}, fmt.Errorf("PDF XRef stream missing /Type /XRef")
 	}

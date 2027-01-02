@@ -12,6 +12,8 @@ import (
 	"os"
 	"path"
 	"strings"
+
+	"github.com/pascalandy/nicely/sdk/pdf"
 )
 
 const maxBook = 128 << 20
@@ -31,7 +33,7 @@ func readBook(name, format string) ([]byte, error) {
 		return nil, ErrInput
 	}
 	if format == "pdf" {
-		if !validPDF(data) {
+		if pdf.Verify(data) != nil {
 			return nil, ErrInput
 		}
 	} else if !validEPUB(data) {

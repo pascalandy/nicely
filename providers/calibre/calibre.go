@@ -68,7 +68,8 @@ func convert(from, to string) provider.Handler {
 		params := map[string]any{"Output": provider.Display(r.Output)}
 		if from == "rss" {
 			data["articles"], data["links_neutralized"] = res.Articles, res.LinksNeutralized
-			params["Articles"], params["Links"] = res.Articles, res.LinksNeutralized
+			params["Articles"] = call.Printer.N("calibre.text.articles", res.Articles)
+			params["Links"] = call.Printer.N("calibre.text.links", res.LinksNeutralized)
 			text = "calibre.text.done-feed"
 			if r.DryRun {
 				text = "calibre.text.plan-feed"
