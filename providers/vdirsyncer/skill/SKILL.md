@@ -8,6 +8,7 @@ description: Inspect and synchronize local calendar or contact folders and their
 Use vdirsyncer 0.21.0 for a local pair. No account, payment or server is needed.
 Prepare a folder named `pair` with two folders, `left` and `right`. Either can be empty.
 Use one UTF-8 item per file, all `.ics` or all `.vcf`, with balanced components. Empty pairs default to `.ics`.
+For sync, use uppercase `UID` with a nonempty value. Keep its name, parameters and colon together on the first line.
 Keep only items and optional UTF-8 `displayname`, `color` and `description` files in each side.
 Use the optional `status` folder only from a trusted previous result; malformed status JSON and invalid SQLite headers are refused.
 A symlink to the pair root resolves to its target. Symlinks inside the pair and custom configs are refused.

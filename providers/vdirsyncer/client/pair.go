@@ -18,6 +18,7 @@ import (
 type Pair struct {
 	Root, Extension string
 	Left, Right     int
+	unsafeUID       bool
 }
 
 // Resolve the physical parent before joining paths. In particular a symlink
@@ -111,7 +112,7 @@ func inspectSubdir(root, name string, p *Pair) error {
 			continue
 		}
 		ext := filepath.Ext(file)
-		if (ext != ".ics" && ext != ".vcf") || (p.Extension != "" && p.Extension != ext) || strings.HasPrefix(f.Name(), ".") || !validItem(file, ext) {
+		if (ext != ".ics" && ext != ".vcf") || (p.Extension != "" && p.Extension != ext) || strings.HasPrefix(f.Name(), ".") || !p.validItem(file, ext) {
 			return ErrInput
 		}
 		p.Extension = ext
@@ -250,7 +251,7 @@ func validSQLiteFile(path string) bool {
 	return true
 }
 
-func validItem(path, ext string) bool {
+func (p *Pair) validItem(path, ext string) bool {
 	data, err := os.ReadFile(path)
 	if err != nil || !utf8.Valid(data) || bytes.IndexByte(data, 0) >= 0 {
 		return false
@@ -265,18 +266,17 @@ func validItem(path, ext string) bool {
 	props := 0
 	for i := 0; i < len(rawLines); i++ {
 		line := bytes.TrimSuffix(rawLines[i], []byte("\r"))
-		if ext == ".ics" {
-			if continuation(line) {
+		firstLen := len(line)
+		if continuation(line) {
+			return false
+		}
+		// Both formats allow a property to fold before its first colon.
+		for i+1 < len(rawLines) && continuation(rawLines[i+1]) {
+			if len(line) == 0 {
 				return false
 			}
-			// A calendar property can fold before its first colon.
-			for i+1 < len(rawLines) && continuation(rawLines[i+1]) {
-				if len(line) == 0 {
-					return false
-				}
-				i++
-				line = append(line, bytes.TrimSuffix(rawLines[i][1:], []byte("\r"))...)
-			}
+			i++
+			line = append(line, bytes.TrimSuffix(rawLines[i][1:], []byte("\r"))...)
 		}
 		if len(bytes.TrimSpace(line)) == 0 {
 			continue
@@ -284,31 +284,46 @@ func validItem(path, ext string) bool {
 		if rootClosed {
 			return false
 		}
-		if len(stack) > 0 && continuation(line) {
-			if props == 0 {
-				return false
-			}
-			continue
-		}
 		colon := bytes.IndexByte(line, ':')
 		if colon <= 0 {
 			return false
 		}
 		key := line[:colon]
+		property, params, _ := bytes.Cut(key, []byte(";"))
+		name := property[bytes.LastIndexByte(property, '.')+1:]
+		// vdirsyncer 0.21.0 looks for a literal UID prefix before unfolding its value.
+		if bytes.EqualFold(name, []byte("UID")) && (colon >= firstLen ||
+			!bytes.Equal(property, []byte("UID")) || bytes.Count(params, []byte(`"`))%2 != 0 ||
+			len(bytes.TrimSpace(line[colon+1:])) == 0) {
+			p.unsafeUID = true
+		}
+		begin := bytes.EqualFold(key, []byte("BEGIN"))
+		end := bytes.EqualFold(key, []byte("END"))
+		if !begin && !end {
+			if len(stack) == 0 {
+				return false
+			}
+			props++
+			continue
+		}
 		val := string(bytes.TrimSpace(line[colon+1:]))
+		if !validComponentName(val) {
+			return false
+		}
+		val = strings.ToUpper(val)
 		if len(stack) == 0 {
-			if !bytes.Equal(key, []byte("BEGIN")) || val != kind {
+			if !begin || val != kind {
 				return false
 			}
 			stack = append(stack, kind)
 			continue
 		}
-		if bytes.Equal(key, []byte("BEGIN")) {
-			if ext == ".vcf" || !validComponentName(val) {
+		if begin {
+			if ext == ".vcf" {
 				return false
 			}
 			stack = append(stack, val)
-		} else if bytes.Equal(key, []byte("END")) {
+		} else {
 			if stack[len(stack)-1] != val {
 				return false
 			}
@@ -316,8 +331,6 @@ func validItem(path, ext string) bool {
 			if len(stack) == 0 {
 				rootClosed = true
 			}
-		} else {
-			props++
 		}
 	}
 	return rootClosed && len(stack) == 0 && props > 0
@@ -333,9 +346,17 @@ func validComponentName(name string) bool {
 	}
 	for i := range len(name) {
 		c := name[i]
-		if (c < 'A' || c > 'Z') && (c < '0' || c > '9') && c != '-' {
+		if (c < 'A' || c > 'Z') && (c < 'a' || c > 'z') && (c < '0' || c > '9') && c != '-' {
 			return false
 		}
 	}
 	return true
+}
+
+func inspectFor(path, verb string) (Pair, error) {
+	p, err := Inspect(path)
+	if err == nil && verb == "sync" && p.unsafeUID {
+		return Pair{}, ErrUID
+	}
+	return p, err
 }

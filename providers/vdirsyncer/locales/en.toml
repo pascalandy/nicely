@@ -101,3 +101,11 @@ other = "Synchronized metadata in {{.Output}}"
 ["vdirsyncer.plan.metasync"]
 description = "Local pair plan metasync"
 other = "Synchronize display names, colors and descriptions in a new pair at {{.Output}}"
+
+["vdirsyncer.uid.invalid"]
+description = "Sync cannot reliably identify an item by its UID"
+other = "vdirsyncer cannot reliably read an item UID"
+
+["vdirsyncer.uid.hint"]
+description = "How to keep the UID readable by the sync engine"
+other = "Use uppercase UID with a nonempty value. Keep the property name, parameters and colon on the first line"

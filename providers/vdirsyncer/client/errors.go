@@ -9,6 +9,7 @@ import (
 
 var (
 	ErrInput    = errors.New("invalid local pair")
+	ErrUID      = errors.New("unreliable item UID")
 	ErrOutput   = errors.New("unavailable output")
 	ErrConflict = errors.New("conflicting changes on both sides")
 	ErrResult   = errors.New("unexpected vdirsyncer result")

@@ -48,6 +48,8 @@ func handle(ctx context.Context, call provider.Call) contract.Outcome {
 		switch {
 		case errors.As(err, &failure):
 			return failure.Outcome
+		case errors.Is(err, client.ErrUID):
+			return provider.Fail(call, "VDIRSYNCER_INVALID_PAIR", "vdirsyncer.uid.invalid", "vdirsyncer.uid.hint", nil)
 		case errors.Is(err, client.ErrInput):
 			return provider.Fail(call, "VDIRSYNCER_INVALID_PAIR", "vdirsyncer.pair.invalid", "vdirsyncer.pair.hint", nil)
 		case errors.Is(err, client.ErrOutput):

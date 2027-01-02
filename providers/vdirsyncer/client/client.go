@@ -25,7 +25,7 @@ func (c Client) Run(ctx context.Context, call provider.Call, verb, input, output
 	if _, problem := wrap.Check(ctx, call, c.program()); problem != nil {
 		return Pair{}, &Failure{*problem}
 	}
-	pair, err := Inspect(input)
+	pair, err := inspectFor(input, verb)
 	if err != nil {
 		return Pair{}, err
 	}
@@ -55,7 +55,7 @@ func (c Client) Run(ctx context.Context, call provider.Call, verb, input, output
 	if err = os.Chmod(statusDir, 0o700); err != nil {
 		return Pair{}, err
 	}
-	copyPair, err := Inspect(stage)
+	copyPair, err := inspectFor(stage, verb)
 	if err != nil {
 		return Pair{}, err
 	}
@@ -66,7 +66,7 @@ func (c Client) Run(ctx context.Context, call provider.Call, verb, input, output
 	if err = c.execute(ctx, call, verb, copyPair); err != nil {
 		return Pair{}, err
 	}
-	result, err := Inspect(stage)
+	result, err := inspectFor(stage, verb)
 	if err != nil || (verb == "sync" && result.Left != result.Right) {
 		return Pair{}, ErrResult
 	}
