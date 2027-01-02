@@ -5,10 +5,14 @@ import (
 	"context"
 	"embed"
 	"errors"
+	"os"
+	"strconv"
 
 	"github.com/pascalandy/nicely/providers/duplicity/client"
 	"github.com/pascalandy/nicely/sdk/contract"
+	"github.com/pascalandy/nicely/sdk/platform"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/tui"
 )
 
 //go:embed manifest.toml
@@ -32,7 +36,10 @@ func failure(c provider.Call, err error) contract.Outcome {
 	var recovery *client.RecoveryError
 	switch {
 	case errors.As(err, &recovery):
-		return provider.Fail(c, contract.Runtime, "duplicity.recovery", "duplicity.recovery_hint", fields{"Backup": provider.DisplayPath(recovery.Backup)})
+		if recovery.Backup == "" {
+			return provider.Fail(c, contract.Runtime, "duplicity.recovery_unknown", "duplicity.recovery_unknown_hint", nil)
+		}
+		return provider.Fail(c, contract.Runtime, "duplicity.recovery", "duplicity.recovery_hint", fields{"Backup": strconv.QuoteToGraphic(recovery.Backup)})
 	case errors.Is(err, client.ErrInvalid):
 		return provider.Fail(c, "DUPLICITY_INVALID", "duplicity.invalid", "duplicity.fix", nil)
 	case errors.Is(err, client.ErrOccupied):
@@ -44,28 +51,52 @@ func failure(c provider.Call, err error) contract.Outcome {
 
 func handle(ctx context.Context, c provider.Call) contract.Outcome {
 	tool := client.Client{Manifest: manifest}
-	if bad := tool.Check(ctx, c); bad != nil {
-		return *bad
-	}
 	p, err := client.Prepare(c)
 	if err != nil {
 		return failure(c, err)
 	}
 	out := c.Args[len(c.Args)-1]
-	display := fields{"Output": provider.Display(out)}
+	if p.Output != "" {
+		ctx, err = platform.PrepareOutputs(ctx, nil, out)
+		if err != nil {
+			return failure(c, client.ErrOccupied)
+		}
+	}
+	if bad := tool.Check(ctx, c); bad != nil {
+		return *bad
+	}
+	display := fields{"Output": strconv.QuoteToGraphic(out)}
 	if c.Flags["dry-run"] == "true" {
 		planKey, pendingKey := "duplicity.plan", "duplicity.pending"
+		checkID := "duplicity.run"
 		if p.Replace {
 			planKey, pendingKey = "duplicity.plan_replace", "duplicity.pending_replace"
+			checkID = "duplicity.replace"
 		}
 		provider.PrintLine(c, c.Printer.T(planKey, display))
-		pending := []provider.PendingCheck{{ID: "duplicity.run", Message: c.Printer.T(pendingKey)}}
+		pending := []provider.PendingCheck{{ID: checkID, Message: c.Printer.T(pendingKey)}}
 		return contract.Outcome{Data: fields{"dry_run": true, "output": out, "pending_checks": pending}}
 	}
 	if p.Retention && c.Flags["force"] != "true" {
 		if c.Mode == contract.Interactive {
-			if ok, denied := provider.ConfirmOverwrite(ctx, c, out); !ok {
-				return denied
+			question := "duplicity.ask_create"
+			if p.Replace {
+				question = "duplicity.ask_replace"
+			}
+			yes, err := tui.Confirm(ctx, c.Stdin, c.Stdout, os.Getenv("NO_COLOR") != "", tui.Confirmation{
+				Question: c.Printer.T(question),
+				Facts:    []tui.Fact{{Label: c.Printer.T("confirm.output"), Value: strconv.QuoteToGraphic(p.Output)}},
+				Choices:  c.Printer.T("confirm.choices"),
+				Yes:      c.Printer.T("confirm.yes"),
+			})
+			if err != nil {
+				if ctx.Err() != nil {
+					return client.Stopped(ctx)
+				}
+				return failure(c, err)
+			}
+			if !yes {
+				return provider.Fail(c, contract.ConfirmationRequired, "duplicity.declined", "duplicity.declined_hint", nil)
 			}
 		} else {
 			if p.Replace {
@@ -79,6 +110,14 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 		return *bad
 	}
 	if err != nil {
+		if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+			stopped := client.Stopped(ctx)
+			var recovery *client.RecoveryError
+			if errors.As(err, &recovery) {
+				stopped.Errors = failure(c, err).Errors
+			}
+			return stopped
+		}
 		return failure(c, err)
 	}
 	if p.Output == "" {
@@ -94,5 +133,13 @@ func handle(ctx context.Context, c provider.Call) contract.Outcome {
 	if p.Source != "" {
 		data["source_entries"] = r.SourceEntries
 	}
-	return contract.Outcome{Data: data}
+	outcome := contract.Outcome{Data: data, Effect: contract.NonRepeatableEffect}
+	if r.CleanupFailed {
+		message := c.Printer.T("duplicity.cleanup_unknown")
+		if r.Leftover != "" {
+			message = c.Printer.T("provider.cleanup_failed", fields{"Path": strconv.QuoteToGraphic(r.Leftover)})
+		}
+		outcome.Warnings = []contract.Problem{{Code: "DUPLICITY_CLEANUP_FAILED", Message: message}}
+	}
+	return outcome
 }

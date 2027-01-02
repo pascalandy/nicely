@@ -41,6 +41,10 @@ command = "duplicity <all-11-commands> --no-encryption --archive-dir /tmp/cache 
 result = "All 11 commands (backup, full, incremental, collection-status, list-current-files, verify, restore, cleanup, remove-all-but-n-full, remove-all-inc-of-but-n-full, remove-older-than) exit 0 with 0 bytes on stderr. Non-empty stderr on exit 0 is treated as an error."
 
 [[experiments]]
+command = "duplicity list-current-files --no-encryption --archive-dir /tmp/cache --log-file /tmp/listing.log file:///tmp/store"
+result = "A single filename containing a newline followed by Tue Nov 14 22:13:20 2023 b prints as two dated lines. Duplicity 3.2.2 writes one INFO 10 record for that name with an escaped newline. Reject a different entry count on stdout."
+
+[[experiments]]
 command = "duplicity list-current-files --no-encryption --archive-dir /tmp/cache file:///tmp/newline (source containing 'a' and 'a\\nb')"
 result = "Exit 0 with 0 bytes on stderr; stdout emits 'a' then 'a' followed by a raw continuation line 'b'. Strict line-by-line parsing rejects non-entry lines after the first entry and duplicate paths."
 
@@ -113,3 +117,7 @@ handling = "strip"
 name = "PYDEVD"
 effect = "Enables remote debugger attachment in duplicity/util.py when set in the caller environment."
 handling = "strip"
+
+[[experiments]]
+command = "duplicity restore --no-encryption --archive-dir /tmp/cache file://. /tmp/recovered"
+result = "In the opened repository directory, Duplicity 3.2.2 restores the same bytes as with its absolute file URL. The provider restores its caller's working directory by descriptor after the child exits."

@@ -20,4 +20,6 @@ An exclusion skips that comparison. Check the restored selection separately.
 - Use `ncly duplicity restore` to recover a folder, optionally at an earlier Unix time or for one relative path. A selected path appears under its basename. Restored files and folders keep only owner permissions
 - Use `ncly duplicity cleanup` for orphaned volumes, `ncly duplicity prune` to keep recent full chains, `ncly duplicity trim` to drop only older increments, or `ncly duplicity expire` for a Unix time cutoff. Each requires confirmation or force and removes files only from the separate copy. When authorized, it can also replace an existing destination folder outside the repository
 
+For retention dry runs, read `pending_checks[].id`. The value `duplicity.run` means a new folder. The value `duplicity.replace` means replacement of the entire destination folder.
+
 The count is the number of backup sets for status, paths for list, compared entries for verify, or top-level entries in the written folder.

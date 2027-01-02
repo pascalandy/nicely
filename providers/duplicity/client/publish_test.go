@@ -9,7 +9,6 @@ import (
 	"testing"
 
 	"github.com/pascalandy/nicely/sdk/provider"
-	"golang.org/x/sys/unix"
 )
 
 func fakeClientCall(t *testing.T, script string) (provider.Call, []byte, string) {
@@ -64,7 +63,7 @@ func TestPublishRollbackSucceedsCleansWorkAndRestoresOutput(t *testing.T) {
 			if calls == 2 {
 				return pubErr
 			}
-			return unix.Rename(oldpath, newpath)
+			return publishDir(oldpath, newpath)
 		},
 	}
 	_, bad, err := tool.Run(t.Context(), call, p)
@@ -112,7 +111,7 @@ func TestPublishRollbackFailsPreservesBackupOnDisk(t *testing.T) {
 			case 3:
 				return rbErr
 			default:
-				return unix.Rename(oldpath, newpath)
+				return publishDir(oldpath, newpath)
 			}
 		},
 	}

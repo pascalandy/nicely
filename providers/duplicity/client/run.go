@@ -1,9 +1,8 @@
 package client
 
 import (
+	"bufio"
 	"context"
-	"errors"
-	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -12,6 +11,7 @@ import (
 
 	"github.com/pascalandy/nicely/sdk/contract"
 	"github.com/pascalandy/nicely/sdk/provider"
+	"github.com/pascalandy/nicely/sdk/runner"
 	"github.com/pascalandy/nicely/sdk/wrap"
 )
 
@@ -21,10 +21,17 @@ type (
 		renameFn func(string, string) error
 	}
 	Result struct {
+		CleanupFailed        bool
+		Leftover             string
 		Count, SourceEntries int
 		Report               string
 	}
 )
+
+// Stopped reports the signal that interrupted confirmation or publication.
+func Stopped(ctx context.Context) contract.Outcome {
+	return contract.Outcome{Signal: contract.StopSignal(runner.SignalOf(ctx))}
+}
 
 func (c Client) program() wrap.Program {
 	return wrap.Program{
@@ -84,22 +91,20 @@ func (p Plan) arguments(cache, stage string) []string {
 }
 
 // A retention command may unlink only files in the private copy.
-func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *contract.Outcome, error) {
-	var result Result
+func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (result Result, bad *contract.Outcome, err error) {
 	parent := ""
 	if p.Output != "" {
+		if err := p.checkDestination(ctx); err != nil {
+			return result, nil, err
+		}
 		parent = filepath.Dir(p.Output)
 	}
-	work, err := os.MkdirTemp(parent, ".ncly-duplicity-")
+	w, err := newWorkspace(parent, p.Output)
 	if err != nil {
 		return result, nil, err
 	}
-	keepWork := false
-	defer func() {
-		if !keepWork {
-			_ = os.RemoveAll(work)
-		}
-	}()
+	defer func() { w.finish(&result, err, p.before["."].info) }()
+	work := w.path
 	xdgCache := filepath.Join(work, "xdg-cache")
 	xdgConfig := filepath.Join(work, "xdg-config")
 	gnupg := filepath.Join(work, "gnupg")
@@ -109,13 +114,20 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 		}
 	}
 	stage := filepath.Join(work, "result")
+	var staged *os.Root
 	if p.Output != "" {
-		err = os.Mkdir(stage, 0o700)
-		if err == nil && p.Operation != "restore" {
-			err = os.CopyFS(stage, os.DirFS(p.Repository))
+		if err := w.work.Mkdir("result", 0o700); err != nil {
+			return result, nil, err
 		}
+		staged, err = w.work.OpenRoot("result")
 		if err != nil {
 			return result, nil, err
+		}
+		defer func() { _ = staged.Close() }()
+		if p.Operation != "restore" {
+			if err := p.copyRepository(stage); err != nil {
+				return result, nil, err
+			}
 		}
 	}
 	program := c.program()
@@ -126,13 +138,29 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 	program.Env["XDG_CACHE_HOME"] = xdgCache
 	program.Env["XDG_CONFIG_HOME"] = xdgConfig
 	program.Env["GNUPGHOME"] = gnupg
-	program.Args = p.arguments(filepath.Join(work, "cache"), stage)
-	ended, failure := wrap.Exec(ctx, call, program)
-	if failure != nil {
-		return result, failure, nil
+	cache := filepath.Join(work, "cache")
+	listing := filepath.Join(work, "listing.log")
+	if !w.attached() {
+		return result, nil, ErrOccupied
+	}
+	var ended wrap.Ended
+	if p.Operation == "restore" {
+		ended, bad, err = p.restore(ctx, call, program, cache, stage)
+	} else {
+		program.Args = p.arguments(cache, stage)
+		if p.Operation == "list-current-files" {
+			program.Args = append(program.Args, "--log-file", listing)
+		}
+		ended, bad = wrap.Exec(ctx, call, program)
+	}
+	if bad != nil || err != nil {
+		return result, bad, err
 	}
 	if ended.Exit != 0 || len(ended.Stderr) != 0 {
 		return result, nil, mapStderr(ended.Stderr)
+	}
+	if !w.attached() {
+		return result, nil, ErrOccupied
 	}
 	text := strings.TrimSpace(string(ended.Stdout))
 	const end = "Duplicity backup complete."
@@ -141,9 +169,12 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 	}
 	if p.Output == "" {
 		result, err = report(p.Operation, strings.TrimSuffix(text, end))
+		if err == nil && p.Operation == "list-current-files" && !listingCountMatches(listing, result.Count) {
+			return Result{}, nil, errFailed
+		}
 		if err == nil && p.Operation == "verify" {
-			failure, err = checkContents(ctx, call, program, work, p.Repository, p.Source)
-			return result, failure, err
+			bad, err = checkContents(ctx, call, program, work, p.Repository, p.Source)
+			return result, bad, err
 		}
 		return result, nil, err
 	}
@@ -171,17 +202,18 @@ func (c Client) Run(ctx context.Context, call provider.Call, p Plan) (Result, *c
 	if p.Operation == "restore" && p.Path != "" && result.Count != 1 {
 		return result, nil, errFailed
 	}
-	if err = privateTree(ctx, stage); err != nil {
+	if err = privateTree(ctx, staged); err != nil {
 		return result, nil, err
 	}
-	if err = publishWithRename(stage, work, p, c.rename()); err != nil {
-		var recovery *RecoveryError
-		if errors.As(err, &recovery) {
-			keepWork = true
-		}
+	opened, err := staged.Stat(".")
+	if err != nil {
 		return result, nil, err
 	}
-	return result, nil, nil
+	current, err := w.work.Lstat("result")
+	if err != nil || !os.SameFile(opened, current) {
+		return result, nil, ErrOccupied
+	}
+	return result, nil, c.publish(ctx, w, p, treeUnchanged)
 }
 
 var (
@@ -200,10 +232,28 @@ func listPreamble(line string) bool {
 		strings.HasPrefix(line, "Last full backup date: ")
 }
 
+// A filename can contain a newline followed by a valid timestamp. Duplicity
+// writes one INFO 10 record per path to its machine log, escaping newlines.
+func listingCountMatches(path string, want int) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer func() { _ = f.Close() }()
+	scan := bufio.NewScanner(f)
+	count := 0
+	for scan.Scan() {
+		if strings.HasPrefix(scan.Text(), "INFO 10 ") {
+			count++
+		}
+	}
+	return scan.Err() == nil && count == want
+}
+
 func parseListing(text string) (Result, error) {
 	var r Result
-	body := strings.TrimSuffix(strings.TrimSuffix(text, "\n"), "\r")
-	if body == "" {
+	body := strings.TrimSuffix(text, "\n")
+	if body == "" || strings.ContainsRune(body, '\r') {
 		return r, errFailed
 	}
 	var paths []string
@@ -268,28 +318,4 @@ func checkContents(ctx context.Context, call provider.Call, program wrap.Program
 		return nil, mapStderr(recovered.Stderr)
 	}
 	return nil, compare(ctx, target, source)
-}
-
-// Duplicity reapplies archived modes even under umask 077. Restrict the
-// staged tree to owner permissions before publication without changing symlink targets.
-func privateTree(ctx context.Context, stage string) error {
-	return filepath.WalkDir(stage, func(path string, entry fs.DirEntry, err error) error {
-		if err != nil {
-			return err
-		}
-		if err := ctx.Err(); err != nil {
-			return err
-		}
-		if entry.Type()&os.ModeSymlink != 0 {
-			return nil
-		}
-		info, err := entry.Info()
-		if err != nil {
-			return err
-		}
-		if !info.IsDir() && !info.Mode().IsRegular() {
-			return errFailed
-		}
-		return os.Chmod(path, info.Mode().Perm()&0o700)
-	})
 }

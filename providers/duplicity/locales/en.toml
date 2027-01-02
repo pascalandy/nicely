@@ -102,6 +102,22 @@ other = "Replaced {{.Output}}"
 description = "Duplicity report message"
 other = "{{.Report}}"
 
+["duplicity.ask_create"]
+description = "Interactive question before applying retention to a new repository copy"
+other = "Create a new folder and remove backups from the copy?"
+
+["duplicity.ask_replace"]
+description = "Interactive question before replacing the destination and all of its contents with a retained copy"
+other = "Replace the entire folder and its contents with a copy that removes backups?"
+
+["duplicity.declined"]
+description = "A declined retention operation leaves all folders unchanged"
+other = "Canceled. No folders changed."
+
+["duplicity.declined_hint"]
+description = "Next step after declining a retention operation"
+other = "Review the destination and retention settings with --dry-run"
+
 ["duplicity.confirm"]
 description = "Duplicity confirm message"
 other = "Removing backups from the new copy requires confirmation"
@@ -161,3 +177,15 @@ other = "Drop increments from older chains in a copy"
 ["duplicity.command.expire"]
 description = "Duplicity command expire message"
 other = "Remove chains older than a cutoff from a copy"
+
+["duplicity.recovery_unknown"]
+description = "Replacement and rollback failed and the original folder cannot be located reliably"
+other = "Replacement failed and the original folder's location could not be verified"
+
+["duplicity.recovery_unknown_hint"]
+description = "How to investigate a failed rollback without relying on a stale path"
+other = "Inspect the destination's original parent for .ncly-duplicity- folders before making further changes"
+
+["duplicity.cleanup_unknown"]
+description = "Successful publication left temporary data at an unverified location"
+other = "Published the output but could not verify where temporary data remains"

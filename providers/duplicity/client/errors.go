@@ -3,13 +3,16 @@ package client
 import "strings"
 
 // RecoveryError reports that replacing an existing destination failed and
-// rolling back the parked original also failed; Backup remains on disk.
+// rolling back both failed. Backup is empty when its path cannot be verified.
 type RecoveryError struct {
 	Backup string
 	Err    error
 }
 
 func (e *RecoveryError) Error() string {
+	if e.Backup == "" {
+		return "rollback failed; recovery location unverified"
+	}
 	if e.Err == nil {
 		return "rollback failed; backup preserved at " + e.Backup
 	}
