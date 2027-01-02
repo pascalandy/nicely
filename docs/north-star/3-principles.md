@@ -24,7 +24,7 @@ Every writing command shares preparation with `--dry-run`. Overwriting or deleti
 
 The first command that deletes a user file must send it to the OS trash through the SDK. [COR-629](../reference/ideas.md#core-ideas) records this condition. [D088](decisions/D088-trash-cli-exception.md) makes one exception, for `trashcli put`.
 
-[Retry safety](../reference/contract/retry-safety.md) covers all effects, including free writes. A named run replays verified results. The [run ID rules](../reference/contract/run-ids.md) forbid another charge when the first outcome is uncertain. Outside text reaches an agent only with its tools turned off. A check after execution can detect a write but cannot prevent it. ([D008](decisions/D008-one-confirmation-flag.md), [D028](decisions/D028-outside-text.md), [D034](decisions/D034-shared-preparation.md), [D052](decisions/D052-caller-run-ids.md))
+[Retry safety](../reference/contract/retry-safety.md) covers all effects, including free writes. A named run replays verified results. While the run record exists, the [run ID rules](../reference/contract/run-ids.md) forbid another charge when the first outcome is uncertain. Outside text reaches an agent only with its tools turned off. A check after execution can detect a write but cannot prevent it. ([D008](decisions/D008-one-confirmation-flag.md), [D028](decisions/D028-outside-text.md), [D034](decisions/D034-shared-preparation.md), [D052](decisions/D052-caller-run-ids.md))
 
 ## 5. Keys stay with the human
 

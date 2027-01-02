@@ -30,8 +30,8 @@ A provider that needs another provider uses the same CLI as the agent.
 
 ## Signs of success
 
-- A person who learned a command through a form can run it again from the printed command line and get the same result
+- A person can reuse the command printed after a form without entering the same values again
 - An agent can use a newly installed provider without a new integration. It finds the provider's skill and checks the planned effects before it acts
 - When a key is missing, the person can grant access without giving the key to the agent
-- After a lost answer, the next session can verify a saved transcript or identify an uncertain charge. It never has to guess whether to pay again
+- After a lost answer, the next session can verify a saved transcript or identify an uncertain charge. While the run record exists, it never has to guess whether to pay again
 - A provider author can make a tool available to people, agents, and other providers without editing core
