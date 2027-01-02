@@ -107,3 +107,11 @@ other = "Rule action failed for {{.Path}}: {{.Detail}}"
 ["organize.partial"]
 description = "Organize partial batch failure summary"
 other = "Organize finished with {{.Succeeded}} succeeded and {{.Failed}} failed."
+
+["organize.rename_conflict"]
+description = "Organize does not report the final name after a rename conflict"
+other = "Name conflict. Inspect the folder for the final name."
+
+["organize.copy_destination"]
+description = "Final destination after publishing a private copy"
+other = "Copy to {{.Destination}}"

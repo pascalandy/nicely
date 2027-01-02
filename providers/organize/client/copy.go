@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/pascalandy/nicely/sdk/i18n"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -107,11 +108,12 @@ func stagedFiles(stage string) (map[string]bool, error) {
 }
 
 func verifyStagedCopies(allCopy bool, res Result, actual map[string]bool) bool {
-	if len(res.copyDests) != len(actual) {
+	if len(res.copies) != len(actual) {
 		return false
 	}
-	expected := make(map[string]bool, len(res.copyDests))
-	for _, rel := range res.copyDests {
+	expected := make(map[string]bool, len(res.copies))
+	for _, c := range res.copies {
+		rel := c.rel
 		if expected[rel] || !actual[rel] {
 			return false
 		}
@@ -130,66 +132,57 @@ func verifyStagedCopies(allCopy bool, res Result, actual map[string]bool) bool {
 
 const maxCopyAttempts = 10000
 
-func publishCopies(stage string, lines []string, items []Item) (int, error) {
-	return publishCopiesLimit(stage, lines, items, maxCopyAttempts)
+type stagedCopy struct {
+	rel        string
+	item, line int
 }
 
-func publishCopiesLimit(stage string, lines []string, items []Item, maxAttempts int) (int, error) {
-	if maxAttempts < 1 {
-		return 0, fs.ErrInvalid
-	}
+// Publish in report order. A failed link only invalidates its own match.
+func (res *Result) publishCopies(stage string, printer *i18n.Printer) {
 	base := filepath.Dir(stage)
-	root, err := os.OpenRoot(base)
-	if err != nil {
-		return 0, err
+	root, openErr := os.OpenRoot(base)
+	if openErr == nil {
+		defer func() { _ = root.Close() }()
 	}
-	defer func() { _ = root.Close() }()
-	published := 0
-	err = filepath.WalkDir(stage, func(path string, entry fs.DirEntry, err error) error {
-		if err != nil || entry.IsDir() {
-			return err
+	for _, c := range res.copies {
+		item := &res.Items[c.item]
+		prefix := strings.TrimSuffix(res.Lines[c.line], item.Message)
+		name, err := "", openErr
+		if err == nil {
+			name, err = publishCopy(root, filepath.Base(stage), c.rel, maxCopyAttempts)
 		}
-		if !entry.Type().IsRegular() {
-			return fs.ErrInvalid
-		}
-		if err := os.Chmod(path, 0o600); err != nil {
-			return err
-		}
-		rel, err := filepath.Rel(stage, path)
 		if err != nil {
-			return err
+			res.Count--
+			res.ErrorCount++
+			item.Message = ""
+			item.Err = printer.T("organize.runtime")
+			res.Lines[c.line] = prefix + item.Err
+			continue
 		}
-		if err := root.MkdirAll(filepath.Dir(rel), 0o700); err != nil {
-			return err
+		item.Message = printer.T("organize.copy_destination", map[string]any{"Destination": filepath.Join(base, name)})
+		res.Lines[c.line] = prefix + item.Message
+	}
+}
+
+func publishCopy(root *os.Root, stage, rel string, maxAttempts int) (string, error) {
+	if maxAttempts < 1 {
+		return "", fs.ErrInvalid
+	}
+	src := filepath.Join(stage, rel)
+	if err := root.Chmod(src, 0o600); err != nil {
+		return "", err
+	}
+	if err := root.MkdirAll(filepath.Dir(rel), 0o700); err != nil {
+		return "", err
+	}
+	name := rel
+	for attempt := 1; attempt <= maxAttempts; attempt++ {
+		err := root.Link(src, name)
+		if !errors.Is(err, fs.ErrExist) {
+			return name, err
 		}
-		name := rel
-		var linkErr error
-		for attempt := 1; attempt <= maxAttempts; attempt++ {
-			linkErr = root.Link(filepath.Join(filepath.Base(stage), rel), name)
-			if !errors.Is(linkErr, fs.ErrExist) {
-				break
-			}
-			ext := filepath.Ext(rel)
-			name = strings.TrimSuffix(rel, ext) + " " + strconv.Itoa(attempt+1) + ext
-		}
-		if linkErr != nil {
-			return linkErr
-		}
-		published++
-		final := filepath.Join(base, name)
-		stageRel := filepath.Join(filepath.Base(stage), rel)
-		rewrite := func(s string) string {
-			s = strings.ReplaceAll(s, path, final)
-			return strings.ReplaceAll(s, stageRel, name)
-		}
-		for i, line := range lines {
-			lines[i] = rewrite(line)
-		}
-		for i := range items {
-			items[i].Message = rewrite(items[i].Message)
-			items[i].Err = rewrite(items[i].Err)
-		}
-		return nil
-	})
-	return published, err
+		ext := filepath.Ext(rel)
+		name = strings.TrimSuffix(rel, ext) + " " + strconv.Itoa(attempt+1) + ext
+	}
+	return "", fs.ErrExist
 }

@@ -135,7 +135,7 @@ func TestAdversarialInputs(t *testing.T) {
 		providertest.Refuses(t, Provider, c, want, dir)
 	}
 	c.Args = []string{"rules.yaml", "inbox"}
-	for _, tags := range []string{"-blue", "red,*", "bad!", " red", "red ", "red, blue", " "} {
+	for _, tags := range []string{"", "-blue", "red,*", "bad!", " red", "red ", "red, blue", " "} {
 		c.Flags = map[string]string{"tags": tags}
 		providertest.Refuses(t, Provider, c, want, dir)
 	}

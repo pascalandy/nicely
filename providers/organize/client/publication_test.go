@@ -1,0 +1,61 @@
+package client
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/pascalandy/nicely/sdk/i18n"
+)
+
+func testPrinter(t *testing.T) *i18n.Printer {
+	t.Helper()
+	b, err := i18n.Load(i18n.Locales(), os.DirFS("../locales"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return b.Printer("en")
+}
+
+func TestCopyPublicationResults(t *testing.T) {
+	for _, second := range []string{"x.bin.txt", "blocked/out.txt"} {
+		t.Run(second, func(t *testing.T) {
+			dir := t.TempDir()
+			stage := filepath.Join(dir, ".ncly-organize-test")
+			if err := os.MkdirAll(filepath.Join(stage, "blocked"), 0o700); err != nil {
+				t.Fatal(err)
+			}
+			for path, data := range map[string]string{"x.bin": "old", "blocked": "file", ".ncly-organize-test/x.bin": "first", ".ncly-organize-test/" + second: "second"} {
+				if err := os.WriteFile(filepath.Join(dir, path), []byte(data), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			items := []Item{{Path: "a", Message: "Copy to " + filepath.Join(stage, "x.bin")}, {Path: "b", Message: "Copy to " + filepath.Join(stage, second)}}
+			lines := []string{"temp.txt: " + items[0].Message, "b: " + items[1].Message}
+			res := Result{Count: 2, Lines: lines, Items: items, copies: []stagedCopy{{rel: "x.bin"}, {rel: second, line: 1, item: 1}}}
+			res.publishCopies(stage, testPrinter(t))
+			if lines[0] != "temp.txt: "+items[0].Message || items[0].Message != "Copy to "+filepath.Join(dir, "x 2.bin") {
+				t.Fatal(items)
+			}
+			if second == "x.bin.txt" {
+				if res.ErrorCount != 0 || res.Count != 2 || items[1].Message != "Copy to "+filepath.Join(dir, second) || lines[1] != "b: "+items[1].Message {
+					t.Fatal(items, lines, res)
+				}
+			} else if res.ErrorCount != 1 || res.Count != 1 || items[1].Err == "" || items[0].Err != "" {
+				t.Fatal(res)
+			}
+		})
+	}
+}
+
+func TestRenameConflictDoesNotClaimOriginalName(t *testing.T) {
+	const events = `{"type":"START","simulate":false}
+{"type":"MSG","path":"a.txt","sender":"conflict","msg":"already exists"}
+{"type":"MSG","path":"a.txt","sender":"rename","msg":"Renaming to dest.bin"}
+{"type":"REPORT","success_count":1,"error_count":0}`
+	rules := []rule{{Actions: []map[string]string{{"rename": "dest.bin"}}}}
+	got, ok := report(events, false, "", rules, "inspect")
+	if !ok || len(got.Items) != 1 || got.Items[0].Message != "inspect" || len(got.Lines) != 2 || got.Lines[1] != "a.txt: inspect" {
+		t.Fatal(got)
+	}
+}

@@ -31,6 +31,7 @@ func verdict(r contract.Registry, out contract.Outcome) contract.Verdict {
 }
 
 func TestReport(t *testing.T) {
+	rules := []rule{{Actions: []map[string]string{{"copy": "dest.txt"}}}}
 	const start = "{\"type\":\"START\",\"simulate\":true}\n"
 	const runStart = "{\"type\":\"START\",\"simulate\":false}\n"
 	const end = `{"type":"REPORT","success_count":1,"error_count":0}`
@@ -46,7 +47,7 @@ func TestReport(t *testing.T) {
 		start + "{\"type\":\"MSG\",\"path\":\"a.txt\",\"msg\":\"\"}\n" + end,
 		start + "{\"type\":\"MSG\",\"path\":\"a.txt\",\"msg\":\" \\n \"}\n" + end,
 	} {
-		if _, ok := report(bad, true, ""); ok {
+		if _, ok := report(bad, true, "", rules, "conflict"); ok {
 			t.Errorf("accepted %q", bad)
 		}
 	}
@@ -55,7 +56,7 @@ func TestReport(t *testing.T) {
 		runStart + "{\"type\":\"MSG\",\"level\":\"info\",\"path\":\"a.txt\",\"msg\":\"Renaming\"}\n" + `{"type":"REPORT","success_count":1,"error_count":1}`,
 		runStart + "{\"type\":\"MSG\",\"level\":\"error\",\"path\":\"b.csv\",\"msg\":\"boom\"}\n" + `{"type\":\"REPORT","success_count":1,"error_count":1}`,
 	} {
-		if _, ok := report(badRun, false, ""); ok {
+		if _, ok := report(badRun, false, "", rules, "conflict"); ok {
 			t.Errorf("accepted bad run %q", badRun)
 		}
 	}
@@ -68,7 +69,7 @@ func TestReport(t *testing.T) {
 		runStart + "{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copied somewhere\"}\n" + end,
 		runStart + "{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to /tmp/outside.txt\"}\n" + end,
 	} {
-		if _, ok := report(badStage, false, stage); ok {
+		if _, ok := report(badStage, false, stage, rules, "conflict"); ok {
 			t.Errorf("accepted bad staged report %q", badStage)
 		}
 	}
@@ -76,15 +77,15 @@ func TestReport(t *testing.T) {
 		"{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"conflict\",\"msg\":\"exists\"}\n" +
 		"{\"type\":\"MSG\",\"path\":\"a.txt\",\"sender\":\"copy\",\"msg\":\"Copy to " + filepath.Join(stage, "dest.txt") + "\"}\n" +
 		end
-	r, ok := report(good, false, stage)
-	if !ok || r.Count != 1 || r.ErrorCount != 0 || len(r.copyDests) != 1 || r.copyDests[0] != "dest.txt" || len(r.Lines) != 2 || len(r.Items) != 2 {
+	r, ok := report(good, false, stage, rules, "conflict")
+	if !ok || r.Count != 1 || r.ErrorCount != 0 || len(r.copies) != 1 || r.copies[0].rel != "dest.txt" || len(r.Lines) != 2 || len(r.Items) != 1 || r.Items[0].Message != "Copy to "+filepath.Join(stage, "dest.txt") {
 		t.Fatalf("report = %+v (ok=%v)", r, ok)
 	}
 	partial := runStart +
 		"{\"type\":\"MSG\",\"level\":\"info\",\"path\":\"a.txt\",\"sender\":\"rename\",\"msg\":\"Renaming to new.txt\"}\n" +
 		"{\"type\":\"MSG\",\"level\":\"error\",\"path\":\"b.csv\",\"sender\":\"move\",\"msg\":\"File exists\"}\n" +
 		`{"type":"REPORT","success_count":1,"error_count":1}`
-	pr, ok := report(partial, false, "")
+	pr, ok := report(partial, false, "", rules, "conflict")
 	if !ok || pr.Count != 1 || pr.ErrorCount != 1 || len(pr.Items) != 2 || pr.Items[0].Message != "Renaming to new.txt" || pr.Items[1].Err != "File exists" {
 		t.Fatalf("partial report = %+v (ok=%v)", pr, ok)
 	}
@@ -99,15 +100,15 @@ func TestConfigOutputs(t *testing.T) {
 		{"show", "rules:\n  - locations: [.]\n", 1},
 		{"list", "┏━━┓\n┃ Config ┃\n┡━━┩\n│ 1 │ rules.yaml │\n│ 2 │ rules.yaml │\n└──┘", 1},
 	} {
-		if got, ok := decode(tc.verb, []byte(tc.text), 1, ""); !ok || got.Count != tc.count {
+		if got, ok := decode(tc.verb, []byte(tc.text), []rule{{}}, "", "conflict"); !ok || got.Count != tc.count {
 			t.Fatal(tc, got)
 		}
-		if _, ok := decode(tc.verb, []byte("truncated"), 1, ""); ok {
+		if _, ok := decode(tc.verb, []byte("truncated"), []rule{{}}, "", "conflict"); ok {
 			t.Fatal(tc)
 		}
 	}
 	noFooter := "┏━━━━━━━━┳━━━━━━┓\n┃ Config ┃ Path ┃\n┡━━━━━━━━╇━━━━━━┩\n│ alpha  │ /tmp/a.yaml │\n│ beta   │ /tmp/b.yaml │"
-	if _, ok := decode("list", []byte(noFooter), 0, ""); ok {
+	if _, ok := decode("list", []byte(noFooter), nil, "", "conflict"); ok {
 		t.Fatalf("accepted list table missing footer")
 	}
 }
@@ -129,11 +130,12 @@ func TestPublishPrivateCopyAndLimit(t *testing.T) {
 	if err := os.Chmod(source, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	lines := []string{"Copy to " + source}
+	lines := []string{"a.txt: Copy to " + source}
 	items := []Item{{Path: "a.txt", Message: "Copy to " + source}}
-	published, err := publishCopies(stage, lines, items)
-	if err != nil || published != 1 {
-		t.Fatalf("publishCopies = (%d, %v), want (1, nil)", published, err)
+	res := Result{Count: 1, Lines: lines, Items: items, copies: []stagedCopy{{rel: "report.txt"}}}
+	res.publishCopies(stage, testPrinter(t))
+	if res.Count != 1 || res.ErrorCount != 0 {
+		t.Fatal(res)
 	}
 	target := filepath.Join(dir, "report 2.txt")
 	if got, err := os.ReadFile(kept); err != nil || string(got) != "original" {
@@ -142,7 +144,7 @@ func TestPublishPrivateCopyAndLimit(t *testing.T) {
 	if got, err := os.ReadFile(target); err != nil || string(got) != "new" {
 		t.Fatal(string(got), err)
 	}
-	if info, err := os.Stat(target); err != nil || info.Mode().Perm() != 0o600 || lines[0] != "Copy to "+target || items[0].Message != "Copy to "+target {
+	if info, err := os.Stat(target); err != nil || info.Mode().Perm() != 0o600 || lines[0] != "a.txt: Copy to "+target || items[0].Message != "Copy to "+target {
 		t.Fatal(info, lines, items, err)
 	}
 
@@ -154,11 +156,16 @@ func TestPublishPrivateCopyAndLimit(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(stage2, "report.txt"), []byte("third"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if n, err := publishCopiesLimit(stage2, nil, nil, 2); n != 0 || !errors.Is(err, fs.ErrExist) {
-		t.Fatalf("exhaustion = (%d, %v), want (0, fs.ErrExist)", n, err)
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		t.Fatal(err)
 	}
-	if n, err := publishCopiesLimit(stage2, nil, nil, 0); n != 0 || !errors.Is(err, fs.ErrInvalid) {
-		t.Fatalf("zero limit = (%d, %v), want (0, fs.ErrInvalid)", n, err)
+	defer func() { _ = root.Close() }()
+	if n, err := publishCopy(root, filepath.Base(stage2), "report.txt", 2); n != "" || !errors.Is(err, fs.ErrExist) {
+		t.Fatalf("exhaustion = (%q, %v), want (empty, fs.ErrExist)", n, err)
+	}
+	if n, err := publishCopy(root, filepath.Base(stage2), "report.txt", 0); n != "" || !errors.Is(err, fs.ErrInvalid) {
+		t.Fatalf("zero limit = (%q, %v), want (empty, fs.ErrInvalid)", n, err)
 	}
 }
 
@@ -187,5 +194,20 @@ func TestMapErrorTable(t *testing.T) {
 	}
 	if got := verdict(registry, *problem); got != wantRuntime {
 		t.Fatalf("unmatched verdict = %+v, want %+v", got, wantRuntime)
+	}
+}
+
+func TestActionChainReportsOneMatch(t *testing.T) {
+	const events = `{"type":"START","simulate":false}
+{"type":"MSG","rule_nr":1,"sender":"rename","path":"a.txt","msg":"Renaming to temp.txt"}
+{"type":"MSG","rule_nr":1,"sender":"move","path":"temp.txt","msg":"Move to out.bin"}
+{"type":"REPORT","success_count":1,"error_count":0}`
+	rules := []rule{
+		{Actions: []map[string]string{{"rename": "unused.txt"}}},
+		{Actions: []map[string]string{{"rename": "temp.txt"}, {"move": "out.bin"}}},
+	}
+	got, ok := report(events, false, "", rules, "conflict")
+	if !ok || len(got.Lines) != 2 || len(got.Items) != 1 || got.Items[0] != (Item{Path: "a.txt", Message: "Move to out.bin"}) {
+		t.Fatal(got)
 	}
 }

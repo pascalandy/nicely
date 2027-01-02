@@ -22,7 +22,7 @@ type Result struct {
 	Count, ErrorCount int
 	Lines             []string
 	Items             []Item
-	copyDests         []string
+	copies            []stagedCopy
 }
 type Request struct {
 	Verb, Config, Directory, Tags string
@@ -48,7 +48,7 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	}
 	if r.Verb == "list" {
 		p.Args = []string{"list"}
-		return invoke(ctx, call, p, r.Verb, 0, "")
+		return invoke(ctx, call, p, r.Verb, nil, "")
 	}
 	data, cfg := readConfig(r.Config)
 	n := len(cfg.Rules)
@@ -63,7 +63,7 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 		if validateRulePaths(cfg, r.Directory) != nil {
 			return Result{}, invalidConfig(call)
 		}
-		if r.Tags != "" {
+		if _, set := call.Flags["tags"]; set || r.Tags != "" {
 			for _, tag := range strings.Split(r.Tags, ",") {
 				if !literal.MatchString(tag) || strings.HasPrefix(tag, "-") || strings.TrimSpace(tag) != tag {
 					return Result{}, invalidTags(call)
@@ -81,13 +81,13 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 		return Result{}, failed(call)
 	}
 	p.Args = []string{"check", f.Name()}
-	result, problem := invoke(ctx, call, p, "check", n, "")
+	result, problem := invoke(ctx, call, p, "check", cfg.Rules, "")
 	if problem != nil || r.Verb == "check" || r.Dry {
 		return result, problem
 	}
 	if r.Verb == "show" {
 		p.Args = []string{"show", f.Name()}
-		shown, issue := invoke(ctx, call, p, r.Verb, n, "")
+		shown, issue := invoke(ctx, call, p, r.Verb, cfg.Rules, "")
 		if issue == nil && strings.Join(shown.Lines, "\n") != strings.TrimSpace(string(data)) {
 			return Result{}, failed(call)
 		}
@@ -105,7 +105,7 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 		}
 	}
 	if r.Verb != "run" {
-		return invoke(ctx, call, p, r.Verb, n, "")
+		return invoke(ctx, call, p, r.Verb, cfg.Rules, "")
 	}
 	stage, allCopy, err := stageCopies(data, r.Directory, f.Name())
 	if stage != "" {
@@ -114,16 +114,13 @@ func Execute(ctx context.Context, call provider.Call, manifest []byte, r Request
 	if err != nil {
 		return Result{}, failed(call)
 	}
-	result, problem = invoke(ctx, call, p, r.Verb, n, stage)
+	result, problem = invoke(ctx, call, p, r.Verb, cfg.Rules, stage)
 	if problem == nil && stage != "" {
 		actual, err := stagedFiles(stage)
 		if err != nil || !verifyStagedCopies(allCopy, result, actual) {
 			return Result{}, failed(call)
 		}
-		published, err := publishCopies(stage, result.Lines, result.Items)
-		if err != nil || published != len(actual) {
-			return Result{}, failed(call)
-		}
+		result.publishCopies(stage, call.Printer)
 	}
 	return result, problem
 }
@@ -146,7 +143,7 @@ func confirm(ctx context.Context, c provider.Call, dir string) *contract.Outcome
 	return &o
 }
 
-func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string, n int, stage string) (Result, *contract.Outcome) {
+func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string, rules []rule, stage string) (Result, *contract.Outcome) {
 	e, problem := wrap.Exec(ctx, call, p)
 	if problem != nil {
 		return Result{}, problem
@@ -158,7 +155,7 @@ func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string
 	if len(bytes.TrimSpace(e.Stderr)) > 0 {
 		return Result{}, failed(call)
 	}
-	result, ok := decode(verb, e.Stdout, n, stage)
+	result, ok := decode(verb, e.Stdout, rules, stage, call.Printer.T("organize.rename_conflict"))
 	if !ok {
 		if verb == "sim" || verb == "run" {
 			return Result{}, failed(call)
@@ -169,9 +166,9 @@ func invoke(ctx context.Context, call provider.Call, p wrap.Program, verb string
 	return result, nil
 }
 
-func decode(verb string, data []byte, n int, stage string) (Result, bool) {
+func decode(verb string, data []byte, rules []rule, stage, warning string) (Result, bool) {
 	text := strings.TrimSpace(string(data))
-	res := Result{Count: n, Lines: []string{}}
+	res := Result{Count: len(rules), Lines: []string{}}
 	switch verb {
 	case "check":
 		return res, strings.HasPrefix(text, "No problems found in ")
@@ -203,12 +200,13 @@ func decode(verb string, data []byte, n int, stage string) (Result, bool) {
 		res.Count = len(res.Lines)
 		return res, true
 	default:
-		return report(text, verb == "sim", stage)
+		return report(text, verb == "sim", stage, rules, warning)
 	}
 }
 
 type event struct {
 	Type, Path, Msg, Level string
+	Rule                   int    `json:"rule_nr"`
 	Sender                 string `json:"sender"`
 	Simulate               *bool
 	Success                *int `json:"success_count"`
@@ -216,10 +214,12 @@ type event struct {
 	Fail                   bool
 }
 
-func report(text string, sim bool, stage string) (Result, bool) {
+func report(text string, sim bool, stage string, rules []rule, warning string) (Result, bool) {
 	res := Result{Lines: []string{}, Items: []Item{}}
 	lines := strings.Split(text, "\n")
-	okMsgs, errMsgs := 0, 0
+	var firstPath string
+	var conflict bool
+	var actions, errMsgs int
 	for i, line := range lines {
 		var e event
 		if json.Unmarshal([]byte(line), &e) != nil || e.Fail {
@@ -237,7 +237,7 @@ func report(text string, sim bool, stage string) (Result, bool) {
 			if sim && *e.Errors != 0 {
 				return res, false
 			}
-			if !sim && (errMsgs != *e.Errors || (*e.Success > 0 && okMsgs == 0)) {
+			if actions != 0 || errMsgs != *e.Errors || len(res.Items)-errMsgs != *e.Success {
 				return res, false
 			}
 			res.Count = *e.Success
@@ -250,24 +250,48 @@ func report(text string, sim bool, stage string) (Result, bool) {
 			if stage != "" && strings.TrimSpace(e.Sender) == "" {
 				return res, false
 			}
+			if e.Sender == "conflict" && e.Level != "error" {
+				conflict = true
+				if stage == "" || !strings.Contains(e.Msg, stage) {
+					res.Lines = append(res.Lines, e.Path+": "+e.Msg)
+				}
+				continue
+			}
+			// A rename reports the requested name even when Organize numbers it.
+			if conflict && e.Sender == "rename" && e.Level != "error" {
+				e.Msg = warning
+			}
+			conflict = false
 			res.Lines = append(res.Lines, e.Path+": "+e.Msg)
+			if actions == 0 {
+				firstPath = e.Path
+			}
 			if e.Level == "error" {
+				actions = 0
 				if sim {
 					return res, false
 				}
-				res.Items = append(res.Items, Item{Path: e.Path, Err: e.Msg})
+				res.Items = append(res.Items, Item{Path: firstPath, Err: e.Msg})
 				errMsgs++
 				continue
 			}
+			// Organize emits one message per action but counts each match once.
+			if e.Rule < 0 || e.Rule >= len(rules) {
+				return res, false
+			}
+			actions++
+			if actions < len(rules[e.Rule].Actions) {
+				continue
+			}
+			actions = 0
 			if stage != "" && e.Sender == "copy" {
 				rel, ok := stagedCopyDest(stage, e.Msg)
 				if !ok {
 					return res, false
 				}
-				res.copyDests = append(res.copyDests, rel)
+				res.copies = append(res.copies, stagedCopy{rel: rel, item: len(res.Items), line: len(res.Lines) - 1})
 			}
-			res.Items = append(res.Items, Item{Path: e.Path, Message: e.Msg})
-			okMsgs++
+			res.Items = append(res.Items, Item{Path: firstPath, Message: e.Msg})
 		}
 	}
 	return res, false

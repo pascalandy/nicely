@@ -13,10 +13,12 @@ Use `ncly organize list` to find known configurations and `ncly organize show` t
 Use `ncly organize check` for validity and `ncly organize sim` for a file-by-file preview.
 Use `ncly organize run` after reviewing the preview.
 A real run needs confirmation or `--force`.
+To filter rules, pass nonempty, comma-separated names with `--tags`. The last value wins.
 The dry run checks inputs.
 Only execution can detect conflicts or partial work.
 Inspect the folder before retrying.
 Organize can add a number to avoid a name collision.
+After a rename conflict, inspect the folder for the final name.
 
 Use simple rules with relative locations, optional tags, extension filters, and literal rename, move, or copy destinations.
 Put copy last in a rule.
@@ -35,5 +37,6 @@ Code, deletion, templates, custom conflict policies, and other rule forms are re
 For `check` and `show`, `count` is the number of rules.
 For `list`, `count` is the number of configs.
 For `sim` and `run`, `count` is successful matches, which can include skipped conflicts.
-For `run`, `results` reports each item's `ok` status, `path`, and `message` or `errors`, exiting 1 on partial batches.
+For `run`, `results` lists each match once with its original `path`, `ok` status, and final `message` or `errors`.
+A partial batch exits 1 and keeps the results of successful copies.
 Read `lines` for details.
