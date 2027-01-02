@@ -18,12 +18,12 @@ import (
 type (
 	config struct{ Rules []rule }
 	rule   struct {
-		Name          string `yaml:"name,omitempty"`
-		Locations     []string
-		fileLocations map[string]bool
-		Tags          []string            `yaml:"tags,omitempty"`
-		Filters       []map[string]string `yaml:"filters,omitempty"`
-		Actions       []map[string]string
+		Name      string `yaml:"name,omitempty"`
+		Locations []string
+		paths     *workingPaths
+		Tags      []string            `yaml:"tags,omitempty"`
+		Filters   []map[string]string `yaml:"filters,omitempty"`
+		Actions   []map[string]string
 	}
 )
 
@@ -151,52 +151,64 @@ func validateRulePaths(cfg config, dir string) error {
 		return err
 	}
 	defer func() { _ = root.Close() }()
+	paths := &workingPaths{entries: make(pathEntries)}
+	vacated := make(map[string]bool)
 	for i := range cfg.Rules {
 		r := &cfg.Rules[i]
-		r.fileLocations = make(map[string]bool)
+		r.paths = paths
 		dirs := make([]string, 0, len(r.Locations)+1)
 		for _, loc := range r.Locations {
-			if err := noSymlinkPath(root, loc); err != nil {
+			if err := noSymlinkPath(root, vacated, loc); err != nil {
 				return err
 			}
-			// Remember explicit files before a move or rename removes them.
 			clean := filepath.Clean(loc)
-			if info, err := root.Lstat(clean); err == nil && info.Mode().IsRegular() {
-				r.fileLocations[clean] = true
-				clean = filepath.Dir(clean)
+			paths.snapshot(root, clean)
+			if dir, known := paths.entries[clean]; !known || dir {
+				dirs = append(dirs, clean)
 			}
-			dirs = append(dirs, clean)
+			// A missing location can become an explicit file in an earlier rule.
+			if !paths.entries[clean] {
+				dirs = append(dirs, filepath.Dir(clean))
+			}
 		}
 		for _, a := range r.Actions {
 			if dest, ok := a["move"]; ok {
-				if err := noSymlinkPath(root, dest); err != nil {
+				if err := noSymlinkPath(root, vacated, dest); err != nil {
 					return err
 				}
 				clean := filepath.Clean(dest)
-				if info, err := root.Lstat(clean); err == nil && info.IsDir() {
+				paths.snapshot(root, clean)
+				if paths.entries[clean] || !strings.Contains(filepath.Base(clean), ".") {
 					dirs = append(dirs, clean)
 				} else {
 					dirs = append(dirs, filepath.Dir(clean))
 				}
 			}
 			if dest, ok := a["copy"]; ok {
-				if err := noSymlinkPath(root, dest); err != nil {
+				if err := noSymlinkPath(root, vacated, dest); err != nil {
 					return err
 				}
+				paths.snapshot(root, filepath.Clean(dest))
 			}
 			if name, ok := a["rename"]; ok {
 				for _, d := range dirs {
-					if err := noSymlinkPath(root, filepath.Join(d, name)); err != nil {
+					if err := noSymlinkPath(root, vacated, filepath.Join(d, name)); err != nil {
 						return err
 					}
 				}
+			}
+		}
+		for _, loc := range r.Locations {
+			clean := filepath.Clean(loc)
+			if dir, known := paths.entries[clean]; known && !dir && (r.Actions[0]["move"] != "" || r.Actions[0]["rename"] != "") {
+				vacated[clean] = true
 			}
 		}
 	}
 	return nil
 }
 
-func noSymlinkPath(root *os.Root, rel string) error {
+func noSymlinkPath(root *os.Root, vacated map[string]bool, rel string) error {
 	clean := filepath.Clean(rel)
 	if clean == "." {
 		return nil
@@ -214,6 +226,9 @@ func noSymlinkPath(root *os.Root, rel string) error {
 		}
 		if err != nil {
 			return err
+		}
+		if vacated[prefix] && info.Mode().IsRegular() {
+			return nil
 		}
 		if info.Mode()&os.ModeSymlink != 0 {
 			return fs.ErrPermission

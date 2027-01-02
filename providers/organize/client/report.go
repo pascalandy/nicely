@@ -1,25 +1,13 @@
 package client
 
 import (
-	"encoding/json"
 	"path/filepath"
 	"strconv"
 	"strings"
 )
 
-type event struct {
-	actionFailure          *string
-	Type, Path, Msg, Level string
-	Rule                   *int   `json:"rule_nr"`
-	Sender                 string `json:"sender"`
-	Simulate               *bool
-	Success                *int `json:"success_count"`
-	Errors                 *int `json:"error_count"`
-	Fail                   bool
-}
-
 type reportContext struct {
-	entries           stageEntries
+	entries           pathEntries
 	base              string
 	conflict, invalid string
 }
@@ -36,11 +24,11 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 	res := Result{Lines: []string{}, Items: []Item{}}
 	lines := strings.Split(text, "\n")
 	var start event
-	if json.Unmarshal([]byte(lines[0]), &start) != nil || start.Fail || start.Type != "START" || start.Simulate == nil || *start.Simulate != sim || start.Level == "error" {
+	if !readEvent(lines[0], &start) || start.Fail || start.Type != "START" || start.Simulate == nil || *start.Simulate != sim || start.Level == "error" {
 		return res, false
 	}
 	if stage != "" {
-		msg.entries = make(stageEntries)
+		msg.entries = make(pathEntries)
 	}
 	var current, broken match
 	discarded := brokenPaths{base: msg.base, paths: make(map[string]bool)}
@@ -61,7 +49,7 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 	}
 	for i := 1; i < len(lines); i++ {
 		var e event
-		if json.Unmarshal([]byte(lines[i]), &e) != nil || e.Fail {
+		if !readEvent(lines[i], &e) || e.Fail {
 			reject()
 			continue
 		}
@@ -124,7 +112,7 @@ func report(text string, sim bool, stage string, rules []rule, msg reportContext
 		// error for that attempt replaces the announcement, not another rule.
 		if !sim && (e.Sender == "rename" || e.Sender == "move" || e.Sender == "copy") && e.Level == "info" && i+1 < len(lines) {
 			var next event
-			if json.Unmarshal([]byte(lines[i+1]), &next) == nil && !next.Fail && next.Type == "MSG" && next.Level == "error" &&
+			if readEvent(lines[i+1], &next) && !next.Fail && next.Type == "MSG" && next.Level == "error" &&
 				next.Sender == e.Sender && next.Path == e.Path && next.Rule != nil && *next.Rule == ruleIndex {
 				if strings.TrimSpace(next.Msg) == "" {
 					valid = false
@@ -153,13 +141,13 @@ func startsMatch(e event, r rule, base string) bool {
 	}
 	first := r.Actions[0]
 	if e.Sender == "conflict" {
-		return matchesConflict(e, first, base, "", nil)
+		return matchesConflict(e, first, base, "", r.workingEntries())
 	}
 	target, ok := first[e.Sender]
 	if !ok {
 		return false
 	}
-	_, ok = destination(e, target, base, "", false, nil)
+	_, ok = destination(e, target, base, "", false, r.workingEntries())
 	return ok
 }
 
@@ -205,6 +193,10 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 		return false
 	}
 	step := r.Actions[m.step]
+	entries := r.workingEntries()
+	if stage != "" && step["copy"] != "" {
+		entries = ctx.entries
+	}
 	// Keep the validated source when a message is empty. Quarantine the
 	// expected rename continuation without treating it as a completed action.
 	if strings.TrimSpace(e.Msg) == "" {
@@ -216,7 +208,7 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 	}
 	if e.Sender == "conflict" && e.Level != "error" {
 		if e.Msg == "Same resource: Skipped." {
-			if m.conflict == "" || !sameResource(e.Path, step, ctx.base, sim) {
+			if m.conflict == "" || !sameResource(e.Path, step, ctx.base, sim, entries) {
 				return false
 			}
 			m.conflict = ""
@@ -225,7 +217,7 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 			m.advance(e, r, res)
 			return true
 		}
-		if m.conflict != "" || !matchesConflict(e, step, ctx.base, stage, ctx.entries) {
+		if m.conflict != "" || !matchesConflict(e, step, ctx.base, stage, entries) {
 			return false
 		}
 		m.conflict = e.Path
@@ -239,12 +231,12 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 	}
 	// An existing source copied to itself must have the conflict/skip
 	// pair. A simulated rename or move can introduce a virtual path.
-	if sim && e.Sender == "copy" && sameResource(e.Path, step, ctx.base, true) &&
+	if sim && e.Sender == "copy" && sameResource(e.Path, step, ctx.base, true, entries) &&
 		(m.step == 0 || m.conflict != "" || m.path == e.Path) {
 		return false
 	}
 	if e.actionFailure != nil {
-		target, ok := destination(e, step[e.Sender], ctx.base, stage, m.conflict != "", ctx.entries)
+		target, ok := destination(e, step[e.Sender], ctx.base, stage, m.conflict != "", entries)
 		if !ok {
 			return false
 		}
@@ -268,17 +260,20 @@ func (m *match) consume(e event, r rule, sim bool, stage string, ctx reportConte
 	}
 	collided := m.conflict != ""
 	m.conflict = ""
-	target, ok := destination(e, step[e.Sender], ctx.base, stage, collided, ctx.entries)
+	target, ok := destination(e, step[e.Sender], ctx.base, stage, collided, entries)
 	if !ok {
 		return false
 	}
 	m.next = target
 	m.numbered = e.Sender == "rename" && collided
+	if !sim && e.Sender != "copy" {
+		r.paths.relocate(ctx.base, e.Path, target, m.numbered)
+	}
 	if m.numbered {
 		e.Msg = ctx.conflict
 	}
 	if stage != "" && e.Sender == "copy" {
-		ctx.entries.addCopy(target)
+		ctx.entries.addFile(target)
 		res.copies = append(res.copies, stagedCopy{rel: target, item: len(res.Items), line: len(res.Lines)})
 	}
 	m.advance(e, r, res)

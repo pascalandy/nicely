@@ -170,25 +170,9 @@ func publishCopy(root *os.Root, stage, rel string, maxAttempts int) (string, err
 	return "", fs.ErrExist
 }
 
-// stageEntries tracks occupied names separately from publishable copies.
-// A true value denotes a directory. A false value denotes a regular file.
-type stageEntries map[string]bool
-
-func (entries stageEntries) occupied(path string) bool {
-	_, ok := entries[path]
-	return ok
-}
-
-func (entries stageEntries) addCopy(path string) {
-	entries[path] = false
-	for dir := filepath.Dir(path); dir != "."; dir = filepath.Dir(dir) {
-		entries[dir] = true
-	}
-}
-
 // A failed copy may have created its parents before opening the source.
 // Count only directories observed under the verified destination, in order.
-func (entries stageEntries) observeParents(stage, path string) {
+func (entries pathEntries) observeParents(stage, path string) {
 	dir := filepath.Dir(path)
 	if dir == "." {
 		return

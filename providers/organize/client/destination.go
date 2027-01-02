@@ -1,7 +1,6 @@
 package client
 
 import (
-	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -32,7 +31,7 @@ func sourceInRule(path string, r rule) bool {
 	}
 	for _, loc := range r.Locations {
 		loc = filepath.Clean(loc)
-		if r.fileLocations[loc] {
+		if r.paths != nil && r.paths.file(loc) {
 			if loc == path {
 				return true
 			}
@@ -47,7 +46,7 @@ func sourceInRule(path string, r rule) bool {
 
 // Check the tool's raw destination before any display or publication rewrite.
 // Organize treats an extensionless target or an existing directory as a folder.
-func destination(e event, prescribed, base, stage string, conflict bool, entries stageEntries) (string, bool) {
+func destination(e event, prescribed, base, stage string, conflict bool, entries pathEntries) (string, bool) {
 	if e.Sender == "rename" {
 		return filepath.Join(filepath.Dir(e.Path), prescribed), e.Msg == "Renaming to "+prescribed
 	}
@@ -67,7 +66,7 @@ func destination(e event, prescribed, base, stage string, conflict bool, entries
 	if err != nil || !filepath.IsLocal(rel) || rel == "." {
 		return "", false
 	}
-	expected := requestedPath(prescribed, e.Path, base, staged, entries)
+	expected := requestedPath(prescribed, e.Path, entries)
 	if staged {
 		if entries.occupied(expected) != conflict {
 			return "", false
@@ -91,7 +90,7 @@ func destination(e event, prescribed, base, stage string, conflict bool, entries
 }
 
 // Conflict notices identify the original target, before numbering.
-func matchesConflict(e event, step map[string]string, base, stage string, entries stageEntries) bool {
+func matchesConflict(e event, step map[string]string, base, stage string, entries pathEntries) bool {
 	for action, name := range step {
 		var target string
 		if action == "rename" {
@@ -101,21 +100,16 @@ func matchesConflict(e event, step map[string]string, base, stage string, entrie
 			if staged {
 				base = stage
 			}
-			target = filepath.Join(base, requestedPath(name, e.Path, base, staged, entries))
+			target = filepath.Join(base, requestedPath(name, e.Path, entries))
 		}
 		return e.Msg == `"`+target+`" already exists! (Conflict mode is "rename_new")`
 	}
 	return false
 }
 
-func requestedPath(name, src, base string, staged bool, entries stageEntries) string {
+func requestedPath(name, src string, entries pathEntries) string {
 	expected := filepath.Clean(name)
-	folder := !strings.Contains(filepath.Base(expected), ".")
-	if staged {
-		folder = folder || entries[expected]
-	} else if info, err := os.Stat(filepath.Join(base, expected)); err == nil && info.IsDir() {
-		folder = true
-	}
+	folder := !strings.Contains(filepath.Base(expected), ".") || entries[expected]
 	if folder {
 		return filepath.Join(expected, filepath.Base(src))
 	}
@@ -125,7 +119,7 @@ func requestedPath(name, src, base string, staged bool, entries stageEntries) st
 // The conflict was already checked against the declared destination.
 // Only simulation copies directly to the requested destination. Real copies
 // use a private staging directory and must have a verified output.
-func sameResource(path string, step map[string]string, base string, sim bool) bool {
+func sameResource(path string, step map[string]string, base string, sim bool, entries pathEntries) bool {
 	if name, ok := step["rename"]; ok {
 		return name == filepath.Base(path)
 	}
@@ -136,7 +130,7 @@ func sameResource(path string, step map[string]string, base string, sim bool) bo
 	if !ok {
 		return false
 	}
-	target := filepath.Join(base, requestedPath(dst, path, base, false, nil))
+	target := filepath.Join(base, requestedPath(dst, path, entries))
 	if !filepath.IsAbs(path) {
 		path = filepath.Join(base, path)
 	}
