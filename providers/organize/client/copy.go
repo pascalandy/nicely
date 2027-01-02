@@ -124,19 +124,24 @@ func (res *Result) failCopy(c stagedCopy, detail string) {
 	item.Err = detail
 }
 
-// Publish in report order. A failed link only invalidates its own match.
+// Reserve parents in memory before allocating any numbered names. Only
+// create directories when publishing their own verified copies.
 func (res *Result) publishCopies(stage string, printer *i18n.Printer) {
 	base := filepath.Dir(stage)
 	root, openErr := os.OpenRoot(base)
 	if openErr == nil {
 		defer func() { _ = root.Close() }()
 	}
+	reserved := make(pathEntries)
+	for _, c := range res.copies {
+		reserved.addFile(c.rel)
+	}
 	for _, c := range res.copies {
 		item := &res.Items[c.item]
 		prefix := strings.TrimSuffix(res.Lines[c.line], item.Message)
 		name, err := "", openErr
 		if err == nil {
-			name, err = publishCopy(root, filepath.Base(stage), c.rel, maxCopyAttempts)
+			name, err = publishCopy(root, filepath.Base(stage), c.rel, maxCopyAttempts, reserved)
 		}
 		if err != nil {
 			res.failCopy(c, printer.T("organize.runtime"))
@@ -147,7 +152,7 @@ func (res *Result) publishCopies(stage string, printer *i18n.Printer) {
 	}
 }
 
-func publishCopy(root *os.Root, stage, rel string, maxAttempts int) (string, error) {
+func publishCopy(root *os.Root, stage, rel string, maxAttempts int, reserved pathEntries) (string, error) {
 	if maxAttempts < 1 {
 		return "", fs.ErrInvalid
 	}
@@ -160,9 +165,11 @@ func publishCopy(root *os.Root, stage, rel string, maxAttempts int) (string, err
 	}
 	name := rel
 	for attempt := 1; attempt <= maxAttempts; attempt++ {
-		err := root.Link(src, name)
-		if !errors.Is(err, fs.ErrExist) {
-			return name, err
+		if !reserved[name] {
+			err := root.Link(src, name)
+			if !errors.Is(err, fs.ErrExist) {
+				return name, err
+			}
 		}
 		ext := suffix(rel)
 		name = strings.TrimSuffix(rel, ext) + " " + strconv.Itoa(attempt+1) + ext

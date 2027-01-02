@@ -113,7 +113,7 @@ func matchesConflict(e event, step map[string]string, base, stage string, entrie
 
 func requestedPath(name, src string, entries pathEntries) string {
 	expected := filepath.Clean(name)
-	folder := !strings.Contains(filepath.Base(expected), ".") || entries[expected]
+	folder := expected == "." || !strings.Contains(filepath.Base(expected), ".") || entries[expected]
 	if folder {
 		return filepath.Join(expected, filepath.Base(src))
 	}

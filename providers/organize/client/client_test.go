@@ -161,10 +161,10 @@ func TestPublishPrivateCopyAndLimit(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer func() { _ = root.Close() }()
-	if n, err := publishCopy(root, filepath.Base(stage2), "report.txt", 2); n != "" || !errors.Is(err, fs.ErrExist) {
+	if n, err := publishCopy(root, filepath.Base(stage2), "report.txt", 2, nil); n != "" || !errors.Is(err, fs.ErrExist) {
 		t.Fatalf("exhaustion = (%q, %v), want (empty, fs.ErrExist)", n, err)
 	}
-	if n, err := publishCopy(root, filepath.Base(stage2), "report.txt", 0); n != "" || !errors.Is(err, fs.ErrInvalid) {
+	if n, err := publishCopy(root, filepath.Base(stage2), "report.txt", 0, nil); n != "" || !errors.Is(err, fs.ErrInvalid) {
 		t.Fatalf("zero limit = (%q, %v), want (empty, fs.ErrInvalid)", n, err)
 	}
 }

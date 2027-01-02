@@ -134,3 +134,61 @@ func TestIndependentFileUnderSingleActionRule(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestPublicationReservesNumberedParents(t *testing.T) {
+	for _, reverse := range []bool{true, false} {
+		base := t.TempDir()
+		stage := filepath.Join(base, ".ncly-organize-test")
+		const child = "dest 2.bin/nested/child.txt"
+		if err := os.MkdirAll(filepath.Join(stage, filepath.Dir(child)), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		for path, data := range map[string]string{filepath.Join(base, "dest.bin"): "old", filepath.Join(stage, "dest.bin"): "first", filepath.Join(stage, child): "second"} {
+			if err := os.WriteFile(path, []byte(data), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		names := []string{"dest.bin", child}
+		if reverse {
+			names[0], names[1] = names[1], names[0]
+		}
+		res := Result{Count: 2, Items: make([]Item, 2), Lines: make([]string, 2)}
+		for i, name := range names {
+			res.copies = append(res.copies, stagedCopy{rel: name, item: i, line: i})
+		}
+		res.publishCopies(stage, testPrinter(t))
+		if res.Count != 2 || res.ErrorCount != 0 {
+			t.Fatal(res)
+		}
+		for path, want := range map[string]string{"dest.bin": "old", "dest 3.bin": "first", child: "second"} {
+			if data, err := os.ReadFile(filepath.Join(base, path)); err != nil || string(data) != want {
+				t.Errorf("%s: %q %v", path, data, err)
+			}
+		}
+	}
+}
+
+func TestRootDestinationIsDirectory(t *testing.T) {
+	for _, path := range []string{".", "./.", "././."} {
+		if got := requestedPath(path, "sub/a.txt", nil); got != "a.txt" {
+			t.Errorf("%q: %q", path, got)
+		}
+	}
+}
+
+func TestPartialMoveBeforeNumberedRename(t *testing.T) {
+	for _, order := range [][]string{{"b 2.txt", "b 3.txt"}, {"b 3.txt", "b 2.txt"}} {
+		p := &workingPaths{entries: pathEntries{"b.txt": false}}
+		p.failedMove("b 2.txt")
+		p.relocate("/work", "c.txt", "b.txt", true)
+		for _, src := range order {
+			if !sourceInRule(src, rule{Locations: []string{src}, paths: p}) {
+				t.Errorf("lost %s in %v", src, order)
+			}
+			p.relocate("/work", src, filepath.Join("out", src), false)
+		}
+		if len(p.numbered) != 0 || len(p.partial) != 0 {
+			t.Fatal(p)
+		}
+	}
+}

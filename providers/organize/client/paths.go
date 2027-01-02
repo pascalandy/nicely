@@ -111,9 +111,9 @@ func (p *workingPaths) relocate(base, src, dst string, numbered bool) {
 	if from == "" || to == "" {
 		return
 	}
-	// An existing numbered sibling belongs to the initial snapshot or a
-	// verified action, not to a pending rename with the same stem.
-	if !p.entries.occupied(from) {
+	// A later source event can confirm a file left by a partial move.
+	// Like an initial occupant, it does not consume a pending rename.
+	if !p.entries.occupied(from) && !p.partial[from] {
 		if i := slices.IndexFunc(p.numbered, func(m match) bool { return m.follows(from) }); i >= 0 {
 			p.numbered = slices.Delete(p.numbered, i, i+1)
 		}
