@@ -62,10 +62,14 @@ func TestExitZeroStderrHandling(t *testing.T) {
 	fake(t, copyEvent+"\necho 'warning: meeting.ics: Unsupported recurrence. UNTIL is before DTSTART.' >&2\necho 'warning: This event will not be available in khal.' >&2\nexit 0")
 	providertest.Refuses(t, Provider, c, contract.Verdict{Lead: contract.Runtime, Exit: 1}, dest)
 
-	// Read exit 0 accepts documented Python traceback followed by Skipping local/<file>.ics.
+	// Read exit 0 accepts the indexer's traceback for a skipped snapshot file.
+	put(t, dir+"/bad.ics", "junk")
 	fake(t, `printf '%s\n' \
   'Unknown exception happened.' \
   'Traceback (most recent call last):' \
+  '  File "/usr/lib/khal/khalendar/khalendar.py", line 405, in _update_vevent' \
+  '  File "/usr/lib/khal/khalendar/backend.py", line 225, in update' \
+  '  File "/usr/lib/khal/icalendar.py", line 550, in cal_from_ics' \
   '  File "/usr/lib/icalendar/parser.py", line 10, in parse' \
   '    raise ValueError("bad")' \
   'ValueError: bad' \

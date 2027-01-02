@@ -37,15 +37,16 @@ func TestDays(t *testing.T) {
 }
 
 func TestCalendarParseDiagnostics(t *testing.T) {
+	events := traceFiles("bad file.ics")
 	const header = "error: Errors occurred when parsing local/bad file.ics for the following reasons:\n"
 	const detail = "error: ('DURATION', \"Invalid 'duration'\")\n"
 	const footer = "error: This might lead to this event being shown wrongly or not at all.\n"
-	const trace = "Unknown exception happened.\nTraceback (most recent call last):\n  File \"parser.py\", line 1\nicalendar.error.BrokenCalendarProperty: invalid value\n"
+	const trace = traceIntro + traceStart + parseFrames + "icalendar.error.BrokenCalendarProperty: invalid value\n"
 	const skip = "warning: Skipping local/bad file.ics: invalid value\n"
 	const notice = "warning: This event will not be available in khal."
 	const block = header + detail + footer
 	const end = trace + skip + notice
-	const cause = "Unknown exception happened.\nTraceback (most recent call last):\n  File \"reader.py\", line 1\nValueError: invalid input\n"
+	const cause = traceIntro + parserCause + "ValueError: invalid input\n"
 	const link = "The above exception was the direct cause of the following exception:\n"
 	chained := strings.TrimPrefix(end, "Unknown exception happened.\n")
 	for _, input := range []string{
@@ -53,7 +54,7 @@ func TestCalendarParseDiagnostics(t *testing.T) {
 		block + cause + link + chained,
 		header + "error: ('DTEND', 'Invalid date')\n" + detail + footer + end,
 	} {
-		got, ok := parseSkipped(nil, []byte(input))
+		got, ok := parseSkipped(events, []byte(input))
 		if !ok || len(got) != 1 || got[0] != "bad file.ics" {
 			t.Errorf("expected one skipped file, got %v, %t", got, ok)
 		}
@@ -74,28 +75,29 @@ func TestCalendarParseDiagnostics(t *testing.T) {
 		block + trace + "ValueError: unrelated failure\n" + skip + notice,
 		block + end + "\nerror: independent failure",
 	} {
-		if _, ok := parseSkipped(nil, []byte(input)); ok {
+		if _, ok := parseSkipped(events, []byte(input)); ok {
 			t.Errorf("accepted unrelated or incomplete diagnostic: %q", input)
 		}
 	}
 }
 
 func TestSkipTraceChain(t *testing.T) {
-	const frame = "Traceback (most recent call last):\n  File \"parser.py\", line 1\n    raise ValueError()\n"
-	const first = "Unknown exception happened.\n" + frame + "ValueError: first\n"
+	events := traceFiles("junk.ics", "other.ics")
+	const frame = parserCause
+	const first = frame + "ValueError: first\n"
 	const link = "During handling of the above exception, another exception occurred:\n"
-	const last = frame + "ValueError: junk\n"
+	const last = traceStart + parseFrames + "ValueError: junk\n"
 	const skip = "warning: Skipping local/junk.ics: junk\nwarning: This event will not be available in khal."
 	const extra = "ValueError: unrelated failure\n"
 	const lookup = frame + "KeyError: 'unknown frequency'\n"
 	for _, trace := range []string{last, first + link + last, lookup + link + last, first + link + lookup + link + last} {
-		got, ok := parseSkipped(nil, []byte(trace+skip))
+		got, ok := parseSkipped(events, []byte(traceIntro+trace+skip))
 		if !ok || len(got) != 1 || got[0] != "junk.ics" {
 			t.Fatalf("rejected linked trace: %q", trace)
 		}
 	}
 	second := strings.Replace(skip, "junk.ics", "other.ics", 1)
-	got, ok := parseSkipped(nil, []byte(last+skip+"\n"+first+link+last+second))
+	got, ok := parseSkipped(events, []byte(traceIntro+last+skip+"\n"+traceIntro+first+link+last+second))
 	if !ok || len(got) != 2 || got[0] != "junk.ics" || got[1] != "other.ics" {
 		t.Fatalf("expected two independent skips, got %v, %t", got, ok)
 	}
@@ -122,7 +124,7 @@ func TestSkipTraceChain(t *testing.T) {
 		last + skip + "\n" + extra + last,
 		last + skip + "\nwarning: This event will not be available in khal.\n" + last,
 	} {
-		if _, ok := parseSkipped(nil, []byte(trace+skip)); ok {
+		if _, ok := parseSkipped(events, []byte(traceIntro+trace+skip)); ok {
 			t.Errorf("accepted unlinked or incomplete trace: %q", trace)
 		}
 	}
@@ -204,7 +206,8 @@ func TestMultiUIDSkip(t *testing.T) {
 
 func TestSkipDiagnostics(t *testing.T) {
 	const notice = "\nwarning: This event will not be available in khal."
-	const uid = "Traceback (most recent call last):\n  File \"parser.py\", line 1\nKeyError: 'UID'"
+	events := traceFiles("bad-id.ics", "unrelated.ics")
+	const uid = traceIntro + traceStart + uidFrames + "KeyError: 'UID'"
 	const skip = "warning: Skipping local/bad-id.ics: 'UID'"
 	const recurrence = "warning: never occurs.ics: Unsupported recurrence. UNTIL is before DTSTART."
 	for _, tc := range []struct{ stderr, want string }{
@@ -219,7 +222,7 @@ func TestSkipDiagnostics(t *testing.T) {
 		{recurrence, ""},
 		{"warning: never occurs.ics: unexpected error" + notice, ""},
 	} {
-		got, ok := parseSkipped(nil, []byte(tc.stderr))
+		got, ok := parseSkipped(events, []byte(tc.stderr))
 		if ok != (tc.want != "") || ok && (len(got) != 1 || got[0] != tc.want) {
 			t.Errorf("%q: got %v, %t, want %q", tc.stderr, got, ok, tc.want)
 		}

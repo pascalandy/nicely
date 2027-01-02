@@ -246,7 +246,7 @@ func validSkip(events fs.FS, lines []string, file, reason string, notice bool) b
 	if matched, valid := repeatedPropertyTrace(events, file, trace, reason, notice); matched {
 		return valid
 	}
-	return len(trace) == 0 || validTraceback(trace, reason)
+	return notice && validIndexSkip(events, file, trace, reason)
 }
 
 // A parse report can precede either kind of traceback for the same file.
@@ -268,39 +268,4 @@ func afterParseReport(lines []string, file string, notice bool) ([]string, bool)
 	}
 	lines = lines[i+1:]
 	return lines, len(lines) == 0 || lines[0] == unknownException
-}
-
-// Every exception needs its own stack. Only the final exception explains
-// the skip. Earlier exceptions must be linked to the next traceback.
-func validTraceback(lines []string, reason string) bool {
-	if len(lines) > 0 && lines[0] == unknownException {
-		lines = lines[1:]
-	}
-	for len(lines) > 0 && lines[0] == tracebackHeader {
-		lines = lines[1:]
-		if len(lines) == 0 || !strings.HasPrefix(lines[0], "  File ") {
-			return false
-		}
-		for len(lines) > 0 && (strings.HasPrefix(lines[0], "  File ") || strings.HasPrefix(lines[0], "    ")) {
-			lines = lines[1:]
-		}
-		if len(lines) == 0 {
-			return false
-		}
-		kind, message, ok := strings.Cut(lines[0], ": ")
-		if !ok || message == "" {
-			return false
-		}
-		if kind != "KeyError" && kind != "ValueError" && !strings.HasPrefix(kind, "icalendar.error.") {
-			return false
-		}
-		if len(lines) == 1 {
-			return message == reason && (kind != "KeyError" || message == "'UID'")
-		}
-		if lines[1] != directCause && lines[1] != duringHandling {
-			return false
-		}
-		lines = lines[2:]
-	}
-	return false
 }

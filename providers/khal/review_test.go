@@ -111,8 +111,10 @@ func TestLinkedPaths(t *testing.T) {
 
 func TestIncomplete(t *testing.T) {
 	dir := t.TempDir()
-	put(t, dir+"/bad.ics", "broken")
-	fake(t, `echo 'warning: Skipping local/bad.ics: broken' >&2
+	put(t, dir+"/bad.ics", strings.Replace(sample, "UID:meeting", "UID:bad\nRECURRENCE-ID;RANGE=THISANDPRIOR:20261225T100000Z", 1))
+	const warning = "warning: Skipping local/bad.ics: The parameter `THISANDPRIOR` is not (and will not be) supported by khal " +
+		"(as applications supporting the latest standard MUST NOT create those. Therefore event bad.ics from calendar local will not be shown in khal"
+	fake(t, "echo '"+warning+"' >&2\n"+`echo 'warning: This event will not be available in khal.' >&2
 echo '[]'`)
 	c := testCall(t, dir)
 	c.Path = "khal list"
